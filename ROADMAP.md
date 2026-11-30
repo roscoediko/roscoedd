@@ -5,12 +5,12 @@
 1. ✅ Core rules, all 8 races, Warrior (template class)
 2. ⬜ **Review pass**: playtest the Warrior and lock the class template
 3. ✅ Rogue (Energy and Combo Points: the second resource system)
-4. ⬜ Mage (Mana, spell Ranks, wands: sets the template for casters)
+4. ✅ Mage (Mana, spell Ranks, wands: sets the template for casters)
 5. ⬜ Priest, Warlock (pets: demons), Hunter (pets: beasts, ammunition)
 6. ⬜ Paladin (Alliance), Shaman (Horde: totems), Druid (forms with shifting resources)
 7. ⬜ Chapter 5: Backgrounds and Professions
 8. ⬜ Chapter 6: Equipment (firearms, wands, food and water, bags, item quality: grey/white/green/blue/purple)
-9. ⬜ Chapter 7: Spell lists
+9. ⬜ Chapter 7: Spell index (each class chapter has its own full spell list)
 10. ⬜ Chapter 8: Reputation, factions, zones by level, mounts
 11. ⬜ Convert to Homebrewery format (`\page`, `{{note}}` and `{{monster}}` blocks, class tables), then publish
 

@@ -132,10 +132,20 @@ Energy refills at the start of each of your turns and is spent on abilities. Com
 
 - **No spell slots.** Spells cost Mana.
 - **No cantrips.** Wands fill that role. Any character with a Mana pool is proficient with wands. Using a wand ("Shoot") is an action: make a ranged spell attack within the wand's range, dealing the wand's damage (Chapter 6). It costs no Mana.
-- **Ranks.** Most spells have several Ranks, for example *Fireball (Rank 3)*. Higher ranks cost more Mana and do more. You can cast any rank you know.
+- **Ranks.** Most spells (and most warrior and rogue techniques) have three Ranks. **Your level sets your highest rank:** Rank I at levels 1–8, Rank II at 9–14, Rank III at 15–20. A spell learned at 10th level starts at Rank II.
+- **Downranking.** You can cast any lower rank of a spell you know for that rank's lower Mana cost. Classic healers did this to save mana, and it works here too.
+- **Spell format.** Each spell lists: *School · Casting Time · Range · Mana cost (Rank I / II / III)*, then its effect. "Spell attack" means a ranged or melee spell attack roll. Otherwise the spell calls for a saving throw.
 - **Spell save DC** = 8 + your proficiency bonus + your casting ability modifier. **Spell attack bonus** = your proficiency bonus + your casting ability modifier.
 - **Concentration** works as in 5.5E for spells that list it.
 - **Casting in armor.** Classes can cast in any armor they are proficient with.
+
+### Cooldowns, Channels and Slow Casts
+
+These three keywords stand in for Classic's cooldowns and cast bars.
+
+- **Cooldown.** After you use an ability with Cooldown, you can't use it again until after the end of your next turn. In practice, you can use it at most every other turn. Longer cooldowns are written as "once per short rest" or "once per long rest."
+- **Channeled.** A channeled spell requires Concentration. On each of your later turns, you can use your action to continue it and pay its Mana cost again. If you don't, the spell ends.
+- **Slow Cast.** You start casting the spell with your action and pay its Mana cost. It takes effect at the **start of your next turn**, as long as you still have Concentration on it and it hasn't been interrupted. Taking damage while slow-casting forces a Concentration save as usual. You can't cast another spell with an action while slow-casting.
 
 ## Talents
 
