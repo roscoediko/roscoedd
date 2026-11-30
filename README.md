@@ -13,7 +13,8 @@ The goal is to publish the finished guide on [The Homebrewery](https://homebrewe
 | 3 | [Races](chapters/03-races.md) | Draft: all 8 races |
 | 4 | Classes | |
 |   | ↳ [Warrior](chapters/04-classes/warrior.md) | Draft (template class) |
-|   | ↳ Paladin, Hunter, Rogue, Priest, Shaman, Mage, Warlock, Druid | Not started |
+|   | ↳ [Rogue](chapters/04-classes/rogue.md) | Draft |
+|   | ↳ Paladin, Hunter, Priest, Shaman, Mage, Warlock, Druid | Not started |
 | 5 | Backgrounds & Professions | Not started |
 | 6 | Equipment, Bags & Money | Not started |
 | 7 | Spells (by class) | Not started |

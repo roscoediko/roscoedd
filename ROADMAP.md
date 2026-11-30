@@ -4,7 +4,7 @@
 
 1. ✅ Core rules, all 8 races, Warrior (template class)
 2. ⬜ **Review pass**: playtest the Warrior and lock the class template
-3. ⬜ Rogue (Energy and Combo Points: the second resource system)
+3. ✅ Rogue (Energy and Combo Points: the second resource system)
 4. ⬜ Mage (Mana, spell Ranks, wands: sets the template for casters)
 5. ⬜ Priest, Warlock (pets: demons), Hunter (pets: beasts, ammunition)
 6. ⬜ Paladin (Alliance), Shaman (Horde: totems), Druid (forms with shifting resources)
