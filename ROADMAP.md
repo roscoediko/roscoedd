@@ -3,20 +3,21 @@
 ## Build Order
 
 1. ✅ Core rules, all 8 races, Warrior (template class)
-2. ⬜ **Review pass**: playtest the Warrior and lock the class template
+2. ⬜ **Review pass**: simulated playtests of every class (see Simulation Plan, to be written)
 3. ✅ Rogue (Energy and Combo Points: the second resource system)
 4. ✅ Mage (Mana, spell Ranks, wands: sets the template for casters)
-5. ✅ Priest · ✅ Companion rules · ✅ Warlock (demons) · ⬜ Hunter (beasts, ammunition)
-6. ⬜ Paladin (Alliance), Shaman (Horde: totems), Druid (forms with shifting resources)
+5. ✅ Priest · ✅ Companion rules · ✅ Warlock (demons) · ✅ Hunter (beasts, ammunition)
+6. ✅ Paladin (Alliance), Shaman (Horde: totems), Druid (forms with shifting resources)
 7. ⬜ Chapter 5: Backgrounds and Professions
 8. ⬜ Chapter 6: Equipment (firearms, wands, food and water, bags, item quality: grey/white/green/blue/purple)
 9. ⬜ Chapter 7: Spell index (each class chapter has its own full spell list)
 10. ⬜ Chapter 8: Reputation, factions, zones by level, mounts
-11. ⬜ Convert to Homebrewery format (`\page`, `{{note}}` and `{{monster}}` blocks, class tables), then publish
+11. ⬜ Structured class data (JSON/YAML) and prototype interactive character sheets
+12. ⬜ Convert to Homebrewery format (`\page`, `{{note}}` and `{{monster}}` blocks, class tables), then publish
 
 ## Open Design Questions
 
-These are the main decisions we made by default. Change any of them before more classes are built on top.
+These are the main decisions we made by default. All nine classes are now built on them, so changing one means revisiting the class chapters.
 
 1. **Talents instead of subclasses.** You get 1 point per level from 2nd level (19 total), in tiers that open at 0, 3, 6, 9 and 12 points. Is this too much bookkeeping for your group?
 2. **10-minute short rests** with "drink to refill Mana." This makes casters recover per fight, the way Classic did. GMs will need other pressure, such as patrols, time limits and food and water costs, to keep that from feeling free.

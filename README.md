@@ -17,7 +17,10 @@ The goal is to publish the finished guide on [The Homebrewery](https://homebrewe
 |   | ↳ [Mage](chapters/04-classes/mage.md) | Draft (caster template) |
 |   | ↳ [Priest](chapters/04-classes/priest.md) | Draft |
 |   | ↳ [Warlock](chapters/04-classes/warlock.md) | Draft |
-|   | ↳ Paladin, Hunter, Shaman, Druid | Not started |
+|   | ↳ [Hunter](chapters/04-classes/hunter.md) | Draft |
+|   | ↳ [Paladin](chapters/04-classes/paladin.md) | Draft |
+|   | ↳ [Shaman](chapters/04-classes/shaman.md) | Draft |
+|   | ↳ [Druid](chapters/04-classes/druid.md) | Draft |
 | 5 | Backgrounds & Professions | Not started |
 | 6 | Equipment, Bags & Money | Not started |
 | 7 | Spells (by class) | Not started |
