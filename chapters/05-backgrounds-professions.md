@@ -186,26 +186,76 @@ Materials are tracked in abstract **material units (MU)** of a **type** and a **
 
 ## Crafting
 
-### Crafting Procedure
+Crafting comes in two kinds:
 
-1. **Know the recipe.** You know every **basic recipe** of your rank and below. **Rare recipes** (marked ★) must be found as loot, bought from special vendors or earned through reputation.
-2. **Gather the materials** and pay the coin cost for vendor supplies.
-3. **Spend the time:**
-   - **Consumables** (a batch): 10 minutes, so one fits in a short rest.
-   - **Common or Uncommon gear:** 1 hour, so one project fits in a long rest.
-   - **Rare gear:** 8 hours (a downtime day).
-   - **Epic gear:** 3 downtime days.
-4. **Make the check.** Recipes of a lower tier than your rank succeed automatically. For recipes of your rank's tier, roll against the DC, or **take 10** if you aren't rushed or threatened. ★ recipes must always be rolled, at DC +2.
+| | **Routine Crafting** | **Masterwork Projects** |
+|---|---|---|
+| **What** | Consumables (including ★ consumables such as flasks), ammunition, bags, Common and Uncommon gear | ★ Rare and Epic gear, and ★ devices (Arcanite Dragonling, Field Repair Bot, Gnomish Cloaking Device) |
+| **How** | One check (or take 10) | Several sessions that build up **progress** |
+| **Time** | 10 minutes (consumable batch) or 1 hour (gear) | One session per long rest; three per downtime day |
+| **Feels like** | Brewing potions by the campfire | Forging the Lionheart Helm over a month of adventures |
+
+### Knowing Recipes
+
+- **Basic recipes.** You automatically know every basic recipe of your rank and below. Your trainer teaches them when you advance.
+- **★ Rare recipes are treasure.** You can't learn them from a trainer. They come from:
+
+| Source | Examples |
+|---|---|
+| **Dungeon and raid drops** | Pattern: Robe of the Archmage, Plans: Lionheart Helm, Schematic: Arcanite Dragonling |
+| **World drops** | Recipe: Elixir of the Mongoose, Formula: Enchant Weapon – Crusader (from Scarlet Crusade enemies) |
+| **Reputation vendors** (Chapter 8) | Thorium Brotherhood (Blacksmithing and Leatherworking), Argent Dawn, Cenarion Circle, Timbermaw Hold |
+| **Profession quests** | Your Artisan trainer's quest, or a specialization quest (Armorsmith, Gnomish Engineering, Dragonscale) |
+| **Limited-supply vendors** | Goblin merchants in Booty Bay and Gadgetzan who have one copy, when they have it |
+
+> **GM tip:** treat a ★ recipe like a magic item when handing out treasure. A recipe drop should feel as exciting as finding a blue.
+
+### Routine Crafting
+
+1. **Gather the materials** and pay the coin cost for vendor supplies.
+2. **Spend the time:** 10 minutes for a consumable batch (it fits in a short rest), or 1 hour for a gear item (one fits in a long rest).
+3. **Make the check.** Recipes of a lower tier than your rank succeed automatically. For recipes of your rank's tier, roll against the DC, or **take 10** if you aren't rushed or threatened. ★ consumables must always be rolled, at DC +2.
    - **Success:** you make the item.
    - **Failure by 4 or less:** the time is lost, but you keep the materials.
    - **Failure by 5 or more:** the time is lost, and half the materials are ruined.
    - **Natural 20 on a consumable batch:** you make twice as many. This is Classic's "lucky proc."
 
+### Masterwork Projects
+
+Rare and Epic crafts are projects. You build up **progress** over several sessions until the item is done.
+
+1. **Start the project.** You need the ★ recipe, the right rank and a suitable workplace (an anvil and forge for Blacksmithing; a moonwell for Mooncloth). **Commit all the materials up front.** Write the project on your character sheet with a progress tracker.
+2. **Work a session.** One session per long rest (an hour of focused work), or **three sessions** per downtime day. At the end of each session, make a profession check at the recipe's DC (its tier DC + 2).
+
+| Session result | Progress |
+|---|---|
+| Natural 1, or failure by 5 or more | **Setback:** lose 1 progress (minimum 0) |
+| Failure by 4 or less | No progress |
+| Success | +1 progress |
+| Success by 5 or more | +2 progress |
+| Natural 20 | +3 progress |
+
+3. **Finish.** When progress reaches the item's **progress cost**, the item is done.
+
+| Project | Progress cost | Typical time |
+|---|---|---|
+| ★ Rare gear or device | **5** | A week or two of adventuring with long rests, or 2–3 downtime days |
+| ★ Epic gear or device | **15** | Weeks of game time; a goal for a whole story arc |
+
+**Helping.** An ally who has the same profession (or who is proficient with the tool) can help with a session, giving you advantage on the check. Only one helper per session.
+
+**Abandoning a project.** If you give up, you get half the committed materials back. Rare materials (Arcanite, raid drops) are lost.
+
+**Milestones (optional).** When an Epic project reaches half its progress cost, the GM can add a story requirement to finish it. For example: quench the blade in the lava of Molten Core, ask a master Swordsmith for the final technique, or bathe the cloth in the Moonglade's moonwell under a full moon. This turns crafting into adventure hooks.
+
+**Practice marks.** Finishing a Masterwork Project always earns a practice mark, even if you've already earned one that day.
+
 ### Crafting Balance
 
 These rules keep crafting rewarding without letting it replace adventuring:
 
-- **Crafted gear doesn't beat loot.** Basic recipes make **Common or Uncommon** items with a **fixed suffix**. Only ★ recipes make Rare items, and Epic items need **raid materials**. Gear caps (Chapter 6) apply to crafted items too.
+- **Crafted gear doesn't beat loot.** Basic recipes make **Common or Uncommon** items with a **fixed suffix**. Only ★ recipes make Rare items, they take a Masterwork Project, and Epic items also need **raid materials**. Gear caps (Chapter 6) apply to crafted items too.
+- **Time is a cost.** A Rare item takes several long rests of work, and an Epic item takes weeks. Crafters get their best gear through effort, not instantly.
 - **Materials cost about half the market price.** Crafting saves money, but materials are still a real cost.
 - **Selling is limited.** Vendors buy at a quarter of the price. The **auction house** (in each capital and the goblin towns) sells at three-quarters of the price after 1d4 days, minus a 5% deposit. The GM can cap sales at **1d4 of the same item per week** so no one floods the market.
 - **Every profession is worth taking.** Each one has a small **perk** at Journeyman and at Artisan. Gathering professions are the best source of steady income. Crafting professions are the best source of steady power.

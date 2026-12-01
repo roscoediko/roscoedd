@@ -21,7 +21,7 @@ The goal is to publish the finished guide on [The Homebrewery](https://homebrewe
 |   | ↳ [Paladin](chapters/04-classes/paladin.md) | Draft |
 |   | ↳ [Shaman](chapters/04-classes/shaman.md) | Draft |
 |   | ↳ [Druid](chapters/04-classes/druid.md) | Draft |
-| 5 | [Backgrounds & Professions](chapters/05-backgrounds-professions.md) | Draft (crafting system pending decision) |
+| 5 | [Backgrounds & Professions](chapters/05-backgrounds-professions.md) | Draft |
 | 6 | [Equipment, Bags & Money](chapters/06-equipment.md) | Draft |
 | 7 | Spells (by class) | Not started |
 | 8 | Reputation, Factions & the World | Not started |
