@@ -128,6 +128,20 @@ Rage builds through fighting: hitting enemies and taking hits. It is spent on te
 
 Energy refills at the start of each of your turns and is spent on abilities. Combo Points build on a single target and are spent on finishing moves. Full rules are in the Rogue chapter.
 
+## Companions (Pets)
+
+Hunters tame beasts and warlocks bind demons. These rules apply to both. Each class chapter gives the companions' stat blocks.
+
+- **One at a time.** You can have only one companion active at a time.
+- **Turn order.** Your companion shares your initiative and takes its turn immediately after yours.
+- **Basic commands are free.** On your turn, without using an action, you can tell your companion where to move and what to do. It can **Attack** (one attack), **Dash**, **Disengage**, **Dodge** or **Help**. With no command, it takes the Dodge action and stays near you.
+- **Special abilities** (such as Taunts, Spell Lock or Seduction) list their cost. Most use **your bonus action** to command, or the companion's own reaction.
+- **Stances.** Classic's pet stances are a standing order: *Aggressive* (attack the nearest hostile creature), *Defensive* (attack whatever attacks you or it), *Passive* (do nothing unless commanded). If you're Incapacitated, your companion follows its stance.
+- **Scaling.** A companion's statistics are based on **your level** and **your proficiency bonus (PB)**. Recalculate them when you level up. A companion uses your PB for its attack rolls, saving throws and skills.
+- **DCs.** Saving throws against a companion's special abilities use **your** spell save DC (warlock) or technique DC (hunter).
+- **Rest.** A companion regains half its hit points on a short rest and all of them on a long rest. Healing spells work on it normally, except that a demon can't be healed by Holy spells.
+- **Death.** A companion reduced to 0 hit points dies (a beast) or is banished back to the Twisting Nether (a demon). Your class chapter explains how to bring it back.
+
 ## Spells
 
 - **No spell slots.** Spells cost Mana.
