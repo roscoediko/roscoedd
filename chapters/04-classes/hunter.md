@@ -28,17 +28,17 @@ Hunters fight at range with **bow, crossbow or gun**, side by side with a tamed 
 | 2nd | +2 | Talents, Aspects | 7 | 1 |
 | 3rd | +2 | Beast Companion | 8 | 2 |
 | 4th | +2 | Ability Score Improvement | 9 | 3 |
-| 5th | +3 | Extra Attack | 10 | 4 |
+| 5th | +3 | Extra Attack, Rank II Techniques | 10 | 4 |
 | 6th | +3 | — | 11 | 5 |
 | 7th | +3 | Traps | 12 | 6 |
 | 8th | +3 | Ability Score Improvement | 13 | 7 |
-| 9th | +4 | Rank II Techniques | 14 | 8 |
+| 9th | +4 | — | 14 | 8 |
 | 10th | +4 | — | 15 | 9 |
-| 11th | +4 | Efficient Shots | 16 | 10 |
+| 11th | +4 | Efficient Shots, Rank III Techniques | 16 | 10 |
 | 12th | +4 | Ability Score Improvement | 17 | 11 |
 | 13th | +5 | — | 18 | 12 |
 | 14th | +5 | Dual Aspects | 19 | 13 |
-| 15th | +5 | Rank III Techniques | 20 | 14 |
+| 15th | +5 | — | 20 | 14 |
 | 16th | +5 | Ability Score Improvement | 21 | 15 |
 | 17th | +6 | Deadly Aim | 22 | 16 |
 | 18th | +6 | Pack Leader | 23 | 17 |
@@ -206,7 +206,7 @@ Only one Aspect can be active at a time (two from 14th level). Each costs 1 Mana
 | Aspect | Level | Effect |
 |---|---|---|
 | **Monkey** | 2nd | +1 to AC against melee attacks. |
-| **Hawk** | 4th | +1 damage with ranged weapon hits (+2 at 9th level, +3 at 15th). |
+| **Hawk** | 4th | +1 damage with ranged weapon hits (+2 at 5th level, +3 at 11th). |
 | **Cheetah** | 7th | Your speed increases by 20 feet. If you are hit by an attack, the Aspect ends and your speed is halved until the end of your next turn. |
 | **Beast** | 10th | Beasts have disadvantage on checks to find or track you, and your pet's attacks deal +1 damage. |
 | **Pack** | 14th | You and each ally within 30 feet have speed +10 feet. When an affected creature is hit by an attack, the Aspect stops affecting it until the start of your next turn. |

@@ -28,17 +28,17 @@ Priests are the party's healers, and their Mana pool is the real health bar of e
 | 2nd | +2 | Talents | 12 | 1 |
 | 3rd | +2 | — | 14 | 2 |
 | 4th | +2 | Ability Score Improvement, Racial Prayers | 16 | 3 |
-| 5th | +3 | Empowered Spells | 18 | 4 |
+| 5th | +3 | Empowered Spells, Rank II Spells | 18 | 4 |
 | 6th | +3 | — | 20 | 5 |
 | 7th | +3 | Shepherd of the Fallen | 22 | 6 |
 | 8th | +3 | Ability Score Improvement | 24 | 7 |
-| 9th | +4 | Rank II Spells | 26 | 8 |
+| 9th | +4 | — | 26 | 8 |
 | 10th | +4 | — | 28 | 9 |
-| 11th | +4 | Efficient Casting | 30 | 10 |
+| 11th | +4 | Efficient Casting, Rank III Spells | 30 | 10 |
 | 12th | +4 | Ability Score Improvement | 32 | 11 |
 | 13th | +5 | — | 34 | 12 |
 | 14th | +5 | Serene Mind | 36 | 13 |
-| 15th | +5 | Rank III Spells | 38 | 14 |
+| 15th | +5 | — | 38 | 14 |
 | 16th | +5 | Ability Score Improvement | 40 | 15 |
 | 17th | +6 | Unshakable Faith | 42 | 16 |
 | 18th | +6 | Signature Spells | 44 | 17 |

@@ -126,6 +126,7 @@ Classic raids used 20 or 40 players. At the table, **your party is the raid's st
 
 - **Phases** at Bloodied and at a quarter of its hit points, with new abilities.
 - **Mechanics the party must answer:** stand apart (chain damage), move out of the fire, interrupt the big spell (Slow Casts), switch to the adds, use a resistance aura or protection potions.
+- **Casts that can't all be stopped.** Simulations show that from 4th level a party interrupts almost every boss Slow Cast. Give each boss at least one **Unstoppable** Slow Cast (it can't be interrupted, so the party must survive it or get out of the way), and alternate it with casts that can be interrupted.
 - **An enrage timer:** after a set number of rounds (for example 10), the boss gains extra attacks or ends the fight. This makes damage output matter.
 - **Attunement:** some raids need a quest first (the Molten Core water, Onyxia's amulet, the Blackwing Lair brand).
 

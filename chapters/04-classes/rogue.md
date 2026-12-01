@@ -91,7 +91,7 @@ You learn rogue techniques as shown in the **Rogue Techniques** table, buying th
 
 Unless a technique says otherwise, its saving throw DC is **8 + your Agility modifier + your proficiency bonus**.
 
-> **Two weapons and finishers.** Finishers and off-hand attacks both use your bonus action. Slice and Dice and the Nick weapon mastery let you do both in one turn.
+> **Two weapons and finishers.** Finishers and off-hand attacks both use your bonus action. The Nick weapon mastery (daggers) makes the off-hand attack part of your Attack action, so you can do both in one turn.
 
 ### 2nd Level: Talents
 
@@ -197,7 +197,7 @@ Format: **Name** *(Type · Energy cost)*.
 
 **Rupture** *(Finisher · 2 Energy).* The target bleeds for **1d4 per Combo Point** slashing damage at the start of each of its turns, for the next 2 rounds. Creatures without blood are immune. *Rank II: d6s. Rank III: d8s.*
 
-**Slice and Dice** *(Finisher · 2 Energy).* You fight in a blur for 2 rounds per Combo Point spent. While it lasts, you can make the off-hand attack from two-weapon fighting without using your bonus action, which leaves it free for finishers. If you aren't wielding two weapons, your weapon hits instead deal +1d4 damage once per turn.
+**Slice and Dice** *(Finisher · 2 Energy).* You fight in a blur for 2 rounds per Combo Point spent. While it lasts, each of your weapon hits deals an extra **1d4** damage. *Rank II: 1d6. Rank III: 1d8.*
 
 ### Other Techniques
 

@@ -191,14 +191,14 @@ These tables are **generated from the class chapters** by `tools/build_index.py`
 | 1 | Charge | Part of your move · 0 Rage · Battle | If you move at least 20 feet in a straight line toward a hostile creature and end within 5 feet of it, you gain 2 Rage, and its speed is 0 until the… |
 | 1 | Heroic Strike | Rider · 1 Rage · Any | Only with a melee weapon. The hit deals an extra 1d8 damage of the weapon's type. |
 | 1 | Rend | Rider · 1 Rage · Battle, Defensive | Only with a slashing or piercing weapon. The target bleeds: at the start of each of its turns for the next 3 rounds, it takes 1d4 slashing damage. |
+| 1 | Taunt | Bonus Action · 0 Rage · Battle, Defensive | One creature you can see within 30 feet of you must succeed on a Spirit saving throw or be Taunted by you until the end of your next turn. |
 | 2 | Hamstring | Rider · 1 Rage · Battle, Berserker | The target's speed is halved until the end of your next turn. |
 | 2 | Thunder Clap | Strike · 2 Rage · Battle | Instead of making one attack, you strike the ground. Each creature of your choice within 5 feet of you must make a Stamina saving throw. |
 | 3 | Bloodrage | Bonus Action · 0 Rage · Any | You lose hit points equal to your warrior level and gain 3 Rage. You can use this before combat. |
-| 3 | Sunder Armor | Rider · 1 Rage · Any | The target's AC is reduced by 1 for 1 minute. Repeated Sunders stack, up to a maximum of −3. |
+| 3 | Sunder Armor | Rider · 1 Rage · Any | The target's AC is reduced by 1 for 1 minute. Repeated Sunders stack, up to a maximum of −2. |
 | 4 | Defensive Stance | Stance | You gain +1 to AC. The limit on gaining Rage from being damaged becomes twice per creature's turn instead of once. |
 | 4 | Overpower | Rider · 1 Rage · Battle | After you miss a creature with a weapon attack, your next attack against that creature before the end of your next turn has advantage. |
 | 4 | Shield Bash | Reaction · 2 Rage · Battle, Defensive; requires a shield | When a creature within 5 feet of you casts a spell, bash it with your shield. |
-| 4 | Taunt | Bonus Action · 0 Rage · Defensive | One creature you can see within 30 feet of you must succeed on a Spirit saving throw or be Taunted by you until the end of your next turn. |
 | 5 | Demoralizing Shout | Bonus Action · 1 Rage · Any | Each creature of your choice within 15 feet of you that can hear you must make a Spirit saving throw. |
 | 5 | Revenge | Reaction · 1 Rage · Defensive | When a creature misses you with a melee attack, make one melee weapon attack against it. |
 | 6 | Disarm | Strike · 1 Rage · Defensive | Make a weapon attack. On a hit, the target must succeed on a Strength saving throw or drop one weapon or object it is holding (your choice). |
@@ -230,7 +230,7 @@ These tables are **generated from the class chapters** by `tools/build_index.py`
 | 3 | Evasion | Bonus Action · 0 Energy | Until the start of your next turn, attack rolls against you have disadvantage. |
 | 4 | Kick | Reaction · 2 Energy | When a creature within your reach casts a spell, make a melee weapon attack against it. |
 | 4 | Sap | Opener · Action · 6 Energy | Choose a Humanoid or Beast within 5 feet of you that isn't in combat and hasn't noticed you. |
-| 4 | Slice and Dice | Finisher · 2 Energy | You fight in a blur for 2 rounds per Combo Point spent. While it lasts, you can make the off-hand attack from two-weapon fighting without using your… |
+| 4 | Slice and Dice | Finisher · 2 Energy | You fight in a blur for 2 rounds per Combo Point spent. While it lasts, each of your weapon hits deals an extra 1d4 damage. |
 | 4 | Sprint | Bonus Action · 0 Energy | Your speed is doubled for 3 rounds, and the Stealth speed penalty doesn't apply. |
 | 5 | Expose Armor | Finisher · 2 Energy | The target's AC is reduced by 1 for every 2 Combo Points spent (minimum 1) for 1 minute. |
 | 5 | Garrote | Opener · 5 Energy | Make a melee weapon attack. On a hit, the target bleeds: it takes 1d6 slashing damage at the start of each of its turns for 3 rounds, and it can't… |
@@ -253,7 +253,7 @@ These tables are **generated from the class chapters** by `tools/build_index.py`
 | 2 | Hunter's Mark | Bonus Action · 1 Mana | You mark a creature you can see within 120 feet for 1 minute. It can't become hidden from you, and your ranged weapon hits against it deal an extra… |
 | 2 | Serpent Sting | Sting · 2 / 3 / 4 Mana | The target takes 1d6 Nature damage at the start of each of its turns for 4 rounds. |
 | 3 | Concussive Shot | Shot · 2 Mana | Make a ranged weapon attack. On a hit, the target's speed is halved until the end of its next turn. |
-| 4 | Aspect of the Hawk | Aspect · Bonus Action · 1 Mana | +1 damage with ranged weapon hits (+2 at 9th level, +3 at 15th). |
+| 4 | Aspect of the Hawk | Aspect · Bonus Action · 1 Mana | +1 damage with ranged weapon hits (+2 at 5th level, +3 at 11th). |
 | 4 | Distracting Shot | Shot · 2 Mana | Make a ranged weapon attack. On a hit, the target is Taunted by you until the end of your next turn (no save). |
 | 4 | Wing Clip | Strike · 1 Mana | Make a melee weapon attack. On a hit, the target's speed is halved until the end of its next turn. |
 | 5 | Eagle Eye | Action · 2 Mana · Concentration, up to 1 minute | You see a point up to 1 mile away as if you were standing there. |

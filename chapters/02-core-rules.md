@@ -146,7 +146,10 @@ Hunters tame beasts and warlocks bind demons. These rules apply to both. Each cl
 
 - **No spell slots.** Spells cost Mana.
 - **No cantrips.** Wands fill that role. Any character with a Mana pool is proficient with wands. Using a wand ("Shoot") is an action: make a ranged spell attack within the wand's range, dealing the wand's damage (Chapter 6). It costs no Mana.
-- **Ranks.** Most spells (and most warrior and rogue techniques) have three Ranks. **Your level sets your highest rank:** Rank I at levels 1–8, Rank II at 9–14, Rank III at 15–20. A spell learned at 10th level starts at Rank II.
+- **Ranks.** Most spells and techniques have three Ranks, and **your level sets your highest rank**:
+  - **Spells and other abilities that cost Mana:** Rank I at levels 1–4, Rank II at 5–10, Rank III at 11–20. (Casters don't get Extra Attack, so their spells grow earlier instead.)
+  - **Techniques that cost Rage or Energy:** Rank I at levels 1–8, Rank II at 9–14, Rank III at 15–20.
+  - An ability learned after a breakpoint starts at your current rank. For example, a spell learned at 6th level starts at Rank II.
 - **Downranking.** You can cast any lower rank of a spell you know for that rank's lower Mana cost. Classic healers did this to save mana, and it works here too.
 - **Spell format.** Each spell lists: *School · Casting Time · Range · Mana cost (Rank I / II / III)*, then its effect. "Spell attack" means a ranged or melee spell attack roll. Otherwise the spell calls for a saving throw.
 - **Spell save DC** = 8 + your proficiency bonus + your casting ability modifier. **Spell attack bonus** = your proficiency bonus + your casting ability modifier.

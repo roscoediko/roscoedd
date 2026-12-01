@@ -30,17 +30,17 @@ Shamans are spiritual guides for the Horde and a true hybrid class. They can hea
 | 2nd | +2 | Talents, Shocks | 12 | 1 |
 | 3rd | +2 | — | 14 | 2 |
 | 4th | +2 | Ability Score Improvement | 16 | 3 |
-| 5th | +3 | Totem Call (2) | 18 | 4 |
+| 5th | +3 | Totem Call (2), Rank II Spells | 18 | 4 |
 | 6th | +3 | Extra Attack | 20 | 5 |
 | 7th | +3 | Ghost Wolf | 22 | 6 |
 | 8th | +3 | Ability Score Improvement | 24 | 7 |
-| 9th | +4 | Rank II Spells | 26 | 8 |
+| 9th | +4 | — | 26 | 8 |
 | 10th | +4 | Reincarnation | 28 | 9 |
-| 11th | +4 | Efficient Casting | 30 | 10 |
+| 11th | +4 | Efficient Casting, Rank III Spells | 30 | 10 |
 | 12th | +4 | Ability Score Improvement | 32 | 11 |
 | 13th | +5 | Totem Call (3) | 34 | 12 |
 | 14th | +5 | — | 36 | 13 |
-| 15th | +5 | Rank III Spells | 38 | 14 |
+| 15th | +5 | — | 38 | 14 |
 | 16th | +5 | Ability Score Improvement | 40 | 15 |
 | 17th | +6 | Totem Call (4) | 42 | 16 |
 | 18th | +6 | Signature Spells | 44 | 17 |
@@ -307,7 +307,7 @@ For 10 minutes, the target can breathe underwater, or walk on liquid surfaces.
 - **Purification (2 ranks).** Your healing spells restore +2 hit points per rank on one roll.
 
 **Tier 5 (12 points)**
-- **Mana Tide Totem (1 rank).** *Water totem · Bonus Action · Mana 2.* For 3 rounds, at the start of each of your turns, you and each ally within 30 feet of the totem regain **2d6** Mana (**3d6** at 15th level). Once you use this talent, you can't use it again until you finish a short or long rest.
+- **Mana Tide Totem (1 rank).** *Water totem · Bonus Action · Mana 2.* For 3 rounds, at the start of each of your turns, you and each ally within 30 feet of the totem regain **2d6** Mana (**3d6** at 11th level). Once you use this talent, you can't use it again until you finish a short or long rest.
 
 ---
 

@@ -30,17 +30,17 @@ Paladins are holy warriors. They fight in heavy armor and fuel their strikes wit
 | 2nd | +2 | Talents, Blessings | 8 | 1 |
 | 3rd | +2 | — | 9 | 2 |
 | 4th | +2 | Ability Score Improvement, Lay on Hands | 10 | 3 |
-| 5th | +3 | Extra Attack | 11 | 4 |
+| 5th | +3 | Extra Attack, Rank II Spells | 11 | 4 |
 | 6th | +3 | — | 12 | 5 |
 | 7th | +3 | — | 13 | 6 |
 | 8th | +3 | Ability Score Improvement | 14 | 7 |
-| 9th | +4 | Rank II Spells | 15 | 8 |
+| 9th | +4 | — | 15 | 8 |
 | 10th | +4 | — | 16 | 9 |
-| 11th | +4 | Efficient Casting | 17 | 10 |
+| 11th | +4 | Efficient Casting, Rank III Spells | 17 | 10 |
 | 12th | +4 | Ability Score Improvement, Divine Shield | 18 | 11 |
 | 13th | +5 | — | 19 | 12 |
 | 14th | +5 | Summon Warhorse | 20 | 13 |
-| 15th | +5 | Rank III Spells | 21 | 14 |
+| 15th | +5 | — | 21 | 14 |
 | 16th | +5 | Ability Score Improvement | 22 | 15 |
 | 17th | +6 | Aura Mastery | 23 | 16 |
 | 18th | +6 | Greater Blessings | 24 | 17 |

@@ -30,17 +30,17 @@ Druids are the most flexible class in the game. In caster form they heal and cas
 | 2nd | +2 | Talents | 12 | 1 |
 | 3rd | +2 | — | 14 | 2 |
 | 4th | +2 | Ability Score Improvement, Bear Form | 16 | 3 |
-| 5th | +3 | — | 18 | 4 |
+| 5th | +3 | Rank II Spells | 18 | 4 |
 | 6th | +3 | Extra Attack, Aquatic Form | 20 | 5 |
 | 7th | +3 | Cat Form | 22 | 6 |
 | 8th | +3 | Ability Score Improvement | 24 | 7 |
-| 9th | +4 | Rank II Spells and Techniques | 26 | 8 |
+| 9th | +4 | Rank II Techniques (Bear, Cat) | 26 | 8 |
 | 10th | +4 | Travel Form | 28 | 9 |
-| 11th | +4 | Efficient Casting | 30 | 10 |
+| 11th | +4 | Efficient Casting, Rank III Spells | 30 | 10 |
 | 12th | +4 | Ability Score Improvement | 32 | 11 |
 | 13th | +5 | — | 34 | 12 |
 | 14th | +5 | Dire Bear Form | 36 | 13 |
-| 15th | +5 | Rank III Spells and Techniques | 38 | 14 |
+| 15th | +5 | Rank III Techniques (Bear, Cat) | 38 | 14 |
 | 16th | +5 | Ability Score Improvement | 40 | 15 |
 | 17th | +6 | — | 42 | 16 |
 | 18th | +6 | Signature Spells | 44 | 17 |

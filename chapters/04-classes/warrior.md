@@ -128,10 +128,10 @@ Ranked techniques get stronger at 9th level (Rank II) and 15th level (Rank III),
 
 | Level | Techniques Learned |
 |---|---|
-| 1st | Battle Shout, Charge, Heroic Strike, Rend |
+| 1st | Battle Shout, Charge, Heroic Strike, Rend, Taunt |
 | 2nd | Hamstring, Thunder Clap |
 | 3rd | Bloodrage, Sunder Armor |
-| 4th | Overpower, Shield Bash, Taunt *(and Defensive Stance)* |
+| 4th | Overpower, Shield Bash *(and Defensive Stance)* |
 | 5th | Demoralizing Shout, Revenge |
 | 6th | Disarm, Mocking Blow, Shield Block |
 | 7th | Cleave, Retaliation |
@@ -193,9 +193,9 @@ Format: **Name** *(Type · Rage cost · Stances)*. "Any" means every stance.
 
 **Slam** *(Strike · 1 Rage · Any).* Only if you haven't moved this turn. Your speed becomes 0 for the rest of the turn. Make a melee weapon attack that deals an extra **2d6** damage on a hit. *Rank III: 3d6.*
 
-**Sunder Armor** *(Rider · 1 Rage · Any).* The target's AC is reduced by 1 for 1 minute. Repeated Sunders stack, up to a maximum of −3.
+**Sunder Armor** *(Rider · 1 Rage · Any).* The target's AC is reduced by 1 for 1 minute. Repeated Sunders stack, up to a maximum of −2.
 
-**Taunt** *(Bonus Action · 0 Rage · Defensive).* One creature you can see within 30 feet of you must succeed on a Spirit saving throw or be Taunted by you until the end of your next turn.
+**Taunt** *(Bonus Action · 0 Rage · Battle, Defensive).* One creature you can see within 30 feet of you must succeed on a Spirit saving throw or be Taunted by you until the end of your next turn.
 
 **Thunder Clap** *(Strike · 2 Rage · Battle).* Instead of making one attack, you strike the ground. Each creature of your choice within 5 feet of you must make a Stamina saving throw. On a failure, a creature takes **1d8** bludgeoning damage, and its speed is halved until the end of your next turn. On a success, it takes half damage only. *Rank II: 2d8. Rank III: 3d8.*
 
@@ -288,7 +288,7 @@ You spend talent points one at a time (see **Talents** in Chapter 2). A tier ope
 - **Defiance (2 ranks).** Rank 1: The saving throw DC of your Taunts increases by 2. Rank 2: Taunt's range becomes 60 feet, and it can target two creatures.
 
 **Tier 4 (9 points)**
-- **Improved Sunder Armor (2 ranks).** Rank 1: Once per turn, Sunder Armor costs 0 Rage. Rank 2: Sunder Armor can stack to −4.
+- **Improved Sunder Armor (2 ranks).** Rank 1: Once per turn, Sunder Armor costs 0 Rage. Rank 2: Sunder Armor can stack to −3.
 - **Improved Shield Wall (1 rank).** Shield Wall is no longer a Desperate Measure. Instead, you can use it once per short or long rest, and using it doesn't prevent you from using your other Desperate Measures.
 - **Concussion Blow (1 rank).** *Strike, 2 Rage, any stance.* Make a melee weapon attack. On a hit, the target must succeed on a Stamina saving throw or be Stunned until the end of your next turn. Once you use this talent, you can't use it again until you finish a short or long rest.
 - **One-Handed Weapon Specialization (2 ranks).** +1 damage per rank with one-handed melee weapons.
