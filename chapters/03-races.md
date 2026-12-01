@@ -23,7 +23,7 @@ In Classic, not every race could play every class. Paladins were Alliance-only, 
 
 ## Racial Priest Spells
 
-Priests in Classic learned a spell unique to their race. Those spells appear in the Priest chapter: Desperate Prayer and Feedback (Human), Fear Ward (Dwarf), Starshards and Elune's Grace (Night Elf), Touch of Weakness and Devouring Plague (Undead), Hex of Weakness and Shadowguard (Troll).
+Priests in Classic learned a spell unique to their race. Those spells appear in the Priest chapter: Desperate Prayer and Feedback (Human), Desperate Prayer and Fear Ward (Dwarf), Starshards and Elune's Grace (Night Elf), Touch of Weakness and Devouring Plague (Undead), Hex of Weakness and Shadowguard (Troll).
 
 ---
 
