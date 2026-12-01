@@ -10,7 +10,7 @@
 6. ✅ Paladin (Alliance), Shaman (Horde: totems), Druid (forms with shifting resources)
 7. ✅ Chapter 5: Backgrounds and Professions (crafting: ranks + practice marks, one-check consumables, size-based gear progress (1/2/3, Rare 5, Epic 15), recipes as loot)
 8. ✅ Chapter 6: Equipment (firearms, wands, food and water, bags, item quality: grey/white/green/blue/purple)
-9. ⬜ Chapter 7: Spell index (each class chapter has its own full spell list)
+9. ✅ Chapter 7: Ability index (keywords, abilities by role, generated per-class tables)
 10. ⬜ Chapter 8: Reputation, factions, zones by level, mounts
 11. ⬜ Structured class data (JSON/YAML) and prototype interactive character sheets
 12. ⬜ Convert to Homebrewery format (`\page`, `{{note}}` and `{{monster}}` blocks, class tables), then publish
