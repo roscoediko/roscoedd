@@ -186,14 +186,13 @@ Materials are tracked in abstract **material units (MU)** of a **type** and a **
 
 ## Crafting
 
-Crafting comes in two kinds:
+Crafting comes in two kinds. **Consumables** take a single check. **Gear** is built up as **progress** over one or more sessions. Bigger and better items take longer.
 
-| | **Routine Crafting** | **Masterwork Projects** |
+| | **Consumables** | **Gear** |
 |---|---|---|
-| **What** | Consumables (including ★ consumables such as flasks), ammunition, bags, Common and Uncommon gear | ★ Rare and Epic gear, and ★ devices (Arcanite Dragonling, Field Repair Bot, Gnomish Cloaking Device) |
-| **How** | One check (or take 10) | Several sessions that build up **progress** |
-| **Time** | 10 minutes (consumable batch) or 1 hour (gear) | One session per long rest; three per downtime day |
-| **Feels like** | Brewing potions by the campfire | Forging the Lionheart Helm over a month of adventures |
+| **What** | Potions, elixirs, flasks, food, bandages, ammunition, stones and oils, bombs, bags, armor kits, scopes | Armor pieces, weapons, shields, cloaks, rings, devices |
+| **How** | One check (or take 10) | Sessions that build up progress |
+| **Time** | 10 minutes per batch (fits in a short rest) | One session per long rest; three per downtime day |
 
 ### Knowing Recipes
 
@@ -210,67 +209,88 @@ Crafting comes in two kinds:
 
 > **GM tip:** treat a ★ recipe like a magic item when handing out treasure. A recipe drop should feel as exciting as finding a blue.
 
-### Routine Crafting
+### Crafting Consumables
 
 1. **Gather the materials** and pay the coin cost for vendor supplies.
-2. **Spend the time:** 10 minutes for a consumable batch (it fits in a short rest), or 1 hour for a gear item (one fits in a long rest).
+2. **Spend 10 minutes** on the batch. One batch fits in a short rest.
 3. **Make the check.** Recipes of a lower tier than your rank succeed automatically. For recipes of your rank's tier, roll against the DC, or **take 10** if you aren't rushed or threatened. ★ consumables must always be rolled, at DC +2.
-   - **Success:** you make the item.
+   - **Success:** you make the batch.
    - **Failure by 4 or less:** the time is lost, but you keep the materials.
    - **Failure by 5 or more:** the time is lost, and half the materials are ruined.
-   - **Natural 20 on a consumable batch:** you make twice as many. This is Classic's "lucky proc."
+   - **Natural 20:** you make twice as many. This is Classic's "lucky proc."
 
-### Masterwork Projects
+### Crafting Gear
 
-Rare and Epic crafts are projects. You build up **progress** over several sessions until the item is done.
+**1. Find the item's progress cost.** It depends on the item's size, or on its rarity for ★ recipes.
 
-1. **Start the project.** You need the ★ recipe, the right rank and a suitable workplace (an anvil and forge for Blacksmithing; a moonwell for Mooncloth). **Commit all the materials up front.** Write the project on your character sheet with a progress tracker.
-2. **Work a session.** One session per long rest (an hour of focused work), or **three sessions** per downtime day. At the end of each session, make a profession check at the recipe's DC (its tier DC + 2).
+| Size | Progress cost | Examples |
+|---|---|---|
+| **Small** | 1 | Bracers, gloves, belt, boots, ring, small device |
+| **Medium** | 2 | Helm, shoulders, legs, cloak, shield, one-handed weapon |
+| **Large** | 3 | Chest armor, two-handed weapon, bow, crossbow, gun, staff |
+| **★ Rare** (any size) | 5 | Any rare recipe |
+| **★ Epic** (any size) | 15 | Any epic recipe |
+
+**2. Start the project.** You need the recipe, the right rank and a suitable workplace (an anvil and forge for Blacksmithing, a moonwell for Mooncloth, a workbench or campsite for most others). **Commit all the materials up front** (see Materials by Size). Note the project on your character sheet with a progress tracker.
+
+**3. Work sessions.** You can work one session per long rest (an hour of focused work), or **three sessions** per downtime day. At the end of each session, make a profession check against the recipe's tier DC (+2 for ★ recipes):
 
 | Session result | Progress |
 |---|---|
 | Natural 1, or failure by 5 or more | **Setback:** lose 1 progress (minimum 0) |
-| Failure by 4 or less | No progress |
-| Success | +1 progress |
-| Success by 5 or more | +2 progress |
-| Natural 20 | +3 progress |
+| Failure by 4 or less | +0 |
+| Success | +1 |
+| Success by 5 or more | +2 |
+| Natural 20 | +3 |
 
-3. **Finish.** When progress reaches the item's **progress cost**, the item is done.
+- **Take 10.** For basic recipes at your rank, when you aren't rushed or threatened, you can take 10 instead of rolling. That usually gives a steady +1 per session with no risk. **★ recipes must always be rolled.**
+- **Lower-tier recipes.** For a recipe of a lower tier than your rank, each session automatically gives **+2 progress**. Old recipes are easy for you.
+- **Helping.** One ally with the same profession (or proficiency with the tool) can help with a session, giving you advantage on the check.
+- **Pausing.** You can stop a project at any time. Progress stays on your sheet.
 
-| Project | Progress cost | Typical time |
-|---|---|---|
-| ★ Rare gear or device | **5** | A week or two of adventuring with long rests, or 2–3 downtime days |
-| ★ Epic gear or device | **15** | Weeks of game time; a goal for a whole story arc |
-
-**Helping.** An ally who has the same profession (or who is proficient with the tool) can help with a session, giving you advantage on the check. Only one helper per session.
+**4. Finish.** When progress reaches the item's progress cost, the item is done.
 
 **Abandoning a project.** If you give up, you get half the committed materials back. Rare materials (Arcanite, raid drops) are lost.
 
 **Milestones (optional).** When an Epic project reaches half its progress cost, the GM can add a story requirement to finish it. For example: quench the blade in the lava of Molten Core, ask a master Swordsmith for the final technique, or bathe the cloth in the Moonglade's moonwell under a full moon. This turns crafting into adventure hooks.
 
-**Practice marks.** Finishing a Masterwork Project always earns a practice mark, even if you've already earned one that day.
+**Practice marks.** Finishing a gear project of your rank's tier always earns a practice mark, even if you've already earned one that day.
+
+### Examples
+
+- **Leather bracers.** A 6th-level rogue leatherworker at Journeyman (+6) takes 10 against DC 13. The result is 16, so +1 progress. Bracers are small (1), so they're **done in one long rest**.
+- **A greatsword.** A 10th-level warrior blacksmith at Expert (+8) takes 10 against DC 16. The result is 18, so +1 per session. The greatsword is large (3), so it takes **3 long rests** or one downtime day. Rolling instead gives +2 on a 13 or higher (40%), but a setback on a 2 or lower (10%).
+- **Lionheart Helm (★ Epic).** A 15th-level Armorsmith (+10) must roll against DC 21. Each session is −1 (25%), +0 (25%), +1 (25%), +2 (20%) or +3 (5%), about **+0.55 progress** on average. 15 progress takes about **27 sessions** (around 9 downtime days, or a month of adventuring), or about 17 with a helper. It's a goal for a whole story arc.
+
+### Materials by Size
+
+Gear materials scale with the item's size. You always pay about half the market value.
+
+| Item | Rank needed | Small | Medium | Large | Market value (S / M / L) |
+|---|---|---|---|---|---|
+| Common gear | Apprentice | 1 MU I + 5c | 2 MU I + 10c | 3 MU I + 15c | 50c / 1s / 1s 50c |
+| Uncommon gear (1 gear point or +1 weapon) | Journeyman | 4 MU II + 1s | 8 MU II + 2s | 12 MU II + 3s | 15s / 25s / 40s |
+| Uncommon gear, higher tier | Expert | 4 MU III + 3s | 8 MU III + 5s | 12 MU III + 8s | 60s / 1g / 1g 50s |
+| Uncommon gear, top tier | Artisan | 2 MU IV + 5s | 4 MU IV + 10s | 6 MU IV + 15s | 1g / 2g / 3g |
+
+| ★ Item (any size) | Rank needed | Materials | Market value |
+|---|---|---|---|
+| ★ Rare gear (2 gear points, +2 weapon, or +1 armor) | Expert | 12 MU III + 1 rare material + 10s | 2g |
+| ★ Rare gear, higher tier | Artisan | 10 MU IV + 1 rare material + 20s | 5g |
+| ★ Epic gear (3 points, +3 weapon, or +2 armor) | Artisan | 20 MU IV + raid materials + 1g | Can't be bought |
+
+In the recipe tables below, gear lines listed as "**by size**" use this table.
 
 ### Crafting Balance
 
 These rules keep crafting rewarding without letting it replace adventuring:
 
-- **Crafted gear doesn't beat loot.** Basic recipes make **Common or Uncommon** items with a **fixed suffix**. Only ★ recipes make Rare items, they take a Masterwork Project, and Epic items also need **raid materials**. Gear caps (Chapter 6) apply to crafted items too.
-- **Time is a cost.** A Rare item takes several long rests of work, and an Epic item takes weeks. Crafters get their best gear through effort, not instantly.
+- **Crafted gear doesn't beat loot.** Basic recipes make **Common or Uncommon** items with a **fixed suffix**. Only ★ recipes make Rare items, and Epic items also need **raid materials**. Gear caps (Chapter 6) apply to crafted items too.
+- **Time is a cost.** Bigger items take more sessions. A Rare item takes about a week or two of long rests, and an Epic item takes weeks. Crafters get their best gear through effort, not instantly.
 - **Materials cost about half the market price.** Crafting saves money, but materials are still a real cost.
 - **Selling is limited.** Vendors buy at a quarter of the price. The **auction house** (in each capital and the goblin towns) sells at three-quarters of the price after 1d4 days, minus a 5% deposit. The GM can cap sales at **1d4 of the same item per week** so no one floods the market.
 - **Every profession is worth taking.** Each one has a small **perk** at Journeyman and at Artisan. Gathering professions are the best source of steady income. Crafting professions are the best source of steady power.
 - **Consumable limits** (one potion per combat, one elixir or flask, one Well Fed, one weapon coating; below) keep crafted buffs from stacking out of control.
-
-### Market Value of Crafted Gear
-
-| Item | Rank needed | Materials | Supplies | Market value |
-|---|---|---|---|---|
-| Common gear piece | Apprentice | 2 MU I | 10c | 1s |
-| Uncommon gear (1 gear point or +1 weapon) | Journeyman | 8 MU II | 2s | 25s |
-| Uncommon gear, higher tier | Expert | 8 MU III | 5s | 1g |
-| ★ Rare gear (2 gear points, +2 weapon, or +1 armor) | Expert | 12 MU III + 1 rare material | 10s | 2g |
-| ★ Rare gear, higher tier | Artisan | 10 MU IV + 1 rare material | 20s | 5g |
-| ★ Epic gear (3 points, +3 weapon, or +2 armor) | Artisan | 20 MU IV + raid materials | 1g | Can't be bought |
 
 ---
 
@@ -324,16 +344,16 @@ Mail and plate armor, weapons, sharpening stones and weightstones, and skeleton 
 | Recipe | Rank | Materials | Effect |
 |---|---|---|---|
 | Rough Sharpening Stone / Weightstone (×4) | Apprentice | 1 Ore I | 1 hour: +1 damage with one slashing/piercing (stone) or bludgeoning (weightstone) weapon |
-| Copper and bronze gear (Common mail, maces, axes, shields) | Apprentice | 2 Ore I | Common items |
+| Copper and bronze gear (Common mail, maces, axes, shields) | Apprentice | Ore I, by size | Common items |
 | Silver Skeleton Key (×2) | Apprentice | 1 Ore I | Use: advantage on one check to pick a lock |
-| Iron gear (Uncommon, fixed suffix: of the Bear, of Strength, of Defense*) | Journeyman | 8 Ore II + 2s | Uncommon mail and plate pieces, shields, and +1 weapons |
+| Iron gear (Uncommon, fixed suffix: of the Bear, of Strength, of Defense*) | Journeyman | Ore II, by size | Uncommon mail and plate pieces, shields, and +1 weapons |
 | Coarse / Heavy Sharpening Stones and Weightstones | Journeyman | 1 Ore II | As above, +1 damage, and it also counts as a magic weapon for 1 hour |
 | Golden Skeleton Key | Journeyman | 1 Ore II | As above, with +2 |
-| Mithril and Truesilver gear (Uncommon) | Expert | 8 Ore III + 5s | Uncommon gear of a higher tier |
+| Mithril and Truesilver gear (Uncommon) | Expert | Ore III, by size | Uncommon gear of a higher tier |
 | Mithril Spurs | Expert | 2 Ore III | Feet item enhancement: +5 ft speed while mounted |
 | ★ Truesilver Champion, Truesilver Breastplate and others | Expert | 12 Ore III + 1 rare material | Rare items |
 | Dense Sharpening Stone / Weightstone | Artisan | 1 Ore IV | 1 hour: +2 damage |
-| Thorium gear (Uncommon) | Artisan | 8 Ore IV + 10s | Uncommon gear |
+| Thorium gear (Uncommon) | Artisan | Ore IV, by size | Uncommon gear |
 | ★ Arcanite Reaper (greataxe) | Artisan (Axesmith) | 20 Ore IV + 10 Arcanite Bars | Epic greataxe, +3 |
 | ★ Lionheart Helm | Artisan (Armorsmith) | 20 Ore IV + raid materials | Epic plate helm: +2 Strength, +1 to critical range |
 | ★ Elemental Sharpening Stone | Artisan | 1 Ore IV + 1 Elemental Earth | 1 hour: +1 to critical range (the 18–20 limit applies) |
@@ -386,7 +406,7 @@ Explosives, gadgets, scopes, ammunition, goggles and the occasional disaster.
 | ⚙ Target Dummy | Journeyman | 2 Ore II | Action: place a dummy (AC 10, 15 HP) for 1 minute. Each hostile creature within 30 ft must succeed on a Spirit save or be Taunted by it until the end of your next turn. |
 | Iron Grenade (×3) | Journeyman | 2 Ore II | As Rough Copper Bomb, but 3d6 Fire, and on a failed save the target is also Stunned until the start of your next turn |
 | ⚙ Goblin Jumper Cables | Journeyman | 3 Ore II + 2s | Action: revive a creature that died within the last minute. Roll a d20: on 11+, it returns with 1 HP. On 10 or less, the cables are destroyed. |
-| Engineer's goggles (Uncommon head, fixed suffix) | Journeyman | 6 Ore II + 2s | Uncommon head item |
+| Engineer's goggles (Uncommon head, fixed suffix) | Journeyman | Ore II, by size (medium) | Uncommon head item |
 | Accurate Scope | Expert | 2 Ore III | +2 ranged damage |
 | Solid shot / Hi-impact mithril slugs | Expert | 1 Ore III | Ammunition tiers III and IV |
 | ⚙ Goblin Rocket Boots | Expert | 4 Ore III + 1 Elemental Fire | Feet. Use (once per short rest): you take the Dash action as a bonus action. |
@@ -412,14 +432,14 @@ Leather and mail armor, cloaks, quivers, ammo pouches and armor kits.
 
 | Recipe | Rank | Materials | Effect |
 |---|---|---|---|
-| Light leather gear (Common) | Apprentice | 2 Leather I | Common leather items |
+| Light leather gear (Common) | Apprentice | Leather I, by size | Common leather items |
 | Light Quiver / Small Ammo Pouch | Apprentice | 2 Leather I | Chapter 6 |
 | Light Armor Kit | Journeyman | 1 Leather I | Applied to your Chest armor (one kit at a time): you gain 2 temporary hit points when you roll initiative |
 | Medium Armor Kit | Journeyman | 1 Leather II | As above, 4 temporary hit points |
-| Uncommon leather gear (fixed suffix: of the Monkey, of the Tiger, of Agility, of the Wolf) | Journeyman | 8 Leather II + 2s | Uncommon light armor pieces and cloaks |
+| Uncommon leather gear (fixed suffix: of the Monkey, of the Tiger, of Agility, of the Wolf) | Journeyman | Leather II, by size | Uncommon light armor pieces and cloaks |
 | Hunting Quiver / Ammo Pouch | Journeyman | 4 Leather II | Chapter 6 |
 | Thick Armor Kit | Expert | 1 Leather III | 6 temporary hit points |
-| Uncommon mail (fixed suffix: of the Eagle, of the Monkey) | Expert | 8 Leather III + 5s | Uncommon mail for hunters and shamans |
+| Uncommon mail (fixed suffix: of the Eagle, of the Monkey) | Expert | Leather III, by size | Uncommon mail for hunters and shamans |
 | Rugged Armor Kit | Artisan | 1 Leather IV | 8 temporary hit points |
 | Ribbed Quiver / Heavy Ammo Pouch | Artisan | 4 Leather IV | Chapter 6 |
 | ★ Devilsaur Gauntlets and Leggings | Artisan | 10 Leather IV + 2 Devilsaur Leather | Rare set (2 pieces): +1 to weapon attack rolls, +1 critical range with the full set |
@@ -445,14 +465,14 @@ Cloth armor, robes, shirts and the bags everyone wants.
 
 | Recipe | Rank | Materials | Effect |
 |---|---|---|---|
-| Linen gear (Common), Linen Bag (6 slots) | Apprentice | 1–2 Cloth I + 5c | Common cloth items and a 6-slot bag |
-| Woolen gear (Uncommon, fixed suffix: of the Owl, of the Eagle, of Intellect, of Spirit) | Journeyman | 8 Cloth II + 2s | Uncommon cloth pieces |
+| Linen gear (Common), Linen Bag (6 slots) | Apprentice | Cloth I, by size (bag: 1 Cloth I + 5c) | Common cloth items and a 6-slot bag |
+| Woolen gear (Uncommon, fixed suffix: of the Owl, of the Eagle, of Intellect, of Spirit) | Journeyman | Cloth II, by size | Uncommon cloth pieces |
 | Woolen Bag (8) | Journeyman | 1 Cloth II + 50c | 8-slot bag |
 | Silk Bag (10) | Expert | 1 Cloth III + 1s | 10-slot bag |
 | Mageweave Bag (12) | Expert | 2 Cloth III + 2s | 12-slot bag |
-| Silk and mageweave gear (Uncommon), of Healing / of Sorcery suffixes | Expert | 8 Cloth III + 5s | Uncommon cloth pieces |
+| Silk and mageweave gear (Uncommon), of Healing / of Sorcery suffixes | Expert | Cloth III, by size | Uncommon cloth pieces |
 | Runecloth Bag (14) | Artisan | 1 Cloth IV + 5s | 14-slot bag |
-| Runecloth gear (Uncommon) | Artisan | 8 Cloth IV + 10s | Uncommon cloth pieces |
+| Runecloth gear (Uncommon) | Artisan | Cloth IV, by size | Uncommon cloth pieces |
 | ★ Felcloth Bag (soul pouch, 20) | Artisan | 2 Cloth IV + 2 Felcloth | Warlock soul bag |
 | ★ Mooncloth Robe, Mooncloth Bag (16) | Artisan | 4 Cloth IV + 4 Mooncloth | Rare robe (2 gear points of Spirit and Intellect), or a 16-slot bag |
 | ★ Robe of the Archmage | Artisan | 12 Cloth IV + raid materials | Epic robe: +2 Intellect, +1 spell damage. Use (once per long rest): regain half your Mana. |
