@@ -534,7 +534,7 @@ class Mage(Az):
                 tgt = max(cand, key=lambda f: f.hp)
                 self.spend(4)
                 if not battle.save(tgt, "spi", self.dc):
-                    tgt.cond["polymorph"] = 99
+                    tgt.cond["polymorph"] = 10                         # 1 minute, ends on damage
                     tgt.cond_dc["polymorph"] = self.dc
                     self.poly = tgt
                 return
@@ -700,7 +700,7 @@ class Hunter(Az):
         self.ac = 11 + self.m("agi")
         self.atk = self.m("agi") + self.pb + self.gear + 2               # Archery
         self.ammo = 1 if level >= 5 else 0
-        self.hawk = (1 if self.r == 1 else 2) if level >= 4 else 0
+        self.hawk = (1 if level < 9 else 2) if level >= 4 else 0
         self.reset_fight()
 
     def ac_vs(self, attacker, melee):
@@ -1100,7 +1100,7 @@ class Druid(Az):
                          {"str": 12, "agi": 15, "sta": 13, "int": 10, "spi": self.primary(level), "pre": 8}, gear)
         self.init_common(("int", "spi"), mana_base=8 + 2 * level, mana_ability="spi")
         self.wants_tank = tank
-        self.form = "bear" if (tank and level >= 3) else ("cat" if (not tank and level >= 5) else None)
+        self.form = "bear" if (tank and level >= 3) else ("cat" if (not tank and level >= 2) else None)
         self.role = "tank" if self.form == "bear" else "dps"
         self.melee = self.form is not None
         self.base_ac = 11 + self.m("agi")
@@ -1212,6 +1212,11 @@ class Druid(Az):
                 f = loose[0]
                 if not battle.save(f, "spi", self.dc):
                     f.taunted_by, f.taunt_turns = self, NEXT_TURN
+            elif self.rage >= 1 and len(foes) >= 2 and not any("demoralized" in f.cond for f in foes):
+                self.rage -= 1                                       # Demoralizing Roar
+                for f in foes:
+                    if not battle.save(f, "spi", self.dc):
+                        f.cond["demoralized"] = 10
             elif self.ready("enrage") and self.rage <= 2:
                 self.use("enrage")
                 self.rage = min(10, self.rage + 3)

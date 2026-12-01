@@ -163,7 +163,7 @@ You draw in raw magic. You regain half your maximum Mana. You can't take reactio
 For 1 minute, when you take damage, you can spend Mana instead: each Mana you spend prevents 2 damage. The shield ends after it has prevented **10** damage. *Rank II: 20. Rank III: 30.*
 
 **Polymorph** · *Arcane · Action · 60 ft · Mana 4 (one rank)*
-A Humanoid or Beast you can see must succeed on a Spirit saving throw or be turned into a harmless sheep for 1 minute. As a sheep, it has 1 hit point (its normal hit points are kept separately), it can't attack or cast spells, and it wanders. It repeats the save at the end of each of its turns, and the effect ends early if it takes any damage. Then it returns to its normal form with its normal hit points. Only one creature can be Polymorphed by you at a time.
+A Humanoid or Beast you can see must succeed on a Spirit saving throw or be turned into a harmless sheep for 1 minute. As a sheep, it has 1 hit point (its normal hit points are kept separately), it can't attack or cast spells, and it wanders. There's no repeat save: the effect lasts the full minute unless the sheep takes any damage. Then it returns to its normal form with its normal hit points. Only one creature can be Polymorphed by you at a time.
 
 **Portal** · *Arcane · 1 minute · 10 ft · Mana 12 (one rank; uses 1 Rune of Portals, 20 silver)*
 You open a shimmering portal to one of your faction's capital cities. It lasts for 1 minute, and any creature can step through it.

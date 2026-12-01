@@ -206,7 +206,7 @@ Only one Aspect can be active at a time (two from 14th level). Each costs 1 Mana
 | Aspect | Level | Effect |
 |---|---|---|
 | **Monkey** | 2nd | +1 to AC against melee attacks. |
-| **Hawk** | 4th | +1 damage with ranged weapon hits (+2 at 5th level, +3 at 11th). |
+| **Hawk** | 4th | +1 damage with ranged weapon hits (+2 at 9th level, +3 at 15th). |
 | **Cheetah** | 7th | Your speed increases by 20 feet. If you are hit by an attack, the Aspect ends and your speed is halved until the end of your next turn. |
 | **Beast** | 10th | Beasts have disadvantage on checks to find or track you, and your pet's attacks deal +1 damage. |
 | **Pack** | 14th | You and each ally within 30 feet have speed +10 feet. When an affected creature is hit by an attack, the Aspect stops affecting it until the start of your next turn. |

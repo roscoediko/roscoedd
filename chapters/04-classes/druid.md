@@ -27,10 +27,10 @@ Druids are the most flexible class in the game. In caster form they heal and cas
 | Level | Prof. Bonus | Features | Base Mana | Talent Points |
 |---|---|---|---|---|
 | 1st | +2 | Mana, Spellcasting, Shapeshifting | 10 | — |
-| 2nd | +2 | Talents | 12 | 1 |
+| 2nd | +2 | Talents, Cat Form | 12 | 1 |
 | 3rd | +2 | Bear Form | 14 | 2 |
 | 4th | +2 | Ability Score Improvement | 16 | 3 |
-| 5th | +3 | Rank II Spells, Extra Attack (forms), Cat Form | 18 | 4 |
+| 5th | +3 | Rank II Spells, Extra Attack (forms) | 18 | 4 |
 | 6th | +3 | Aquatic Form | 20 | 5 |
 | 7th | +3 | — | 22 | 6 |
 | 8th | +3 | Ability Score Improvement | 24 | 7 |
@@ -58,7 +58,7 @@ You have a pool of Mana (Chapter 2). **Spirit** is your spellcasting ability, an
 
 ### 1st Level: Shapeshifting
 
-You learn forms as you level: **Bear** at 3rd level, **Cat** at 5th, **Aquatic** at 6th, **Travel** at 10th and **Dire Bear** at 14th (it replaces Bear). **Moonkin** is a Balance talent.
+You learn forms as you level: **Cat** at 2nd level, **Bear** at 3rd, **Aquatic** at 6th, **Travel** at 10th and **Dire Bear** at 14th (it replaces Bear). **Moonkin** is a Balance talent.
 
 - **Shifting** into a form is a bonus action that costs 2 Mana. You can shift from one form straight into another.
 - **Leaving** a form costs nothing: you can do it at any point on your turn. You also return to your normal form if you are Incapacitated or drop to 0 hit points.
@@ -71,7 +71,7 @@ You learn forms as you level: **Bear** at 3rd level, **Cat** at 5th, **Aquatic**
 | **Bear** (3rd) | 17, or your normal AC + 3 if higher | Your hit point maximum increases by your druid level. You gain Rage like a warrior (max 10). |
 | **Dire Bear** (14th) | Your normal AC + 4 | Your hit point maximum increases by twice your druid level. |
 | **Aquatic** (6th) | Normal | Swim speed 60 feet. You can breathe underwater. |
-| **Cat** (5th) | 15, or your normal AC if higher | Your speed increases by 10 feet. You use Energy (max 10, +6 per turn) and Combo Points (max 5). You can use Prowl (as the rogue's Stealth). |
+| **Cat** (2nd) | 15, or your normal AC if higher | Your speed increases by 10 feet. You use Energy (max 10, +6 per turn) and Combo Points (max 5). You can use Prowl (as the rogue's Stealth). |
 | **Travel** (10th) | Normal | Your speed is 60 feet. You can't attack. |
 | **Moonkin** (talent) | Your normal AC + 3 | You can cast Balance spells only (Wrath, Starfire, Moonfire, Insect Swarm, Hurricane, Entangling Roots, Faerie Fire). You and allies within 30 feet score critical hits with spells on 19–20. |
 
@@ -137,7 +137,7 @@ These follow the rogue's rules: **Builders** and **Openers** replace one attack 
 
 | Level | Techniques |
 |---|---|
-| 5th | Claw, Ferocious Bite, Prowl, Rip |
+| 2nd | Claw, Ferocious Bite, Prowl, Rip |
 | 6th | Rake, Shred, Tiger's Fury |
 | 7th | Dash |
 | 8th | Cower |
