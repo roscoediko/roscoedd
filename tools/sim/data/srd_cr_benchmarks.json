@@ -1,0 +1,330 @@
+{
+ "_source": "Derived from SRD 5.2.1 (CC BY 4.0) via @adkinn/fifth-edition-srd-mcp 1.4.0",
+ "by_cr": {
+  "0.0": {
+   "count": 11,
+   "ac": 11,
+   "hp": 4,
+   "attack_bonus": 2,
+   "dpr": 2.5,
+   "examples": [
+    "Awakened Shrub",
+    "Baboon",
+    "Commoner",
+    "Deer",
+    "Eagle",
+    "Giant Fire Beetle"
+   ]
+  },
+  "0.125": {
+   "count": 17,
+   "ac": 12,
+   "hp": 9,
+   "attack_bonus": 4,
+   "dpr": 4.5,
+   "examples": [
+    "Bandit",
+    "Blood Hawk",
+    "Camel",
+    "Cultist",
+    "Giant Crab",
+    "Giant Rat"
+   ]
+  },
+  "0.25": {
+   "count": 30,
+   "ac": 12.0,
+   "hp": 15.0,
+   "attack_bonus": 4.0,
+   "dpr": 5.5,
+   "examples": [
+    "Acolyte",
+    "Axe Beak",
+    "Blink Dog",
+    "Boar",
+    "Constrictor Snake",
+    "Draft Horse"
+   ]
+  },
+  "0.5": {
+   "count": 33,
+   "ac": 12,
+   "hp": 22,
+   "attack_bonus": 4,
+   "dpr": 8.0,
+   "examples": [
+    "Ape",
+    "Black Bear",
+    "Cockatrice",
+    "Crocodile",
+    "Darkmantle",
+    "Deep Gnome (Svirfneblin)"
+   ]
+  },
+  "1.0": {
+   "count": 25,
+   "ac": 12,
+   "hp": 26,
+   "attack_bonus": 4,
+   "dpr": 10.5,
+   "examples": [
+    "Animated Armor",
+    "Brass Dragon Wyrmling",
+    "Brown Bear",
+    "Bugbear",
+    "Copper Dragon Wyrmling",
+    "Death Dog"
+   ]
+  },
+  "2.0": {
+   "count": 41,
+   "ac": 13,
+   "hp": 45,
+   "attack_bonus": 5,
+   "dpr": 13.0,
+   "examples": [
+    "Ankheg",
+    "Awakened Tree",
+    "Azer",
+    "Bandit Captain",
+    "Berserker",
+    "Black Dragon Wyrmling"
+   ]
+  },
+  "3.0": {
+   "count": 19,
+   "ac": 14,
+   "hp": 58,
+   "attack_bonus": 5,
+   "dpr": 18.0,
+   "examples": [
+    "Basilisk",
+    "Bearded Devil",
+    "Blue Dragon Wyrmling",
+    "Doppelganger",
+    "Giant Scorpion",
+    "Gold Dragon Wyrmling"
+   ]
+  },
+  "4.0": {
+   "count": 11,
+   "ac": 12,
+   "hp": 85,
+   "attack_bonus": 5,
+   "dpr": 22.5,
+   "examples": [
+    "Black Pudding",
+    "Chuul",
+    "Couatl",
+    "Elephant",
+    "Ettin",
+    "Ghost"
+   ]
+  },
+  "5.0": {
+   "count": 25,
+   "ac": 15,
+   "hp": 95,
+   "attack_bonus": 7,
+   "dpr": 28.0,
+   "examples": [
+    "Air Elemental",
+    "Barbed Devil",
+    "Bulette",
+    "Earth Elemental",
+    "Fire Elemental",
+    "Flesh Golem"
+   ]
+  },
+  "6.0": {
+   "count": 10,
+   "ac": 14.5,
+   "hp": 112.0,
+   "attack_bonus": 5.5,
+   "dpr": 27.0,
+   "examples": [
+    "Chimera",
+    "Drider",
+    "Invisible Stalker",
+    "Mage",
+    "Mammoth",
+    "Medusa"
+   ]
+  },
+  "7.0": {
+   "count": 6,
+   "ac": 17.0,
+   "hp": 126.5,
+   "attack_bonus": 7.0,
+   "dpr": 58.5,
+   "examples": [
+    "Giant Ape",
+    "Oni",
+    "Shield Guardian",
+    "Stone Giant",
+    "Young Black Dragon",
+    "Young Copper Dragon"
+   ]
+  },
+  "8.0": {
+   "count": 9,
+   "ac": 15,
+   "hp": 136,
+   "attack_bonus": 7,
+   "dpr": 45.0,
+   "examples": [
+    "Assassin",
+    "Cloaker",
+    "Frost Giant",
+    "Hezrou",
+    "Hydra",
+    "Spirit Naga"
+   ]
+  },
+  "9.0": {
+   "count": 8,
+   "ac": 17.5,
+   "hp": 154.5,
+   "attack_bonus": 8.5,
+   "dpr": 59.0,
+   "examples": [
+    "Bone Devil",
+    "Clay Golem",
+    "Cloud Giant",
+    "Fire Giant",
+    "Glabrezu",
+    "Treant"
+   ]
+  },
+  "10.0": {
+   "count": 6,
+   "ac": 17.5,
+   "hp": 157.0,
+   "attack_bonus": 8.0,
+   "dpr": 48.75,
+   "examples": [
+    "Aboleth",
+    "Deva",
+    "Guardian Naga",
+    "Stone Golem",
+    "Young Gold Dragon",
+    "Young Red Dragon"
+   ]
+  },
+  "11.0": {
+   "count": 8,
+   "ac": 17.0,
+   "hp": 173.0,
+   "attack_bonus": 9.5,
+   "dpr": 45.75,
+   "examples": [
+    "Behir",
+    "Chain Devil",
+    "Djinni",
+    "Efreeti",
+    "Gynosphinx",
+    "Horned Devil"
+   ]
+  },
+  "12.0": {
+   "count": 2,
+   "ac": 15.0,
+   "hp": 126.0,
+   "attack_bonus": 7.0,
+   "dpr": 35.25,
+   "examples": [
+    "Archmage",
+    "Erinyes"
+   ]
+  },
+  "13.0": {
+   "count": 6,
+   "ac": 17.0,
+   "hp": 178.0,
+   "attack_bonus": 3.5,
+   "dpr": 102.75,
+   "examples": [
+    "Adult Brass Dragon",
+    "Adult White Dragon",
+    "Nalfeshnee",
+    "Rakshasa",
+    "Storm Giant",
+    "Vampire"
+   ]
+  },
+  "14.0": {
+   "count": 3,
+   "ac": 18,
+   "hp": 184,
+   "attack_bonus": 0,
+   "dpr": 162.0,
+   "examples": [
+    "Adult Black Dragon",
+    "Adult Copper Dragon",
+    "Ice Devil"
+   ]
+  },
+  "15.0": {
+   "count": 4,
+   "ac": 18.5,
+   "hp": 209.5,
+   "attack_bonus": 4.5,
+   "dpr": 119.5,
+   "examples": [
+    "Adult Bronze Dragon",
+    "Adult Green Dragon",
+    "Mummy Lord",
+    "Purple Worm"
+   ]
+  },
+  "16.0": {
+   "count": 5,
+   "ac": 19,
+   "hp": 210,
+   "attack_bonus": 0,
+   "dpr": 90.0,
+   "examples": [
+    "Adult Blue Dragon",
+    "Adult Silver Dragon",
+    "Iron Golem",
+    "Marilith",
+    "Planetar"
+   ]
+  },
+  "17.0": {
+   "count": 4,
+   "ac": 19.0,
+   "hp": 256.0,
+   "attack_bonus": 0.0,
+   "dpr": 173.25,
+   "examples": [
+    "Adult Gold Dragon",
+    "Adult Red Dragon",
+    "Androsphinx",
+    "Dragon Turtle"
+   ]
+  },
+  "19.0": {
+   "count": 1,
+   "ac": 19,
+   "hp": 262,
+   "attack_bonus": 14,
+   "dpr": 70.0,
+   "examples": [
+    "Balor"
+   ]
+  },
+  "20.0": {
+   "count": 3,
+   "ac": 20,
+   "hp": 300,
+   "attack_bonus": 0,
+   "dpr": 168.0,
+   "examples": [
+    "Ancient Brass Dragon",
+    "Ancient White Dragon",
+    "Pit Fiend"
+   ]
+  }
+ }
+}

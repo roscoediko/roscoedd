@@ -1,0 +1,77 @@
+"""Shared player-character base: ability scores, potions, rests, targeting helpers."""
+from __future__ import annotations
+
+from engine import Battle, Combatant, Dice
+
+NEXT_TURN = 2      # condition counter meaning "through the target's next turn"
+
+
+def pb(level: int) -> int:
+    return 2 + (level - 1) // 4
+
+
+def mod(score: int) -> int:
+    return (score - 10) // 2
+
+
+class PC(Combatant):
+    side = "pc"
+    hit_die = 8
+
+    def __init__(self, name: str, level: int, scores: dict, gear_bonus: int = 0):
+        super().__init__(name, level)
+        self.scores = scores
+        self.pb = pb(level)
+        self.gear = gear_bonus                    # +1 weapon / +1 spell from green gear (levels 3+)
+        sta = mod(scores["sta"])
+        self.max_hp = self.hit_die + sta + (level - 1) * (self.hit_die // 2 + 1 + sta)
+        self.hp = self.max_hp
+        self.hit_dice = level
+        self.potions = 2
+        self.potion_used = False
+        self.init_bonus = mod(scores["agi"])
+
+    # -- helpers ---------------------------------------------------------------
+    def m(self, ability: str) -> int:
+        return mod(self.scores[ability])
+
+    def potion_heal(self, dice: Dice) -> int:
+        return dice.d(4, 3) + 3 if self.level >= 4 else dice.d(4, 2) + 2
+
+    def maybe_potion(self, battle: Battle) -> bool:
+        """Bonus action: drink a healing potion when low (one per combat)."""
+        if self.potions and not self.potion_used and self.hp < self.max_hp * 0.3:
+            self.potions -= 1
+            self.potion_used = True
+            battle.heal(self, self, self.potion_heal(battle.dice))
+            return True
+        return False
+
+    def focus_target(self, battle: Battle):
+        """Damage dealers focus the enemy the tank is holding, else the weakest."""
+        foes = battle.enemies_of(self)
+        foes = [f for f in foes if "polymorph" not in f.cond and "asleep" not in f.cond] or foes
+        if not foes:
+            return None
+        return min(foes, key=lambda f: f.hp)
+
+    def short_rest(self, dice: Dice) -> None:
+        self.potion_used = False
+        if self.dead:
+            return
+        if self.down:
+            self.down = False
+            self.hp = 1
+        # Eat (Tier I food: +2d6) and spend Hit Dice up to ~80%.
+        self.hp = min(self.max_hp, self.hp + dice.d(6, 2))
+        while self.hit_dice and self.hp < self.max_hp * 0.8:
+            self.hit_dice -= 1
+            self.hp = min(self.max_hp, self.hp + dice.d(self.hit_die) + self.m("sta"))
+        self.cond.clear()
+        self.dots.clear()
+        self.taunted_by = None
+
+    def reset_fight(self) -> None:
+        """Called at the start of each fight."""
+        self.temp_hp = 0
+        self.reaction_used = False

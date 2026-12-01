@@ -1,0 +1,28 @@
+class,ruleset,level,win_rate,damage_per_turn,healing_per_turn
+Warrior (arms),Azeroth,1,0.953,8.66,0.5
+Warrior (prot),Azeroth,1,0.95,7.26,0.34
+Rogue,Azeroth,1,0.963,12.97,0.36
+Mage,Azeroth,1,0.767,6.4,0.7
+Priest,Azeroth,1,0.625,1.97,3.05
+5e Fighter,5e,1,0.943,6.86,1.13
+5e Rogue,5e,1,0.907,9.0,0.44
+5e Wizard,5e,1,0.458,4.14,0.65
+5e Cleric,5e,1,0.57,2.15,0.91
+Warrior (arms),Azeroth,3,0.95,12.29,0.6
+Warrior (prot),Azeroth,3,0.963,7.93,0.4
+Rogue,Azeroth,3,0.925,13.96,0.33
+Mage,Azeroth,3,0.725,11.07,0.62
+Priest,Azeroth,3,0.745,3.58,4.88
+5e Fighter,5e,3,0.97,12.32,1.81
+5e Rogue,5e,3,0.943,14.7,0.6
+5e Wizard,5e,3,0.77,8.4,0.52
+5e Cleric,5e,3,0.8,3.78,1.98
+Warrior (arms),Azeroth,5,0.998,25.77,0.47
+Warrior (prot),Azeroth,5,1.0,24.3,0.05
+Rogue,Azeroth,5,0.963,24.68,0.3
+Mage,Azeroth,5,0.718,12.0,1.11
+Priest,Azeroth,5,0.662,4.64,7.3
+5e Fighter,5e,5,1.0,29.07,1.63
+5e Rogue,5e,5,0.995,18.8,0.45
+5e Wizard,5e,5,0.68,12.97,1.5
+5e Cleric,5e,5,0.927,6.4,4.39

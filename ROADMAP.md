@@ -3,7 +3,7 @@
 ## Build Order
 
 1. ✅ Core rules, all 8 races, Warrior (template class)
-2. ⬜ **Review pass**: simulated playtests of every class (plan: [docs/simulation-plan.md](docs/simulation-plan.md))
+2. ◐ **Review pass**: simulated playtests (plan: [docs/simulation-plan.md](docs/simulation-plan.md)). First round done for Warrior, Rogue, Mage, Priest at levels 1/3/5: [reports/sim/report.md](reports/sim/report.md). Next: decide fixes, add the other five classes and higher levels, write the level-based Bestiary chapter
 3. ✅ Rogue (Energy and Combo Points: the second resource system)
 4. ✅ Mage (Mana, spell Ranks, wands: sets the template for casters)
 5. ✅ Priest · ✅ Companion rules · ✅ Warlock (demons) · ✅ Hunter (beasts, ammunition)

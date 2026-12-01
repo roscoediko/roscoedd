@@ -1,0 +1,1850 @@
+[
+ {
+  "L": 1,
+  "s": 0.9,
+  "kind": "1v1",
+  "party": "Az Warrior (arms)",
+  "value": 0.975
+ },
+ {
+  "L": 1,
+  "s": 0.9,
+  "kind": "1v1",
+  "party": "Az Warrior (prot)",
+  "value": 0.9625
+ },
+ {
+  "L": 1,
+  "s": 0.9,
+  "kind": "1v1",
+  "party": "Az Rogue",
+  "value": 0.9825
+ },
+ {
+  "L": 1,
+  "s": 0.9,
+  "kind": "1v1",
+  "party": "Az Mage",
+  "value": 0.8425
+ },
+ {
+  "L": 1,
+  "s": 0.9,
+  "kind": "1v1",
+  "party": "Az Priest",
+  "value": 0.845
+ },
+ {
+  "L": 1,
+  "s": 0.9,
+  "kind": "1v1",
+  "party": "5e Fighter",
+  "value": 0.9625
+ },
+ {
+  "L": 1,
+  "s": 0.9,
+  "kind": "1v1",
+  "party": "5e Rogue",
+  "value": 0.9675
+ },
+ {
+  "L": 1,
+  "s": 0.9,
+  "kind": "1v1",
+  "party": "5e Wizard",
+  "value": 0.545
+ },
+ {
+  "L": 1,
+  "s": 0.9,
+  "kind": "1v1",
+  "party": "5e Cleric",
+  "value": 0.67
+ },
+ {
+  "L": 1,
+  "s": 0.9,
+  "kind": "party",
+  "party": "Az party",
+  "value": 0.995
+ },
+ {
+  "L": 1,
+  "s": 0.9,
+  "kind": "party",
+  "party": "5e party",
+  "value": 0.56
+ },
+ {
+  "L": 1,
+  "s": 1.0,
+  "kind": "1v1",
+  "party": "Az Warrior (arms)",
+  "value": 0.95
+ },
+ {
+  "L": 1,
+  "s": 1.0,
+  "kind": "1v1",
+  "party": "Az Warrior (prot)",
+  "value": 0.945
+ },
+ {
+  "L": 1,
+  "s": 1.0,
+  "kind": "1v1",
+  "party": "Az Rogue",
+  "value": 0.9675
+ },
+ {
+  "L": 1,
+  "s": 1.0,
+  "kind": "1v1",
+  "party": "Az Mage",
+  "value": 0.7525
+ },
+ {
+  "L": 1,
+  "s": 1.0,
+  "kind": "1v1",
+  "party": "Az Priest",
+  "value": 0.66
+ },
+ {
+  "L": 1,
+  "s": 1.0,
+  "kind": "1v1",
+  "party": "5e Fighter",
+  "value": 0.9275
+ },
+ {
+  "L": 1,
+  "s": 1.0,
+  "kind": "1v1",
+  "party": "5e Rogue",
+  "value": 0.9125
+ },
+ {
+  "L": 1,
+  "s": 1.0,
+  "kind": "1v1",
+  "party": "5e Wizard",
+  "value": 0.4525
+ },
+ {
+  "L": 1,
+  "s": 1.0,
+  "kind": "1v1",
+  "party": "5e Cleric",
+  "value": 0.555
+ },
+ {
+  "L": 1,
+  "s": 1.0,
+  "kind": "party",
+  "party": "Az party",
+  "value": 0.9875
+ },
+ {
+  "L": 1,
+  "s": 1.0,
+  "kind": "party",
+  "party": "5e party",
+  "value": 0.2375
+ },
+ {
+  "L": 1,
+  "s": 1.1,
+  "kind": "1v1",
+  "party": "Az Warrior (arms)",
+  "value": 0.92
+ },
+ {
+  "L": 1,
+  "s": 1.1,
+  "kind": "1v1",
+  "party": "Az Warrior (prot)",
+  "value": 0.9275
+ },
+ {
+  "L": 1,
+  "s": 1.1,
+  "kind": "1v1",
+  "party": "Az Rogue",
+  "value": 0.9525
+ },
+ {
+  "L": 1,
+  "s": 1.1,
+  "kind": "1v1",
+  "party": "Az Mage",
+  "value": 0.6675
+ },
+ {
+  "L": 1,
+  "s": 1.1,
+  "kind": "1v1",
+  "party": "Az Priest",
+  "value": 0.495
+ },
+ {
+  "L": 1,
+  "s": 1.1,
+  "kind": "1v1",
+  "party": "5e Fighter",
+  "value": 0.885
+ },
+ {
+  "L": 1,
+  "s": 1.1,
+  "kind": "1v1",
+  "party": "5e Rogue",
+  "value": 0.8875
+ },
+ {
+  "L": 1,
+  "s": 1.1,
+  "kind": "1v1",
+  "party": "5e Wizard",
+  "value": 0.345
+ },
+ {
+  "L": 1,
+  "s": 1.1,
+  "kind": "1v1",
+  "party": "5e Cleric",
+  "value": 0.52
+ },
+ {
+  "L": 1,
+  "s": 1.1,
+  "kind": "party",
+  "party": "Az party",
+  "value": 0.9525
+ },
+ {
+  "L": 1,
+  "s": 1.1,
+  "kind": "party",
+  "party": "5e party",
+  "value": 0.0975
+ },
+ {
+  "L": 1,
+  "s": 1.2,
+  "kind": "1v1",
+  "party": "Az Warrior (arms)",
+  "value": 0.875
+ },
+ {
+  "L": 1,
+  "s": 1.2,
+  "kind": "1v1",
+  "party": "Az Warrior (prot)",
+  "value": 0.92
+ },
+ {
+  "L": 1,
+  "s": 1.2,
+  "kind": "1v1",
+  "party": "Az Rogue",
+  "value": 0.9175
+ },
+ {
+  "L": 1,
+  "s": 1.2,
+  "kind": "1v1",
+  "party": "Az Mage",
+  "value": 0.5875
+ },
+ {
+  "L": 1,
+  "s": 1.2,
+  "kind": "1v1",
+  "party": "Az Priest",
+  "value": 0.3975
+ },
+ {
+  "L": 1,
+  "s": 1.2,
+  "kind": "1v1",
+  "party": "5e Fighter",
+  "value": 0.835
+ },
+ {
+  "L": 1,
+  "s": 1.2,
+  "kind": "1v1",
+  "party": "5e Rogue",
+  "value": 0.85
+ },
+ {
+  "L": 1,
+  "s": 1.2,
+  "kind": "1v1",
+  "party": "5e Wizard",
+  "value": 0.2725
+ },
+ {
+  "L": 1,
+  "s": 1.2,
+  "kind": "1v1",
+  "party": "5e Cleric",
+  "value": 0.4375
+ },
+ {
+  "L": 1,
+  "s": 1.2,
+  "kind": "party",
+  "party": "Az party",
+  "value": 0.9025
+ },
+ {
+  "L": 1,
+  "s": 1.2,
+  "kind": "party",
+  "party": "5e party",
+  "value": 0.005
+ },
+ {
+  "L": 1,
+  "s": 1.3,
+  "kind": "1v1",
+  "party": "Az Warrior (arms)",
+  "value": 0.8425
+ },
+ {
+  "L": 1,
+  "s": 1.3,
+  "kind": "1v1",
+  "party": "Az Warrior (prot)",
+  "value": 0.895
+ },
+ {
+  "L": 1,
+  "s": 1.3,
+  "kind": "1v1",
+  "party": "Az Rogue",
+  "value": 0.88
+ },
+ {
+  "L": 1,
+  "s": 1.3,
+  "kind": "1v1",
+  "party": "Az Mage",
+  "value": 0.495
+ },
+ {
+  "L": 1,
+  "s": 1.3,
+  "kind": "1v1",
+  "party": "Az Priest",
+  "value": 0.305
+ },
+ {
+  "L": 1,
+  "s": 1.3,
+  "kind": "1v1",
+  "party": "5e Fighter",
+  "value": 0.83
+ },
+ {
+  "L": 1,
+  "s": 1.3,
+  "kind": "1v1",
+  "party": "5e Rogue",
+  "value": 0.8125
+ },
+ {
+  "L": 1,
+  "s": 1.3,
+  "kind": "1v1",
+  "party": "5e Wizard",
+  "value": 0.205
+ },
+ {
+  "L": 1,
+  "s": 1.3,
+  "kind": "1v1",
+  "party": "5e Cleric",
+  "value": 0.3575
+ },
+ {
+  "L": 1,
+  "s": 1.3,
+  "kind": "party",
+  "party": "Az party",
+  "value": 0.68
+ },
+ {
+  "L": 1,
+  "s": 1.3,
+  "kind": "party",
+  "party": "5e party",
+  "value": 0.0025
+ },
+ {
+  "L": 1,
+  "s": 1.4,
+  "kind": "1v1",
+  "party": "Az Warrior (arms)",
+  "value": 0.83
+ },
+ {
+  "L": 1,
+  "s": 1.4,
+  "kind": "1v1",
+  "party": "Az Warrior (prot)",
+  "value": 0.885
+ },
+ {
+  "L": 1,
+  "s": 1.4,
+  "kind": "1v1",
+  "party": "Az Rogue",
+  "value": 0.805
+ },
+ {
+  "L": 1,
+  "s": 1.4,
+  "kind": "1v1",
+  "party": "Az Mage",
+  "value": 0.415
+ },
+ {
+  "L": 1,
+  "s": 1.4,
+  "kind": "1v1",
+  "party": "Az Priest",
+  "value": 0.1725
+ },
+ {
+  "L": 1,
+  "s": 1.4,
+  "kind": "1v1",
+  "party": "5e Fighter",
+  "value": 0.7875
+ },
+ {
+  "L": 1,
+  "s": 1.4,
+  "kind": "1v1",
+  "party": "5e Rogue",
+  "value": 0.7375
+ },
+ {
+  "L": 1,
+  "s": 1.4,
+  "kind": "1v1",
+  "party": "5e Wizard",
+  "value": 0.14
+ },
+ {
+  "L": 1,
+  "s": 1.4,
+  "kind": "1v1",
+  "party": "5e Cleric",
+  "value": 0.2925
+ },
+ {
+  "L": 1,
+  "s": 1.4,
+  "kind": "party",
+  "party": "Az party",
+  "value": 0.5525
+ },
+ {
+  "L": 1,
+  "s": 1.4,
+  "kind": "party",
+  "party": "5e party",
+  "value": 0.0025
+ },
+ {
+  "L": 1,
+  "s": 1.5,
+  "kind": "1v1",
+  "party": "Az Warrior (arms)",
+  "value": 0.7825
+ },
+ {
+  "L": 1,
+  "s": 1.5,
+  "kind": "1v1",
+  "party": "Az Warrior (prot)",
+  "value": 0.845
+ },
+ {
+  "L": 1,
+  "s": 1.5,
+  "kind": "1v1",
+  "party": "Az Rogue",
+  "value": 0.7175
+ },
+ {
+  "L": 1,
+  "s": 1.5,
+  "kind": "1v1",
+  "party": "Az Mage",
+  "value": 0.335
+ },
+ {
+  "L": 1,
+  "s": 1.5,
+  "kind": "1v1",
+  "party": "Az Priest",
+  "value": 0.105
+ },
+ {
+  "L": 1,
+  "s": 1.5,
+  "kind": "1v1",
+  "party": "5e Fighter",
+  "value": 0.7175
+ },
+ {
+  "L": 1,
+  "s": 1.5,
+  "kind": "1v1",
+  "party": "5e Rogue",
+  "value": 0.67
+ },
+ {
+  "L": 1,
+  "s": 1.5,
+  "kind": "1v1",
+  "party": "5e Wizard",
+  "value": 0.105
+ },
+ {
+  "L": 1,
+  "s": 1.5,
+  "kind": "1v1",
+  "party": "5e Cleric",
+  "value": 0.19
+ },
+ {
+  "L": 1,
+  "s": 1.5,
+  "kind": "party",
+  "party": "Az party",
+  "value": 0.265
+ },
+ {
+  "L": 1,
+  "s": 1.5,
+  "kind": "party",
+  "party": "5e party",
+  "value": 0.0
+ },
+ {
+  "L": 1,
+  "s": 1.6,
+  "kind": "1v1",
+  "party": "Az Warrior (arms)",
+  "value": 0.7425
+ },
+ {
+  "L": 1,
+  "s": 1.6,
+  "kind": "1v1",
+  "party": "Az Warrior (prot)",
+  "value": 0.8125
+ },
+ {
+  "L": 1,
+  "s": 1.6,
+  "kind": "1v1",
+  "party": "Az Rogue",
+  "value": 0.615
+ },
+ {
+  "L": 1,
+  "s": 1.6,
+  "kind": "1v1",
+  "party": "Az Mage",
+  "value": 0.2725
+ },
+ {
+  "L": 1,
+  "s": 1.6,
+  "kind": "1v1",
+  "party": "Az Priest",
+  "value": 0.065
+ },
+ {
+  "L": 1,
+  "s": 1.6,
+  "kind": "1v1",
+  "party": "5e Fighter",
+  "value": 0.655
+ },
+ {
+  "L": 1,
+  "s": 1.6,
+  "kind": "1v1",
+  "party": "5e Rogue",
+  "value": 0.57
+ },
+ {
+  "L": 1,
+  "s": 1.6,
+  "kind": "1v1",
+  "party": "5e Wizard",
+  "value": 0.085
+ },
+ {
+  "L": 1,
+  "s": 1.6,
+  "kind": "1v1",
+  "party": "5e Cleric",
+  "value": 0.1475
+ },
+ {
+  "L": 1,
+  "s": 1.6,
+  "kind": "party",
+  "party": "Az party",
+  "value": 0.085
+ },
+ {
+  "L": 1,
+  "s": 1.6,
+  "kind": "party",
+  "party": "5e party",
+  "value": 0.0
+ },
+ {
+  "L": 3,
+  "s": 0.9,
+  "kind": "1v1",
+  "party": "Az Warrior (arms)",
+  "value": 0.965
+ },
+ {
+  "L": 3,
+  "s": 0.9,
+  "kind": "1v1",
+  "party": "Az Warrior (prot)",
+  "value": 0.9625
+ },
+ {
+  "L": 3,
+  "s": 0.9,
+  "kind": "1v1",
+  "party": "Az Rogue",
+  "value": 0.9675
+ },
+ {
+  "L": 3,
+  "s": 0.9,
+  "kind": "1v1",
+  "party": "Az Mage",
+  "value": 0.845
+ },
+ {
+  "L": 3,
+  "s": 0.9,
+  "kind": "1v1",
+  "party": "Az Priest",
+  "value": 0.8875
+ },
+ {
+  "L": 3,
+  "s": 0.9,
+  "kind": "1v1",
+  "party": "5e Fighter",
+  "value": 0.985
+ },
+ {
+  "L": 3,
+  "s": 0.9,
+  "kind": "1v1",
+  "party": "5e Rogue",
+  "value": 0.9825
+ },
+ {
+  "L": 3,
+  "s": 0.9,
+  "kind": "1v1",
+  "party": "5e Wizard",
+  "value": 0.775
+ },
+ {
+  "L": 3,
+  "s": 0.9,
+  "kind": "1v1",
+  "party": "5e Cleric",
+  "value": 0.895
+ },
+ {
+  "L": 3,
+  "s": 0.9,
+  "kind": "party",
+  "party": "Az party",
+  "value": 0.9825
+ },
+ {
+  "L": 3,
+  "s": 0.9,
+  "kind": "party",
+  "party": "5e party",
+  "value": 0.5025
+ },
+ {
+  "L": 3,
+  "s": 1.0,
+  "kind": "1v1",
+  "party": "Az Warrior (arms)",
+  "value": 0.95
+ },
+ {
+  "L": 3,
+  "s": 1.0,
+  "kind": "1v1",
+  "party": "Az Warrior (prot)",
+  "value": 0.9425
+ },
+ {
+  "L": 3,
+  "s": 1.0,
+  "kind": "1v1",
+  "party": "Az Rogue",
+  "value": 0.9475
+ },
+ {
+  "L": 3,
+  "s": 1.0,
+  "kind": "1v1",
+  "party": "Az Mage",
+  "value": 0.755
+ },
+ {
+  "L": 3,
+  "s": 1.0,
+  "kind": "1v1",
+  "party": "Az Priest",
+  "value": 0.7575
+ },
+ {
+  "L": 3,
+  "s": 1.0,
+  "kind": "1v1",
+  "party": "5e Fighter",
+  "value": 0.9775
+ },
+ {
+  "L": 3,
+  "s": 1.0,
+  "kind": "1v1",
+  "party": "5e Rogue",
+  "value": 0.9525
+ },
+ {
+  "L": 3,
+  "s": 1.0,
+  "kind": "1v1",
+  "party": "5e Wizard",
+  "value": 0.68
+ },
+ {
+  "L": 3,
+  "s": 1.0,
+  "kind": "1v1",
+  "party": "5e Cleric",
+  "value": 0.8375
+ },
+ {
+  "L": 3,
+  "s": 1.0,
+  "kind": "party",
+  "party": "Az party",
+  "value": 0.7725
+ },
+ {
+  "L": 3,
+  "s": 1.0,
+  "kind": "party",
+  "party": "5e party",
+  "value": 0.0925
+ },
+ {
+  "L": 3,
+  "s": 1.1,
+  "kind": "1v1",
+  "party": "Az Warrior (arms)",
+  "value": 0.9125
+ },
+ {
+  "L": 3,
+  "s": 1.1,
+  "kind": "1v1",
+  "party": "Az Warrior (prot)",
+  "value": 0.9225
+ },
+ {
+  "L": 3,
+  "s": 1.1,
+  "kind": "1v1",
+  "party": "Az Rogue",
+  "value": 0.905
+ },
+ {
+  "L": 3,
+  "s": 1.1,
+  "kind": "1v1",
+  "party": "Az Mage",
+  "value": 0.6625
+ },
+ {
+  "L": 3,
+  "s": 1.1,
+  "kind": "1v1",
+  "party": "Az Priest",
+  "value": 0.5775
+ },
+ {
+  "L": 3,
+  "s": 1.1,
+  "kind": "1v1",
+  "party": "5e Fighter",
+  "value": 0.9275
+ },
+ {
+  "L": 3,
+  "s": 1.1,
+  "kind": "1v1",
+  "party": "5e Rogue",
+  "value": 0.8675
+ },
+ {
+  "L": 3,
+  "s": 1.1,
+  "kind": "1v1",
+  "party": "5e Wizard",
+  "value": 0.6375
+ },
+ {
+  "L": 3,
+  "s": 1.1,
+  "kind": "1v1",
+  "party": "5e Cleric",
+  "value": 0.7425
+ },
+ {
+  "L": 3,
+  "s": 1.1,
+  "kind": "party",
+  "party": "Az party",
+  "value": 0.405
+ },
+ {
+  "L": 3,
+  "s": 1.1,
+  "kind": "party",
+  "party": "5e party",
+  "value": 0.0025
+ },
+ {
+  "L": 3,
+  "s": 1.2,
+  "kind": "1v1",
+  "party": "Az Warrior (arms)",
+  "value": 0.865
+ },
+ {
+  "L": 3,
+  "s": 1.2,
+  "kind": "1v1",
+  "party": "Az Warrior (prot)",
+  "value": 0.89
+ },
+ {
+  "L": 3,
+  "s": 1.2,
+  "kind": "1v1",
+  "party": "Az Rogue",
+  "value": 0.835
+ },
+ {
+  "L": 3,
+  "s": 1.2,
+  "kind": "1v1",
+  "party": "Az Mage",
+  "value": 0.5775
+ },
+ {
+  "L": 3,
+  "s": 1.2,
+  "kind": "1v1",
+  "party": "Az Priest",
+  "value": 0.35
+ },
+ {
+  "L": 3,
+  "s": 1.2,
+  "kind": "1v1",
+  "party": "5e Fighter",
+  "value": 0.87
+ },
+ {
+  "L": 3,
+  "s": 1.2,
+  "kind": "1v1",
+  "party": "5e Rogue",
+  "value": 0.815
+ },
+ {
+  "L": 3,
+  "s": 1.2,
+  "kind": "1v1",
+  "party": "5e Wizard",
+  "value": 0.5675
+ },
+ {
+  "L": 3,
+  "s": 1.2,
+  "kind": "1v1",
+  "party": "5e Cleric",
+  "value": 0.6375
+ },
+ {
+  "L": 3,
+  "s": 1.2,
+  "kind": "party",
+  "party": "Az party",
+  "value": 0.16
+ },
+ {
+  "L": 3,
+  "s": 1.2,
+  "kind": "party",
+  "party": "5e party",
+  "value": 0.0025
+ },
+ {
+  "L": 3,
+  "s": 1.3,
+  "kind": "1v1",
+  "party": "Az Warrior (arms)",
+  "value": 0.8275
+ },
+ {
+  "L": 3,
+  "s": 1.3,
+  "kind": "1v1",
+  "party": "Az Warrior (prot)",
+  "value": 0.8675
+ },
+ {
+  "L": 3,
+  "s": 1.3,
+  "kind": "1v1",
+  "party": "Az Rogue",
+  "value": 0.7275
+ },
+ {
+  "L": 3,
+  "s": 1.3,
+  "kind": "1v1",
+  "party": "Az Mage",
+  "value": 0.505
+ },
+ {
+  "L": 3,
+  "s": 1.3,
+  "kind": "1v1",
+  "party": "Az Priest",
+  "value": 0.1725
+ },
+ {
+  "L": 3,
+  "s": 1.3,
+  "kind": "1v1",
+  "party": "5e Fighter",
+  "value": 0.815
+ },
+ {
+  "L": 3,
+  "s": 1.3,
+  "kind": "1v1",
+  "party": "5e Rogue",
+  "value": 0.7175
+ },
+ {
+  "L": 3,
+  "s": 1.3,
+  "kind": "1v1",
+  "party": "5e Wizard",
+  "value": 0.48
+ },
+ {
+  "L": 3,
+  "s": 1.3,
+  "kind": "1v1",
+  "party": "5e Cleric",
+  "value": 0.545
+ },
+ {
+  "L": 3,
+  "s": 1.3,
+  "kind": "party",
+  "party": "Az party",
+  "value": 0.06
+ },
+ {
+  "L": 3,
+  "s": 1.3,
+  "kind": "party",
+  "party": "5e party",
+  "value": 0.0
+ },
+ {
+  "L": 3,
+  "s": 1.4,
+  "kind": "1v1",
+  "party": "Az Warrior (arms)",
+  "value": 0.77
+ },
+ {
+  "L": 3,
+  "s": 1.4,
+  "kind": "1v1",
+  "party": "Az Warrior (prot)",
+  "value": 0.855
+ },
+ {
+  "L": 3,
+  "s": 1.4,
+  "kind": "1v1",
+  "party": "Az Rogue",
+  "value": 0.64
+ },
+ {
+  "L": 3,
+  "s": 1.4,
+  "kind": "1v1",
+  "party": "Az Mage",
+  "value": 0.46
+ },
+ {
+  "L": 3,
+  "s": 1.4,
+  "kind": "1v1",
+  "party": "Az Priest",
+  "value": 0.0875
+ },
+ {
+  "L": 3,
+  "s": 1.4,
+  "kind": "1v1",
+  "party": "5e Fighter",
+  "value": 0.7675
+ },
+ {
+  "L": 3,
+  "s": 1.4,
+  "kind": "1v1",
+  "party": "5e Rogue",
+  "value": 0.64
+ },
+ {
+  "L": 3,
+  "s": 1.4,
+  "kind": "1v1",
+  "party": "5e Wizard",
+  "value": 0.4275
+ },
+ {
+  "L": 3,
+  "s": 1.4,
+  "kind": "1v1",
+  "party": "5e Cleric",
+  "value": 0.4475
+ },
+ {
+  "L": 3,
+  "s": 1.4,
+  "kind": "party",
+  "party": "Az party",
+  "value": 0.0075
+ },
+ {
+  "L": 3,
+  "s": 1.4,
+  "kind": "party",
+  "party": "5e party",
+  "value": 0.0
+ },
+ {
+  "L": 3,
+  "s": 1.5,
+  "kind": "1v1",
+  "party": "Az Warrior (arms)",
+  "value": 0.6875
+ },
+ {
+  "L": 3,
+  "s": 1.5,
+  "kind": "1v1",
+  "party": "Az Warrior (prot)",
+  "value": 0.8475
+ },
+ {
+  "L": 3,
+  "s": 1.5,
+  "kind": "1v1",
+  "party": "Az Rogue",
+  "value": 0.6125
+ },
+ {
+  "L": 3,
+  "s": 1.5,
+  "kind": "1v1",
+  "party": "Az Mage",
+  "value": 0.3775
+ },
+ {
+  "L": 3,
+  "s": 1.5,
+  "kind": "1v1",
+  "party": "Az Priest",
+  "value": 0.0475
+ },
+ {
+  "L": 3,
+  "s": 1.5,
+  "kind": "1v1",
+  "party": "5e Fighter",
+  "value": 0.6775
+ },
+ {
+  "L": 3,
+  "s": 1.5,
+  "kind": "1v1",
+  "party": "5e Rogue",
+  "value": 0.5975
+ },
+ {
+  "L": 3,
+  "s": 1.5,
+  "kind": "1v1",
+  "party": "5e Wizard",
+  "value": 0.3375
+ },
+ {
+  "L": 3,
+  "s": 1.5,
+  "kind": "1v1",
+  "party": "5e Cleric",
+  "value": 0.3475
+ },
+ {
+  "L": 3,
+  "s": 1.5,
+  "kind": "party",
+  "party": "Az party",
+  "value": 0.0
+ },
+ {
+  "L": 3,
+  "s": 1.5,
+  "kind": "party",
+  "party": "5e party",
+  "value": 0.0
+ },
+ {
+  "L": 3,
+  "s": 1.6,
+  "kind": "1v1",
+  "party": "Az Warrior (arms)",
+  "value": 0.61
+ },
+ {
+  "L": 3,
+  "s": 1.6,
+  "kind": "1v1",
+  "party": "Az Warrior (prot)",
+  "value": 0.825
+ },
+ {
+  "L": 3,
+  "s": 1.6,
+  "kind": "1v1",
+  "party": "Az Rogue",
+  "value": 0.5725
+ },
+ {
+  "L": 3,
+  "s": 1.6,
+  "kind": "1v1",
+  "party": "Az Mage",
+  "value": 0.2825
+ },
+ {
+  "L": 3,
+  "s": 1.6,
+  "kind": "1v1",
+  "party": "Az Priest",
+  "value": 0.02
+ },
+ {
+  "L": 3,
+  "s": 1.6,
+  "kind": "1v1",
+  "party": "5e Fighter",
+  "value": 0.565
+ },
+ {
+  "L": 3,
+  "s": 1.6,
+  "kind": "1v1",
+  "party": "5e Rogue",
+  "value": 0.5325
+ },
+ {
+  "L": 3,
+  "s": 1.6,
+  "kind": "1v1",
+  "party": "5e Wizard",
+  "value": 0.2475
+ },
+ {
+  "L": 3,
+  "s": 1.6,
+  "kind": "1v1",
+  "party": "5e Cleric",
+  "value": 0.2925
+ },
+ {
+  "L": 3,
+  "s": 1.6,
+  "kind": "party",
+  "party": "Az party",
+  "value": 0.0
+ },
+ {
+  "L": 3,
+  "s": 1.6,
+  "kind": "party",
+  "party": "5e party",
+  "value": 0.0
+ },
+ {
+  "L": 5,
+  "s": 0.9,
+  "kind": "1v1",
+  "party": "Az Warrior (arms)",
+  "value": 1.0
+ },
+ {
+  "L": 5,
+  "s": 0.9,
+  "kind": "1v1",
+  "party": "Az Warrior (prot)",
+  "value": 1.0
+ },
+ {
+  "L": 5,
+  "s": 0.9,
+  "kind": "1v1",
+  "party": "Az Rogue",
+  "value": 1.0
+ },
+ {
+  "L": 5,
+  "s": 0.9,
+  "kind": "1v1",
+  "party": "Az Mage",
+  "value": 0.9075
+ },
+ {
+  "L": 5,
+  "s": 0.9,
+  "kind": "1v1",
+  "party": "Az Priest",
+  "value": 0.9575
+ },
+ {
+  "L": 5,
+  "s": 0.9,
+  "kind": "1v1",
+  "party": "5e Fighter",
+  "value": 1.0
+ },
+ {
+  "L": 5,
+  "s": 0.9,
+  "kind": "1v1",
+  "party": "5e Rogue",
+  "value": 1.0
+ },
+ {
+  "L": 5,
+  "s": 0.9,
+  "kind": "1v1",
+  "party": "5e Wizard",
+  "value": 0.8675
+ },
+ {
+  "L": 5,
+  "s": 0.9,
+  "kind": "1v1",
+  "party": "5e Cleric",
+  "value": 0.97
+ },
+ {
+  "L": 5,
+  "s": 0.9,
+  "kind": "party",
+  "party": "Az party",
+  "value": 1.0
+ },
+ {
+  "L": 5,
+  "s": 0.9,
+  "kind": "party",
+  "party": "5e party",
+  "value": 1.0
+ },
+ {
+  "L": 5,
+  "s": 1.0,
+  "kind": "1v1",
+  "party": "Az Warrior (arms)",
+  "value": 1.0
+ },
+ {
+  "L": 5,
+  "s": 1.0,
+  "kind": "1v1",
+  "party": "Az Warrior (prot)",
+  "value": 1.0
+ },
+ {
+  "L": 5,
+  "s": 1.0,
+  "kind": "1v1",
+  "party": "Az Rogue",
+  "value": 0.9925
+ },
+ {
+  "L": 5,
+  "s": 1.0,
+  "kind": "1v1",
+  "party": "Az Mage",
+  "value": 0.84
+ },
+ {
+  "L": 5,
+  "s": 1.0,
+  "kind": "1v1",
+  "party": "Az Priest",
+  "value": 0.8625
+ },
+ {
+  "L": 5,
+  "s": 1.0,
+  "kind": "1v1",
+  "party": "5e Fighter",
+  "value": 1.0
+ },
+ {
+  "L": 5,
+  "s": 1.0,
+  "kind": "1v1",
+  "party": "5e Rogue",
+  "value": 1.0
+ },
+ {
+  "L": 5,
+  "s": 1.0,
+  "kind": "1v1",
+  "party": "5e Wizard",
+  "value": 0.8075
+ },
+ {
+  "L": 5,
+  "s": 1.0,
+  "kind": "1v1",
+  "party": "5e Cleric",
+  "value": 0.95
+ },
+ {
+  "L": 5,
+  "s": 1.0,
+  "kind": "party",
+  "party": "Az party",
+  "value": 1.0
+ },
+ {
+  "L": 5,
+  "s": 1.0,
+  "kind": "party",
+  "party": "5e party",
+  "value": 1.0
+ },
+ {
+  "L": 5,
+  "s": 1.1,
+  "kind": "1v1",
+  "party": "Az Warrior (arms)",
+  "value": 0.9975
+ },
+ {
+  "L": 5,
+  "s": 1.1,
+  "kind": "1v1",
+  "party": "Az Warrior (prot)",
+  "value": 1.0
+ },
+ {
+  "L": 5,
+  "s": 1.1,
+  "kind": "1v1",
+  "party": "Az Rogue",
+  "value": 0.975
+ },
+ {
+  "L": 5,
+  "s": 1.1,
+  "kind": "1v1",
+  "party": "Az Mage",
+  "value": 0.725
+ },
+ {
+  "L": 5,
+  "s": 1.1,
+  "kind": "1v1",
+  "party": "Az Priest",
+  "value": 0.6675
+ },
+ {
+  "L": 5,
+  "s": 1.1,
+  "kind": "1v1",
+  "party": "5e Fighter",
+  "value": 1.0
+ },
+ {
+  "L": 5,
+  "s": 1.1,
+  "kind": "1v1",
+  "party": "5e Rogue",
+  "value": 0.9925
+ },
+ {
+  "L": 5,
+  "s": 1.1,
+  "kind": "1v1",
+  "party": "5e Wizard",
+  "value": 0.6475
+ },
+ {
+  "L": 5,
+  "s": 1.1,
+  "kind": "1v1",
+  "party": "5e Cleric",
+  "value": 0.9175
+ },
+ {
+  "L": 5,
+  "s": 1.1,
+  "kind": "party",
+  "party": "Az party",
+  "value": 1.0
+ },
+ {
+  "L": 5,
+  "s": 1.1,
+  "kind": "party",
+  "party": "5e party",
+  "value": 1.0
+ },
+ {
+  "L": 5,
+  "s": 1.2,
+  "kind": "1v1",
+  "party": "Az Warrior (arms)",
+  "value": 0.9875
+ },
+ {
+  "L": 5,
+  "s": 1.2,
+  "kind": "1v1",
+  "party": "Az Warrior (prot)",
+  "value": 1.0
+ },
+ {
+  "L": 5,
+  "s": 1.2,
+  "kind": "1v1",
+  "party": "Az Rogue",
+  "value": 0.95
+ },
+ {
+  "L": 5,
+  "s": 1.2,
+  "kind": "1v1",
+  "party": "Az Mage",
+  "value": 0.615
+ },
+ {
+  "L": 5,
+  "s": 1.2,
+  "kind": "1v1",
+  "party": "Az Priest",
+  "value": 0.385
+ },
+ {
+  "L": 5,
+  "s": 1.2,
+  "kind": "1v1",
+  "party": "5e Fighter",
+  "value": 0.9925
+ },
+ {
+  "L": 5,
+  "s": 1.2,
+  "kind": "1v1",
+  "party": "5e Rogue",
+  "value": 0.98
+ },
+ {
+  "L": 5,
+  "s": 1.2,
+  "kind": "1v1",
+  "party": "5e Wizard",
+  "value": 0.5175
+ },
+ {
+  "L": 5,
+  "s": 1.2,
+  "kind": "1v1",
+  "party": "5e Cleric",
+  "value": 0.805
+ },
+ {
+  "L": 5,
+  "s": 1.2,
+  "kind": "party",
+  "party": "Az party",
+  "value": 1.0
+ },
+ {
+  "L": 5,
+  "s": 1.2,
+  "kind": "party",
+  "party": "5e party",
+  "value": 0.99
+ },
+ {
+  "L": 5,
+  "s": 1.3,
+  "kind": "1v1",
+  "party": "Az Warrior (arms)",
+  "value": 0.9775
+ },
+ {
+  "L": 5,
+  "s": 1.3,
+  "kind": "1v1",
+  "party": "Az Warrior (prot)",
+  "value": 1.0
+ },
+ {
+  "L": 5,
+  "s": 1.3,
+  "kind": "1v1",
+  "party": "Az Rogue",
+  "value": 0.9275
+ },
+ {
+  "L": 5,
+  "s": 1.3,
+  "kind": "1v1",
+  "party": "Az Mage",
+  "value": 0.5075
+ },
+ {
+  "L": 5,
+  "s": 1.3,
+  "kind": "1v1",
+  "party": "Az Priest",
+  "value": 0.2125
+ },
+ {
+  "L": 5,
+  "s": 1.3,
+  "kind": "1v1",
+  "party": "5e Fighter",
+  "value": 0.98
+ },
+ {
+  "L": 5,
+  "s": 1.3,
+  "kind": "1v1",
+  "party": "5e Rogue",
+  "value": 0.9525
+ },
+ {
+  "L": 5,
+  "s": 1.3,
+  "kind": "1v1",
+  "party": "5e Wizard",
+  "value": 0.4125
+ },
+ {
+  "L": 5,
+  "s": 1.3,
+  "kind": "1v1",
+  "party": "5e Cleric",
+  "value": 0.73
+ },
+ {
+  "L": 5,
+  "s": 1.3,
+  "kind": "party",
+  "party": "Az party",
+  "value": 1.0
+ },
+ {
+  "L": 5,
+  "s": 1.3,
+  "kind": "party",
+  "party": "5e party",
+  "value": 0.9225
+ },
+ {
+  "L": 5,
+  "s": 1.4,
+  "kind": "1v1",
+  "party": "Az Warrior (arms)",
+  "value": 0.94
+ },
+ {
+  "L": 5,
+  "s": 1.4,
+  "kind": "1v1",
+  "party": "Az Warrior (prot)",
+  "value": 1.0
+ },
+ {
+  "L": 5,
+  "s": 1.4,
+  "kind": "1v1",
+  "party": "Az Rogue",
+  "value": 0.8625
+ },
+ {
+  "L": 5,
+  "s": 1.4,
+  "kind": "1v1",
+  "party": "Az Mage",
+  "value": 0.4075
+ },
+ {
+  "L": 5,
+  "s": 1.4,
+  "kind": "1v1",
+  "party": "Az Priest",
+  "value": 0.0875
+ },
+ {
+  "L": 5,
+  "s": 1.4,
+  "kind": "1v1",
+  "party": "5e Fighter",
+  "value": 0.9575
+ },
+ {
+  "L": 5,
+  "s": 1.4,
+  "kind": "1v1",
+  "party": "5e Rogue",
+  "value": 0.8975
+ },
+ {
+  "L": 5,
+  "s": 1.4,
+  "kind": "1v1",
+  "party": "5e Wizard",
+  "value": 0.29
+ },
+ {
+  "L": 5,
+  "s": 1.4,
+  "kind": "1v1",
+  "party": "5e Cleric",
+  "value": 0.66
+ },
+ {
+  "L": 5,
+  "s": 1.4,
+  "kind": "party",
+  "party": "Az party",
+  "value": 0.9875
+ },
+ {
+  "L": 5,
+  "s": 1.4,
+  "kind": "party",
+  "party": "5e party",
+  "value": 0.615
+ },
+ {
+  "L": 5,
+  "s": 1.5,
+  "kind": "1v1",
+  "party": "Az Warrior (arms)",
+  "value": 0.92
+ },
+ {
+  "L": 5,
+  "s": 1.5,
+  "kind": "1v1",
+  "party": "Az Warrior (prot)",
+  "value": 0.9975
+ },
+ {
+  "L": 5,
+  "s": 1.5,
+  "kind": "1v1",
+  "party": "Az Rogue",
+  "value": 0.7975
+ },
+ {
+  "L": 5,
+  "s": 1.5,
+  "kind": "1v1",
+  "party": "Az Mage",
+  "value": 0.32
+ },
+ {
+  "L": 5,
+  "s": 1.5,
+  "kind": "1v1",
+  "party": "Az Priest",
+  "value": 0.02
+ },
+ {
+  "L": 5,
+  "s": 1.5,
+  "kind": "1v1",
+  "party": "5e Fighter",
+  "value": 0.9475
+ },
+ {
+  "L": 5,
+  "s": 1.5,
+  "kind": "1v1",
+  "party": "5e Rogue",
+  "value": 0.8375
+ },
+ {
+  "L": 5,
+  "s": 1.5,
+  "kind": "1v1",
+  "party": "5e Wizard",
+  "value": 0.255
+ },
+ {
+  "L": 5,
+  "s": 1.5,
+  "kind": "1v1",
+  "party": "5e Cleric",
+  "value": 0.5475
+ },
+ {
+  "L": 5,
+  "s": 1.5,
+  "kind": "party",
+  "party": "Az party",
+  "value": 0.985
+ },
+ {
+  "L": 5,
+  "s": 1.5,
+  "kind": "party",
+  "party": "5e party",
+  "value": 0.2075
+ },
+ {
+  "L": 5,
+  "s": 1.6,
+  "kind": "1v1",
+  "party": "Az Warrior (arms)",
+  "value": 0.8875
+ },
+ {
+  "L": 5,
+  "s": 1.6,
+  "kind": "1v1",
+  "party": "Az Warrior (prot)",
+  "value": 0.9925
+ },
+ {
+  "L": 5,
+  "s": 1.6,
+  "kind": "1v1",
+  "party": "Az Rogue",
+  "value": 0.725
+ },
+ {
+  "L": 5,
+  "s": 1.6,
+  "kind": "1v1",
+  "party": "Az Mage",
+  "value": 0.27
+ },
+ {
+  "L": 5,
+  "s": 1.6,
+  "kind": "1v1",
+  "party": "Az Priest",
+  "value": 0.0075
+ },
+ {
+  "L": 5,
+  "s": 1.6,
+  "kind": "1v1",
+  "party": "5e Fighter",
+  "value": 0.8875
+ },
+ {
+  "L": 5,
+  "s": 1.6,
+  "kind": "1v1",
+  "party": "5e Rogue",
+  "value": 0.7575
+ },
+ {
+  "L": 5,
+  "s": 1.6,
+  "kind": "1v1",
+  "party": "5e Wizard",
+  "value": 0.175
+ },
+ {
+  "L": 5,
+  "s": 1.6,
+  "kind": "1v1",
+  "party": "5e Cleric",
+  "value": 0.4175
+ },
+ {
+  "L": 5,
+  "s": 1.6,
+  "kind": "party",
+  "party": "Az party",
+  "value": 0.9375
+ },
+ {
+  "L": 5,
+  "s": 1.6,
+  "kind": "party",
+  "party": "5e party",
+  "value": 0.0475
+ }
+]
