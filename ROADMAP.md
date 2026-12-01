@@ -3,7 +3,7 @@
 ## Build Order
 
 1. ✅ Core rules, all 8 races, Warrior (template class)
-2. ⬜ **Review pass**: simulated playtests of every class (see Simulation Plan, to be written)
+2. ⬜ **Review pass**: simulated playtests of every class (plan: [docs/simulation-plan.md](docs/simulation-plan.md))
 3. ✅ Rogue (Energy and Combo Points: the second resource system)
 4. ✅ Mage (Mana, spell Ranks, wands: sets the template for casters)
 5. ✅ Priest · ✅ Companion rules · ✅ Warlock (demons) · ✅ Hunter (beasts, ammunition)
