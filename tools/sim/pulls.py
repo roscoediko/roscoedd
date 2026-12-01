@@ -5,22 +5,21 @@ from concurrent.futures import ProcessPoolExecutor
 
 import scenarios
 from engine import Battle, Dice
-from scenarios import COMPS, make_level_monsters, revive_between_fights
-from azeroth import Priest
+from scenarios import COMPS, make_level_monsters, revive_between_fights, day_buffs, fight_buffs, give_healthstones
 
 
 def day(L, comp_fn, grade, count, party_n, seed):
     dice = Dice(random.Random(seed))
     pcs = comp_fn(L)
-    if any(isinstance(p, Priest) for p in pcs):
-        for p in pcs:
-            p.max_hp += 3; p.hp += 3
+    day_buffs(pcs)
     rounds, results = [], []
     for i in range(4):
         mons = make_level_monsters(L, grade, party_n if i == 3 else count, i == 3)
         for p in pcs:
             p.reset_fight()
-        b = Battle(pcs, mons, dice)
+        fight_buffs(pcs)
+        pets = [pet for p in pcs if not p.dead and hasattr(p, "make_pet") for pet in [p.make_pet()] if pet]
+        b = Battle(pcs + pets, mons, dice)
         res = b.run()
         results.append(res); rounds.append(b.round)
         if res != "win":
@@ -30,6 +29,7 @@ def day(L, comp_fn, grade, count, party_n, seed):
         revive_between_fights(pcs)
         for p in pcs:
             p.short_rest(dice)
+        give_healthstones(pcs)
     return results, rounds, sum(p.dead for p in pcs)
 
 

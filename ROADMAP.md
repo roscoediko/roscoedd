@@ -3,7 +3,7 @@
 ## Build Order
 
 1. ✅ Core rules, all 8 races, Warrior (template class)
-2. ◐ **Review pass**: simulated playtests (plan: [docs/simulation-plan.md](docs/simulation-plan.md)). First round done for Warrior, Rogue, Mage, Priest at levels 1/3/5: [reports/sim/report.md](reports/sim/report.md). Next: decide fixes, add the other five classes and higher levels, write the level-based Bestiary chapter
+2. ◐ **Review pass**: simulated playtests (plan: [docs/simulation-plan.md](docs/simulation-plan.md)). Rounds 1–2 done for all nine classes at levels 1/3/5: [reports/sim/report.md](reports/sim/report.md). Next: decide issues 7–10, simulate levels 7–20 to confirm the Bestiary table
 3. ✅ Rogue (Energy and Combo Points: the second resource system)
 4. ✅ Mage (Mana, spell Ranks, wands: sets the template for casters)
 5. ✅ Priest · ✅ Companion rules · ✅ Warlock (demons) · ✅ Hunter (beasts, ammunition)
@@ -11,7 +11,8 @@
 7. ✅ Chapter 5: Backgrounds and Professions (crafting: ranks + practice marks, one-check consumables, size-based gear progress (1/2/3, Rare 5, Epic 15), recipes as loot, rare finds, creature-based skinning, cross-profession components, disenchanting by rarity, smelting and alloys)
 8. ✅ Chapter 6: Equipment (firearms, wands, food and water, bags, item quality: grey/white/green/blue/purple)
 9. ✅ Chapter 7: Ability index (keywords, abilities by role, generated per-class tables)
-10. ✅ Chapter 8: The World (reputation marks, zones, dungeons, raids, tier sets, loot guidelines, monster conversion, travel, optional PvP)
+10. ✅ Chapter 9: Bestiary (level-based monster table, grades, encounter building, boss template, SRD conversion)
+10b. ✅ Chapter 8: The World (reputation marks, zones, dungeons, raids, tier sets, loot guidelines, monster conversion, travel, optional PvP)
 11. ⬜ Structured class data (JSON/YAML) and prototype interactive character sheets
 12. ⬜ Convert to Homebrewery format (`\page`, `{{note}}` and `{{monster}}` blocks, class tables), then publish
 

@@ -6,9 +6,9 @@
   "grade": "elite",
   "count": 1,
   "first": 1.0,
-  "day": 0.98,
-  "deaths": 0.0025,
-  "rounds": 1.9325
+  "day": 0.9725,
+  "deaths": 0.0125,
+  "rounds": 2.045
  },
  {
   "L": 1,
@@ -17,9 +17,9 @@
   "grade": "elite",
   "count": 2,
   "first": 1.0,
-  "day": 0.9625,
-  "deaths": 0.015,
-  "rounds": 3.535
+  "day": 0.9725,
+  "deaths": 0.0175,
+  "rounds": 3.795
  },
  {
   "L": 1,
@@ -27,10 +27,10 @@
   "party": "Az party",
   "grade": "elite",
   "count": 3,
-  "first": 0.98,
-  "day": 0.8925,
-  "deaths": 0.1025,
-  "rounds": 5.2375
+  "first": 0.99,
+  "day": 0.9,
+  "deaths": 0.0775,
+  "rounds": 5.61
  },
  {
   "L": 1,
@@ -38,10 +38,10 @@
   "party": "Az party",
   "grade": "elite",
   "count": 4,
-  "first": 0.8725,
-  "day": 0.555,
-  "deaths": 0.2875,
-  "rounds": 7.0475
+  "first": 0.86,
+  "day": 0.4675,
+  "deaths": 0.2675,
+  "rounds": 7.6875
  },
  {
   "L": 1,
@@ -49,10 +49,10 @@
   "party": "Az party",
   "grade": "elite",
   "count": 5,
-  "first": 0.5675,
-  "day": 0.115,
-  "deaths": 0.2675,
-  "rounds": 7.6
+  "first": 0.48,
+  "day": 0.0575,
+  "deaths": 0.215,
+  "rounds": 7.825
  },
  {
   "L": 1,
@@ -63,7 +63,7 @@
   "first": 1.0,
   "day": 1.0,
   "deaths": 0.0025,
-  "rounds": 2.6475
+  "rounds": 2.92
  },
  {
   "L": 1,
@@ -71,10 +71,10 @@
   "party": "Az party",
   "grade": "normal",
   "count": 6,
-  "first": 0.875,
-  "day": 0.6175,
+  "first": 0.84,
+  "day": 0.5325,
   "deaths": 0.195,
-  "rounds": 5.4275
+  "rounds": 6.085
  },
  {
   "L": 1,
@@ -82,10 +82,98 @@
   "party": "Az party",
   "grade": "normal",
   "count": 9,
-  "first": 0.205,
+  "first": 0.1075,
+  "day": 0.0025,
+  "deaths": 0.0675,
+  "rounds": 4.7225
+ },
+ {
+  "L": 1,
+  "format": "3v3",
+  "party": "Az party B",
+  "grade": "elite",
+  "count": 1,
+  "first": 1.0,
+  "day": 0.7775,
+  "deaths": 0.03,
+  "rounds": 2.5675
+ },
+ {
+  "L": 1,
+  "format": "3v3",
+  "party": "Az party B",
+  "grade": "elite",
+  "count": 2,
+  "first": 1.0,
+  "day": 0.7275,
+  "deaths": 0.03,
+  "rounds": 4.935
+ },
+ {
+  "L": 1,
+  "format": "3v3",
+  "party": "Az party B",
+  "grade": "elite",
+  "count": 3,
+  "first": 0.9425,
+  "day": 0.5875,
+  "deaths": 0.0525,
+  "rounds": 7.6875
+ },
+ {
+  "L": 1,
+  "format": "3v3",
+  "party": "Az party B",
+  "grade": "elite",
+  "count": 4,
+  "first": 0.6775,
+  "day": 0.1875,
+  "deaths": 0.0625,
+  "rounds": 9.35
+ },
+ {
+  "L": 1,
+  "format": "3v3",
+  "party": "Az party B",
+  "grade": "elite",
+  "count": 5,
+  "first": 0.19,
+  "day": 0.0075,
+  "deaths": 0.05,
+  "rounds": 7.1975
+ },
+ {
+  "L": 1,
+  "format": "3v3",
+  "party": "Az party B",
+  "grade": "normal",
+  "count": 3,
+  "first": 1.0,
+  "day": 0.9925,
+  "deaths": 0.01,
+  "rounds": 3.85
+ },
+ {
+  "L": 1,
+  "format": "3v3",
+  "party": "Az party B",
+  "grade": "normal",
+  "count": 6,
+  "first": 0.5775,
+  "day": 0.185,
+  "deaths": 0.08,
+  "rounds": 6.9575
+ },
+ {
+  "L": 1,
+  "format": "3v3",
+  "party": "Az party B",
+  "grade": "normal",
+  "count": 9,
+  "first": 0.03,
   "day": 0.0,
-  "deaths": 0.105,
-  "rounds": 5.0125
+  "deaths": 0.0275,
+  "rounds": 3.7825
  },
  {
   "L": 1,
@@ -182,9 +270,9 @@
   "grade": "elite",
   "count": 1,
   "first": 1.0,
-  "day": 0.9675,
-  "deaths": 0.0275,
-  "rounds": 1.6075
+  "day": 0.9625,
+  "deaths": 0.0175,
+  "rounds": 1.7375
  },
  {
   "L": 1,
@@ -193,9 +281,9 @@
   "grade": "elite",
   "count": 2,
   "first": 1.0,
-  "day": 0.94,
-  "deaths": 0.0425,
-  "rounds": 2.9075
+  "day": 0.9525,
+  "deaths": 0.0325,
+  "rounds": 2.98
  },
  {
   "L": 1,
@@ -204,9 +292,9 @@
   "grade": "elite",
   "count": 3,
   "first": 1.0,
-  "day": 0.9225,
-  "deaths": 0.0675,
-  "rounds": 4.16
+  "day": 0.9375,
+  "deaths": 0.0375,
+  "rounds": 4.58
  },
  {
   "L": 1,
@@ -214,10 +302,10 @@
   "party": "Az party",
   "grade": "elite",
   "count": 4,
-  "first": 0.9725,
-  "day": 0.7725,
-  "deaths": 0.255,
-  "rounds": 5.7275
+  "first": 0.965,
+  "day": 0.7625,
+  "deaths": 0.245,
+  "rounds": 6.1875
  },
  {
   "L": 1,
@@ -225,10 +313,10 @@
   "party": "Az party",
   "grade": "elite",
   "count": 5,
-  "first": 0.82,
+  "first": 0.7625,
   "day": 0.3825,
-  "deaths": 0.54,
-  "rounds": 7.3325
+  "deaths": 0.4375,
+  "rounds": 7.8525
  },
  {
   "L": 1,
@@ -236,10 +324,10 @@
   "party": "Az party",
   "grade": "normal",
   "count": 4,
-  "first": 0.9975,
-  "day": 0.9975,
-  "deaths": 0.01,
-  "rounds": 2.945
+  "first": 1.0,
+  "day": 1.0,
+  "deaths": 0.005,
+  "rounds": 3.0575
  },
  {
   "L": 1,
@@ -247,10 +335,10 @@
   "party": "Az party",
   "grade": "normal",
   "count": 8,
-  "first": 0.8,
-  "day": 0.33,
-  "deaths": 0.3675,
-  "rounds": 5.7925
+  "first": 0.7075,
+  "day": 0.2975,
+  "deaths": 0.3375,
+  "rounds": 6.0675
  },
  {
   "L": 1,
@@ -258,10 +346,98 @@
   "party": "Az party",
   "grade": "normal",
   "count": 12,
-  "first": 0.0375,
+  "first": 0.0275,
   "day": 0.0,
-  "deaths": 0.06,
-  "rounds": 3.8275
+  "deaths": 0.065,
+  "rounds": 3.825
+ },
+ {
+  "L": 1,
+  "format": "4v4",
+  "party": "Az party B",
+  "grade": "elite",
+  "count": 1,
+  "first": 1.0,
+  "day": 0.95,
+  "deaths": 0.0225,
+  "rounds": 1.85
+ },
+ {
+  "L": 1,
+  "format": "4v4",
+  "party": "Az party B",
+  "grade": "elite",
+  "count": 2,
+  "first": 1.0,
+  "day": 0.9475,
+  "deaths": 0.0225,
+  "rounds": 3.165
+ },
+ {
+  "L": 1,
+  "format": "4v4",
+  "party": "Az party B",
+  "grade": "elite",
+  "count": 3,
+  "first": 1.0,
+  "day": 0.95,
+  "deaths": 0.0225,
+  "rounds": 4.8525
+ },
+ {
+  "L": 1,
+  "format": "4v4",
+  "party": "Az party B",
+  "grade": "elite",
+  "count": 4,
+  "first": 0.9975,
+  "day": 0.9275,
+  "deaths": 0.0525,
+  "rounds": 7.1175
+ },
+ {
+  "L": 1,
+  "format": "4v4",
+  "party": "Az party B",
+  "grade": "elite",
+  "count": 5,
+  "first": 0.95,
+  "day": 0.7775,
+  "deaths": 0.1225,
+  "rounds": 9.4375
+ },
+ {
+  "L": 1,
+  "format": "4v4",
+  "party": "Az party B",
+  "grade": "normal",
+  "count": 4,
+  "first": 1.0,
+  "day": 0.9975,
+  "deaths": 0,
+  "rounds": 3.2575
+ },
+ {
+  "L": 1,
+  "format": "4v4",
+  "party": "Az party B",
+  "grade": "normal",
+  "count": 8,
+  "first": 0.81,
+  "day": 0.5375,
+  "deaths": 0.1925,
+  "rounds": 7.495
+ },
+ {
+  "L": 1,
+  "format": "4v4",
+  "party": "Az party B",
+  "grade": "normal",
+  "count": 12,
+  "first": 0.0875,
+  "day": 0.0,
+  "deaths": 0.0575,
+  "rounds": 5.485
  },
  {
   "L": 1,
@@ -358,9 +534,9 @@
   "grade": "elite",
   "count": 1,
   "first": 1.0,
-  "day": 0.99,
-  "deaths": 0.02,
-  "rounds": 1.37
+  "day": 0.9925,
+  "deaths": 0.0075,
+  "rounds": 1.395
  },
  {
   "L": 1,
@@ -369,9 +545,9 @@
   "grade": "elite",
   "count": 2,
   "first": 1.0,
-  "day": 0.9925,
-  "deaths": 0.02,
-  "rounds": 2.2725
+  "day": 0.985,
+  "deaths": 0.0125,
+  "rounds": 2.34
  },
  {
   "L": 1,
@@ -380,9 +556,9 @@
   "grade": "elite",
   "count": 3,
   "first": 1.0,
-  "day": 0.985,
-  "deaths": 0.0175,
-  "rounds": 3.275
+  "day": 0.99,
+  "deaths": 0.015,
+  "rounds": 3.335
  },
  {
   "L": 1,
@@ -390,10 +566,10 @@
   "party": "Az party",
   "grade": "elite",
   "count": 4,
-  "first": 1.0,
-  "day": 0.9675,
-  "deaths": 0.065,
-  "rounds": 4.38
+  "first": 0.9975,
+  "day": 0.9825,
+  "deaths": 0.045,
+  "rounds": 4.3375
  },
  {
   "L": 1,
@@ -402,9 +578,9 @@
   "grade": "elite",
   "count": 5,
   "first": 0.9925,
-  "day": 0.885,
-  "deaths": 0.2025,
-  "rounds": 5.485
+  "day": 0.9175,
+  "deaths": 0.1625,
+  "rounds": 5.4075
  },
  {
   "L": 1,
@@ -414,8 +590,8 @@
   "count": 5,
   "first": 1.0,
   "day": 1.0,
-  "deaths": 0.0025,
-  "rounds": 2.8375
+  "deaths": 0,
+  "rounds": 2.7875
  },
  {
   "L": 1,
@@ -423,10 +599,10 @@
   "party": "Az party",
   "grade": "normal",
   "count": 10,
-  "first": 0.8125,
-  "day": 0.405,
-  "deaths": 0.5225,
-  "rounds": 5.71
+  "first": 0.8,
+  "day": 0.3875,
+  "deaths": 0.445,
+  "rounds": 5.7975
  },
  {
   "L": 1,
@@ -434,10 +610,186 @@
   "party": "Az party",
   "grade": "normal",
   "count": 15,
-  "first": 0.0425,
+  "first": 0.035,
   "day": 0.0,
-  "deaths": 0.105,
+  "deaths": 0.115,
   "rounds": 4.1025
+ },
+ {
+  "L": 1,
+  "format": "5v5",
+  "party": "Az party B",
+  "grade": "elite",
+  "count": 1,
+  "first": 1.0,
+  "day": 0.975,
+  "deaths": 0.025,
+  "rounds": 1.645
+ },
+ {
+  "L": 1,
+  "format": "5v5",
+  "party": "Az party B",
+  "grade": "elite",
+  "count": 2,
+  "first": 1.0,
+  "day": 0.9825,
+  "deaths": 0.03,
+  "rounds": 2.7875
+ },
+ {
+  "L": 1,
+  "format": "5v5",
+  "party": "Az party B",
+  "grade": "elite",
+  "count": 3,
+  "first": 1.0,
+  "day": 0.955,
+  "deaths": 0.04,
+  "rounds": 4.12
+ },
+ {
+  "L": 1,
+  "format": "5v5",
+  "party": "Az party B",
+  "grade": "elite",
+  "count": 4,
+  "first": 1.0,
+  "day": 0.955,
+  "deaths": 0.04,
+  "rounds": 5.775
+ },
+ {
+  "L": 1,
+  "format": "5v5",
+  "party": "Az party B",
+  "grade": "elite",
+  "count": 5,
+  "first": 1.0,
+  "day": 0.9725,
+  "deaths": 0.0275,
+  "rounds": 7.7525
+ },
+ {
+  "L": 1,
+  "format": "5v5",
+  "party": "Az party B",
+  "grade": "normal",
+  "count": 5,
+  "first": 1.0,
+  "day": 1.0,
+  "deaths": 0,
+  "rounds": 3.5725
+ },
+ {
+  "L": 1,
+  "format": "5v5",
+  "party": "Az party B",
+  "grade": "normal",
+  "count": 10,
+  "first": 0.9575,
+  "day": 0.8625,
+  "deaths": 0.1125,
+  "rounds": 8.4325
+ },
+ {
+  "L": 1,
+  "format": "5v5",
+  "party": "Az party B",
+  "grade": "normal",
+  "count": 15,
+  "first": 0.145,
+  "day": 0.0,
+  "deaths": 0.1125,
+  "rounds": 7.3575
+ },
+ {
+  "L": 1,
+  "format": "5v5",
+  "party": "Az party C",
+  "grade": "elite",
+  "count": 1,
+  "first": 1.0,
+  "day": 0.975,
+  "deaths": 0.035,
+  "rounds": 1.385
+ },
+ {
+  "L": 1,
+  "format": "5v5",
+  "party": "Az party C",
+  "grade": "elite",
+  "count": 2,
+  "first": 1.0,
+  "day": 0.98,
+  "deaths": 0.0175,
+  "rounds": 2.38
+ },
+ {
+  "L": 1,
+  "format": "5v5",
+  "party": "Az party C",
+  "grade": "elite",
+  "count": 3,
+  "first": 1.0,
+  "day": 0.955,
+  "deaths": 0.0325,
+  "rounds": 3.4625
+ },
+ {
+  "L": 1,
+  "format": "5v5",
+  "party": "Az party C",
+  "grade": "elite",
+  "count": 4,
+  "first": 1.0,
+  "day": 0.9375,
+  "deaths": 0.1175,
+  "rounds": 4.6675
+ },
+ {
+  "L": 1,
+  "format": "5v5",
+  "party": "Az party C",
+  "grade": "elite",
+  "count": 5,
+  "first": 0.96,
+  "day": 0.74,
+  "deaths": 0.4475,
+  "rounds": 6.21
+ },
+ {
+  "L": 1,
+  "format": "5v5",
+  "party": "Az party C",
+  "grade": "normal",
+  "count": 5,
+  "first": 1.0,
+  "day": 1.0,
+  "deaths": 0.0075,
+  "rounds": 2.935
+ },
+ {
+  "L": 1,
+  "format": "5v5",
+  "party": "Az party C",
+  "grade": "normal",
+  "count": 10,
+  "first": 0.705,
+  "day": 0.205,
+  "deaths": 0.6025,
+  "rounds": 6.4075
+ },
+ {
+  "L": 1,
+  "format": "5v5",
+  "party": "Az party C",
+  "grade": "normal",
+  "count": 15,
+  "first": 0.01,
+  "day": 0.0,
+  "deaths": 0.0875,
+  "rounds": 3.8775
  },
  {
   "L": 1,
@@ -534,9 +886,9 @@
   "grade": "elite",
   "count": 1,
   "first": 1.0,
-  "day": 0.86,
-  "deaths": 0.0725,
-  "rounds": 2.9575
+  "day": 0.84,
+  "deaths": 0.0575,
+  "rounds": 3.1525
  },
  {
   "L": 3,
@@ -545,9 +897,9 @@
   "grade": "elite",
   "count": 2,
   "first": 1.0,
-  "day": 0.8225,
-  "deaths": 0.0975,
-  "rounds": 5.6625
+  "day": 0.81,
+  "deaths": 0.0825,
+  "rounds": 6.0125
  },
  {
   "L": 3,
@@ -555,10 +907,10 @@
   "party": "Az party",
   "grade": "elite",
   "count": 3,
-  "first": 0.89,
-  "day": 0.375,
-  "deaths": 0.375,
-  "rounds": 8.8625
+  "first": 0.8525,
+  "day": 0.4,
+  "deaths": 0.325,
+  "rounds": 9.115
  },
  {
   "L": 3,
@@ -566,10 +918,10 @@
   "party": "Az party",
   "grade": "elite",
   "count": 4,
-  "first": 0.2375,
-  "day": 0.015,
-  "deaths": 0.3,
-  "rounds": 8.455
+  "first": 0.2625,
+  "day": 0.005,
+  "deaths": 0.2875,
+  "rounds": 8.7675
  },
  {
   "L": 3,
@@ -579,8 +931,8 @@
   "count": 5,
   "first": 0.0075,
   "day": 0.0,
-  "deaths": 0.135,
-  "rounds": 5.79
+  "deaths": 0.0875,
+  "rounds": 5.81
  },
  {
   "L": 3,
@@ -589,9 +941,9 @@
   "grade": "normal",
   "count": 3,
   "first": 0.9975,
-  "day": 0.98,
-  "deaths": 0.0325,
-  "rounds": 4.345
+  "day": 0.9825,
+  "deaths": 0.01,
+  "rounds": 4.6775
  },
  {
   "L": 3,
@@ -599,10 +951,10 @@
   "party": "Az party",
   "grade": "normal",
   "count": 6,
-  "first": 0.4,
-  "day": 0.0375,
-  "deaths": 0.29,
-  "rounds": 7.325
+  "first": 0.395,
+  "day": 0.0275,
+  "deaths": 0.3125,
+  "rounds": 7.58
  },
  {
   "L": 3,
@@ -612,8 +964,96 @@
   "count": 9,
   "first": 0.0,
   "day": 0.0,
-  "deaths": 0.0475,
+  "deaths": 0.0125,
   "rounds": 3.9225
+ },
+ {
+  "L": 3,
+  "format": "3v3",
+  "party": "Az party B",
+  "grade": "elite",
+  "count": 1,
+  "first": 1.0,
+  "day": 0.995,
+  "deaths": 0.0025,
+  "rounds": 2.4025
+ },
+ {
+  "L": 3,
+  "format": "3v3",
+  "party": "Az party B",
+  "grade": "elite",
+  "count": 2,
+  "first": 1.0,
+  "day": 1.0,
+  "deaths": 0,
+  "rounds": 4.3225
+ },
+ {
+  "L": 3,
+  "format": "3v3",
+  "party": "Az party B",
+  "grade": "elite",
+  "count": 3,
+  "first": 1.0,
+  "day": 0.99,
+  "deaths": 0.015,
+  "rounds": 6.5625
+ },
+ {
+  "L": 3,
+  "format": "3v3",
+  "party": "Az party B",
+  "grade": "elite",
+  "count": 4,
+  "first": 0.9825,
+  "day": 0.85,
+  "deaths": 0.1025,
+  "rounds": 9.44
+ },
+ {
+  "L": 3,
+  "format": "3v3",
+  "party": "Az party B",
+  "grade": "elite",
+  "count": 5,
+  "first": 0.7025,
+  "day": 0.295,
+  "deaths": 0.205,
+  "rounds": 11.165
+ },
+ {
+  "L": 3,
+  "format": "3v3",
+  "party": "Az party B",
+  "grade": "normal",
+  "count": 3,
+  "first": 1.0,
+  "day": 1.0,
+  "deaths": 0,
+  "rounds": 3.325
+ },
+ {
+  "L": 3,
+  "format": "3v3",
+  "party": "Az party B",
+  "grade": "normal",
+  "count": 6,
+  "first": 0.97,
+  "day": 0.9125,
+  "deaths": 0.0325,
+  "rounds": 6.9925
+ },
+ {
+  "L": 3,
+  "format": "3v3",
+  "party": "Az party B",
+  "grade": "normal",
+  "count": 9,
+  "first": 0.285,
+  "day": 0.01,
+  "deaths": 0.0775,
+  "rounds": 7.7925
  },
  {
   "L": 3,
@@ -710,9 +1150,9 @@
   "grade": "elite",
   "count": 1,
   "first": 1.0,
-  "day": 0.73,
-  "deaths": 0.14,
-  "rounds": 2.3325
+  "day": 0.7625,
+  "deaths": 0.0925,
+  "rounds": 2.5
  },
  {
   "L": 3,
@@ -721,9 +1161,9 @@
   "grade": "elite",
   "count": 2,
   "first": 1.0,
-  "day": 0.7175,
-  "deaths": 0.17,
-  "rounds": 4.7325
+  "day": 0.7575,
+  "deaths": 0.1625,
+  "rounds": 5.0075
  },
  {
   "L": 3,
@@ -731,10 +1171,10 @@
   "party": "Az party",
   "grade": "elite",
   "count": 3,
-  "first": 0.95,
-  "day": 0.49,
-  "deaths": 0.48,
-  "rounds": 8.0125
+  "first": 0.9475,
+  "day": 0.55,
+  "deaths": 0.385,
+  "rounds": 8.38
  },
  {
   "L": 3,
@@ -742,10 +1182,10 @@
   "party": "Az party",
   "grade": "elite",
   "count": 4,
-  "first": 0.625,
-  "day": 0.0575,
-  "deaths": 0.785,
-  "rounds": 10.08
+  "first": 0.56,
+  "day": 0.0375,
+  "deaths": 0.7625,
+  "rounds": 10.6325
  },
  {
   "L": 3,
@@ -753,10 +1193,10 @@
   "party": "Az party",
   "grade": "elite",
   "count": 5,
-  "first": 0.0925,
+  "first": 0.1,
   "day": 0.0,
-  "deaths": 0.3825,
-  "rounds": 8.1775
+  "deaths": 0.38,
+  "rounds": 8.1375
  },
  {
   "L": 3,
@@ -764,10 +1204,10 @@
   "party": "Az party",
   "grade": "normal",
   "count": 4,
-  "first": 0.9975,
-  "day": 0.93,
-  "deaths": 0.1525,
-  "rounds": 5.23
+  "first": 0.9875,
+  "day": 0.94,
+  "deaths": 0.1025,
+  "rounds": 5.4275
  },
  {
   "L": 3,
@@ -775,10 +1215,10 @@
   "party": "Az party",
   "grade": "normal",
   "count": 8,
-  "first": 0.0925,
+  "first": 0.065,
   "day": 0.0,
-  "deaths": 0.27,
-  "rounds": 6.5325
+  "deaths": 0.205,
+  "rounds": 6.3325
  },
  {
   "L": 3,
@@ -788,8 +1228,96 @@
   "count": 12,
   "first": 0.0,
   "day": 0.0,
-  "deaths": 0.02,
-  "rounds": 3.3625
+  "deaths": 0.025,
+  "rounds": 3.45
+ },
+ {
+  "L": 3,
+  "format": "4v4",
+  "party": "Az party B",
+  "grade": "elite",
+  "count": 1,
+  "first": 1.0,
+  "day": 1.0,
+  "deaths": 0,
+  "rounds": 1.9875
+ },
+ {
+  "L": 3,
+  "format": "4v4",
+  "party": "Az party B",
+  "grade": "elite",
+  "count": 2,
+  "first": 1.0,
+  "day": 0.995,
+  "deaths": 0,
+  "rounds": 3.4925
+ },
+ {
+  "L": 3,
+  "format": "4v4",
+  "party": "Az party B",
+  "grade": "elite",
+  "count": 3,
+  "first": 1.0,
+  "day": 0.995,
+  "deaths": 0.0075,
+  "rounds": 5.21
+ },
+ {
+  "L": 3,
+  "format": "4v4",
+  "party": "Az party B",
+  "grade": "elite",
+  "count": 4,
+  "first": 1.0,
+  "day": 0.9975,
+  "deaths": 0.0025,
+  "rounds": 7.285
+ },
+ {
+  "L": 3,
+  "format": "4v4",
+  "party": "Az party B",
+  "grade": "elite",
+  "count": 5,
+  "first": 0.98,
+  "day": 0.9075,
+  "deaths": 0.0925,
+  "rounds": 9.6575
+ },
+ {
+  "L": 3,
+  "format": "4v4",
+  "party": "Az party B",
+  "grade": "normal",
+  "count": 4,
+  "first": 1.0,
+  "day": 1.0,
+  "deaths": 0,
+  "rounds": 3.6875
+ },
+ {
+  "L": 3,
+  "format": "4v4",
+  "party": "Az party B",
+  "grade": "normal",
+  "count": 8,
+  "first": 0.9575,
+  "day": 0.8175,
+  "deaths": 0.1275,
+  "rounds": 8.0025
+ },
+ {
+  "L": 3,
+  "format": "4v4",
+  "party": "Az party B",
+  "grade": "normal",
+  "count": 12,
+  "first": 0.1,
+  "day": 0.0,
+  "deaths": 0.0925,
+  "rounds": 7.1825
  },
  {
   "L": 3,
@@ -886,9 +1414,9 @@
   "grade": "elite",
   "count": 1,
   "first": 1.0,
-  "day": 0.8475,
-  "deaths": 0.14,
-  "rounds": 2.015
+  "day": 0.8875,
+  "deaths": 0.1025,
+  "rounds": 2.0075
  },
  {
   "L": 3,
@@ -897,9 +1425,9 @@
   "grade": "elite",
   "count": 2,
   "first": 1.0,
-  "day": 0.88,
-  "deaths": 0.1375,
-  "rounds": 3.5725
+  "day": 0.87,
+  "deaths": 0.11,
+  "rounds": 3.6225
  },
  {
   "L": 3,
@@ -908,9 +1436,9 @@
   "grade": "elite",
   "count": 3,
   "first": 1.0,
-  "day": 0.795,
-  "deaths": 0.2675,
-  "rounds": 5.87
+  "day": 0.8275,
+  "deaths": 0.1925,
+  "rounds": 5.705
  },
  {
   "L": 3,
@@ -918,10 +1446,10 @@
   "party": "Az party",
   "grade": "elite",
   "count": 4,
-  "first": 0.955,
-  "day": 0.395,
-  "deaths": 0.8525,
-  "rounds": 8.175
+  "first": 0.975,
+  "day": 0.5,
+  "deaths": 0.7325,
+  "rounds": 7.965
  },
  {
   "L": 3,
@@ -929,10 +1457,10 @@
   "party": "Az party",
   "grade": "elite",
   "count": 5,
-  "first": 0.5775,
-  "day": 0.035,
-  "deaths": 1.0475,
-  "rounds": 10.1475
+  "first": 0.6575,
+  "day": 0.04,
+  "deaths": 1.0775,
+  "rounds": 10.14
  },
  {
   "L": 3,
@@ -941,9 +1469,9 @@
   "grade": "normal",
   "count": 5,
   "first": 1.0,
-  "day": 0.965,
-  "deaths": 0.1425,
-  "rounds": 5.02
+  "day": 0.9725,
+  "deaths": 0.11,
+  "rounds": 5.0525
  },
  {
   "L": 3,
@@ -951,10 +1479,10 @@
   "party": "Az party",
   "grade": "normal",
   "count": 10,
-  "first": 0.0475,
+  "first": 0.0575,
   "day": 0.0,
-  "deaths": 0.3625,
-  "rounds": 6.225
+  "deaths": 0.42,
+  "rounds": 6.2625
  },
  {
   "L": 3,
@@ -964,8 +1492,184 @@
   "count": 15,
   "first": 0.0,
   "day": 0.0,
-  "deaths": 0.0325,
-  "rounds": 3.3325
+  "deaths": 0.0175,
+  "rounds": 3.355
+ },
+ {
+  "L": 3,
+  "format": "5v5",
+  "party": "Az party B",
+  "grade": "elite",
+  "count": 1,
+  "first": 1.0,
+  "day": 1.0,
+  "deaths": 0.0025,
+  "rounds": 1.83
+ },
+ {
+  "L": 3,
+  "format": "5v5",
+  "party": "Az party B",
+  "grade": "elite",
+  "count": 2,
+  "first": 1.0,
+  "day": 0.9975,
+  "deaths": 0,
+  "rounds": 3.17
+ },
+ {
+  "L": 3,
+  "format": "5v5",
+  "party": "Az party B",
+  "grade": "elite",
+  "count": 3,
+  "first": 1.0,
+  "day": 1.0,
+  "deaths": 0,
+  "rounds": 4.78
+ },
+ {
+  "L": 3,
+  "format": "5v5",
+  "party": "Az party B",
+  "grade": "elite",
+  "count": 4,
+  "first": 1.0,
+  "day": 0.9975,
+  "deaths": 0.0025,
+  "rounds": 6.5575
+ },
+ {
+  "L": 3,
+  "format": "5v5",
+  "party": "Az party B",
+  "grade": "elite",
+  "count": 5,
+  "first": 1.0,
+  "day": 1.0,
+  "deaths": 0.005,
+  "rounds": 8.665
+ },
+ {
+  "L": 3,
+  "format": "5v5",
+  "party": "Az party B",
+  "grade": "normal",
+  "count": 5,
+  "first": 1.0,
+  "day": 1.0,
+  "deaths": 0,
+  "rounds": 4.0125
+ },
+ {
+  "L": 3,
+  "format": "5v5",
+  "party": "Az party B",
+  "grade": "normal",
+  "count": 10,
+  "first": 0.9575,
+  "day": 0.805,
+  "deaths": 0.2125,
+  "rounds": 9.7125
+ },
+ {
+  "L": 3,
+  "format": "5v5",
+  "party": "Az party B",
+  "grade": "normal",
+  "count": 15,
+  "first": 0.0225,
+  "day": 0.0,
+  "deaths": 0.1825,
+  "rounds": 7.4875
+ },
+ {
+  "L": 3,
+  "format": "5v5",
+  "party": "Az party C",
+  "grade": "elite",
+  "count": 1,
+  "first": 1.0,
+  "day": 0.995,
+  "deaths": 0.005,
+  "rounds": 1.9025
+ },
+ {
+  "L": 3,
+  "format": "5v5",
+  "party": "Az party C",
+  "grade": "elite",
+  "count": 2,
+  "first": 1.0,
+  "day": 1.0,
+  "deaths": 0.0125,
+  "rounds": 3.185
+ },
+ {
+  "L": 3,
+  "format": "5v5",
+  "party": "Az party C",
+  "grade": "elite",
+  "count": 3,
+  "first": 1.0,
+  "day": 0.9975,
+  "deaths": 0.02,
+  "rounds": 4.7075
+ },
+ {
+  "L": 3,
+  "format": "5v5",
+  "party": "Az party C",
+  "grade": "elite",
+  "count": 4,
+  "first": 1.0,
+  "day": 0.9775,
+  "deaths": 0.0625,
+  "rounds": 6.3225
+ },
+ {
+  "L": 3,
+  "format": "5v5",
+  "party": "Az party C",
+  "grade": "elite",
+  "count": 5,
+  "first": 0.985,
+  "day": 0.88,
+  "deaths": 0.2425,
+  "rounds": 8.2325
+ },
+ {
+  "L": 3,
+  "format": "5v5",
+  "party": "Az party C",
+  "grade": "normal",
+  "count": 5,
+  "first": 1.0,
+  "day": 1.0,
+  "deaths": 0,
+  "rounds": 3.8
+ },
+ {
+  "L": 3,
+  "format": "5v5",
+  "party": "Az party C",
+  "grade": "normal",
+  "count": 10,
+  "first": 0.775,
+  "day": 0.3075,
+  "deaths": 0.645,
+  "rounds": 8.3775
+ },
+ {
+  "L": 3,
+  "format": "5v5",
+  "party": "Az party C",
+  "grade": "normal",
+  "count": 15,
+  "first": 0.005,
+  "day": 0.0,
+  "deaths": 0.14,
+  "rounds": 5.0425
  },
  {
   "L": 3,
@@ -1064,7 +1768,7 @@
   "first": 1.0,
   "day": 1.0,
   "deaths": 0,
-  "rounds": 2.635
+  "rounds": 2.535
  },
  {
   "L": 5,
@@ -1075,7 +1779,7 @@
   "first": 1.0,
   "day": 1.0,
   "deaths": 0,
-  "rounds": 4.615
+  "rounds": 4.4275
  },
  {
   "L": 5,
@@ -1083,10 +1787,10 @@
   "party": "Az party",
   "grade": "elite",
   "count": 3,
-  "first": 0.9975,
-  "day": 0.99,
-  "deaths": 0.0175,
-  "rounds": 6.7175
+  "first": 1.0,
+  "day": 0.9775,
+  "deaths": 0.0325,
+  "rounds": 6.3825
  },
  {
   "L": 5,
@@ -1094,10 +1798,10 @@
   "party": "Az party",
   "grade": "elite",
   "count": 4,
-  "first": 0.9025,
-  "day": 0.525,
-  "deaths": 0.2175,
-  "rounds": 9.0075
+  "first": 0.8925,
+  "day": 0.625,
+  "deaths": 0.1825,
+  "rounds": 8.4375
  },
  {
   "L": 5,
@@ -1105,10 +1809,10 @@
   "party": "Az party",
   "grade": "elite",
   "count": 5,
-  "first": 0.3375,
-  "day": 0.015,
-  "deaths": 0.15,
-  "rounds": 8.5025
+  "first": 0.3925,
+  "day": 0.0275,
+  "deaths": 0.2275,
+  "rounds": 8.66
  },
  {
   "L": 5,
@@ -1119,7 +1823,7 @@
   "first": 1.0,
   "day": 1.0,
   "deaths": 0,
-  "rounds": 3.5525
+  "rounds": 3.4375
  },
  {
   "L": 5,
@@ -1127,10 +1831,10 @@
   "party": "Az party",
   "grade": "normal",
   "count": 6,
-  "first": 0.9,
-  "day": 0.6275,
-  "deaths": 0.1725,
-  "rounds": 6.84
+  "first": 0.94,
+  "day": 0.74,
+  "deaths": 0.11,
+  "rounds": 6.8125
  },
  {
   "L": 5,
@@ -1138,10 +1842,98 @@
   "party": "Az party",
   "grade": "normal",
   "count": 9,
-  "first": 0.0425,
+  "first": 0.055,
   "day": 0.0,
-  "deaths": 0.06,
-  "rounds": 4.835
+  "deaths": 0.07,
+  "rounds": 5.11
+ },
+ {
+  "L": 5,
+  "format": "3v3",
+  "party": "Az party B",
+  "grade": "elite",
+  "count": 1,
+  "first": 1.0,
+  "day": 1.0,
+  "deaths": 0,
+  "rounds": 1.9075
+ },
+ {
+  "L": 5,
+  "format": "3v3",
+  "party": "Az party B",
+  "grade": "elite",
+  "count": 2,
+  "first": 1.0,
+  "day": 1.0,
+  "deaths": 0,
+  "rounds": 3.085
+ },
+ {
+  "L": 5,
+  "format": "3v3",
+  "party": "Az party B",
+  "grade": "elite",
+  "count": 3,
+  "first": 1.0,
+  "day": 1.0,
+  "deaths": 0,
+  "rounds": 4.4375
+ },
+ {
+  "L": 5,
+  "format": "3v3",
+  "party": "Az party B",
+  "grade": "elite",
+  "count": 4,
+  "first": 1.0,
+  "day": 1.0,
+  "deaths": 0,
+  "rounds": 5.9725
+ },
+ {
+  "L": 5,
+  "format": "3v3",
+  "party": "Az party B",
+  "grade": "elite",
+  "count": 5,
+  "first": 0.995,
+  "day": 0.9575,
+  "deaths": 0.0175,
+  "rounds": 7.8975
+ },
+ {
+  "L": 5,
+  "format": "3v3",
+  "party": "Az party B",
+  "grade": "normal",
+  "count": 3,
+  "first": 1.0,
+  "day": 1.0,
+  "deaths": 0,
+  "rounds": 2.325
+ },
+ {
+  "L": 5,
+  "format": "3v3",
+  "party": "Az party B",
+  "grade": "normal",
+  "count": 6,
+  "first": 1.0,
+  "day": 0.9975,
+  "deaths": 0.0025,
+  "rounds": 4.42
+ },
+ {
+  "L": 5,
+  "format": "3v3",
+  "party": "Az party B",
+  "grade": "normal",
+  "count": 9,
+  "first": 0.895,
+  "day": 0.575,
+  "deaths": 0.0675,
+  "rounds": 7.4025
  },
  {
   "L": 5,
@@ -1240,7 +2032,7 @@
   "first": 1.0,
   "day": 1.0,
   "deaths": 0,
-  "rounds": 2.1875
+  "rounds": 2.02
  },
  {
   "L": 5,
@@ -1251,7 +2043,7 @@
   "first": 1.0,
   "day": 1.0,
   "deaths": 0,
-  "rounds": 4.035
+  "rounds": 3.6225
  },
  {
   "L": 5,
@@ -1261,8 +2053,8 @@
   "count": 3,
   "first": 1.0,
   "day": 1.0,
-  "deaths": 0.0125,
-  "rounds": 5.9425
+  "deaths": 0.005,
+  "rounds": 5.4225
  },
  {
   "L": 5,
@@ -1270,10 +2062,10 @@
   "party": "Az party",
   "grade": "elite",
   "count": 4,
-  "first": 0.9825,
-  "day": 0.855,
-  "deaths": 0.1775,
-  "rounds": 8.1725
+  "first": 0.985,
+  "day": 0.8825,
+  "deaths": 0.15,
+  "rounds": 7.78
  },
  {
   "L": 5,
@@ -1281,10 +2073,10 @@
   "party": "Az party",
   "grade": "elite",
   "count": 5,
-  "first": 0.6625,
-  "day": 0.1575,
-  "deaths": 0.5,
-  "rounds": 9.865
+  "first": 0.7125,
+  "day": 0.245,
+  "deaths": 0.5575,
+  "rounds": 9.7025
  },
  {
   "L": 5,
@@ -1295,7 +2087,7 @@
   "first": 1.0,
   "day": 1.0,
   "deaths": 0.0025,
-  "rounds": 4.1475
+  "rounds": 3.765
  },
  {
   "L": 5,
@@ -1303,10 +2095,10 @@
   "party": "Az party",
   "grade": "normal",
   "count": 8,
-  "first": 0.6475,
-  "day": 0.14,
-  "deaths": 0.2925,
-  "rounds": 7.77
+  "first": 0.67,
+  "day": 0.205,
+  "deaths": 0.4,
+  "rounds": 7.7425
  },
  {
   "L": 5,
@@ -1316,8 +2108,96 @@
   "count": 12,
   "first": 0.0,
   "day": 0.0,
-  "deaths": 0.0175,
-  "rounds": 3.5925
+  "deaths": 0.03,
+  "rounds": 3.8825
+ },
+ {
+  "L": 5,
+  "format": "4v4",
+  "party": "Az party B",
+  "grade": "elite",
+  "count": 1,
+  "first": 1.0,
+  "day": 1.0,
+  "deaths": 0,
+  "rounds": 1.5875
+ },
+ {
+  "L": 5,
+  "format": "4v4",
+  "party": "Az party B",
+  "grade": "elite",
+  "count": 2,
+  "first": 1.0,
+  "day": 1.0,
+  "deaths": 0,
+  "rounds": 2.6275
+ },
+ {
+  "L": 5,
+  "format": "4v4",
+  "party": "Az party B",
+  "grade": "elite",
+  "count": 3,
+  "first": 1.0,
+  "day": 1.0,
+  "deaths": 0,
+  "rounds": 3.7175
+ },
+ {
+  "L": 5,
+  "format": "4v4",
+  "party": "Az party B",
+  "grade": "elite",
+  "count": 4,
+  "first": 1.0,
+  "day": 1.0,
+  "deaths": 0,
+  "rounds": 4.9675
+ },
+ {
+  "L": 5,
+  "format": "4v4",
+  "party": "Az party B",
+  "grade": "elite",
+  "count": 5,
+  "first": 1.0,
+  "day": 1.0,
+  "deaths": 0,
+  "rounds": 6.4
+ },
+ {
+  "L": 5,
+  "format": "4v4",
+  "party": "Az party B",
+  "grade": "normal",
+  "count": 4,
+  "first": 1.0,
+  "day": 1.0,
+  "deaths": 0,
+  "rounds": 2.7025
+ },
+ {
+  "L": 5,
+  "format": "4v4",
+  "party": "Az party B",
+  "grade": "normal",
+  "count": 8,
+  "first": 1.0,
+  "day": 1.0,
+  "deaths": 0,
+  "rounds": 5.19
+ },
+ {
+  "L": 5,
+  "format": "4v4",
+  "party": "Az party B",
+  "grade": "normal",
+  "count": 12,
+  "first": 0.8125,
+  "day": 0.3575,
+  "deaths": 0.2025,
+  "rounds": 9.0225
  },
  {
   "L": 5,
@@ -1416,7 +2296,7 @@
   "first": 1.0,
   "day": 1.0,
   "deaths": 0,
-  "rounds": 1.8525
+  "rounds": 1.59
  },
  {
   "L": 5,
@@ -1427,7 +2307,7 @@
   "first": 1.0,
   "day": 1.0,
   "deaths": 0,
-  "rounds": 2.985
+  "rounds": 2.8025
  },
  {
   "L": 5,
@@ -1438,7 +2318,7 @@
   "first": 1.0,
   "day": 1.0,
   "deaths": 0,
-  "rounds": 4.2975
+  "rounds": 4.0725
  },
  {
   "L": 5,
@@ -1447,9 +2327,9 @@
   "grade": "elite",
   "count": 4,
   "first": 1.0,
-  "day": 1.0,
-  "deaths": 0.01,
-  "rounds": 5.72
+  "day": 0.995,
+  "deaths": 0.0225,
+  "rounds": 5.47
  },
  {
   "L": 5,
@@ -1457,10 +2337,10 @@
   "party": "Az party",
   "grade": "elite",
   "count": 5,
-  "first": 0.9925,
-  "day": 0.8825,
-  "deaths": 0.195,
-  "rounds": 7.2725
+  "first": 0.995,
+  "day": 0.9125,
+  "deaths": 0.235,
+  "rounds": 7.1
  },
  {
   "L": 5,
@@ -1470,8 +2350,8 @@
   "count": 5,
   "first": 1.0,
   "day": 1.0,
-  "deaths": 0.0025,
-  "rounds": 3.7975
+  "deaths": 0,
+  "rounds": 3.5925
  },
  {
   "L": 5,
@@ -1479,10 +2359,10 @@
   "party": "Az party",
   "grade": "normal",
   "count": 10,
-  "first": 0.65,
-  "day": 0.055,
-  "deaths": 0.4975,
-  "rounds": 7.2925
+  "first": 0.6975,
+  "day": 0.1475,
+  "deaths": 0.595,
+  "rounds": 7.555
  },
  {
   "L": 5,
@@ -1492,8 +2372,184 @@
   "count": 15,
   "first": 0.0,
   "day": 0.0,
-  "deaths": 0.0275,
-  "rounds": 3.5825
+  "deaths": 0.03,
+  "rounds": 3.7425
+ },
+ {
+  "L": 5,
+  "format": "5v5",
+  "party": "Az party B",
+  "grade": "elite",
+  "count": 1,
+  "first": 1.0,
+  "day": 1.0,
+  "deaths": 0,
+  "rounds": 1.4575
+ },
+ {
+  "L": 5,
+  "format": "5v5",
+  "party": "Az party B",
+  "grade": "elite",
+  "count": 2,
+  "first": 1.0,
+  "day": 1.0,
+  "deaths": 0,
+  "rounds": 2.26
+ },
+ {
+  "L": 5,
+  "format": "5v5",
+  "party": "Az party B",
+  "grade": "elite",
+  "count": 3,
+  "first": 1.0,
+  "day": 1.0,
+  "deaths": 0,
+  "rounds": 3.2925
+ },
+ {
+  "L": 5,
+  "format": "5v5",
+  "party": "Az party B",
+  "grade": "elite",
+  "count": 4,
+  "first": 1.0,
+  "day": 1.0,
+  "deaths": 0,
+  "rounds": 4.25
+ },
+ {
+  "L": 5,
+  "format": "5v5",
+  "party": "Az party B",
+  "grade": "elite",
+  "count": 5,
+  "first": 1.0,
+  "day": 1.0,
+  "deaths": 0,
+  "rounds": 5.3025
+ },
+ {
+  "L": 5,
+  "format": "5v5",
+  "party": "Az party B",
+  "grade": "normal",
+  "count": 5,
+  "first": 1.0,
+  "day": 1.0,
+  "deaths": 0,
+  "rounds": 2.78
+ },
+ {
+  "L": 5,
+  "format": "5v5",
+  "party": "Az party B",
+  "grade": "normal",
+  "count": 10,
+  "first": 1.0,
+  "day": 1.0,
+  "deaths": 0,
+  "rounds": 5.35
+ },
+ {
+  "L": 5,
+  "format": "5v5",
+  "party": "Az party B",
+  "grade": "normal",
+  "count": 15,
+  "first": 0.8775,
+  "day": 0.4075,
+  "deaths": 0.3575,
+  "rounds": 9.3475
+ },
+ {
+  "L": 5,
+  "format": "5v5",
+  "party": "Az party C",
+  "grade": "elite",
+  "count": 1,
+  "first": 1.0,
+  "day": 1.0,
+  "deaths": 0,
+  "rounds": 1.39
+ },
+ {
+  "L": 5,
+  "format": "5v5",
+  "party": "Az party C",
+  "grade": "elite",
+  "count": 2,
+  "first": 1.0,
+  "day": 1.0,
+  "deaths": 0,
+  "rounds": 2.255
+ },
+ {
+  "L": 5,
+  "format": "5v5",
+  "party": "Az party C",
+  "grade": "elite",
+  "count": 3,
+  "first": 1.0,
+  "day": 1.0,
+  "deaths": 0,
+  "rounds": 3.2475
+ },
+ {
+  "L": 5,
+  "format": "5v5",
+  "party": "Az party C",
+  "grade": "elite",
+  "count": 4,
+  "first": 1.0,
+  "day": 1.0,
+  "deaths": 0,
+  "rounds": 4.2
+ },
+ {
+  "L": 5,
+  "format": "5v5",
+  "party": "Az party C",
+  "grade": "elite",
+  "count": 5,
+  "first": 1.0,
+  "day": 1.0,
+  "deaths": 0.0075,
+  "rounds": 5.2575
+ },
+ {
+  "L": 5,
+  "format": "5v5",
+  "party": "Az party C",
+  "grade": "normal",
+  "count": 5,
+  "first": 1.0,
+  "day": 1.0,
+  "deaths": 0,
+  "rounds": 2.8125
+ },
+ {
+  "L": 5,
+  "format": "5v5",
+  "party": "Az party C",
+  "grade": "normal",
+  "count": 10,
+  "first": 1.0,
+  "day": 0.99,
+  "deaths": 0.0425,
+  "rounds": 5.2275
+ },
+ {
+  "L": 5,
+  "format": "5v5",
+  "party": "Az party C",
+  "grade": "normal",
+  "count": 15,
+  "first": 0.6725,
+  "day": 0.1175,
+  "deaths": 0.5325,
+  "rounds": 8.2275
  },
  {
   "L": 5,

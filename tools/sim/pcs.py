@@ -29,6 +29,9 @@ class PC(Combatant):
         self.hit_dice = level
         self.potions = 2
         self.potion_used = False
+        self.healthstone = 0            # dice of a warlock's Healthstone (0 = none)
+        self.hs_bonus = 0
+        self.flat_reduction = 0          # Stoneskin Totem
         self.init_bonus = mod(scores["agi"])
 
     # -- helpers ---------------------------------------------------------------
@@ -39,7 +42,11 @@ class PC(Combatant):
         return dice.d(4, 3) + 3 if self.level >= 4 else dice.d(4, 2) + 2
 
     def maybe_potion(self, battle: Battle) -> bool:
-        """Bonus action: drink a healing potion when low (one per combat)."""
+        """Bonus action: crush a Healthstone, or drink a healing potion when low (one per combat)."""
+        if self.healthstone and self.hp < self.max_hp * 0.35:
+            n, self.healthstone = self.healthstone, 0
+            battle.heal(self, self, battle.dice.d(6, n) + self.hs_bonus)
+            return True
         if self.potions and not self.potion_used and self.hp < self.max_hp * 0.3:
             self.potions -= 1
             self.potion_used = True
@@ -73,5 +80,6 @@ class PC(Combatant):
 
     def reset_fight(self) -> None:
         """Called at the start of each fight."""
+        self.flat_reduction = 0
         self.temp_hp = 0
         self.reaction_used = False

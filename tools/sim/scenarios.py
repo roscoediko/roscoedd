@@ -13,6 +13,7 @@ import statistics
 from concurrent.futures import ProcessPoolExecutor
 
 from azeroth import Mage, Priest, Rogue, Warrior
+from azeroth2 import Druid, Hunter, Paladin, Shaman, Warlock
 from engine import BUDGET_PER_CHAR, Battle, Dice, Monster, cr_for_xp, interp_cr, level_stats
 from ref5e import Cleric5e, Fighter5e, Rogue5e, Wizard5e
 
@@ -45,21 +46,33 @@ COMPS = {
             ("Az Rogue", lambda L: [Rogue(L, GEAR[L])]),
             ("Az Mage", lambda L: [Mage(L, GEAR[L])]),
             ("Az Priest", lambda L: [Priest(L, GEAR[L])]),
+            ("Az Hunter", lambda L: [Hunter(L, GEAR[L])]),
+            ("Az Warlock", lambda L: [Warlock(L, GEAR[L], solo=True)]),
+            ("Az Paladin", lambda L: [Paladin(L, GEAR[L])]),
+            ("Az Shaman", lambda L: [Shaman(L, GEAR[L])]),
+            ("Az Druid", lambda L: [Druid(L, GEAR[L])]),
             ("5e Fighter", lambda L: [Fighter5e(L, GEAR[L])]),
             ("5e Rogue", lambda L: [Rogue5e(L, GEAR[L])]),
             ("5e Wizard", lambda L: [Wizard5e(L, GEAR[L])]),
             ("5e Cleric", lambda L: [Cleric5e(L, GEAR[L])])],
     "2v2": [("Az tank+healer", lambda L: [Warrior(L, "prot", GEAR[L]), Priest(L, GEAR[L])]),
             ("Az rogue+mage", lambda L: [Rogue(L, GEAR[L]), Mage(L, GEAR[L])]),
+            ("Az hunter+warlock", lambda L: [Hunter(L, GEAR[L]), Warlock(L, GEAR[L])]),
             ("5e tank+healer", lambda L: [Fighter5e(L, GEAR[L], tank=True), Cleric5e(L, GEAR[L])]),
             ("5e rogue+wizard", lambda L: [Rogue5e(L, GEAR[L]), Wizard5e(L, GEAR[L])])],
     "3v3": [("Az party", lambda L: [Warrior(L, "prot", GEAR[L]), Priest(L, GEAR[L]), Rogue(L, GEAR[L])]),
+            ("Az party B", lambda L: [Paladin(L, GEAR[L]), Shaman(L, GEAR[L]), Hunter(L, GEAR[L])]),
             ("5e party", lambda L: [Fighter5e(L, GEAR[L], tank=True), Cleric5e(L, GEAR[L]), Rogue5e(L, GEAR[L])])],
     "4v4": [("Az party", lambda L: [Warrior(L, "prot", GEAR[L]), Priest(L, GEAR[L]), Rogue(L, GEAR[L]), Mage(L, GEAR[L])]),
+            ("Az party B", lambda L: [Paladin(L, GEAR[L]), Shaman(L, GEAR[L]), Hunter(L, GEAR[L]), Warlock(L, GEAR[L])]),
             ("5e party", lambda L: [Fighter5e(L, GEAR[L], tank=True), Cleric5e(L, GEAR[L]), Rogue5e(L, GEAR[L]),
                                     Wizard5e(L, GEAR[L])])],
     "5v5": [("Az party", lambda L: [Warrior(L, "prot", GEAR[L]), Priest(L, GEAR[L]), Rogue(L, GEAR[L]), Mage(L, GEAR[L]),
                                     Warrior(L, "arms", GEAR[L])]),
+            ("Az party B", lambda L: [Druid(L, GEAR[L]), Shaman(L, GEAR[L]), Hunter(L, GEAR[L]), Warlock(L, GEAR[L]),
+                                      Paladin(L, GEAR[L])]),
+            ("Az party C", lambda L: [Warrior(L, "prot", GEAR[L]), Shaman(L, GEAR[L]), Rogue(L, GEAR[L]), Warlock(L, GEAR[L]),
+                                      Hunter(L, GEAR[L])]),
             ("5e party", lambda L: [Fighter5e(L, GEAR[L], tank=True), Cleric5e(L, GEAR[L]), Rogue5e(L, GEAR[L]),
                                     Wizard5e(L, GEAR[L]), Fighter5e(L, GEAR[L])])],
 }
@@ -103,6 +116,47 @@ def make_level_monsters(L: int, grade: str, n: int, boss: bool) -> list[Monster]
     return [b]
 
 
+def day_buffs(pcs):
+    """Long-lasting buffs cast before the day: Power Word: Fortitude, Blood Pact, Devotion Aura, Mark of the Wild,
+    Healthstones."""
+    hp = 0
+    ac = 0
+    if any(isinstance(x, Priest) for x in pcs):
+        hp += 3
+    for w in pcs:
+        if isinstance(w, Warlock):
+            hp += w.blood_pact()
+    if any(isinstance(x, Paladin) for x in pcs):
+        ac += 1
+    if any(isinstance(x, Druid) for x in pcs):
+        ac += 1
+    for p in pcs:
+        p.max_hp += hp
+        p.hp += hp
+        p.ac += ac
+        if isinstance(p, Druid):
+            p._buff_ac, p._buff_hp = ac, hp
+            p.normal_max = p.max_hp - hp
+            p.base_ac = p.ac - ac
+    give_healthstones(pcs)
+
+
+def give_healthstones(pcs):
+    for w in pcs:
+        if isinstance(w, Warlock) and w.level >= 4 and not w.dead:
+            for p in pcs:
+                p.healthstone = 3 * w.r
+                p.hs_bonus = w.m("int")
+
+
+def fight_buffs(pcs):
+    """Buffs refreshed before each fight: Blessing of Might."""
+    for pal in pcs:
+        if isinstance(pal, Paladin) and pal.level >= 2 and not pal.dead:
+            for p in pcs:
+                p.cond["might6" if pal.imp_might else "might"] = 99
+
+
 def revive_between_fights(pcs):
     """Out-of-combat resurrection: Az Priest (4th+, Resurrection) or 5e Cleric (5th, Revivify, if a 3rd slot is left)."""
     for healer in pcs:
@@ -111,7 +165,7 @@ def revive_between_fights(pcs):
         for p in pcs:
             if not p.dead:
                 continue
-            if isinstance(healer, Priest) and healer.level >= 4 and healer.mana >= 8:
+            if isinstance(healer, (Priest, Shaman, Paladin)) and healer.level >= 4 and healer.mana >= 8:
                 healer.mana -= 8
             elif isinstance(healer, Cleric5e) and healer.level >= 5 and healer.slots[2] > 0:
                 healer.slots[2] -= 1
@@ -126,19 +180,21 @@ def run_day(option, L, comp_fn, n_enemies, seed):
     rng = random.Random(seed)
     dice = Dice(rng)
     pcs = comp_fn(L)
-    for p in pcs:                                  # Power Word: Fortitude before the day
-        if any(isinstance(x, Priest) for x in pcs):
-            p.max_hp += 3
-            p.hp += 3
+    day_buffs(pcs)
     out = {"fights": [], "deaths": 0}
     for i in range(4):
         boss = i == 3
         mons = make_monsters(option, L, n_enemies, boss)
         for p in pcs:
             p.reset_fight()
-        b = Battle(pcs, mons, dice)
-        dmg0 = {id(p): p.stats["damage"] for p in pcs}
+        fight_buffs(pcs)
+        pets = [pet for p in pcs if not p.dead and hasattr(p, "make_pet") for pet in [p.make_pet()] if pet]
+        for pet in pets:
+            pet.command = 1 if pet.owner.name.startswith("Orc") else 0
+        b = Battle(pcs + pets, mons, dice)
         res = b.run()
+        for pet in pets:
+            pet.owner.stats["damage"] += pet.stats["damage"]
         alive_frac = sum(p.hp for p in pcs if not p.dead) / sum(p.max_hp for p in pcs)
         mana = [getattr(p, "mana", None) / p.max_mana for p in pcs if hasattr(p, "max_mana")]
         out["fights"].append({"result": res, "rounds": b.round, "hp_left": alive_frac,
@@ -152,6 +208,7 @@ def run_day(option, L, comp_fn, n_enemies, seed):
         revive_between_fights(pcs)
         for p in pcs:
             p.short_rest(dice)
+        give_healthstones(pcs)
     out["deaths"] = sum(1 for p in pcs if p.dead)
     out["pcs"] = [{"name": p.name, "damage": p.stats["damage"], "healing": p.stats["healing"],
                    "turns": p.stats["turns"], "taken": p.stats["taken"]} for p in pcs]

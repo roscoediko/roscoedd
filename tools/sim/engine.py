@@ -82,7 +82,7 @@ class Combatant:
         return self.hp <= self.max_hp / 2
 
     def incapacitated(self) -> bool:
-        return any(c in self.cond for c in ("stunned", "incapacitated", "polymorph", "asleep", "feared", "gouged"))
+        return any(c in self.cond for c in ("stunned", "incapacitated", "polymorph", "asleep", "feared", "feared_wl", "gouged"))
 
     def ac_vs(self, attacker: "Combatant", melee: bool) -> int:
         return self.ac
@@ -221,7 +221,7 @@ class Monster(Combatant):
 
     def start_of_turn(self, battle: "Battle") -> None:
         # Repeat saves against lasting control effects (made at the start of the turn for simplicity).
-        for cond, ability in (("polymorph", "spi"), ("asleep", "spi"), ("feared", "spi")):
+        for cond, ability in (("polymorph", "spi"), ("asleep", "spi"), ("feared", "spi"), ("feared_wl", "spi")):
             if cond in self.cond and battle.save(self, ability, self.cond_dc.get(cond, 12)):
                 self.cond.pop(cond, None)
 
@@ -289,10 +289,14 @@ class Monster(Combatant):
                     dmg //= 2
                 b.deal(self, pc, dmg)
         battle.log_cast(self)
-        for pc in battle.alive("pc"):
-            if pc.on_enemy_cast(battle, self):
-                pc.stats["interrupts"] += 1
-                return
+        self.casts_begun = getattr(self, "casts_begun", 0) + 1
+        unstoppable = self.casts_begun % 2 == 0          # Unstoppable casts alternate with interruptible ones
+        self.casting_unstoppable = unstoppable
+        if not unstoppable:
+            for pc in battle.alive("pc"):
+                if pc.on_enemy_cast(battle, self):
+                    pc.stats["interrupts"] += 1
+                    return
         self.casting = resolve
 
 
@@ -349,8 +353,12 @@ class Battle:
     def save(self, target: Combatant, ability: str, dc: int, adv: int = 0) -> bool:
         return self.dice.d20(adv) + target.save_bonus(ability) >= dc
 
-    def deal(self, source: Combatant | None, target: Combatant, amount: int) -> int:
-        if amount <= 0 or target.dead:
+    def deal(self, source: Combatant | None, target: Combatant, amount: int, dot: bool = False) -> int:
+        if target.dead:
+            return 0
+        if source is not None and source.side == "monster" and not dot:
+            amount -= getattr(target, "flat_reduction", 0)
+        if amount <= 0:
             return 0
         if target.down:
             # Damage to a downed PC is a failed death save.
@@ -367,12 +375,14 @@ class Battle:
             source.stats["damage"] += dealt + absorbed
             target.last_attacker = source
         target.stats["taken"] += dealt + absorbed
-        if any(c in target.cond for c in ("polymorph", "asleep", "gouged", "feared")):
+        if any(c in target.cond for c in ("polymorph", "asleep", "gouged", "feared", "feared_wl")):
             for c in ("polymorph", "asleep", "gouged", "feared"):
                 target.cond.pop(c, None)
+            if not dot:
+                target.cond.pop("feared_wl", None)
         if target.hp <= 0:
             target.hp = 0
-            if target.side == "pc":
+            if target.side == "pc" and not getattr(target, "is_pet", False):
                 target.down = True
                 target.death_fail = target.death_succ = 0
             else:
@@ -396,7 +406,7 @@ class Battle:
     # -- turn loop -------------------------------------------------------------
     def tick_effects(self, c: Combatant) -> None:
         for dot in list(c.dots):
-            self.deal(dot["src"], c, dot["dmg"]())
+            self.deal(dot["src"], c, dot["dmg"](), dot=True)
             dot["rounds"] -= 1
             if dot["rounds"] <= 0:
                 c.dots.remove(dot)
@@ -436,7 +446,7 @@ class Battle:
         while self.round < self.max_rounds:
             self.round += 1
             for c in order:
-                if not self.alive("pc"):
+                if not [p for p in self.alive("pc") if not getattr(p, "is_pet", False)]:
                     return "loss"
                 if not self.alive("monster"):
                     return "win"

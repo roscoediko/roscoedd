@@ -24,9 +24,9 @@ with open(O / "scaling.csv", "w", newline="") as f:
 
 pulls = json.loads((R / "pulls.json").read_text())
 with open(O / "pulls.csv", "w", newline="") as f:
-    w = csv.writer(f); w.writerow(["level", "party_size", "grade", "per_pull", "ruleset", "day_success", "deaths_per_day", "rounds"])
+    w = csv.writer(f); w.writerow(["level", "party_size", "party", "grade", "per_pull", "ruleset", "day_success", "deaths_per_day", "rounds"])
     for p in pulls:
-        w.writerow([p["L"], int(p["format"][0]), p["grade"], p["count"], side(p["party"]), round(p["day"], 3),
+        w.writerow([p["L"], int(p["format"][0]), p["party"], p["grade"], p["count"], side(p["party"]), round(p["day"], 3),
                     round(p["deaths"], 3), round(p["rounds"], 2)])
 
 fit = json.loads((R / "fit_levels.json").read_text())

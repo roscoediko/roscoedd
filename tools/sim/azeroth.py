@@ -9,12 +9,23 @@ from engine import Battle, Combatant, Dice
 from pcs import NEXT_TURN, PC, mod
 
 
+def spell_rank(level: int) -> int:
+    """Mana abilities: Rank II at 5th, Rank III at 11th."""
+    return 1 if level < 5 else (2 if level < 11 else 3)
+
+
+BUFF_DIE = {"battle_shout": 4, "might": 4, "might6": 6, "strength_earth": 4}
+
+
 def battle_shout_bonus(pc: PC, battle: Battle) -> int:
-    """Battle Shout: +1d4 to one weapon damage roll per turn."""
-    if "battle_shout" in pc.cond and getattr(pc, "_bs_turn", -1) != (battle.round, id(pc)):
-        pc._bs_turn = (battle.round, id(pc))
-        return battle.dice.d(4)
-    return 0
+    """Once-per-turn weapon damage buffs: Battle Shout, Blessing of Might, Strength of Earth Totem."""
+    key = (battle.round, id(pc))
+    total = 0
+    for buff, die in BUFF_DIE.items():
+        if buff in pc.cond and pc.__dict__.get("_buff_" + buff) != key:
+            pc.__dict__["_buff_" + buff] = key
+            total += battle.dice.d(die)
+    return total
 
 
 # =========================================================================== Warrior
@@ -157,7 +168,7 @@ class Warrior(PC):
             return d.d(hs_die, 2 if crit else 1)
         # Protection: Sunder to -3, then Heroic Strike only with spare Rage (keep 2 for reactions).
         stacks = self.sunder.get(id(target), 0)
-        if self.level >= 3 and stacks < 3:
+        if self.level >= 3 and stacks < 2:
             self.rage -= 1
             self.sunder[id(target)] = stacks + 1
             target.ac -= 1
@@ -204,7 +215,7 @@ class Warrior(PC):
         if self.maybe_potion(battle):
             return
         foes = battle.enemies_of(self)
-        if self.role == "tank" and self.level >= 4:
+        if self.role == "tank":
             loose = [f for f in foes if f.taunted_by is not self and f.last_attacker is not self]
             loose = loose or [f for f in foes if f.taunted_by is not self]
             if loose:
@@ -291,6 +302,8 @@ class Rogue(PC):
         if extra:
             dmg += battle.dice.d(6, extra * (2 if crit else 1))
         dmg += battle_shout_bonus(self, battle)
+        if "snd" in self.cond:
+            dmg += battle.dice.d(4)
         if die == 6:
             self.vex = target                                  # Vex (shortsword)
         battle.deal(self, target, dmg)
@@ -334,6 +347,12 @@ class Rogue(PC):
         if tgt:
             self.hit(battle, tgt, 4, mod_dmg=False)
         # Finisher.
+        if (not used_bonus and self.level >= 4 and "snd" not in self.cond and self.cp >= 2 and self.energy >= 2
+                and self.cp_target is not None and self.cp_target.alive):
+            self.energy -= 2
+            self.cond["snd"] = 2 * self.cp + 1
+            self.cp = 0
+            used_bonus = True
         if not used_bonus and self.cp_target is not None and self.cp_target.alive and self.energy >= 3:
             t = self.cp_target
             expected = self.cp * 3.5 + 6
@@ -371,6 +390,7 @@ class Mage(PC):
         self.mana = self.max_mana
         self.spell_atk = self.m("int") + self.pb
         self.dc = 8 + self.m("int") + self.pb
+        self.r = spell_rank(level)
         self.reset_fight()
 
     def reset_fight(self):
@@ -408,15 +428,16 @@ class Mage(PC):
             return
         d = battle.dice
         # Bonus action: Fire Blast (Cooldown) or a potion.
-        if not self.maybe_potion(battle) and self.level >= 2 and self.fire_blast_cd == 0 and self.mana >= 2 + 3:
+        fb_cost = 1 + self.r
+        if not self.maybe_potion(battle) and self.level >= 2 and self.fire_blast_cd == 0 and self.mana >= fb_cost + 3:
             tgt = self.focus_target(battle)
             if tgt is None:
                 return
-            self.spend(2)
+            self.spend(fb_cost)
             self.fire_blast_cd = 2
             hit, crit, _ = self.spell_hit(battle, tgt)
             if hit:
-                battle.deal(self, tgt, d.d(8, 2 if crit else 1) + self.gear + self.empower())
+                battle.deal(self, tgt, d.d(8, self.r * (2 if crit else 1)) + self.gear + self.empower())
                 self.impact_check(battle, tgt, crit)
         foes = battle.enemies_of(self)
         if not foes:
@@ -436,24 +457,25 @@ class Mage(PC):
                 return
         # Frost Nova when something is on top of us.
         on_me = [f for f in foes if getattr(f, "_last_target", None) is self]
-        if self.level >= 4 and self.nova_cd == 0 and self.mana >= 3 and on_me:
-            self.spend(3)
+        if self.level >= 4 and self.nova_cd == 0 and self.mana >= 2 + self.r and on_me:
+            self.spend(2 + self.r)
             self.nova_cd = 2
             for f in foes:
-                battle.deal(self, f, d.d(6))
+                battle.deal(self, f, d.d(6, self.r))
                 if f.alive and not battle.save(f, "agi", self.dc):
                     f.cond["rooted"] = NEXT_TURN
             return
         tgt = self.focus_target(battle)
         if tgt is None:
             return
-        cost = 3 - (1 if self.imp_fireball >= 2 else 0)
+        cost = 1 + 2 * self.r - (1 if self.imp_fireball >= 2 else 0)
         if self.mana >= cost:
             self.spend(cost)
             hit, crit, _ = self.spell_hit(battle, tgt)
             if hit:
-                battle.deal(self, tgt, d.d(8, 4 if crit else 2) + self.gear + self.empower())
-                burn = (lambda: d.d(4, 2)) if self.imp_fireball >= 1 else (lambda: d.d(4))
+                battle.deal(self, tgt, d.d(8, 2 * self.r * (2 if crit else 1)) + self.gear + self.empower())
+                r = self.r
+                burn = (lambda: d.d(4, 2 * r)) if self.imp_fireball >= 1 else (lambda: d.d(4, r))
                 if tgt.alive:
                     tgt.dots = [x for x in tgt.dots if x["name"] != "fireball"]
                     tgt.dots.append({"name": "fireball", "rounds": 1, "src": self, "dmg": burn})
@@ -492,6 +514,7 @@ class Priest(PC):
         self.dc = 8 + self.m("spi") + self.pb
         self.desperate_ready = True
         self.scream_ready = True
+        self.r = spell_rank(level)
         self.reset_fight()
 
     def reset_fight(self):
@@ -532,29 +555,30 @@ class Priest(PC):
         # ---- Bonus action
         if self.level >= 4 and self.desperate_ready and self.hp < self.max_hp * 0.35:
             self.desperate_ready = False
-            battle.heal(self, self, d.d(8, 3) + self.m("spi"))
+            battle.heal(self, self, d.d(8, 1 + 2 * self.r) + self.m("spi"))
         elif self.maybe_potion(battle):
             pass
         else:
             shield_t = tank if (tank and (battle.round == 1 or self.pct(tank) < 0.7)) else (worst if self.pct(worst) < 0.6 else None)
             if (self.level >= 2 and shield_t and not shield_t.down and "weakened_soul" not in shield_t.cond
-                    and self.mana >= 3):
-                self.spend(3)
-                shield_t.temp_hp = max(shield_t.temp_hp, d.d(6, 2) + self.m("spi") + self.holy_spec)
+                    and self.mana >= 1 + 2 * self.r):
+                self.spend(1 + 2 * self.r)
+                shield_t.temp_hp = max(shield_t.temp_hp, d.d(6, 2 * self.r) + self.m("spi") + self.holy_spec)
                 shield_t.cond["weakened_soul"] = 4
             else:
                 hurt = [p for p in pats if not p.down and self.pct(p) < 0.8 and not any(h["name"] == "renew" for h in p.hots)]
-                if self.level >= 3 and hurt and self.mana >= 3:
+                if self.level >= 3 and hurt and self.mana >= 2 + self.r:
                     p = min(hurt, key=self.pct)
-                    self.spend(3)
-                    bonus = self.imp_renew
-                    p.hots.append({"name": "renew", "rounds": 3, "src": self, "amt": lambda: d.d(6) + bonus})
+                    self.spend(2 + self.r)
+                    bonus, r = self.imp_renew, self.r
+                    p.hots.append({"name": "renew", "rounds": 3, "src": self, "amt": lambda: d.d(6, r) + bonus})
                 elif self.level >= 2 and self.mana >= self.max_mana * 0.6:
                     foes = battle.enemies_of(self)
                     t = next((f for f in foes if not any(x["name"] == "swp" for x in f.dots)), None)
                     if t:
-                        self.spend(2)
-                        t.dots.append({"name": "swp", "rounds": 3, "src": self, "dmg": lambda: d.d(6)})
+                        self.spend(1 + self.r)
+                        r = self.r
+                        t.dots.append({"name": "swp", "rounds": 3, "src": self, "dmg": lambda: d.d(6, r)})
         # ---- Action
         pats = self.patients(battle)
         worst = min(pats, key=self.pct)
@@ -578,18 +602,18 @@ class Priest(PC):
         tgt = self.focus_target(battle)
         if tgt is None:
             return
-        if self.level >= 4 and self.mb_cd == 0 and self.mana >= 4 + 6:
-            self.spend(4)
+        if self.level >= 4 and self.mb_cd == 0 and self.mana >= 2 + 2 * self.r + 6:
+            self.spend(2 + 2 * self.r)
             self.mb_cd = 2
             hit, crit, _ = battle.attack_roll(self, tgt, self.spell_atk, 0, False)
             if hit:
-                battle.deal(self, tgt, d.d(8, 4 if crit else 2) + (self.m("spi") if self.level >= 5 else 0))
+                battle.deal(self, tgt, d.d(8, 2 * self.r * (2 if crit else 1)) + (self.m("spi") if self.level >= 5 else 0))
             return
-        if self.mana >= max(3 + 6, self.max_mana * 0.6):
-            self.spend(3)
+        if self.mana >= max(1 + 2 * self.r + 6, self.max_mana * 0.6):
+            self.spend(1 + 2 * self.r)
             hit, crit, _ = battle.attack_roll(self, tgt, self.spell_atk, 0, False)
             if hit:
-                battle.deal(self, tgt, d.d(6, 4 if crit else 2) + self.holy_spec + (self.m("spi") if self.level >= 5 else 0))
+                battle.deal(self, tgt, d.d(6, 2 * self.r * (2 if crit else 1)) + self.holy_spec + (self.m("spi") if self.level >= 5 else 0))
             return
         hit, crit, _ = battle.attack_roll(self, tgt, self.spell_atk, 0, False)
         if hit:

@@ -1,28 +1,43 @@
 class,ruleset,level,win_rate,damage_per_turn,healing_per_turn
-Warrior (arms),Azeroth,1,0.953,8.66,0.5
-Warrior (prot),Azeroth,1,0.95,7.26,0.34
-Rogue,Azeroth,1,0.963,12.97,0.36
-Mage,Azeroth,1,0.767,6.4,0.7
-Priest,Azeroth,1,0.625,1.97,3.05
-5e Fighter,5e,1,0.943,6.86,1.13
-5e Rogue,5e,1,0.907,9.0,0.44
-5e Wizard,5e,1,0.458,4.14,0.65
-5e Cleric,5e,1,0.57,2.15,0.91
-Warrior (arms),Azeroth,3,0.95,12.29,0.6
-Warrior (prot),Azeroth,3,0.963,7.93,0.4
-Rogue,Azeroth,3,0.925,13.96,0.33
-Mage,Azeroth,3,0.725,11.07,0.62
-Priest,Azeroth,3,0.745,3.58,4.88
-5e Fighter,5e,3,0.97,12.32,1.81
-5e Rogue,5e,3,0.943,14.7,0.6
-5e Wizard,5e,3,0.77,8.4,0.52
-5e Cleric,5e,3,0.8,3.78,1.98
-Warrior (arms),Azeroth,5,0.998,25.77,0.47
-Warrior (prot),Azeroth,5,1.0,24.3,0.05
-Rogue,Azeroth,5,0.963,24.68,0.3
-Mage,Azeroth,5,0.718,12.0,1.11
-Priest,Azeroth,5,0.662,4.64,7.3
-5e Fighter,5e,5,1.0,29.07,1.63
-5e Rogue,5e,5,0.995,18.8,0.45
-5e Wizard,5e,5,0.68,12.97,1.5
-5e Cleric,5e,5,0.927,6.4,4.39
+Warrior (arms),Azeroth,1,0.96,8.68,0.52
+Warrior (prot),Azeroth,1,0.948,6.65,0.39
+Rogue,Azeroth,1,0.96,12.87,0.42
+Mage,Azeroth,1,0.69,6.25,0.7
+Priest,Azeroth,1,0.598,2.04,3.08
+Hunter,Azeroth,1,0.647,5.44,0.42
+Warlock,Azeroth,1,0.91,7.3,0.42
+Paladin,Azeroth,1,0.92,7.42,0.69
+Shaman,Azeroth,1,0.772,3.45,2.19
+Druid,Azeroth,1,0.505,3.59,1.15
+5e Fighter,5e,1,0.943,6.91,1.03
+5e Rogue,5e,1,0.897,9.21,0.42
+5e Wizard,5e,1,0.435,3.9,0.64
+5e Cleric,5e,1,0.552,2.17,0.89
+Warrior (arms),Azeroth,3,0.927,12.31,0.61
+Warrior (prot),Azeroth,3,0.96,7.99,0.36
+Rogue,Azeroth,3,0.915,14.0,0.28
+Mage,Azeroth,3,0.738,10.98,0.52
+Priest,Azeroth,3,0.772,3.7,4.96
+Hunter,Azeroth,3,0.99,13.81,0.25
+Warlock,Azeroth,3,0.877,12.2,0.6
+Paladin,Azeroth,3,0.948,11.74,0.9
+Shaman,Azeroth,3,0.938,4.82,3.92
+Druid,Azeroth,3,0.585,6.13,2.21
+5e Fighter,5e,3,0.973,12.31,1.9
+5e Rogue,5e,3,0.95,14.68,0.67
+5e Wizard,5e,3,0.705,8.24,0.51
+5e Cleric,5e,3,0.838,3.81,1.96
+Warrior (arms),Azeroth,5,0.995,25.89,0.51
+Warrior (prot),Azeroth,5,1.0,24.82,0.02
+Rogue,Azeroth,5,0.963,21.56,0.37
+Mage,Azeroth,5,0.895,18.8,0.99
+Priest,Azeroth,5,0.907,7.75,6.78
+Hunter,Azeroth,5,1.0,31.98,0.03
+Warlock,Azeroth,5,0.998,25.78,0.88
+Paladin,Azeroth,5,0.993,24.59,1.11
+Shaman,Azeroth,5,0.985,10.77,4.79
+Druid,Azeroth,5,0.738,9.78,0.0
+5e Fighter,5e,5,0.998,29.49,1.6
+5e Rogue,5e,5,0.998,18.86,0.48
+5e Wizard,5e,5,0.68,12.85,1.5
+5e Cleric,5e,5,0.917,6.37,4.37

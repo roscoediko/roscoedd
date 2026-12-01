@@ -1,163 +1,271 @@
 option,scaling,format,party,ruleset,level,day_success,deaths_per_day
-cr_eq_level,"SRD monster, CR = level",3v3,Az party,Azeroth,1,0.57,0.195
-cr_eq_level,"SRD monster, CR = level",3v3,5e party,5e,1,0.013,0.357
-cr_eq_level,"SRD monster, CR = level",4v4,Az party,Azeroth,1,0.43,0.365
-cr_eq_level,"SRD monster, CR = level",4v4,5e party,5e,1,0.0,0.537
-cr_eq_level,"SRD monster, CR = level",5v5,Az party,Azeroth,1,0.542,0.403
+cr_eq_level,"SRD monster, CR = level",3v3,Az party,Azeroth,1,0.505,0.207
+cr_eq_level,"SRD monster, CR = level",3v3,Az party B,Azeroth,1,0.133,0.072
+cr_eq_level,"SRD monster, CR = level",3v3,5e party,5e,1,0.007,0.4
+cr_eq_level,"SRD monster, CR = level",4v4,Az party,Azeroth,1,0.393,0.39
+cr_eq_level,"SRD monster, CR = level",4v4,Az party B,Azeroth,1,0.537,0.168
+cr_eq_level,"SRD monster, CR = level",4v4,5e party,5e,1,0.0,0.525
+cr_eq_level,"SRD monster, CR = level",5v5,Az party,Azeroth,1,0.573,0.407
+cr_eq_level,"SRD monster, CR = level",5v5,Az party B,Azeroth,1,0.657,0.165
+cr_eq_level,"SRD monster, CR = level",5v5,Az party C,Azeroth,1,0.438,0.583
 cr_eq_level,"SRD monster, CR = level",5v5,5e party,5e,1,0.0,0.78
-cr_eq_level,"SRD monster, CR = level",3v3,Az party,Azeroth,3,0.05,0.233
-cr_eq_level,"SRD monster, CR = level",3v3,5e party,5e,3,0.007,0.305
-cr_eq_level,"SRD monster, CR = level",4v4,Az party,Azeroth,3,0.003,0.233
-cr_eq_level,"SRD monster, CR = level",4v4,5e party,5e,3,0.0,0.312
-cr_eq_level,"SRD monster, CR = level",5v5,Az party,Azeroth,3,0.0,0.318
-cr_eq_level,"SRD monster, CR = level",5v5,5e party,5e,3,0.0,0.603
-cr_eq_level,"SRD monster, CR = level",3v3,Az party,Azeroth,5,0.388,0.16
-cr_eq_level,"SRD monster, CR = level",3v3,5e party,5e,5,0.02,0.237
-cr_eq_level,"SRD monster, CR = level",4v4,Az party,Azeroth,5,0.075,0.287
-cr_eq_level,"SRD monster, CR = level",4v4,5e party,5e,5,0.0,0.282
-cr_eq_level,"SRD monster, CR = level",5v5,Az party,Azeroth,5,0.095,0.458
+cr_eq_level,"SRD monster, CR = level",3v3,Az party,Azeroth,3,0.035,0.205
+cr_eq_level,"SRD monster, CR = level",3v3,Az party B,Azeroth,3,0.92,0.03
+cr_eq_level,"SRD monster, CR = level",3v3,5e party,5e,3,0.015,0.302
+cr_eq_level,"SRD monster, CR = level",4v4,Az party,Azeroth,3,0.0,0.223
+cr_eq_level,"SRD monster, CR = level",4v4,Az party B,Azeroth,3,0.93,0.052
+cr_eq_level,"SRD monster, CR = level",4v4,5e party,5e,3,0.0,0.36
+cr_eq_level,"SRD monster, CR = level",5v5,Az party,Azeroth,3,0.0,0.312
+cr_eq_level,"SRD monster, CR = level",5v5,Az party B,Azeroth,3,0.935,0.083
+cr_eq_level,"SRD monster, CR = level",5v5,Az party C,Azeroth,3,0.45,0.578
+cr_eq_level,"SRD monster, CR = level",5v5,5e party,5e,3,0.005,0.595
+cr_eq_level,"SRD monster, CR = level",3v3,Az party,Azeroth,5,0.472,0.19
+cr_eq_level,"SRD monster, CR = level",3v3,Az party B,Azeroth,5,0.978,0.028
+cr_eq_level,"SRD monster, CR = level",3v3,5e party,5e,5,0.043,0.24
+cr_eq_level,"SRD monster, CR = level",4v4,Az party,Azeroth,5,0.17,0.355
+cr_eq_level,"SRD monster, CR = level",4v4,Az party B,Azeroth,5,0.998,0.01
+cr_eq_level,"SRD monster, CR = level",4v4,5e party,5e,5,0.003,0.275
+cr_eq_level,"SRD monster, CR = level",5v5,Az party,Azeroth,5,0.155,0.573
+cr_eq_level,"SRD monster, CR = level",5v5,Az party B,Azeroth,5,0.998,0.007
+cr_eq_level,"SRD monster, CR = level",5v5,Az party C,Azeroth,5,0.948,0.14
 cr_eq_level,"SRD monster, CR = level",5v5,5e party,5e,5,0.028,0.497
-cr_3q_level,"SRD monster, CR = 3/4 level",3v3,Az party,Azeroth,1,0.74,0.17
-cr_3q_level,"SRD monster, CR = 3/4 level",3v3,5e party,5e,1,0.098,0.448
-cr_3q_level,"SRD monster, CR = 3/4 level",4v4,Az party,Azeroth,1,0.68,0.263
-cr_3q_level,"SRD monster, CR = 3/4 level",4v4,5e party,5e,1,0.015,0.68
-cr_3q_level,"SRD monster, CR = 3/4 level",5v5,Az party,Azeroth,1,0.807,0.318
-cr_3q_level,"SRD monster, CR = 3/4 level",5v5,5e party,5e,1,0.03,0.958
-cr_3q_level,"SRD monster, CR = 3/4 level",3v3,Az party,Azeroth,3,0.672,0.255
-cr_3q_level,"SRD monster, CR = 3/4 level",3v3,5e party,5e,3,0.527,0.33
-cr_3q_level,"SRD monster, CR = 3/4 level",4v4,Az party,Azeroth,3,0.225,0.482
-cr_3q_level,"SRD monster, CR = 3/4 level",4v4,5e party,5e,3,0.138,0.578
-cr_3q_level,"SRD monster, CR = 3/4 level",5v5,Az party,Azeroth,3,0.165,0.713
-cr_3q_level,"SRD monster, CR = 3/4 level",5v5,5e party,5e,3,0.333,0.8
-cr_3q_level,"SRD monster, CR = 3/4 level",3v3,Az party,Azeroth,5,1.0,0.01
-cr_3q_level,"SRD monster, CR = 3/4 level",3v3,5e party,5e,5,0.932,0.105
-cr_3q_level,"SRD monster, CR = 3/4 level",4v4,Az party,Azeroth,5,0.98,0.043
-cr_3q_level,"SRD monster, CR = 3/4 level",4v4,5e party,5e,5,0.925,0.11
-cr_3q_level,"SRD monster, CR = 3/4 level",5v5,Az party,Azeroth,5,0.993,0.033
-cr_3q_level,"SRD monster, CR = 3/4 level",5v5,5e party,5e,5,0.988,0.06
-cr_half_level,"SRD monster, CR = 1/2 level",3v3,Az party,Azeroth,1,0.89,0.083
-cr_half_level,"SRD monster, CR = 1/2 level",3v3,5e party,5e,1,0.253,0.412
-cr_half_level,"SRD monster, CR = 1/2 level",4v4,Az party,Azeroth,1,0.86,0.122
-cr_half_level,"SRD monster, CR = 1/2 level",4v4,5e party,5e,1,0.095,0.725
-cr_half_level,"SRD monster, CR = 1/2 level",5v5,Az party,Azeroth,1,0.95,0.095
-cr_half_level,"SRD monster, CR = 1/2 level",5v5,5e party,5e,1,0.168,0.973
-cr_half_level,"SRD monster, CR = 1/2 level",3v3,Az party,Azeroth,3,0.938,0.077
-cr_half_level,"SRD monster, CR = 1/2 level",3v3,5e party,5e,3,0.863,0.107
-cr_half_level,"SRD monster, CR = 1/2 level",4v4,Az party,Azeroth,3,0.767,0.312
-cr_half_level,"SRD monster, CR = 1/2 level",4v4,5e party,5e,3,0.655,0.357
-cr_half_level,"SRD monster, CR = 1/2 level",5v5,Az party,Azeroth,3,0.865,0.34
-cr_half_level,"SRD monster, CR = 1/2 level",5v5,5e party,5e,3,0.858,0.307
+cr_3q_level,"SRD monster, CR = 3/4 level",3v3,Az party,Azeroth,1,0.748,0.142
+cr_3q_level,"SRD monster, CR = 3/4 level",3v3,Az party B,Azeroth,1,0.275,0.085
+cr_3q_level,"SRD monster, CR = 3/4 level",3v3,5e party,5e,1,0.052,0.495
+cr_3q_level,"SRD monster, CR = 3/4 level",4v4,Az party,Azeroth,1,0.66,0.24
+cr_3q_level,"SRD monster, CR = 3/4 level",4v4,Az party B,Azeroth,1,0.782,0.087
+cr_3q_level,"SRD monster, CR = 3/4 level",4v4,5e party,5e,1,0.022,0.65
+cr_3q_level,"SRD monster, CR = 3/4 level",5v5,Az party,Azeroth,1,0.782,0.268
+cr_3q_level,"SRD monster, CR = 3/4 level",5v5,Az party B,Azeroth,1,0.902,0.065
+cr_3q_level,"SRD monster, CR = 3/4 level",5v5,Az party C,Azeroth,1,0.743,0.328
+cr_3q_level,"SRD monster, CR = 3/4 level",5v5,5e party,5e,1,0.04,0.995
+cr_3q_level,"SRD monster, CR = 3/4 level",3v3,Az party,Azeroth,3,0.637,0.163
+cr_3q_level,"SRD monster, CR = 3/4 level",3v3,Az party B,Azeroth,3,0.998,0.003
+cr_3q_level,"SRD monster, CR = 3/4 level",3v3,5e party,5e,3,0.448,0.38
+cr_3q_level,"SRD monster, CR = 3/4 level",4v4,Az party,Azeroth,3,0.177,0.482
+cr_3q_level,"SRD monster, CR = 3/4 level",4v4,Az party B,Azeroth,3,0.998,0
+cr_3q_level,"SRD monster, CR = 3/4 level",4v4,5e party,5e,3,0.113,0.67
+cr_3q_level,"SRD monster, CR = 3/4 level",5v5,Az party,Azeroth,3,0.24,0.685
+cr_3q_level,"SRD monster, CR = 3/4 level",5v5,Az party B,Azeroth,3,1.0,0
+cr_3q_level,"SRD monster, CR = 3/4 level",5v5,Az party C,Azeroth,3,0.968,0.065
+cr_3q_level,"SRD monster, CR = 3/4 level",5v5,5e party,5e,3,0.323,0.855
+cr_3q_level,"SRD monster, CR = 3/4 level",3v3,Az party,Azeroth,5,0.995,0.007
+cr_3q_level,"SRD monster, CR = 3/4 level",3v3,Az party B,Azeroth,5,1.0,0
+cr_3q_level,"SRD monster, CR = 3/4 level",3v3,5e party,5e,5,0.935,0.085
+cr_3q_level,"SRD monster, CR = 3/4 level",4v4,Az party,Azeroth,5,0.988,0.025
+cr_3q_level,"SRD monster, CR = 3/4 level",4v4,Az party B,Azeroth,5,1.0,0
+cr_3q_level,"SRD monster, CR = 3/4 level",4v4,5e party,5e,5,0.907,0.205
+cr_3q_level,"SRD monster, CR = 3/4 level",5v5,Az party,Azeroth,5,0.993,0.043
+cr_3q_level,"SRD monster, CR = 3/4 level",5v5,Az party B,Azeroth,5,1.0,0
+cr_3q_level,"SRD monster, CR = 3/4 level",5v5,Az party C,Azeroth,5,1.0,0
+cr_3q_level,"SRD monster, CR = 3/4 level",5v5,5e party,5e,5,0.995,0.052
+cr_half_level,"SRD monster, CR = 1/2 level",3v3,Az party,Azeroth,1,0.938,0.035
+cr_half_level,"SRD monster, CR = 1/2 level",3v3,Az party B,Azeroth,1,0.618,0.055
+cr_half_level,"SRD monster, CR = 1/2 level",3v3,5e party,5e,1,0.223,0.438
+cr_half_level,"SRD monster, CR = 1/2 level",4v4,Az party,Azeroth,1,0.895,0.102
+cr_half_level,"SRD monster, CR = 1/2 level",4v4,Az party B,Azeroth,1,0.922,0.052
+cr_half_level,"SRD monster, CR = 1/2 level",4v4,5e party,5e,1,0.09,0.767
+cr_half_level,"SRD monster, CR = 1/2 level",5v5,Az party,Azeroth,1,0.953,0.092
+cr_half_level,"SRD monster, CR = 1/2 level",5v5,Az party B,Azeroth,1,0.975,0.015
+cr_half_level,"SRD monster, CR = 1/2 level",5v5,Az party C,Azeroth,1,0.877,0.235
+cr_half_level,"SRD monster, CR = 1/2 level",5v5,5e party,5e,1,0.163,0.887
+cr_half_level,"SRD monster, CR = 1/2 level",3v3,Az party,Azeroth,3,0.948,0.072
+cr_half_level,"SRD monster, CR = 1/2 level",3v3,Az party B,Azeroth,3,0.998,0.005
+cr_half_level,"SRD monster, CR = 1/2 level",3v3,5e party,5e,3,0.85,0.145
+cr_half_level,"SRD monster, CR = 1/2 level",4v4,Az party,Azeroth,3,0.818,0.28
+cr_half_level,"SRD monster, CR = 1/2 level",4v4,Az party B,Azeroth,3,1.0,0
+cr_half_level,"SRD monster, CR = 1/2 level",4v4,5e party,5e,3,0.578,0.403
+cr_half_level,"SRD monster, CR = 1/2 level",5v5,Az party,Azeroth,3,0.882,0.278
+cr_half_level,"SRD monster, CR = 1/2 level",5v5,Az party B,Azeroth,3,1.0,0
+cr_half_level,"SRD monster, CR = 1/2 level",5v5,Az party C,Azeroth,3,0.998,0.025
+cr_half_level,"SRD monster, CR = 1/2 level",5v5,5e party,5e,3,0.85,0.275
 cr_half_level,"SRD monster, CR = 1/2 level",3v3,Az party,Azeroth,5,1.0,0
-cr_half_level,"SRD monster, CR = 1/2 level",3v3,5e party,5e,5,1.0,0.003
-cr_half_level,"SRD monster, CR = 1/2 level",4v4,Az party,Azeroth,5,0.998,0.005
-cr_half_level,"SRD monster, CR = 1/2 level",4v4,5e party,5e,5,1.0,0
+cr_half_level,"SRD monster, CR = 1/2 level",3v3,Az party B,Azeroth,5,1.0,0
+cr_half_level,"SRD monster, CR = 1/2 level",3v3,5e party,5e,5,1.0,0.005
+cr_half_level,"SRD monster, CR = 1/2 level",4v4,Az party,Azeroth,5,1.0,0
+cr_half_level,"SRD monster, CR = 1/2 level",4v4,Az party B,Azeroth,5,1.0,0
+cr_half_level,"SRD monster, CR = 1/2 level",4v4,5e party,5e,5,1.0,0.005
 cr_half_level,"SRD monster, CR = 1/2 level",5v5,Az party,Azeroth,5,1.0,0
-cr_half_level,"SRD monster, CR = 1/2 level",5v5,5e party,5e,5,1.0,0.003
-budget_high,5.5E budget: each monster = one character's High XP budget,3v3,Az party,Azeroth,1,0.91,0.06
-budget_high,5.5E budget: each monster = one character's High XP budget,3v3,5e party,5e,1,0.275,0.39
-budget_high,5.5E budget: each monster = one character's High XP budget,4v4,Az party,Azeroth,1,0.902,0.107
-budget_high,5.5E budget: each monster = one character's High XP budget,4v4,5e party,5e,1,0.08,0.725
-budget_high,5.5E budget: each monster = one character's High XP budget,5v5,Az party,Azeroth,1,0.945,0.115
-budget_high,5.5E budget: each monster = one character's High XP budget,5v5,5e party,5e,1,0.175,0.905
-budget_high,5.5E budget: each monster = one character's High XP budget,3v3,Az party,Azeroth,3,0.757,0.18
-budget_high,5.5E budget: each monster = one character's High XP budget,3v3,5e party,5e,3,0.472,0.302
-budget_high,5.5E budget: each monster = one character's High XP budget,4v4,Az party,Azeroth,3,0.385,0.618
-budget_high,5.5E budget: each monster = one character's High XP budget,4v4,5e party,5e,3,0.135,0.748
-budget_high,5.5E budget: each monster = one character's High XP budget,5v5,Az party,Azeroth,3,0.407,0.868
-budget_high,5.5E budget: each monster = one character's High XP budget,5v5,5e party,5e,3,0.328,0.865
-budget_high,5.5E budget: each monster = one character's High XP budget,3v3,Az party,Azeroth,5,0.988,0.028
-budget_high,5.5E budget: each monster = one character's High XP budget,3v3,5e party,5e,5,0.82,0.16
-budget_high,5.5E budget: each monster = one character's High XP budget,4v4,Az party,Azeroth,5,0.925,0.087
-budget_high,5.5E budget: each monster = one character's High XP budget,4v4,5e party,5e,5,0.72,0.36
-budget_high,5.5E budget: each monster = one character's High XP budget,5v5,Az party,Azeroth,5,0.97,0.102
-budget_high,5.5E budget: each monster = one character's High XP budget,5v5,5e party,5e,5,0.958,0.133
-azeroth_level,"Azeroth level-scaled: CR 3/4 level, HP x1.5, damage x0.75",3v3,Az party,Azeroth,1,0.795,0.17
-azeroth_level,"Azeroth level-scaled: CR 3/4 level, HP x1.5, damage x0.75",3v3,5e party,5e,1,0.052,0.6
-azeroth_level,"Azeroth level-scaled: CR 3/4 level, HP x1.5, damage x0.75",4v4,Az party,Azeroth,1,0.748,0.247
-azeroth_level,"Azeroth level-scaled: CR 3/4 level, HP x1.5, damage x0.75",4v4,5e party,5e,1,0.005,0.882
-azeroth_level,"Azeroth level-scaled: CR 3/4 level, HP x1.5, damage x0.75",5v5,Az party,Azeroth,1,0.838,0.285
-azeroth_level,"Azeroth level-scaled: CR 3/4 level, HP x1.5, damage x0.75",5v5,5e party,5e,1,0.005,1.305
-azeroth_level,"Azeroth level-scaled: CR 3/4 level, HP x1.5, damage x0.75",3v3,Az party,Azeroth,3,0.772,0.18
-azeroth_level,"Azeroth level-scaled: CR 3/4 level, HP x1.5, damage x0.75",3v3,5e party,5e,3,0.347,0.532
-azeroth_level,"Azeroth level-scaled: CR 3/4 level, HP x1.5, damage x0.75",4v4,Az party,Azeroth,3,0.258,0.613
-azeroth_level,"Azeroth level-scaled: CR 3/4 level, HP x1.5, damage x0.75",4v4,5e party,5e,3,0.04,0.723
-azeroth_level,"Azeroth level-scaled: CR 3/4 level, HP x1.5, damage x0.75",5v5,Az party,Azeroth,3,0.198,0.945
-azeroth_level,"Azeroth level-scaled: CR 3/4 level, HP x1.5, damage x0.75",5v5,5e party,5e,3,0.155,1.025
-azeroth_level,"Azeroth level-scaled: CR 3/4 level, HP x1.5, damage x0.75",3v3,Az party,Azeroth,5,1.0,0.007
-azeroth_level,"Azeroth level-scaled: CR 3/4 level, HP x1.5, damage x0.75",3v3,5e party,5e,5,0.925,0.135
-azeroth_level,"Azeroth level-scaled: CR 3/4 level, HP x1.5, damage x0.75",4v4,Az party,Azeroth,5,0.99,0.03
-azeroth_level,"Azeroth level-scaled: CR 3/4 level, HP x1.5, damage x0.75",4v4,5e party,5e,5,0.838,0.25
-azeroth_level,"Azeroth level-scaled: CR 3/4 level, HP x1.5, damage x0.75",5v5,Az party,Azeroth,5,0.993,0.055
-azeroth_level,"Azeroth level-scaled: CR 3/4 level, HP x1.5, damage x0.75",5v5,5e party,5e,5,0.983,0.128
-az_normal,Azeroth Normal: CR (level - 1/2) / 2,3v3,Az party,Azeroth,1,1.0,0
-az_normal,Azeroth Normal: CR (level - 1/2) / 2,3v3,5e party,5e,1,0.92,0.098
-az_normal,Azeroth Normal: CR (level - 1/2) / 2,4v4,Az party,Azeroth,1,1.0,0.005
-az_normal,Azeroth Normal: CR (level - 1/2) / 2,4v4,5e party,5e,1,0.853,0.28
-az_normal,Azeroth Normal: CR (level - 1/2) / 2,5v5,Az party,Azeroth,1,1.0,0.005
-az_normal,Azeroth Normal: CR (level - 1/2) / 2,5v5,5e party,5e,1,0.927,0.177
-az_normal,Azeroth Normal: CR (level - 1/2) / 2,3v3,Az party,Azeroth,3,0.993,0.02
-az_normal,Azeroth Normal: CR (level - 1/2) / 2,3v3,5e party,5e,3,0.95,0.077
-az_normal,Azeroth Normal: CR (level - 1/2) / 2,4v4,Az party,Azeroth,3,0.927,0.125
-az_normal,Azeroth Normal: CR (level - 1/2) / 2,4v4,5e party,5e,3,0.87,0.172
-az_normal,Azeroth Normal: CR (level - 1/2) / 2,5v5,Az party,Azeroth,3,0.948,0.17
-az_normal,Azeroth Normal: CR (level - 1/2) / 2,5v5,5e party,5e,3,0.968,0.1
+cr_half_level,"SRD monster, CR = 1/2 level",5v5,Az party B,Azeroth,5,1.0,0
+cr_half_level,"SRD monster, CR = 1/2 level",5v5,Az party C,Azeroth,5,1.0,0
+cr_half_level,"SRD monster, CR = 1/2 level",5v5,5e party,5e,5,1.0,0
+budget_high,5.5E budget: each monster = one character's High XP budget,3v3,Az party,Azeroth,1,0.892,0.058
+budget_high,5.5E budget: each monster = one character's High XP budget,3v3,Az party B,Azeroth,1,0.598,0.037
+budget_high,5.5E budget: each monster = one character's High XP budget,3v3,5e party,5e,1,0.253,0.42
+budget_high,5.5E budget: each monster = one character's High XP budget,4v4,Az party,Azeroth,1,0.882,0.1
+budget_high,5.5E budget: each monster = one character's High XP budget,4v4,Az party B,Azeroth,1,0.93,0.055
+budget_high,5.5E budget: each monster = one character's High XP budget,4v4,5e party,5e,1,0.102,0.682
+budget_high,5.5E budget: each monster = one character's High XP budget,5v5,Az party,Azeroth,1,0.948,0.102
+budget_high,5.5E budget: each monster = one character's High XP budget,5v5,Az party B,Azeroth,1,0.968,0.018
+budget_high,5.5E budget: each monster = one character's High XP budget,5v5,Az party C,Azeroth,1,0.873,0.217
+budget_high,5.5E budget: each monster = one character's High XP budget,5v5,5e party,5e,1,0.125,0.975
+budget_high,5.5E budget: each monster = one character's High XP budget,3v3,Az party,Azeroth,3,0.748,0.177
+budget_high,5.5E budget: each monster = one character's High XP budget,3v3,Az party B,Azeroth,3,0.998,0.003
+budget_high,5.5E budget: each monster = one character's High XP budget,3v3,5e party,5e,3,0.445,0.343
+budget_high,5.5E budget: each monster = one character's High XP budget,4v4,Az party,Azeroth,3,0.42,0.57
+budget_high,5.5E budget: each monster = one character's High XP budget,4v4,Az party B,Azeroth,3,1.0,0
+budget_high,5.5E budget: each monster = one character's High XP budget,4v4,5e party,5e,3,0.147,0.68
+budget_high,5.5E budget: each monster = one character's High XP budget,5v5,Az party,Azeroth,3,0.47,0.725
+budget_high,5.5E budget: each monster = one character's High XP budget,5v5,Az party B,Azeroth,3,1.0,0
+budget_high,5.5E budget: each monster = one character's High XP budget,5v5,Az party C,Azeroth,3,0.97,0.077
+budget_high,5.5E budget: each monster = one character's High XP budget,5v5,5e party,5e,3,0.275,0.915
+budget_high,5.5E budget: each monster = one character's High XP budget,3v3,Az party,Azeroth,5,0.993,0.01
+budget_high,5.5E budget: each monster = one character's High XP budget,3v3,Az party B,Azeroth,5,1.0,0
+budget_high,5.5E budget: each monster = one character's High XP budget,3v3,5e party,5e,5,0.815,0.182
+budget_high,5.5E budget: each monster = one character's High XP budget,4v4,Az party,Azeroth,5,0.948,0.102
+budget_high,5.5E budget: each monster = one character's High XP budget,4v4,Az party B,Azeroth,5,1.0,0
+budget_high,5.5E budget: each monster = one character's High XP budget,4v4,5e party,5e,5,0.688,0.338
+budget_high,5.5E budget: each monster = one character's High XP budget,5v5,Az party,Azeroth,5,0.96,0.135
+budget_high,5.5E budget: each monster = one character's High XP budget,5v5,Az party B,Azeroth,5,1.0,0
+budget_high,5.5E budget: each monster = one character's High XP budget,5v5,Az party C,Azeroth,5,1.0,0.003
+budget_high,5.5E budget: each monster = one character's High XP budget,5v5,5e party,5e,5,0.907,0.212
+azeroth_level,"Azeroth level-scaled: CR 3/4 level, HP x1.5, damage x0.75",3v3,Az party,Azeroth,1,0.868,0.085
+azeroth_level,"Azeroth level-scaled: CR 3/4 level, HP x1.5, damage x0.75",3v3,Az party B,Azeroth,1,0.54,0.072
+azeroth_level,"Azeroth level-scaled: CR 3/4 level, HP x1.5, damage x0.75",3v3,5e party,5e,1,0.065,0.593
+azeroth_level,"Azeroth level-scaled: CR 3/4 level, HP x1.5, damage x0.75",4v4,Az party,Azeroth,1,0.69,0.292
+azeroth_level,"Azeroth level-scaled: CR 3/4 level, HP x1.5, damage x0.75",4v4,Az party B,Azeroth,1,0.848,0.087
+azeroth_level,"Azeroth level-scaled: CR 3/4 level, HP x1.5, damage x0.75",4v4,5e party,5e,1,0.003,0.89
+azeroth_level,"Azeroth level-scaled: CR 3/4 level, HP x1.5, damage x0.75",5v5,Az party,Azeroth,1,0.882,0.228
+azeroth_level,"Azeroth level-scaled: CR 3/4 level, HP x1.5, damage x0.75",5v5,Az party B,Azeroth,1,0.922,0.062
+azeroth_level,"Azeroth level-scaled: CR 3/4 level, HP x1.5, damage x0.75",5v5,Az party C,Azeroth,1,0.655,0.535
+azeroth_level,"Azeroth level-scaled: CR 3/4 level, HP x1.5, damage x0.75",5v5,5e party,5e,1,0.005,1.265
+azeroth_level,"Azeroth level-scaled: CR 3/4 level, HP x1.5, damage x0.75",3v3,Az party,Azeroth,3,0.757,0.177
+azeroth_level,"Azeroth level-scaled: CR 3/4 level, HP x1.5, damage x0.75",3v3,Az party B,Azeroth,3,1.0,0
+azeroth_level,"Azeroth level-scaled: CR 3/4 level, HP x1.5, damage x0.75",3v3,5e party,5e,3,0.41,0.505
+azeroth_level,"Azeroth level-scaled: CR 3/4 level, HP x1.5, damage x0.75",4v4,Az party,Azeroth,3,0.253,0.613
+azeroth_level,"Azeroth level-scaled: CR 3/4 level, HP x1.5, damage x0.75",4v4,Az party B,Azeroth,3,1.0,0
+azeroth_level,"Azeroth level-scaled: CR 3/4 level, HP x1.5, damage x0.75",4v4,5e party,5e,3,0.028,0.797
+azeroth_level,"Azeroth level-scaled: CR 3/4 level, HP x1.5, damage x0.75",5v5,Az party,Azeroth,3,0.282,0.802
+azeroth_level,"Azeroth level-scaled: CR 3/4 level, HP x1.5, damage x0.75",5v5,Az party B,Azeroth,3,1.0,0
+azeroth_level,"Azeroth level-scaled: CR 3/4 level, HP x1.5, damage x0.75",5v5,Az party C,Azeroth,3,0.993,0.03
+azeroth_level,"Azeroth level-scaled: CR 3/4 level, HP x1.5, damage x0.75",5v5,5e party,5e,3,0.14,1.042
+azeroth_level,"Azeroth level-scaled: CR 3/4 level, HP x1.5, damage x0.75",3v3,Az party,Azeroth,5,0.998,0.003
+azeroth_level,"Azeroth level-scaled: CR 3/4 level, HP x1.5, damage x0.75",3v3,Az party B,Azeroth,5,1.0,0
+azeroth_level,"Azeroth level-scaled: CR 3/4 level, HP x1.5, damage x0.75",3v3,5e party,5e,5,0.945,0.12
+azeroth_level,"Azeroth level-scaled: CR 3/4 level, HP x1.5, damage x0.75",4v4,Az party,Azeroth,5,0.998,0.01
+azeroth_level,"Azeroth level-scaled: CR 3/4 level, HP x1.5, damage x0.75",4v4,Az party B,Azeroth,5,1.0,0
+azeroth_level,"Azeroth level-scaled: CR 3/4 level, HP x1.5, damage x0.75",4v4,5e party,5e,5,0.78,0.323
+azeroth_level,"Azeroth level-scaled: CR 3/4 level, HP x1.5, damage x0.75",5v5,Az party,Azeroth,5,1.0,0.033
+azeroth_level,"Azeroth level-scaled: CR 3/4 level, HP x1.5, damage x0.75",5v5,Az party B,Azeroth,5,1.0,0
+azeroth_level,"Azeroth level-scaled: CR 3/4 level, HP x1.5, damage x0.75",5v5,Az party C,Azeroth,5,1.0,0.003
+azeroth_level,"Azeroth level-scaled: CR 3/4 level, HP x1.5, damage x0.75",5v5,5e party,5e,5,0.965,0.14
+az_normal,Azeroth Normal: CR (level - 1/2) / 2,3v3,Az party,Azeroth,1,1.0,0.003
+az_normal,Azeroth Normal: CR (level - 1/2) / 2,3v3,Az party B,Azeroth,1,0.985,0.003
+az_normal,Azeroth Normal: CR (level - 1/2) / 2,3v3,5e party,5e,1,0.912,0.087
+az_normal,Azeroth Normal: CR (level - 1/2) / 2,4v4,Az party,Azeroth,1,0.998,0.005
+az_normal,Azeroth Normal: CR (level - 1/2) / 2,4v4,Az party B,Azeroth,1,1.0,0
+az_normal,Azeroth Normal: CR (level - 1/2) / 2,4v4,5e party,5e,1,0.877,0.217
+az_normal,Azeroth Normal: CR (level - 1/2) / 2,5v5,Az party,Azeroth,1,1.0,0.007
+az_normal,Azeroth Normal: CR (level - 1/2) / 2,5v5,Az party B,Azeroth,1,1.0,0
+az_normal,Azeroth Normal: CR (level - 1/2) / 2,5v5,Az party C,Azeroth,1,1.0,0
+az_normal,Azeroth Normal: CR (level - 1/2) / 2,5v5,5e party,5e,1,0.953,0.155
+az_normal,Azeroth Normal: CR (level - 1/2) / 2,3v3,Az party,Azeroth,3,0.98,0.015
+az_normal,Azeroth Normal: CR (level - 1/2) / 2,3v3,Az party B,Azeroth,3,1.0,0
+az_normal,Azeroth Normal: CR (level - 1/2) / 2,3v3,5e party,5e,3,0.953,0.068
+az_normal,Azeroth Normal: CR (level - 1/2) / 2,4v4,Az party,Azeroth,3,0.927,0.138
+az_normal,Azeroth Normal: CR (level - 1/2) / 2,4v4,Az party B,Azeroth,3,1.0,0
+az_normal,Azeroth Normal: CR (level - 1/2) / 2,4v4,5e party,5e,3,0.877,0.158
+az_normal,Azeroth Normal: CR (level - 1/2) / 2,5v5,Az party,Azeroth,3,0.98,0.083
+az_normal,Azeroth Normal: CR (level - 1/2) / 2,5v5,Az party B,Azeroth,3,1.0,0
+az_normal,Azeroth Normal: CR (level - 1/2) / 2,5v5,Az party C,Azeroth,3,1.0,0.015
+az_normal,Azeroth Normal: CR (level - 1/2) / 2,5v5,5e party,5e,3,0.97,0.117
 az_normal,Azeroth Normal: CR (level - 1/2) / 2,3v3,Az party,Azeroth,5,1.0,0
+az_normal,Azeroth Normal: CR (level - 1/2) / 2,3v3,Az party B,Azeroth,5,1.0,0
 az_normal,Azeroth Normal: CR (level - 1/2) / 2,3v3,5e party,5e,5,1.0,0
 az_normal,Azeroth Normal: CR (level - 1/2) / 2,4v4,Az party,Azeroth,5,1.0,0
-az_normal,Azeroth Normal: CR (level - 1/2) / 2,4v4,5e party,5e,5,1.0,0.003
+az_normal,Azeroth Normal: CR (level - 1/2) / 2,4v4,Az party B,Azeroth,5,1.0,0
+az_normal,Azeroth Normal: CR (level - 1/2) / 2,4v4,5e party,5e,5,1.0,0
 az_normal,Azeroth Normal: CR (level - 1/2) / 2,5v5,Az party,Azeroth,5,1.0,0
+az_normal,Azeroth Normal: CR (level - 1/2) / 2,5v5,Az party B,Azeroth,5,1.0,0
+az_normal,Azeroth Normal: CR (level - 1/2) / 2,5v5,Az party C,Azeroth,5,1.0,0
 az_normal,Azeroth Normal: CR (level - 1/2) / 2,5v5,5e party,5e,5,1.0,0
-az_elite,"Azeroth Elite: Normal with HP x2, +2 AC, +2 attack (Chapter 8)",3v3,Az party,Azeroth,1,0.915,0.09
-az_elite,"Azeroth Elite: Normal with HP x2, +2 AC, +2 attack (Chapter 8)",3v3,5e party,5e,1,0.092,0.578
-az_elite,"Azeroth Elite: Normal with HP x2, +2 AC, +2 attack (Chapter 8)",4v4,Az party,Azeroth,1,0.865,0.142
-az_elite,"Azeroth Elite: Normal with HP x2, +2 AC, +2 attack (Chapter 8)",4v4,5e party,5e,1,0.013,0.752
-az_elite,"Azeroth Elite: Normal with HP x2, +2 AC, +2 attack (Chapter 8)",5v5,Az party,Azeroth,1,0.932,0.145
-az_elite,"Azeroth Elite: Normal with HP x2, +2 AC, +2 attack (Chapter 8)",5v5,5e party,5e,1,0.048,1.177
-az_elite,"Azeroth Elite: Normal with HP x2, +2 AC, +2 attack (Chapter 8)",3v3,Az party,Azeroth,3,0.325,0.412
-az_elite,"Azeroth Elite: Normal with HP x2, +2 AC, +2 attack (Chapter 8)",3v3,5e party,5e,3,0.06,0.57
-az_elite,"Azeroth Elite: Normal with HP x2, +2 AC, +2 attack (Chapter 8)",4v4,Az party,Azeroth,3,0.062,0.71
-az_elite,"Azeroth Elite: Normal with HP x2, +2 AC, +2 attack (Chapter 8)",4v4,5e party,5e,3,0.0,0.812
-az_elite,"Azeroth Elite: Normal with HP x2, +2 AC, +2 attack (Chapter 8)",5v5,Az party,Azeroth,3,0.025,0.998
-az_elite,"Azeroth Elite: Normal with HP x2, +2 AC, +2 attack (Chapter 8)",5v5,5e party,5e,3,0.005,1.083
-az_elite,"Azeroth Elite: Normal with HP x2, +2 AC, +2 attack (Chapter 8)",3v3,Az party,Azeroth,5,0.998,0.005
-az_elite,"Azeroth Elite: Normal with HP x2, +2 AC, +2 attack (Chapter 8)",3v3,5e party,5e,5,0.955,0.092
-az_elite,"Azeroth Elite: Normal with HP x2, +2 AC, +2 attack (Chapter 8)",4v4,Az party,Azeroth,5,0.995,0.018
-az_elite,"Azeroth Elite: Normal with HP x2, +2 AC, +2 attack (Chapter 8)",4v4,5e party,5e,5,0.82,0.287
-az_elite,"Azeroth Elite: Normal with HP x2, +2 AC, +2 attack (Chapter 8)",5v5,Az party,Azeroth,5,1.0,0.018
-az_elite,"Azeroth Elite: Normal with HP x2, +2 AC, +2 attack (Chapter 8)",5v5,5e party,5e,5,0.983,0.11
-lvl_normal,Level table: Normal monsters of the party's level,3v3,Az party,Azeroth,1,1.0,0
-lvl_normal,Level table: Normal monsters of the party's level,3v3,5e party,5e,1,0.873,0.135
-lvl_normal,Level table: Normal monsters of the party's level,4v4,Az party,Azeroth,1,1.0,0.005
-lvl_normal,Level table: Normal monsters of the party's level,4v4,5e party,5e,1,0.792,0.25
-lvl_normal,Level table: Normal monsters of the party's level,5v5,Az party,Azeroth,1,1.0,0.005
-lvl_normal,Level table: Normal monsters of the party's level,5v5,5e party,5e,1,0.92,0.22
-lvl_normal,Level table: Normal monsters of the party's level,3v3,Az party,Azeroth,3,0.983,0.037
-lvl_normal,Level table: Normal monsters of the party's level,3v3,5e party,5e,3,0.958,0.055
-lvl_normal,Level table: Normal monsters of the party's level,4v4,Az party,Azeroth,3,0.943,0.115
-lvl_normal,Level table: Normal monsters of the party's level,4v4,5e party,5e,3,0.877,0.185
-lvl_normal,Level table: Normal monsters of the party's level,5v5,Az party,Azeroth,3,0.963,0.147
-lvl_normal,Level table: Normal monsters of the party's level,5v5,5e party,5e,3,0.983,0.085
+az_elite,"Azeroth Elite: Normal with HP x2, +2 AC, +2 attack (Chapter 8)",3v3,Az party,Azeroth,1,0.922,0.07
+az_elite,"Azeroth Elite: Normal with HP x2, +2 AC, +2 attack (Chapter 8)",3v3,Az party B,Azeroth,1,0.695,0.04
+az_elite,"Azeroth Elite: Normal with HP x2, +2 AC, +2 attack (Chapter 8)",3v3,5e party,5e,1,0.107,0.57
+az_elite,"Azeroth Elite: Normal with HP x2, +2 AC, +2 attack (Chapter 8)",4v4,Az party,Azeroth,1,0.833,0.205
+az_elite,"Azeroth Elite: Normal with HP x2, +2 AC, +2 attack (Chapter 8)",4v4,Az party B,Azeroth,1,0.965,0.025
+az_elite,"Azeroth Elite: Normal with HP x2, +2 AC, +2 attack (Chapter 8)",4v4,5e party,5e,1,0.01,0.875
+az_elite,"Azeroth Elite: Normal with HP x2, +2 AC, +2 attack (Chapter 8)",5v5,Az party,Azeroth,1,0.932,0.155
+az_elite,"Azeroth Elite: Normal with HP x2, +2 AC, +2 attack (Chapter 8)",5v5,Az party B,Azeroth,1,0.993,0.005
+az_elite,"Azeroth Elite: Normal with HP x2, +2 AC, +2 attack (Chapter 8)",5v5,Az party C,Azeroth,1,0.825,0.34
+az_elite,"Azeroth Elite: Normal with HP x2, +2 AC, +2 attack (Chapter 8)",5v5,5e party,5e,1,0.035,1.192
+az_elite,"Azeroth Elite: Normal with HP x2, +2 AC, +2 attack (Chapter 8)",3v3,Az party,Azeroth,3,0.367,0.347
+az_elite,"Azeroth Elite: Normal with HP x2, +2 AC, +2 attack (Chapter 8)",3v3,Az party B,Azeroth,3,0.99,0.005
+az_elite,"Azeroth Elite: Normal with HP x2, +2 AC, +2 attack (Chapter 8)",3v3,5e party,5e,3,0.052,0.545
+az_elite,"Azeroth Elite: Normal with HP x2, +2 AC, +2 attack (Chapter 8)",4v4,Az party,Azeroth,3,0.058,0.637
+az_elite,"Azeroth Elite: Normal with HP x2, +2 AC, +2 attack (Chapter 8)",4v4,Az party B,Azeroth,3,0.998,0
+az_elite,"Azeroth Elite: Normal with HP x2, +2 AC, +2 attack (Chapter 8)",4v4,5e party,5e,3,0.0,0.815
+az_elite,"Azeroth Elite: Normal with HP x2, +2 AC, +2 attack (Chapter 8)",5v5,Az party,Azeroth,3,0.052,1.038
+az_elite,"Azeroth Elite: Normal with HP x2, +2 AC, +2 attack (Chapter 8)",5v5,Az party B,Azeroth,3,0.993,0.01
+az_elite,"Azeroth Elite: Normal with HP x2, +2 AC, +2 attack (Chapter 8)",5v5,Az party C,Azeroth,3,0.84,0.292
+az_elite,"Azeroth Elite: Normal with HP x2, +2 AC, +2 attack (Chapter 8)",5v5,5e party,5e,3,0.003,1.177
+az_elite,"Azeroth Elite: Normal with HP x2, +2 AC, +2 attack (Chapter 8)",3v3,Az party,Azeroth,5,1.0,0.003
+az_elite,"Azeroth Elite: Normal with HP x2, +2 AC, +2 attack (Chapter 8)",3v3,Az party B,Azeroth,5,1.0,0
+az_elite,"Azeroth Elite: Normal with HP x2, +2 AC, +2 attack (Chapter 8)",3v3,5e party,5e,5,0.953,0.117
+az_elite,"Azeroth Elite: Normal with HP x2, +2 AC, +2 attack (Chapter 8)",4v4,Az party,Azeroth,5,0.99,0.025
+az_elite,"Azeroth Elite: Normal with HP x2, +2 AC, +2 attack (Chapter 8)",4v4,Az party B,Azeroth,5,1.0,0
+az_elite,"Azeroth Elite: Normal with HP x2, +2 AC, +2 attack (Chapter 8)",4v4,5e party,5e,5,0.838,0.25
+az_elite,"Azeroth Elite: Normal with HP x2, +2 AC, +2 attack (Chapter 8)",5v5,Az party,Azeroth,5,0.995,0.043
+az_elite,"Azeroth Elite: Normal with HP x2, +2 AC, +2 attack (Chapter 8)",5v5,Az party B,Azeroth,5,1.0,0
+az_elite,"Azeroth Elite: Normal with HP x2, +2 AC, +2 attack (Chapter 8)",5v5,Az party C,Azeroth,5,1.0,0
+az_elite,"Azeroth Elite: Normal with HP x2, +2 AC, +2 attack (Chapter 8)",5v5,5e party,5e,5,0.978,0.1
+lvl_normal,Level table: Normal monsters of the party's level,3v3,Az party,Azeroth,1,1.0,0.01
+lvl_normal,Level table: Normal monsters of the party's level,3v3,Az party B,Azeroth,1,0.978,0.005
+lvl_normal,Level table: Normal monsters of the party's level,3v3,5e party,5e,1,0.873,0.158
+lvl_normal,Level table: Normal monsters of the party's level,4v4,Az party,Azeroth,1,1.0,0.013
+lvl_normal,Level table: Normal monsters of the party's level,4v4,Az party B,Azeroth,1,1.0,0
+lvl_normal,Level table: Normal monsters of the party's level,4v4,5e party,5e,1,0.748,0.338
+lvl_normal,Level table: Normal monsters of the party's level,5v5,Az party,Azeroth,1,1.0,0.003
+lvl_normal,Level table: Normal monsters of the party's level,5v5,Az party B,Azeroth,1,1.0,0
+lvl_normal,Level table: Normal monsters of the party's level,5v5,Az party C,Azeroth,1,0.998,0.007
+lvl_normal,Level table: Normal monsters of the party's level,5v5,5e party,5e,1,0.93,0.237
+lvl_normal,Level table: Normal monsters of the party's level,3v3,Az party,Azeroth,3,0.993,0.01
+lvl_normal,Level table: Normal monsters of the party's level,3v3,Az party B,Azeroth,3,1.0,0
+lvl_normal,Level table: Normal monsters of the party's level,3v3,5e party,5e,3,0.958,0.07
+lvl_normal,Level table: Normal monsters of the party's level,4v4,Az party,Azeroth,3,0.948,0.098
+lvl_normal,Level table: Normal monsters of the party's level,4v4,Az party B,Azeroth,3,1.0,0
+lvl_normal,Level table: Normal monsters of the party's level,4v4,5e party,5e,3,0.877,0.15
+lvl_normal,Level table: Normal monsters of the party's level,5v5,Az party,Azeroth,3,0.988,0.098
+lvl_normal,Level table: Normal monsters of the party's level,5v5,Az party B,Azeroth,3,1.0,0
+lvl_normal,Level table: Normal monsters of the party's level,5v5,Az party C,Azeroth,3,1.0,0.01
+lvl_normal,Level table: Normal monsters of the party's level,5v5,5e party,5e,3,0.98,0.052
 lvl_normal,Level table: Normal monsters of the party's level,3v3,Az party,Azeroth,5,1.0,0
+lvl_normal,Level table: Normal monsters of the party's level,3v3,Az party B,Azeroth,5,1.0,0
 lvl_normal,Level table: Normal monsters of the party's level,3v3,5e party,5e,5,1.0,0.005
 lvl_normal,Level table: Normal monsters of the party's level,4v4,Az party,Azeroth,5,1.0,0
-lvl_normal,Level table: Normal monsters of the party's level,4v4,5e party,5e,5,1.0,0.013
+lvl_normal,Level table: Normal monsters of the party's level,4v4,Az party B,Azeroth,5,1.0,0
+lvl_normal,Level table: Normal monsters of the party's level,4v4,5e party,5e,5,0.998,0.01
 lvl_normal,Level table: Normal monsters of the party's level,5v5,Az party,Azeroth,5,1.0,0
-lvl_normal,Level table: Normal monsters of the party's level,5v5,5e party,5e,5,1.0,0
-lvl_elite,Level table: Elite monsters of the party's level,3v3,Az party,Azeroth,1,0.9,0.077
-lvl_elite,Level table: Elite monsters of the party's level,3v3,5e party,5e,1,0.062,0.605
-lvl_elite,Level table: Elite monsters of the party's level,4v4,Az party,Azeroth,1,0.767,0.223
-lvl_elite,Level table: Elite monsters of the party's level,4v4,5e party,5e,1,0.003,0.797
-lvl_elite,Level table: Elite monsters of the party's level,5v5,Az party,Azeroth,1,0.882,0.235
-lvl_elite,Level table: Elite monsters of the party's level,5v5,5e party,5e,1,0.022,1.228
-lvl_elite,Level table: Elite monsters of the party's level,3v3,Az party,Azeroth,3,0.372,0.44
-lvl_elite,Level table: Elite monsters of the party's level,3v3,5e party,5e,3,0.033,0.67
-lvl_elite,Level table: Elite monsters of the party's level,4v4,Az party,Azeroth,3,0.043,0.795
-lvl_elite,Level table: Elite monsters of the party's level,4v4,5e party,5e,3,0.0,0.84
-lvl_elite,Level table: Elite monsters of the party's level,5v5,Az party,Azeroth,3,0.033,1.032
-lvl_elite,Level table: Elite monsters of the party's level,5v5,5e party,5e,3,0.005,1.21
-lvl_elite,Level table: Elite monsters of the party's level,3v3,Az party,Azeroth,5,0.97,0.022
-lvl_elite,Level table: Elite monsters of the party's level,3v3,5e party,5e,5,0.615,0.32
-lvl_elite,Level table: Elite monsters of the party's level,4v4,Az party,Azeroth,5,0.805,0.195
-lvl_elite,Level table: Elite monsters of the party's level,4v4,5e party,5e,5,0.25,0.527
-lvl_elite,Level table: Elite monsters of the party's level,5v5,Az party,Azeroth,5,0.915,0.2
-lvl_elite,Level table: Elite monsters of the party's level,5v5,5e party,5e,5,0.67,0.463
+lvl_normal,Level table: Normal monsters of the party's level,5v5,Az party B,Azeroth,5,1.0,0
+lvl_normal,Level table: Normal monsters of the party's level,5v5,Az party C,Azeroth,5,1.0,0
+lvl_normal,Level table: Normal monsters of the party's level,5v5,5e party,5e,5,1.0,0.005
+lvl_elite,Level table: Elite monsters of the party's level,3v3,Az party,Azeroth,1,0.877,0.072
+lvl_elite,Level table: Elite monsters of the party's level,3v3,Az party B,Azeroth,1,0.59,0.06
+lvl_elite,Level table: Elite monsters of the party's level,3v3,5e party,5e,1,0.03,0.588
+lvl_elite,Level table: Elite monsters of the party's level,4v4,Az party,Azeroth,1,0.792,0.21
+lvl_elite,Level table: Elite monsters of the party's level,4v4,Az party B,Azeroth,1,0.925,0.03
+lvl_elite,Level table: Elite monsters of the party's level,4v4,5e party,5e,1,0.003,0.76
+lvl_elite,Level table: Elite monsters of the party's level,5v5,Az party,Azeroth,1,0.902,0.175
+lvl_elite,Level table: Elite monsters of the party's level,5v5,Az party B,Azeroth,1,0.978,0.03
+lvl_elite,Level table: Elite monsters of the party's level,5v5,Az party C,Azeroth,1,0.74,0.39
+lvl_elite,Level table: Elite monsters of the party's level,5v5,5e party,5e,1,0.013,1.23
+lvl_elite,Level table: Elite monsters of the party's level,3v3,Az party,Azeroth,3,0.38,0.37
+lvl_elite,Level table: Elite monsters of the party's level,3v3,Az party B,Azeroth,3,0.983,0.018
+lvl_elite,Level table: Elite monsters of the party's level,3v3,5e party,5e,3,0.037,0.593
+lvl_elite,Level table: Elite monsters of the party's level,4v4,Az party,Azeroth,3,0.048,0.743
+lvl_elite,Level table: Elite monsters of the party's level,4v4,Az party B,Azeroth,3,0.988,0.018
+lvl_elite,Level table: Elite monsters of the party's level,4v4,5e party,5e,3,0.0,0.787
+lvl_elite,Level table: Elite monsters of the party's level,5v5,Az party,Azeroth,3,0.055,1.035
+lvl_elite,Level table: Elite monsters of the party's level,5v5,Az party B,Azeroth,3,0.99,0.015
+lvl_elite,Level table: Elite monsters of the party's level,5v5,Az party C,Azeroth,3,0.848,0.27
+lvl_elite,Level table: Elite monsters of the party's level,5v5,5e party,5e,3,0.003,1.232
+lvl_elite,Level table: Elite monsters of the party's level,3v3,Az party,Azeroth,5,0.988,0.022
+lvl_elite,Level table: Elite monsters of the party's level,3v3,Az party B,Azeroth,5,1.0,0
+lvl_elite,Level table: Elite monsters of the party's level,3v3,5e party,5e,5,0.642,0.28
+lvl_elite,Level table: Elite monsters of the party's level,4v4,Az party,Azeroth,5,0.9,0.145
+lvl_elite,Level table: Elite monsters of the party's level,4v4,Az party B,Azeroth,5,1.0,0
+lvl_elite,Level table: Elite monsters of the party's level,4v4,5e party,5e,5,0.233,0.667
+lvl_elite,Level table: Elite monsters of the party's level,5v5,Az party,Azeroth,5,0.897,0.237
+lvl_elite,Level table: Elite monsters of the party's level,5v5,Az party B,Azeroth,5,1.0,0
+lvl_elite,Level table: Elite monsters of the party's level,5v5,Az party C,Azeroth,5,1.0,0.007
+lvl_elite,Level table: Elite monsters of the party's level,5v5,5e party,5e,5,0.662,0.552
