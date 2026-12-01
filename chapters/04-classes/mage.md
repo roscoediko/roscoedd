@@ -145,7 +145,7 @@ You fire **3** glowing missiles. Each one hits a creature of your choice that yo
 You teleport up to 40 feet to an unoccupied space you can see. Any nonmagical Grappled or Restrained condition on you ends, and your speed can't be reduced until the start of your next turn.
 
 **Conjure Food / Conjure Water** · *Arcane · 1 minute · Self · Mana 2 / 3 / 4*
-You create a number of rations of bread (Food) or water (Water) equal to **twice your proficiency bonus**. Each ration counts as food or drink for a short rest (Chapter 2). Conjured food heals as a ration of its rank: Rank I as common fare, Rank II as good fare, Rank III as fine fare (Chapter 6). Conjured items vanish when you finish your next long rest.
+You create a number of rations of bread (Food) or water (Water) equal to **twice your proficiency bonus**. Each ration counts as food or drink for a short rest (Chapter 2). Conjured food and water count as Tier I, II or III to match the spell's Rank (Chapter 6). Conjured items vanish when you finish your next long rest.
 
 **Conjure Mana Gem** · *Arcane · 1 minute · Self · Mana 6 / 8 (Rank II and III only)*
 You create a mana gem. As a bonus action, you can crush it to regain **3d6** Mana (Rank III: 4d6). You can have only one gem at a time, and you can crush one only once per short rest.

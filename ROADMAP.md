@@ -9,7 +9,7 @@
 5. ✅ Priest · ✅ Companion rules · ✅ Warlock (demons) · ✅ Hunter (beasts, ammunition)
 6. ✅ Paladin (Alliance), Shaman (Horde: totems), Druid (forms with shifting resources)
 7. ⬜ Chapter 5: Backgrounds and Professions
-8. ⬜ Chapter 6: Equipment (firearms, wands, food and water, bags, item quality: grey/white/green/blue/purple)
+8. ✅ Chapter 6: Equipment (firearms, wands, food and water, bags, item quality: grey/white/green/blue/purple)
 9. ⬜ Chapter 7: Spell index (each class chapter has its own full spell list)
 10. ⬜ Chapter 8: Reputation, factions, zones by level, mounts
 11. ⬜ Structured class data (JSON/YAML) and prototype interactive character sheets

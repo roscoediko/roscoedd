@@ -22,7 +22,7 @@ The goal is to publish the finished guide on [The Homebrewery](https://homebrewe
 |   | ↳ [Shaman](chapters/04-classes/shaman.md) | Draft |
 |   | ↳ [Druid](chapters/04-classes/druid.md) | Draft |
 | 5 | Backgrounds & Professions | Not started |
-| 6 | Equipment, Bags & Money | Not started |
+| 6 | [Equipment, Bags & Money](chapters/06-equipment.md) | Draft |
 | 7 | Spells (by class) | Not started |
 | 8 | Reputation, Factions & the World | Not started |
 

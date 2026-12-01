@@ -116,7 +116,7 @@ Each class runs on one main resource. The class chapters give the details; these
 Casters (Paladin, Hunter, Priest, Shaman, Mage, Warlock and Druid) have a pool of **Mana points**. Spells cost Mana. Your class chapter gives your maximum.
 
 - **Spirit Regeneration (the "five-second rule").** At the start of your turn, if you spent no Mana on your previous turn, regain Mana equal to your Spirit modifier (minimum 1).
-- **Drinking.** When you finish a short rest and drink a ration of water (or conjured water) during it, you regain all your Mana. A short rest without a drink restores half your maximum, rounded down.
+- **Drinking.** When you finish a short rest and drank a drink of your tier or higher during it (Chapter 6; conjured water counts), you regain all your Mana. A short rest without a drink, or with a lower-tier drink, restores half your maximum, rounded down.
 - **Long Rest.** You regain all your Mana.
 - **Mana at 0.** You can't cast spells that cost Mana. Use a wand or a weapon.
 
