@@ -28,11 +28,11 @@ Druids are the most flexible class in the game. In caster form they heal and cas
 |---|---|---|---|---|
 | 1st | +2 | Mana, Spellcasting, Shapeshifting | 10 | — |
 | 2nd | +2 | Talents | 12 | 1 |
-| 3rd | +2 | — | 14 | 2 |
-| 4th | +2 | Ability Score Improvement, Bear Form | 16 | 3 |
-| 5th | +3 | Rank II Spells | 18 | 4 |
-| 6th | +3 | Extra Attack, Aquatic Form | 20 | 5 |
-| 7th | +3 | Cat Form | 22 | 6 |
+| 3rd | +2 | Bear Form | 14 | 2 |
+| 4th | +2 | Ability Score Improvement | 16 | 3 |
+| 5th | +3 | Rank II Spells, Extra Attack (forms), Cat Form | 18 | 4 |
+| 6th | +3 | Aquatic Form | 20 | 5 |
+| 7th | +3 | — | 22 | 6 |
 | 8th | +3 | Ability Score Improvement | 24 | 7 |
 | 9th | +4 | Rank II Techniques (Bear, Cat) | 26 | 8 |
 | 10th | +4 | Travel Form | 28 | 9 |
@@ -58,7 +58,7 @@ You have a pool of Mana (Chapter 2). **Spirit** is your spellcasting ability, an
 
 ### 1st Level: Shapeshifting
 
-You learn forms as you level: **Bear** at 4th level, **Aquatic** at 6th, **Cat** at 7th, **Travel** at 10th and **Dire Bear** at 14th (it replaces Bear). **Moonkin** is a Balance talent.
+You learn forms as you level: **Bear** at 3rd level, **Cat** at 5th, **Aquatic** at 6th, **Travel** at 10th and **Dire Bear** at 14th (it replaces Bear). **Moonkin** is a Balance talent.
 
 - **Shifting** into a form is a bonus action that costs 2 Mana. You can shift from one form straight into another.
 - **Leaving** a form costs nothing: you can do it at any point on your turn. You also return to your normal form if you are Incapacitated or drop to 0 hit points.
@@ -68,10 +68,10 @@ You learn forms as you level: **Bear** at 4th level, **Aquatic** at 6th, **Cat**
 
 | Form | AC | Other effects |
 |---|---|---|
-| **Bear** (4th) | Your normal AC + 3 | Your hit point maximum increases by your druid level. You gain Rage like a warrior (max 10). |
+| **Bear** (3rd) | Your normal AC + 3 | Your hit point maximum increases by your druid level. You gain Rage like a warrior (max 10). |
 | **Dire Bear** (14th) | Your normal AC + 4 | Your hit point maximum increases by twice your druid level. |
 | **Aquatic** (6th) | Normal | Swim speed 60 feet. You can breathe underwater. |
-| **Cat** (7th) | Normal | Your speed increases by 10 feet. You use Energy (max 10, +6 per turn) and Combo Points (max 5). You can use Prowl (as the rogue's Stealth). |
+| **Cat** (5th) | Normal | Your speed increases by 10 feet. You use Energy (max 10, +6 per turn) and Combo Points (max 5). You can use Prowl (as the rogue's Stealth). |
 | **Travel** (10th) | Normal | Your speed is 60 feet. You can't attack. |
 | **Moonkin** (talent) | Your normal AC + 3 | You can cast Balance spells only (Wrath, Starfire, Moonfire, Insect Swarm, Hurricane, Entangling Roots, Faerie Fire). You and allies within 30 feet score critical hits with spells on 19–20. |
 
@@ -85,7 +85,7 @@ Increase one ability score by 2, or two ability scores by 1 each, to a maximum o
 
 > **Form trials.** In Classic, druids earned Bear Form, Aquatic Form and Cat Form through class quests. Your GM may make you earn each one.
 
-### 6th Level: Extra Attack
+### 5th Level: Extra Attack
 
 While you are in Bear or Cat Form, when you take the Attack action on your turn, you can attack twice instead of once.
 
@@ -109,11 +109,11 @@ These follow the warrior's technique rules: **Riders** apply on a hit (one per h
 
 | Level | Techniques |
 |---|---|
-| 4th | Demoralizing Roar, Enrage, Growl, Maul |
-| 5th | Bash |
-| 6th | Swipe |
-| 10th | Challenging Roar |
-| 12th | Frenzied Regeneration |
+| 3rd | Demoralizing Roar, Enrage, Growl, Maul |
+| 4th | Bash |
+| 5th | Swipe |
+| 8th | Challenging Roar |
+| 10th | Frenzied Regeneration |
 
 **Bash** *(Strike · 2 Rage).* Make a melee attack. On a hit, the target must succeed on a Stamina saving throw or be Stunned until the start of your next turn. If it was casting a Slow Cast or channeling a spell, that spell is **interrupted**. Once you use Bash, you can't use it again until you finish a short or long rest.
 
@@ -137,12 +137,12 @@ These follow the rogue's rules: **Builders** and **Openers** replace one attack 
 
 | Level | Techniques |
 |---|---|
-| 7th | Claw, Prowl, Rip |
-| 8th | Rake, Shred, Tiger's Fury |
-| 9th | Dash |
-| 10th | Cower |
-| 11th | Ferocious Bite, Ravage |
-| 12th | Pounce |
+| 5th | Claw, Prowl, Rip |
+| 6th | Rake, Shred, Tiger's Fury |
+| 7th | Dash |
+| 8th | Cower |
+| 9th | Ferocious Bite, Ravage |
+| 10th | Pounce |
 
 **Claw** *(Builder · 4 Energy).* As the rogue's Sinister Strike: +**1d6** damage *(II 2d6, III 3d6)*, and you gain 1 Combo Point.
 

@@ -9,7 +9,7 @@ from __future__ import annotations
 from engine import Battle
 from pcs import NEXT_TURN, PC
 
-SLOTS = {1: [2], 2: [3], 3: [4, 2], 4: [4, 3], 5: [4, 3, 2]}
+SLOTS = {1: [2], 2: [3], 3: [4, 2], 4: [4, 3], 5: [4, 3, 2], 6: [4, 3, 3], 7: [4, 3, 3, 1]}
 
 
 class Caster5e(PC):
@@ -36,7 +36,7 @@ class Fighter5e(PC):
     role = "dps"
 
     def __init__(self, level, gear=0, tank=False):
-        s = 19 if level >= 4 else 17
+        s = 20 if level >= 6 else (19 if level >= 4 else 17)
         super().__init__("5e Fighter" + (" (tank)" if tank else ""), level,
                          {"str": s, "agi": 13, "sta": 15, "int": 8, "spi": 12, "pre": 10}, gear)
         self.tank_mode = tank
@@ -164,14 +164,13 @@ class Wizard5e(Caster5e):
     def on_damaged(self, battle, amount, source):
         pass
 
-    def ac_vs(self, attacker, melee):
-        # Shield: spend a 1st-level slot as a reaction on a likely hit (approximated as +2 average AC
-        # while 1st-level slots remain, which costs a slot per round of being attacked).
-        if self.slots[0] > 1 and not self.reaction_used and self.hp < self.max_hp * 0.6:
+    def defend(self, battle, attacker, total, ac, melee):
+        # Shield: +5 AC as a reaction, spending a 1st-level slot (keep one for Magic Missile).
+        if self.slots[0] > 1 and total < ac + 5:
             self.reaction_used = True
             self.slots[0] -= 1
-            return self.ac + 5
-        return self.ac
+            return 5
+        return 0
 
     def take_turn(self, battle):
         self.maybe_potion(battle)

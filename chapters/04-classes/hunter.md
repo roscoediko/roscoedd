@@ -24,9 +24,9 @@ Hunters fight at range with **bow, crossbow or gun**, side by side with a tamed 
 
 | Level | Prof. Bonus | Features | Base Mana | Talent Points |
 |---|---|---|---|---|
-| 1st | +2 | Mana, Hunter Techniques, Ammunition, Archery, Tracking | 6 | — |
+| 1st | +2 | Mana, Hunter Techniques, Ammunition, Archery, Tracking, Beast Companion | 6 | — |
 | 2nd | +2 | Talents, Aspects | 7 | 1 |
-| 3rd | +2 | Beast Companion | 8 | 2 |
+| 3rd | +2 | — | 8 | 2 |
 | 4th | +2 | Ability Score Improvement | 9 | 3 |
 | 5th | +3 | Extra Attack, Rank II Techniques | 10 | 4 |
 | 6th | +3 | — | 11 | 5 |
@@ -85,7 +85,7 @@ You gain your first talent point and choose from the Beast Mastery, Marksmanship
 
 You can take on the Aspect of an animal (see **Aspects** below). Taking on an Aspect is a bonus action that costs 1 Mana. It lasts until you take on a different one, or until you are Incapacitated. You can have only one Aspect active at a time (two from 14th level).
 
-### 3rd Level: Beast Companion
+### 1st Level: Beast Companion
 
 You can tame a Beast and make it your companion (Companion rules, Chapter 2, and **Pets** below).
 
@@ -129,9 +129,9 @@ Your Agility score increases by 2, to a maximum of 22. Once on each of your turn
 
 | Level | Techniques Learned |
 |---|---|
-| 1st | Raptor Strike, Tracking (Beasts) |
+| 1st | Beast Training (Tame Beast, Call Pet, Dismiss Pet, Revive Pet, Feed Pet), Raptor Strike, Tracking (Beasts) |
 | 2nd | Arcane Shot, Aspect of the Monkey, Hunter's Mark, Serpent Sting |
-| 3rd | Beast Training (Tame Beast, Call Pet, Dismiss Pet, Revive Pet, Feed Pet), Concussive Shot |
+| 3rd | Concussive Shot |
 | 4th | Aspect of the Hawk, Distracting Shot, Mend Pet, Wing Clip |
 | 5th | Eagle Eye, Eyes of the Beast, Scare Beast |
 | 6th | Immolation Trap, Mongoose Bite, Multi-Shot |
@@ -229,7 +229,7 @@ As an action, you lay a trap in an unoccupied 5-foot space within 5 feet of you.
 
 ### Taming and Training
 
-- **Tame Beast** *(Channeled, 3 rounds · 4 Mana).* Choose a Beast whose level or CR is no higher than your hunter level ÷ 4 (round up) and that belongs to a tameable family (below). You must channel for 3 rounds while it attacks you. If you aren't Incapacitated by the end, it becomes your pet. Its statistics become the **pet stat block** for its family's type.
+- **Tame Beast** *(Channeled, 3 rounds · 4 Mana).* Choose a Beast of your level or lower (Chapter 9) that belongs to a tameable family (below). You must channel for 3 rounds while it attacks you. If you aren't Incapacitated by the end, it becomes your pet. Its statistics become the **pet stat block** for its family's type.
 - **Call Pet / Dismiss Pet** *(Action).* Your pet comes to you from within 1 mile, or goes back to the wild until called.
 - **Revive Pet** *(1 minute · 4 Mana).* Your dead pet returns to life with half its hit points.
 - **Mend Pet** *(Action · 2 / 3 / 4 Mana · Channeled, up to 3 rounds).* Each round, your pet regains **2d4** hit points (Rank II: 4d4; Rank III: 6d4).

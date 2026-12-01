@@ -97,6 +97,10 @@ class Combatant:
     def on_missed_by(self, battle: "Battle", attacker: "Combatant", melee: bool) -> None:
         pass
 
+    def defend(self, battle: "Battle", attacker: "Combatant", total: int, ac: int, melee: bool) -> int:
+        """Reaction when hit: return extra AC (and set reaction_used) or 0."""
+        return 0
+
     def on_enemy_cast(self, battle: "Battle", caster: "Combatant") -> bool:
         """Return True if this combatant interrupted the cast."""
         return False
@@ -339,7 +343,13 @@ class Battle:
         if roll == 1:
             return False, False, roll
         crit = roll >= max(18, crit_range)
-        hit = crit or roll + bonus >= target.ac_vs(attacker, melee)
+        ac = target.ac_vs(attacker, melee)
+        hit = crit or roll + bonus >= ac
+        if hit and not crit and not target.reaction_used and target.alive:
+            # Reactions that raise AC against a hit (Shield Block, Shield, Deterrence...).
+            extra = target.defend(self, attacker, roll + bonus, ac, melee)
+            if roll + bonus < ac + extra:
+                hit = False
         return hit, crit, roll
 
     def weapon_attack(self, attacker, target, bonus, damage_fn, melee=True, adv=0, crit_range=20):
