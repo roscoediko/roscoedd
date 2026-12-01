@@ -110,10 +110,10 @@ Your maximum Mana increases by your Spirit score. Once per turn, when you restor
 
 | Level | Spells Learned |
 |---|---|
-| 1st | Lesser Heal, Power Word: Fortitude, Smite |
+| 1st | Inner Fire, Lesser Heal, Power Word: Fortitude, Smite |
 | 2nd | Power Word: Shield, Shadow Word: Pain |
 | 3rd | Fade, Renew |
-| 4th | Inner Fire, Mind Blast, Resurrection |
+| 4th | Mind Blast, Resurrection |
 | 5th | Cure Disease, Psychic Scream |
 | 6th | Dispel Magic, Heal |
 | 7th | Flash Heal, Holy Fire, Mind Soothe, Shackle Undead |

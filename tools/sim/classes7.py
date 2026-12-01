@@ -17,14 +17,15 @@ def spell_rank(level: int) -> int:
 
 
 def buff_bonus(pc, battle) -> int:
-    """Once-per-turn weapon damage buffs (Battle Shout, Blessing of Might, Strength of Earth)."""
+    """Weapon damage buffs (Battle Shout, Blessing of Might, Strength of Earth): only the largest, once per turn."""
     key = (battle.round, id(pc))
-    total = 0
-    for buff, die in BUFF_DIE.items():
-        if buff in pc.cond and pc.__dict__.get("_b_" + buff) != key:
-            pc.__dict__["_b_" + buff] = key
-            total += battle.dice.d(die)
-    return total
+    if pc.__dict__.get("_b_turn") == key:
+        return 0
+    dice = [die for buff, die in BUFF_DIE.items() if buff in pc.cond]
+    if not dice:
+        return 0
+    pc._b_turn = key
+    return battle.dice.d(max(dice))
 
 
 TALENTS = {
@@ -234,7 +235,7 @@ class Warrior(Az):
         if self.rage < 1:
             return 0
         hs = (8, 10, 12)[self.tal("imp_hs")]
-        foes = battle.enemies_of(self)
+        foes = self.active_foes(battle)
         if self.spec == "arms":
             if overpowering:
                 self.rage -= 1
@@ -267,6 +268,7 @@ class Warrior(Az):
         if not foes:
             return None
         if self.role == "tank":
+            foes = self.active_foes(battle) or foes
             loose = [f for f in foes if f.taunted_by is not self]
             return loose[0] if loose else min(foes, key=lambda f: f.hp)
         return self.focus_target(battle)
@@ -282,7 +284,7 @@ class Warrior(Az):
             tgt = self.target(battle)
             if tgt is None:
                 return
-            alive = battle.enemies_of(self)
+            alive = self.active_foes(battle)
             if i == 0 and self.level >= 2 and len(alive) >= 3 and self.rage >= 2 and self.stance == "battle":
                 self.rage -= 2
                 dc = 8 + self.m("str") + self.pb
@@ -303,7 +305,7 @@ class Warrior(Az):
             self.cond["retaliation"] = NEXT_TURN
             return
         if self.role == "tank":
-            loose = [f for f in foes if f.taunted_by is not self]
+            loose = [f for f in self.active_foes(battle) if f.taunted_by is not self]
             if loose:
                 f = loose[0]
                 if not battle.save(f, "spi", dc):
@@ -540,13 +542,13 @@ class Mage(Az):
         if self.level >= 4 and self.nova_cd == 0 and self.mana >= 2 + r and on_me:
             self.spend(2 + r)
             self.nova_cd = 2
-            for f in foes:
+            for f in self.active_foes(battle):
                 battle.deal(self, f, d.d(6, r))
                 if f.alive and not battle.save(f, "agi", self.dc):
                     f.cond["rooted"] = NEXT_TURN
             return
         # Flamestrike (6th) on 3+ enemies
-        active = [f for f in foes if "polymorph" not in f.cond]
+        active = self.active_foes(battle)
         if self.level >= 6 and len(active) >= 3 and self.mana >= 3 + 2 * r:
             self.spend(3 + 2 * r)
             for f in active[:4]:
@@ -580,7 +582,7 @@ class Priest(Az):
     def __init__(self, level, gear=0):
         super().__init__("Priest (holy)", level, {"str": 8, "agi": 13, "sta": 15, "int": 12, "spi": self.primary(level), "pre": 10}, gear)
         self.init_common(("spi", "pre"), mana_base=8 + 2 * level, mana_ability="spi")
-        self.ac = (12 if level >= 4 else 10) + self.m("agi")
+        self.ac = 12 + self.m("agi")                               # Inner Fire from 1st level
         self.spell_atk = self.m("spi") + self.pb + self.tal("divine_fury")
         self.dc = 8 + self.m("spi") + self.pb
         self.hs = 2 * self.tal("holy_spec") // 2 if self.tal("holy_spec") else 0
@@ -708,7 +710,8 @@ class Hunter(Az):
     def make_pet(self):
         L, pb = self.level, self.pb
         hp = 7 * L + 5 + self.tal("endurance") * L
-        return Pet("Cat", self, hp, 13 + pb, pb + self.m("agi"), 8, self.r, pb + self.tal("unleashed_fury"))
+        dice = 1 if L < 9 else (2 if L < 15 else 3)
+        return Pet("Cat", self, hp, 13 + pb, pb + self.m("agi"), 8, dice, pb + self.tal("unleashed_fury"))
 
     def reset_fight(self):
         super().reset_fight()
@@ -754,7 +757,7 @@ class Hunter(Az):
             tgt = self.focus_target(battle)
             if tgt is None:
                 return
-            foes = battle.enemies_of(self)
+            foes = self.active_foes(battle)
             if i == 0 and self.level >= 6 and self.multi_cd == 0 and len(foes) >= 2 and self.mana >= 2 + r:
                 self.spend(2 + r)
                 self.multi_cd = 2
@@ -848,7 +851,7 @@ class Warlock(Az):
                 return
         if self.level >= 7 and len(foes) >= 3 and self.mana >= 2 + 2 * r:
             self.spend(2 + 2 * r)                                    # Rain of Fire
-            for f in foes[:4]:
+            for f in self.active_foes(battle)[:4]:
                 battle.deal(self, f, d.d(4, 2 * r))
             return
         if self.level >= 5 and self.hp < self.max_hp * 0.45 and self.mana >= 1 + 2 * r:
@@ -989,7 +992,7 @@ class Shaman(Az):
         self.shock_cd = max(0, self.shock_cd - 1)
         d = battle.dice
         if self.searing:
-            foes = battle.enemies_of(self)
+            foes = self.active_foes(battle)
             if foes:
                 hit, crit, _ = battle.attack_roll(self, foes[0], self.spell_atk, 0, False)
                 if hit:
@@ -1094,7 +1097,7 @@ class Druid(Az):
 
     def __init__(self, level, gear=0, tank=False):
         super().__init__("Druid (feral" + (" tank)" if tank else ")"), level,
-                         {"str": 12, "agi": self.primary(level), "sta": 13, "int": 10, "spi": 15, "pre": 8}, gear)
+                         {"str": 12, "agi": 15, "sta": 13, "int": 10, "spi": self.primary(level), "pre": 8}, gear)
         self.init_common(("int", "spi"), mana_base=8 + 2 * level, mana_ability="spi")
         self.wants_tank = tank
         self.form = "bear" if (tank and level >= 3) else ("cat" if (not tank and level >= 5) else None)
@@ -1103,8 +1106,8 @@ class Druid(Az):
         self.base_ac = 11 + self.m("agi")
         self.ac = self.base_ac
         self.spell_atk = self.m("spi") + self.pb
-        self.atk = self.m("agi") + self.pb + self.gear
-        self.dc = 8 + self.m("agi") + self.pb
+        self.atk = self.m("spi") + self.pb + self.gear              # natural weapons use Spirit
+        self.dc = 8 + self.m("spi") + self.pb
         self.normal_max = self.max_hp
         self.reset_fight()
 
@@ -1135,12 +1138,12 @@ class Druid(Az):
         self.shifted = True
         self.spend(2)
         if self.form == "bear":
-            self.ac = self.base_ac + getattr(self, "_buff_ac", 0) + 3 + self.tal("thick_hide")
+            self.ac = max(17, self.base_ac + 3) + getattr(self, "_buff_ac", 0) + self.tal("thick_hide")
             self.max_hp += self.level
             self.hp += self.level
             self.rage = 1
         else:
-            self.ac = self.base_ac + getattr(self, "_buff_ac", 0) + self.tal("thick_hide")
+            self.ac = max(15, self.base_ac) + getattr(self, "_buff_ac", 0) + self.tal("thick_hide")
             self.energy = 0
 
     def take_turn(self, battle):
@@ -1193,7 +1196,7 @@ class Druid(Az):
         if not hit:
             return False, False
         n = 2 if crit else 1
-        dmg = battle.dice.d(die, n) + self.m("agi") + self.gear + buff_bonus(self, battle) + battle.dice.d(extra_die, extra_dice * n)
+        dmg = battle.dice.d(die, n) + self.m("spi") + self.gear + buff_bonus(self, battle) + battle.dice.d(extra_die, extra_dice * n)
         if "tf" in self.cond:
             dmg += 2                                                  # Tiger's Fury
         battle.deal(self, tgt, dmg)
@@ -1204,7 +1207,7 @@ class Druid(Az):
         if not self.shifted:
             self.shift(battle)
         else:
-            loose = [f for f in foes if f.taunted_by is not self]
+            loose = [f for f in self.active_foes(battle) if f.taunted_by is not self]
             if loose:
                 f = loose[0]
                 if not battle.save(f, "spi", self.dc):
@@ -1216,7 +1219,7 @@ class Druid(Az):
             foes = battle.enemies_of(self)
             if not foes:
                 return
-            tgt = next((f for f in foes if f.taunted_by is self), None) or self.focus_target(battle)
+            tgt = next((f for f in self.active_foes(battle) if f.taunted_by is self), None) or self.focus_target(battle)
             casting = tgt.casting and not getattr(tgt, "casting_unstoppable", False)
             if self.level >= 4 and self.ready("bash") and self.rage >= 2 and (casting or tgt.boss):
                 self.use("bash")
@@ -1229,9 +1232,10 @@ class Druid(Az):
                     if not battle.save(tgt, "sta", self.dc):
                         tgt.cond["stunned"] = NEXT_TURN + (1 if self.tal("brutal_impact") else 0)
                 continue
-            if i == 0 and self.level >= 5 and len(foes) >= 2 and self.rage >= 2 - self.tal("ferocity"):
+            act = self.active_foes(battle)
+            if i == 0 and self.level >= 5 and len(act) >= 2 and self.rage >= 2 - self.tal("ferocity"):
                 self.rage -= 2 - self.tal("ferocity")                # Swipe
-                for f in foes[:3]:
+                for f in act[:3]:
                     self.claw_hit(battle, f, 8)
                 continue
             hit, crit = self.claw_hit(battle, tgt, 8,
@@ -1268,10 +1272,12 @@ class Druid(Az):
                     self.cp, self.cp_target = 0, tgt
                 self.cp = min(5, self.cp + 1)
         t = self.cp_target
-        if t is not None and t.alive and self.cp >= 3 and self.energy >= 2:
+        if t is not None and t.alive and self.energy >= 3 and (self.cp >= 3 or t.hp <= self.cp * 3.5 + 6) and self.cp:
             cp, self.cp = self.cp, 0
-            self.energy -= 2                                         # Rip
-            t.dots.append({"name": "rip", "rounds": 2, "src": self, "dmg": lambda: d.d(4, cp)})
+            self.energy -= 3                                         # Ferocious Bite
+            hit, crit, _ = battle.attack_roll(self, t, self.atk, 0, True)
+            if hit:
+                battle.deal(self, t, d.d(6, (1 + cp) * (2 if crit else 1)) + self.m("spi") + self.gear)
         elif self.level >= 6 and self.energy >= 3 and "tf" not in self.cond:
             self.energy -= 3
             self.cond["tf"] = NEXT_TURN

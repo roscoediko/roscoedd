@@ -238,7 +238,7 @@ As an action, you lay a trap in an unoccupied 5-foot space within 5 feet of you.
 
 ### Pet Stat Blocks
 
-Pets fall into three types. The statistics use **your hunter level (L)** and **your proficiency bonus (PB)**. A pet's attack bonus equals your proficiency bonus + your Agility modifier. Its attack dice increase with your Rank (I / II / III).
+Pets fall into three types. The statistics use **your hunter level (L)** and **your proficiency bonus (PB)**. A pet's attack bonus equals your proficiency bonus + your Agility modifier. Its attack dice increase at 9th level (II) and 15th level (III), the same schedule as Rage and Energy techniques.
 
 | Type | AC | HP | Speed | Attack (Bite or Claw) |
 |---|---|---|---|---|

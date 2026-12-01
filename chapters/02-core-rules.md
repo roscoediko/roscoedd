@@ -103,6 +103,10 @@ Taunting replaces Classic's threat system. A **Taunted** creature has disadvanta
 
 **Interrupts** (Pummel, Kick, Counterspell, Earth Shock and similar) can stop a spell as it is cast. The spell fails, its Mana is spent, and the caster is **Locked Out** of that spell's school until the end of its next turn: it can't cast spells of that school.
 
+### Weapon Damage Buffs Don't Stack
+
+Battle Shout, Blessing of Might, Strength of Earth Totem, Trueshot Aura and similar effects each add a die to one weapon damage roll per turn. **A creature benefits from only the largest of these each turn**, not all of them.
+
 ### Critical Hits
 
 A natural 20 is always a critical hit. Some features expand your critical range, for example to 19–20. **No combination of features can make your critical range wider than 18–20.**

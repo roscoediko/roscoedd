@@ -54,10 +54,15 @@ class PC(Combatant):
             return True
         return False
 
+    CC = ("polymorph", "asleep", "feared", "feared_wl", "gouged")
+
+    def active_foes(self, battle: Battle):
+        """Enemies not held by crowd control (players don't break their own crowd control)."""
+        return [f for f in battle.enemies_of(self) if not any(c in f.cond for c in self.CC)]
+
     def focus_target(self, battle: Battle):
         """Damage dealers focus the enemy the tank is holding, else the weakest."""
-        foes = battle.enemies_of(self)
-        foes = [f for f in foes if "polymorph" not in f.cond and "asleep" not in f.cond] or foes
+        foes = self.active_foes(battle) or battle.enemies_of(self)
         if not foes:
             return None
         return min(foes, key=lambda f: f.hp)

@@ -63,15 +63,15 @@ You learn forms as you level: **Bear** at 3rd level, **Cat** at 5th, **Aquatic**
 - **Shifting** into a form is a bonus action that costs 2 Mana. You can shift from one form straight into another.
 - **Leaving** a form costs nothing: you can do it at any point on your turn. You also return to your normal form if you are Incapacitated or drop to 0 hit points.
 - **In a form,** you keep your hit points, ability scores, proficiencies and Hit Dice. Your gear merges into the form and still counts (armor, rings, weapon bonuses). You **can't cast spells**, except where a form says otherwise, and you can't use objects that need hands.
-- **Natural weapons.** In Bear and Cat Form, your claws are melee weapons that use Strength or Agility (your choice). Bear claws deal **1d8** slashing damage, and cat claws deal **1d6**.
+- **Natural weapons.** In Bear and Cat Form, your claws are melee weapons that use Strength, Agility or Spirit (your choice), so a druid can rely on one ability in every form. Bear claws deal **1d8** slashing damage, and cat claws deal **1d6**.
 - **Form resources.** Bear Form uses **Rage** and Cat Form uses **Energy and Combo Points**, exactly as for warriors and rogues (Chapter 4). When you shift into Bear Form, your Rage starts at 0. When you shift into Cat Form, your Energy starts at 0 and refills at the start of your turn as usual. Rage, Energy and Combo Points are lost when you leave the form.
 
 | Form | AC | Other effects |
 |---|---|---|
-| **Bear** (3rd) | Your normal AC + 3 | Your hit point maximum increases by your druid level. You gain Rage like a warrior (max 10). |
+| **Bear** (3rd) | 17, or your normal AC + 3 if higher | Your hit point maximum increases by your druid level. You gain Rage like a warrior (max 10). |
 | **Dire Bear** (14th) | Your normal AC + 4 | Your hit point maximum increases by twice your druid level. |
 | **Aquatic** (6th) | Normal | Swim speed 60 feet. You can breathe underwater. |
-| **Cat** (5th) | Normal | Your speed increases by 10 feet. You use Energy (max 10, +6 per turn) and Combo Points (max 5). You can use Prowl (as the rogue's Stealth). |
+| **Cat** (5th) | 15, or your normal AC if higher | Your speed increases by 10 feet. You use Energy (max 10, +6 per turn) and Combo Points (max 5). You can use Prowl (as the rogue's Stealth). |
 | **Travel** (10th) | Normal | Your speed is 60 feet. You can't attack. |
 | **Moonkin** (talent) | Your normal AC + 3 | You can cast Balance spells only (Wrath, Starfire, Moonfire, Insect Swarm, Hurricane, Entangling Roots, Faerie Fire). You and allies within 30 feet score critical hits with spells on 19–20. |
 
@@ -137,11 +137,11 @@ These follow the rogue's rules: **Builders** and **Openers** replace one attack 
 
 | Level | Techniques |
 |---|---|
-| 5th | Claw, Prowl, Rip |
+| 5th | Claw, Ferocious Bite, Prowl, Rip |
 | 6th | Rake, Shred, Tiger's Fury |
 | 7th | Dash |
 | 8th | Cower |
-| 9th | Ferocious Bite, Ravage |
+| 9th | Ravage |
 | 10th | Pounce |
 
 **Claw** *(Builder · 4 Energy).* As the rogue's Sinister Strike: +**1d6** damage *(II 2d6, III 3d6)*, and you gain 1 Combo Point.
