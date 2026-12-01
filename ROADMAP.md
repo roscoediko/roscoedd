@@ -8,7 +8,7 @@
 4. ✅ Mage (Mana, spell Ranks, wands: sets the template for casters)
 5. ✅ Priest · ✅ Companion rules · ✅ Warlock (demons) · ✅ Hunter (beasts, ammunition)
 6. ✅ Paladin (Alliance), Shaman (Horde: totems), Druid (forms with shifting resources)
-7. ✅ Chapter 5: Backgrounds and Professions (crafting: ranks + practice marks, one-check consumables, size-based gear progress (1/2/3, Rare 5, Epic 15), recipes as loot)
+7. ✅ Chapter 5: Backgrounds and Professions (crafting: ranks + practice marks, one-check consumables, size-based gear progress (1/2/3, Rare 5, Epic 15), recipes as loot, rare finds, creature-based skinning, cross-profession components, disenchanting by rarity, smelting and alloys)
 8. ✅ Chapter 6: Equipment (firearms, wands, food and water, bags, item quality: grey/white/green/blue/purple)
 9. ✅ Chapter 7: Ability index (keywords, abilities by role, generated per-class tables)
 10. ✅ Chapter 8: The World (reputation marks, zones, dungeons, raids, tier sets, loot guidelines, monster conversion, travel, optional PvP)

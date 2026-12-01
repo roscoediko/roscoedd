@@ -171,16 +171,52 @@ Materials are tracked in abstract **material units (MU)** of a **type** and a **
 
 ### Gathering
 
-**Herbalism, Mining and Skinning** gather materials, and **Tailoring** gathers cloth from loot.
+**Herbalism and Mining** gather from the land, **Skinning** gathers from creatures you've killed, and anyone can collect **cloth** from defeated Humanoids.
 
-- **When.** Once per long rest spent in the wilderness, or whenever the GM places a node (a vein of ore, a patch of herbs, a beast you just killed), make a gathering check.
-- **What tier.** The tier is set by the region (see Zone Tiers). You can gather a tier no higher than your rank.
-- **Check.** Roll against the tier's DC. **On a success**, you gather **1d4 + your proficiency bonus** MU of that tier. **On a failure**, you gather 1 MU.
-- **Skinning** works on Beasts and Dragons you've killed (one check per fight, after combat).
-- **Cloth** comes from defeated Humanoids. Any character can collect it. After a fight with humanoids, the GM awards 1d4 MU of cloth of the zone's tier.
-- **Disenchanting** (Enchanting): see that profession.
+- **When.** Once per long rest spent in the wilderness, or whenever the GM places a node (a vein of ore, a patch of herbs), make a gathering check.
+- **What tier.** Herbs and ore use the region's tier (see Zone Tiers). You can gather a tier no higher than your rank.
+- **The check.** Roll against the tier's DC.
+
+| Result | You gather |
+|---|---|
+| Failure | 1 MU of the tier |
+| Success | **1d4 + your proficiency bonus** MU of the tier |
+| Success by 5 or more | As a success, **plus one rare find** (below) |
+| Success by 10 or more, or a natural 20, at **Artisan** in a Tier IV zone | As a success, **plus one prized find** (below) |
 
 **Zone Tiers.** Starting zones and nearby areas (levels 1–4) are Tier I. Levels 5–8 are Tier II, 9–13 Tier III, and 14–20 Tier IV.
+
+#### Rare and Prized Finds
+
+A **rare find** is a named rare material worth **5 MU of its tier**. It can be used wherever a recipe calls for "1 rare material." The GM picks one that suits the place, or rolls on this table. A **prized find** is one of the most valuable materials in the game. You get one only as shown above, or from special creatures and places.
+
+| Tier | Herbalism | Mining | Skinning |
+|---|---|---|---|
+| I | Swiftthistle | Tigerseye, Malachite | Ruined leather scraps (cured: 2 MU) |
+| II | Wild Steelbloom, Grave Moss | Shadowgem, Moss Agate | Thick wolfhide |
+| III | Gromsblood, Arthas' Tears | Truesilver ore, Citrine, Aquamarine | Scorpid scale, turtle scale |
+| IV | Black Lotus *(prized)*; Ghost Mushroom | Arcane Crystal *(prized)*; Star Ruby, Blue Sapphire | Devilsaur Leather *(prized, devilsaurs only)*; Core Leather *(prized, Molten Core only)* |
+
+**Special places.** Some materials come only from one place: **Dark Iron ore** from Blackrock Mountain, **Felcloth** from satyrs and demons in Felwood and Azshara, **Dragonscales** from dragonkin (see Skinning). The GM can put a special node or creature in an adventure as a reward in itself.
+
+#### Skinning
+
+Skinning uses the **creature's level or CR** rather than the zone's tier:
+
+| Creature CR (or level) | 0–4 | 5–8 | 9–13 | 14+ |
+|---|---|---|---|---|
+| Leather tier and DC | I (DC 10) | II (DC 13) | III (DC 16) | IV (DC 19) |
+
+- **What you can skin.** Beasts and beast-like Monstrosities at any rank. **Demons** (felhounds, fel beasts) need **Journeyman**. **Dragonkin** need **Artisan**; on a success they always give a rare find (black, red, green or blue dragonscale).
+- **How.** After a fight, spend 10 minutes (it can be part of a short rest) and make **one** skinning check for the toughest skinnable creature. Every additional skinnable creature from that fight adds 1 MU to a successful result.
+
+#### Cloth
+
+Cloth comes from defeated Humanoids. Any character can collect it, with no check. After a fight with humanoids, the GM awards **1d4 MU** of cloth of the zone's tier. On a roll of 4, one of those units can be a special cloth instead (Felcloth from satyrs, Mooncloth-ready runecloth from Scholomance), if it suits the enemies.
+
+#### Disenchanting
+
+See Enchanting.
 
 ---
 
@@ -208,6 +244,25 @@ Crafting comes in two kinds. **Consumables** take a single check. **Gear** is bu
 | **Limited-supply vendors** | Goblin merchants in Booty Bay and Gadgetzan who have one copy, when they have it |
 
 > **GM tip:** treat a ★ recipe like a magic item when handing out treasure. A recipe drop should feel as exciting as finding a blue.
+
+### Crafted Components
+
+Classic crafters needed each other. Here, every **★ Rare or Epic gear recipe** (and every ★ device) needs at least **one crafted component from a different profession**, in addition to its other materials. A crafter can make the component themselves if they have that profession. Otherwise they need a friend, a guildmate or the auction house.
+
+| Component | Made by | Rank | Materials | Used by |
+|---|---|---|---|---|
+| Bolt of Mageweave / Bolt of Runecloth | Tailoring | Expert / Artisan | 1 Cloth III / IV | Leatherworking, Engineering |
+| Dyes (gray, black, purple) | Alchemy | Journeyman+ | 1 Herb of the tier | Tailoring, Leatherworking |
+| Mithril Casing / Thorium Widget | Engineering | Expert / Artisan | 1 Ore III / IV | Blacksmithing, Leatherworking |
+| Enchanted Leather | Enchanting | Artisan | 1 Leather IV + 1 Dust IV | Leatherworking, Tailoring |
+| Enchanted Thorium Bar | Enchanting | Artisan | 1 Ore IV + 1 Dust IV | Blacksmithing, Engineering |
+| Arcanite Bar | Alchemy (transmute) | Artisan | 1 Thorium bar + 1 Arcane Crystal | Blacksmithing, Engineering |
+| Cured Rugged Hide | Leatherworking | Artisan | 1 Leather IV + 1 Deeprock Salt (5s) | Blacksmithing, Tailoring |
+| Steel Bar / Truesilver Bar | Mining (smelting alloy) | Journeyman / Expert | See Smelting | Blacksmithing, Engineering |
+
+Each ★ recipe in this chapter names its component. For a ★ recipe that doesn't (one you invent, or a drop), the GM picks the closest component from this table.
+
+> **Design note:** this is what makes crafting social. The party's alchemist supplies the blacksmith's Arcanite, and the tailor sells bolts to the leatherworker. In a group of four to six there is almost always someone with the profession you need.
 
 ### Crafting Consumables
 
@@ -275,9 +330,9 @@ Gear materials scale with the item's size. You always pay about half the market 
 
 | ★ Item (any size) | Rank needed | Materials | Market value |
 |---|---|---|---|
-| ★ Rare gear (2 gear points, +2 weapon, or +1 armor) | Expert | 12 MU III + 1 rare material + 10s | 2g |
-| ★ Rare gear, higher tier | Artisan | 10 MU IV + 1 rare material + 20s | 5g |
-| ★ Epic gear (3 points, +3 weapon, or +2 armor) | Artisan | 20 MU IV + raid materials + 1g | Can't be bought |
+| ★ Rare gear (2 gear points, +2 weapon, or +1 armor) | Expert | 12 MU III + 1 rare material + 1 crafted component + 10s | 2g |
+| ★ Rare gear, higher tier | Artisan | 10 MU IV + 1 rare material + 1 crafted component + 20s | 5g |
+| ★ Epic gear (3 points, +3 weapon, or +2 armor) | Artisan | 20 MU IV + raid materials + 2 crafted components + 1g | Can't be bought |
 
 In the recipe tables below, gear lines listed as "**by size**" use this table.
 
@@ -286,6 +341,7 @@ In the recipe tables below, gear lines listed as "**by size**" use this table.
 These rules keep crafting rewarding without letting it replace adventuring:
 
 - **Crafted gear doesn't beat loot.** Basic recipes make **Common or Uncommon** items with a **fixed suffix**. Only ★ recipes make Rare items, and Epic items also need **raid materials**. Gear caps (Chapter 6) apply to crafted items too.
+- **Crafters need each other.** ★ gear always needs a component from another profession (see Crafted Components).
 - **Time is a cost.** Bigger items take more sessions. A Rare item takes about a week or two of long rests, and an Epic item takes weeks. Crafters get their best gear through effort, not instantly.
 - **Materials cost about half the market price.** Crafting saves money, but materials are still a real cost.
 - **Selling is limited.** Vendors buy at a quarter of the price. The **auction house** (in each capital and the goblin towns) sells at three-quarters of the price after 1d4 days, minus a 5% deposit. The GM can cap sales at **1d4 of the same item per week** so no one floods the market.
@@ -351,11 +407,11 @@ Mail and plate armor, weapons, sharpening stones and weightstones, and skeleton 
 | Golden Skeleton Key | Journeyman | 1 Ore II | As above, with +2 |
 | Mithril and Truesilver gear (Uncommon) | Expert | Ore III, by size | Uncommon gear of a higher tier |
 | Mithril Spurs | Expert | 2 Ore III | Feet item enhancement: +5 ft speed while mounted |
-| ★ Truesilver Champion, Truesilver Breastplate and others | Expert | 12 Ore III + 1 rare material | Rare items |
+| ★ Truesilver Champion, Truesilver Breastplate and others | Expert | 12 Ore III + 2 Truesilver bars + 1 Mithril Casing (Engineering) | Rare items |
 | Dense Sharpening Stone / Weightstone | Artisan | 1 Ore IV | 1 hour: +2 damage |
 | Thorium gear (Uncommon) | Artisan | Ore IV, by size | Uncommon gear |
-| ★ Arcanite Reaper (greataxe) | Artisan (Axesmith) | 20 Ore IV + 10 Arcanite Bars | Epic greataxe, +3 |
-| ★ Lionheart Helm | Artisan (Armorsmith) | 20 Ore IV + raid materials | Epic plate helm: +2 Strength, +1 to critical range |
+| ★ Arcanite Reaper (greataxe) | Artisan (Axesmith) | 20 Ore IV + 10 Arcanite Bars (Alchemy) + 2 Cured Rugged Hide (Leatherworking) | Epic greataxe, +3 |
+| ★ Lionheart Helm | Artisan (Armorsmith) | 20 Ore IV + raid materials + 2 Enchanted Thorium Bars (Enchanting) | Epic plate helm: +2 Strength, +1 to critical range |
 | ★ Elemental Sharpening Stone | Artisan | 1 Ore IV + 1 Elemental Earth | 1 hour: +1 to critical range (the 18–20 limit applies) |
 
 \* *of Defense costs 2 gear points, so it's only available on Rare (★) items.*
@@ -364,7 +420,15 @@ Mail and plate armor, weapons, sharpening stones and weightstones, and skeleton 
 
 Permanent enchantments on gear, wands and oils.
 
-**Disenchanting.** In 10 minutes, you destroy an Uncommon or better item to get enchanting materials. An Uncommon item gives **1d4 Dust** of its tier. A Rare item gives **1 Shard** (worth 3 MU). An Epic item gives **1 Nexus Crystal** (a rare material). This is how enchanters get their materials, so expect them to ask for the party's unwanted greens.
+**Disenchanting.** In 10 minutes (it can be part of a short rest), you destroy an Uncommon or better item to get enchanting materials. The item's tier (set by its required level) can't be higher than your rank's tier, and rarer items need a higher rank:
+
+| Item | Rank needed | You get |
+|---|---|---|
+| Uncommon (green) | Apprentice | **1d4 Dust** of the item's tier |
+| Rare (blue) | Expert | **1 Shard** (worth 3 MU of its tier) |
+| Epic (purple) | Artisan | **1 Nexus Crystal** (prized) |
+
+ This is how enchanters get their materials, so expect them to ask for the party's unwanted greens.
 
 **Enchanting rules.** An item can carry **one enchantment**. A new one replaces the old. Enchantments that raise ability scores or bonuses **count toward gear caps** (Chapter 6).
 
@@ -413,16 +477,16 @@ Explosives, gadgets, scopes, ammunition, goggles and the occasional disaster.
 | Thorium Grenade (×3) | Artisan | 2 Ore IV | As Iron Grenade, but 4d6 Fire |
 | Sniper Scope | Artisan | 3 Ore IV | +3 ranged damage |
 | Thorium shells | Artisan | 1 Ore IV | Ammunition tier V |
-| ⚙ Field Repair Bot | Artisan | 6 Ore IV + 1 rare material | Action: repairs all damaged gear of everyone within 10 ft. Usable once per long rest. |
-| ★ ⚙ Arcanite Dragonling | Artisan | 10 Ore IV + 2 Arcanite Bars | Action, once per long rest: a dragonling companion fights for you for 1 minute (use Pet stat block, Ferocious, with Fire breath at 15 ft) |
+| ⚙ Field Repair Bot | Artisan | 6 Ore IV + 1 rare material + 1 Enchanted Thorium Bar (Enchanting) | Action: repairs all damaged gear of everyone within 10 ft. Usable once per long rest. |
+| ★ ⚙ Arcanite Dragonling | Artisan | 10 Ore IV + 2 Arcanite Bars (Alchemy) + 1 Star Ruby | Action, once per long rest: a dragonling companion fights for you for 1 minute (use Pet stat block, Ferocious, with Fire breath at 15 ft) |
 | ★ Goblin Sapper Charge (Goblin) | Artisan | 2 Ore IV + 1 Elemental Fire | Action: each creature within 10 ft of you takes 4d10 Fire damage (Agility save for half). You take 2d6 Fire damage. Explosive. |
-| ★ ⚙ Gnomish Cloaking Device (Gnomish) | Expert | 4 Ore III + 1 rare material | Trinket. Use (once per long rest): you become Invisible for 1 minute or until you attack or cast a spell. |
+| ★ ⚙ Gnomish Cloaking Device (Gnomish) | Expert | 4 Ore III + 1 rare material + 1 Bolt of Mageweave (Tailoring) | Trinket. Use (once per long rest): you become Invisible for 1 minute or until you attack or cast a spell. |
 
 ### Herbalism *(Spirit · gathering)*
 
 You gather herbs from fields, swamps and graveyards.
 
-**Perks.** *Apprentice:* You can identify any plant, and you know whether it's poisonous. *Journeyman:* **Herbal Remedy.** Once per long rest, during a short rest, you can chew a mix of herbs to regain one spent Hit Die. *Artisan:* You have advantage on gathering checks, and you can find a **Black Lotus** (rare) on a natural 20 in a Tier IV zone.
+**Perks.** *Apprentice:* You can identify any plant, and you know whether it's poisonous. *Journeyman:* **Herbal Remedy.** Once per long rest, during a short rest, you can chew a mix of herbs to regain one spent Hit Die. *Artisan:* **Keen Eye.** You can search a zone for a specific herb or rare find you name. If your gathering check succeeds, you find it (rare finds still need a success by 5, and prized finds by 10).
 
 ### Leatherworking *(Agility · uses Leather)*
 
@@ -442,20 +506,38 @@ Leather and mail armor, cloaks, quivers, ammo pouches and armor kits.
 | Uncommon mail (fixed suffix: of the Eagle, of the Monkey) | Expert | Leather III, by size | Uncommon mail for hunters and shamans |
 | Rugged Armor Kit | Artisan | 1 Leather IV | 8 temporary hit points |
 | Ribbed Quiver / Heavy Ammo Pouch | Artisan | 4 Leather IV | Chapter 6 |
-| ★ Devilsaur Gauntlets and Leggings | Artisan | 10 Leather IV + 2 Devilsaur Leather | Rare set (2 pieces): +1 to weapon attack rolls, +1 critical range with the full set |
-| ★ Black Dragonscale Breastplate (Dragonscale) | Artisan | 20 Leather IV + raid materials | Epic mail chest: +2 AC, minor resistance to Fire |
+| ★ Devilsaur Gauntlets and Leggings | Artisan | 10 Leather IV + 2 Devilsaur Leather + 2 Bolts of Runecloth (Tailoring) | Rare set (2 pieces): +1 to weapon attack rolls, +1 critical range with the full set |
+| ★ Black Dragonscale Breastplate (Dragonscale) | Artisan | 20 Leather IV + 4 black dragonscales + 2 Enchanted Leather (Enchanting) | Epic mail chest: +2 AC, minor resistance to Fire |
 
 ### Mining *(Strength · gathering)*
 
 You mine ore from veins in caves, hills and mountains, and smelt it into bars.
 
-**Perks.** *Apprentice:* **Smelting.** You turn ore into bars yourself (Blacksmithing and Engineering need bars). *Journeyman:* **Stone Sense.** You have advantage on checks to navigate underground, to spot unstable stone or tunnel traps, and to judge the value of metal or gems. *Artisan:* You have advantage on gathering checks, and you can find **Dark Iron** or **Arcane Crystal** (rare) on a natural 20 in a Tier IV zone.
+**Perks.** *Apprentice:* **Smelting** (below). *Journeyman:* **Stone Sense.** You have advantage on checks to navigate underground, to spot unstable stone or tunnel traps, and to judge the value of metal or gems. *Artisan:* **Deep Vein.** When you succeed on a mining check, you gather 2 extra MU.
+
+#### Smelting
+
+Ore must be smelted into **bars** before Blacksmithing or Engineering can use it. Only miners can smelt. Anyone else buys bars (at the same MU value) from a miner or the auction house.
+
+- **Where.** At a forge: in any town, or a campfire forge built with mason's tools.
+- **How long.** One batch per short rest: you smelt up to **5 MU** of ore into the same number of bars. Smelting is automatic for tiers at or below your rank, with no check.
+- **Alloys.** Some recipes and components need an alloy. Making one is a smelting batch with extra ingredients:
+
+| Alloy | Rank | Ingredients (per bar) | Notes |
+|---|---|---|---|
+| Bronze | Apprentice | 1 copper + 1 tin (Ore I) | Common Tier I gear and Engineering parts |
+| Steel | Journeyman | 1 iron (Ore II) + 1 coal (vendor, 5c) | Counts as Ore II; called for by some ★ recipes and as a component |
+| Truesilver | Expert | Truesilver ore (a Tier III rare find) | Needed for most Expert ★ recipes |
+| Dark Iron | Artisan | 8 Dark Iron ore at the **Black Forge** in Blackrock Depths | Needed for Thorium Brotherhood ★ recipes |
+| Arcanite | — | Made by **Alchemy** transmute, not smelting | Epic weapons |
 
 ### Skinning *(Agility · gathering)*
 
 You take leather, hides and scales from beasts and dragonkin you've killed.
 
-**Perks.** *Apprentice:* Skinning a Beast also gives 1 Fish/Meat MU of its tier for Cooking. *Journeyman:* **Beast Anatomy.** Your critical hits against Beasts roll one extra damage die. *Artisan:* You have advantage on skinning checks, and you can find **Devilsaur Leather** or **Core Leather** (rare) on a natural 20 from the right creatures.
+See **Skinning** under Gathering for how skinning checks work and which creatures need a higher rank.
+
+**Perks.** *Apprentice:* Skinning a Beast also gives 1 Meat MU of its tier for Cooking. *Journeyman:* **Beast Anatomy.** Your critical hits against Beasts roll one extra damage die. *Artisan:* **Master Skinner.** You have advantage on skinning checks, and a successful check on a Beast of CR 14 or higher always gives a find: its prized material if it has one (Devilsaur Leather from devilsaurs, Core Leather from core hounds), otherwise a rare find.
 
 ### Tailoring *(Agility · uses Cloth)*
 
@@ -473,10 +555,10 @@ Cloth armor, robes, shirts and the bags everyone wants.
 | Silk and mageweave gear (Uncommon), of Healing / of Sorcery suffixes | Expert | Cloth III, by size | Uncommon cloth pieces |
 | Runecloth Bag (14) | Artisan | 1 Cloth IV + 5s | 14-slot bag |
 | Runecloth gear (Uncommon) | Artisan | Cloth IV, by size | Uncommon cloth pieces |
-| ★ Felcloth Bag (soul pouch, 20) | Artisan | 2 Cloth IV + 2 Felcloth | Warlock soul bag |
-| ★ Mooncloth Robe, Mooncloth Bag (16) | Artisan | 4 Cloth IV + 4 Mooncloth | Rare robe (2 gear points of Spirit and Intellect), or a 16-slot bag |
-| ★ Robe of the Archmage | Artisan | 12 Cloth IV + raid materials | Epic robe: +2 Intellect, +1 spell damage. Use (once per long rest): regain half your Mana. |
-| ★ Truefaith Vestments | Artisan | 12 Cloth IV + raid materials | Epic robe: +2 Spirit, +1 healing. Use (once per long rest): your next healing spell restores the maximum. |
+| ★ Felcloth Bag (soul pouch, 20) | Artisan | 2 Cloth IV + 2 Felcloth + 1 black dye (Alchemy) | Warlock soul bag |
+| ★ Mooncloth Robe, Mooncloth Bag (16) | Artisan | 4 Cloth IV + 4 Mooncloth + 1 purple dye (Alchemy) | Rare robe (2 gear points of Spirit and Intellect), or a 16-slot bag |
+| ★ Robe of the Archmage | Artisan | 12 Cloth IV + raid materials + 2 Enchanted Leather (Enchanting) | Epic robe: +2 Intellect, +1 spell damage. Use (once per long rest): regain half your Mana. |
+| ★ Truefaith Vestments | Artisan | 12 Cloth IV + raid materials + 2 Cured Rugged Hide (Leatherworking) | Epic robe: +2 Spirit, +1 healing. Use (once per long rest): your next healing spell restores the maximum. |
 
 ---
 
