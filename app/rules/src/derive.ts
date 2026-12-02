@@ -1,0 +1,174 @@
+// Derived character sheet: everything computed from a character's choices and the game data.
+// Nothing here is stored; when a rule changes in the chapters, every sheet follows.
+
+import { classRules, type Tracker } from "./classes";
+import { ABILITY_IDS, type Ability, type AbilityId, type Character, type GameData, type Scores } from "./types";
+
+export const modifier = (score: number) => Math.floor((score - 10) / 2);
+
+export interface KnownAbility {
+  ability: Ability;
+  rank: number; // 1-3
+  cost: number | null;
+  dice: string | null;
+  maxUses: number | null; // per-rest abilities
+}
+
+export interface AcPart { label: string; value: number }
+
+export interface Sheet {
+  scores: Scores;
+  mods: Scores;
+  proficiencyBonus: number;
+  hpMax: number;
+  hitDie: number;
+  hitDiceMax: number;
+  ac: number;
+  acParts: AcPart[];
+  saves: Record<AbilityId, { bonus: number; proficient: boolean }>;
+  skills: { name: string; ability: AbilityId; bonus: number; proficient: boolean; expertise: boolean }[];
+  initiative: number;
+  resource: { kind: string; name: string; max: number };
+  dc: number;
+  spellAttack: number;
+  attacks: { name: string; bonus: number; damage: string; properties: string[] }[];
+  abilities: KnownAbility[];
+  trackers: Tracker[];
+  stances: { id: string; name: string; text: string; ac?: number }[];
+}
+
+export function abilityScores(c: Character): Scores {
+  const s = { ...c.baseScores };
+  for (const id of ABILITY_IDS) s[id] += c.racialIncreases[id] ?? 0;
+  for (const asi of c.asi) {
+    if (asi.level > c.level) continue;
+    for (const id of ABILITY_IDS) s[id] = Math.min(20, s[id] + (asi.increases[id] ?? 0));
+  }
+  // Warrior 20th level, Warlord: Strength and Stamina +4, to a maximum of 24.
+  if (c.classId === "warrior" && c.level >= 20) {
+    s.str = Math.min(24, s.str + 4);
+    s.sta = Math.min(24, s.sta + 4);
+  }
+  return s;
+}
+
+/** Rank (1-3) for an ability at this character level. */
+export function rankAt(classId: string, level: number): number {
+  const [r2, r3] = classRules(classId).rankLevels;
+  return level >= r3 ? 3 : level >= r2 ? 2 : 1;
+}
+
+/** Highest non-null value at or below the rank (costs and dice don't always list every rank). */
+function atRank<T>(values: (T | null)[] | undefined, rank: number): T | null {
+  if (!values) return null;
+  for (let i = Math.min(rank, values.length) - 1; i >= 0; i--) if (values[i] != null) return values[i];
+  return null;
+}
+
+export function knownAbilities(c: Character, data: GameData): KnownAbility[] {
+  const cls = data.classes[c.classId];
+  const rank = rankAt(c.classId, c.level);
+  return cls.abilities
+    .filter((a) => a.level != null && a.level <= c.level)
+    .filter((a) => !a.races || a.races.includes(c.race))
+    .map((a) => ({
+      ability: a,
+      rank,
+      cost: a.cost ? atRank(a.cost.byRank, rank) : null,
+      dice: atRank(a.ranks, rank),
+      maxUses: a.perRest && !a.sharedLimit ? 1 : null,
+    }));
+}
+
+export function derive(c: Character, data: GameData): Sheet {
+  const cls = data.classes[c.classId];
+  const rules = classRules(c.classId);
+  const scores = abilityScores(c);
+  const mods = Object.fromEntries(ABILITY_IDS.map((id) => [id, modifier(scores[id])])) as Scores;
+  const pb = data.rules.proficiencyBonus[String(c.level)];
+
+  // Hit points: full hit die + Stamina at 1st, then half the die + 1 + Stamina per level (minimum 1 per level).
+  const perLevel = Math.max(1, cls.hitDie / 2 + 1 + mods.sta);
+  const hpMax = Math.max(1, cls.hitDie + mods.sta) + perLevel * (c.level - 1);
+
+  // Armor Class.
+  const acParts: AcPart[] = [];
+  const armor = c.equipment.armor ? data.items.armor.find((a) => a.id === c.equipment.armor) : undefined;
+  const innerFire = c.classId === "priest" && c.state.conditions.includes("inner-fire") && (!armor || armor.type === "Cloth");
+  if (innerFire) {
+    acParts.push({ label: "Inner Fire", value: c.level >= 15 ? 16 : c.level >= 9 ? 15 : 13 });
+    acParts.push({ label: "Agility", value: mods.agi });
+  } else if (armor && armor.baseAc != null) {
+    acParts.push({ label: armor.name, value: armor.baseAc });
+    if (armor.addAgi) acParts.push({ label: "Agility", value: armor.agiMax != null ? Math.min(armor.agiMax, mods.agi) : mods.agi });
+  } else {
+    acParts.push({ label: "Unarmored", value: 10 });
+    acParts.push({ label: "Agility", value: mods.agi });
+  }
+  if (c.equipment.shield) acParts.push({ label: "Shield", value: 2 });
+  if (c.equipment.quality?.chest) acParts.push({ label: "Armor quality", value: c.equipment.quality.chest });
+  const stance = rules.stances?.(c.level).find((s) => s.id === c.state.stance);
+  if (stance?.ac) acParts.push({ label: stance.name, value: stance.ac });
+  const ac = acParts.reduce((t, p) => t + p.value, 0);
+
+  const saves = Object.fromEntries(
+    ABILITY_IDS.map((id) => {
+      const proficient = cls.saves.includes(id);
+      return [id, { proficient, bonus: mods[id] + (proficient ? pb : 0) }];
+    }),
+  ) as Sheet["saves"];
+
+  const skills = data.rules.abilities.flatMap((ab) =>
+    ab.skills.map((name) => {
+      const proficient = c.skills.includes(name);
+      const expertise = c.expertise.includes(name);
+      return { name, ability: ab.id, proficient, expertise, bonus: mods[ab.id] + (expertise ? 2 * pb : proficient ? pb : 0) };
+    }),
+  );
+
+  // Weapon attacks: Strength for melee, Agility for ranged, the better of the two for Finesse.
+  const weaponBonus = c.equipment.quality?.weapon ?? 0;
+  const attacks = [c.equipment.mainHand, c.equipment.offHand, c.equipment.ranged]
+    .filter((id): id is string => !!id)
+    .map((id) => data.items.weapons.find((w) => w.id === id))
+    .filter((w) => !!w)
+    .map((w) => {
+      const finesse = w.properties.some((p) => p.startsWith("Finesse"));
+      const ranged = w.category.toLowerCase().includes("ranged");
+      const ab = ranged ? mods.agi : finesse ? Math.max(mods.str, mods.agi) : mods.str;
+      const [dice, ...type] = w.damage.split(" ");
+      const bonus = ab + weaponBonus;
+      return {
+        name: w.name,
+        bonus: ab + pb + weaponBonus,
+        damage: `${dice}${bonus ? (bonus > 0 ? ` + ${bonus}` : ` - ${-bonus}`) : ""} ${type.join(" ")}`.trim(),
+        properties: w.properties,
+      };
+    });
+
+  const usedTrackers = rules.trackers(c);
+  return {
+    scores,
+    mods,
+    proficiencyBonus: pb,
+    hpMax,
+    hitDie: cls.hitDie,
+    hitDiceMax: c.level,
+    ac,
+    acParts,
+    saves,
+    skills,
+    initiative: mods.agi,
+    resource: {
+      kind: rules.resource,
+      name: rules.resourceName,
+      max: rules.maxResource(c, cls, (a) => mods[a], (a) => scores[a]),
+    },
+    dc: 8 + pb + mods[rules.castingAbility],
+    spellAttack: pb + mods[rules.castingAbility],
+    attacks,
+    abilities: knownAbilities(c, data),
+    trackers: usedTrackers,
+    stances: rules.stances?.(c.level) ?? [],
+  };
+}

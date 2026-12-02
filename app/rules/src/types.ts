@@ -1,0 +1,193 @@
+// Types for the data exported from the chapters (tools/export_app_data.py) and for saved characters.
+
+export type AbilityId = "str" | "agi" | "sta" | "int" | "spi" | "pre";
+export const ABILITY_IDS: AbilityId[] = ["str", "agi", "sta", "int", "spi", "pre"];
+export type Scores = Record<AbilityId, number>;
+
+// ----------------------------------------------------------------- data (generated from chapters/)
+
+export interface RulesData {
+  abilities: { id: AbilityId; name: string; dnd: string; measures: string; skills: string[] }[];
+  standardArray: number[];
+  pointBuy: { budget: number; min: number; max: number; cost: Record<string, number> };
+  proficiencyBonus: Record<string, number>;
+}
+
+export interface Race {
+  id: string;
+  name: string;
+  faction: string;
+  meta: string;
+  intro: string;
+  abilityScores: { text: string; default: Partial<Scores>; flexible: boolean };
+  size?: string;
+  speed?: string;
+  languages?: string;
+  traits: { name: string; text: string }[];
+}
+
+export interface Background {
+  id: string;
+  name: string;
+  description: string;
+  skills: string[];
+  toolOrLanguage: string;
+  faction: string;
+  feature: { name: string; text: string } | null;
+  gear: string;
+}
+
+export interface Cost {
+  resource: "mana" | "rage" | "energy";
+  byRank: (number | null)[];
+  perRound?: boolean;
+  more?: boolean; // "2+ Rage": may spend more
+}
+
+export interface Ability {
+  id: string;
+  name: string;
+  kind: "spell" | "technique";
+  meta: string[];
+  text: string;
+  action: string | null;
+  type?: string; // technique type: Rider, Strike, Builder, Finisher...
+  school?: string;
+  range?: string | null;
+  cost?: Cost;
+  cooldown: boolean;
+  perRest: "short" | "long" | null;
+  sharedLimit?: string;
+  ranks?: (string | null)[];
+  level: number | null;
+  races?: string[];
+}
+
+export interface Feature {
+  id: string;
+  name: string;
+  levels: number[];
+  text: string;
+}
+
+export interface Talent {
+  id: string;
+  name: string;
+  ranks: number;
+  text: string;
+}
+
+export interface TalentTree {
+  id: string;
+  name: string;
+  blurb: string;
+  tiers: { tier: number; points: number; talents: Talent[] }[];
+}
+
+export interface ClassData {
+  id: string;
+  name: string;
+  intro: string;
+  traits: Record<string, string>;
+  primaryAbility: AbilityId;
+  hitDie: number;
+  hitPointsText: string;
+  saves: AbilityId[];
+  skillChoices: { count: number; from: string[] } | null;
+  levels: { level: number; proficiencyBonus: number; features: string[]; columns: Record<string, string> }[];
+  features: Feature[];
+  abilities: Ability[];
+  talentTrees: TalentTree[];
+  builds: { name: string; split: string; picks: string }[];
+  tips: string[];
+}
+
+export interface Armor {
+  id: string;
+  name: string;
+  type: string;
+  group?: string;
+  baseAc?: number;
+  addAgi?: boolean;
+  agiMax?: number | null;
+  acBonus?: number;
+  strength?: number | null;
+  stealthDisadvantage?: boolean;
+  price: string;
+}
+
+export interface Weapon {
+  id: string;
+  name: string;
+  category: string;
+  damage: string;
+  properties: string[];
+  mastery: string;
+  price: string;
+  source: string;
+}
+
+export interface ItemsData {
+  weapons: Weapon[];
+  armor: Armor[];
+  wands: { id: string; name: string; quality: string; damage: string; range: string; price: string }[];
+  potions: { id: string; name: string; level: number; healing: string; mana: string; price: string }[];
+  quality: { name: string; color: string; level: string; effect: string }[];
+}
+
+export interface GameData {
+  rules: RulesData;
+  races: Race[];
+  backgrounds: Background[];
+  classes: Record<string, ClassData>;
+  items: ItemsData;
+}
+
+// ----------------------------------------------------------------- characters (saved choices + live state)
+
+export interface Equipment {
+  armor?: string; // armor id
+  shield?: boolean;
+  mainHand?: string; // weapon id
+  offHand?: string;
+  ranged?: string; // weapon or wand id
+  quality?: { chest?: number; weapon?: number }; // magic bonuses (Rare +1 chest, +2 weapon...)
+}
+
+export interface CombatState {
+  hp: number;
+  tempHp: number;
+  resource: number; // current Mana, Rage or Energy
+  comboPoints: number;
+  comboTarget: string;
+  inCombat: boolean;
+  manaSpentThisTurn: boolean;
+  cooldowns: Record<string, number>; // ability id -> turns left
+  used: Record<string, number>; // tracker id -> uses spent since its reset
+  hitDiceSpent: number;
+  deathSaves: { successes: number; failures: number };
+  conditions: string[];
+  stance?: string;
+  stanceChanged?: boolean; // Warrior: once per turn in combat
+  turn: number;
+  log: { at: number; text: string }[];
+}
+
+export interface Character {
+  id: string;
+  owner: string;
+  name: string;
+  race: string;
+  classId: string;
+  level: number;
+  background: string;
+  baseScores: Scores; // before racial increases
+  racialIncreases: Partial<Scores>; // +2 / +1 (default from the race, or flexible)
+  asi: { level: number; increases: Partial<Scores> }[];
+  skills: string[]; // chosen skill proficiencies (class + background + race)
+  expertise: string[];
+  talents: Record<string, number>; // talent id -> ranks
+  equipment: Equipment;
+  notes: string;
+  state: CombatState;
+}
