@@ -9,7 +9,7 @@ Priests are the party's healers, and their Mana pool is the real health bar of e
 | | |
 |---|---|
 | **Primary Ability** | Spirit |
-| **Hit Point Die** | d6 per priest level |
+| **Hit Point Die** | d8 per priest level |
 | **Saving Throw Proficiencies** | Spirit, Presence |
 | **Skill Proficiencies** | Choose 2: Arcana, History, Insight, Medicine, Persuasion, Religion |
 | **Weapon Proficiencies** | Daggers, one-handed maces, quarterstaffs, wands |
@@ -137,7 +137,7 @@ The priest's main healing spells, from cheapest to most efficient:
 | Spell | Time | Rank I / II / III | Mana | Best for |
 |---|---|---|---|---|
 | Lesser Heal | Action | 3d8 + Spi | 3 | Cheap top-ups at low level |
-| Renew | Bonus Action | 4 × (1d6 / 2d6 / 3d6) | 3 / 4 / 5 | Steady damage, alongside another spell |
+| Renew | Bonus Action | 4 × (2d6 / 3d6 / 4d6) | 3 / 4 / 5 | Steady damage, alongside another spell |
 | Flash Heal | Bonus Action | 2d8 / 3d8 / 4d8 + Spi | 5 / 7 / 9 | Emergencies (fast but costly) |
 | Heal | Action | 3d8 / 5d8 / 7d8 + Spi | 5 / 7 / 9 | The everyday heal |
 | Greater Heal | Slow Cast | — / 9d8 / 12d8 + Spi | 12 / 15 | Big, efficient, planned heals |
