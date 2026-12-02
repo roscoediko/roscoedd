@@ -38,8 +38,8 @@ def analyze(path):
     for c in DPS_SOLO + TANK_SOLO + HEAL_SOLO + ["5e Fighter", "5e Rogue", "5e Wizard", "5e Cleric"]:
         cells = []
         for L in levels:
-            r = solo[(c, L)]
-            cells.append(f"{r['first']:.0%} / {next(iter(r['per'].values()))['dpt']:.1f}")
+            r = solo.get((c, L))
+            cells.append(f"{r['first']:.0%} / {next(iter(r['per'].values()))['dpt']:.1f}" if r else "—")
         md.append(f"| {c} | " + " | ".join(cells) + " |")
 
     for L in levels:
