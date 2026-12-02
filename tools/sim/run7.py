@@ -86,8 +86,11 @@ def monsters(L, grade, n, boss, party_n):
 def day_buffs(pcs):
     hp = 3 if any(isinstance(p, C.Priest) for p in pcs) else 0
     hp += sum(w.blood_pact() for w in pcs if isinstance(w, C.Warlock))
-    ac = (1 if any(isinstance(p, C.Paladin) for p in pcs) else 0) + (1 if any(isinstance(p, C.Druid) for p in pcs) else 0)
+    mark = 1 if any(isinstance(p, C.Druid) for p in pcs) else 0
+    devotion = any(isinstance(p, C.Paladin) for p in pcs)
     for p in pcs:
+        # Devotion Aura reaches the front line only (melee characters within 10 ft of the paladin).
+        ac = mark + (1 if devotion and (p.melee or isinstance(p, C.Paladin)) else 0)
         p.max_hp += hp
         p.hp += hp
         p.ac += ac

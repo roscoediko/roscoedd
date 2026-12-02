@@ -374,7 +374,7 @@ class Rogue(Az):
             self.cp, self.cp_target = 0, target
         self.cp = min(5, self.cp + n)
 
-    def hit(self, battle, target, die, extra=0, mod_dmg=True, builder=False):
+    def hit(self, battle, target, die, extra=0, mod_dmg=True, builder=False, extra_die=6):
         adv = 1 if (self.stealth or self.vex is target) else 0
         self.stealth = False
         hit, crit, _ = battle.attack_roll(self, target, self.atk, adv, True)
@@ -383,7 +383,7 @@ class Rogue(Az):
             return False
         n = 2 if crit else 1
         d = battle.dice
-        dmg = d.d(die, n) + (self.m("agi") + self.gear if mod_dmg else 0) + d.d(6, extra * n) + buff_bonus(self, battle)
+        dmg = d.d(die, n) + (self.m("agi") + self.gear if mod_dmg else 0) + d.d(extra_die, extra * n) + buff_bonus(self, battle)
         if "snd" in self.cond:
             dmg += d.d(4)
         if self.level >= 7 and getattr(self, "_poison_turn", None) != (battle.round, id(self)):
@@ -427,7 +427,7 @@ class Rogue(Az):
             if not builder and self.energy >= ss_cost:
                 builder = True
                 self.energy -= ss_cost
-                self.hit(battle, tgt, 6, extra=1, builder=True)
+                self.hit(battle, tgt, 6, extra=1, builder=True, extra_die=4 if self.level < 9 else 6)
             else:
                 self.hit(battle, tgt, 6)
         tgt = self.focus_target(battle)
@@ -460,7 +460,7 @@ class Mage(Az):
     def __init__(self, level, gear=0):
         super().__init__("Mage (fire)", level, {"str": 8, "agi": 14, "sta": 14, "int": self.primary(level), "spi": 12, "pre": 10}, gear)
         self.init_common(("int", "spi"), mana_base=8 + 2 * level, mana_ability="int")
-        self.max_mana += 2 + self.pb                              # Arcane Intellect (self) + gnome Expansive Mind
+        self.max_mana += 2 + 2 + self.pb                          # +2 base, Arcane Intellect (self), gnome Expansive Mind
         self.mana = self.max_mana
         self.ac = 13 + self.m("agi")
         self.spell_atk = self.m("int") + self.pb
@@ -561,7 +561,7 @@ class Mage(Az):
         cost = 1 + 2 * r - (1 if self.tal("imp_fireball") >= 2 else 0)
         if self.mana >= cost:
             self.spend(cost)
-            if self.fire_hit(battle, tgt, 2 * r, 8) and tgt.alive:
+            if self.fire_hit(battle, tgt, (2, 5, 7)[r - 1], 8) and tgt.alive:
                 burn_n = r * (2 if self.tal("imp_fireball") else 1)
                 tgt.dots = [x for x in tgt.dots if x["name"] != "fireball"]
                 tgt.dots.append({"name": "fireball", "rounds": 1, "src": self, "dmg": lambda: d.d(4, burn_n)})
@@ -711,7 +711,7 @@ class Hunter(Az):
         L, pb = self.level, self.pb
         hp = 7 * L + 5 + self.tal("endurance") * L
         dice = 1 if L < 9 else (2 if L < 15 else 3)
-        return Pet("Cat", self, hp, 13 + pb, pb + self.m("agi"), 8, dice, pb + self.tal("unleashed_fury"))
+        return Pet("Cat", self, hp, 13 + pb, pb + self.m("agi"), 8, dice, pb // 2 + self.tal("unleashed_fury"))
 
     def reset_fight(self):
         super().reset_fight()
@@ -945,7 +945,7 @@ class Paladin(Az):
             return
         if self.pct(worst) < 0.3 and self.mana >= 1 + 2 * r:
             self.spend(1 + 2 * r)
-            battle.heal(self, worst, d.d(8, 2 * r) + self.m("spi"))
+            battle.heal(self, worst, d.d(8, 1 + r) + self.m("spi"))
             return
         for _ in range(2 if self.level >= 5 else 1):
             tgt = self.focus_target(battle)
@@ -1100,7 +1100,7 @@ class Druid(Az):
                          {"str": 12, "agi": 15, "sta": 13, "int": 10, "spi": self.primary(level), "pre": 8}, gear)
         self.init_common(("int", "spi"), mana_base=8 + 2 * level, mana_ability="spi")
         self.wants_tank = tank
-        self.form = "bear" if (tank and level >= 3) else ("cat" if (not tank and level >= 2) else None)
+        self.form = "bear" if (tank and level >= 3) else ("cat" if not tank else None)
         self.role = "tank" if self.form == "bear" else "dps"
         self.melee = self.form is not None
         self.base_ac = 11 + self.m("agi")
@@ -1138,7 +1138,7 @@ class Druid(Az):
         self.shifted = True
         self.spend(2)
         if self.form == "bear":
-            self.ac = max(17, self.base_ac + 3) + getattr(self, "_buff_ac", 0) + self.tal("thick_hide")
+            self.ac = max(18, self.base_ac + 3) + getattr(self, "_buff_ac", 0) + self.tal("thick_hide")
             self.max_hp += 2 * self.level
             self.hp += 2 * self.level
             self.rage = 1
@@ -1264,13 +1264,13 @@ class Druid(Az):
             if not builder and self.level >= 6 and ally_adj and self.energy >= 6:
                 builder = True
                 self.energy -= 6                                     # Shred
-                hit, crit = self.claw_hit(battle, tgt, 6, extra_dice=2)
+                hit, crit = self.claw_hit(battle, tgt, 8, extra_dice=2)
             elif not builder and self.energy >= cost:
                 builder = True
                 self.energy -= cost                                  # Claw
-                hit, crit = self.claw_hit(battle, tgt, 6, extra_dice=1)
+                hit, crit = self.claw_hit(battle, tgt, 8, extra_dice=1)
             else:
-                hit, crit = self.claw_hit(battle, tgt, 6)
+                hit, crit = self.claw_hit(battle, tgt, 8)
                 continue
             if hit:
                 if self.cp_target is not tgt:
@@ -1280,7 +1280,7 @@ class Druid(Az):
         if tgt is not None:                                          # extra claw (Nick-like), no modifier
             hit, crit, _ = battle.attack_roll(self, tgt, self.atk, 0, True, 19 if self.tal("sharpened_claws") else 20)
             if hit:
-                battle.deal(self, tgt, d.d(6, 2 if crit else 1) + (2 if "tf" in self.cond else 0))
+                battle.deal(self, tgt, d.d(8, 2 if crit else 1) + (2 if "tf" in self.cond else 0))
         t = self.cp_target
         if t is not None and t.alive and self.energy >= 3 and (self.cp >= 3 or t.hp <= self.cp * 3.5 + 6) and self.cp:
             cp, self.cp = self.cp, 0
