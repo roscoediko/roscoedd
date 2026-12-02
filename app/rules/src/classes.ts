@@ -84,3 +84,30 @@ export function classRules(classId: string): ClassRules {
   if (!r) throw new Error(`Class ${classId} isn't available in the app yet`);
   return r;
 }
+
+// ----------------------------------------------------------------- starting gear (Chapter 4, Starting Equipment)
+
+/** What Kit A equips. `choices` lists the "X or Y" weapon picks. */
+export const STARTING_EQUIPMENT: Record<string, { equipment: Character["equipment"]; choices?: { slot: "mainHand"; options: string[] } }> = {
+  warrior: { equipment: { armor: "chain-mail", shield: true, mainHand: "longsword", ranged: "throwing-knife" },
+             choices: { slot: "mainHand", options: ["longsword", "battleaxe"] } },
+  rogue: { equipment: { armor: "leather-armor", mainHand: "shortsword", offHand: "dagger", ranged: "throwing-knife" } },
+  priest: { equipment: { armor: "robe-or-vestments", mainHand: "mace" } },
+};
+
+/** Kit A (gear and a few coins) or Kit B (coins to spend later). */
+export function startingGear(cls: ClassData, kit: "a" | "b", weapon?: string): Pick<Character, "equipment" | "money" | "inventory"> {
+  const k = cls.startingKit;
+  if (!k) return { equipment: {}, money: 0, inventory: [] };
+  if (kit === "b") return { equipment: {}, money: k.b.money, inventory: [] };
+  const def = STARTING_EQUIPMENT[cls.id] ?? { equipment: {} };
+  const equipment = { ...def.equipment };
+  if (def.choices && weapon && def.choices.options.includes(weapon)) equipment[def.choices.slot] = weapon;
+  const inventory = k.a.items.map((i) => (/ or /.test(i) && weapon ? weapon[0].toUpperCase() + weapon.slice(1).replace(/-/g, " ") : i));
+  return { equipment, money: k.a.money, inventory };
+}
+
+export function formatMoney(copper: number): string {
+  const g = Math.floor(copper / 10000), s = Math.floor((copper % 10000) / 100), c = copper % 100;
+  return [g && `${g}g`, s && `${s}s`, (c || (!g && !s)) && `${c}c`].filter(Boolean).join(" ");
+}

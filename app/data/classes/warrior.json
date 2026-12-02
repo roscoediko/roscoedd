@@ -1487,24 +1487,45 @@
   {
    "name": "Mortal Strike Warrior",
    "split": "31/20/0 Arms",
-   "picks": "13 Arms (Mortal Strike), 6 Fury (Cruelty, Unbridled Wrath, Booming Voice, Improved Battle Shout)"
+   "picks": "13 Arms (Mortal Strike), 6 Fury (Cruelty, Unbridled Wrath, Booming Voice, Improved Battle Shout)",
+   "howItPlays": "Two-handed weapon, Battle Stance. Open with Charge for Rage, then use Mortal Strike every turn you have 3 Rage. It hits hard and halves the target's healing, which makes it your answer to enemy healers. Cruelty and Unbridled Wrath from Fury give you more critical hits and more Rage, so you rarely run dry. Put spare Rage into Heroic Strike, and use Overpower when an enemy dodges. *Best for: steady single-target damage and shutting down healers.*"
   },
   {
    "name": "Fury Dual-Wielder",
    "split": "17/34/0 Fury",
-   "picks": "6 Arms (Improved Heroic Strike, Deflection, Tactical Mastery, 1 rank of Improved Charge), 13 Fury (Bloodthirst, Flurry)"
+   "picks": "6 Arms (Improved Heroic Strike, Deflection, Tactical Mastery, 1 rank of Improved Charge), 13 Fury (Bloodthirst, Flurry)",
+   "howItPlays": "A one-handed weapon in each hand. Every hit builds Rage, and Flurry turns critical hits into extra attacks, so your turns snowball. Bloodthirst is your main strike and heals you each time it lands. Tactical Mastery lets you switch to Berserker Stance for more critical hits without losing your Rage. You have no shield, so stay close to the tank and the healer. *Best for: the most melee damage, if the party can keep you standing.*"
   },
   {
    "name": "Shield Tank",
    "split": "0/5/46 Protection",
-   "picks": "15 Protection (Shield Slam, Last Stand, Defiance), 4 Fury (Cruelty, Unbridled Wrath, 1 rank of Improved Battle Shout)"
+   "picks": "15 Protection (Shield Slam, Last Stand, Defiance), 4 Fury (Cruelty, Unbridled Wrath, 1 rank of Improved Battle Shout)",
+   "howItPlays": "A one-handed weapon and a shield, in Defensive Stance. Taunt every turn to keep monsters off your friends. Shield Block turns hits into misses, and Revenge punishes every miss and gives you Rage back. Shield Slam is your big hit, and it strips a magical buff from the target. Last Stand and Shield Wall are your emergency buttons. Defiance makes your Taunt hard to resist, and at rank 2 it holds two monsters at once. *Best for: keeping the party alive in big fights.*"
   },
   {
    "name": "Fury-Prot Hybrid",
    "split": "0/30/21",
-   "picks": "10 Fury (Death Wish), 9 Protection (Last Stand, Improved Shield Block, Defiance)"
+   "picks": "10 Fury (Death Wish), 9 Protection (Last Stand, Improved Shield Block, Defiance)",
+   "howItPlays": "A tank that hits back. You spend most fights in Defensive Stance with a shield, and use Death Wish for a burst of damage once the fight is under control. Last Stand and Improved Shield Block keep you standing. You deal more damage than a pure tank, but you have fewer tools for holding several monsters. *Best for: small parties where the tank also needs to kill things.*"
   }
  ],
+ "startingKit": {
+  "a": {
+   "text": "Chain mail, a longsword or a battleaxe, a shield, 4 throwing knives, an explorer's pack, and 40 copper",
+   "items": [
+    "Chain mail",
+    "Longsword or a battleaxe",
+    "Shield",
+    "4 throwing knives",
+    "Explorer's pack"
+   ],
+   "money": 40
+  },
+  "b": {
+   "text": "1 gold, 50 silver",
+   "money": 15000
+  }
+ },
  "tips": [
   "**Open with Charge.** It is free Rage and pins your target.",
   "**Spend Rage, don't sit on it.** It drops to 0 after every fight. Heroic Strike is your default use for spare Rage.",

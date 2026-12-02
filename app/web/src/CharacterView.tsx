@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { derive, roll, type Character, type KnownAbility, type Sheet } from "@azeroth/rules";
+import { derive, formatMoney, roll, type Character, type KnownAbility, type Sheet } from "@azeroth/rules";
 import { call } from "./api";
 import type { Ctx } from "./App";
 import { Bar } from "./CharacterList";
@@ -337,6 +337,14 @@ function SheetTab({ ctx, c, sheet }: { ctx: Ctx; c: Character; sheet: Sheet }) {
             ))}
           </ul>
         </div>
+      </section>
+
+      <section className="card">
+        <h3>Coins and items</h3>
+        <p><strong>{formatMoney(c.money ?? 0)}</strong></p>
+        {(c.inventory ?? []).filter(Boolean).length > 0
+          ? <ul className="plain small">{c.inventory.filter(Boolean).map((i, n) => <li key={n}>{i}</li>)}</ul>
+          : <p className="muted small">No items yet.</p>}
       </section>
 
       {bg && (

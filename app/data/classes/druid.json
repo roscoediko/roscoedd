@@ -1741,19 +1741,40 @@
   {
    "name": "Feral Tank/Cat",
    "split": "0/30/21",
-   "picks": "13 Feral (Leader of the Pack, Heart of the Wild, Primal Fury, Feral Charge), 6 Restoration (Furor, Improved Mark of the Wild, Nature's Focus, Reflection, Tranquil Spirit)"
+   "picks": "13 Feral (Leader of the Pack, Heart of the Wild, Primal Fury, Feral Charge), 6 Restoration (Furor, Improved Mark of the Wild, Nature's Focus, Reflection, Tranquil Spirit)",
+   "howItPlays": ""
   },
   {
    "name": "Resto Healer",
    "split": "11/0/40",
-   "picks": "13 Restoration (Swiftmend, Nature's Swiftness, Living Spirit), 6 Balance (Improved Wrath, Natural Shapeshifter, Improved Entangling Roots, Improved Moonfire, Nature's Reach)"
+   "picks": "13 Restoration (Swiftmend, Nature's Swiftness, Living Spirit), 6 Balance (Improved Wrath, Natural Shapeshifter, Improved Entangling Roots, Improved Moonfire, Nature's Reach)",
+   "howItPlays": ""
   },
   {
    "name": "Moonkin",
    "split": "31/0/20",
-   "picks": "13 Balance (Moonkin Form, Omen of Clarity, Nature's Grace), 6 Restoration (Furor, Improved Healing Touch, Nature's Focus, Reflection)"
+   "picks": "13 Balance (Moonkin Form, Omen of Clarity, Nature's Grace), 6 Restoration (Furor, Improved Healing Touch, Nature's Focus, Reflection)",
+   "howItPlays": ""
   }
  ],
+ "startingKit": {
+  "a": {
+   "text": "Leather armor, a quarterstaff, a dagger, a sprig of mistletoe (druidic focus), an explorer's pack, 4 rations of water, and 20 copper",
+   "items": [
+    "Leather armor",
+    "Quarterstaff",
+    "Dagger",
+    "Sprig of mistletoe (druidic focus)",
+    "Explorer's pack",
+    "4 rations of water"
+   ],
+   "money": 20
+  },
+  "b": {
+   "text": "1 gold",
+   "money": 10000
+  }
+ },
  "tips": [
   "**You're the backup for everyone.** If the tank goes down, shift to Bear. If the healer goes down, leave your form and heal, or Rebirth them in combat.",
   "**Shifting costs a bonus action and resets your Rage or Energy.** Shift before the fight (your Energy is full when you roll initiative), and don't shift back and forth every turn.",

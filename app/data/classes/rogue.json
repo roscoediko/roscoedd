@@ -1269,19 +1269,41 @@
   {
    "name": "Combat Swords",
    "split": "15/31/5",
-   "picks": "13 Combat (Adrenaline Rush, Sword Specialization), 6 Assassination (Malice, Improved Eviscerate, Ruthlessness, Improved Slice and Dice)"
+   "picks": "13 Combat (Adrenaline Rush, Sword Specialization), 6 Assassination (Malice, Improved Eviscerate, Ruthlessness, Improved Slice and Dice)",
+   "howItPlays": "A sword in each hand, fighting face to face. Sinister Strike builds Combo Points; spend them on Slice and Dice to attack faster, then Eviscerate to finish. Sword Specialization gives you free extra attacks, Ruthlessness hands back a Combo Point after finishers, and Adrenaline Rush doubles your Energy for the big moment of a fight. You don't need Stealth to do your job. *Best for: the steadiest damage in any fight.*"
   },
   {
    "name": "Seal Fate Assassin",
    "split": "31/8/12",
-   "picks": "13 Assassination (Cold Blood, Seal Fate), 6 Combat (Improved Sinister Strike, Lightning Reflexes, Precision, Deflection, Improved Backstab)"
+   "picks": "13 Assassination (Cold Blood, Seal Fate), 6 Combat (Improved Sinister Strike, Lightning Reflexes, Precision, Deflection, Improved Backstab)",
+   "howItPlays": "Daggers, critical hits and big finishers. Critical hits with your builders give an extra Combo Point (Seal Fate), so you reach 5 points fast and Eviscerate often. Cold Blood guarantees a critical hit when it counts. Lightning Reflexes and Deflection from Combat help you survive in melee. *Best for: burst damage on one important target.*"
   },
   {
    "name": "Hemorrhage Subtlety",
    "split": "0/19/32",
-   "picks": "13 Subtlety (Premeditation, Hemorrhage, Preparation), 6 Combat (Improved Sinister Strike, Lightning Reflexes, Precision, Deflection, Endurance)"
+   "picks": "13 Subtlety (Premeditation, Hemorrhage, Preparation), 6 Combat (Improved Sinister Strike, Lightning Reflexes, Precision, Deflection, Endurance)",
+   "howItPlays": "Start every fight from Stealth: Premeditation gives you 2 free Combo Points, then open with Cheap Shot or Ambush. Hemorrhage is your builder, and it makes the next three weapon hits on the target, from anyone, deal extra damage, so the whole party benefits. Preparation refreshes Vanish, Blind and Kidney Shot for a second round of tricks. *Best for: control, ambushes and boosting melee allies.*"
   }
  ],
+ "startingKit": {
+  "a": {
+   "text": "Leather armor, 2 daggers, a shortsword, 6 throwing knives, thieves' tools, a burglar's pack, 2 doses of Flash Powder, and 20 copper",
+   "items": [
+    "Leather armor",
+    "2 daggers",
+    "Shortsword",
+    "6 throwing knives",
+    "Thieves' tools",
+    "Burglar's pack",
+    "2 doses of Flash Powder"
+   ],
+   "money": 20
+  },
+  "b": {
+   "text": "1 gold",
+   "money": 10000
+  }
+ },
  "tips": [
   "**A typical turn:** use a Builder for one attack, make a normal attack with the other, then spend your bonus action on a finisher once you have 3 or more Combo Points.",
   "**Watch your Energy.** You regain 6 a turn and can bank up to 10. A Sinister Strike (4) and an Eviscerate (3) cost more than one turn's Energy, so alternate between building and finishing.",

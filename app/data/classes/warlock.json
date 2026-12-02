@@ -1681,19 +1681,39 @@
   {
    "name": "SM/Shadowburn",
    "split": "31/0/20",
-   "picks": "10 Affliction (Siphon Life, Nightfall, Improved Corruption), 9 Destruction (Shadowburn, Devastation, Cataclysm, Bane)"
+   "picks": "10 Affliction (Siphon Life, Nightfall, Improved Corruption), 9 Destruction (Shadowburn, Devastation, Cataclysm, Bane)",
+   "howItPlays": ""
   },
   {
    "name": "Soul Link Leveler",
    "split": "30/21/0",
-   "picks": "13 Demonology (Soul Link, Demonic Sacrifice, Master Demonologist, Fel Stamina), 6 Affliction (Improved Corruption, Suppression, Improved Life Tap, Improved Curse of Agony)"
+   "picks": "13 Demonology (Soul Link, Demonic Sacrifice, Master Demonologist, Fel Stamina), 6 Affliction (Improved Corruption, Suppression, Improved Life Tap, Improved Curse of Agony)",
+   "howItPlays": ""
   },
   {
    "name": "Fire Destruction",
    "split": "0/21/30",
-   "picks": "13 Destruction (Conflagrate, Shadowburn, Improved Immolate), 6 Demonology (Improved Imp, Demonic Embrace, Fel Intellect, Improved Healthstone)"
+   "picks": "13 Destruction (Conflagrate, Shadowburn, Improved Immolate), 6 Demonology (Improved Imp, Demonic Embrace, Fel Intellect, Improved Healthstone)",
+   "howItPlays": ""
   }
  ],
+ "startingKit": {
+  "a": {
+   "text": "An apprentice's wand, a dagger, a robe, a scholar's pack, a small soul pouch, and 30 copper",
+   "items": [
+    "Apprentice's wand",
+    "Dagger",
+    "Robe",
+    "Scholar's pack",
+    "Small soul pouch"
+   ],
+   "money": 30
+  },
+  "b": {
+   "text": "1 gold",
+   "money": 10000
+  }
+ },
  "tips": [
   "**A typical turn:** use your bonus action on a curse or Corruption (with the talent), your action on Shadow Bolt or Drain Life, and command your demon for free.",
   "**Get your damage-over-time spells running early.** Corruption and Curse of Agony do most of their damage over several turns, so cast them at the start of a fight.",

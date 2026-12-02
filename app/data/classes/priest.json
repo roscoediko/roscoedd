@@ -1742,19 +1742,40 @@
   {
    "name": "Holy Healer",
    "split": "21/30/0",
-   "picks": "13 Holy (Lightwell, Spirit of Redemption, Improved Healing), 6 Discipline (Wand Specialization, Improved Power Word: Shield, Inner Focus)"
+   "picks": "13 Holy (Lightwell, Spirit of Redemption, Improved Healing), 6 Discipline (Wand Specialization, Improved Power Word: Shield, Inner Focus)",
+   "howItPlays": "Pure healing. Improved Healing makes your heals cheaper, so your Mana lasts through long days. Power Word: Shield stops damage before it lands, and Improved Power Word: Shield makes it bigger. Lightwell puts out heals that allies take themselves, freeing your turns. If you drop, Spirit of Redemption keeps you healing for two more turns. Wand Specialization gives you something useful to do when nobody needs healing. *Best for: the party's main healer.*"
   },
   {
    "name": "Disc-Holy Raid Healer",
    "split": "31/20/0",
-   "picks": "13 Discipline (Power Infusion, Meditation, Divine Spirit), 6 Holy (Holy Specialization, Holy Nova, Improved Renew)"
+   "picks": "13 Discipline (Power Infusion, Meditation, Divine Spirit), 6 Holy (Holy Specialization, Holy Nova, Improved Renew)",
+   "howItPlays": "Mana and support. Divine Spirit gives an ally extra Mana every turn, and Power Infusion makes a caster's spells cheaper and stronger. Holy Nova heals everyone around you while damaging nearby enemies, and Improved Renew strengthens your healing over time. You heal a little less than a Holy Healer but make the whole party stronger. *Best for: long days with few rests, or parties with other casters to boost.*"
   },
   {
    "name": "Shadow",
    "split": "5/0/46",
-   "picks": "13 Shadow (Shadowform, Shadow Weaving, Vampiric Embrace), 6 Discipline (Wand Specialization, Inner Focus, Improved Power Word: Shield)"
+   "picks": "13 Shadow (Shadowform, Shadow Weaving, Vampiric Embrace), 6 Discipline (Wand Specialization, Inner Focus, Improved Power Word: Shield)",
+   "howItPlays": "A damage dealer who still helps the party. Shadowform adds damage to your Shadow spells and toughens you, but while it's on you **can't cast Holy spells, including heals**. Build Shadow Weaving stacks with Shadow Word: Pain, Mind Blast and Mind Flay, and keep Vampiric Embrace on your target so the party heals from your damage. Drop Shadowform when someone needs a real heal. *Best for: damage, in a party that has another healer.*"
   }
  ],
+ "startingKit": {
+  "a": {
+   "text": "An apprentice's wand, a mace, a robe, a holy symbol, a priest's pack, 4 rations of water, and 30 copper",
+   "items": [
+    "Apprentice's wand",
+    "Mace",
+    "Robe",
+    "Holy symbol",
+    "Priest's pack",
+    "4 rations of water"
+   ],
+   "money": 30
+  },
+  "b": {
+   "text": "1 gold",
+   "money": 10000
+  }
+ },
  "tips": [
   "**Use your bonus action every turn.** Shield the tank and Renew whoever is taking damage, then use your action for a Heal, Smite or wand shot.",
   "**Downrank.** Rank I Heal on someone missing 15 hit points saves Mana you'll need later.",

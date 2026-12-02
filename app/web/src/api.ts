@@ -16,11 +16,16 @@ export const getToken = () => storage.get(TOKEN_KEY);
 export const setToken = (t: string | null) => storage.set(TOKEN_KEY, t);
 
 export async function call<T = any>(path: string, method = "GET", payload?: unknown): Promise<T> {
-  const res = await fetch(`/api${path}`, {
+  let res: Response;
+  try {
+    res = await fetch(`/api${path}`, {
     method,
     headers: { "content-type": "application/json", ...(getToken() ? { authorization: `Bearer ${getToken()}` } : {}) },
     body: payload === undefined ? undefined : JSON.stringify(payload),
-  });
+    });
+  } catch {
+    throw new Error("Can't reach the server. Check that npm start is still running on the DM's computer and that you're on the same Wi-Fi.");
+  }
   const json = await res.json().catch(() => ({}));
   if (!res.ok) throw Object.assign(new Error(json.error ?? `Error ${res.status}`), { status: res.status, body: json });
   return json as T;

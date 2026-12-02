@@ -37,6 +37,10 @@ const store = new Store(campaignDir);
 const app = createApp(store, data, join(appDir, "web/dist"));
 const server = createServer(app.handle);
 server.on("upgrade", app.upgrade);
+// Keep running through bad connections; a dropped phone or odd request is logged, not fatal.
+server.on("clientError", (_err, socket) => socket.destroy());
+process.on("uncaughtException", (e) => console.error("Unexpected error (server keeps running):", e));
+process.on("unhandledRejection", (e) => console.error("Unexpected error (server keeps running):", e));
 
 server.listen(port, "0.0.0.0", () => {
   // Home and hotspot networks use 192.168.x, 10.x or 172.16-31.x; 100.64-127.x is Tailscale or another VPN.

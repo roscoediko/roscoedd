@@ -1206,19 +1206,39 @@
   {
    "name": "Holy Healer",
    "split": "31/20/0",
-   "picks": "13 Holy (Holy Shock, Illumination, Divine Favor, Divine Intellect), 6 Protection (Improved Devotion Aura, Precision, Guardian's Favor, Toughness, Blessing of Kings)"
+   "picks": "13 Holy (Holy Shock, Illumination, Divine Favor, Divine Intellect), 6 Protection (Improved Devotion Aura, Precision, Guardian's Favor, Toughness, Blessing of Kings)",
+   "howItPlays": ""
   },
   {
    "name": "Prot Tank",
    "split": "0/31/20",
-   "picks": "13 Protection (Holy Shield, Blessing of Sanctuary, Reckoning), 6 Retribution (Improved Blessing of Might, Benediction, Improved Judgement, Deflection, Conviction, Seal of Command)"
+   "picks": "13 Protection (Holy Shield, Blessing of Sanctuary, Reckoning), 6 Retribution (Improved Blessing of Might, Benediction, Improved Judgement, Deflection, Conviction, Seal of Command)",
+   "howItPlays": ""
   },
   {
    "name": "Ret Crusader",
    "split": "11/0/40",
-   "picks": "13 Retribution (Repentance, Sanctity Aura, Vengeance, Seal of Command), 6 Holy (Divine Strength, Divine Intellect, Healing Light, Consecration)"
+   "picks": "13 Retribution (Repentance, Sanctity Aura, Vengeance, Seal of Command), 6 Holy (Divine Strength, Divine Intellect, Healing Light, Consecration)",
+   "howItPlays": ""
   }
  ],
+ "startingKit": {
+  "a": {
+   "text": "Chain mail, a longsword or warhammer, a shield, a holy symbol, a priest's pack, and 20 copper",
+   "items": [
+    "Chain mail",
+    "Longsword or warhammer",
+    "Shield",
+    "Holy symbol",
+    "Priest's pack"
+   ],
+   "money": 20
+  },
+  "b": {
+   "text": "1 gold, 50 silver",
+   "money": 15000
+  }
+ },
  "tips": [
   "**The Seal–Judgement rhythm:** place a Seal, attack, Judge it, reseal. Both use your bonus action, so alternate them.",
   "**Blessings before the fight.** Might for warriors and rogues, Wisdom for casters, Salvation for anyone who doesn't want to be attacked.",

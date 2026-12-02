@@ -311,6 +311,16 @@ You spend talent points one at a time (see **Talents** in Chapter 2). A tier ope
 | **Shield Tank** | 0/5/46 Protection | 15 Protection (Shield Slam, Last Stand, Defiance), 4 Fury (Cruelty, Unbridled Wrath, 1 rank of Improved Battle Shout) |
 | **Fury-Prot Hybrid** | 0/30/21 | 10 Fury (Death Wish), 9 Protection (Last Stand, Improved Shield Block, Defiance) |
 
+### How the builds play
+
+**Mortal Strike Warrior.** Two-handed weapon, Battle Stance. Open with Charge for Rage, then use Mortal Strike every turn you have 3 Rage. It hits hard and halves the target's healing, which makes it your answer to enemy healers. Cruelty and Unbridled Wrath from Fury give you more critical hits and more Rage, so you rarely run dry. Put spare Rage into Heroic Strike, and use Overpower when an enemy dodges. *Best for: steady single-target damage and shutting down healers.*
+
+**Fury Dual-Wielder.** A one-handed weapon in each hand. Every hit builds Rage, and Flurry turns critical hits into extra attacks, so your turns snowball. Bloodthirst is your main strike and heals you each time it lands. Tactical Mastery lets you switch to Berserker Stance for more critical hits without losing your Rage. You have no shield, so stay close to the tank and the healer. *Best for: the most melee damage, if the party can keep you standing.*
+
+**Shield Tank.** A one-handed weapon and a shield, in Defensive Stance. Taunt every turn to keep monsters off your friends. Shield Block turns hits into misses, and Revenge punishes every miss and gives you Rage back. Shield Slam is your big hit, and it strips a magical buff from the target. Last Stand and Shield Wall are your emergency buttons. Defiance makes your Taunt hard to resist, and at rank 2 it holds two monsters at once. *Best for: keeping the party alive in big fights.*
+
+**Fury-Prot Hybrid.** A tank that hits back. You spend most fights in Defensive Stance with a shield, and use Death Wish for a burst of damage once the fight is under control. Last Stand and Improved Shield Block keep you standing. You deal more damage than a pure tank, but you have fewer tools for holding several monsters. *Best for: small parties where the tank also needs to kill things.*
+
 ## Playing a Warrior: Quick Tips
 
 - **Open with Charge.** It is free Rage and pins your target.

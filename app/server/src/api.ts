@@ -7,7 +7,7 @@ import { extname, join, normalize, resolve } from "node:path";
 import { WebSocketServer, type WebSocket } from "ws";
 import {
   ABILITY_IDS, addComboPoints, changeStance, deathSave, derive, endCombat, endTurn, freshState, gainResource,
-  heal, longRest, setTempHp, shortRest, startCombat, takeDamage, toggleCondition, useAbility, useTracker,
+  heal, longRest, setTempHp, startingGear, shortRest, startCombat, takeDamage, toggleCondition, useAbility, useTracker,
   type Character, type GameData, type Result,
 } from "@azeroth/rules";
 import { newId, publicAccount, type Account, type Store } from "./store";
@@ -36,10 +36,10 @@ const num = (v: unknown, min: number, max: number, name: string) => {
   if (!Number.isInteger(n) || n < min || n > max) throw new HttpError(400, `${name} must be a whole number from ${min} to ${max}.`);
   return n;
 };
-const strList = (v: unknown) => (Array.isArray(v) ? v.filter((x) => typeof x === "string").slice(0, 40) : []);
+const strList = (v: unknown): string[] => (Array.isArray(v) ? v.filter((x) => typeof x === "string").slice(0, 100) : []);
 
 /** Keep only the fields a player chooses; derived numbers and live state are the server's. */
-function sanitizeChoices(input: any, data: GameData): Omit<Character, "id" | "owner" | "state"> {
+function sanitizeChoices(input: any, data: GameData): Omit<Character, "id" | "owner" | "state" | "equipment" | "money" | "inventory"> {
   if (!data.classes[input.classId]) throw new HttpError(400, "That class isn't available yet.");
   if (!data.races.some((r) => r.id === input.race)) throw new HttpError(400, "Unknown race.");
   if (!data.backgrounds.some((b) => b.id === input.background)) throw new HttpError(400, "Unknown background.");
@@ -51,8 +51,6 @@ function sanitizeChoices(input: any, data: GameData): Omit<Character, "id" | "ow
     }
     return out;
   };
-  const eq = input.equipment ?? {};
-  const str = (v: unknown) => (typeof v === "string" && v.length < 80 ? v : undefined);
   return {
     name: String(input.name ?? "").trim().slice(0, 60) || "Unnamed hero",
     race: input.race,
@@ -67,11 +65,21 @@ function sanitizeChoices(input: any, data: GameData): Omit<Character, "id" | "ow
     skills: strList(input.skills),
     expertise: strList(input.expertise),
     talents: Object.fromEntries(Object.entries(input.talents ?? {}).filter(([, v]) => Number.isInteger(v)).slice(0, 80)) as Record<string, number>,
+    notes: String(input.notes ?? "").slice(0, 20_000),
+  };
+}
+
+/** Gear, coins and items: set by the starting kit, and afterwards only by the DM. */
+function sanitizeGear(input: any): Pick<Character, "equipment" | "money" | "inventory"> {
+  const eq = input.equipment ?? {};
+  const str = (v: unknown) => (typeof v === "string" && v.length < 80 ? v : undefined);
+  return {
     equipment: {
       armor: str(eq.armor), shield: !!eq.shield, mainHand: str(eq.mainHand), offHand: str(eq.offHand), ranged: str(eq.ranged),
       quality: { chest: num(eq.quality?.chest ?? 0, 0, 5, "Armor bonus"), weapon: num(eq.quality?.weapon ?? 0, 0, 5, "Weapon bonus") },
     },
-    notes: String(input.notes ?? "").slice(0, 20_000),
+    money: num(input.money ?? 0, 0, 100_000_000, "Money"),
+    inventory: strList(input.inventory).map((x) => x.slice(0, 80)),
   };
 }
 
@@ -160,7 +168,9 @@ export function createApp(store: Store, data: GameData, webDir: string) {
     }
     if (path === "/api/characters" && method === "POST") {
       const b = await body(req);
-      const c = { ...sanitizeChoices(b, data), id: newId(), owner: acc.id } as Character;
+      const choices = sanitizeChoices(b, data);
+      const gear = startingGear(data.classes[choices.classId], b.kit === "b" ? "b" : "a", typeof b.weapon === "string" ? b.weapon : undefined);
+      const c = { ...choices, ...gear, id: newId(), owner: acc.id } as Character;
       c.state = freshState(c, data);
       store.saveCharacter(c);
       pushCharacter(c);
@@ -179,7 +189,8 @@ export function createApp(store: Store, data: GameData, webDir: string) {
         return json(200, { character: r.character, message: r.message });
       }
       if (!m[2] && method === "PUT") {
-        const updated = { ...c, ...sanitizeChoices(await body(req), data) } as Character;
+        const b = await body(req);
+        const updated = { ...c, ...sanitizeChoices(b, data), ...(acc.role === "dm" ? sanitizeGear(b) : {}) } as Character;
         updated.state.hp = Math.min(updated.state.hp, derive(updated, data).hpMax);
         store.saveCharacter(updated);
         pushCharacter(updated);
@@ -234,6 +245,7 @@ export function createApp(store: Store, data: GameData, webDir: string) {
       const entry = { ws, account };
       sockets.add(entry);
       ws.on("close", () => sockets.delete(entry));
+      ws.on("error", () => sockets.delete(entry)); // a phone going to sleep mustn't take the server down
       ws.on("message", (raw) => {
         // Table chat / dice results shared with everyone.
         try {

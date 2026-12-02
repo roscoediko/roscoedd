@@ -1582,24 +1582,46 @@
   {
    "name": "Frost Leveler",
    "split": "0/0/31+",
-   "picks": "13 Frost (Ice Barrier, Shatter, Ice Block), 6 Arcane (Arcane Subtlety, Arcane Focus, Wand Specialization, Arcane Concentration)"
+   "picks": "13 Frost (Ice Barrier, Shatter, Ice Block), 6 Arcane (Arcane Subtlety, Arcane Focus, Wand Specialization, Arcane Concentration)",
+   "howItPlays": ""
   },
   {
    "name": "PoM-Pyro",
    "split": "30/21/0",
-   "picks": "10 Arcane (Presence of Mind), 9 Fire (Pyroblast, Improved Fireball, Ignite)"
+   "picks": "10 Arcane (Presence of Mind), 9 Fire (Pyroblast, Improved Fireball, Ignite)",
+   "howItPlays": ""
   },
   {
    "name": "Fire Raider",
    "split": "17/34/0",
-   "picks": "13 Fire (Combustion, Master of Elements), 6 Arcane (Arcane Focus, Wand Specialization, Arcane Concentration, Improved Arcane Explosion)"
+   "picks": "13 Fire (Combustion, Master of Elements), 6 Arcane (Arcane Focus, Wand Specialization, Arcane Concentration, Improved Arcane Explosion)",
+   "howItPlays": ""
   },
   {
    "name": "Elemental",
    "split": "0/21/30",
-   "picks": "10 Frost (Ice Block), 9 Fire (Pyroblast, Ignite)"
+   "picks": "10 Frost (Ice Block), 9 Fire (Pyroblast, Ignite)",
+   "howItPlays": ""
   }
  ],
+ "startingKit": {
+  "a": {
+   "text": "An apprentice's wand, a quarterstaff, a dagger, a robe, a scholar's pack, 2 Runes of Teleportation, and 30 copper",
+   "items": [
+    "Apprentice's wand",
+    "Quarterstaff",
+    "Dagger",
+    "Robe",
+    "Scholar's pack",
+    "2 Runes of Teleportation"
+   ],
+   "money": 30
+  },
+  "b": {
+   "text": "1 gold",
+   "money": 10000
+  }
+ },
  "tips": [
   "**Budget your Mana.** Your pool lasts about five or six full-power spells. Downrank on weak targets, and when you run dry, Evocation (once per short rest) refills half your pool.",
   "**Polymorph first.** Turning the most dangerous enemy into a sheep is often the strongest thing you can do.",

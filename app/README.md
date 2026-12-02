@@ -12,11 +12,24 @@ Install [Node.js](https://nodejs.org) 20 or newer, then in this folder:
 npm install
 ```
 
-```bash
-npm run build
-```
+After that, everything works offline. (`npm start` builds the app the first time.)
 
-After that, everything works offline.
+## Updating
+
+`npm start` updates the app by itself: when the computer has internet, it checks GitHub, downloads any new version and rebuilds before starting. Offline, it skips the check and starts the version you have. Your campaign folder is never touched. `npm run update` only updates; `npm run serve` starts without checking.
+
+This needs a copy made with git, not a ZIP download. To switch once:
+
+1. Install Git from https://git-scm.com (Windows: keep the default options).
+2. Open a terminal in the folder where you want the app and run:
+
+   ```bash
+   git clone -b claude/ecstatic-carson-ztapxl https://github.com/roscoediko/roscoedd.git
+   ```
+
+   Sign in to GitHub when it asks (only the first time).
+3. Copy the `app/campaign` folder from your old ZIP copy into `roscoedd/app/`, so you keep your accounts and characters.
+4. In `roscoedd/app`, run `npm install` once, then `npm start` from then on.
 
 ## At the table
 

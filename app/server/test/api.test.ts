@@ -37,7 +37,7 @@ async function call(path: string, token?: string, method = "GET", body?: unknown
 const hero = {
   name: "Garr", race: "orc", classId: "warrior", level: 3, background: data.backgrounds[0].id,
   baseScores: { str: 15, agi: 13, sta: 14, int: 8, spi: 10, pre: 12 }, racialIncreases: { str: 2, sta: 1 },
-  equipment: { armor: "chain-mail", shield: true }, state: { hp: 999 },
+  equipment: { armor: "plate" }, money: 999999, kit: "a", weapon: "battleaxe", state: { hp: 999 },
 };
 
 describe("server", () => {
@@ -56,6 +56,15 @@ describe("server", () => {
     const r = await call("/characters", p1, "POST", hero);
     id = r.json.character.id;
     expect(r.json.character.state.hp).toBe(12 + 2 * 8);
+    expect(r.json.character.equipment).toMatchObject({ armor: "chain-mail", mainHand: "battleaxe" });
+    expect(r.json.character.money).toBe(40);
+  });
+  it("only the DM changes gear and coins after creation", async () => {
+    const mine = (await call(`/characters/${id}`, p1)).json.character;
+    await call(`/characters/${id}`, p1, "PUT", { ...mine, money: 999999 });
+    expect((await call(`/characters/${id}`, p1)).json.character.money).toBe(40);
+    await call(`/characters/${id}`, dm, "PUT", { ...mine, money: 10000 });
+    expect((await call(`/characters/${id}`, p1)).json.character.money).toBe(10000);
   });
   it("players see only their own characters; the DM sees all", async () => {
     expect((await call("/characters", p2)).json.characters).toHaveLength(0);

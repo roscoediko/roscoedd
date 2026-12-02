@@ -324,6 +324,14 @@ Format: **Name** *(Type · Energy cost)*.
 | **Seal Fate Assassin** | 31/8/12 | 13 Assassination (Cold Blood, Seal Fate), 6 Combat (Improved Sinister Strike, Lightning Reflexes, Precision, Deflection, Improved Backstab) |
 | **Hemorrhage Subtlety** | 0/19/32 | 13 Subtlety (Premeditation, Hemorrhage, Preparation), 6 Combat (Improved Sinister Strike, Lightning Reflexes, Precision, Deflection, Endurance) |
 
+### How the builds play
+
+**Combat Swords.** A sword in each hand, fighting face to face. Sinister Strike builds Combo Points; spend them on Slice and Dice to attack faster, then Eviscerate to finish. Sword Specialization gives you free extra attacks, Ruthlessness hands back a Combo Point after finishers, and Adrenaline Rush doubles your Energy for the big moment of a fight. You don't need Stealth to do your job. *Best for: the steadiest damage in any fight.*
+
+**Seal Fate Assassin.** Daggers, critical hits and big finishers. Critical hits with your builders give an extra Combo Point (Seal Fate), so you reach 5 points fast and Eviscerate often. Cold Blood guarantees a critical hit when it counts. Lightning Reflexes and Deflection from Combat help you survive in melee. *Best for: burst damage on one important target.*
+
+**Hemorrhage Subtlety.** Start every fight from Stealth: Premeditation gives you 2 free Combo Points, then open with Cheap Shot or Ambush. Hemorrhage is your builder, and it makes the next three weapon hits on the target, from anyone, deal extra damage, so the whole party benefits. Preparation refreshes Vanish, Blind and Kidney Shot for a second round of tricks. *Best for: control, ambushes and boosting melee allies.*
+
 ## Playing a Rogue: Quick Tips
 
 - **A typical turn:** use a Builder for one attack, make a normal attack with the other, then spend your bonus action on a finisher once you have 3 or more Combo Points.

@@ -1269,19 +1269,39 @@
   {
    "name": "Beast Master",
    "split": "31/20/0",
-   "picks": "13 Beast Mastery (Bestial Wrath, Frenzy), 6 Marksmanship (Efficiency, Lethal Shots, Improved Concussive Shot, Aimed Shot, Hawk Eye, Improved Arcane Shot)"
+   "picks": "13 Beast Mastery (Bestial Wrath, Frenzy), 6 Marksmanship (Efficiency, Lethal Shots, Improved Concussive Shot, Aimed Shot, Hawk Eye, Improved Arcane Shot)",
+   "howItPlays": ""
   },
   {
    "name": "Marksman Raider",
    "split": "20/31/0",
-   "picks": "13 Marksmanship (Trueshot Aura, Barrage, Mortal Shots), 6 Beast Mastery (Improved Aspect of the Hawk, Endurance Training, Unleashed Fury)"
+   "picks": "13 Marksmanship (Trueshot Aura, Barrage, Mortal Shots), 6 Beast Mastery (Improved Aspect of the Hawk, Endurance Training, Unleashed Fury)",
+   "howItPlays": ""
   },
   {
    "name": "Survival Trapper",
    "split": "0/20/31",
-   "picks": "13 Survival (Wyvern Sting, Killer Instinct, Deterrence), 6 Marksmanship (Efficiency, Lethal Shots, Improved Concussive Shot, Aimed Shot, Hawk Eye, Improved Arcane Shot)"
+   "picks": "13 Survival (Wyvern Sting, Killer Instinct, Deterrence), 6 Marksmanship (Efficiency, Lethal Shots, Improved Concussive Shot, Aimed Shot, Hawk Eye, Improved Arcane Shot)",
+   "howItPlays": ""
   }
  ],
+ "startingKit": {
+  "a": {
+   "text": "Leather armor, a shortbow (or a blunderbuss for dwarves), a quiver with 60 rough arrows (or a pouch with 60 light shot), a handaxe, an explorer's pack, and 20 copper",
+   "items": [
+    "Leather armor",
+    "Shortbow (or a blunderbuss for dwarves)",
+    "Quiver with 60 rough arrows (or a pouch with 60 light shot)",
+    "Handaxe",
+    "Explorer's pack"
+   ],
+   "money": 20
+  },
+  "b": {
+   "text": "1 gold",
+   "money": 10000
+  }
+ },
  "tips": [
   "**A typical turn:** Hunter's Mark or a Sting with your bonus action, then the Attack action with one Shot mixed in. Your pet attacks for free.",
   "**Let the pet tank.** Use Distracting Shot or Growl to keep enemies on the pet, not you.",

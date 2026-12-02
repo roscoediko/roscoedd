@@ -173,3 +173,16 @@ describe("rests", () => {
     expect(c.state.hp).toBe(derive(c, data).hpMax);
   });
 });
+
+describe("starting gear", () => {
+  it("Kit A equips the class gear; Kit B gives coins", async () => {
+    const { startingGear, formatMoney } = await import("../src");
+    const a = startingGear(data.classes.warrior, "a", "battleaxe");
+    expect(a.equipment).toMatchObject({ armor: "chain-mail", shield: true, mainHand: "battleaxe" });
+    expect(a.money).toBe(40);
+    expect(a.inventory).toContain("Battleaxe");
+    const b = startingGear(data.classes.warrior, "b");
+    expect(formatMoney(b.money)).toBe("1g 50s");
+    expect(b.equipment).toEqual({});
+  });
+});

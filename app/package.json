@@ -3,12 +3,18 @@
   "private": true,
   "version": "0.1.0",
   "description": "Heroes of Azeroth table companion: character sheets, combat tracker and DM tools that run offline on a laptop.",
-  "workspaces": ["rules", "server", "web"],
+  "workspaces": [
+    "rules",
+    "server",
+    "web"
+  ],
   "scripts": {
     "data": "python3 ../tools/export_app_data.py",
     "test": "npm -w rules test && npm -w server test",
     "build": "npm -w web run build",
-    "start": "npm -w server start",
-    "dev": "npm -w server run dev"
+    "start": "node scripts/update.mjs && npm -w server start",
+    "dev": "npm -w server run dev",
+    "serve": "npm -w server start",
+    "update": "node scripts/update.mjs"
   }
 }

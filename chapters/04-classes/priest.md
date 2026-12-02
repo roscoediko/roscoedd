@@ -359,6 +359,14 @@ For 10 minutes, the next creature that hits you with a melee attack takes **1d8*
 | **Disc-Holy Raid Healer** | 31/20/0 | 13 Discipline (Power Infusion, Meditation, Divine Spirit), 6 Holy (Holy Specialization, Holy Nova, Improved Renew) |
 | **Shadow** | 5/0/46 | 13 Shadow (Shadowform, Shadow Weaving, Vampiric Embrace), 6 Discipline (Wand Specialization, Inner Focus, Improved Power Word: Shield) |
 
+### How the builds play
+
+**Holy Healer.** Pure healing. Improved Healing makes your heals cheaper, so your Mana lasts through long days. Power Word: Shield stops damage before it lands, and Improved Power Word: Shield makes it bigger. Lightwell puts out heals that allies take themselves, freeing your turns. If you drop, Spirit of Redemption keeps you healing for two more turns. Wand Specialization gives you something useful to do when nobody needs healing. *Best for: the party's main healer.*
+
+**Disc-Holy Raid Healer.** Mana and support. Divine Spirit gives an ally extra Mana every turn, and Power Infusion makes a caster's spells cheaper and stronger. Holy Nova heals everyone around you while damaging nearby enemies, and Improved Renew strengthens your healing over time. You heal a little less than a Holy Healer but make the whole party stronger. *Best for: long days with few rests, or parties with other casters to boost.*
+
+**Shadow.** A damage dealer who still helps the party. Shadowform adds damage to your Shadow spells and toughens you, but while it's on you **can't cast Holy spells, including heals**. Build Shadow Weaving stacks with Shadow Word: Pain, Mind Blast and Mind Flay, and keep Vampiric Embrace on your target so the party heals from your damage. Drop Shadowform when someone needs a real heal. *Best for: damage, in a party that has another healer.*
+
 ## Playing a Priest: Quick Tips
 
 - **Use your bonus action every turn.** Shield the tank and Renew whoever is taking damage, then use your action for a Heal, Smite or wand shot.

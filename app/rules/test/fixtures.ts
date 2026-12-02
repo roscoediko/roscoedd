@@ -21,7 +21,7 @@ export function make(classId: string, level: number, s: Partial<Scores>, extra: 
   const c: Character = {
     id: "t", owner: "p", name: "Tester", race: "human", classId, level, background: "soldier",
     baseScores: scores(s), racialIncreases: {}, asi: [], skills: [], expertise: [], talents: {},
-    equipment: {}, notes: "", state: emptyState(), ...extra,
+    equipment: {}, money: 0, inventory: [], notes: "", state: emptyState(), ...extra,
   };
   c.state = freshState(c, data);
   return c;

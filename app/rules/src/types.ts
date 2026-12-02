@@ -98,7 +98,8 @@ export interface ClassData {
   features: Feature[];
   abilities: Ability[];
   talentTrees: TalentTree[];
-  builds: { name: string; split: string; picks: string }[];
+  builds: { name: string; split: string; picks: string; howItPlays: string }[];
+  startingKit: { a: { text: string; items: string[]; money: number }; b: { text: string; money: number } } | null;
   tips: string[];
 }
 
@@ -190,6 +191,10 @@ export interface Character {
   expertise: string[];
   talents: Record<string, number>; // talent id -> ranks
   equipment: Equipment;
+  /** Coins, in copper (100c = 1s, 100s = 1g). */
+  money: number;
+  /** Carried items (plain names until the Phase 2 inventory). */
+  inventory: string[];
   notes: string;
   state: CombatState;
 }

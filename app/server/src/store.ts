@@ -39,6 +39,8 @@ export class Store {
     if (existsSync(this.accountsFile)) this.accounts = JSON.parse(readFileSync(this.accountsFile, "utf8"));
     for (const f of readdirSync(this.charDir).filter((f) => f.endsWith(".json"))) {
       const c = JSON.parse(readFileSync(join(this.charDir, f), "utf8")) as Character;
+      c.money ??= 0; // characters saved before coins and items existed
+      c.inventory ??= [];
       this.characters.set(c.id, c);
     }
   }

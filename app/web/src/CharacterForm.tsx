@@ -1,10 +1,13 @@
-// Character creation and editing on one page, top to bottom: who you are, your class (with a guide you
-// can hide), level, ability scores, background and skills, and gear. The full step-by-step wizard with
+// Character creation and editing on one page, top to bottom: who you are, your class (with its guide),
+// level, ability scores, background and skills, and a starting kit. The full step-by-step wizard with
 // level previews comes in Phase 2.
 
 import { useMemo, useState } from "react";
-import { ABILITY_IDS, abilityScores, derive, emptyState, modifier, type AbilityId, type Character, type Scores } from "@azeroth/rules";
-import { call, storage } from "./api";
+import {
+  ABILITY_IDS, STARTING_EQUIPMENT, abilityScores, derive, emptyState, formatMoney, modifier, startingGear,
+  type AbilityId, type Character, type Scores,
+} from "@azeroth/rules";
+import { call } from "./api";
 import type { Ctx } from "./App";
 import { Text } from "./Text";
 
@@ -18,12 +21,6 @@ const STARTING_SCORES: Record<string, Scores> = {
   warrior: { str: 15, agi: 13, sta: 14, int: 8, spi: 10, pre: 12 },
   rogue: { str: 10, agi: 15, sta: 14, int: 12, spi: 8, pre: 13 },
   priest: { str: 8, agi: 12, sta: 14, int: 10, spi: 15, pre: 13 },
-};
-
-const STARTING_GEAR: Record<string, Character["equipment"]> = {
-  warrior: { armor: "chain-mail", shield: true, mainHand: "longsword" },
-  rogue: { armor: "leather-armor", mainHand: "shortsword", offHand: "dagger" },
-  priest: { armor: "robe-or-vestments", mainHand: "mace" },
 };
 
 /** Armor types a class is trained in, read from the class's Armor Training line. */
@@ -45,11 +42,14 @@ export function CharacterForm({ ctx, existing }: { ctx: Ctx; existing?: Characte
           name: "", race: "human", classId: classIds[0], level: 1, background: data.backgrounds[0].id,
           baseScores: STARTING_SCORES[classIds[0]] ?? { str: 15, agi: 14, sta: 13, int: 8, spi: 10, pre: 12 },
           racialIncreases: { str: 2, sta: 1 }, asi: [], skills: [], expertise: [], talents: {},
-          equipment: STARTING_GEAR[classIds[0]] ?? {}, notes: "",
+          equipment: {}, money: 0, inventory: [], notes: "",
         },
   );
   const [method, setMethod] = useState<Method>(existing ? "manual" : "standard");
-  const [showGuide, setShowGuide] = useState(storage.get("azeroth.hideGuide") !== "1");
+  const [kit, setKit] = useState<"a" | "b">("a");
+  const [weapon, setWeapon] = useState<string>("");
+  const [showMissing, setShowMissing] = useState(false);
+  const dm = ctx.account.role === "dm";
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
 
@@ -62,23 +62,31 @@ export function CharacterForm({ ctx, existing }: { ctx: Ctx; existing?: Characte
     return allowed ? !allowed.includes(classId) : false;
   };
 
+  // New characters get their gear from the starting kit; existing ones keep theirs.
+  const kitChoice = STARTING_EQUIPMENT[d.classId]?.choices;
+  const gear = existing ? null : startingGear(cls, kit, weapon || kitChoice?.options[0]);
+
   // Preview the derived sheet as choices change.
   const preview = useMemo(() => {
     try {
-      const c = { ...d, id: "preview", owner: "", state: emptyState() } as Character;
+      const c = { ...d, ...(gear ?? {}), id: "preview", owner: "", state: emptyState() } as Character;
       return { sheet: derive(c, data), scores: abilityScores(c) };
     } catch {
       return null;
     }
-  }, [d, data]);
+  }, [d, data, gear?.equipment]);
 
   const asiLevels = cls.features.find((f) => f.id === "ability-score-improvement")?.levels.filter((l) => l <= d.level) ?? [];
   const expertiseCount = d.classId === "rogue" ? (d.level >= 6 ? 4 : 2) : 0;
   const classSkillCount = cls.skillChoices?.count ?? 0;
   const chosenClassSkills = d.skills.filter((s) => !bg.skills.includes(s));
 
-  const pickClass = (id: string) =>
-    setD((x) => ({ ...x, classId: id, equipment: existing ? x.equipment : STARTING_GEAR[id] ?? {}, baseScores: existing || method !== "standard" ? x.baseScores : STARTING_SCORES[id] ?? x.baseScores, skills: x.skills.filter((s) => bg.skills.includes(s)), expertise: [] }));
+  const pickClass = (id: string) => {
+    setWeapon("");
+    pickClassInner(id);
+  };
+  const pickClassInner = (id: string) =>
+    setD((x) => ({ ...x, classId: id, baseScores: existing || method !== "standard" ? x.baseScores : STARTING_SCORES[id] ?? x.baseScores, skills: x.skills.filter((s) => bg.skills.includes(s)), expertise: [] }));
 
   const pickRace = (id: string) => {
     const r = data.races.find((x) => x.id === id)!;
@@ -100,11 +108,30 @@ export function CharacterForm({ ctx, existing }: { ctx: Ctx; existing?: Characte
     else if (d.expertise.length < expertiseCount) set("expertise", [...d.expertise, s]);
   };
 
+  // What still needs choosing, listed by the Create button.
+  const missing: string[] = [];
+  if (!d.name.trim()) missing.push("a name");
+  if (method === "standard") {
+    const want = [...data.rules.standardArray].sort().join();
+    if (ABILITY_IDS.map((id) => d.baseScores[id]).sort().join() !== want) missing.push("each standard array value used once");
+  }
+  if (method === "pointbuy") {
+    const spent = ABILITY_IDS.reduce((t, id) => t + (data.rules.pointBuy.cost[String(d.baseScores[id])] ?? 99), 0);
+    if (spent > data.rules.pointBuy.budget) missing.push(`point buy within ${data.rules.pointBuy.budget} points`);
+  }
+  if (chosenClassSkills.length < classSkillCount) missing.push(`${classSkillCount - chosenClassSkills.length} more class skill${classSkillCount - chosenClassSkills.length > 1 ? "s" : ""}`);
+  if (d.expertise.length < expertiseCount) missing.push(`${expertiseCount - d.expertise.length} more Expertise pick${expertiseCount - d.expertise.length > 1 ? "s" : ""}`);
+  for (const lvl of asiLevels) if (!d.asi.some((a) => a.level === lvl)) missing.push(`your level ${lvl} Ability Score Improvement`);
+
   const save = async () => {
+    if (missing.length) {
+      setShowMissing(true);
+      return;
+    }
     setBusy(true);
     setError("");
     try {
-      const body = { ...d, skills: [...new Set([...bg.skills, ...d.skills])], asi: d.asi.filter((a) => a.level <= d.level) };
+      const body = { ...d, kit, weapon: weapon || kitChoice?.options[0], skills: [...new Set([...bg.skills, ...d.skills])], asi: d.asi.filter((a) => a.level <= d.level) };
       const r = existing
         ? await call<{ character: Character }>(`/characters/${existing.id}`, "PUT", body)
         : await call<{ character: Character }>("/characters", "POST", body);
@@ -133,7 +160,8 @@ export function CharacterForm({ ctx, existing }: { ctx: Ctx; existing?: Characte
         <div className="chips">
           {data.races.map((r) => (
             <button key={r.id} className={r.id === d.race ? "chip on" : "chip"} onClick={() => pickRace(r.id)}>
-              {r.name} <span className="muted small">{r.faction}</span>
+              <span>{r.name}</span>
+              <span className={`small faction-${r.faction.toLowerCase()}`}>{r.faction}</span>
             </button>
           ))}
         </div>
@@ -145,12 +173,7 @@ export function CharacterForm({ ctx, existing }: { ctx: Ctx; existing?: Characte
       </section>
 
       <section className="card">
-        <div className="row between">
-          <h3>Class</h3>
-          <button className="link" onClick={() => { setShowGuide(!showGuide); storage.set("azeroth.hideGuide", showGuide ? "1" : "0"); }}>
-            {showGuide ? "Skip the guide" : "Show the guide"}
-          </button>
-        </div>
+        <h3>Class</h3>
         <div className="chips">
           {classIds.map((id) => (
             <button key={id} className={id === d.classId ? "chip on" : "chip"} onClick={() => pickClass(id)}>
@@ -159,14 +182,20 @@ export function CharacterForm({ ctx, existing }: { ctx: Ctx; existing?: Characte
           ))}
         </div>
         {restricted(d.race, d.classId) && <p className="warn-text">* In Classic, {race.name} can't be a {cls.name}. Check with your DM.</p>}
-        {showGuide && (
+        {(
           <div className="guide">
             <Text text={cls.intro} />
             <p className="muted small">Hit Die d{cls.hitDie} · Saves {cls.saves.map((s) => NAMES[s]).join(", ")} · Armor: {cls.traits["Armor Training"]}</p>
             {cls.builds.length > 0 && (
               <>
                 <h4>Builds</h4>
-                <ul>{cls.builds.map((b) => <li key={b.name}><strong>{b.name}</strong> ({b.split}): {b.picks}</li>)}</ul>
+                {cls.builds.map((b) => (
+                  <div key={b.name} className="build">
+                    <strong>{b.name}</strong>
+                    {b.howItPlays && <p><Text text={b.howItPlays} inlineOnly /></p>}
+                    <p className="muted small">Key talents by 20th level: {b.picks}</p>
+                  </div>
+                ))}
               </>
             )}
             {cls.tips.length > 0 && (
@@ -245,8 +274,8 @@ export function CharacterForm({ ctx, existing }: { ctx: Ctx; existing?: Characte
       </section>
 
       <section className="card">
-        <h3>Skills</h3>
-        <p className="muted small">Your background gives {bg.skills.join(" and ")}. Choose {classSkillCount} from your class ({chosenClassSkills.length} chosen).</p>
+        <h3>Skills ({chosenClassSkills.length}/{classSkillCount})</h3>
+        <p className="muted small">Choose {classSkillCount} from your class. Your background already gives you {bg.skills.join(" and ")}.</p>
         <div className="chips">
           {(cls.skillChoices?.from ?? []).concat(bg.skills.filter((s) => !(cls.skillChoices?.from ?? []).includes(s))).map((s) => (
             <button key={s} className={d.skills.includes(s) || bg.skills.includes(s) ? "chip on" : "chip"} onClick={() => toggleSkill(s)} disabled={bg.skills.includes(s)}>
@@ -266,45 +295,44 @@ export function CharacterForm({ ctx, existing }: { ctx: Ctx; existing?: Characte
         )}
       </section>
 
-      <section className="card">
-        <h3>Gear</h3>
-        <p className="muted small"><Text text={cls.traits["Starting Equipment"] ?? ""} inlineOnly /></p>
-        <div className="fields">
-          <label>Armor
-            <select value={d.equipment.armor ?? ""} onChange={(e) => set("equipment", { ...d.equipment, armor: e.target.value || undefined })}>
-              <option value="">None</option>
-              {armors.map((a) => <option key={a.id} value={a.id}>{a.name} (AC {a.baseAc}{a.addAgi ? (a.agiMax != null ? ` + Agi, max ${a.agiMax}` : " + Agi") : ""})</option>)}
-            </select>
-          </label>
-          {allowedArmor.includes("Shield") && (
-            <label className="check">
-              <input type="checkbox" checked={!!d.equipment.shield} onChange={(e) => set("equipment", { ...d.equipment, shield: e.target.checked })} /> Shield (+2 AC)
-            </label>
+      {!existing && cls.startingKit && (
+        <section className="card">
+          <h3>Starting gear</h3>
+          <div className="kits">
+            <button className={kit === "a" ? "kit on" : "kit"} onClick={() => setKit("a")}>
+              <strong>Kit A: equipment</strong>
+              <span className="small">{cls.startingKit.a.items.join(", ")}, and {formatMoney(cls.startingKit.a.money)}</span>
+            </button>
+            <button className={kit === "b" ? "kit on" : "kit"} onClick={() => setKit("b")}>
+              <strong>Kit B: coins</strong>
+              <span className="small">{formatMoney(cls.startingKit.b.money)} to buy your own gear. You start with nothing equipped; buy what you want with your DM.</span>
+            </button>
+          </div>
+          {kit === "a" && kitChoice && (
+            <div className="chips">
+              {kitChoice.options.map((o) => {
+                const w = data.items.weapons.find((x) => x.id === o);
+                return (
+                  <button key={o} className={(weapon || kitChoice.options[0]) === o ? "chip on" : "chip"} onClick={() => setWeapon(o)}>
+                    {w?.name ?? o} <span className="muted small">{w?.damage}</span>
+                  </button>
+                );
+              })}
+            </div>
           )}
-          {(["mainHand", "offHand", "ranged"] as const).map((slot) => (
-            <label key={slot}>{slot === "mainHand" ? "Main hand" : slot === "offHand" ? "Off hand" : "Ranged"}
-              <select value={d.equipment[slot] ?? ""} onChange={(e) => set("equipment", { ...d.equipment, [slot]: e.target.value || undefined })}>
-                <option value="">None</option>
-                {data.items.weapons
-                  .filter((w) => (slot === "ranged" ? /ranged/i.test(w.category) || w.properties.some((p) => p.startsWith("Thrown")) : !/ranged/i.test(w.category)))
-                  .map((w) => <option key={w.id} value={w.id}>{w.name} ({w.damage})</option>)}
-              </select>
-            </label>
-          ))}
-          <label>Magic armor bonus
-            <input type="number" min={0} max={5} value={d.equipment.quality?.chest ?? 0} onChange={(e) => set("equipment", { ...d.equipment, quality: { ...d.equipment.quality, chest: Number(e.target.value) } })} />
-          </label>
-          <label>Magic weapon bonus
-            <input type="number" min={0} max={5} value={d.equipment.quality?.weapon ?? 0} onChange={(e) => set("equipment", { ...d.equipment, quality: { ...d.equipment.quality, weapon: Number(e.target.value) } })} />
-          </label>
-        </div>
-      </section>
+        </section>
+      )}
+
+      {existing && <GearEditor ctx={ctx} d={d} set={set} dm={dm} armors={armors} allowedArmor={allowedArmor} />}
 
       {preview && (
         <section className="card summary">
           <strong>{d.name || "Your hero"}</strong>: level {d.level} {race.name} {cls.name} · {preview.sheet.hpMax} HP · AC {preview.sheet.ac} ·{" "}
           {preview.sheet.resource.max} {preview.sheet.resource.name}
         </section>
+      )}
+      {showMissing && missing.length > 0 && (
+        <p className="error">Still to choose: {missing.join(", ")}.</p>
       )}
       {error && <p className="error">{error}</p>}
       <div className="row">
@@ -404,5 +432,65 @@ function PlusOneOne({ value, onChange }: { value: Partial<Scores>; onChange: (v:
       <select value={a} onChange={(e) => onChange(make(e.target.value as AbilityId, b))}>{ABILITY_IDS.map((id) => <option key={id} value={id}>+1 {NAMES[id]}</option>)}</select>
       <select value={b} onChange={(e) => onChange(make(a, e.target.value as AbilityId))}>{ABILITY_IDS.map((id) => <option key={id} value={id}>+1 {NAMES[id]}</option>)}</select>
     </div>
+  );
+}
+
+/** After creation, gear and coins change only through the DM (until the Phase 2 inventory and shops). */
+function GearEditor({ ctx, d, set, dm, armors, allowedArmor }: {
+  ctx: Ctx; d: Draft; set: <K extends keyof Draft>(k: K, v: Draft[K]) => void; dm: boolean;
+  armors: Ctx["data"]["items"]["armor"]; allowedArmor: string[];
+}) {
+  const { data } = ctx;
+  const name = (id?: string) => data.items.weapons.find((w) => w.id === id)?.name ?? data.items.armor.find((a) => a.id === id)?.name;
+  if (!dm)
+    return (
+      <section className="card">
+        <h3>Gear</h3>
+        <p className="small">
+          {[name(d.equipment.armor), d.equipment.shield && "Shield", name(d.equipment.mainHand), name(d.equipment.offHand), name(d.equipment.ranged)].filter(Boolean).join(", ") || "Nothing equipped"}
+          {" · "}{formatMoney(d.money)}
+        </p>
+        <p className="muted small">Your DM can change your gear and coins.</p>
+      </section>
+    );
+  return (
+    <section className="card">
+      <h3>Gear (DM)</h3>
+      <div className="fields">
+        <label>Armor
+          <select value={d.equipment.armor ?? ""} onChange={(e) => set("equipment", { ...d.equipment, armor: e.target.value || undefined })}>
+            <option value="">None</option>
+            {armors.map((a) => <option key={a.id} value={a.id}>{a.name} (AC {a.baseAc}{a.addAgi ? (a.agiMax != null ? ` + Agi, max ${a.agiMax}` : " + Agi") : ""})</option>)}
+          </select>
+        </label>
+        {allowedArmor.includes("Shield") && (
+          <label className="check">
+            <input type="checkbox" checked={!!d.equipment.shield} onChange={(e) => set("equipment", { ...d.equipment, shield: e.target.checked })} /> Shield (+2 AC)
+          </label>
+        )}
+        {(["mainHand", "offHand", "ranged"] as const).map((slot) => (
+          <label key={slot}>{slot === "mainHand" ? "Main hand" : slot === "offHand" ? "Off hand" : "Ranged"}
+            <select value={d.equipment[slot] ?? ""} onChange={(e) => set("equipment", { ...d.equipment, [slot]: e.target.value || undefined })}>
+              <option value="">None</option>
+              {data.items.weapons
+                .filter((w) => (slot === "ranged" ? /ranged/i.test(w.category) || w.properties.some((p) => p.startsWith("Thrown")) : !/ranged/i.test(w.category)))
+                .map((w) => <option key={w.id} value={w.id}>{w.name} ({w.damage})</option>)}
+            </select>
+          </label>
+        ))}
+        <label>Magic armor bonus
+          <input type="number" min={0} max={5} value={d.equipment.quality?.chest ?? 0} onChange={(e) => set("equipment", { ...d.equipment, quality: { ...d.equipment.quality, chest: Number(e.target.value) } })} />
+        </label>
+        <label>Magic weapon bonus
+          <input type="number" min={0} max={5} value={d.equipment.quality?.weapon ?? 0} onChange={(e) => set("equipment", { ...d.equipment, quality: { ...d.equipment.quality, weapon: Number(e.target.value) } })} />
+        </label>
+        <label>Coins (copper; 100c = 1s, 100s = 1g)
+          <input type="number" min={0} value={d.money} onChange={(e) => set("money", Math.max(0, Number(e.target.value) || 0))} />
+        </label>
+      </div>
+      <label>Items (one per line)
+        <textarea rows={4} value={d.inventory.join("\n")} onChange={(e) => set("inventory", e.target.value.split("\n"))} />
+      </label>
+    </section>
   );
 }

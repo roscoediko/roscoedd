@@ -1199,19 +1199,40 @@
   {
    "name": "Elemental",
    "split": "30/0/21",
-   "picks": "13 Elemental (Elemental Mastery, Elemental Fury, Call of Thunder), 6 Restoration (Improved Healing Wave, Tidal Focus, Totemic Focus, Nature's Guidance, Ancestral Healing)"
+   "picks": "13 Elemental (Elemental Mastery, Elemental Fury, Call of Thunder), 6 Restoration (Improved Healing Wave, Tidal Focus, Totemic Focus, Nature's Guidance, Ancestral Healing)",
+   "howItPlays": ""
   },
   {
    "name": "Enhancement",
    "split": "0/30/21",
-   "picks": "13 Enhancement (Stormstrike, Flurry, Elemental Weapons, Two-Handed Axes and Maces), 6 Restoration (Improved Healing Wave, Improved Reincarnation, Tidal Focus, Nature's Guidance, Totemic Focus)"
+   "picks": "13 Enhancement (Stormstrike, Flurry, Elemental Weapons, Two-Handed Axes and Maces), 6 Restoration (Improved Healing Wave, Improved Reincarnation, Tidal Focus, Nature's Guidance, Totemic Focus)",
+   "howItPlays": ""
   },
   {
    "name": "Resto Healer",
    "split": "0/5/46",
-   "picks": "13 Restoration (Mana Tide Totem, Nature's Swiftness, Purification), 6 Enhancement (Ancestral Knowledge, Thundering Strikes, Shield Specialization, Improved Ghost Wolf, Enhancing Totems)"
+   "picks": "13 Restoration (Mana Tide Totem, Nature's Swiftness, Purification), 6 Enhancement (Ancestral Knowledge, Thundering Strikes, Shield Specialization, Improved Ghost Wolf, Enhancing Totems)",
+   "howItPlays": ""
   }
  ],
+ "startingKit": {
+  "a": {
+   "text": "Leather armor, a mace, a shield, a totem pouch (Earth Totem), an explorer's pack, 4 rations of water, and 20 copper",
+   "items": [
+    "Leather armor",
+    "Mace",
+    "Shield",
+    "Totem pouch (Earth Totem)",
+    "Explorer's pack",
+    "4 rations of water"
+   ],
+   "money": 20
+  },
+  "b": {
+   "text": "1 gold",
+   "money": 10000
+  }
+ },
  "tips": [
   "**Totems before the fight.** At 5th level and up, one bonus action plants two of them. Choose for the fight: Strength of Earth and Windfury for a melee group, Mana Spring for casters, Tremor against fear-casters, Grounding against a caster boss.",
   "**Earth Shock is your interrupt.** Keep the shared Shock Cooldown free when an enemy caster is around.",

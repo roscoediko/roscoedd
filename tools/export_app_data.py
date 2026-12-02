@@ -28,6 +28,27 @@ ORD = r"(\d+)(?:st|nd|rd|th)"
 PROBLEMS = []
 
 
+
+COIN = {"c": 1, "copper": 1, "s": 100, "silver": 100, "g": 10000, "gold": 10000}
+
+
+def coins(text):
+    """'1 gold, 50 silver' or '40 copper' -> copper pieces."""
+    return sum(int(n) * COIN[u] for n, u in re.findall(r"(\d+)\s*(copper|silver|gold|c|s|g)\b", text))
+
+
+def parse_kit(text):
+    """Starting Equipment: '(A) item, item, and 40 copper. (B) 1 gold, 50 silver' -> two options."""
+    m = re.search(r"\(A\)\*\*\s*(.+?)\s*\*\*\(B\)\*\*\s*(.+)$", text)
+    if not m:
+        return None
+    a, b = m.group(1).rstrip("."), m.group(2).rstrip(".")
+    parts = [p.strip() for p in re.split(r",\s*(?:and\s+)?", a) if p.strip()]
+    items = [p for p in parts if not re.fullmatch(r"\d+\s*(copper|silver|gold)", p)]
+    items = [re.sub(r"^(an?|the)\s+", "", i, flags=re.I) for i in items]
+    return {"a": {"text": a, "items": [i[0].upper() + i[1:] for i in items], "money": coins(a)},
+            "b": {"text": b, "money": coins(b)}}
+
 def slug(s):
     return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
 
@@ -413,7 +434,10 @@ def parse_class(cid):
     builds = []
     bsec = dict(sections(text, 2)).get("Example Builds", "")
     for r in first_table(bsec)[1:]:
-        builds.append({"name": re.sub(r"\*", "", r[0]), "split": r[1], "picks": r[2]})
+        bname = re.sub(r"\*", "", r[0])
+        m = re.search(r"^\*\*" + re.escape(bname) + r"\.\*\* (.+)$", bsec, re.M)
+        builds.append({"name": bname, "split": r[1], "picks": r[2], "howItPlays": m.group(1).strip() if m else ""})
+    kit = parse_kit(traits.get("Starting Equipment", ""))
     tips = [clean(m.group(1)) for m in re.finditer(r"^- (\*\*.+)$", dict(sections(text, 2)).get(f"Playing a {name}: Quick Tips", ""), re.M)]
     saves = [ABBR[s.strip()] for s in traits.get("Saving Throw Proficiencies", "").split(",") if s.strip() in ABBR]
     skills = traits.get("Skill Proficiencies", "")
@@ -426,7 +450,7 @@ def parse_class(cid):
         "saves": saves,
         "skillChoices": {"count": int(sk.group(1)), "from": [s.strip() for s in sk.group(2).split(",")]} if sk else None,
         "levels": levels, "features": parse_features(text), "abilities": uniq,
-        "talentTrees": talents, "builds": builds, "tips": tips,
+        "talentTrees": talents, "builds": builds, "startingKit": kit, "tips": tips,
     }
     # validation
     if len(levels) != 20:

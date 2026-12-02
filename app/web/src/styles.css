@@ -42,7 +42,7 @@ label { display: flex; flex-direction: column; gap: 4px; font-size: .9rem; }
 label.check { flex-direction: row; align-items: center; }
 .login { width: min(380px, 100%); display: flex; flex-direction: column; gap: 12px; text-align: left; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
-.chip { border-radius: 999px; padding: 6px 12px; min-height: 36px; }
+.chip { border-radius: 999px; padding: 6px 12px; min-height: 36px; gap: 6px; }
 .chip.on { background: #4a3a1f; border-color: var(--gold); }
 .tag { border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; font-size: .8rem; }
 .tag.warn { color: var(--energy); border-color: var(--energy); }
@@ -90,3 +90,8 @@ details { border-top: 1px solid var(--line); padding: 6px 0; } summary { cursor:
   .who { display: none; }
 }
 .aside { border-left: 3px solid var(--line); padding-left: 10px; font-style: italic; color: var(--muted); }
+.faction-alliance { color: #6fa8ff; } .faction-horde { color: #ff6b5e; }
+.build { margin: 8px 0 12px; } .build p { margin: 2px 0; }
+.kits { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+.kit { flex-direction: column; align-items: flex-start; text-align: left; gap: 4px; padding: 12px; }
+.kit.on { background: #4a3a1f; border-color: var(--gold); }
