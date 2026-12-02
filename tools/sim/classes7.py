@@ -872,7 +872,7 @@ class Mage(Az):
         # Bonus action
         if self.maybe_potion(battle):
             pass
-        elif self.level >= 5 and on_me and self.blink_cd == 0 and self.mana >= 2 and self.hp < self.max_hp * 0.4:
+        elif self.level >= 5 and on_me and self.blink_cd == 0 and self.mana >= 2 and self.hp < self.max_hp * 0.6:
             self.spend(2)                                          # Blink: out of melee reach until your next turn
             self.blink_cd = 2
             self.cond["far"] = NEXT_TURN
@@ -888,7 +888,7 @@ class Mage(Az):
         elif self.level >= 2 and self.fb_cd == 0 and self.mana >= 1 + r + 3:
             tgt = self.focus_target(battle)
             self.spend(1 + r)
-            self.fb_cd = 0 if self.level >= 11 else 2                # Spellweaver (11th): no Cooldown
+            self.fb_cd = 2
             self.fire_hit(battle, tgt, (1, 3, 5)[r - 1], 8, crit_range=20 - self.tal("incineration"), cost=1 + r)
         foes = battle.enemies_of(self)
         if not foes:
@@ -1080,7 +1080,7 @@ class Priest(Az):
             return
         deficit = worst.max_hp - worst.hp
         hurt3 = [p for p in pats if not p.dead and (p.down or pct(p) < 0.7)]
-        if self.level >= 10 and len(hurt3) >= 3 and self.mana >= (12 if r < 3 else 16):
+        if self.level >= 12 and len(hurt3) >= 3 and self.mana >= (12 if r < 3 else 16):
             self.spend(12 if r < 3 else 16)                          # Prayer of Healing
             for p in pats:
                 if not p.dead:
@@ -1208,7 +1208,7 @@ class Hunter(Az):
         dmg = d.d(8, n) + self.m("agi") + self.gear + self.ammo + self.hawk + buff_bonus(self, battle) + d.d(6, extra * n)
         if self.mark is tgt and (self.level >= 11 or getattr(self, "_mark_turn", None) != battle.round):
             self._mark_turn = battle.round                            # Hunter's Mark: once per turn (every hit from 11th)
-            dmg += d.d(RANK_DIE[self.r])                               # Hunter's Mark 1d4 / 1d6 / 1d8
+            dmg += d.d(8, 2) if self.level >= 17 else d.d(RANK_DIE[self.r])   # Hunter's Mark 1d4 / 1d6 / 1d8; 2d8 with Deadly Aim
         if self.tal("imp_hawk") and self.hawk and d.d20() >= 21 - self.tal("imp_hawk"):
             self.quick = True
         battle.deal(self, tgt, dmg)
@@ -1843,7 +1843,8 @@ class Druid(Az):
             dire = self.level >= 14
             q = armor_quality(self.level)                            # magic armor bonuses still apply in forms
             bear = 20 if dire else (20 if self.level >= 9 else (19 if self.level >= 5 else 18))   # Bear 18/19/20, Dire Bear 20
-            self.ac = max(bear, self.base_ac + (4 if dire else 3)) + q + getattr(self, "_buff_ac", 0) + self.tal("thick_hide")
+            self.ac = (max(bear, self.base_ac + (4 if dire else 3)) + q + getattr(self, "_buff_ac", 0) + self.tal("thick_hide")
+                       + (1 if self.level >= 20 else 0))             # Archdruid: +1 AC in Bear Form
             extra = (4 if dire else 3) * self.level + self.tal("heart_of_wild") * self.level + (self.level if self.level >= 20 else 0)
             self.max_hp += extra
             self.hp += extra

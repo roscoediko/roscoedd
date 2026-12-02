@@ -192,7 +192,7 @@ def level_stats(level: int, grade: str = "normal") -> dict:
         "dc": 10 + pb,
     }
     # calibration rounds 5-6: ~75% day success at six elites
-    tune = 1.0 if level < 2 else 1.07 if level < 5 else 1.11 if level < 16 else 1.06
+    tune = 1.0 if level < 2 else 1.07 if level < 5 else 1.11 if level < 16 else 1.06 if level < 17 else 1.02
     st["hp"] = round(st["hp"] * tune)
     st["dpr"] *= tune
     m = LEVEL_SCALE.get(level)

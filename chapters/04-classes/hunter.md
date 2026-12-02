@@ -113,7 +113,7 @@ You can have two different Aspects active at the same time.
 
 ### 17th Level: Deadly Aim
 
-Your ranged weapon attacks score a critical hit on a roll of 19–20.
+Your ranged weapon attacks score a critical hit on a roll of 19–20, and your Hunter's Mark deals **2d8** instead of 1d8.
 
 ### 18th Level: Pack Leader
 

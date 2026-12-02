@@ -34,7 +34,7 @@ Mages are pure spellcasters. They wear cloth, carry wands, and run on a deep poo
 | 8th | +3 | Ability Score Improvement | 24 | 7 |
 | 9th | +4 | — | 26 | 8 |
 | 10th | +4 | — | 28 | 9 |
-| 11th | +4 | Efficient Casting, Spellweaver, Rank III Spells | 30 | 10 |
+| 11th | +4 | Efficient Casting, Rank III Spells | 30 | 10 |
 | 12th | +4 | Ability Score Improvement | 32 | 11 |
 | 13th | +5 | — | 34 | 12 |
 | 14th | +5 | Portals | 36 | 13 |
@@ -81,10 +81,6 @@ When you cast a mage spell that deals damage, add your Intellect modifier to one
 ### 7th Level: Teleportation
 
 You learn the **Teleport** spell (see below) for your faction's capital cities.
-
-### 11th Level: Spellweaver
-
-Fire Blast no longer has Cooldown.
 
 ### 11th Level: Efficient Casting
 

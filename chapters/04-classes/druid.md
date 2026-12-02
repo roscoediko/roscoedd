@@ -101,7 +101,7 @@ Choose two druid spells you know that cost Mana. You can cast the **Rank I** ver
 
 ### 20th Level: Archdruid
 
-Your maximum Mana increases by your Spirit score. Shifting costs no Mana. When you shift into Bear Form you gain 4 Rage and your Bear Form hit point bonus increases by your druid level, and when you shift into Cat Form you gain 6 Energy.
+Your maximum Mana increases by your Spirit score. Shifting costs no Mana. When you shift into Bear Form you gain 4 Rage, your Bear Form hit point bonus increases by your druid level, and you gain +1 AC in Bear Form, and when you shift into Cat Form you gain 6 Energy.
 
 ---
 

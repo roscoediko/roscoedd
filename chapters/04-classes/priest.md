@@ -126,8 +126,8 @@ Your maximum Mana increases by your Spirit score. Once per turn, when you restor
 | 6th | Dispel Magic, Heal |
 | 7th | Flash Heal, Holy Fire, Mind Soothe, Shackle Undead |
 | 8th | Mind Vision |
-| 10th | Mind Control, Prayer of Healing, Shadow Protection |
-| 12th | Levitate |
+| 10th | Mind Control, Shadow Protection |
+| 12th | Levitate, Prayer of Healing |
 | 14th | Greater Heal |
 
 ### Healing
@@ -141,7 +141,7 @@ The priest's main healing spells, from cheapest to most efficient:
 | Flash Heal | Bonus Action | 2d8 / 3d8 / 4d8 + Spi | 5 / 7 / 9 | Emergencies (fast but costly) |
 | Heal | Action | 3d8 / 5d8 / 7d8 + Spi | 5 / 7 / 9 | The everyday heal |
 | Greater Heal | Slow Cast | — / 9d8 / 12d8 + Spi | 12 / 15 | Big, efficient, planned heals |
-| Prayer of Healing | Action | — / 3d8 / 5d8 + Spi, whole party | 12 / 16 | Damage that hits everyone |
+| Prayer of Healing | Action | — / — / 5d8 + Spi, whole party | 16 | Damage that hits everyone |
 
 **Flash Heal** · *Holy · Bonus Action · 60 ft · Mana 5 / 7 / 9*
 A creature you can see regains **2d8** + your Spirit modifier hit points. *Rank II: 3d8. Rank III: 4d8.*
@@ -158,8 +158,8 @@ A creature you can see regains **3d8** + your Spirit modifier hit points.
 **Power Word: Shield** · *Discipline · Bonus Action · 60 ft · Mana 3 / 5 / 7*
 A creature you can see gains temporary hit points equal to **3d6** + your Spirit modifier for 1 minute. While it has them, it has advantage on Concentration saves. Afterward, the creature has **Weakened Soul** for 3 rounds and can't be shielded again until that ends. *Rank II: 4d6. Rank III: 6d6.*
 
-**Prayer of Healing** · *Holy · Action · Self (30-ft radius) · Mana 12 / 16 (Rank II and III only)*
-You and each ally within 30 feet of you regain **3d8** + your Spirit modifier hit points. *Rank III: 5d8.*
+**Prayer of Healing** · *Holy · Action · Self (30-ft radius) · Mana 16 (Rank III only)*
+You and each ally within 30 feet of you regain **5d8** + your Spirit modifier hit points.
 
 **Renew** · *Holy · Bonus Action · 60 ft · Mana 3 / 4 / 5*
 At the start of each of its next 4 turns, a creature you can see regains **2d6** hit points. A creature can have only one Renew at a time. *Rank II: 3d6. Rank III: 4d6.*
