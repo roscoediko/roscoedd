@@ -357,7 +357,7 @@ For 10 minutes, any creature that hits the target with a melee attack takes **1d
 ## Playing a Druid: Quick Tips
 
 - **You're the backup for everyone.** If the tank goes down, shift to Bear. If the healer goes down, leave your form and heal, or Rebirth them in combat.
-- **Shifting costs a bonus action and resets your Rage or Energy.** Don't shift back and forth every turn.
+- **Shifting costs a bonus action and resets your Rage or Energy.** Shift before the fight (your Energy is full when you roll initiative), and don't shift back and forth every turn.
 - **Bear tanking:** Growl every turn, use Maul with your spare Rage, Swipe for crowds, Bash when a spell needs stopping.
 - **Cat damage:** Prowl in, Ravage or Pounce, Claw or Shred to build Combo Points, then Rip or Ferocious Bite.
 - **HoTs, then Swiftmend.** Rejuvenation on the tank, then Swiftmend it when the tank suddenly needs a big heal.

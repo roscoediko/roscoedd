@@ -327,6 +327,6 @@ Each Undead within 30 feet of you must succeed on a Spirit saving throw or be Fr
 
 - **The Seal–Judgement rhythm:** place a Seal, attack, Judge it, reseal. Both use your bonus action, so alternate them.
 - **Blessings before the fight.** Might for warriors and rogues, Wisdom for casters, Salvation for anyone who doesn't want to be attacked.
-- **Choose your Aura for the fight.** Devotion is the default, Concentration helps casters, and the Resistance auras are for specific bosses.
+- **Choose your Aura for the fight.** Devotion (for the allies around you, not yourself) is the default, Concentration helps casters, and the Resistance auras are for specific bosses.
 - **Divine Shield is your escape button.** Save it for when you're about to die, not for when you're merely hurt.
-- **Flash of Light is your cheapest heal.** Use it as a bonus action every turn while you keep swinging.
+- **Flash of Light is your cheapest heal.** It costs your action, so save it for allies in real danger and keep swinging otherwise. Lay on Hands is the once-a-day emergency.

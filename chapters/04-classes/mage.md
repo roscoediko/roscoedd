@@ -328,6 +328,6 @@ For 8 hours, while you wear no armor, your base AC is 13 + your Agility modifier
 
 - **Budget your Mana.** Your pool lasts about five or six full-power spells. Downrank on weak targets, and fire your wand when you need to recover Mana.
 - **Polymorph first.** Turning the most dangerous enemy into a sheep is often the strongest thing you can do.
-- **Frost Nova, then step back.** Freeze what's next to you, move away, and keep casting.
+- **Frost Nova, then step back.** Freeze what's next to you, move away, and keep casting. From 5th level, Blink gets you out of reach when Frost Nova isn't ready.
 - **You make the water.** Every caster in the party refills Mana by drinking, so conjure plenty before the dungeon.
 - **Save Counterspell for the big spell.** Make sure it stops the enemy healer or the boss's signature spell.

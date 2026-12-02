@@ -421,4 +421,4 @@ Each demon is a **Demon** companion. Statistics use **your warlock level (L)** a
 - **Fear one enemy and keep it burning.** Damage-over-time doesn't break Fear, but your party's attacks do. Tell them which enemy to leave alone.
 - **Life Tap, then drink.** Turn hit points into Mana mid-fight, then let the priest heal you, or eat during the short rest.
 - **Collect Soul Shards.** Finish enemies off with Drain Soul so you have shards for Healthstones, a Soulstone on the healer, and demon summons.
-- **Pick the right demon.** The Voidwalker tanks while you're leveling alone, the Succubus crowd-controls Humanoids, and the Felhunter stops enemy spellcasters.
+- **Pick the right demon.** In a group, keep the Imp out for Blood Pact. The Voidwalker tanks while you're leveling alone, the Succubus crowd-controls Humanoids, and the Felhunter stops enemy spellcasters.
