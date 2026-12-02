@@ -126,7 +126,7 @@ Your maximum Mana increases by your Spirit score. Your Judgements deal or restor
 
 | Aura | Level | Effect |
 |---|---|---|
-| **Devotion** | 1st | +1 to AC for you and allies within **10 feet** of you (the front line); +2 at 15th level. |
+| **Devotion** | 1st | +1 to AC for you and allies within **5 feet** of you (usually the tank you fight beside); +2 at 15th level. |
 | **Retribution** | 6th | When a hostile creature hits an affected creature with a melee attack, the attacker takes **1d4** Holy damage *(II 1d6, III 1d8)*. |
 | **Concentration** | 8th | Advantage on Concentration saving throws. |
 | **Shadow Resistance** | 10th | Minor resistance to Shadow damage. |

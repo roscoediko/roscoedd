@@ -586,7 +586,7 @@ class Priest(Az):
     def __init__(self, level, gear=0):
         super().__init__("Priest (holy)", level, {"str": 8, "agi": 13, "sta": 15, "int": 12, "spi": self.primary(level), "pre": 10}, gear)
         self.init_common(("spi", "pre"), mana_base=8 + 2 * level, mana_ability="spi")
-        self.ac = 12 + self.m("agi")                               # Inner Fire from 1st level
+        self.ac = 13 + self.m("agi")                               # Inner Fire from 1st level
         self.spell_atk = self.m("spi") + self.pb + self.tal("divine_fury")
         self.dc = 8 + self.m("spi") + self.pb
         self.hs = 2 * self.tal("holy_spec") // 2 if self.tal("holy_spec") else 0
