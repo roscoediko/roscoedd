@@ -195,7 +195,9 @@ export function derive(c: Character, data: GameData): Sheet {
     + buffs.reduce((t, b) => t + (b.effects?.hpMax ?? 0), 0)
     // Imp's Blood Pact: +PB + 1 maximum HP for the warlock while the Imp is out (allies get it as a buff).
     + (c.classId === "warlock" && c.state?.companion?.id === "imp" && !buffs.some((b) => b.id === "blood-pact") ? pb + 1 + fx.bloodPactBonus : 0)
-    + druidFormHp(c);
+    + druidFormHp(c)
+    // Warrior 13th level, Veteran: +level hit points.
+    + (c.classId === "warrior" && c.level >= 13 ? c.level : 0);
 
   // Armor Class.
   const acParts: AcPart[] = [];

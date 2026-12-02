@@ -34,7 +34,7 @@ Warriors don't cast spells. They fight. Each blow they land and each wound they 
 | 10th | +4 | Berserker Stance, Techniques | 10 | 9 |
 | 11th | +4 | Improved Grit, Techniques | 10 | 10 |
 | 12th | +4 | Ability Score Improvement, Techniques | 10 | 11 |
-| 13th | +5 | Indomitable Will (2), Techniques | 10 | 12 |
+| 13th | +5 | Indomitable Will (2), Veteran, Techniques | 10 | 12 |
 | 14th | +5 | Unbreakable | 12 | 13 |
 | 15th | +5 | Rank III Techniques | 12 | 14 |
 | 16th | +5 | Ability Score Improvement | 12 | 15 |
@@ -111,6 +111,10 @@ When you fail a saving throw, you can reroll it, and you must use the new roll. 
 ### 11th Level: Improved Grit
 
 You can use Grit twice, then regain both uses when you finish a short or long rest. Grit now restores **2d10 + your warrior level** hit points.
+
+### 13th Level: Veteran
+
+Years of fighting have hardened you. Your hit point maximum increases by your warrior level. Once on each of your turns, when you hit a creature with a weapon attack, the hit deals extra damage equal to your proficiency bonus.
 
 ### 14th Level: Unbreakable
 

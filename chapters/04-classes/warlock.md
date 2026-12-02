@@ -32,7 +32,7 @@ Warlocks command demons and deal in slow death. They stack **curses** and **dama
 | 6th | +3 | — | 20 | 5 |
 | 7th | +3 | Succubus | 22 | 6 |
 | 8th | +3 | Ability Score Improvement | 24 | 7 |
-| 9th | +4 | — | 26 | 8 |
+| 9th | +4 | Fel Potency | 26 | 8 |
 | 10th | +4 | Felhunter | 28 | 9 |
 | 11th | +4 | Efficient Casting, Rank III Spells | 30 | 10 |
 | 12th | +4 | Ability Score Improvement | 32 | 11 |
@@ -84,6 +84,10 @@ Increase one ability score by 2, or two ability scores by 1 each, to a maximum o
 ### 1st Level: Empowered Spells
 
 When you cast a warlock spell that deals damage, add your Intellect modifier to one damage roll of that spell. For damage over time, add it to the first tick only.
+
+### 9th Level: Fel Potency
+
+Your curses and lingering spells bite deeper. When a creature takes damage at the start of its turn from one of your warlock spells (Corruption, Curse of Agony, Immolate's burn, Siphon Life and similar), it takes extra damage equal to your Intellect modifier.
 
 ### 11th Level: Efficient Casting
 
@@ -195,7 +199,7 @@ When you cast it, and each time you continue it, each creature in the area takes
 Make a ranged spell attack. On a hit, the target takes **2d6** Fire damage. *Rank II: 3d6. Rank III: 4d6.*
 
 **Shadow Bolt** · *Shadow · Action · 120 ft · Mana 3 / 5 / 7*
-Make a ranged spell attack. On a hit, the target takes **2d6** Shadow damage. *Rank II: 6d6. Rank III: 10d6.*
+Make a ranged spell attack. On a hit, the target takes **2d6** Shadow damage. *Rank II: 5d6. Rank III: 10d6.*
 
 **Soul Fire** · *Fire · Slow Cast · 120 ft · Mana 10 (Rank III only) · 1 Soul Shard*
 Make a ranged spell attack. On a hit, the target takes **10d10** Fire damage.

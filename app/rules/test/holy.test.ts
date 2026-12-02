@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  shift,
   auraBuff, bless, derive, endCombat, endTurn, placeTotem, receive, setAura, setImbue, setSeal, startCombat, startingGear, supportOf, totemBuffs, totemTicks, useAbility,
 } from "../src";
 import { data, make } from "./fixtures";
@@ -63,5 +64,21 @@ describe("shaman", () => {
     s = useAbility(s, data, "earth-shock", { hit: true }).character;
     s = endTurn(s, data).character;
     expect(useAbility(s, data, "frost-shock").error).toMatch(/cooldown/i);
+  });
+});
+
+describe("balance pass", () => {
+  it("Warrior Veteran (13th): +level HP and +PB on the first hit", () => {
+    const w12 = derive(make("warrior", 12, {}), data).hpMax;
+    const w = make("warrior", 13, { str: 16 }, { equipment: { mainHand: "longsword" } });
+    const s = derive(w, data);
+    expect(s.hpMax - w12).toBeGreaterThan(13 + 5);
+    expect(s.attacks[0].damage).toBe("1d8 + 3 slashing + 5 veteran");
+  });
+  it("Dire Bear adds 3 x level", () => {
+    let d = make("druid", 14, {});
+    const base = derive(d, data).hpMax;
+    d = shift(d, data, "dire-bear").character;
+    expect(derive(d, data).hpMax - base).toBe(42);
   });
 });

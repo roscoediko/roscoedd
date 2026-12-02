@@ -261,6 +261,8 @@ class Warrior(Az):
         self.role = "tank" if spec == "prot" else "dps"
         self.ac = heavy_armor(level) + (2 if spec == "prot" else 0) + armor_quality(level)
         self.max_hp += level * self.tal("toughness")
+        if level >= 13:
+            self.max_hp += level                                     # Veteran (13th): +level hit points
         self.hp = self.max_hp
         self.init_bonus += self.pb if self.tal("anticipation") else 0
         self.max_rage = 8 if level >= 4 else 6
@@ -363,7 +365,11 @@ class Warrior(Az):
         if crit and self.tal("impale"):
             dmg += d.d(die, self.tal("impale"))                       # Impale: extra weapon die per rank
         spec = self.tal("two_hand_spec") if self.spec == "arms" else self.tal("one_hand_spec")
-        return dmg + self.m("str") + self.gear + spec + buff_bonus(self, battle)
+        vet = 0
+        if self.level >= 13 and getattr(self, "_vet_round", None) != battle.round:
+            self._vet_round = battle.round                           # Veteran (13th): +PB on the first weapon hit each turn
+            vet = self.pb
+        return dmg + self.m("str") + self.gear + spec + buff_bonus(self, battle) + vet
 
     def swing(self, battle, target, extra=None, rider=True, crit_range=20):
         if target is None or not target.alive:
@@ -1343,7 +1349,7 @@ class Warlock(Az):
 
     def bolt(self, battle, tgt, free_rank1=False):
         d, r = battle.dice, self.r
-        n = 2 if free_rank1 else (2, 6, 10)[r - 1]                     # Shadow Bolt 2d6 / 6d6 / 10d6
+        n = 2 if free_rank1 else (2, 5, 10)[r - 1]                     # Shadow Bolt 2d6 / 5d6 / 10d6
         hit, crit, _ = battle.attack_roll(self, tgt, self.spell_atk, 0, False)
         if hit:
             battle.deal(self, tgt, d.d(6, n * (2 if crit else 1)) + self.gear + self.m("int") + self.tal("shadow_mastery"))
@@ -1359,7 +1365,8 @@ class Warlock(Az):
         self.spend(1 + self.r)
         r = self.r
         k = (1, 3, 5)[r - 1]                                         # Corruption 1d6 / 3d6 / 5d6
-        tgt.dots.append({"name": "corruption", "rounds": 4, "src": self, "dmg": lambda: battle.dice.d(6, k)})
+        fel = self.m("int") if self.level >= 9 else 0                # Fel Potency (9th): +Int to each tick
+        tgt.dots.append({"name": "corruption", "rounds": 4, "src": self, "dmg": lambda: battle.dice.d(6, k) + fel})
 
     def take_turn(self, battle):
         d, r = battle.dice, self.r
@@ -1385,7 +1392,8 @@ class Warlock(Az):
         else:
             if self.level >= 3 and tgt.hp > 12 and not self.has(tgt, "agony") and self.mana >= 1 + r:
                 self.spend(1 + r)
-                tgt.dots.append({"name": "agony", "rounds": 5, "src": self, "dmg": lambda: d.d(4, r)})
+                fel = self.m("int") if self.level >= 9 else 0        # Fel Potency (9th)
+                tgt.dots.append({"name": "agony", "rounds": 5, "src": self, "dmg": lambda: d.d(4, r) + fel})
             elif self.tal("imp_corruption") and tgt.hp > 12 and not self.has(tgt, "corruption") and self.mana >= 1 + r:
                 self.corruption(battle, tgt)
             elif self.tal("siphon_life") and tgt.hp > 15 and not self.has(tgt, "siphon") and self.mana >= 2 + r + 3:
@@ -1848,7 +1856,7 @@ class Druid(Az):
             bear = 20 if dire else (20 if self.level >= 9 else (19 if self.level >= 5 else 18))   # Bear 18/19/20, Dire Bear 20
             self.ac = (max(bear, self.base_ac + (4 if dire else 3)) + q + getattr(self, "_buff_ac", 0) + self.tal("thick_hide")
                        + (1 if self.level >= 20 else 0))             # Archdruid: +1 AC in Bear Form
-            extra = (4 if dire else 3) * self.level + self.tal("heart_of_wild") * self.level + (self.level if self.level >= 20 else 0)
+            extra = 3 * self.level + self.tal("heart_of_wild") * self.level + (self.level if self.level >= 20 else 0)   # Bear and Dire Bear: +3 x level
             self.max_hp += extra
             self.hp += extra
             self.rage = 4 if self.level >= 20 else 1

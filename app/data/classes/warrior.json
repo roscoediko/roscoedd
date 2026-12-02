@@ -183,6 +183,7 @@
    "proficiencyBonus": 5,
    "features": [
     "Indomitable Will (2)",
+    "Veteran",
     "Techniques"
    ],
    "columns": {
@@ -361,6 +362,14 @@
     11
    ],
    "text": "You can use Grit twice, then regain both uses when you finish a short or long rest. Grit now restores **2d10 + your warrior level** hit points."
+  },
+  {
+   "id": "veteran",
+   "name": "Veteran",
+   "levels": [
+    13
+   ],
+   "text": "Years of fighting have hardened you. Your hit point maximum increases by your warrior level. Once on each of your turns, when you hit a creature with a weapon attack, the hit deals extra damage equal to your proficiency bonus."
   },
   {
    "id": "unbreakable",

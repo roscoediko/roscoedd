@@ -132,6 +132,8 @@ export function setImbue(orig: Character, data: GameData, id: string): R {
 /** Extra damage on your weapon hits from Seals, Holy Strikes and imbues: "+ 1d4 holy". */
 export function weaponExtras(c: Character, data: GameData, melee: boolean): string[] {
   const out: string[] = [];
+  // Warrior 13th level, Veteran: +PB on the first weapon hit each turn.
+  if (c.classId === "warrior" && c.level >= 13) out.push(`${data.rules.proficiencyBonus[String(c.level)]} veteran`);
   const seal = findBoon(c, data, "seal", c.state.seal);
   if (seal?.id === "righteousness") out.push(`${boonDice(seal, c.level)} holy`);
   if (melee && c.classId === "paladin" && c.level >= 9) out.push(`${c.level >= 20 ? 3 : c.level >= 14 ? 2 : 1}d8 holy`);
