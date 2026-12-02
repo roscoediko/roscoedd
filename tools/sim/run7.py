@@ -120,7 +120,7 @@ def fight_buffs(pcs):
     Might for weapon users; from 9th, Salvation for the back line. Greater Blessings (18th): 4 Mana per blessing, everyone."""
     for pal in pcs:
         if isinstance(pal, C.Paladin) and pal.level >= 2 and not pal.dead:
-            die = C.RANK_DIE[pal.r] + (2 if pal.tal("imp_might") else 0)
+            die = (6 if pal.r >= 3 else 4) + (2 if pal.tal("imp_might") else 0)   # Might: d4, d6 at Rank III; Improved +1 size
             shout = any(isinstance(w, C.Warrior) for w in pcs)
             alive = [p for p in pcs if not p.dead]
             back = [p for p in alive if not p.melee and p.role != "tank"] if pal.level >= 9 else []

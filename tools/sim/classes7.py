@@ -77,6 +77,21 @@ TALENTS = {
 }
 
 
+def armor_quality(level):
+    """Chest quality AC: Rare +1 from 9th, Epic +2 from 16th (Chapter 6)."""
+    return 0 if level < 9 else (1 if level < 16 else 2)
+
+
+def heavy_armor(level):
+    """Mundane heavy armor by level: chain mail 16, banded mail 17 (5th), plate 18 (9th)."""
+    return 16 if level < 5 else (17 if level < 9 else 18)
+
+
+def leather(level):
+    """Leather 11, reinforced leather 12 from 5th."""
+    return 11 if level < 5 else 12
+
+
 class Az(PC):
     """Shared Azeroth helpers: talents, Mana, primary score by level."""
     tree = ""
@@ -131,6 +146,7 @@ class Az(PC):
         if self.uses_mana:
             self.mana = self.max_mana                      # drink of their tier
         self.sr_used = set()
+        self.sr_counts = {}
 
     def ready(self, key):
         return key not in getattr(self, "sr_used", set())
@@ -139,6 +155,14 @@ class Az(PC):
         if not hasattr(self, "sr_used"):
             self.sr_used = set()
         self.sr_used.add(key)
+
+    def sr_count(self, key):
+        return getattr(self, "sr_counts", {}).get(key, 0)
+
+    def use_count(self, key):
+        if not hasattr(self, "sr_counts"):
+            self.sr_counts = {}
+        self.sr_counts[key] = self.sr_counts.get(key, 0) + 1
 
     def lr_ready(self, key):
         return key not in getattr(self, "lr_used", set())
@@ -229,7 +253,7 @@ class Warrior(Az):
         self.tree = spec
         self.init_common(("str", "sta"))
         self.role = "tank" if spec == "prot" else "dps"
-        self.ac = 18 if spec == "prot" else 16
+        self.ac = heavy_armor(level) + (2 if spec == "prot" else 0) + armor_quality(level)
         self.max_hp += level * self.tal("toughness")
         self.hp = self.max_hp
         self.init_bonus += self.pb if self.tal("anticipation") else 0
@@ -240,7 +264,7 @@ class Warrior(Az):
             self.max_rage = 10
         self.atk = self.m("str") + self.pb + self.gear
         self.stance = "defensive" if (spec == "prot" and level >= 4) else "battle"
-        self.n_attacks = 3 if level >= 11 else (2 if level >= 5 else 1)
+        self.n_attacks = 2 if level >= 5 else 1
         self.reset_fight()
 
     def reset_fight(self):
@@ -477,9 +501,10 @@ class Warrior(Az):
             self.swing(battle, tgt)
 
     def bonus_action(self, battle):
-        if self.hp < self.max_hp * 0.4 and self.ready("grit"):
-            self.use("grit")                                           # Grit: once per short rest
-            battle.heal(self, self, battle.dice.d(10) + self.level)
+        grit_uses = 2 if self.level >= 11 else 1                     # Improved Grit (11th): two uses, 2d10
+        if self.hp < self.max_hp * 0.4 and self.sr_count("grit") < grit_uses:
+            self.use_count("grit")
+            battle.heal(self, self, battle.dice.d(10, 2 if self.level >= 11 else 1) + self.level)
             return
         if self.tal("last_stand") and self.hp < self.max_hp * 0.35 and self.lr_ready("last_stand"):
             self.lr_use("last_stand")                                  # Last Stand
@@ -542,7 +567,7 @@ class Rogue(Az):
     def __init__(self, level, gear=0):
         super().__init__("Rogue (combat)", level, {"str": 10, "agi": self.primary(level), "sta": 14, "int": 12, "spi": 13, "pre": 8}, gear)
         self.init_common(("agi", "int"))
-        self.ac = 11 + self.m("agi") + self.tal("lightning_reflexes")
+        self.ac = leather(level) + self.m("agi") + self.tal("lightning_reflexes") + armor_quality(level)
         self.atk = self.m("agi") + self.pb + self.gear + self.tal("precision")
         self.reset_fight()
 
@@ -743,7 +768,7 @@ class Mage(Az):
         if level >= 20:
             self.max_mana += self.scores["int"]                   # Archmage
         self.mana = self.max_mana
-        self.ac = (14 if level >= 10 else 13) + self.m("agi")    # Ice Armor from 10th
+        self.ac = (14 if level >= 10 else 13) + self.m("agi") + armor_quality(level)    # Ice Armor from 10th
         self.spell_atk = self.m("int") + self.pb
         self.dc = 8 + self.m("int") + self.pb
         self.reset_fight()
@@ -925,7 +950,7 @@ class Priest(Az):
         if level >= 20:
             self.max_mana += self.scores["spi"]                     # High Priest
             self.mana = self.max_mana
-        self.ac = (13 if level < 9 else (14 if level < 15 else 15)) + self.m("agi")   # Inner Fire
+        self.ac = (13 if level < 9 else (14 if level < 15 else 15)) + self.m("agi") + armor_quality(level)   # Inner Fire
         self.spell_atk = self.m("spi") + self.pb + self.tal("divine_fury")
         self.dc = 8 + self.m("spi") + self.pb
         self.hs = 2 * self.tal("holy_spec") // 2 if self.tal("holy_spec") else 0
@@ -1093,7 +1118,7 @@ class Hunter(Az):
     def __init__(self, level, gear=0):
         super().__init__("Hunter (beast mastery)", level, {"str": 12, "agi": self.primary(level), "sta": 15, "int": 10, "spi": 13, "pre": 8}, gear)
         self.init_common(("agi", "spi"), mana_base=5 + level, mana_ability="spi")
-        self.ac = 11 + self.m("agi")
+        self.ac = leather(level) + self.m("agi") + armor_quality(level)
         self.atk = self.m("agi") + self.pb + self.gear + 1               # Archery
         self.ammo = 1 if level >= 5 else 0
         self.hawk = (1 if level < 9 else (2 if level < 15 else 3)) if level >= 4 else 0
@@ -1217,7 +1242,7 @@ class Warlock(Az):
         if self.tal("demonic_embrace"):
             self.max_hp += level
             self.hp = self.max_hp
-        self.ac = (14 if level >= 7 else 12) + self.m("agi")
+        self.ac = (14 if level >= 7 else 12) + self.m("agi") + armor_quality(level)
         self.spell_atk = self.m("int") + self.pb
         self.dc = 8 + self.m("int") + self.pb + self.tal("suppression")
         self.solo = solo
@@ -1394,6 +1419,7 @@ class Warlock(Az):
 # =========================================================================== Paladin
 
 class Paladin(Az):
+    FLASH_ACTION = True                                               # Flash of Light takes an action
     hit_die = 10
     role = "dps"
     tree = "paladin"
@@ -1404,7 +1430,7 @@ class Paladin(Az):
         if level >= 20:
             self.max_mana += self.scores["spi"]                     # Avatar of the Light
             self.mana = self.max_mana
-        self.ac = 16
+        self.ac = heavy_armor(level) + armor_quality(level)
         self.atk = self.m("str") + self.pb + self.gear
         self.dc = 8 + self.m("spi") + self.pb
         self.reset_fight()
@@ -1460,7 +1486,7 @@ class Paladin(Az):
             self.use("dp")
             self.spend(3)
             self.cond["resist_all"] = NEXT_TURN
-        elif self.level >= 7 and self.pct(worst) < 0.4 and self.mana >= 1 + r:
+        elif self.level >= 7 and self.pct(worst) < 0.4 and self.mana >= 1 + r and not self.FLASH_ACTION:
             self.spend(1 + r)                                         # Flash of Light
             battle.heal(self, worst, d.d(8, r) + self.m("spi"))
         elif not self.seal and self.mana >= max(0, 1 + r - ben):
@@ -1478,6 +1504,10 @@ class Paladin(Az):
             self.lr_use("loh")
             self.mana = 0
             battle.heal(self, worst, 5 * self.level)
+            return
+        if self.FLASH_ACTION and self.level >= 7 and self.pct(worst) < 0.4 and self.mana >= 1 + r:
+            self.spend(1 + r)                                         # Flash of Light (Action)
+            battle.heal(self, worst, d.d(8, r) + self.m("spi"))
             return
         if self.pct(worst) < 0.3 and self.mana >= 1 + 2 * r and not getattr(self, "pending_hl", None):
             self.spend(1 + 2 * r)
@@ -1518,7 +1548,8 @@ class Shaman(Az):
         if level >= 20:
             self.max_mana += self.scores["spi"]                     # Farseer
             self.mana = self.max_mana
-        self.ac = (13 if level >= 3 else 11) + mod(12) + 2
+        # Leather, chain shirt (3rd), brigandine (5th), heavy mail (9th); Agility max +2; shield +2
+        self.ac = (11 if level < 3 else (13 if level < 5 else (14 if level < 9 else 15))) + mod(12) + 2 + armor_quality(level)
         self.spell_atk = self.m("spi") + self.pb + self.tal("natures_guidance")
         self.dc = 8 + self.m("spi") + self.pb
         self.reset_fight()
@@ -1706,7 +1737,7 @@ class Druid(Az):
         self.form = "bear" if (tank and level >= 3) else ("cat" if not tank else None)
         self.role = "tank" if self.form == "bear" else "dps"
         self.melee = self.form is not None
-        self.base_ac = 11 + self.m("agi")
+        self.base_ac = leather(level) + self.m("agi")
         self.ac = self.base_ac
         self.spell_atk = self.m("spi") + self.pb
         self.atk = self.m("spi") + self.pb + self.gear              # natural weapons use Spirit
@@ -1751,13 +1782,15 @@ class Druid(Az):
                 p.cond["lotp"] = 99                                  # Leader of the Pack
         if self.form == "bear":
             dire = self.level >= 14
-            self.ac = (max(19, self.base_ac + 4) if dire else max(18, self.base_ac + 3)) + getattr(self, "_buff_ac", 0) + self.tal("thick_hide")
+            q = armor_quality(self.level)                            # magic armor bonuses still apply in forms
+            bear = 21 if dire else (20 if self.level >= 9 else (19 if self.level >= 5 else 18))   # Bear 18/19/20, Dire Bear 21
+            self.ac = max(bear, self.base_ac + (4 if dire else 3)) + q + getattr(self, "_buff_ac", 0) + self.tal("thick_hide")
             extra = (4 if dire else 3) * self.level + self.tal("heart_of_wild") * self.level
             self.max_hp += extra
             self.hp += extra
             self.rage = 4 if self.level >= 20 else 1
         else:
-            self.ac = max(16, self.base_ac) + getattr(self, "_buff_ac", 0) + self.tal("thick_hide")
+            self.ac = max(16 + armor_quality(self.level), self.base_ac) + getattr(self, "_buff_ac", 0) + self.tal("thick_hide")
             self.max_hp += 2 * self.level
             self.hp += 2 * self.level
             self.energy = 6 if self.level >= 20 else 0
