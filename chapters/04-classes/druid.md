@@ -138,13 +138,14 @@ These follow the rogue's rules: **Builders** and **Openers** replace one attack 
 | Level | Techniques |
 |---|---|
 | 1st | Claw, Ferocious Bite, Prowl, Rip |
-| 6th | Rake, Shred, Tiger's Fury |
+| 4th | Tiger's Fury |
+| 6th | Rake, Shred |
 | 7th | Dash |
 | 8th | Cower |
 | 9th | Ravage |
 | 10th | Pounce |
 
-**Claw** *(Builder · 4 Energy).* As the rogue's Sinister Strike: +**1d6** damage *(II 2d6, III 3d6)*, and you gain 1 Combo Point.
+**Claw** *(Builder · 4 Energy).* As the rogue's Sinister Strike: +**1d6** damage (from 1st level) *(II 2d6, III 3d6)*, and you gain 1 Combo Point.
 
 **Cower** *(Bonus Action · 2 Energy).* As the rogue's Feint.
 
@@ -164,7 +165,7 @@ These follow the rogue's rules: **Builders** and **Openers** replace one attack 
 
 **Shred** *(Builder · 6 Energy).* As the rogue's Backstab, with the same requirement (advantage, or an ally next to the target): +**2d6** damage *(II 4d6, III 6d6)*, and 1 Combo Point.
 
-**Tiger's Fury** *(Bonus Action · 3 Energy).* Until the end of your next turn, your claw hits deal +2 damage.
+**Tiger's Fury** *(Bonus Action · 3 Energy).* Until the end of your next turn, your claw hits deal an extra **1d4** damage *(1d6 at 9th level, 1d8 at 15th)*.
 
 ---
 

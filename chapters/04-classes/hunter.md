@@ -155,7 +155,7 @@ Format: **Name** *(Type · Mana cost)*.
 
 **Distracting Shot** *(Shot · 2 Mana).* Make a ranged weapon attack. On a hit, the target is Taunted by you until the end of your next turn (no save). Use it to pull a monster off the healer and onto your pet.
 
-**Multi-Shot** *(Shot · 3 / 4 / 5 Mana · Cooldown).* Make a ranged weapon attack against each of up to three creatures within 10 feet of a point you can see.
+**Multi-Shot** *(Shot · 3 / 4 / 5 Mana · Cooldown).* Make a ranged weapon attack against each of up to two creatures within 10 feet of a point you can see.
 
 **Rapid Fire** *(Bonus Action · 4 Mana).* Until the end of your next turn, you can make one additional ranged weapon attack whenever you take the Attack action. Once you use Rapid Fire, you can't use it again until you finish a short or long rest.
 
