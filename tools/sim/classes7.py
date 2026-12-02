@@ -429,7 +429,7 @@ class Rogue(Az):
             if not builder and self.energy >= ss_cost:
                 builder = True
                 self.energy -= ss_cost
-                self.hit(battle, tgt, 6, extra=1, builder=True, extra_die=4 if self.level < 9 else 6)
+                self.hit(battle, tgt, 6, extra=1 if self.level >= 2 else 0, builder=True, extra_die=4 if self.level < 9 else 6)
             else:
                 self.hit(battle, tgt, 6)
         tgt = self.focus_target(battle)
@@ -613,6 +613,11 @@ class Priest(Az):
         if self.level >= 4 and self.ready("desperate") and self.hp < self.max_hp * 0.35:
             self.use("desperate")
             battle.heal(self, self, d.d(8, 1 + 2 * r) + self.m("spi"))
+        elif (self.level >= 3 and self.ready("fade") and self.mana >= 1 and pct(self) < 0.5
+              and any(getattr(f, "_last_target", None) is self for f in battle.enemies_of(self))):
+            self.use("fade")                                         # Fade: attacks against you have disadvantage
+            self.spend(1)
+            self.cond["evasion"] = NEXT_TURN
         elif self.level >= 7 and (worst.down or pct(worst) < 0.35) and self.mana >= 7:
             self.spend(7)                                            # Flash Heal (Rank II)
             battle.heal(self, worst, d.d(8, 3) + self.heal_bonus())
@@ -770,7 +775,7 @@ class Hunter(Az):
             if i == 0 and self.level >= 6 and self.multi_cd == 0 and len(foes) >= 2 and self.mana >= 2 + r:
                 self.spend(2 + r)
                 self.multi_cd = 2
-                for f in foes[:3]:
+                for f in foes[:2]:
                     self.shoot(battle, f)
             elif i == 0 and self.level >= 2 and self.arcane_cd == 0 and self.mana >= 1 + r:
                 self.spend(1 + r)
@@ -1213,7 +1218,7 @@ class Druid(Az):
         n = 2 if crit else 1
         dmg = battle.dice.d(die, n) + self.m("spi") + self.gear + buff_bonus(self, battle) + battle.dice.d(extra_die, extra_dice * n)
         if "tf" in self.cond:
-            dmg += 2                                                  # Tiger's Fury
+            dmg += battle.dice.d(4)                                   # Tiger's Fury
         battle.deal(self, tgt, dmg)
         return True, crit
 
@@ -1302,7 +1307,7 @@ class Druid(Az):
         if tgt is not None:                                          # extra claw (Nick-like), no modifier
             hit, crit, _ = battle.attack_roll(self, tgt, self.atk, 0, True, 19 if self.tal("sharpened_claws") else 20)
             if hit:
-                battle.deal(self, tgt, d.d(8, 2 if crit else 1) + (2 if "tf" in self.cond else 0))
+                battle.deal(self, tgt, d.d(8, 2 if crit else 1) + (d.d(4) if "tf" in self.cond else 0))
         t = self.cp_target
         if t is not None and t.alive and self.energy >= 3 and (self.cp >= 3 or t.hp <= self.cp * 3.5 + 6) and self.cp:
             cp, self.cp = self.cp, 0
@@ -1310,6 +1315,6 @@ class Druid(Az):
             hit, crit, _ = battle.attack_roll(self, t, self.atk, 0, True)
             if hit:
                 battle.deal(self, t, d.d(6, (1 + cp) * (2 if crit else 1)) + self.m("spi") + self.gear)
-        elif self.level >= 6 and self.energy >= 3 and "tf" not in self.cond:
+        elif self.level >= 4 and self.energy >= 3 and "tf" not in self.cond:
             self.energy -= 3
             self.cond["tf"] = NEXT_TURN
