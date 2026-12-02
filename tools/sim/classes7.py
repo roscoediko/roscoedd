@@ -871,7 +871,7 @@ class Mage(Az):
         # Bonus action
         if self.maybe_potion(battle):
             pass
-        elif self.level >= 5 and on_me and self.blink_cd == 0 and self.mana >= 2 and self.hp < self.max_hp * 0.7:
+        elif self.level >= 5 and on_me and self.blink_cd == 0 and self.mana >= 2 and self.hp < self.max_hp * 0.5:
             self.spend(2)                                          # Blink: out of melee reach until your next turn
             self.blink_cd = 2
             self.cond["far"] = NEXT_TURN
@@ -1237,6 +1237,11 @@ class Hunter(Az):
                 hit, _, _ = battle.attack_roll(self, tgt, self.atk, 0, False)
                 if hit:
                     tgt.dots.append({"name": "sting", "rounds": 4, "src": self, "dmg": lambda: d.d(6, r)})
+        pet = next((p for p in battle.pcs if getattr(p, "owner", None) is self and p.alive), None)
+        if self.level >= 4 and pet is not None and pet.hp < pet.max_hp * 0.35 and self.mana >= 1 + r:
+            self.spend(1 + r)                                       # Mend Pet (one round of the channel)
+            battle.heal(self, pet, d.d(4, 2 * r))
+            return
         act = self.active_foes(battle)
         if self.level >= 14 and len(act) >= 4 and self.mana >= (5 if r < 3 else 7):
             self.spend(5 if r < 3 else 7)                           # Volley
@@ -1348,7 +1353,8 @@ class Warlock(Az):
     def corruption(self, battle, tgt):
         self.spend(1 + self.r)
         r = self.r
-        tgt.dots.append({"name": "corruption", "rounds": 4, "src": self, "dmg": lambda: battle.dice.d(6, r)})
+        k = (1, 3, 4)[r - 1]                                         # Corruption 1d6 / 3d6 / 4d6
+        tgt.dots.append({"name": "corruption", "rounds": 4, "src": self, "dmg": lambda: battle.dice.d(6, k)})
 
     def take_turn(self, battle):
         d, r = battle.dice, self.r
@@ -1678,7 +1684,7 @@ class Shaman(Az):
                         set_buff(p, "strength_earth", RANK_DIE[self.r], 99)
                 else:
                     for p in pats:
-                        p.flat_reduction = self.r
+                        p.flat_reduction = (1, 1, 2)[self.r - 1]            # Stoneskin 1 / 1 / 2
             elif w == "fire":
                 self.searing = True
             elif w == "water":

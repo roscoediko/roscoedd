@@ -137,7 +137,7 @@ Your maximum Mana increases by your Intellect score. Your demon gains extra hit 
 ### Affliction: Curses, Drains and Fear
 
 **Corruption** · *Shadow · Action · 60 ft · Mana 2 / 3 / 4*
-A creature you can see takes **1d6** Shadow damage at the start of each of its turns for 4 rounds. There's no save or attack roll. *Rank II: 2d6. Rank III: 3d6.*
+A creature you can see takes **1d6** Shadow damage at the start of each of its turns for 4 rounds. There's no save or attack roll. *Rank II: 3d6. Rank III: 4d6.*
 
 **Curse of Agony** · *Shadow · Bonus Action · 60 ft · Mana 2 / 3 / 4 · Curse*
 A creature you can see takes **1d4** Shadow damage at the start of each of its turns for 5 rounds. There's no save. *Rank II: 2d4. Rank III: 3d4.*

@@ -118,7 +118,7 @@ Your maximum Mana increases by your Spirit score. Your totems reach 60 feet and 
 
 | Totem | Element | Level | Mana | Effect |
 |---|---|---|---|---|
-| **Stoneskin** | Earth | 1st | 1 / 2 / 3 | Damage affected creatures take from melee attacks is reduced by 1 *(II 2, III 3)*. |
+| **Stoneskin** | Earth | 1st | 1 / 2 / 3 | Damage affected creatures take from melee attacks is reduced by 1 *(III 2)*. |
 | **Earthbind** | Earth | 2nd | 2 | Hostile creatures within 20 ft of the totem have their speed halved. |
 | **Stoneclaw** | Earth | 3rd | 2 | The totem has 5 × your level hit points. At the start of each of your turns, each hostile creature within 10 ft of it must succeed on a Spirit save or be Taunted by the totem until the start of your next turn. |
 | **Strength of Earth** | Earth | 4th | 2 / 3 / 4 | Once per turn, add **1d4** to one weapon damage roll *(II 1d6, III 1d8)*. |
