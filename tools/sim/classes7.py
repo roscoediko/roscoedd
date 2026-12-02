@@ -889,7 +889,7 @@ class Mage(Az):
             tgt = self.focus_target(battle)
             self.spend(1 + r)
             self.fb_cd = 0 if self.level >= 11 else 2                # Spellweaver (11th): no Cooldown
-            self.fire_hit(battle, tgt, (1, 3, 6)[r - 1], 8, crit_range=20 - self.tal("incineration"), cost=1 + r)
+            self.fire_hit(battle, tgt, (1, 3, 5)[r - 1], 8, crit_range=20 - self.tal("incineration"), cost=1 + r)
         foes = battle.enemies_of(self)
         if not foes:
             return
@@ -956,7 +956,7 @@ class Mage(Az):
         cost = 2 * r - (1 if self.tal("imp_fireball") >= 2 else 0)
         if self.mana >= cost:
             self.spend(cost)
-            if (self.fire_hit(battle, tgt, 2, 10, cost=cost) if r == 1 else self.fire_hit(battle, tgt, (8, 18)[r - 2], 8, cost=cost)) and tgt.alive:
+            if (self.fire_hit(battle, tgt, 2, 10, cost=cost) if r == 1 else self.fire_hit(battle, tgt, (9, 15)[r - 2], 8, cost=cost)) and tgt.alive:
                 burn_n = r * (2 if self.tal("imp_fireball") else 1)
                 tgt.dots = [x for x in tgt.dots if x["name"] != "fireball"]
                 tgt.dots.append({"name": "fireball", "rounds": 1, "src": self, "dmg": lambda: d.d(4, burn_n)})
@@ -1340,7 +1340,7 @@ class Warlock(Az):
 
     def bolt(self, battle, tgt, free_rank1=False):
         d, r = battle.dice, self.r
-        n = 2 if free_rank1 else (2, 5, 12)[r - 1]                     # Shadow Bolt 2d6 / 5d6 / 12d6
+        n = 2 if free_rank1 else (2, 6, 10)[r - 1]                     # Shadow Bolt 2d6 / 6d6 / 10d6
         hit, crit, _ = battle.attack_roll(self, tgt, self.spell_atk, 0, False)
         if hit:
             battle.deal(self, tgt, d.d(6, n * (2 if crit else 1)) + self.gear + self.m("int") + self.tal("shadow_mastery"))
@@ -1575,7 +1575,7 @@ class Paladin(Az):
                 if crit and self.tal("vengeance"):
                     self.veng = battle.round
                 if self.level >= 11 and not getattr(self, "NO_STRIKES", False):
-                    dmg += d.d(8, (2 if self.level >= 17 else 1) * (2 if crit else 1))   # Holy Strikes (2d8 at 17th)
+                    dmg += d.d(8, (2 if self.level >= 14 else 1) * (2 if crit else 1))   # Holy Strikes (2d8 at 14th)
                 if self.seal and getattr(self, "_seal_turn", None) != battle.round:
                     self._seal_turn = battle.round                     # Seal of Righteousness: once per turn
                     dmg += d.d(2 + 2 * r)
@@ -1645,7 +1645,7 @@ class Shaman(Az):
         if self.stream:
             for p in self.patients(battle):
                 if not p.down:
-                    battle.heal(self, p, self.r + self.tal("restorative_totems"))   # Healing Stream 1 / 2 / 3
+                    battle.heal(self, p, (1, 2, 4)[self.r - 1] + self.tal("restorative_totems"))   # Healing Stream 1 / 2 / 4
 
     def on_enemy_cast(self, battle, caster):
         if self.level >= 2 and not self.reaction_used and self.shock_cd == 0 and self.mana >= 1 + self.r and self.alive:
@@ -1836,7 +1836,8 @@ class Druid(Az):
             self.spend(2)                                            # Archdruid: shifting is free
         if self.tal("leader_of_pack"):
             for p in battle.allies_of(self):
-                p.cond["lotp"] = 99                                  # Leader of the Pack
+                if p is self or getattr(p, "melee", False):
+                    p.cond["lotp"] = 99                              # Leader of the Pack: you and melee allies within 10 ft
         if self.form == "bear":
             dire = self.level >= 14
             q = armor_quality(self.level)                            # magic armor bonuses still apply in forms

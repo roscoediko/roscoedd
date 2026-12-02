@@ -127,7 +127,7 @@ Your maximum Mana increases by your Spirit score. Your totems reach 60 feet and 
 | **Fire Nova** | Fire | 4th | 3 / 5 / 7 | At the start of your next turn, the totem explodes. Each hostile creature within 10 ft makes an Agility save, taking **2d8** Fire damage on a failure or half on a success *(II 4d8, III 6d8)*. The totem is then destroyed. Cooldown. |
 | **Frost Resistance** | Fire | 8th | 2 | Minor resistance to Frost damage. |
 | **Magma** | Fire | 9th | 4 / 6 | At the start of each of your turns, each hostile creature within 10 ft takes **2d4** Fire damage *(III 3d4)*. |
-| **Healing Stream** | Water | 7th | 2 / 3 / 4 | At the start of each of your turns, affected creatures regain **1** hit point *(II 2, III 3)*. |
+| **Healing Stream** | Water | 7th | 2 / 3 / 4 | At the start of each of your turns, affected creatures regain **1** hit point *(II 2, III 4)*. |
 | **Poison Cleansing** | Water | 8th | 2 | At the start of each of your turns, one poison on one affected creature ends. |
 | **Mana Spring** | Water | 9th | 3 / 4 | At the start of each of your turns, affected creatures regain **2** Mana *(III 3)*. |
 | **Fire Resistance** | Water | 10th | 2 | Minor resistance to Fire damage. |

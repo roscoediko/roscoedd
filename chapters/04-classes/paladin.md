@@ -90,7 +90,7 @@ When you take the Attack action on your turn, you can attack twice instead of on
 
 ### 11th Level: Holy Strikes
 
-Your weapon is charged with the Light. Your melee weapon hits deal an extra **1d8** Holy damage (**2d8** at 17th level).
+Your weapon is charged with the Light. Your melee weapon hits deal an extra **1d8** Holy damage (**2d8** at 14th level).
 
 ### 11th Level: Efficient Casting
 

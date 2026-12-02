@@ -184,13 +184,13 @@ You teleport to one of your faction's capital cities (Alliance: Stormwind, Ironf
 ### Fire
 
 **Fire Blast** · *Fire · Bonus Action · 30 ft · Mana 2 / 3 / 4 · Cooldown*
-Make a ranged spell attack. On a hit, the target takes **1d8** Fire damage. *Rank II: 3d8. Rank III: 4d8.*
+Make a ranged spell attack. On a hit, the target takes **1d8** Fire damage. *Rank II: 3d8. Rank III: 5d8.*
 
 **Fire Ward / Frost Ward** · *Fire or Frost · Reaction (when you take damage of that school) · Self · Mana 2 / 3 / 4*
 Reduce the triggering damage by **2d6**. *Rank II: 4d6. Rank III: 6d6.*
 
 **Fireball** · *Fire · Action · 120 ft · Mana 2 / 4 / 6*
-Make a ranged spell attack. On a hit, the target takes **2d10** Fire damage and burns, taking another **1d4** Fire damage at the start of its next turn. *Rank II: 8d8 + 2d4. Rank III: 14d8 + 3d4.*
+Make a ranged spell attack. On a hit, the target takes **2d10** Fire damage and burns, taking another **1d4** Fire damage at the start of its next turn. *Rank II: 9d8 + 2d4. Rank III: 15d8 + 3d4.*
 *Classic note: Fireball is a single-target bolt. For area fire, use Flamestrike.*
 
 **Flamestrike** · *Fire · Action · 60 ft (10-ft-radius column) · Mana 5 / 7 / 9*

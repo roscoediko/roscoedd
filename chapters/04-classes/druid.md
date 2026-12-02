@@ -315,7 +315,7 @@ For 10 minutes, any creature that hits the target with a melee attack takes **1d
 - **Heart of the Wild (2 ranks).** In Bear Form, your hit point maximum increases by an extra 1 per druid level per rank. In Cat Form, your claw hits deal +1 damage per rank.
 
 **Tier 5 (12 points)**
-- **Leader of the Pack (1 rank).** While you are in Bear or Cat Form, you and each ally within 30 feet of you get +1 to your critical range with weapon attacks (the 18–20 limit still applies).
+- **Leader of the Pack (1 rank).** While you are in Bear or Cat Form, you and each ally within 10 feet of you get +1 to your critical range with melee weapon attacks (the 18–20 limit still applies).
 
 ### Restoration
 
