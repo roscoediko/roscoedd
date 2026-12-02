@@ -110,11 +110,11 @@ Your maximum Mana increases by your Intellect score. Your Spirit Regeneration re
 |---|---|
 | 1st | Arcane Intellect, Fireball, Frost Armor |
 | 2nd | Conjure Food, Conjure Water, Fire Blast, Frostbolt |
-| 3rd | Arcane Missiles, Polymorph |
+| 3rd | Arcane Missiles, Evocation, Polymorph |
 | 4th | Amplify Magic, Dampen Magic, Frost Nova, Slow Fall |
 | 5th | Arcane Explosion, Blink |
 | 6th | Detect Magic, Flamestrike, Remove Lesser Curse |
-| 7th | Blizzard, Evocation, Fire Ward, Mana Shield, Teleport |
+| 7th | Blizzard, Fire Ward, Mana Shield, Teleport |
 | 8th | Counterspell, Frost Ward, Scorch |
 | 9th | Cone of Cold |
 | 10th | Conjure Mana Gem, Ice Armor |
@@ -157,7 +157,7 @@ The caster must succeed on an Intellect saving throw, or the spell is **interrup
 For 10 minutes, you sense magic within 30 feet of you. You can see a faint aura around any magical creature or object you can see and learn its school.
 
 **Evocation** · *Arcane · Action · Self · Mana 0 (one rank)*
-You draw in raw magic. You regain half your maximum Mana. You can't take reactions until the start of your next turn. Once you cast Evocation, you can't do so again until you finish a long rest.
+You draw in raw magic. You regain half your maximum Mana. You can't take reactions until the start of your next turn. Once you cast Evocation, you can't do so again until you finish a short or long rest. From 11th level, you can cast it twice between rests.
 
 **Mana Shield** · *Arcane · Bonus Action · Self · Mana 1 / 2 / 3*
 For 1 minute, when you take damage, you can spend Mana instead: each Mana you spend prevents 2 damage. The shield ends after it has prevented **10** damage. *Rank II: 20. Rank III: 30.*
@@ -322,7 +322,7 @@ For 8 hours, while you wear no armor, your base AC is 13 + your Agility modifier
 
 ## Playing a Mage: Quick Tips
 
-- **Budget your Mana.** Your pool lasts about five or six full-power spells. Downrank on weak targets, and fire your wand when you need to recover Mana.
+- **Budget your Mana.** Your pool lasts about five or six full-power spells. Downrank on weak targets, and when you run dry, Evocation (once per fight) refills half your pool.
 - **Polymorph first.** Turning the most dangerous enemy into a sheep is often the strongest thing you can do.
 - **Frost Nova, then step back.** Freeze what's next to you, move away, and keep casting. From 5th level, Blink gets you out of reach when Frost Nova isn't ready.
 - **You make the water.** Every caster in the party refills Mana by drinking, so conjure plenty before the dungeon.

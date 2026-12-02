@@ -200,7 +200,7 @@ These tables are **generated from the class chapters** by `tools/build_index.py`
 | 4 | Overpower | Rider · 1 Rage · Battle | After you miss a creature with a weapon attack, your next attack against that creature before the end of your next turn has advantage. |
 | 4 | Shield Bash | Reaction · 2 Rage · Battle, Defensive; requires a shield | When a creature within 5 feet of you casts a spell, bash it with your shield. |
 | 5 | Demoralizing Shout | Bonus Action · 1 Rage · Any | Each creature of your choice within 15 feet of you that can hear you must make a Spirit saving throw. |
-| 5 | Revenge | Reaction · 2 Rage · Defensive | When a creature misses you with a melee attack, make one melee weapon attack against it. |
+| 5 | Revenge | Reaction · 2 Rage · Defensive | When a creature misses you with a melee attack, you strike back: it takes 4 + your Strength modifier damage of your weapon's type. |
 | 6 | Disarm | Strike · 1 Rage · Defensive | Make a weapon attack. On a hit, the target must succeed on a Strength saving throw or drop one weapon or object it is holding (your choice). |
 | 6 | Mocking Blow | Strike · 2 Rage · Battle | Make a melee weapon attack. On a hit, it deals an extra 1d6 damage, and the target is Taunted by you until the end of your next turn (no save). |
 | 6 | Shield Block | Reaction · 1 Rage · Defensive; requires a shield | When you are hit by a melee attack, add your proficiency bonus to your AC against that attack, which may cause it to miss. |
@@ -413,6 +413,7 @@ These tables are **generated from the class chapters** by `tools/build_index.py`
 | 2 | Fire Blast | Fire · Bonus Action · 30 ft · Mana 2 / 3 / 4 · Cooldown | Make a ranged spell attack. On a hit, the target takes 1d8 Fire damage. |
 | 2 | Frostbolt | Frost · Action · 120 ft · Mana 3 / 5 / 7 | Make a ranged spell attack. On a hit, the target takes 2d6 Frost damage, and its speed is reduced by 10 feet until the end of its next turn. |
 | 3 | Arcane Missiles | Arcane · Action · 120 ft · Mana 4 / 6 / 8 | You fire 3 glowing missiles. Each one hits a creature of your choice that you can see within range, dealing 1d4 + 1 Arcane damage. |
+| 3 | Evocation | Arcane · Action · Self · Mana 0 (one rank) | You draw in raw magic. You regain half your maximum Mana. You can't take reactions until the start of your next turn. |
 | 3 | Polymorph | Arcane · Action · 60 ft · Mana 4 (one rank) | A Humanoid or Beast you can see must succeed on a Spirit saving throw or be turned into a harmless sheep for 1 minute. |
 | 4 | Amplify Magic / Dampen Magic | Arcane · Action · Touch · Mana 2 (one rank) | For 1 hour, healing spells cast on the target restore an extra 1d4 hit points (Amplify), or damaging spells against the target deal 1d4 less damage,… |
 | 4 | Frost Nova | Frost · Action · Self (10-ft radius) · Mana 3 / 4 / 5 · Cooldown | Each creature of your choice within 10 feet of you takes 1d6 Frost damage and must succeed on an Agility saving throw, or its speed becomes 0 until… |
@@ -423,7 +424,6 @@ These tables are **generated from the class chapters** by `tools/build_index.py`
 | 6 | Flamestrike | Fire · Action · 60 ft (10-ft-radius column) · Mana 5 / 7 / 9 | Each creature in the area must make an Agility saving throw. On a failure, it takes 3d6 Fire damage, or half as much on a success. |
 | 6 | Remove Lesser Curse | Arcane · Action · Touch · Mana 2 (one rank) | You end one curse on the target. |
 | 7 | Blizzard | Frost · Action · 120 ft (20-ft-radius area) · Mana 4 / 6 / 8 per round · Channeled, up to 1 minute | Ice falls in the area. When you cast Blizzard, and each time you continue it on a later turn, every creature in the area takes 2d4 Frost damage,… |
-| 7 | Evocation | Arcane · Action · Self · Mana 0 (one rank) | You draw in raw magic. You regain half your maximum Mana. You can't take reactions until the start of your next turn. |
 | 7 | Fire Ward / Frost Ward | Fire or Frost · Reaction (when you take damage of that school) · Self · Mana 2 / 3 / 4 | Reduce the triggering damage by 2d6. Rank II: 4d6. Rank III: 6d6. |
 | 7 | Mana Shield | Arcane · Bonus Action · Self · Mana 1 / 2 / 3 | For 1 minute, when you take damage, you can spend Mana instead: each Mana you spend prevents 2 damage. |
 | 7 | Teleport | Arcane · 1 minute · Self · Mana 10 (one rank; uses 1 Rune of Teleportation, 10 silver) | You teleport to one of your faction's capital cities (Alliance: Stormwind, Ironforge, Darnassus; Horde: Orgrimmar, Undercity, Thunder Bluff). |

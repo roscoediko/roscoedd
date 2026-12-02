@@ -339,9 +339,8 @@ class Warrior(Az):
             self.gain(1)
         if self.level >= 5 and self.stance == "defensive" and melee and not self.reaction_used and self.rage >= 2:
             self.reaction_used = True
-            self.rage -= 2                                    # Revenge: 2 Rage
-            n = self.tr + self.tal("imp_revenge")
-            self.swing(battle, attacker, extra=lambda: battle.dice.d(6, n), rider=False)
+            self.rage -= 2                                    # Revenge: 2 Rage, fixed damage, no attack roll
+            battle.deal(self, attacker, (4, 6, 8)[self.tr - 1] + self.m("str") + 2 * self.tal("imp_revenge"))
 
     def on_enemy_cast(self, battle, caster):
         if self.spec == "prot" and self.level >= 4 and not self.reaction_used and self.rage >= 2 and self.alive:
@@ -788,6 +787,8 @@ class Rogue(Az):
 # =========================================================================== Mage
 
 class Mage(Az):
+    EVO_LEVEL = 3                                                     # Evocation: 3rd level
+    EVO_USES = staticmethod(lambda m: 2 if m.level >= 11 else 1)      # once per short rest (twice from 11th)
     hit_die = 6
     role = "dps"
     melee = False
@@ -894,8 +895,9 @@ class Mage(Az):
         if not foes:
             return
         # Evocation (7th): once per long rest when nearly out of Mana in a fight.
-        if self.level >= 7 and self.mana < self.max_mana * 0.25 and self.lr_ready("evocation") and len(foes) >= 1:
-            self.lr_use("evocation")
+        if (self.level >= self.EVO_LEVEL and self.mana < self.max_mana * 0.25 and len(foes) >= 1
+                and self.sr_count("evocation") < self.EVO_USES(self)):
+            self.use_count("evocation")                            # Evocation (sim knob: level and uses per short rest)
             self.mana = min(self.max_mana, self.mana + self.max_mana // 2)
             return
         # Polymorph

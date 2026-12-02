@@ -187,7 +187,7 @@ Format: **Name** *(Type · Rage cost · Stances)*. "Any" means every stance.
 
 **Retaliation** *(Desperate Measure · Bonus Action · 0 Rage · Battle).* Until the start of your next turn, whenever a creature within your reach hits you with a melee attack, you can make one melee weapon attack against it. This doesn't use your reaction.
 
-**Revenge** *(Reaction · 2 Rage · Defensive).* When a creature misses you with a melee attack, make one melee weapon attack against it. On a hit, the attack deals an extra **1d6** damage. *Rank II: 2d6. Rank III: 3d6.*
+**Revenge** *(Reaction · 2 Rage · Defensive).* When a creature misses you with a melee attack, you strike back: it takes **4 + your Strength modifier** damage of your weapon's type. No attack roll is needed. *Rank II: 6 + Strength modifier. Rank III: 8 + Strength modifier.*
 
 **Shield Bash** *(Reaction · 2 Rage · Battle, Defensive; requires a shield).* When a creature within 5 feet of you casts a spell, bash it with your shield. Make a melee weapon attack (1d4 + your Strength modifier bludgeoning damage). On a hit, the spell is **interrupted**.
 
@@ -288,7 +288,7 @@ You spend talent points one at a time (see **Talents** in Chapter 2). A tier ope
 **Tier 3 (6 points)**
 - **Last Stand (1 rank).** *Bonus Action, 0 Rage.* You gain temporary hit points equal to one-third of your hit point maximum for 1 minute. Once you use this talent, you can't use it again until you finish a long rest.
 - **Improved Shield Block (2 ranks).** Rank 1: Shield Block costs 0 Rage. Rank 2: Once you use Shield Block, its AC bonus also applies to the next melee attack made against you before the start of your next turn.
-- **Improved Revenge (2 ranks).** Revenge deals an extra 1d6 damage per rank. At rank 2, a creature hit by Revenge must also succeed on a Strength saving throw or be knocked Prone.
+- **Improved Revenge (2 ranks).** Revenge deals +2 damage per rank. At rank 2, a creature damaged by Revenge must also succeed on a Strength saving throw or be knocked Prone.
 - **Defiance (2 ranks).** Rank 1: The saving throw DC of your Taunts increases by 2. Rank 2: Taunt's range becomes 60 feet, and it can target two creatures.
 
 **Tier 4 (9 points)**
