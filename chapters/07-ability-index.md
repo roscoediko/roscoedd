@@ -200,7 +200,7 @@ These tables are **generated from the class chapters** by `tools/build_index.py`
 | 4 | Overpower | Rider · 1 Rage · Battle | After you miss a creature with a weapon attack, your next attack against that creature before the end of your next turn has advantage. |
 | 4 | Shield Bash | Reaction · 2 Rage · Battle, Defensive; requires a shield | When a creature within 5 feet of you casts a spell, bash it with your shield. |
 | 5 | Demoralizing Shout | Bonus Action · 1 Rage · Any | Each creature of your choice within 15 feet of you that can hear you must make a Spirit saving throw. |
-| 5 | Revenge | Reaction · 1 Rage · Defensive | When a creature misses you with a melee attack, make one melee weapon attack against it. |
+| 5 | Revenge | Reaction · 2 Rage · Defensive | When a creature misses you with a melee attack, make one melee weapon attack against it. |
 | 6 | Disarm | Strike · 1 Rage · Defensive | Make a weapon attack. On a hit, the target must succeed on a Strength saving throw or drop one weapon or object it is holding (your choice). |
 | 6 | Mocking Blow | Strike · 2 Rage · Battle | Make a melee weapon attack. On a hit, it deals an extra 1d6 damage, and the target is Taunted by you until the end of your next turn (no save). |
 | 6 | Shield Block | Reaction · 1 Rage · Defensive; requires a shield | When you are hit by a melee attack, add your proficiency bonus to your AC against that attack, which may cause it to miss. |
@@ -223,7 +223,7 @@ These tables are **generated from the class chapters** by `tools/build_index.py`
 | Lvl | Ability | Type · Cost | Summary |
 |---|---|---|---|
 | 1 | Eviscerate | Finisher · 3 Energy | Make a melee weapon attack against the creature your Combo Points are on. |
-| 1 | Sinister Strike | Builder · 4 Energy | Make a melee weapon attack. On a hit, it deals an extra 1d6 damage, and you gain 1 Combo Point. |
+| 1 | Sinister Strike | Builder · 4 Energy | Make a melee weapon attack. On a hit, you gain 1 Combo Point, and from 2nd level it deals an extra 1d4 damage. |
 | 2 | Backstab | Builder · 6 Energy; requires a dagger | You can use this only if you have advantage on the attack, or if an ally of yours is within 5 feet of the target and isn't Incapacitated. |
 | 2 | Gouge | Builder · 4 Energy | Make a melee weapon attack that deals no damage on a hit. Instead, the target must succeed on a Stamina saving throw or be Incapacitated until the… |
 | 2 | Pick Pocket | Action · 0 Energy; from Stealth | Make an Agility (Sleight of Hand) check against the target's passive Perception to steal a small item it carries but isn't holding. |
@@ -250,10 +250,10 @@ These tables are **generated from the class chapters** by `tools/build_index.py`
 | 1 | Raptor Strike | Strike · 1 / 2 / 3 Mana | Make a melee weapon attack. On a hit, it deals an extra 1d6 damage. Rank II: 2d6. |
 | 2 | Arcane Shot | Shot · 2 / 3 / 4 Mana · Cooldown | Make a ranged weapon attack. On a hit, it deals an extra 1d6 Arcane damage. |
 | 2 | Aspect of the Monkey | Aspect · Bonus Action · 1 Mana | +1 to AC against melee attacks. |
-| 2 | Hunter's Mark | Bonus Action · 1 Mana | You mark a creature you can see within 120 feet for 1 minute. It can't become hidden from you, and your ranged weapon hits against it deal an extra… |
+| 2 | Hunter's Mark | Bonus Action · 1 Mana | You mark a creature you can see within 120 feet for 1 minute. It can't become hidden from you, and once per turn, one of your ranged weapon hits… |
 | 2 | Serpent Sting | Sting · 2 / 3 / 4 Mana | The target takes 1d6 Nature damage at the start of each of its turns for 4 rounds. |
 | 3 | Concussive Shot | Shot · 2 Mana | Make a ranged weapon attack. On a hit, the target's speed is halved until the end of its next turn. |
-| 4 | Aspect of the Hawk | Aspect · Bonus Action · 1 Mana | +1 damage with ranged weapon hits (+2 at 5th level, +3 at 11th). |
+| 4 | Aspect of the Hawk | Aspect · Bonus Action · 1 Mana | +1 damage with ranged weapon hits (+2 at 9th level, +3 at 15th). |
 | 4 | Distracting Shot | Shot · 2 Mana | Make a ranged weapon attack. On a hit, the target is Taunted by you until the end of your next turn (no save). |
 | 4 | Wing Clip | Strike · 1 Mana | Make a melee weapon attack. On a hit, the target's speed is halved until the end of its next turn. |
 | 5 | Eagle Eye | Action · 2 Mana · Concentration, up to 1 minute | You see a point up to 1 mile away as if you were standing there. |
@@ -261,7 +261,7 @@ These tables are **generated from the class chapters** by `tools/build_index.py`
 | 5 | Scare Beast | Action · 2 Mana | A Beast within 60 feet must succeed on a Spirit saving throw or be Frightened of you for 1 minute. |
 | 6 | Immolation Trap | Trap · Action · 3 / 4 / 5 Mana | The creature takes 1d6 Fire damage at the start of each of its turns for 3 rounds (Rank II 2d6, III 3d6). |
 | 6 | Mongoose Bite | Reaction · 2 / 3 / 4 Mana | When a creature misses you with a melee attack, make one melee weapon attack against it. |
-| 6 | Multi-Shot | Shot · 3 / 4 / 5 Mana · Cooldown | Make a ranged weapon attack against each of up to three creatures within 10 feet of a point you can see. |
+| 6 | Multi-Shot | Shot · 3 / 4 / 5 Mana · Cooldown | Make a ranged weapon attack against each of up to two creatures within 10 feet of a point you can see. |
 | 7 | Aspect of the Cheetah | Aspect · Bonus Action · 1 Mana | Your speed increases by 20 feet. If you are hit by an attack, the Aspect ends and your speed is halved until the end of your next turn. |
 | 7 | Disengage | Bonus Action · 1 Mana | You take the Disengage action and leap up to 10 feet away from a creature within 5 feet of you. |
 | 7 | Freezing Trap | Trap · Action · 3 Mana | Agility save, or the creature is encased in ice: Incapacitated with speed 0 for 1 minute. |
@@ -283,9 +283,9 @@ These tables are **generated from the class chapters** by `tools/build_index.py`
 
 | Lvl | Ability | Type · Cost | Summary |
 |---|---|---|---|
-| 1 | Devotion Aura | Aura · Bonus Action · 0 Mana | +1 to AC (+2 at 15th level). |
-| 1 | Holy Light | Holy · Action · 60 ft · Mana 3 / 5 / 7 | A creature you can see regains 2d8 + your Spirit modifier hit points. Rank II: 4d8. |
-| 1 | Seal of Righteousness | Seal · Bonus Action · 2 / 3 / 4 Mana | While active: Your weapon hits deal +1d4 Holy damage (II 1d6, III 1d8). |
+| 1 | Devotion Aura | Aura · Bonus Action · 0 Mana | +1 to AC for you and allies within 5 feet of you (usually the tank you fight beside); +2 at 15th level. |
+| 1 | Holy Light | Holy · Slow Cast · 60 ft · Mana 3 / 5 / 7 | When the spell resolves, a creature you can see regains 2d8 + your Spirit modifier hit points. |
+| 1 | Seal of Righteousness | Seal · Bonus Action · 2 / 3 / 4 Mana | While active: Once per turn, a weapon hit deals +1d4 Holy damage (II 1d6, III 1d8). |
 | 2 | Blessing of Might | Blessing · Bonus Action · 1 Mana | Once per turn, add 1d4 to one weapon damage roll (II 1d6, III 1d8). |
 | 2 | Divine Protection | Holy · Bonus Action · Self · Mana 3 | Until the start of your next turn, you have resistance to all damage. You gain Forbearance. |
 | 2 | Judgement | Bonus Action · 30 ft · 1 Mana · Cooldown | You release your active Seal onto a creature you can see. The Seal's Judgement effect applies to it, and the Seal ends. |
@@ -293,10 +293,10 @@ These tables are **generated from the class chapters** by `tools/build_index.py`
 | 3 | Cleanse / Purify | Holy · Action · Touch · Mana 2 | End one poison or disease on the target. Cleanse also ends one harmful magical effect. |
 | 3 | Hammer of Justice | Holy · Bonus Action · 30 ft · Mana 2 | A creature you can see must succeed on a Stamina saving throw or be Stunned until the start of your next turn. |
 | 4 | Blessing of Protection | Blessing · Bonus Action · 1 Mana | Special: lasts until the start of your next turn. The target is immune to Physical damage but can't make weapon attacks. |
-| 4 | Lay on Hands | Holy · Action · Touch · Mana: all of it | The target regains hit points equal to your hit point maximum. You lose all your Mana, and the target gains Forbearance. |
 | 4 | Redemption | Holy · 1 minute · Touch · Mana 8 | As the priest's Resurrection: a creature that died within the last hour returns to life with a quarter of its hit points and Mana. |
 | 5 | Blessing of Wisdom | Blessing · Bonus Action · 1 Mana | The target's Spirit Regeneration restores +1 Mana (II +2, III +3), even on turns after it spent Mana. |
 | 6 | Blessing of Freedom | Blessing · Bonus Action · 1 Mana | Special: lasts 1 minute. The target ignores speed reductions and is immune to the Grappled and Restrained conditions. |
+| 6 | Lay on Hands | Holy · Action · Touch · Mana: all of it | The target regains hit points equal to 5 × your paladin level. You lose all your Mana, and the target gains Forbearance. |
 | 6 | Retribution Aura | Aura · Bonus Action · 0 Mana | When a hostile creature hits an affected creature with a melee attack, the attacker takes 1d4 Holy damage (II 1d6, III 1d8). |
 | 6 | Righteous Fury | Holy · Bonus Action · Self · Mana 1 | For 1 hour, when you deal Holy damage to a creature, it has disadvantage on attack rolls against creatures other than you until the end of your next… |
 | 7 | Exorcism | Holy · Action · 30 ft · Mana 4 / 6 / 8 · Cooldown | An Undead or Demon you can see must make a Spirit saving throw. On a failure, it takes 3d8 Holy damage, or half as much on a success. |
@@ -323,20 +323,20 @@ These tables are **generated from the class chapters** by `tools/build_index.py`
 
 | Lvl | Ability | Type · Cost | Summary |
 |---|---|---|---|
-| 1 | Lesser Heal | Holy · Action · 60 ft · Mana 3 (one rank) | A creature you can see regains 2d8 + your Spirit modifier hit points. |
+| 1 | Inner Fire | Holy · Action · Self · Mana 2 (one rank) · armor spell | For 8 hours, while you wear no armor, your base AC is 13 + your Agility modifier (14 at 9th level, 15 at 15th). |
+| 1 | Lesser Heal | Holy · Action · 60 ft · Mana 3 (one rank) | A creature you can see regains 3d8 + your Spirit modifier hit points. |
 | 1 | Power Word: Fortitude | Holy · Action · Touch · Mana 2 / 3 / 4 | For 1 hour, the target's hit point maximum and current hit points increase by 3. |
 | 1 | Smite | Holy · Action · 60 ft · Mana 3 / 5 / 7 | Make a ranged spell attack. On a hit, the target takes 2d6 Holy damage. |
-| 2 | Power Word: Shield | Discipline · Bonus Action · 60 ft · Mana 3 / 5 / 7 | A creature you can see gains temporary hit points equal to 2d6 + your Spirit modifier for 1 minute. |
+| 2 | Power Word: Shield | Discipline · Bonus Action · 60 ft · Mana 3 / 5 / 7 | A creature you can see gains temporary hit points equal to 3d6 + your Spirit modifier for 1 minute. |
 | 2 | Shadow Word: Pain | Shadow · Bonus Action · 60 ft · Mana 2 / 3 / 4 | A creature you can see takes 1d6 Shadow damage at the start of each of its turns for 3 rounds. |
 | 3 | Fade | Shadow · Bonus Action · Self · Mana 1 (one rank) | You fade from your enemies' attention. Until the start of your next turn, attack rolls against you have disadvantage, and any creature Taunted by… |
-| 3 | Renew | Holy · Bonus Action · 60 ft · Mana 3 / 4 / 5 | At the start of each of its next 3 turns, a creature you can see regains 1d6 hit points. |
+| 3 | Renew | Holy · Bonus Action · 60 ft · Mana 3 / 4 / 5 | At the start of each of its next 4 turns, a creature you can see regains 2d6 hit points. |
 | 4 | Desperate Prayer | Holy · Bonus Action · Self · Mana 0 · racial prayer | You regain 3d8 + your Spirit modifier hit points. Once you cast this spell, you can't do so again until you finish a short or long rest. |
 | 4 | Devouring Plague | Shadow · Action · 60 ft · Mana 5 / 7 / 9 · racial prayer | A creature you can see takes 1d8 Shadow damage at the start of each of its turns for 3 rounds. |
 | 4 | Elune's Grace | Holy · Bonus Action · Self · Mana 2 (one rank) · racial prayer | For 1 minute, you gain +2 to AC against ranged attacks, and you have advantage on Agility saving throws. |
 | 4 | Fear Ward | Holy · Action · Touch · Mana 2 (one rank) · racial prayer | For 10 minutes, the next time the target would become Frightened, it doesn't, and the spell ends. |
 | 4 | Feedback | Shadow · Bonus Action · Self · Mana 3 / 4 / 5 · racial prayer | For 1 minute, whenever a creature you can see within 60 feet of you casts a spell that targets you or includes you in its area, it takes 1d6 Shadow… |
 | 4 | Hex of Weakness | Shadow · Bonus Action · 60 ft · Mana 3 (one rank) · racial prayer | A creature you can see must succeed on a Spirit saving throw, or for 1 minute it subtracts 1d4 from its damage rolls, and healing it receives is… |
-| 4 | Inner Fire | Holy · Action · Self · Mana 2 (one rank) · armor spell | For 8 hours, while you wear no armor, your base AC is 12 + your Agility modifier (13 at 9th level, 14 at 15th). |
 | 4 | Mind Blast | Shadow · Action · 60 ft · Mana 4 / 6 / 8 · Cooldown | Make a ranged spell attack. On a hit, the target takes 2d8 Shadow damage. |
 | 4 | Resurrection | Holy · 1 minute · Touch · Mana 8 (one rank) | You return a creature that died within the last hour to life, as long as its body is mostly intact. |
 | 4 | Shadowguard | Shadow · Bonus Action · Self · Mana 3 / 4 / 5 · racial prayer | Three dark orbs circle you for 10 minutes. When a creature hits you with an attack, one orb strikes it for 1d6 Shadow damage and is used up. |
@@ -361,12 +361,12 @@ These tables are **generated from the class chapters** by `tools/build_index.py`
 
 | Lvl | Ability | Type · Cost | Summary |
 |---|---|---|---|
-| 1 | Healing Wave | Nature · Action · 60 ft · Mana 3 / 5 / 7 | A creature you can see regains 2d8 + your Spirit modifier hit points. Rank II: 4d8. |
+| 1 | Healing Wave | Nature · Action · 60 ft · Mana 3 / 5 / 7 | A creature you can see regains 3d8 + your Spirit modifier hit points. Rank II: 4d8. |
 | 1 | Lightning Bolt | Nature · Action · 120 ft · Mana 3 / 5 / 7 | Make a ranged spell attack. On a hit, the target takes 2d8 Nature damage. |
 | 1 | Rockbiter Weapon | Imbue · Bonus Action · 1 Mana | +1d4 damage of the weapon's type (II 1d6, III 1d8). Creatures you hit have disadvantage on attack rolls against creatures other than you until the… |
+| 1 | Stoneskin Totem | Totem · Bonus Action · Earth · 1 / 2 / 3 Mana | Damage affected creatures take from melee attacks is reduced by 1 (II 2, III 3). |
 | 2 | Earth Shock | Nature · Bonus Action, or Reaction when a creature within 60 ft casts a spell · 60 ft · Mana 2 / 3 / 4 | Make a ranged spell attack. On a hit, the target takes 1d8 Nature damage. |
 | 2 | Earthbind Totem | Totem · Bonus Action · Earth · 2 Mana | Hostile creatures within 20 ft of the totem have their speed halved. |
-| 2 | Stoneskin Totem | Totem · Bonus Action · Earth · 1 / 2 / 3 Mana | Damage affected creatures take from melee attacks is reduced by 1 (II 2, III 3). |
 | 3 | Lightning Shield | Nature · Bonus Action · Self · Mana 1 / 2 / 3 | Three balls of lightning circle you for 10 minutes. When a creature hits you with a melee attack, one ball strikes it for 1d6 Nature damage and is… |
 | 3 | Stoneclaw Totem | Totem · Bonus Action · Earth · 2 Mana | The totem has 5 × your level hit points. At the start of each of your turns, each hostile creature within 10 ft of it must succeed on a Spirit save… |
 | 4 | Ancestral Spirit | Nature · 1 minute · Touch · Mana 8 | As the priest's Resurrection: a creature that died within the last hour returns to life with a quarter of its hit points and Mana. |
@@ -407,7 +407,7 @@ These tables are **generated from the class chapters** by `tools/build_index.py`
 | Lvl | Ability | Type · Cost | Summary |
 |---|---|---|---|
 | 1 | Arcane Intellect | Arcane · Action · Touch · Mana 2 / 3 / 4 | For 1 hour, the target gains +2 to Intellect checks. If it has a Mana pool, its maximum Mana increases by 2 (and it gains that Mana). |
-| 1 | Fireball | Fire · Action · 120 ft · Mana 3 / 5 / 7 | Make a ranged spell attack. On a hit, the target takes 2d8 Fire damage and burns, taking another 1d4 Fire damage at the start of its next turn. |
+| 1 | Fireball | Fire · Action · 120 ft · Mana 2 / 4 / 6 | Make a ranged spell attack. On a hit, the target takes 2d10 Fire damage and burns, taking another 1d4 Fire damage at the start of its next turn. |
 | 1 | Frost Armor | Frost · Action · Self · Mana 2 (one rank) · armor spell | For 8 hours, while you wear no armor, your base AC is 13 + your Agility modifier. |
 | 2 | Conjure Food / Conjure Water | Arcane · 1 minute · Self · Mana 2 / 3 / 4 | You create a number of rations of bread (Food) or water (Water) equal to twice your proficiency bonus. |
 | 2 | Fire Blast | Fire · Bonus Action · 30 ft · Mana 2 / 3 / 4 · Cooldown | Make a ranged spell attack. On a hit, the target takes 1d8 Fire damage. |
@@ -477,42 +477,42 @@ These tables are **generated from the class chapters** by `tools/build_index.py`
 
 | Lvl | Ability | Type · Cost | Summary |
 |---|---|---|---|
+| 1 | Claw | Builder · 4 Energy | As the rogue's Sinister Strike: +1d6 damage (from 1st level) (II 2d6, III 3d6), and you gain 1 Combo Point. |
+| 1 | Ferocious Bite | Finisher · 3 Energy | As the rogue's Eviscerate: +1d6 per Combo Point (II 2d6, III 3d6 per point). |
 | 1 | Healing Touch | Nature · Action · 60 ft · Mana 3 / 5 / 7 | A creature you can see regains 2d8 + your Spirit modifier hit points. Rank II: 4d8. |
 | 1 | Mark of the Wild / Gift of the Wild | Nature · Action · Touch (Gift: 30 ft) · Mana 2 / 3 / 4 (Gift: 8) | For 1 hour, the target gains +1 to AC. At Rank II, it also gains +1 to saving throws. |
+| 1 | Prowl | Bonus Action | As the rogue's Stealth. |
+| 1 | Rip | Finisher · 2 Energy | As the rogue's Rupture: a bleed of 1d4 per Combo Point at the start of each of the target's next 2 turns (II d6, III d8). |
 | 1 | Wrath | Nature · Action · 120 ft · Mana 3 / 5 / 7 | Make a ranged spell attack. On a hit, the target takes 2d6 Nature damage. |
 | 2 | Moonfire | Arcane · Bonus Action · 60 ft · Mana 2 / 3 / 4 | Make a ranged spell attack. On a hit, the target takes 1d6 Arcane damage and burns for 1d4 at the start of each of its next 3 turns. |
 | 2 | Rejuvenation | Nature · Bonus Action · 60 ft · Mana 3 / 4 / 5 | At the start of each of its next 4 turns, a creature you can see regains 1d4 hit points. |
 | 2 | Thorns | Nature · Bonus Action · Touch · Mana 2 / 3 / 4 | For 10 minutes, any creature that hits the target with a melee attack takes 1d4 Nature damage (II 2d4, III 3d4). |
+| 3 | Demoralizing Roar | Bonus Action · 1 Rage | As the warrior's Demoralizing Shout. |
+| 3 | Enrage | Bonus Action · 0 Rage | You gain 3 Rage. Until the start of your next turn, you take −1 to AC. |
 | 3 | Entangling Roots | Nature · Action · 60 ft · Mana 3 / 4 / 5 | A creature you can see must succeed on a Strength saving throw or be rooted for 1 minute. |
-| 4 | Demoralizing Roar | Bonus Action · 1 Rage | As the warrior's Demoralizing Shout. |
-| 4 | Enrage | Bonus Action · 0 Rage | You gain 3 Rage. Until the start of your next turn, you take −1 to AC. |
-| 4 | Growl | Bonus Action · 0 Rage | As the warrior's Taunt (Spirit save or Taunted until the end of your next turn), usable in any form. |
-| 4 | Maul | Rider · 1 Rage | The hit deals an extra 1d8 damage. Rank II: 2d8. Rank III: 3d8. |
+| 3 | Growl | Bonus Action · 0 Rage | As the warrior's Taunt (Spirit save or Taunted until the end of your next turn), usable in any form. |
+| 3 | Maul | Rider · 1 Rage | The hit deals an extra 1d8 damage. Rank II: 2d8. Rank III: 3d8. |
+| 4 | Bash | Strike · 2 Rage | Make a melee attack. On a hit, the target must succeed on a Stamina saving throw or be Stunned until the start of your next turn. |
 | 4 | Nature's Grasp | Nature · Bonus Action · Self · Mana 2 | For 1 minute, the next creature that hits you with a melee attack must succeed on a Strength saving throw, or its speed becomes 0 until the end of… |
 | 4 | Regrowth | Nature · Action · 60 ft · Mana 4 / 6 / 8 | A creature you can see regains 1d8 + your Spirit modifier hit points, plus 1d4 at the start of each of its next 3 turns. |
 | 4 | Teleport: Moonglade | Nature · 1 minute · Self · Mana 6 | You teleport to the druid sanctuary of Moonglade. Once you cast this spell, you can't do so again until you finish a long rest. |
-| 5 | Bash | Strike · 2 Rage | Make a melee attack. On a hit, the target must succeed on a Stamina saving throw or be Stunned until the start of your next turn. |
+| 4 | Tiger's Fury | Bonus Action · 3 Energy | Until the end of your next turn, your claw hits deal an extra 1d4 damage (1d6 at 9th level, 1d8 at 15th). |
 | 5 | Cure Poison / Remove Curse | Nature · Action · Touch · Mana 2 | End one poison (Cure Poison; Rank II also grants immunity to poison for 1 minute) or one curse (Remove Curse) on the target. |
+| 5 | Swipe | Strike · 2 Rage | Make a melee attack against each of up to three creatures within your reach. |
 | 6 | Faerie Fire | Nature · Bonus Action · 60 ft · Mana 2 | For 1 minute, a creature you can see can't become Invisible or benefit from Stealth, and its AC is reduced by 1 (2 at 9th level). |
 | 6 | Hibernate | Nature · Action · 60 ft · Mana 4 | A Beast or Dragon you can see must succeed on a Spirit saving throw or fall Unconscious for 1 minute. |
-| 6 | Swipe | Strike · 2 Rage | Make a melee attack against each of up to three creatures within your reach. |
-| 7 | Claw | Builder · 4 Energy | As the rogue's Sinister Strike: +1d6 damage (II 2d6, III 3d6), and you gain 1 Combo Point. |
-| 7 | Prowl | Bonus Action | As the rogue's Stealth. |
+| 6 | Rake | Builder · 4 Energy | Make a melee attack. On a hit, it deals an extra 1d4 damage, the target bleeds for 1d4 at the start of each of its next 3 turns, and you gain 1… |
+| 6 | Shred | Builder · 6 Energy | As the rogue's Backstab, with the same requirement (advantage, or an ally next to the target): +2d6 damage (II 4d6, III 6d6), and 1 Combo Point. |
+| 7 | Dash | Bonus Action · 0 Energy | As the rogue's Sprint. Once per short rest. |
 | 7 | Rebirth | Nature · Action · Touch · Mana 8 · uses a Maple Seed (5 silver) | A creature that died within the last minute returns to life with a quarter of its hit points and Mana, and without Resurrection Sickness. |
-| 7 | Rip | Finisher · 2 Energy | As the rogue's Rupture: a bleed of 1d4 per Combo Point at the start of each of the target's next 2 turns (II d6, III d8). |
 | 7 | Soothe Animal | Nature · Action · 60 ft · Mana 2 | A Beast must succeed on a Spirit saving throw or stop being hostile toward you and your allies for 1 minute, unless they harm it. |
 | 7 | Starfire | Arcane · Action · 120 ft · Mana 5 / 7 / 9 | Make a ranged spell attack. On a hit, the target takes 3d8 Arcane damage. |
-| 8 | Rake | Builder · 4 Energy | Make a melee attack. On a hit, it deals an extra 1d4 damage, the target bleeds for 1d4 at the start of each of its next 3 turns, and you gain 1… |
-| 8 | Shred | Builder · 6 Energy | As the rogue's Backstab, with the same requirement (advantage, or an ally next to the target): +2d6 damage (II 4d6, III 6d6), and 1 Combo Point. |
-| 8 | Tiger's Fury | Bonus Action · 3 Energy | Until the end of your next turn, your claw hits deal +2 damage. |
-| 9 | Dash | Bonus Action · 0 Energy | As the rogue's Sprint. Once per short rest. |
-| 10 | Challenging Roar | Action · 3 Rage | As the warrior's Challenging Shout: every creature of your choice within 30 feet of you is Taunted by you until the end of your next turn, with no… |
-| 10 | Cower | Bonus Action · 2 Energy | As the rogue's Feint. |
+| 8 | Challenging Roar | Action · 3 Rage | As the warrior's Challenging Shout: every creature of your choice within 30 feet of you is Taunted by you until the end of your next turn, with no… |
+| 8 | Cower | Bonus Action · 2 Energy | As the rogue's Feint. |
+| 9 | Ravage | Opener · 8 Energy | As the rogue's Ambush: an attack with advantage, +3d6 damage (II 6d6, III 9d6), and 1 Combo Point. |
+| 10 | Frenzied Regeneration | Bonus Action · 2+ Rage | Spend any amount of Rage. You regain 1d6 hit points for each Rage spent (Rank III: 1d8). |
+| 10 | Pounce | Opener · 6 Energy | As the rogue's Cheap Shot, and the target also bleeds for 1d4 at the start of each of its next 2 turns. |
 | 10 | Tranquility | Nature · Action · Self (30-ft radius) · Mana 8 / 10 per round (Rank II and III only) · Channeled, up to 3 rounds | When you cast it, and each time you continue it, you and each ally within 30 feet regain 2d6 hit points (III 3d6). |
-| 11 | Ferocious Bite | Finisher · 3 Energy | As the rogue's Eviscerate: +1d6 per Combo Point (II 2d6, III 3d6 per point). |
-| 11 | Ravage | Opener · 8 Energy | As the rogue's Ambush: an attack with advantage, +3d6 damage (II 6d6, III 9d6), and 1 Combo Point. |
-| 12 | Frenzied Regeneration | Bonus Action · 2+ Rage | Spend any amount of Rage. You regain 1d6 hit points for each Rage spent (Rank III: 1d8). |
-| 12 | Pounce | Opener · 6 Energy | As the rogue's Cheap Shot, and the target also bleeds for 1d4 at the start of each of its next 2 turns. |
 | 14 | Hurricane | Nature · Action · 120 ft (20-ft radius) · Mana 7 / 9 per round (Rank II and III only) · Channeled, up to 1 minute | When you cast it, and each time you continue it, each creature in the area takes 3d6 Nature damage (no save), and its speed is halved until the… |
 | 14 | Innervate | Nature · Bonus Action · 60 ft · Mana 0 | For 3 rounds, at the start of each of its turns, a creature you can see regains Mana equal to your proficiency bonus. |
 | 15 | Barkskin | Nature · Bonus Action · Self · Mana 2 · usable in any form | Until the end of your next turn, damage you take is reduced by your proficiency bonus, and you have advantage on Concentration saves. |
