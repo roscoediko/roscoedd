@@ -1,6 +1,8 @@
-# Balance Simulation Report: Levels 1–7
+# Balance Simulation Report: Levels 1–20
 
-> **Round 3 (latest): all balance checks pass at levels 1–7.** Eleven iterations (r3a–r3k) took the failing checks from 57 to 0. See **Round 3: levels 1–7** at the end. Rounds 1 and 2 below covered levels 1, 3 and 5 and the level table.
+> **Round 4 (latest): levels 1–20, in progress — 42 of the balance checks still fail (from 127).** See **Round 4: levels 1–20** at the end. Round 3 finished levels 1–7 with every check passing.
+>
+> **Round 3:** all balance checks passed at levels 1–7. Eleven iterations (r3a–r3k) took the failing checks from 57 to 0. See **Round 3: levels 1–7** at the end. Rounds 1 and 2 below covered levels 1, 3 and 5 and the level table.
 
 > **Round 2.** All nine classes are now simulated, and the round-1 fixes are applied: spell Ranks at 5th and 11th level, Taunt at 1st, Sunder Armor capped at −2, Slice and Dice reworked, and Unstoppable boss casts. The level table is written up in [Chapter 9: Bestiary](../../chapters/09-bestiary.md). See **Round 2 findings** at the end.
 
@@ -193,3 +195,43 @@ Simulator fixes and tactics are not rules: CC-safe area attacks, the healer keep
 - **Close to the limit.** The damage-class spread is 8–9 points at levels 2–4. Small rule changes to the Paladin, Hunter or Mage could push it over 10 again, so re-run `run7.py` after any class change.
 - **Druid (bear) solo** is weak at levels 1–2 (54–64% win rate). This is by design, because Bear Form starts at 3rd level, and it isn't part of the checks.
 - **5.5E reference party** fails almost every day at these pulls. This confirms that Azeroth parties run much hotter than 5.5E, so use this guide's monster level table, not CR, to build encounters.
+
+
+## Round 4: levels 1–20 (in progress)
+
+**Setup.** The simulator now covers every class to 20th level: 19-point talent builds per spec (tier gates respected), technique ranks at 9th and 15th, Rank III spells at 11th, ability scores, and gear, potions and food by tier. Round tags `r4a` … `r4j` (80 party days and 250 solo days per setup; 5.5E references stop at 7th level).
+
+**Method changes found along the way** (simulator, not rules):
+
+- **Armor progression.** Martial characters now buy better armor (banded at 5th, plate at 9th, reinforced leather, heavy mail) and everyone gets +1 AC from a Rare chest at 9th and +2 from an Epic chest at 16th. Casters already had armor spells that grow.
+- **Mana potions.** Casters and healers drink them (Chapter 6 tiers); before, only healing potions were used.
+- **Tactics that were missing:** druids shift before the fight (full Energy, no lost Taunt), Warlock Fear and Soulstone, Druid Rebirth and Prowl/Pounce/Cower, Warrior Intimidating and Demoralizing Shout, Mage Blink, Hunter Mend Pet, Life Tap, Lightwell, Prayer of Healing, Chain Heal.
+- **Bugs fixed:** Ancestral Healing never added AC; Hunter's Mark never grew its die; druids lost a turn shifting.
+
+**Monster table.** Re-fitted level by level so a day against six elites succeeds about 75% of the time from 2nd level up (1st level stays gentle). The new table and formulas are in [Chapter 9](../../chapters/09-bestiary.md). Monsters step up at 5th, 9th, 11th and 16th, the same levels where characters gain Extra Attack, Rare gear and Rank II techniques, Rank III spells, and Epic gear.
+
+### Rule changes in round 4
+
+- **Warrior:** no third attack at 11th (it put arms Warriors 50–85% above everyone); **Improved Grit** instead. Heroic Strike 1d8 / 1d12 / 2d8, Improved Heroic Strike +1 per rank. Improved Shield Block rank 2 covers one more attack, not all of them.
+- **Rogue:** Eviscerate 1d4 / 1d8 / 1d10 per point. Sinister Strike Rank III 2d6 + 2. Slice and Dice adds its die once per turn. Instant Poison Rank II 1d8.
+- **Mage:** Blink at 5th. Fireball 2d10 / 9d8 + 2d4 / 15d8 + 3d4. Fire Blast 1d8 / 3d8 / 5d8, no Cooldown from 11th (**Spellweaver**). Cone of Cold Rank III 5d8.
+- **Priest:** **Spiritual Flow** (Spirit Regeneration at half rate on turns you spend Mana). Smite d8s. Holy Fire Rank III 7d8. Inner Fire AC 15 at 9th, 16 at 15th. **Blessed Strikes** (9th): +2d8 Holy damage once per turn, 4d8 at 14th.
+- **Hunter:** Multi-Shot two creatures. Aspect of the Hawk +1 / +3 / +5. Hunter's Mark Rank III 2d8 on every ranged hit. Pack Leader gives the pet +1d8 damage instead of an extra attack.
+- **Warlock:** Life Tap costs 1 HP per Mana. Fear lasts 3 rounds with no repeat save. Shadow Bolt 2d6 / 6d6 / 10d6. Corruption 1d6 / 3d6 / 5d6. Blood Pact equals PB + 1 (the Imp stays out in a party).
+- **Paladin:** Flash of Light is an action. Holy Light 1d8 / 2d8 / 3d8. Lay on Hands restores twice your level. Divine Protection once per long rest. Devotion Aura affects allies, not you. Salvation −1. Blessing of Might d4 (d6 at Rank III); Blessings on Spirit modifier + 1 creatures. **Holy Strikes** (11th): +1d8 Holy on melee hits, 2d8 at 14th.
+- **Shaman:** **Spiritual Flow**. Chain Heal at 10th. Stoneskin −1. Healing Stream 1 / 2 / 4. Grace of Air no longer gives AC.
+- **Druid:** Bear Form AC 18 / 19 / 20, Dire Bear 21; bear claws have **Sap**. Cat Form AC 16 / 17 / 18. Form AC adds magic armor bonuses. Leader of the Pack reaches melee allies within 10 ft. Archdruid adds druid level to bear hit points.
+
+### Where it stands (r4j)
+
+Levels 1–4 pass nearly everything (two marginal Mage solo results). From 5th level up, 42 checks fail:
+
+| Area | What fails |
+|---|---|
+| Damage classes in parties (P1) | Spread of 12–20 points at 6–9 and 16–20. At 16+ the Druid leads (cat and bear) and Hunter, Warlock or Warrior trail. |
+| Party damage (P2) | Mage and Hunter 25–33% above the median at 11–15 (area attacks); Warlock 25% below at 9. |
+| Solo damage (S1) | Mage 20–27% low at 9–10 and 17–20; Paladin 23–25% low at 10 and 20; Warlock 21–28% high at 5–7. |
+| Solo survival (S2) | Shaman and Priest can't solo a Normal monster at 18–20 (20–57%); cat Druid 70–73% at 6–7. |
+| Tanks and healers (P3) | Druid tank 10–12 points ahead of Warrior at 18–19; Shaman 13–17 behind Priest at 10–11. |
+
+**Lessons from round 4.** At the reference pull (six elites), *survival* moves party success far more than damage: +2 AC on arms Warriors was worth 9 points, +20% damage only 3. Crowd control (Polymorph, Fear) and a second source of healing are worth more than raw damage. Monsters prefer melee targets 3 : 1, so a sturdy melee damage dealer also protects the party, which is why ranged classes needed much bigger Rank III damage to keep up.
