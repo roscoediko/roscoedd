@@ -96,6 +96,15 @@ class PC(Combatant):
         self.dots.clear()
         self.taunted_by = None
 
+    def on_death(self, battle) -> bool:
+        if getattr(self, "soulstone", False):                  # Warlock Soulstone: return with a quarter of HP
+            self.soulstone = False
+            self.hp = max(1, self.max_hp // 4)
+            if getattr(self, "uses_mana", False):
+                self.mana = max(self.mana, self.max_mana // 4)
+            return True
+        return False
+
     def reset_fight(self) -> None:
         """Called at the start of each fight."""
         self.flat_reduction = 0

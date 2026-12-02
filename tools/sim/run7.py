@@ -91,10 +91,11 @@ def day_buffs(pcs):
     druid = next((p for p in pcs if isinstance(p, C.Druid)), None)
     mark = 1 if druid else 0
     pal = next((p for p in pcs if isinstance(p, C.Paladin)), None)
-    dev = (2 if pal.level >= 15 else 1) if pal else 0                 # Devotion Aura (+2 at 15th)
+    dev = 1 if pal else 0                                            # Devotion Aura
     for p in pcs:
         # Devotion Aura reaches allies within 5 ft (the tank the paladin fights beside); Aura Mastery (17th): everyone.
-        near = p.role == "tank" or isinstance(p, C.Paladin) or (pal is not None and pal.level >= 17)
+        # Devotion Aura affects the paladin; Improved Devotion Aura (not in the retribution build) extends it to allies.
+        near = isinstance(p, C.Paladin)
         ac = mark + (dev if near else 0)
         if druid and druid.r >= 2:
             p.saves = {k: v + 1 for k, v in p.saves.items()}         # Mark of the Wild Rank II: +1 saves
@@ -138,7 +139,8 @@ def fight_buffs(pcs):
                                 p.cond["salvation"] = 99
                 continue
             order = back + sorted(front, key=lambda p: (p.role == "healer", not p.melee))
-            for p in order:
+            cap = max(1, pal.m("spi") + 1)                           # Blessings on at most Spirit modifier + 1 creatures
+            for p in order[:cap]:
                 if pal.mana <= 3:
                     break
                 pal.mana -= 1
@@ -173,6 +175,9 @@ def run_day(make_party, L, grade, count, seed):
     for w in pcs:
         if isinstance(w, C.Warlock):
             w.shards = 2                                             # Soul Shards gathered with Drain Soul
+            if w.level >= 6 and len(pcs) > 1:                        # Soulstone on the healer (or the tank)
+                keep = next((p for p in pcs if p.role == "healer"), None) or next((p for p in pcs if p.role == "tank"), w)
+                keep.soulstone = True
     res = []
     for i in range(4):
         boss = i == 3

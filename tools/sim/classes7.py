@@ -135,10 +135,14 @@ class Az(PC):
         self.mana -= n
         self._spent = True
 
+    flow = False                       # Spiritual Flow (priests, shamans): regen at half rate after spending
+
     def regen(self, battle):
         if self.uses_mana:
             if not getattr(self, "_spent", False):
                 self.mana = min(self.max_mana, self.mana + max(1, self.m("spi")))
+            elif self.flow:
+                self.mana = min(self.max_mana, self.mana + max(1, self.m("spi") // 2))
             self._spent = False
 
     def short_rest(self, dice):
@@ -635,7 +639,8 @@ class Rogue(Az):
         else:
             mod_part = self.m("agi") + self.gear if mod_dmg else 0
         dmg = d.d(die, n) + mod_part + d.d(extra_die, extra * n) + buff_bonus(self, battle) + flat
-        if "snd" in self.cond:
+        if "snd" in self.cond and getattr(self, "_snd_turn", None) != battle.round:
+            self._snd_turn = battle.round                             # Slice and Dice: one hit per turn
             dmg += d.d(RANK_DIE[self.tr])
         if self.level >= 7 and getattr(self, "_poison_turn", None) != (battle.round, id(self)):
             self._poison_turn = (battle.round, id(self))
@@ -858,7 +863,7 @@ class Mage(Az):
             tgt = self.focus_target(battle)
             self.spend(1 + r)
             self.fb_cd = 2
-            self.fire_hit(battle, tgt, r, 8, crit_range=20 - self.tal("incineration"), cost=1 + r)
+            self.fire_hit(battle, tgt, (1, 3, 4)[r - 1], 8, crit_range=20 - self.tal("incineration"), cost=1 + r)
         foes = battle.enemies_of(self)
         if not foes:
             return
@@ -925,7 +930,7 @@ class Mage(Az):
         cost = 2 * r - (1 if self.tal("imp_fireball") >= 2 else 0)
         if self.mana >= cost:
             self.spend(cost)
-            if (self.fire_hit(battle, tgt, 2, 10, cost=cost) if r == 1 else self.fire_hit(battle, tgt, (6, 10)[r - 2], 8, cost=cost)) and tgt.alive:
+            if (self.fire_hit(battle, tgt, 2, 10, cost=cost) if r == 1 else self.fire_hit(battle, tgt, (7, 10)[r - 2], 8, cost=cost)) and tgt.alive:
                 burn_n = r * (2 if self.tal("imp_fireball") else 1)
                 tgt.dots = [x for x in tgt.dots if x["name"] != "fireball"]
                 tgt.dots.append({"name": "fireball", "rounds": 1, "src": self, "dmg": lambda: d.d(4, burn_n)})
@@ -945,6 +950,7 @@ class Mage(Az):
 # =========================================================================== Priest
 
 class Priest(Az):
+    flow = True
     hit_die = 6
     role = "healer"
     melee = False
@@ -1262,12 +1268,10 @@ class Warlock(Az):
         bonus = pb + (4 if L >= 20 else 0)
         if self.solo and L >= 4:
             return Pet("Voidwalker", self, 8 * L + 5 + lod, 13 + pb, self.spell_atk, 8, r, bonus)
-        if L >= 7:
-            return Pet("Succubus", self, 5 * L + 5 + lod, 13 + pb, self.spell_atk, 10, r, bonus)
         return Pet("Imp", self, 3 * L + 2 + lod, 12 + pb, self.spell_atk, 10, r, bonus, melee=False)
 
     def blood_pact(self):
-        return self.pb + 1 if (not (self.solo and self.level >= 4) and self.level < 7) else 0
+        return self.pb + 1 if not (self.solo and self.level >= 4) else 0      # Imp kept in a party for Blood Pact
 
     def reset_fight(self):
         super().reset_fight()
@@ -1534,7 +1538,7 @@ class Paladin(Az):
                 if crit and self.tal("vengeance"):
                     self.veng = battle.round
                 if self.level >= 11:
-                    dmg += d.d(8, 2 if crit else 1)                    # Holy Strikes (11th)
+                    dmg += d.d(8, (2 if self.level >= 17 else 1) * (2 if crit else 1))   # Holy Strikes (2d8 at 17th)
                 if self.seal and getattr(self, "_seal_turn", None) != battle.round:
                     self._seal_turn = battle.round                     # Seal of Righteousness: once per turn
                     dmg += d.d(2 + 2 * r)
@@ -1548,6 +1552,7 @@ class Paladin(Az):
 # =========================================================================== Shaman
 
 class Shaman(Az):
+    flow = True
     hit_die = 8
     role = "healer"
     melee = False                     # healers stand back from the front line
@@ -1581,7 +1586,7 @@ class Shaman(Az):
             self.hp = max(1, self.max_hp // 4)
             self.mana = max(self.mana, self.max_mana // 4)
             return True
-        return False
+        return super().on_death(battle)
 
     def start_of_turn(self, battle):
         self.regen(battle)
@@ -1631,8 +1636,8 @@ class Shaman(Az):
             wanted.append("fire")
         if self.level >= 7:
             wanted.append("water")
-        if self.level >= 14:
-            wanted.append("air")
+        if self.level >= 14 and False:
+            wanted.append("air")                                     # Grace of Air no longer gives AC
         placed = getattr(self, "_placed", set())
         todo = [w for w in wanted if w not in placed][:per_action]
         for w in todo:
@@ -1681,8 +1686,8 @@ class Shaman(Az):
         pats = self.patients(battle)
         worst = min(pats, key=self.pct)
         hurt = sorted([p for p in pats if p.down or self.pct(p) < 0.7], key=self.pct)
-        if self.level >= 14 and len(hurt) >= 2 and self.mana >= 12 - self.tal("tidal_focus"):
-            self.spend(12 - self.tal("tidal_focus"))                 # Chain Heal (Rank III)
+        if self.level >= 11 and len(hurt) >= 2 and self.mana >= 12 - self.tal("tidal_focus"):
+            self.spend(12 - self.tal("tidal_focus"))                 # Chain Heal (11th, Rank III)
             amt = d.d(8, 5) + self.m("spi") + 2 * self.tal("purification")
             for i, p in enumerate(hurt[:3]):
                 battle.heal(self, p, amt if i == 0 else amt // 2)
@@ -1802,15 +1807,37 @@ class Druid(Az):
             self.hp += extra
             self.rage = 4 if self.level >= 20 else 1
         else:
-            self.ac = max(16 + armor_quality(self.level), self.base_ac) + getattr(self, "_buff_ac", 0) + self.tal("thick_hide")
+            cat = 18 if self.level >= 14 else (17 if self.level >= 9 else 16)    # Cat 16 / 17 (9th) / 18 (14th)
+            self.ac = max(cat + armor_quality(self.level), self.base_ac) + getattr(self, "_buff_ac", 0) + self.tal("thick_hide")
             self.max_hp += 2 * self.level
             self.hp += 2 * self.level
             # Shifted before the fight: Energy is full when you roll initiative (as for rogues).
             self.energy = 10 if battle.round <= 1 else (6 if self.level >= 20 else 0)
 
+    def unshift(self):
+        """Leave the form (free): lose the form's extra hit points and AC."""
+        if not self.shifted:
+            return
+        self.shifted = False
+        self.max_hp = self.normal_max + getattr(self, "_buff_hp", 0)
+        self.hp = min(self.hp, self.max_hp)
+        self.ac = self.base_ac + getattr(self, "_buff_ac", 0)
+
     def take_turn(self, battle):
         foes = battle.enemies_of(self)
         if not foes:
+            return
+        dead = [p for p in battle.pcs if p.dead and not getattr(p, "is_pet", False) and p is not self]
+        if dead and self.level >= 7 and self.lr_ready("rebirth") and self.mana >= 8:
+            self.lr_use("rebirth")                                   # Rebirth: leave the form and raise an ally
+            self.unshift()
+            self.spend(8)
+            p = dead[0]
+            p.dead = p.down = False
+            p.hp = max(1, p.max_hp // 4)
+            if getattr(p, "uses_mana", False):
+                p.mana = max(p.mana, p.max_mana // 4)
+            self._reshift = True
             return
         if self.form == "bear":
             return self.bear_turn(battle, foes)
@@ -1935,6 +1962,11 @@ class Druid(Az):
         d = battle.dice
         if not self.shifted:
             self.shift(battle)
+        if (self.level >= 15 and self.ready("barkskin") and self.hp < self.max_hp * 0.5 and self.mana >= 2
+                and any(getattr(f, "_last_target", None) is self for f in foes)):
+            self.use("barkskin")                                     # Barkskin works in any form
+            self.spend(2)
+            self.cond["barkskin"] = NEXT_TURN
         builder = False
         for _ in range(2 if self.level >= 5 else 1):
             tgt = self.focus_target(battle)
