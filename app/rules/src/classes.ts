@@ -106,7 +106,11 @@ export function startingGear(cls: ClassData, kit: "a" | "b", weapon?: string, da
   const def = STARTING_EQUIPMENT[cls.id] ?? { equipment: {} };
   const equipment = { ...def.equipment };
   if (def.choices && weapon && def.choices.options.includes(weapon)) equipment[def.choices.slot] = weapon;
-  const names = k.a.items.map((i) => (/ or /.test(i) && weapon ? weapon[0].toUpperCase() + weapon.slice(1).replace(/-/g, " ") : i));
+  // Equipped pieces (armor, shield, the weapons in hand) are worn, not carried in the bags.
+  const worn = [equipment.armor, equipment.mainHand, equipment.shield ? "shield" : undefined].filter(Boolean).map((x) => String(x).replace(/-/g, " "));
+  const names = k.a.items
+    .map((i) => (/ or /.test(i) && weapon ? weapon[0].toUpperCase() + weapon.slice(1).replace(/-/g, " ") : i))
+    .filter((i) => !worn.some((w) => i.toLowerCase() === w || (w === "robe or vestments" && /^robe$/i.test(i))));
   const inventory = normalizeInventory(names, data);
   return { equipment, money: k.a.money, inventory };
 }

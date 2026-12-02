@@ -64,6 +64,16 @@ describe("derived stats", () => {
   });
 });
 
+describe("dice with modifiers", () => {
+  it("heals add the Spirit modifier; Revenge shows its number", () => {
+    const p = derive(make("priest", 1, { spi: 16 }), data).abilities.find((k) => k.ability.id === "lesser-heal")!;
+    expect(p.dice).toBe("3d8 + 3");
+    const r = derive(make("warrior", 5, { str: 16 }), data).abilities.find((k) => k.ability.id === "revenge")!;
+    expect(r.dice).toBe("4 + 3");
+    expect(derive(make("warrior", 5, {}), data).abilities.some((k) => k.ability.id === "defensive-stance")).toBe(false);
+  });
+});
+
 describe("combat", () => {
   it("Warrior gains 1 Rage at initiative and loses it after combat", () => {
     let c = startCombat(make("warrior", 1, {}), data).character;
@@ -180,7 +190,7 @@ describe("starting gear", () => {
     const a = startingGear(data.classes.warrior, "a", "battleaxe");
     expect(a.equipment).toMatchObject({ armor: "chain-mail", shield: true, mainHand: "battleaxe" });
     expect(a.money).toBe(40);
-    expect(a.inventory.map((i) => i.name)).toContain("Battleaxe");
+    expect(a.inventory.map((i) => i.name)).not.toContain("Battleaxe"); // equipped, not in the bags
     const b = startingGear(data.classes.warrior, "b");
     expect(formatMoney(b.money)).toBe("1g 50s");
     expect(b.equipment).toEqual({});

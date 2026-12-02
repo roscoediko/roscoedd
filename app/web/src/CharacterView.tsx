@@ -247,7 +247,8 @@ function ShortRest({ ctx, c, sheet, onRest }: {
   const foods = kinds.filter((k) => k.info?.kind === "food" || k.info?.kind === "cooked");
   const drinks = kinds.filter((k) => k.info?.kind === "drink");
   const myTier = tierFor(c.level);
-  const [food, setFood] = useState(foods[0]?.item.uid ?? "");
+  // Don't eat by default at full HP: food is only worth it when you're hurt (or for Well Fed).
+  const [food, setFood] = useState(c.state.hp < sheet.hpMax ? foods[0]?.item.uid ?? "" : "");
   const [drink, setDrink] = useState(
     (drinks.find((d) => (d.info?.tier ?? 1) >= myTier) ?? drinks[0])?.item.uid ?? "",
   );
@@ -368,7 +369,8 @@ function AbilityList({ ctx, c, sheet, compact, target }: { ctx: Ctx; c: Characte
                   {!compact && a.level ? <span className="muted small"> · lvl {a.level}</span> : null}
                 </button>
                 <span className="meta small">
-                  {k.dice && (
+                  {k.dice && !/\dd\d/.test(k.dice) && <span className="tag">{k.dice}</span>}
+                  {k.dice && /\dd\d/.test(k.dice) && (
                     <button className="tag roll" title="Roll it" onClick={() => ctx.roll({ title: a.name, dice: abilityDice(k.dice!, c.state.comboPoints), who: c.name })}>🎲 {k.dice}</button>
                   )}
                   {k.cost != null && k.cost > 0 && <span className={`tag ${sheet.resource.kind}`}>{k.cost}{a.cost?.more ? "+" : ""} {sheet.resource.name}</span>}

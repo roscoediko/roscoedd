@@ -89,8 +89,28 @@ function atRank<T>(values: (T | null)[] | undefined, rank: number): T | null {
   return null;
 }
 
+const ABILITY_WORDS: Record<string, AbilityId> = { strength: "str", agility: "agi", stamina: "sta", intellect: "int", spirit: "spi", presence: "pre" };
+
+/**
+ * Put the ability modifier into the dice the way the rule text says: "**3d8** + your Spirit modifier" rolls
+ * 3d8 + 3, and "4 + your Strength modifier" becomes "4 + 3".
+ */
+export function withModifiers(dice: string | null, text: string, mods: Scores): string | null {
+  if (!dice) return dice;
+  const word = /(?:your )?(Strength|Agility|Stamina|Intellect|Spirit|Presence) modifier/i;
+  const inDice = dice.match(word);
+  if (inDice) return dice.replace(word, String(mods[ABILITY_WORDS[inDice[1].toLowerCase()]])).replace(/\+ -/g, "- ");
+  const after = text.match(/\*\*[^*]+\*\*\s*\+\s*your (Strength|Agility|Stamina|Intellect|Spirit|Presence) modifier/i);
+  if (after && /d\d/.test(dice)) {
+    const m = mods[ABILITY_WORDS[after[1].toLowerCase()]];
+    return m ? `${dice} ${m > 0 ? "+" : "-"} ${Math.abs(m)}` : dice;
+  }
+  return dice;
+}
+
 export function knownAbilities(c: Character, data: GameData, fx?: TalentEffects): KnownAbility[] {
   const cls = data.classes[c.classId];
+  const mods = Object.fromEntries(ABILITY_IDS.map((id) => [id, modifier(abilityScores(c)[id])])) as Scores;
   const rank = rankAt(c.classId, c.level);
   const e = fx ?? talentEffects(c, data.rules.proficiencyBonus[String(c.level)]);
   // Talents that give a new ability (Mortal Strike, Hemorrhage, Shadowform...).
@@ -100,7 +120,10 @@ export function knownAbilities(c: Character, data: GameData, fx?: TalentEffects)
     .map((f) => (f ? talentAbility(f.talent, cls) : null))
     .filter((a): a is Ability => !!a);
   return [
-    ...cls.abilities.filter((a) => a.level != null && a.level <= c.level).filter((a) => !a.races || a.races.includes(c.race)),
+    ...cls.abilities
+      .filter((a) => a.level != null && a.level <= c.level)
+      .filter((a) => !a.races || a.races.includes(c.race))
+      .filter((a) => !/-stance$/.test(a.id)), // stances are the stance buttons, not techniques
     ...fromTalents,
   ].map((orig) => {
     // Improved Shield Wall and similar: the ability gets its own limit instead of a shared one.
@@ -108,7 +131,7 @@ export function knownAbilities(c: Character, data: GameData, fx?: TalentEffects)
     let cost = a.cost ? atRank(a.cost.byRank, rank) : null;
     if (cost != null && e.cost[a.id]) cost = Math.max(e.cost[a.id].min, cost + e.cost[a.id].delta);
     if (cost != null && e.bonusActionSpellCost && a.kind === "spell" && a.action === "Bonus Action") cost = Math.max(1, cost - e.bonusActionSpellCost);
-    let dice = atRank(a.ranks, rank);
+    let dice = withModifiers(atRank(a.ranks, rank), a.text, mods);
     if (dice && e.diceBonus[a.id]) dice = `${dice} + ${e.diceBonus[a.id]}`;
     return {
       ability: a,
