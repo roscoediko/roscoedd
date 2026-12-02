@@ -22,7 +22,7 @@ Warriors don't cast spells. They fight. Each blow they land and each wound they 
 
 | Level | Prof. Bonus | Features | Max Rage | Talent Points |
 |---|---|---|---|---|
-| 1st | +2 | Rage, Battle Stance, Weapon Mastery, Techniques | 6 | — |
+| 1st | +2 | Rage, Battle Stance, Weapon Mastery, Grit, Techniques | 6 | — |
 | 2nd | +2 | Talents, Techniques | 6 | 1 |
 | 3rd | +2 | Techniques | 6 | 2 |
 | 4th | +2 | Ability Score Improvement, Defensive Stance, Techniques | 8 | 3 |
@@ -67,6 +67,10 @@ You always fight in one **stance**. You start knowing Battle Stance and learn De
 **Berserker Stance** *(10th level).* Your weapon attacks score a critical hit on a roll of 19–20. Attack rolls against you gain +1 to hit.
 
 > **Berserker Trial.** In Classic, warriors earned Berserker Stance through a class quest. Your GM may ask you to finish a trial (defeating a champion, enduring an ordeal, or earning a berserker's respect) before you can use the stance.
+
+### 1st Level: Grit
+
+As a bonus action, you dig in and shrug off your wounds. You regain hit points equal to **1d10 + your warrior level**. Once you use this feature, you can't use it again until you finish a short or long rest.
 
 ### 1st Level: Weapon Mastery
 
