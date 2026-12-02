@@ -340,7 +340,7 @@ class Warrior(Az):
         if self.level >= 5 and self.stance == "defensive" and melee and not self.reaction_used and self.rage >= 2:
             self.reaction_used = True
             self.rage -= 2                                    # Revenge: 2 Rage, fixed damage, no attack roll
-            battle.deal(self, attacker, (4, 6, 8)[self.tr - 1] + self.m("str") + self.gear + 2 * self.tal("imp_revenge"))
+            battle.deal(self, attacker, (4, 8, 12)[self.tr - 1] + self.m("str") + self.gear + 2 * self.tal("imp_revenge"))
             self.gain(1)                                      # counts as a weapon hit: magic bonus applies, gain 1 Rage
 
     def on_enemy_cast(self, battle, caster):
