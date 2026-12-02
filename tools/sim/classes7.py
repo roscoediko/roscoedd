@@ -890,7 +890,7 @@ class Paladin(Az):
 
     def __init__(self, level, gear=0):
         super().__init__("Paladin (retribution)", level, {"str": self.primary(level), "agi": 12, "sta": 13, "int": 10, "spi": 15, "pre": 8}, gear)
-        self.init_common(("spi", "pre"), mana_base=2 + level, mana_ability="spi")
+        self.init_common(("spi", "pre"), mana_base=level, mana_ability="spi")
         self.ac = 16
         self.atk = self.m("str") + self.pb + self.gear
         self.dc = 8 + self.m("spi") + self.pb
