@@ -39,17 +39,31 @@ const server = createServer(app.handle);
 server.on("upgrade", app.upgrade);
 
 server.listen(port, "0.0.0.0", () => {
-  const addresses = Object.values(networkInterfaces())
+  // Home and hotspot networks use 192.168.x, 10.x or 172.16-31.x; 100.64-127.x is Tailscale or another VPN.
+  const ips = Object.values(networkInterfaces())
     .flat()
     .filter((n) => n && n.family === "IPv4" && !n.internal)
-    .map((n) => `http://${n!.address}:${port}`);
+    .map((n) => n!.address);
+  const kind = (ip: string) => {
+    const [a, b] = ip.split(".").map(Number);
+    if (a === 192 && b === 168) return 0;
+    if (a === 10 || (a === 172 && b >= 16 && b <= 31)) return 1;
+    if (a === 100 && b >= 64 && b <= 127) return 3; // VPN
+    return 2;
+  };
+  ips.sort((x, y) => kind(x) - kind(y));
+  const addresses = ips.map((ip) => `http://${ip}:${port}`);
+  const wifi = ips.filter((ip) => kind(ip) < 3);
   console.log(`\nHeroes of Azeroth companion is running.`);
   console.log(`  Campaign folder: ${campaignDir}`);
-  console.log(`  On this laptop:  http://localhost:${port}`);
-  for (const a of addresses) console.log(`  On the Wi-Fi:    ${a}`);
-  if (addresses[0]) {
-    console.log(`\nPlayers can scan this to join (${addresses[0]}):`);
-    qrcode.generate(addresses[0], { small: true });
+  console.log(`  On this computer: http://localhost:${port}`);
+  ips.forEach((ip, i) =>
+    console.log(`  ${kind(ip) === 3 ? "VPN (Tailscale)" : "On the Wi-Fi"}:${kind(ip) === 3 ? " " : "    "}${addresses[i]}`));
+  if (wifi[0]) {
+    const url = `http://${wifi[0]}:${port}`;
+    console.log(`\nPlayers on the same Wi-Fi can scan this to join (${url}):`);
+    qrcode.generate(url, { small: true });
+    console.log("If a phone can't load it: allow Node.js through the firewall on private networks.");
   } else {
     console.log("\nNo Wi-Fi address found. Connect the laptop to the hotspot, then restart.");
   }
