@@ -8,6 +8,9 @@ import { findTalent, talentProblems } from "./talents";
 import { ARMOR_SPELLS } from "./armorSpells";
 import { variantsFor, VARIANTS } from "./variants";
 import { classRules } from "./classes";
+import { formById, formsFor } from "./forms";
+import { ASPECTS, aspectLimit } from "./aspects";
+import { bestAmmo } from "./derive";
 import type { Buff, Character, CombatState, GameData } from "./types";
 
 export interface Result {
@@ -39,7 +42,22 @@ export function emptyState(): CombatState {
   };
 }
 
+/** Which pool holds Rage, Energy or Mana: your main resource, or a druid form's. */
+function poolOf(s: Sheet, kind: string | undefined): "resource" | "form" | null {
+  if (!kind || kind === s.resource.kind) return "resource";
+  if (s.formResource?.kind === kind) return "form";
+  return null;
+}
+/** Add to the pool that holds `kind` (if you have it). Returns true if you had that pool. */
+function addPool(c: Character, s: Sheet, kind: string, n: number): boolean {
+  const p = poolOf(s, kind);
+  if (p === "resource" && s.resource.kind === kind) { c.state.resource += n; return true; }
+  if (p === "form") { c.state.formResource = (c.state.formResource ?? 0) + n; return true; }
+  return false;
+}
+
 const capResource = (c: Character, s: Sheet) => {
+  if (s.formResource) c.state.formResource = Math.max(0, Math.min(s.formResource.max, c.state.formResource ?? 0));
   c.state.resource = Math.max(0, Math.min(s.resource.max, c.state.resource));
 };
 
@@ -98,7 +116,16 @@ export function useAbility(orig: Character, data: GameData, abilityId: string, o
 
   // Resource cost; "2+ Rage" techniques may spend more.
   const cost = (variant?.cost ?? known.cost ?? 0) + (a.cost?.more ? Math.max(0, opts.extra ?? 0) : 0);
-  if (cost > c.state.resource) return fail(orig, `Not enough ${sheet.resource.name} (${a.name} costs ${cost}).`);
+  // Druids: Rage techniques need Bear Form, Energy techniques Cat Form; most forms can't cast spells.
+  const costKind = a.cost?.resource;
+  const pool = poolOf(sheet, costKind);
+  if (cost > 0 && !pool) return fail(orig, `${a.name} uses ${costKind === "rage" ? "Rage: shift into Bear Form" : "Energy: shift into Cat Form"} first.`);
+  const form = formById(c.state.form);
+  if (c.classId === "druid" && form && a.kind === "spell" && form.spells !== "all" && !(Array.isArray(form.spells) && form.spells.includes(a.id)))
+    return fail(orig, `You can't cast ${a.name} in ${form.name}. Leave the form first (free).`);
+  const have = pool === "form" ? c.state.formResource ?? 0 : c.state.resource;
+  const poolName = pool === "form" ? sheet.formResource!.name : sheet.resource.name;
+  if (cost > have) return fail(orig, `Not enough ${poolName} (${a.name} costs ${cost}).`);
 
   // Finishers need and spend all Combo Points.
   let spent = 0;
@@ -109,8 +136,9 @@ export function useAbility(orig: Character, data: GameData, abilityId: string, o
     c.state.comboTarget = "";
   }
 
-  c.state.resource -= cost;
-  if (sheet.resource.kind === "mana" && cost > 0) c.state.manaSpentThisTurn = true;
+  if (pool === "form") c.state.formResource = (c.state.formResource ?? 0) - cost;
+  else c.state.resource -= cost;
+  if (pool === "resource" && sheet.resource.kind === "mana" && cost > 0) c.state.manaSpentThisTurn = true;
   if (a.cooldown) c.state.cooldowns[a.id] = 2; // usable again after the end of your next turn
   if (limitId) c.state.used[limitId] = (c.state.used[limitId] ?? 0) + 1;
   if (needsShard) c.state.soulShards = (c.state.soulShards ?? 0) - 1;
@@ -129,13 +157,15 @@ export function useAbility(orig: Character, data: GameData, abilityId: string, o
 
   const fx = sheet.talentEffects;
   // Rage from the technique itself (Charge 2, Bloodrage 3, Revenge 1, plus talents).
-  const rageGain = sheet.resource.kind === "rage" ? fx.rageGain[a.id] ?? 0 : 0;
-  c.state.resource += rageGain;
+  const rageGain = poolOf(sheet, "rage") ? fx.rageGain[a.id] ?? 0 : 0;
+  if (rageGain) addPool(c, sheet, "rage", rageGain);
   if (a.id === "bloodrage") c.state.hp = Math.max(0, c.state.hp - c.level);
   // Relentless Strikes: a finisher refunds 1 Energy per Combo Point spent.
-  if (spent && fx.relentlessStrikes) c.state.resource += spent;
+  if (spent && fx.relentlessStrikes) addPool(c, sheet, "energy", spent);
   const hit = known.attack ? opts.hit !== false : undefined;
-  if (hit && sheet.resource.kind === "rage") c.state.resource += 1; // hitting with a weapon builds Rage
+  const rageHit = !!hit && c.state.inCombat && addPool(c, sheet, "rage", 1); // hitting with a weapon builds Rage
+  // Shots use ammunition.
+  if (known.attack && /ranged weapon attack/i.test(a.text)) spendAmmo(c, data);
   let gained = 0;
   if (known.combo && (hit !== false || !known.combo.onHit)) {
     const target = (opts.target ?? "").trim() || c.state.comboTarget || "target";
@@ -154,7 +184,7 @@ export function useAbility(orig: Character, data: GameData, abilityId: string, o
   let tail = hit === true ? ": hit" : hit === false ? ": miss" : "";
   if (rageGain) tail += ` (+${rageGain} Rage${a.id === "bloodrage" ? `, −${c.level} HP` : ""})`;
   if (spent && fx.relentlessStrikes) tail += ` (+${spent} Energy, Relentless Strikes)`;
-  if (hit && sheet.resource.kind === "rage") tail += " (+1 Rage)";
+  if (rageHit) tail += " (+1 Rage)";
   if (gained) tail += ` (+${gained} Combo Point${gained > 1 ? "s" : ""} on ${c.state.comboTarget})`;
   if (special.note) tail += ` (${special.note})`;
   if (variant) parts[0] = variant.name;
@@ -215,13 +245,14 @@ function specialEffects(c: Character, data: GameData, sheet: Sheet, id: string, 
 }
 
 /** A plain weapon attack: a hit builds 1 Rage for Warriors. The dice are rolled at the table or with the roller. */
-export function weaponAttack(orig: Character, data: GameData, weapon: string, hit: boolean): Result {
+export function weaponAttack(orig: Character, data: GameData, weapon: string, hit: boolean, slot?: string): Result {
   const c = clone(orig);
   const sheet = derive(c, data);
-  if (hit && sheet.resource.kind === "rage" && c.state.inCombat) c.state.resource += 1;
+  const rageHit = hit && c.state.inCombat && addPool(c, sheet, "rage", 1);
+  if (slot === "ranged") spendAmmo(c, data);
   if (c.state.inCombat) c.state.economy = { ...(c.state.economy ?? freshEconomy()), action: true };
   capResource(c, sheet);
-  return done(c, `${c.name} attacks with ${weapon.slice(0, 40)}: ${hit ? "hit" : "miss"}${hit && sheet.resource.kind === "rage" && c.state.inCombat ? " (+1 Rage)" : ""}.`);
+  return done(c, `${c.name} attacks with ${weapon.slice(0, 40)}: ${hit ? "hit" : "miss"}${rageHit ? " (+1 Rage)" : ""}.`);
 }
 
 /** Limited features that aren't abilities: Grit, Indomitable Will, Unbreakable, Stroke of Luck. */
@@ -263,6 +294,9 @@ export function startCombat(orig: Character, data: GameData, opts: { initiative?
   c.state.comboPoints = 0;
   c.state.comboTarget = "";
   if (sheet.resource.kind === "rage") c.state.resource = c.level >= 20 ? 4 : 1; // Warlord: 4 at 20th
+  if (sheet.formResource?.kind === "energy") c.state.formResource = sheet.formResource.max; // already in Cat Form: full Energy
+  if (sheet.formResource?.kind === "rage") c.state.formResource = (c.state.formResource ?? 0) + 1; // Bear gains Rage like a warrior
+  c.state.ammoFired = 0;
   if (sheet.resource.kind === "energy") c.state.resource = sheet.resource.max;
   if (c.classId === "warrior" && !c.state.stance) c.state.stance = "battle";
   c.state.potionUsed = false;
@@ -288,6 +322,7 @@ export function endTurn(orig: Character, data: GameData, opts: { keepReaction?: 
   let gained = 0;
   const before = c.state.resource;
   if (sheet.resource.kind === "energy") c.state.resource += 6;
+  if (sheet.formResource?.kind === "energy" && c.state.inCombat) c.state.formResource = (c.state.formResource ?? 0) + 6;
   if (sheet.resource.kind === "mana") {
     const regen = Math.max(1, (Math.max(1, sheet.mods.spi) + c.state.buffs.reduce((t, b) => t + (b.effects?.spiritRegen ?? 0), 0))
       * (c.classId === "mage" && c.level >= 20 ? 2 : 1) // Archmage: twice as much
@@ -324,6 +359,15 @@ export function endCombat(orig: Character, data: GameData): Result {
   c.state.comboPoints = 0;
   c.state.comboTarget = "";
   if (sheet.resource.kind === "rage") c.state.resource = 0;
+  if (sheet.formResource) c.state.formResource = sheet.formResource.kind === "energy" ? sheet.formResource.max : 0;
+  // Half the arrows fired come back after a fight (bullets don't).
+  if (c.state.ammoFired && c.state.ammoRef) {
+    const back = Math.floor(c.state.ammoFired / 2);
+    const stack = c.inventory.find((i) => i.ref === c.state.ammoRef);
+    if (back && stack) stack.qty += back;
+    else if (back) c.inventory.push({ uid: newUid(), name: data.items.ammo.find((x) => `ammo:${x.id}` === c.state.ammoRef)?.name ?? "Arrow", qty: back, ref: c.state.ammoRef });
+  }
+  c.state.ammoFired = 0;
   if (sheet.resource.kind === "energy") c.state.resource = sheet.resource.max;
   return done(c, `${c.name} is out of combat.`);
 }
@@ -372,10 +416,13 @@ export function takeDamage(orig: Character, data: GameData, amount: number): Res
   c.state.hp = Math.max(0, c.state.hp - left);
   // Warriors gain 1 Rage when a creature damages them (once per creature's turn: one Damage entry per hit).
   let note = "";
-  if (sheet.resource.kind === "rage" && c.state.inCombat && amount > 0) {
-    c.state.resource = Math.min(sheet.resource.max, c.state.resource + 1);
+  if (c.state.inCombat && amount > 0 && poolOf(sheet, "rage")) {
+    addPool(c, sheet, "rage", 1);
+    capResource(c, sheet);
     note = " (+1 Rage)";
   }
+  // A druid at 0 HP drops out of form.
+  if (c.state.hp === 0 && c.state.form) { c.state.form = undefined; c.state.formResource = 0; }
   if (c.state.hp === 0) {
     const unbreakable = sheet.trackers.find((t) => t.id === "unbreakable");
     note += unbreakable && (c.state.used.unbreakable ?? 0) < unbreakable.max ? " (Unbreakable is available)" : " and drops to 0 HP";
@@ -786,4 +833,115 @@ export function companionHp(orig: Character, data: GameData, delta: number): Res
     return done(c, `${name} drops to 0 HP${c.classId === "warlock" ? " and returns to the Twisting Nether" : ""}.`);
   }
   return done(c, `${name} ${delta < 0 ? `takes ${-delta} damage` : `regains ${delta} HP`} (${comp.hp}/${max}).`);
+}
+
+// ----------------------------------------------------------------- Hunter: ammunition, Aspects, pets
+
+/** One piece of ammunition per ranged shot, from the best stack you can use. */
+function spendAmmo(c: Character, data: GameData) {
+  const w = data.items.weapons.find((x) => x.id === c.equipment.ranged);
+  if (!w) return;
+  const a = bestAmmo(c, data, w);
+  if (!a) return;
+  c.inventory = c.inventory.map((i) => (i.uid === a.uid ? { ...i, qty: i.qty - 1 } : i)).filter((i) => i.qty > 0);
+  if (a.kind === "arrow") {
+    c.state.ammoFired = (c.state.ammoFired ?? 0) + 1;
+    const id = data.items.ammo.find((x) => x.name === a.name)?.id;
+    c.state.ammoRef = id ? `ammo:${id}` : c.state.ammoRef;
+  }
+}
+
+/** Take on an Aspect (bonus action, 1 Mana), or drop it (free). One at a time; two from 14th level. */
+export function setAspect(orig: Character, id: string): Result {
+  const asp = ASPECTS.find((x) => x.id === id);
+  if (!asp || asp.level > orig.level) return fail(orig, "You don't know that Aspect yet.");
+  const c = clone(orig);
+  const active = c.state.aspects ?? [];
+  if (active.includes(id)) {
+    c.state.aspects = active.filter((x) => x !== id);
+    return done(c, `${c.name} drops ${asp.name}.`);
+  }
+  if (c.state.resource < 1) return fail(orig, "An Aspect costs 1 Mana.");
+  const eco = c.state.economy ?? freshEconomy();
+  if (c.state.inCombat && eco.bonus) return fail(orig, "You've already used your bonus action this turn.");
+  c.state.resource -= 1;
+  c.state.manaSpentThisTurn = true;
+  if (c.state.inCombat) c.state.economy = { ...eco, bonus: true };
+  c.state.aspects = [...active, id].slice(-aspectLimit(c.level));
+  return done(c, `${c.name} takes on ${asp.name}.`);
+}
+
+/** Tame a beast or call your pet (Hunter); give it a name. */
+export function tamePet(orig: Character, data: GameData, familyId: string, name?: string): Result {
+  if (orig.classId !== "hunter") return summon(orig, data, familyId);
+  const def = data.classes.hunter.companions?.find((d) => d.id === familyId);
+  if (!def) return fail(orig, "Unknown beast family.");
+  const c = clone(orig);
+  c.state.companion = { id: def.id, hp: 0, name: (name ?? "").trim().slice(0, 30) || undefined };
+  c.state.companion.hp = derive(c, data).companion?.hpMax ?? 1;
+  return done(c, `${c.name} tames ${c.state.companion.name ? `${c.state.companion.name} the ${def.name.toLowerCase()}` : `a ${def.name.toLowerCase()}`}.`);
+}
+
+/** Mend Pet (2 / 3 / 4 Mana by rank) heals the pet; Revive Pet (4 Mana) brings it back at half HP. */
+export function mendPet(orig: Character, data: GameData, total: number): Result {
+  const sheet = derive(orig, data);
+  if (!orig.state.companion || !sheet.companion) return fail(orig, "No pet with you.");
+  if (orig.state.companion.hp <= 0) return fail(orig, "Your pet is dead: Revive Pet first.");
+  const cost = orig.level >= 11 ? 4 : orig.level >= 5 ? 3 : 2;
+  if (orig.state.resource < cost) return fail(orig, `Mend Pet costs ${cost} Mana.`);
+  const c = clone(orig);
+  c.state.resource -= cost;
+  c.state.manaSpentThisTurn = true;
+  c.state.companion!.hp = Math.min(sheet.companion.hpMax, c.state.companion!.hp + Math.max(0, Math.trunc(total)));
+  return done(c, `${c.name} mends ${sheet.companion.name ?? sheet.companion.def.name} for ${total} (${cost} Mana).`);
+}
+
+export function revivePet(orig: Character, data: GameData): Result {
+  const sheet = derive(orig, data);
+  if (!orig.state.companion || !sheet.companion) return fail(orig, "No pet to revive.");
+  if (orig.state.companion.hp > 0) return fail(orig, "Your pet is alive.");
+  if (orig.state.resource < 4) return fail(orig, "Revive Pet costs 4 Mana.");
+  const c = clone(orig);
+  c.state.resource -= 4;
+  const full = (c.talents?.["improved-revive-pet"] ?? 0) > 0;
+  c.state.companion!.hp = full ? sheet.companion.hpMax : Math.floor(sheet.companion.hpMax / 2);
+  return done(c, `${c.name} revives ${sheet.companion.name ?? sheet.companion.def.name}.`);
+}
+
+// ----------------------------------------------------------------- Druid: forms
+
+/** Shift into a form (bonus action, 2 Mana; free with Natural Shapeshifter or at 20th), or leave it (free). */
+export function shift(orig: Character, data: GameData, formId: string | null): Result {
+  const c = clone(orig);
+  if (!formId) {
+    if (!c.state.form) return fail(orig, "You're in your normal form.");
+    const name = formById(c.state.form)?.name;
+    c.state.form = undefined;
+    c.state.formResource = 0;
+    c.state.comboPoints = 0;
+    c.state.comboTarget = "";
+    return done(c, `${c.name} leaves ${name}.`);
+  }
+  const form = formsFor(c.level, c.talents ?? {}).find((f) => f.id === formId);
+  if (!form) return fail(orig, "You don't know that form yet.");
+  const sheet = derive(c, data);
+  const free = sheet.talentEffects.freeShift || c.level >= 20;
+  if (!free && c.state.resource < 2) return fail(orig, "Shifting costs 2 Mana.");
+  const eco = c.state.economy ?? freshEconomy();
+  if (c.state.inCombat && eco.bonus) return fail(orig, "You've already used your bonus action this turn.");
+  if (!free) { c.state.resource -= 2; c.state.manaSpentThisTurn = true; }
+  if (c.state.inCombat) c.state.economy = { ...eco, bonus: true };
+  c.state.form = form.id;
+  c.state.comboPoints = 0;
+  c.state.comboTarget = "";
+  // Rage starts at 0, Energy at 0 in combat (full outside it); Archdruid and Furor give a head start.
+  const furor = sheet.talentEffects.furor;
+  if (form.resource === "rage") c.state.formResource = Math.max(c.level >= 20 ? 4 : 0, furor ? 3 : 0);
+  else if (form.resource === "energy") c.state.formResource = c.state.inCombat ? Math.max(c.level >= 20 ? 6 : 0, furor ? 4 : 0) : 10;
+  else c.state.formResource = 0;
+  // Keep HP in step with the new maximum (forms add hit points).
+  const after = derive(c, data);
+  const gain = after.hpMax - sheet.hpMax;
+  if (gain > 0) c.state.hp += gain;
+  return done(c, `${c.name} shifts into ${form.name}${free ? "" : " (2 Mana)"}.`);
 }

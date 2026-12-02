@@ -12,7 +12,7 @@ import { RestTab } from "./Rest";
 import { InventoryTab } from "./Inventory";
 import { ShortRestDialog } from "./RestDialog";
 import { CompanionCard } from "./Companion";
-import { variantsFor } from "@azeroth/rules";
+import { variantsFor, formsFor, ASPECTS } from "@azeroth/rules";
 import { useEffect } from "react";
 import { itemInfo, supportOf as supportFor, wellFedEffects as wellFed } from "@azeroth/rules";
 const itemInfoOf = (ctx: Ctx, i: { name: string; ref?: string }) => itemInfo(ctx.data, i).detail;
@@ -117,8 +117,11 @@ function Combat({ ctx, c, sheet }: { ctx: Ctx; c: Character; sheet: Sheet }) {
         <div className="row">
           <div className="grow">
             <Bar value={s.resource} max={sheet.resource.max} kind={`${sheet.resource.kind} slim`} label={`${s.resource} / ${sheet.resource.max} ${sheet.resource.name}`} />
+            {sheet.formResource && (
+              <Bar value={s.formResource ?? 0} max={sheet.formResource.max} kind={`${sheet.formResource.kind} slim`} label={`${s.formResource ?? 0} / ${sheet.formResource.max} ${sheet.formResource.name}`} />
+            )}
           </div>
-          {sheet.resource.kind === "energy" && (
+          {(sheet.resource.kind === "energy" || sheet.formResource?.kind === "energy") && (
             <span className="pips" title={s.comboTarget ? `Combo Points on ${s.comboTarget}` : "Combo Points"}>{[1, 2, 3, 4, 5].map((i) => <i key={i} className={i <= s.comboPoints ? "on" : ""} />)}</span>
           )}
         </div>
@@ -197,7 +200,24 @@ function Combat({ ctx, c, sheet }: { ctx: Ctx; c: Character; sheet: Sheet }) {
             ))}
           </div>
         )}
-        {sheet.resource.kind === "energy" && (
+        {c.classId === "druid" && (
+          <div className="chips">
+            <button className={!s.form ? "chip on" : "chip"} onClick={() => s.form && act({ type: "shift", formId: null })}>Normal form</button>
+            {formsFor(c.level, c.talents ?? {}).map((f) => (
+              <button key={f.id} className={s.form === f.id ? "chip on" : "chip"} title={f.text} onClick={() => s.form !== f.id && act({ type: "shift", formId: f.id })}>{f.name}</button>
+            ))}
+          </div>
+        )}
+        {c.classId === "druid" && s.form && <p className="muted small">{formsFor(c.level, c.talents ?? {}).find((f) => f.id === s.form)?.text}</p>}
+        {c.classId === "hunter" && ASPECTS.some((x) => x.level <= c.level) && (
+          <div className="chips">
+            {ASPECTS.filter((x) => x.level <= c.level).map((x) => (
+              <button key={x.id} className={s.aspects?.includes(x.id) ? "chip on" : "chip"} title={x.text} onClick={() => act({ type: "aspect", id: x.id })}>{x.name.replace("Aspect of the ", "")}</button>
+            ))}
+          </div>
+        )}
+        {c.classId === "hunter" && (s.aspects ?? []).map((id) => <p key={id} className="muted small">{ASPECTS.find((x) => x.id === id)?.name}: {ASPECTS.find((x) => x.id === id)?.text}</p>)}
+        {(sheet.resource.kind === "energy" || sheet.formResource?.kind === "energy") && (
           <div className="row wrap">
             <input value={target} onChange={(e) => setTarget(e.target.value)} placeholder="Target (who you're attacking)" className="grow" aria-label="Combo target" />
             <button className="ghost small" onClick={() => act({ type: "combo", amount: 1, target })}>+1 CP</button>
@@ -206,7 +226,7 @@ function Combat({ ctx, c, sheet }: { ctx: Ctx; c: Character; sheet: Sheet }) {
         )}
         {sheet.resource.kind !== "energy" && (
           <div className="row small">
-            <span className="muted grow">{sheet.resource.kind === "rage" ? "Rage comes from initiative, weapon hits and damage you take in combat." : ""}</span>
+            <span className="muted grow">{sheet.resource.kind === "rage" || sheet.formResource?.kind === "rage" ? "Rage comes from initiative, weapon hits and damage you take in combat." : ""}</span>
             <button className="ghost small" onClick={() => act({ type: "gainResource", amount: 1 })}>+1 {sheet.resource.name}</button>
             <button className="ghost small" onClick={() => act({ type: "gainResource", amount: -1 })}>−1</button>
           </div>
@@ -229,7 +249,10 @@ function Combat({ ctx, c, sheet }: { ctx: Ctx; c: Character; sheet: Sheet }) {
       )}
 
       {attacking && (
-        <AttackDialog ctx={ctx} c={c} sheet={sheet} weapon={attacking.weapon ?? sheet.attacks[0]} technique={attacking.technique} target={target}
+        <AttackDialog ctx={ctx} c={c} sheet={sheet} target={target}
+          weapon={attacking.weapon ?? (attacking.technique && /ranged weapon attack/i.test(attacking.technique.ability.text)
+            ? sheet.attacks.find((a) => a.slot === "ranged") ?? sheet.attacks[0] : sheet.attacks.find((a) => a.slot !== "ranged" && a.slot !== "wand") ?? sheet.attacks[0])}
+          technique={attacking.technique}
           act={act} onClose={() => setAttacking(null)} />
       )}
 
@@ -399,7 +422,12 @@ function AbilityList({ ctx, c, sheet, compact, target, onAttack }: {
       if ((c.state.used[limit] ?? 0) >= max) return "Used";
     }
     if (c.state.inCombat && /only once per combat/i.test(a.text) && c.state.combatUses?.[a.id]) return "Used";
-    if ((k.cost ?? 0) > c.state.resource) return `Need ${k.cost}`;
+    const kind = a.cost?.resource;
+    if (kind && kind !== sheet.resource.kind && sheet.formResource?.kind !== kind && (k.cost ?? 0) > 0) return kind === "rage" ? "Bear Form" : "Cat Form";
+    const form = formsFor(c.level, c.talents ?? {}).find((f) => f.id === c.state.form);
+    if (form && a.kind === "spell" && form.spells !== "all" && !(Array.isArray(form.spells) && form.spells.includes(a.id))) return "In form";
+    const have = kind && kind === sheet.formResource?.kind ? c.state.formResource ?? 0 : c.state.resource;
+    if ((k.cost ?? 0) > have) return `Need ${k.cost}`;
     if (a.type === "Finisher" && c.state.comboPoints < 1) return "No CP";
     return null;
   };
@@ -460,7 +488,7 @@ function AbilityList({ ctx, c, sheet, compact, target, onAttack }: {
                   {k.dice && /\dd\d/.test(k.dice) && (
                     <button className="tag roll" title="Roll it" onClick={() => ctx.roll({ title: a.name, dice: abilityDice(k.dice!, c.state.comboPoints), who: c.name })}>🎲 {k.dice}</button>
                   )}
-                  {k.cost != null && k.cost > 0 && <span className={`tag ${sheet.resource.kind}`}>{k.cost}{a.cost?.more ? "+" : ""} {sheet.resource.name}</span>}
+                  {k.cost != null && k.cost > 0 && <span className={`tag ${a.cost?.resource ?? sheet.resource.kind}`}>{k.cost}{a.cost?.more ? "+" : ""} {a.cost?.resource ? a.cost.resource[0].toUpperCase() + a.cost.resource.slice(1) : sheet.resource.name}</span>}
                   {a.action && <span className="muted">{a.action}</span>}
                   {a.cooldown && <span className="muted">CD</span>}
                   {a.perRest && <span className="muted">1/{a.perRest} rest</span>}

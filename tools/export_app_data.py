@@ -285,10 +285,20 @@ def export_items():
             continue  # anti-venoms: no healing
         for i, n in enumerate(names):
             bandages.append({"id": slug(n + " bandage"), "name": f"{n} bandage", "heals": heals[min(i, len(heals) - 1)]})
-    if len(armor) < 10 or len(weapons) < 30 or not potions or not wands or len(food) < 9 or len(cooked) < 8:
+    # Ammunition (Chapter 6): arrows and bullets by tier, sold per 20.
+    ammo = []
+    asec = text.split("## Ammunition", 1)[1]
+    for r in first_table(asec)[1:]:
+        tier = {"I": 1, "II": 2, "III": 3, "IV": 4, "V": 5}[r[0].strip()]
+        bonus = int(r[3].replace("+", ""))
+        lvl = int(re.match(r"(\d+)", r[4]).group(1))
+        price = re.match(r"([\dgsc ]+)", r[5]).group(1).strip()
+        for kind, nm in (("arrow", r[1]), ("bullet", r[2])):
+            ammo.append({"id": slug(nm), "name": nm[0].upper() + nm[1:], "kind": kind, "tier": tier, "bonus": bonus, "level": lvl, "pricePer20": price})
+    if len(armor) < 10 or len(weapons) < 30 or not potions or not wands or len(food) < 9 or len(cooked) < 8 or len(ammo) < 10:
         PROBLEMS.append(f"items: armor {len(armor)}, weapons {len(weapons)}, wands {len(wands)}, potions {len(potions)}, food {len(food)}, cooked {len(cooked)}")
     return {"weapons": weapons, "armor": armor, "wands": wands, "potions": potions, "quality": quality,
-            "food": food, "drink": drink, "cooked": cooked, "bandages": bandages}
+            "food": food, "drink": drink, "cooked": cooked, "bandages": bandages, "ammo": ammo}
 
 
 # --------------------------------------------------------------------------- classes
@@ -356,8 +366,13 @@ def parse_abilities(text, resource):
                 entry["cost"] = {"resource": "mana", "byRank": [0]}
         else:
             entry["type"] = meta[0]
+            ranked = re.search(r"((?:\d+\s*/\s*)+\d+)\s*(Rage|Energy|Mana)", joined)  # "2 / 3 / 4 Mana" (Hunter)
             m = COST.search(joined)
-            if m:
+            if ranked:
+                entry["cost"] = {"resource": ranked.group(2).lower(), "byRank": [int(x) for x in re.findall(r"\d+", ranked.group(1))], "more": False}
+                if "Rank II and III only" in joined:
+                    entry["cost"]["byRank"] = [None] + entry["cost"]["byRank"]
+            elif m:
                 entry["cost"] = {"resource": m.group(2).lower(), "byRank": [int(m.group(1))], "more": "+" in joined.split(m.group(2))[0][-3:]}
         entry["cooldown"] = "Cooldown" in meta
         entry["perRest"] = per_rest(desc, joined)
@@ -444,6 +459,25 @@ def parse_companions(cid, text):
             out.append({"id": slug(nm), "name": nm, "level": int(lvl.group(1)) if lvl else (17 if nm == "Infernal" else 1), "description": desc.strip(),
                         "ac": stats.get("AC", "12"), "hp": stats.get("HP", "10"), "speed": stats.get("Speed", "30 ft"),
                         "attack": attack, "features": feats, "summon": nm != "Infernal"})
+    if cid == "hunter":
+        pets = dict(sections(text, 2)).get("Pets", "")
+        types = {}
+        for r in first_table(dict(sections(pets, 3)).get("Pet Stat Blocks", ""))[1:]:
+            tname = re.sub(r"\*", "", r[0]).strip()
+            dice = re.findall(r"(\d+d\d+)", r[4])
+            types[tname] = {"ac": r[1], "hp": r[2], "speed": r[3], "ranks": (dice + [dice[-1]] * 3)[:3]}
+        growl = "Your bonus action to command. A creature within 5 feet of your pet must succeed on a Spirit saving throw or be Taunted by it until the end of your next turn."
+        for r in first_table(dict(sections(pets, 3)).get("Pet Families", ""))[1:]:
+            fam, ptype, diet, special = re.sub(r"\*", "", r[0]).strip(), r[1].strip(), r[2].strip(), clean(r[3])
+            t = types.get(ptype)
+            if not t:
+                continue
+            ac = t["ac"] + (" + 2" if re.search(r"\+2 AC", special) else "")
+            hp = t["hp"] + (" + L" if re.search(r"\+L hit points", special) else "")
+            out.append({"id": slug(fam), "name": fam, "level": 1, "description": f"{ptype} pet. Eats: {diet}.",
+                        "ac": ac, "hp": hp, "speed": t["speed"],
+                        "attack": {"name": "Bite or Claw", "spell": False, "ranks": t["ranks"], "plus": "½PB", "type": "slashing"},
+                        "features": [{"name": "Growl", "text": growl}, {"name": fam, "text": special}], "summon": True})
     return out
 
 
@@ -584,7 +618,7 @@ def main():
             "items.json": export_items(), "bestiary.json": export_bestiary()}
     classes = {cid: parse_class(cid) for cid in CLASSES}
     data["classes/index.json"] = {"classes": [{"id": c["id"], "name": c["name"], "primaryAbility": c["primaryAbility"],
-                                               "enabled": c["id"] in ("warrior", "rogue", "priest", "mage", "warlock")} for c in classes.values()]}
+                                               "enabled": c["id"] in ("warrior", "rogue", "priest", "mage", "warlock", "hunter", "druid")} for c in classes.values()]}
     for cid, c in classes.items():
         data[f"classes/{cid}.json"] = c
     for p in PROBLEMS:

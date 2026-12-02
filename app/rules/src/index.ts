@@ -15,3 +15,5 @@ export * from "./monsters";
 export * from "./armorSpells";
 export * from "./variants";
 export * from "./companions";
+export * from "./aspects";
+export * from "./forms";

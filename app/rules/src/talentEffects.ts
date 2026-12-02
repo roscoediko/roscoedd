@@ -59,6 +59,14 @@ export interface TalentEffects {
   companionDamage: number;
   companionExtraDie: Record<string, number>;
   bloodPactBonus: number;
+  /** Hunter: ranged damage and attack, pet AC, cost changes by technique type (Shot, Sting). */
+  rangedDamage: number;
+  rangedAttack: number;
+  companionAc: number;
+  typeCost: Record<string, number>;
+  /** Druid: shifting is free; Furor's Rage/Energy on shifting. */
+  freeShift: boolean;
+  furor: boolean;
 }
 
 const blank = (): TalentEffects => ({
@@ -69,6 +77,7 @@ const blank = (): TalentEffects => ({
   armorSpellAc: 0, noCooldown: [], actionOverride: {}, schoolCost: {}, flow: false, regenDelta: 0,
   lifeTapBonus: 0, healthstoneDice: 0, funnelMultiplier: 2, freeSummon: false,
   companionHp: 0, companionDamage: 0, companionExtraDie: {}, bloodPactBonus: 0,
+  rangedDamage: 0, rangedAttack: 0, companionAc: 0, typeCost: {}, freeShift: false, furor: false,
 });
 
 type Rule = (e: TalentEffects, rank: number, c: Character, pb: number) => void;
@@ -144,13 +153,38 @@ const RULES: Record<string, Rule> = {
   "improved-lash-of-pain": (e) => { e.companionExtraDie["succubus"] = 1; },
   "improved-succubus": (e) => { e.companionExtraDie["succubus-flat"] = 2; },
   "improved-corruption": (e) => { e.actionOverride["corruption"] = "Bonus Action"; },
+  // Hunter (class-specific ids where another class shares the name)
+  "hunter:thick-hide": (e) => { e.companionAc += 1; },
+  "hunter:lightning-reflexes": () => {}, // Agility, applied to the scores
+  "hunter:ferocity": () => {}, // pet critical range: at the table
+  "endurance-training": (e, r, c) => { e.companionHp += r * c.level; },
+  "unleashed-fury": (e, r) => { e.companionDamage += r; },
+  "efficiency": (e) => { e.typeCost["Shot"] = -1; e.typeCost["Sting"] = -1; },
+  "improved-arcane-shot": (e) => { e.noCooldown.push("arcane-shot"); },
+  "ranged-weapon-specialization": (e, r) => { e.rangedDamage += r; },
+  "survivalist": (e) => { e.hpPerLevel += 1; },
+  "surefooted": (e) => { e.meleeAttack += 1; e.rangedAttack += 1; },
+  // Druid
+  "druid:thick-hide": () => {}, // +1 AC in forms, applied in derive
+  "druid:ferocity": (e) => { cheaper(["maul", "swipe", "claw", "rake"], 1, 0)(e, 1, {} as Character, 0); },
+  "improved-shred": cheaper(["shred"], 2, 0),
+  "natural-shapeshifter": (e) => { e.freeShift = true; },
+  "furor": (e) => { e.furor = true; },
+  "moonglow": cheaper(["wrath", "starfire", "moonfire", "insect-swarm", "hurricane", "entangling-roots", "faerie-fire"], 1, 1),
+  "improved-wrath": cheaper(["wrath"], 1, 1),
+  "tranquil-spirit": cheaper(["healing-touch", "tranquility"], 1, 1),
+  "reflection": (e, r) => { e.flow = true; if (r >= 2) e.meditationFull = true; },
+  "improved-healing-touch": (e, r) => { e.diceBonus["healing-touch"] = 2 * r; },
+  "improved-rejuvenation": (e, r) => { e.diceBonus["rejuvenation"] = r; },
 };
 
 /** Which talents the app applies by itself (the rest are applied at the table). */
-export const AUTOMATED_TALENTS = new Set(Object.keys(RULES).filter((k) => !["improved-sunder-armor", "improved-eviscerate"].includes(k)));
+export const AUTOMATED_TALENTS = new Set(
+  Object.keys(RULES).filter((k) => !["improved-sunder-armor", "improved-eviscerate", "hunter:ferocity"].includes(k)).map((k) => k.replace(/^\w+:/, "")),
+);
 
 export function talentEffects(c: Character, pb: number): TalentEffects {
   const e = blank();
-  for (const [id, rank] of Object.entries(c.talents ?? {})) if (rank > 0) RULES[id]?.(e, rank, c, pb);
+  for (const [id, rank] of Object.entries(c.talents ?? {})) if (rank > 0) (RULES[`${c.classId}:${id}`] ?? RULES[id])?.(e, rank, c, pb);
   return e;
 }

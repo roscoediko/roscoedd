@@ -92,6 +92,24 @@ export const CLASS_RULES: Record<string, ClassRules> = {
     rankLevels: [5, 11],
     trackers: (c) => (c.level >= 2 ? [{ id: "conjured-refreshment", name: "Conjured Refreshment", max: 1, reset: "long", featureId: "conjured-refreshment" }] : []),
   },
+  // Chapter 4, Hunter: Mana = Base Mana + Spirit modifier; techniques use Agility for DCs; pets rank at 9th/15th.
+  hunter: {
+    resource: "mana",
+    resourceName: "Mana",
+    maxResource: (c, cls, mod) => tableColumn(cls, c.level, "Base Mana") + mod("spi"),
+    castingAbility: "agi",
+    rankLevels: [9, 15],
+    trackers: () => [],
+  },
+  // Chapter 4, Druid: Mana = Base Mana + Spirit modifier (+ Spirit score at 20th, Archdruid); forms add Rage or Energy.
+  druid: {
+    resource: "mana",
+    resourceName: "Mana",
+    maxResource: (c, cls, mod, score) => tableColumn(cls, c.level, "Base Mana") + mod("spi") + (c.level >= 20 ? score("spi") : 0),
+    castingAbility: "spi",
+    rankLevels: [5, 11],
+    trackers: () => [],
+  },
   // Chapter 4, Warlock: as the Mage (Lord of Demons adds the Intellect score at 20th); Soul Shards; demons.
   warlock: {
     resource: "mana",
@@ -119,6 +137,8 @@ export const STARTING_EQUIPMENT: Record<string, { equipment: Character["equipmen
   priest: { equipment: { armor: "robe-or-vestments", mainHand: "mace", ranged: "apprentice-s-wand" } },
   mage: { equipment: { armor: "robe-or-vestments", mainHand: "quarterstaff", ranged: "apprentice-s-wand" } },
   warlock: { equipment: { armor: "robe-or-vestments", mainHand: "dagger", ranged: "apprentice-s-wand" } },
+  hunter: { equipment: { armor: "leather-armor", mainHand: "handaxe", ranged: "shortbow" } },
+  druid: { equipment: { armor: "leather-armor", mainHand: "quarterstaff" } },
 };
 
 /** Kit A (gear and a few coins) or Kit B (coins to spend later). */
@@ -136,7 +156,12 @@ export function startingGear(cls: ClassData, kit: "a" | "b", weapon?: string, da
     .map((i) => (/ or /.test(i) && weapon ? weapon[0].toUpperCase() + weapon.slice(1).replace(/-/g, " ") : i))
     .filter((i) => !worn.some((w) => i.toLowerCase() === w || (w === "robe or vestments" && /^robe$/i.test(i))));
   // (Wands like "Apprentice's wand" match by name; a starting dagger the warlock wields isn't also in the bags.)
-  const inventory = normalizeInventory(names, data);
+  // "Quiver with 60 rough arrows (or ...)" is 60 arrows.
+  const ammoNames = names.map((n) => {
+    const m = n.match(/(\d+) (rough arrows|light shot)/i);
+    return m ? `${m[1]} ${m[2].toLowerCase().startsWith("rough") ? "Rough arrow" : "Light shot"}` : n.replace(/\s*\(or [^)]*\)/, "");
+  });
+  const inventory = normalizeInventory(ammoNames, data);
   return { equipment, money: k.a.money, inventory };
 }
 

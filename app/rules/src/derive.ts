@@ -4,6 +4,8 @@
 import { classRules, type Tracker } from "./classes";
 import { ARMOR_SPELLS } from "./armorSpells";
 import { companionSheet, type CompanionSheet } from "./companions";
+import { formById } from "./forms";
+import { hawkBonus } from "./aspects";
 import { talentEffects, type TalentEffects } from "./talentEffects";
 import { findTalent, talentAbility } from "./talents";
 import { ABILITY_IDS, type Ability, type AbilityId, type Character, type GameData, type Scores } from "./types";
@@ -56,12 +58,17 @@ export interface Sheet {
   resource: { kind: string; name: string; max: number };
   dc: number;
   spellAttack: number;
-  attacks: { name: string; bonus: number; damage: string; properties: string[] }[];
+  attacks: { slot?: string; name: string; bonus: number; damage: string; properties: string[] }[];
   abilities: KnownAbility[];
   trackers: Tracker[];
   stances: { id: string; name: string; text: string; ac?: number }[];
   talentEffects: TalentEffects;
-  companion: (CompanionSheet & { hp: number }) | null;
+  companion: (CompanionSheet & { hp: number; name?: string }) | null;
+  /** The Rage or Energy of a druid form (Bear, Cat), next to Mana. */
+  formResource: { kind: "rage" | "energy"; name: string; max: number } | null;
+  form: string | null;
+  /** +AC against melee only (Deflection, Aspect of the Monkey). */
+  acVsMelee: number;
   /** Empowered Spells: add your casting modifier to one damage roll of your damaging spells. */
   spellDamageBonus: number;
 }
@@ -75,6 +82,10 @@ export function abilityScores(c: Character): Scores {
   }
   // Buffs that raise scores (Well Fed: +1 Strength).
   for (const b of c.state?.buffs ?? []) if (b.effects?.str) s.str += b.effects.str;
+  // Hunter 20th level, Master Hunter: Agility +2, to a maximum of 22. Druid talent Living Spirit: Spirit +1 per rank (max 22).
+  if (c.classId === "hunter" && c.level >= 20) s.agi = Math.min(22, s.agi + 2);
+  if (c.talents?.["living-spirit"]) s.spi = Math.min(22, s.spi + c.talents["living-spirit"]);
+  if (c.classId === "hunter" && c.talents?.["lightning-reflexes"]) s.agi = Math.min(22, s.agi + c.talents["lightning-reflexes"]);
   // Warrior 20th level, Warlord: Strength and Stamina +4, to a maximum of 24.
   if (c.classId === "warrior" && c.level >= 20) {
     s.str = Math.min(24, s.str + 4);
@@ -118,8 +129,13 @@ export function withModifiers(dice: string | null, text: string, mods: Scores): 
 export function knownAbilities(c: Character, data: GameData, fx?: TalentEffects): KnownAbility[] {
   const cls = data.classes[c.classId];
   const mods = Object.fromEntries(ABILITY_IDS.map((id) => [id, modifier(abilityScores(c)[id])])) as Scores;
-  const rank = rankAt(c.classId, c.level);
   const e = fx ?? talentEffects(c, data.rules.proficiencyBonus[String(c.level)]);
+  // Chapter 2: Mana abilities rank at 5th/11th; Rage and Energy techniques at 9th/15th.
+  const rankOf = (a: Ability) => {
+    const res = a.cost?.resource;
+    const [r2, r3] = res === "rage" || res === "energy" || (!res && a.kind === "technique" && c.classId !== "hunter") ? [9, 15] : [5, 11];
+    return c.level >= r3 ? 3 : c.level >= r2 ? 2 : 1;
+  };
   // Talents that give a new ability (Mortal Strike, Hemorrhage, Shadowform...).
   const fromTalents = Object.entries(c.talents ?? {})
     .filter(([, r]) => r > 0)
@@ -133,6 +149,7 @@ export function knownAbilities(c: Character, data: GameData, fx?: TalentEffects)
       .filter((a) => !/-stance$/.test(a.id)), // stances are the stance buttons, not techniques
     ...fromTalents,
   ].map((orig) => {
+    const rank = rankOf(orig);
     // Improved Shield Wall and similar: the ability gets its own limit instead of a shared one.
     let a = e.ownLimit[orig.id] ? { ...orig, sharedLimit: undefined, perRest: e.ownLimit[orig.id] } : orig;
     if (e.noCooldown.includes(a.id)) a = { ...a, cooldown: false };
@@ -141,6 +158,7 @@ export function knownAbilities(c: Character, data: GameData, fx?: TalentEffects)
     if (cost != null && e.cost[a.id]) cost = Math.max(e.cost[a.id].min, cost + e.cost[a.id].delta);
     if (cost != null && e.bonusActionSpellCost && a.kind === "spell" && a.action === "Bonus Action") cost = Math.max(1, cost - e.bonusActionSpellCost);
     if (cost != null && cost > 0 && a.school && e.schoolCost[a.school]) cost = Math.max(1, cost + e.schoolCost[a.school]);
+    if (cost != null && cost > 0 && a.type && e.typeCost[a.type]) cost = Math.max(1, cost + e.typeCost[a.type]);
     let dice = withModifiers(atRank(a.ranks, rank), a.text, mods);
     if (dice && e.diceBonus[a.id]) dice = `${dice} + ${e.diceBonus[a.id]}`;
     return {
@@ -170,7 +188,8 @@ export function derive(c: Character, data: GameData): Sheet {
   const hpMax = Math.max(1, cls.hitDie + mods.sta) + perLevel * (c.level - 1) + (buffs.some((b) => b.effects?.hpMaxPB) ? pb : 0) + fx.hpPerLevel * c.level
     + buffs.reduce((t, b) => t + (b.effects?.hpMax ?? 0), 0)
     // Imp's Blood Pact: +PB + 1 maximum HP for the warlock while the Imp is out (allies get it as a buff).
-    + (c.classId === "warlock" && c.state?.companion?.id === "imp" && !buffs.some((b) => b.id === "blood-pact") ? pb + 1 + fx.bloodPactBonus : 0);
+    + (c.classId === "warlock" && c.state?.companion?.id === "imp" && !buffs.some((b) => b.id === "blood-pact") ? pb + 1 + fx.bloodPactBonus : 0)
+    + druidFormHp(c);
 
   // Armor Class.
   const acParts: AcPart[] = [];
@@ -192,6 +211,18 @@ export function derive(c: Character, data: GameData): Sheet {
   const stance = rules.stances?.(c.level).find((s) => s.id === c.state.stance);
   if (stance?.ac) acParts.push({ label: stance.name, value: stance.ac });
   if (fx.ac) acParts.push({ label: "Talents", value: fx.ac });
+  // Druid forms: a form AC (or your normal AC plus a bonus, if higher), plus magic armor bonuses and form talents.
+  const form = c.classId === "druid" ? formById(c.state?.form) : undefined;
+  if (form) {
+    const quality = c.equipment.quality?.chest ?? 0;
+    const normal = acParts.reduce((t, p) => t + p.value, 0) - quality;
+    const base = form.ac(c.level, normal);
+    acParts.length = 0;
+    acParts.push({ label: form.name, value: base });
+    if (quality) acParts.push({ label: "Armor quality", value: quality });
+    if (form.id !== "travel" && form.id !== "aquatic" && c.talents?.["thick-hide"]) acParts.push({ label: "Thick Hide", value: 1 });
+    if ((form.id === "bear" || form.id === "dire-bear") && c.level >= 20) acParts.push({ label: "Archdruid", value: 1 });
+  }
   const ac = acParts.reduce((t, p) => t + p.value, 0);
 
   const saves = Object.fromEntries(
@@ -226,20 +257,34 @@ export function derive(c: Character, data: GameData): Sheet {
       const talentDmg = ranged ? 0 : fx.damageAll + (twoHanded ? fx.damageTwoHanded : fx.damageOneHanded);
       const innerFire = c.state?.conditions.includes("inner-fire") && !ranged ? 1 : 0;
       const bonus = (slot === "offHand" ? (dws >= 1 ? ab : Math.min(0, ab)) + (dws >= 2 ? 1 : 0) : ab) + weaponBonus + talentDmg + innerFire;
+      // Hunter: Archery (+1 to hit with ranged weapons), Aspect of the Hawk, and ammunition quality.
+      const archery = ranged && cls.features.some((f) => f.id === "archery" && f.levels[0] <= c.level) ? 1 : 0;
+      const hawk = ranged && c.state?.aspects?.includes("hawk") ? hawkBonus(c.level) : 0;
+      const ammo = ranged ? bestAmmo(c, data, w) : undefined;
+      const total = bonus + hawk + (ammo?.bonus ?? 0) + (ranged ? fx.rangedDamage : 0);
       return {
+        slot: slot as string,
         name: slot === "offHand" ? `${w.name} (off hand)` : w.name,
-        bonus: ab + pb + weaponBonus + attackBuff + (ranged ? 0 : fx.meleeAttack),
-        damage: `${dice}${bonus ? (bonus > 0 ? ` + ${bonus}` : ` - ${-bonus}`) : ""} ${type.join(" ")}`.trim(),
-        properties: w.properties,
+        bonus: ab + pb + weaponBonus + attackBuff + (ranged ? archery + fx.rangedAttack : fx.meleeAttack),
+        damage: `${dice}${total ? (total > 0 ? ` + ${total}` : ` - ${-total}`) : ""} ${type.join(" ")}`.trim(),
+        properties: ammo ? [...w.properties, `${ammo.name} (${ammo.qty})`] : w.properties,
       };
     });
+  // In Bear or Cat Form your claws replace your weapons (1d8, Strength, Agility or Spirit: the best).
+  if (form?.resource) {
+    attacks.length = 0;
+    const ab = Math.max(mods.str, mods.agi, mods.spi);
+    const clawDmg = ab + weaponBonus + (c.talents?.["natural-weapons"] ?? 0) + (c.talents?.["predatory-strikes"] ?? 0);
+    attacks.push({ slot: "mainHand", name: "Claws", bonus: ab + pb + weaponBonus + attackBuff, damage: `1d8 + ${clawDmg} slashing`, properties: form.resource === "rage" ? ["Mastery: Sap"] : [] });
+    if (form.resource === "energy") attacks.push({ slot: "offHand", name: "Claws (extra)", bonus: ab + pb + weaponBonus + attackBuff, damage: `1d8${weaponBonus ? ` + ${weaponBonus}` : ""} slashing`, properties: ["Extra attack, no modifier"] });
+  } else if (form && form.id === "travel") attacks.length = 0;
 
   // Wands (Wand Training): spell attack with your casting ability, no Mana.
   const wand = data.items.wands.find((w) => w.id === c.equipment.ranged);
   if (wand) {
     const m = mods[rules.castingAbility];
     const extra = fx.wandAddsMod ? m : fx.wandDamage ?? 0;
-    attacks.push({ name: wand.name, bonus: pb + m + (fx.wandBonus ?? 0), damage: wand.damage.replace(/^(\d+d\d+)/, `$1${extra ? ` + ${extra}` : ""}`), properties: [`Range ${wand.range}`, "Wand"] });
+    attacks.push({ slot: "wand", name: wand.name, bonus: pb + m + (fx.wandBonus ?? 0), damage: wand.damage.replace(/^(\d+d\d+)/, `$1${extra ? ` + ${extra}` : ""}`), properties: [`Range ${wand.range}`, "Wand"] });
   }
 
   const usedTrackers = rules.trackers(c);
@@ -247,15 +292,18 @@ export function derive(c: Character, data: GameData): Sheet {
   // Companion (demon or pet).
   const compDef = c.state?.companion ? cls.companions?.find((d) => d.id === c.state.companion!.id) : undefined;
   const rank = rankAt(c.classId, c.level);
-  const companion: (CompanionSheet & { hp: number }) | null = compDef
+  const companion: (CompanionSheet & { hp: number; name?: string }) | null = compDef
     ? {
         ...companionSheet(compDef, c.level, pb, rank, c.classId === "warlock" ? pb + mods.int : pb + mods.agi, {
-          hp: (c.classId === "warlock" && c.level >= 20 ? c.level : 0) + fx.companionHp,
-          dice: c.classId === "warlock" && c.level >= 20 ? "1d8" : undefined,
-          flat: fx.companionDamage + (fx.companionExtraDie[`${compDef.id}-flat`] ?? 0),
+          // Lord of Demons (Warlock 20) and Pack Leader (Hunter 18): +level HP and +1d8 damage.
+          hp: ((c.classId === "warlock" && c.level >= 20) || (c.classId === "hunter" && c.level >= 18) ? c.level : 0) + fx.companionHp,
+          dice: (c.classId === "warlock" && c.level >= 20) || (c.classId === "hunter" && c.level >= 18) ? "1d8" : undefined,
+          flat: fx.companionDamage + (fx.companionExtraDie[`${compDef.id}-flat`] ?? 0) + (c.state?.aspects?.includes("beast") ? 1 : 0),
           extraDie: fx.companionExtraDie[compDef.id] ?? 0,
+          ac: fx.companionAc,
         }),
         hp: c.state.companion!.hp,
+        name: c.state.companion!.name,
       }
     : null;
   return {
@@ -281,8 +329,31 @@ export function derive(c: Character, data: GameData): Sheet {
     abilities: knownAbilities(c, data, fx),
     talentEffects: fx,
     companion,
+    formResource: form?.resource ? { kind: form.resource, name: form.resource === "rage" ? "Rage" : "Energy", max: 10 } : null,
+    form: form?.id ?? null,
+    acVsMelee: fx.acVsMelee + (c.state?.aspects?.includes("monkey") ? 1 : 0),
     spellDamageBonus: cls.features.some((f) => f.id === "empowered-spells") ? mods[rules.castingAbility] : 0,
     trackers: usedTrackers,
     stances: rules.stances?.(c.level) ?? [],
   };
+}
+
+/** Extra hit points in a druid form: Cat 2 × level, Bear 3 × level, Dire Bear 4 × level (Archdruid and Heart of the Wild add more). */
+function druidFormHp(c: Character): number {
+  if (c.classId !== "druid") return 0;
+  const form = formById(c.state?.form);
+  if (!form) return 0;
+  const bear = form.id === "bear" || form.id === "dire-bear";
+  return form.hpPerLevel * c.level + (bear && c.level >= 20 ? c.level : 0) + (bear ? (c.talents?.["heart-of-the-wild"] ?? 0) * c.level : 0);
+}
+
+/** The best ammunition in the bags for this weapon (arrows for bows and crossbows, bullets for guns), usable at your level. */
+export function bestAmmo(c: Character, data: GameData, w: { id: string; properties: string[] }) {
+  const bullets = w.properties.some((p) => /bullets/i.test(p));
+  if (!w.properties.some((p) => /Ammunition/i.test(p))) return undefined;
+  return c.inventory
+    .map((i) => ({ i, a: (data.items.ammo ?? []).find((x) => `ammo:${x.id}` === i.ref) }))
+    .filter((x) => x.a && x.a.kind === (bullets ? "bullet" : "arrow") && x.a.level <= c.level && x.i.qty > 0)
+    .sort((x, y) => y.a!.bonus - x.a!.bonus)
+    .map((x) => ({ uid: x.i.uid, name: x.a!.name, bonus: x.a!.bonus, qty: x.i.qty, kind: x.a!.kind }))[0];
 }

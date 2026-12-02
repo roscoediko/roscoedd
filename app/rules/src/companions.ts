@@ -28,14 +28,14 @@ export interface CompanionSheet {
  * `extraHp`/`extraDice` come from capstones (Lord of Demons: +L HP and +1d8).
  */
 export function companionSheet(def: CompanionDef, level: number, pb: number, rank: number, attackBonus: number,
-  extra: { hp?: number; dice?: string; flat?: number; extraDie?: number } = {}): CompanionSheet {
+  extra: { hp?: number; dice?: string; flat?: number; extraDie?: number; ac?: number } = {}): CompanionSheet {
   const a = def.attack;
   const plus = (a?.plus ? evalFormula(a.plus, level, pb) : 0) + (extra.flat ?? 0);
   const base = a ? (a.ranks[Math.min(rank, a.ranks.length) - 1] ?? a.ranks[0]) : "";
   const dice = extra.extraDie ? base.replace(/^(\d+)d/, (_m, n) => `${Number(n) + extra.extraDie!}d`) : base;
   return {
     def,
-    ac: evalFormula(def.ac, level, pb),
+    ac: evalFormula(def.ac, level, pb) + (extra.ac ?? 0),
     hpMax: evalFormula(def.hp, level, pb) + (extra.hp ?? 0),
     attack: a ? {
       name: a.name,

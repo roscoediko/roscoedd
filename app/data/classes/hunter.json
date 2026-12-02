@@ -399,6 +399,8 @@
    "cost": {
     "resource": "mana",
     "byRank": [
+     2,
+     3,
      4
     ],
     "more": false
@@ -471,6 +473,8 @@
    "cost": {
     "resource": "mana",
     "byRank": [
+     3,
+     4,
      5
     ],
     "more": false
@@ -538,6 +542,8 @@
    "cost": {
     "resource": "mana",
     "byRank": [
+     null,
+     5,
      7
     ],
     "more": false
@@ -545,8 +551,8 @@
    "cooldown": false,
    "perRest": null,
    "ranks": [
-    "2d6",
     null,
+    "2d6",
     "3d6"
    ],
    "level": 14
@@ -587,6 +593,8 @@
    "cost": {
     "resource": "mana",
     "byRank": [
+     2,
+     3,
      4
     ],
     "more": false
@@ -658,6 +666,8 @@
    "cost": {
     "resource": "mana",
     "byRank": [
+     2,
+     3,
      4
     ],
     "more": false
@@ -685,6 +695,8 @@
    "cost": {
     "resource": "mana",
     "byRank": [
+     1,
+     2,
      3
     ],
     "more": false
@@ -1302,7 +1314,535 @@
    "money": 10000
   }
  },
- "companions": [],
+ "companions": [
+  {
+   "id": "bat",
+   "name": "Bat",
+   "level": 1,
+   "description": "Cunning pet. Eats: Fruit, fungus.",
+   "ac": "13 + PB",
+   "hp": "6 × L + 5",
+   "speed": "40 ft",
+   "attack": {
+    "name": "Bite or Claw",
+    "spell": false,
+    "ranks": [
+     "1d8",
+     "2d8",
+     "3d8"
+    ],
+    "plus": "½PB",
+    "type": "slashing"
+   },
+   "features": [
+    {
+     "name": "Growl",
+     "text": "Your bonus action to command. A creature within 5 feet of your pet must succeed on a Spirit saving throw or be Taunted by it until the end of your next turn."
+    },
+    {
+     "name": "Bat",
+     "text": "Flies (speed 40). **Screech** *(command, Cooldown):* creatures of your choice within 10 ft of it subtract 1d4 from attack rolls until the end of your next turn."
+    }
+   ],
+   "summon": true
+  },
+  {
+   "id": "bear",
+   "name": "Bear",
+   "level": 1,
+   "description": "Tenacious pet. Eats: Everything.",
+   "ac": "14 + PB",
+   "hp": "9 × L + 5 + L",
+   "speed": "40 ft",
+   "attack": {
+    "name": "Bite or Claw",
+    "spell": false,
+    "ranks": [
+     "1d6",
+     "2d6",
+     "3d6"
+    ],
+    "plus": "½PB",
+    "type": "slashing"
+   },
+   "features": [
+    {
+     "name": "Growl",
+     "text": "Your bonus action to command. A creature within 5 feet of your pet must succeed on a Spirit saving throw or be Taunted by it until the end of your next turn."
+    },
+    {
+     "name": "Bear",
+     "text": "**Thick Fur:** minor resistance to Frost. +L hit points."
+    }
+   ],
+   "summon": true
+  },
+  {
+   "id": "boar",
+   "name": "Boar",
+   "level": 1,
+   "description": "Tenacious pet. Eats: Everything.",
+   "ac": "14 + PB",
+   "hp": "9 × L + 5",
+   "speed": "40 ft",
+   "attack": {
+    "name": "Bite or Claw",
+    "spell": false,
+    "ranks": [
+     "1d6",
+     "2d6",
+     "3d6"
+    ],
+    "plus": "½PB",
+    "type": "slashing"
+   },
+   "features": [
+    {
+     "name": "Growl",
+     "text": "Your bonus action to command. A creature within 5 feet of your pet must succeed on a Spirit saving throw or be Taunted by it until the end of your next turn."
+    },
+    {
+     "name": "Boar",
+     "text": "**Charge:** if it moves 20+ ft straight toward a creature and hits, the target makes a Strength save or is knocked Prone."
+    }
+   ],
+   "summon": true
+  },
+  {
+   "id": "carrion-bird",
+   "name": "Carrion Bird",
+   "level": 1,
+   "description": "Ferocious pet. Eats: Meat, fish.",
+   "ac": "13 + PB",
+   "hp": "6 × L + 5",
+   "speed": "40 ft",
+   "attack": {
+    "name": "Bite or Claw",
+    "spell": false,
+    "ranks": [
+     "1d8",
+     "2d8",
+     "3d8"
+    ],
+    "plus": "½PB",
+    "type": "slashing"
+   },
+   "features": [
+    {
+     "name": "Growl",
+     "text": "Your bonus action to command. A creature within 5 feet of your pet must succeed on a Spirit saving throw or be Taunted by it until the end of your next turn."
+    },
+    {
+     "name": "Carrion Bird",
+     "text": "Flies (speed 50). **Screech**, as Bat."
+    }
+   ],
+   "summon": true
+  },
+  {
+   "id": "cat",
+   "name": "Cat",
+   "level": 1,
+   "description": "Ferocious pet. Eats: Meat, fish.",
+   "ac": "13 + PB",
+   "hp": "6 × L + 5",
+   "speed": "40 ft",
+   "attack": {
+    "name": "Bite or Claw",
+    "spell": false,
+    "ranks": [
+     "1d8",
+     "2d8",
+     "3d8"
+    ],
+    "plus": "½PB",
+    "type": "slashing"
+   },
+   "features": [
+    {
+     "name": "Growl",
+     "text": "Your bonus action to command. A creature within 5 feet of your pet must succeed on a Spirit saving throw or be Taunted by it until the end of your next turn."
+    },
+    {
+     "name": "Cat",
+     "text": "**Prowl** *(pet's bonus action):* Invisible until it attacks. Its first attack out of Prowl deals +2d6 damage."
+    }
+   ],
+   "summon": true
+  },
+  {
+   "id": "crab",
+   "name": "Crab",
+   "level": 1,
+   "description": "Tenacious pet. Eats: Fish, fruit.",
+   "ac": "14 + PB + 2",
+   "hp": "9 × L + 5",
+   "speed": "40 ft",
+   "attack": {
+    "name": "Bite or Claw",
+    "spell": false,
+    "ranks": [
+     "1d6",
+     "2d6",
+     "3d6"
+    ],
+    "plus": "½PB",
+    "type": "slashing"
+   },
+   "features": [
+    {
+     "name": "Growl",
+     "text": "Your bonus action to command. A creature within 5 feet of your pet must succeed on a Spirit saving throw or be Taunted by it until the end of your next turn."
+    },
+    {
+     "name": "Crab",
+     "text": "**Hard Shell:** +2 AC. Swims."
+    }
+   ],
+   "summon": true
+  },
+  {
+   "id": "crocolisk",
+   "name": "Crocolisk",
+   "level": 1,
+   "description": "Tenacious pet. Eats: Meat, fish.",
+   "ac": "14 + PB",
+   "hp": "9 × L + 5",
+   "speed": "40 ft",
+   "attack": {
+    "name": "Bite or Claw",
+    "spell": false,
+    "ranks": [
+     "1d6",
+     "2d6",
+     "3d6"
+    ],
+    "plus": "½PB",
+    "type": "slashing"
+   },
+   "features": [
+    {
+     "name": "Growl",
+     "text": "Your bonus action to command. A creature within 5 feet of your pet must succeed on a Spirit saving throw or be Taunted by it until the end of your next turn."
+    },
+    {
+     "name": "Crocolisk",
+     "text": "Swims. Its Bite deals one extra damage die on a critical hit."
+    }
+   ],
+   "summon": true
+  },
+  {
+   "id": "gorilla",
+   "name": "Gorilla",
+   "level": 1,
+   "description": "Tenacious pet. Eats: Fruit, fungus.",
+   "ac": "14 + PB",
+   "hp": "9 × L + 5",
+   "speed": "40 ft",
+   "attack": {
+    "name": "Bite or Claw",
+    "spell": false,
+    "ranks": [
+     "1d6",
+     "2d6",
+     "3d6"
+    ],
+    "plus": "½PB",
+    "type": "slashing"
+   },
+   "features": [
+    {
+     "name": "Growl",
+     "text": "Your bonus action to command. A creature within 5 feet of your pet must succeed on a Spirit saving throw or be Taunted by it until the end of your next turn."
+    },
+    {
+     "name": "Gorilla",
+     "text": "**Thunderstomp** *(command, once per short rest):* creatures of your choice within 5 ft make a Stamina save, taking 2d8 Nature damage on a failure or half on a success (Rank II 4d8, Rank III 6d8)."
+    }
+   ],
+   "summon": true
+  },
+  {
+   "id": "hyena",
+   "name": "Hyena",
+   "level": 1,
+   "description": "Ferocious pet. Eats: Meat, fruit.",
+   "ac": "13 + PB",
+   "hp": "6 × L + 5",
+   "speed": "40 ft",
+   "attack": {
+    "name": "Bite or Claw",
+    "spell": false,
+    "ranks": [
+     "1d8",
+     "2d8",
+     "3d8"
+    ],
+    "plus": "½PB",
+    "type": "slashing"
+   },
+   "features": [
+    {
+     "name": "Growl",
+     "text": "Your bonus action to command. A creature within 5 feet of your pet must succeed on a Spirit saving throw or be Taunted by it until the end of your next turn."
+    },
+    {
+     "name": "Hyena",
+     "text": "Speed 50. **Dash** *(pet's bonus action):* the Dash action."
+    }
+   ],
+   "summon": true
+  },
+  {
+   "id": "owl",
+   "name": "Owl",
+   "level": 1,
+   "description": "Cunning pet. Eats: Meat.",
+   "ac": "13 + PB",
+   "hp": "6 × L + 5",
+   "speed": "40 ft",
+   "attack": {
+    "name": "Bite or Claw",
+    "spell": false,
+    "ranks": [
+     "1d8",
+     "2d8",
+     "3d8"
+    ],
+    "plus": "½PB",
+    "type": "slashing"
+   },
+   "features": [
+    {
+     "name": "Growl",
+     "text": "Your bonus action to command. A creature within 5 feet of your pet must succeed on a Spirit saving throw or be Taunted by it until the end of your next turn."
+    },
+    {
+     "name": "Owl",
+     "text": "Flies (speed 50). **Screech**, as Bat. Darkvision 120 ft."
+    }
+   ],
+   "summon": true
+  },
+  {
+   "id": "raptor",
+   "name": "Raptor",
+   "level": 1,
+   "description": "Ferocious pet. Eats: Meat.",
+   "ac": "13 + PB",
+   "hp": "6 × L + 5",
+   "speed": "40 ft",
+   "attack": {
+    "name": "Bite or Claw",
+    "spell": false,
+    "ranks": [
+     "1d8",
+     "2d8",
+     "3d8"
+    ],
+    "plus": "½PB",
+    "type": "slashing"
+   },
+   "features": [
+    {
+     "name": "Growl",
+     "text": "Your bonus action to command. A creature within 5 feet of your pet must succeed on a Spirit saving throw or be Taunted by it until the end of your next turn."
+    },
+    {
+     "name": "Raptor",
+     "text": "**Savage Rend:** when it scores a critical hit, the target bleeds for 1d6 slashing damage at the start of each of its next 2 turns."
+    }
+   ],
+   "summon": true
+  },
+  {
+   "id": "scorpid",
+   "name": "Scorpid",
+   "level": 1,
+   "description": "Tenacious pet. Eats: Meat.",
+   "ac": "14 + PB",
+   "hp": "9 × L + 5",
+   "speed": "40 ft",
+   "attack": {
+    "name": "Bite or Claw",
+    "spell": false,
+    "ranks": [
+     "1d6",
+     "2d6",
+     "3d6"
+    ],
+    "plus": "½PB",
+    "type": "slashing"
+   },
+   "features": [
+    {
+     "name": "Growl",
+     "text": "Your bonus action to command. A creature within 5 feet of your pet must succeed on a Spirit saving throw or be Taunted by it until the end of your next turn."
+    },
+    {
+     "name": "Scorpid",
+     "text": "**Scorpid Poison:** on a hit, the target takes 1d4 Nature damage at the start of its next 2 turns (Rank II 2d4, Rank III 3d4)."
+    }
+   ],
+   "summon": true
+  },
+  {
+   "id": "spider",
+   "name": "Spider",
+   "level": 1,
+   "description": "Cunning pet. Eats: Meat.",
+   "ac": "13 + PB",
+   "hp": "6 × L + 5",
+   "speed": "40 ft",
+   "attack": {
+    "name": "Bite or Claw",
+    "spell": false,
+    "ranks": [
+     "1d8",
+     "2d8",
+     "3d8"
+    ],
+    "plus": "½PB",
+    "type": "slashing"
+   },
+   "features": [
+    {
+     "name": "Growl",
+     "text": "Your bonus action to command. A creature within 5 feet of your pet must succeed on a Spirit saving throw or be Taunted by it until the end of your next turn."
+    },
+    {
+     "name": "Spider",
+     "text": "Spider Climb. **Web** *(command, once per short rest):* one creature within 30 ft makes an Agility save or is Restrained until the end of its next turn."
+    }
+   ],
+   "summon": true
+  },
+  {
+   "id": "tallstrider",
+   "name": "Tallstrider",
+   "level": 1,
+   "description": "Ferocious pet. Eats: Fruit, fungus.",
+   "ac": "13 + PB",
+   "hp": "6 × L + 5",
+   "speed": "40 ft",
+   "attack": {
+    "name": "Bite or Claw",
+    "spell": false,
+    "ranks": [
+     "1d8",
+     "2d8",
+     "3d8"
+    ],
+    "plus": "½PB",
+    "type": "slashing"
+   },
+   "features": [
+    {
+     "name": "Growl",
+     "text": "Your bonus action to command. A creature within 5 feet of your pet must succeed on a Spirit saving throw or be Taunted by it until the end of your next turn."
+    },
+    {
+     "name": "Tallstrider",
+     "text": "Speed 50. **Cower** *(pet's reaction, once per short rest):* halve the damage of one attack against it."
+    }
+   ],
+   "summon": true
+  },
+  {
+   "id": "turtle",
+   "name": "Turtle",
+   "level": 1,
+   "description": "Tenacious pet. Eats: Fish, fruit.",
+   "ac": "14 + PB + 2",
+   "hp": "9 × L + 5",
+   "speed": "40 ft",
+   "attack": {
+    "name": "Bite or Claw",
+    "spell": false,
+    "ranks": [
+     "1d6",
+     "2d6",
+     "3d6"
+    ],
+    "plus": "½PB",
+    "type": "slashing"
+   },
+   "features": [
+    {
+     "name": "Growl",
+     "text": "Your bonus action to command. A creature within 5 feet of your pet must succeed on a Spirit saving throw or be Taunted by it until the end of your next turn."
+    },
+    {
+     "name": "Turtle",
+     "text": "+2 AC. **Shell Shield** *(command, once per short rest):* resistance to all damage until the start of your next turn. Swims."
+    }
+   ],
+   "summon": true
+  },
+  {
+   "id": "wind-serpent",
+   "name": "Wind Serpent",
+   "level": 1,
+   "description": "Cunning pet. Eats: Fish, cheese, bread.",
+   "ac": "13 + PB",
+   "hp": "6 × L + 5",
+   "speed": "40 ft",
+   "attack": {
+    "name": "Bite or Claw",
+    "spell": false,
+    "ranks": [
+     "1d8",
+     "2d8",
+     "3d8"
+    ],
+    "plus": "½PB",
+    "type": "slashing"
+   },
+   "features": [
+    {
+     "name": "Growl",
+     "text": "Your bonus action to command. A creature within 5 feet of your pet must succeed on a Spirit saving throw or be Taunted by it until the end of your next turn."
+    },
+    {
+     "name": "Wind Serpent",
+     "text": "Flies (speed 40). **Lightning Breath:** it can attack at range (30 ft), dealing Nature damage instead of its normal attack."
+    }
+   ],
+   "summon": true
+  },
+  {
+   "id": "wolf",
+   "name": "Wolf",
+   "level": 1,
+   "description": "Ferocious pet. Eats: Meat.",
+   "ac": "13 + PB",
+   "hp": "6 × L + 5",
+   "speed": "40 ft",
+   "attack": {
+    "name": "Bite or Claw",
+    "spell": false,
+    "ranks": [
+     "1d8",
+     "2d8",
+     "3d8"
+    ],
+    "plus": "½PB",
+    "type": "slashing"
+   },
+   "features": [
+    {
+     "name": "Growl",
+     "text": "Your bonus action to command. A creature within 5 feet of your pet must succeed on a Spirit saving throw or be Taunted by it until the end of your next turn."
+    },
+    {
+     "name": "Wolf",
+     "text": "**Furious Howl** *(command, once per short rest):* you and each ally within 30 ft of it add 1d6 to the next weapon damage roll you make before the end of your next turn."
+    }
+   ],
+   "summon": true
+  }
+ ],
  "tips": [
   "**A typical turn:** Hunter's Mark or a Sting with your bonus action, then the Attack action with one Shot mixed in. Your pet attacks for free.",
   "**Let the pet tank.** Use Distracting Shot or Growl to keep enemies on the pet, not you.",

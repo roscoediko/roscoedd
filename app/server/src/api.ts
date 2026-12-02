@@ -10,7 +10,7 @@ import {
   heal, longRest, setTempHp, startingGear, useItem, removeBuff, addBuff, clearBuffs, weaponAttack, normalizeInventory, setTalents, respec, talentProblems,
   advance, current, derive as deriveSheet, emptyEncounter, receive, removeEntry, startTurn, tickBuff, toggleEconomy, upsert,
   spendHitDice, eat, lookup, tierFor, buy, sell, discard, equip, unequip, publicEncounter, spawn, CONDITIONS,
-  summon, dismissCompanion, companionHp, changeShards,
+  summon, dismissCompanion, companionHp, changeShards, shift, setAspect, tamePet, mendPet, revivePet,
   type Encounter, type MonsterDef, type PremadeEncounter, shortRest, startCombat, takeDamage, toggleCondition, useAbility, useTracker,
   type Character, type GameData, type Result,
 } from "@azeroth/rules";
@@ -135,7 +135,12 @@ function applyAction(c: Character, data: GameData, a: any, acc: Account, shopOpe
     case "dismiss": return dismissCompanion(c);
     case "companionHp": return companionHp(c, data, n(a.delta));
     case "shards": return changeShards(c, n(a.delta) >= 0 ? 1 : -1);
-    case "attack": return weaponAttack(c, data, String(a.weapon ?? "weapon"), !!a.hit);
+    case "attack": return weaponAttack(c, data, String(a.weapon ?? "weapon"), !!a.hit, typeof a.slot === "string" ? a.slot : undefined);
+    case "shift": return shift(c, data, typeof a.formId === "string" && a.formId ? a.formId : null);
+    case "aspect": return setAspect(c, String(a.id));
+    case "tame": return tamePet(c, data, String(a.familyId), typeof a.name === "string" ? a.name : undefined);
+    case "mendPet": return mendPet(c, data, Math.abs(n(a.total)));
+    case "revivePet": return revivePet(c, data);
     case "useItem": return useItem(c, data, String(a.uid));
     case "tickBuff": return tickBuff(c, data, String(a.buffId), Math.abs(n(a.amount)));
     case "economy": return toggleEconomy(c, a.slot === "bonus" ? "bonus" : a.slot === "reaction" ? "reaction" : "action");

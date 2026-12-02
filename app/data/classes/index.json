@@ -28,7 +28,7 @@
    "id": "hunter",
    "name": "Hunter",
    "primaryAbility": "agi",
-   "enabled": false
+   "enabled": true
   },
   {
    "id": "warlock",
@@ -52,7 +52,7 @@
    "id": "druid",
    "name": "Druid",
    "primaryAbility": "spi",
-   "enabled": false
+   "enabled": true
   }
  ]
 }

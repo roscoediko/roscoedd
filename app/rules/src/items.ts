@@ -85,6 +85,8 @@ function guessRef(name: string, data: GameData): string | undefined {
   if (exact) return exact.ref;
   const gear = gearRef(data, name);
   if (gear) return gear;
+  const ammo = (data.items.ammo ?? []).find((a) => a.name.toLowerCase() === name.toLowerCase().replace(/s$/, ""));
+  if (ammo) return `ammo:${ammo.id}`;
   if (/water/i.test(name)) return `drink:${data.items.drink.find((d) => d.tier === 1)?.id}`;
   if (/ration/i.test(name)) return `food:${data.items.food.find((f) => f.tier === 1)?.id}`;
   return undefined;

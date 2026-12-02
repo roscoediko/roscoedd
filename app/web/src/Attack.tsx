@@ -41,7 +41,9 @@ export function AttackDialog({ ctx, c, sheet, weapon, technique, target, act, on
   const crit = nat === 20;
 
   // Riders (Warrior): one per hit, paid with Rage, only in the right stance.
-  const riders = spell || companion ? [] : sheet.abilities.filter((k) => k.ability.type === "Rider" && (k.cost ?? 0) <= c.state.resource - (technique?.cost ?? 0))
+  const riderPool = sheet.formResource?.kind === "rage" ? c.state.formResource ?? 0 : c.state.resource;
+  const riders = spell || companion ? [] : sheet.abilities.filter((k) => k.ability.type === "Rider" && (k.cost ?? 0) <= riderPool - (technique?.cost ?? 0)
+      && (!k.ability.cost?.resource || k.ability.cost.resource === sheet.resource.kind || k.ability.cost.resource === sheet.formResource?.kind))
     .filter((k) => {
       const m = k.ability.meta.join(" ").match(/(Battle|Defensive|Berserker)(?:, (Battle|Defensive|Berserker))*/);
       if (!m || /\bAny\b/.test(k.ability.meta.join(" "))) return true;
@@ -70,7 +72,7 @@ export function AttackDialog({ ctx, c, sheet, weapon, technique, target, act, on
     }
     const ok = technique
       ? await act({ type: "useAbility", abilityId: technique.ability.id, hit, target })
-      : await act({ type: "attack", weapon: weapon?.name ?? "unarmed strike", hit });
+      : await act({ type: "attack", weapon: weapon?.name ?? "unarmed strike", hit, slot: weapon?.slot });
     if (!ok) return onClose();
     if (!hit || noDamage) return onClose();
     setStep("damage");
@@ -126,7 +128,7 @@ export function AttackDialog({ ctx, c, sheet, weapon, technique, target, act, on
                   <button className={!rider ? "chip on" : "chip"} onClick={() => setRider("")}>None</button>
                   {riders.map((k) => (
                     <button key={k.ability.id} className={rider === k.ability.id ? "chip on" : "chip"} onClick={() => setRider(k.ability.id)} title={k.ability.text}>
-                      {k.ability.name} <span className="muted small">{k.cost} Rage</span>
+                      {k.ability.name} <span className="muted small">{k.cost} Rage{k.dice ? ` · +${k.dice}` : ""}</span>
                     </button>
                   ))}
                 </div>

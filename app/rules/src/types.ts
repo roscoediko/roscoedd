@@ -153,6 +153,7 @@ export interface ItemsData {
   drink: { id: string; name: string; tier: number; price: string }[];
   cooked: { id: string; name: string; tier: number; wellFed: string }[];
   bandages: { id: string; name: string; heals: string }[];
+  ammo: { id: string; name: string; kind: "arrow" | "bullet"; tier: number; bonus: number; level: number; pricePer20: string }[];
 }
 
 export interface GameData {
@@ -234,7 +235,14 @@ export interface CombatState {
   /** Warlock: Soul Shards carried. */
   soulShards?: number;
   /** The active demon or pet and its current hit points. */
-  companion?: { id: string; hp: number };
+  companion?: { id: string; hp: number; name?: string };
+  /** Druid: current form and its Rage or Energy. */
+  form?: string;
+  formResource?: number;
+  /** Hunter: active Aspects; arrows fired this fight (half come back). */
+  aspects?: string[];
+  ammoFired?: number;
+  ammoRef?: string;
   potionUsed: boolean; // one potion per combat
   stance?: string;
   stanceChanged?: boolean; // Warrior: once per turn in combat
