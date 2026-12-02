@@ -5,6 +5,7 @@ import { Login } from "./Login";
 import { CharacterList } from "./CharacterList";
 import { CharacterForm } from "./CharacterForm";
 import { CharacterView } from "./CharacterView";
+import { RollDialog, type RollRequest } from "./Dice";
 
 export interface Ctx {
   data: GameData;
@@ -16,6 +17,8 @@ export interface Ctx {
   /** Run an action on the server; returns an error message or null. */
   act(id: string, action: Record<string, unknown>): Promise<string | null>;
   say(text: string): void;
+  /** Open the roll window (digital or physical dice). */
+  roll(req: RollRequest): void;
   go(path: string): void;
 }
 
@@ -37,6 +40,7 @@ export function App() {
   const [accounts, setAccounts] = useState<Account[]>([]);
   const [log, setLog] = useState<LogLine[]>([]);
   const [online, setOnline] = useState(true);
+  const [rollReq, setRollReq] = useState<RollRequest | null>(null);
   const [loadError, setLoadError] = useState("");
   const conn = useRef<ReturnType<typeof connect> | null>(null);
   const knownOwners = useRef(new Set<string>());
@@ -89,6 +93,7 @@ export function App() {
               }
             },
             say: (text) => conn.current?.say(text),
+            roll: (req) => setRollReq(req),
             go: (path) => { location.hash = path; },
           }
         : null,
@@ -127,6 +132,7 @@ export function App() {
       </header>
       {!online && <div className="banner">Lost the connection to the laptop. Reconnecting…</div>}
       <main>{page}</main>
+      {rollReq && <RollDialog req={rollReq} onClose={() => setRollReq(null)} say={(t) => conn.current?.say(t)} />}
     </div>
   );
 }

@@ -134,6 +134,10 @@ export interface ItemsData {
   wands: { id: string; name: string; quality: string; damage: string; range: string; price: string }[];
   potions: { id: string; name: string; level: number; healing: string; mana: string; price: string }[];
   quality: { name: string; color: string; level: string; effect: string }[];
+  food: { id: string; name: string; tier: number; extraHp: string; price: string }[];
+  drink: { id: string; name: string; tier: number; price: string }[];
+  cooked: { id: string; name: string; tier: number; wellFed: string }[];
+  bandages: { id: string; name: string; heals: string }[];
 }
 
 export interface GameData {
@@ -147,6 +151,31 @@ export interface GameData {
 }
 
 // ----------------------------------------------------------------- characters (saved choices + live state)
+
+/** One stack in a character's bags. `ref` links it to the rules ("food:tough-jerky", "potion-heal:minor"). */
+export interface InventoryItem {
+  uid: string;
+  name: string;
+  qty: number;
+  ref?: string;
+}
+
+/** Mechanical parts of a buff that the sheet applies automatically. */
+export interface BuffEffects {
+  tempHpOnInit?: number;
+  spiritRegen?: number;
+  attack?: number;
+  str?: number;
+  hpMaxPB?: boolean;
+}
+
+export interface Buff {
+  id: string;
+  name: string;
+  text: string;
+  source: "food" | "dm" | "other";
+  effects?: BuffEffects;
+}
 
 export interface Equipment {
   armor?: string; // armor id
@@ -170,6 +199,8 @@ export interface CombatState {
   hitDiceSpent: number;
   deathSaves: { successes: number; failures: number };
   conditions: string[];
+  buffs: Buff[];
+  potionUsed: boolean; // one potion per combat
   stance?: string;
   stanceChanged?: boolean; // Warrior: once per turn in combat
   turn: number;
@@ -193,8 +224,7 @@ export interface Character {
   equipment: Equipment;
   /** Coins, in copper (100c = 1s, 100s = 1g). */
   money: number;
-  /** Carried items (plain names until the Phase 2 inventory). */
-  inventory: string[];
+  inventory: InventoryItem[];
   notes: string;
   state: CombatState;
 }

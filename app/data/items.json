@@ -821,5 +821,230 @@
    "level": "20th",
    "effect": "Unique artifacts that drive a whole campaign arc."
   }
+ ],
+ "food": [
+  {
+   "id": "tough-jerky",
+   "name": "Tough jerky",
+   "tier": 1,
+   "extraHp": "2d6",
+   "price": "5c"
+  },
+  {
+   "id": "freshly-baked-bread",
+   "name": "Freshly baked bread",
+   "tier": 1,
+   "extraHp": "2d6",
+   "price": "5c"
+  },
+  {
+   "id": "shiny-red-apple",
+   "name": "Shiny red apple",
+   "tier": 1,
+   "extraHp": "2d6",
+   "price": "5c"
+  },
+  {
+   "id": "moist-cornbread",
+   "name": "Moist cornbread",
+   "tier": 2,
+   "extraHp": "4d6",
+   "price": "50c"
+  },
+  {
+   "id": "mutton-chop",
+   "name": "Mutton chop",
+   "tier": 2,
+   "extraHp": "4d6",
+   "price": "50c"
+  },
+  {
+   "id": "goldenbark-apple",
+   "name": "Goldenbark apple",
+   "tier": 2,
+   "extraHp": "4d6",
+   "price": "50c"
+  },
+  {
+   "id": "homemade-cherry-pie",
+   "name": "Homemade cherry pie",
+   "tier": 3,
+   "extraHp": "6d6",
+   "price": "2s"
+  },
+  {
+   "id": "roasted-quail",
+   "name": "Roasted quail",
+   "tier": 3,
+   "extraHp": "6d6",
+   "price": "2s"
+  },
+  {
+   "id": "deep-fried-plantains",
+   "name": "Deep fried plantains",
+   "tier": 3,
+   "extraHp": "6d6",
+   "price": "2s"
+  }
+ ],
+ "drink": [
+  {
+   "id": "refreshing-spring-water",
+   "name": "Refreshing spring water",
+   "tier": 1,
+   "price": "5c"
+  },
+  {
+   "id": "ice-cold-milk",
+   "name": "Ice cold milk",
+   "tier": 1,
+   "price": "5c"
+  },
+  {
+   "id": "melon-juice",
+   "name": "Melon juice",
+   "tier": 2,
+   "price": "50c"
+  },
+  {
+   "id": "sweet-nectar",
+   "name": "Sweet nectar",
+   "tier": 2,
+   "price": "50c"
+  },
+  {
+   "id": "moonberry-juice",
+   "name": "Moonberry juice",
+   "tier": 3,
+   "price": "2s"
+  },
+  {
+   "id": "morning-glory-dew",
+   "name": "Morning glory dew",
+   "tier": 3,
+   "price": "2s"
+  }
+ ],
+ "cooked": [
+  {
+   "id": "spiced-wolf-meat",
+   "name": "Spiced Wolf Meat",
+   "tier": 1,
+   "wellFed": "+2 temporary hit points when you roll initiative"
+  },
+  {
+   "id": "roasted-boar-meat",
+   "name": "Roasted Boar Meat",
+   "tier": 1,
+   "wellFed": "+2 temporary hit points when you roll initiative"
+  },
+  {
+   "id": "herb-baked-egg",
+   "name": "Herb Baked Egg",
+   "tier": 1,
+   "wellFed": "Spirit Regeneration +1"
+  },
+  {
+   "id": "brilliant-smallfish",
+   "name": "Brilliant Smallfish",
+   "tier": 1,
+   "wellFed": "Spirit Regeneration +1"
+  },
+  {
+   "id": "crocolisk-steak",
+   "name": "Crocolisk Steak",
+   "tier": 2,
+   "wellFed": "+4 temporary hit points when you roll initiative"
+  },
+  {
+   "id": "goretusk-liver-pie",
+   "name": "Goretusk Liver Pie",
+   "tier": 2,
+   "wellFed": "+4 temporary hit points when you roll initiative"
+  },
+  {
+   "id": "savory-deviate-delight",
+   "name": "Savory Deviate Delight",
+   "tier": 2,
+   "wellFed": "No Well Fed. Instead, you turn into a ninja or a pirate for 1 hour (cosmetic)."
+  },
+  {
+   "id": "monster-omelet",
+   "name": "Monster Omelet",
+   "tier": 3,
+   "wellFed": "+6 temporary hit points"
+  },
+  {
+   "id": "grilled-squid",
+   "name": "Grilled Squid",
+   "tier": 3,
+   "wellFed": "+1 to weapon attack rolls"
+  },
+  {
+   "id": "nightfin-soup",
+   "name": "Nightfin Soup",
+   "tier": 3,
+   "wellFed": "Spirit Regeneration +2"
+  },
+  {
+   "id": "runn-tum-tuber-surprise",
+   "name": "Runn Tum Tuber Surprise",
+   "tier": 3,
+   "wellFed": "+1 to spell damage rolls"
+  },
+  {
+   "id": "smoked-desert-dumplings",
+   "name": "Smoked Desert Dumplings",
+   "tier": 3,
+   "wellFed": "+1 Strength"
+  },
+  {
+   "id": "dirge-s-kickin-chimaerok-chops",
+   "name": "Dirge's Kickin' Chimaerok Chops",
+   "tier": 3,
+   "wellFed": "+PB maximum hit points"
+  }
+ ],
+ "bandages": [
+  {
+   "id": "linen-bandage",
+   "name": "Linen bandage",
+   "heals": "1d8 + 2"
+  },
+  {
+   "id": "heavy-linen-bandage",
+   "name": "Heavy Linen bandage",
+   "heals": "2d8 + 2"
+  },
+  {
+   "id": "wool-bandage",
+   "name": "Wool bandage",
+   "heals": "3d8 + 3"
+  },
+  {
+   "id": "heavy-wool-bandage",
+   "name": "Heavy Wool bandage",
+   "heals": "4d8 + 4"
+  },
+  {
+   "id": "silk-bandage",
+   "name": "Silk bandage",
+   "heals": "5d8 + 5"
+  },
+  {
+   "id": "mageweave-bandage",
+   "name": "Mageweave bandage",
+   "heals": "6d8 + 6"
+  },
+  {
+   "id": "runecloth-bandage",
+   "name": "Runecloth bandage",
+   "heals": "7d8 + 7"
+  },
+  {
+   "id": "heavy-runecloth-bandage",
+   "name": "Heavy Runecloth bandage",
+   "heals": "8d8 + 8"
+  }
  ]
 }

@@ -8,6 +8,7 @@ import {
   type AbilityId, type Character, type Scores,
 } from "@azeroth/rules";
 import { call } from "./api";
+import { Coins, ItemEditor } from "./Items";
 import type { Ctx } from "./App";
 import { Text } from "./Text";
 
@@ -484,13 +485,11 @@ function GearEditor({ ctx, d, set, dm, armors, allowedArmor }: {
         <label>Magic weapon bonus
           <input type="number" min={0} max={5} value={d.equipment.quality?.weapon ?? 0} onChange={(e) => set("equipment", { ...d.equipment, quality: { ...d.equipment.quality, weapon: Number(e.target.value) } })} />
         </label>
-        <label>Coins (copper; 100c = 1s, 100s = 1g)
-          <input type="number" min={0} value={d.money} onChange={(e) => set("money", Math.max(0, Number(e.target.value) || 0))} />
-        </label>
       </div>
-      <label>Items (one per line)
-        <textarea rows={4} value={d.inventory.join("\n")} onChange={(e) => set("inventory", e.target.value.split("\n"))} />
-      </label>
+      <h4>Coins</h4>
+      <Coins value={d.money} onChange={(v) => set("money", v)} />
+      <h4>Items</h4>
+      <ItemEditor ctx={ctx} items={d.inventory} onChange={(v) => set("inventory", v)} />
     </section>
   );
 }

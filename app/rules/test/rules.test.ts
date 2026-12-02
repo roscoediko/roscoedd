@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   addComboPoints, changeStance, derive, endCombat, endTurn, longRest, shortRest, startCombat,
-  takeDamage, useAbility, useTracker, setTempHp, rankAt,
+  takeDamage, useAbility, useTracker, setTempHp, rankAt, useItem, addBuff, clearBuffs, weaponAttack,
 } from "../src";
 import { data, make } from "./fixtures";
 
@@ -180,9 +180,92 @@ describe("starting gear", () => {
     const a = startingGear(data.classes.warrior, "a", "battleaxe");
     expect(a.equipment).toMatchObject({ armor: "chain-mail", shield: true, mainHand: "battleaxe" });
     expect(a.money).toBe(40);
-    expect(a.inventory).toContain("Battleaxe");
+    expect(a.inventory.map((i) => i.name)).toContain("Battleaxe");
     const b = startingGear(data.classes.warrior, "b");
     expect(formatMoney(b.money)).toBe("1g 50s");
     expect(b.equipment).toEqual({});
+  });
+});
+
+describe("hits, misses and Combo Points", () => {
+  it("Sinister Strike: a hit gives 1 Combo Point, a miss gives none", async () => {
+    let c = startCombat(make("rogue", 1, {}), data).character;
+    c = useAbility(c, data, "sinister-strike", { hit: true, target: "kobold" }).character;
+    expect([c.state.comboPoints, c.state.comboTarget]).toEqual([1, "kobold"]);
+    c = useAbility(c, data, "sinister-strike", { hit: false }).character;
+    expect(c.state.comboPoints).toBe(1);
+  });
+  it("Gouge gives its Combo Point either way", () => {
+    let c = startCombat(make("rogue", 2, {}), data).character;
+    c = useAbility(c, data, "gouge", { hit: false }).character;
+    expect(c.state.comboPoints).toBe(1);
+  });
+  it("Warriors gain 1 Rage on a weapon hit and when damaged in combat", () => {
+    let c = startCombat(make("warrior", 10, { str: 16 }, { equipment: { mainHand: "longsword" } }), data).character; // 1 Rage
+    c = weaponAttack(c, data, "Longsword", true).character;
+    expect(c.state.resource).toBe(2);
+    c = weaponAttack(c, data, "Longsword", false).character;
+    expect(c.state.resource).toBe(2);
+    c.state.resource = 5;
+    const strike = derive(c, data).abilities.find((k) => k.attack && (k.cost ?? 0) <= 5 && !k.ability.perRest && !k.ability.sharedLimit)!;
+    c = useAbility(c, data, strike.ability.id, { hit: true }).character;
+    expect(c.state.resource).toBe(5 - (strike.cost ?? 0) + 1);
+    const r = c.state.resource;
+    c = takeDamage(c, data, 4).character;
+    expect(c.state.resource).toBe(r + 1);
+    expect(takeDamage(endCombat(c, data).character, data, 4).character.state.resource).toBe(0);
+  });
+});
+
+describe("food, drink, potions and buffs", () => {
+  const give = (c: any, ref: string, qty = 1) => ({ ...c, inventory: [...c.inventory, { uid: ref, name: ref, qty, ref }] });
+  it("a drink of your tier restores all Mana; a lower tier only half", () => {
+    let c = make("priest", 10, { spi: 16 });
+    const max = derive(c, data).resource.max;
+    c.state.resource = 0;
+    const low = give(c, "drink:refreshing-spring-water");
+    expect(shortRest(low, data, { drink: "drink:refreshing-spring-water" }).character.state.resource).toBe(Math.floor(max / 2));
+    const ok = give(c, "drink:melon-juice", 2);
+    const r = shortRest(ok, data, { drink: "drink:melon-juice" }).character;
+    expect(r.state.resource).toBe(max);
+    expect(r.inventory.find((i) => i.ref === "drink:melon-juice")!.qty).toBe(1);
+  });
+  it("food adds HP on a short rest; cooked food gives Well Fed with its effect", () => {
+    let c = give(make("warrior", 3, {}), "cooked:spiced-wolf-meat");
+    c.state.hp = 1;
+    c = shortRest(c, data, { food: "cooked:spiced-wolf-meat", rng: () => 0.99 }).character;
+    expect(c.state.hp).toBe(13); // 1 + 2d6 (12)
+    expect(c.state.buffs[0].effects?.tempHpOnInit).toBe(2);
+    expect(c.inventory).toHaveLength(0);
+    c = startCombat(c, data).character;
+    expect(c.state.tempHp).toBe(2);
+    c = longRest(c, data).character;
+    expect(c.state.buffs).toHaveLength(0);
+  });
+  it("Well Fed +1 Strength and +PB HP apply to the sheet", () => {
+    let c = give(make("warrior", 5, { str: 15 }), "cooked:smoked-desert-dumplings");
+    c = useItem(c, data, "cooked:smoked-desert-dumplings").character;
+    expect(derive(c, data).scores.str).toBe(16);
+    const base = derive(c, data).hpMax;
+    c = give(c, "cooked:dirge-s-kickin-chimaerok-chops");
+    c = useItem(c, data, "cooked:dirge-s-kickin-chimaerok-chops").character;
+    expect(c.state.buffs).toHaveLength(1); // only one Well Fed
+    expect(derive(c, data).hpMax).toBe(base + 3);
+  });
+  it("one potion per combat", () => {
+    let c = startCombat(give(make("warrior", 3, {}), "potion-heal:minor", 2), data).character;
+    c.state.hp = 1;
+    c = useItem(c, data, "potion-heal:minor").character;
+    expect(c.state.hp).toBeGreaterThanOrEqual(5);
+    expect(useItem(c, data, "potion-heal:minor").error).toMatch(/already/);
+    c = endCombat(c, data).character;
+    expect(useItem(c, data, "potion-heal:minor").error).toBeUndefined();
+  });
+  it("DM buffs and clearing food buffs", () => {
+    let c = give(make("priest", 3, {}), "cooked:herb-baked-egg");
+    c = useItem(c, data, "cooked:herb-baked-egg").character;
+    c = addBuff(c, "Power Word: Fortitude", "+HP").character;
+    c = clearBuffs(c, "food").character;
+    expect(c.state.buffs.map((b) => b.name)).toEqual(["Power Word: Fortitude"]);
   });
 });

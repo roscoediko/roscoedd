@@ -250,9 +250,45 @@ def export_items():
     quality = []
     for r in first_table(text)[1:]:
         quality.append({"name": re.sub(r"\*", "", r[0]), "color": r[1], "level": r[2], "effect": r[3]})
-    if len(armor) < 10 or len(weapons) < 30 or not potions or not wands:
-        PROBLEMS.append(f"items: armor {len(armor)}, weapons {len(weapons)}, wands {len(wands)}, potions {len(potions)}")
-    return {"weapons": weapons, "armor": armor, "wands": wands, "potions": potions, "quality": quality}
+    # Food and drink (Chapter 6): each example is an item of its tier.
+    food, drink = [], []
+    fsec = text.split("## Food and Drink", 1)[1]
+    for r in first_table(fsec)[1:]:
+        tier = {"I": 1, "II": 2, "III": 3}[r[0].strip()]
+        fprice, dprice = [x.strip() for x in r[4].split("/")]
+        for n in [x.strip() for x in r[1].split(",")]:
+            food.append({"id": slug(n), "name": n[0].upper() + n[1:], "tier": tier, "extraHp": r[2].lstrip("+"), "price": fprice})
+        for n in [x.strip() for x in r[3].split(",")]:
+            drink.append({"id": slug(n), "name": n[0].upper() + n[1:], "tier": tier, "price": dprice})
+    # Cooked food (Chapter 5, Cooking): counts as food of its tier and gives Well Fed.
+    cooked = []
+    prof = (CH / "05-backgrounds-professions.md").read_text()
+    csec = prof.split("### Cooking", 1)[1].split("\n### ", 1)[0]
+    rank_tier = {"Apprentice": 1, "Journeyman": 2, "Expert": 3, "Artisan": 3}
+    for r in first_table(csec)[1:]:
+        names = [x.strip() for x in r[0].split(",")]
+        effect = r[3].strip()
+        alts = re.findall(r"([^()]+?)\s*\(([^)]+)\)", effect)
+        for n in names:
+            eff = effect
+            for e, who in alts:  # "+1 to attack rolls (Grilled Squid) or +6 temporary hit points (Omelet)"
+                if who.split()[-1].lower() in n.lower():
+                    eff = re.sub(r"^[,\s]*(or\s+)?", "", e.strip())
+            cooked.append({"id": slug(n), "name": n, "tier": rank_tier.get(r[1].split()[0], 1), "wellFed": eff[0].upper() + eff[1:]})
+    # Bandages (Chapter 5, First Aid).
+    bandages = []
+    bsec = prof.split("### First Aid", 1)[1]
+    for r in first_table(bsec)[1:]:
+        names = [x.strip() for x in r[0].split("/")]
+        heals = [x.strip() for x in r[3].split("/")]
+        if not re.search(r"\d+d\d+", r[3]):
+            continue  # anti-venoms: no healing
+        for i, n in enumerate(names):
+            bandages.append({"id": slug(n + " bandage"), "name": f"{n} bandage", "heals": heals[min(i, len(heals) - 1)]})
+    if len(armor) < 10 or len(weapons) < 30 or not potions or not wands or len(food) < 9 or len(cooked) < 8:
+        PROBLEMS.append(f"items: armor {len(armor)}, weapons {len(weapons)}, wands {len(wands)}, potions {len(potions)}, food {len(food)}, cooked {len(cooked)}")
+    return {"weapons": weapons, "armor": armor, "wands": wands, "potions": potions, "quality": quality,
+            "food": food, "drink": drink, "cooked": cooked, "bandages": bandages}
 
 
 # --------------------------------------------------------------------------- classes

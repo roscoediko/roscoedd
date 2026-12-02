@@ -3,7 +3,7 @@
 import { randomBytes, scryptSync, timingSafeEqual } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import type { Character } from "@azeroth/rules";
+import { normalizeInventory, type Character } from "@azeroth/rules";
 
 export interface Account {
   id: string;
@@ -39,8 +39,10 @@ export class Store {
     if (existsSync(this.accountsFile)) this.accounts = JSON.parse(readFileSync(this.accountsFile, "utf8"));
     for (const f of readdirSync(this.charDir).filter((f) => f.endsWith(".json"))) {
       const c = JSON.parse(readFileSync(join(this.charDir, f), "utf8")) as Character;
-      c.money ??= 0; // characters saved before coins and items existed
-      c.inventory ??= [];
+      c.money ??= 0; // characters saved before coins, items and buffs existed
+      c.inventory = normalizeInventory(c.inventory);
+      c.state.buffs ??= [];
+      c.state.potionUsed ??= false;
       this.characters.set(c.id, c);
     }
   }

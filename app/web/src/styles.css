@@ -95,3 +95,23 @@ details { border-top: 1px solid var(--line); padding: 6px 0; } summary { cursor:
 .kits { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
 .kit { flex-direction: column; align-items: flex-start; text-align: left; gap: 4px; padding: 12px; }
 .kit.on { background: #4a3a1f; border-color: var(--gold); }
+.bar .fill.temp { background: #d8b93a; right: auto; }
+.effects { border-color: var(--gold); }
+.effect { border-top: 1px solid var(--line); padding: 6px 0; } .effect:first-of-type { border-top: none; }
+.effect.buff strong { color: #8fd68f; } .effect.condition strong { color: #ff9a8a; }
+button.small { min-height: 30px; padding: 4px 10px; font-size: .85rem; }
+.attack { border-top: 1px solid var(--line); padding: 6px 0; }
+.bags { list-style: none; padding: 0; margin: 0; } .bags li { border-top: 1px solid var(--line); padding: 6px 0; gap: 8px; }
+.coins input { width: 6em; } .coin.gold { color: #e8c35a; } .coin.silver { color: #c9ccd1; } .coin.copper { color: #d08a52; }
+.overlay { position: fixed; inset: 0; background: rgba(0,0,0,.6); display: grid; place-items: center; z-index: 50; padding: 16px; }
+.dialog { width: min(420px, 100%); display: flex; flex-direction: column; gap: 12px; box-shadow: 0 10px 40px rgba(0,0,0,.6); }
+.expr { font-size: 1.4rem; text-align: center; color: var(--muted); margin: 0; }
+.wide { width: 100%; }
+.dice-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; }
+.die { width: 48px; height: 48px; border-radius: 10px; border: 2px solid var(--gold); display: grid; place-items: center; font-size: 1.3rem; font-weight: 700; }
+.die.crit { background: #3a5a1f; border-color: #8fd68f; } .die.fumble { background: #5e1d16; border-color: var(--danger); }
+.mod { font-size: 1.3rem; color: var(--muted); }
+.total { font-size: 3rem; font-weight: 700; text-align: center; margin: 0; color: var(--gold); }
+.center-text { text-align: center; margin: 0; } .crit-text { color: #8fd68f; } .fumble-text { color: #ff8a7a; }
+.tag.roll { cursor: pointer; border-color: var(--gold); color: var(--gold); background: none; min-height: 0; padding: 1px 6px; font-size: .8rem; }
+.attack > .grow { flex: 1 1 100%; }

@@ -3,7 +3,8 @@
 
 import { derive, type Sheet } from "./derive";
 import { roll } from "./dice";
-import type { Character, CombatState, GameData } from "./types";
+import { lookup, newUid, tierFor, wellFedEffects } from "./items";
+import type { Buff, Character, CombatState, GameData } from "./types";
 
 export interface Result {
   character: Character;
@@ -29,7 +30,7 @@ export function emptyState(): CombatState {
   return {
     hp: 0, tempHp: 0, resource: 0, comboPoints: 0, comboTarget: "",
     inCombat: false, manaSpentThisTurn: false, cooldowns: {}, used: {},
-    hitDiceSpent: 0, deathSaves: { successes: 0, failures: 0 }, conditions: [],
+    hitDiceSpent: 0, deathSaves: { successes: 0, failures: 0 }, conditions: [], buffs: [], potionUsed: false,
     stance: undefined, turn: 0, log: [],
   };
 }
@@ -40,7 +41,11 @@ const capResource = (c: Character, s: Sheet) => {
 
 // ----------------------------------------------------------------- abilities
 
-export function useAbility(orig: Character, data: GameData, abilityId: string, opts: { extra?: number; target?: string } = {}): Result {
+/**
+ * Use a spell or technique. For weapon attacks, `hit` says whether it hit: a hit gives Warriors 1 Rage and
+ * gives Rogues the Combo Points the technique lists ("on a hit"); "hit or miss" points come either way.
+ */
+export function useAbility(orig: Character, data: GameData, abilityId: string, opts: { extra?: number; target?: string; hit?: boolean } = {}): Result {
   const c = clone(orig);
   const sheet = derive(c, data);
   const known = sheet.abilities.find((k) => k.ability.id === abilityId);
@@ -75,15 +80,40 @@ export function useAbility(orig: Character, data: GameData, abilityId: string, o
   if (limitId) c.state.used[limitId] = (c.state.used[limitId] ?? 0) + 1;
   if (a.id === "inner-fire" && !c.state.conditions.includes("inner-fire")) c.state.conditions.push("inner-fire");
 
+  const hit = known.attack ? opts.hit !== false : undefined;
+  if (hit && sheet.resource.kind === "rage") c.state.resource += 1; // hitting with a weapon builds Rage
+  let gained = 0;
+  if (known.combo && (hit !== false || !known.combo.onHit)) {
+    const target = (opts.target ?? "").trim() || c.state.comboTarget || "target";
+    if (target !== c.state.comboTarget) c.state.comboPoints = 0;
+    c.state.comboTarget = target;
+    const before = c.state.comboPoints;
+    c.state.comboPoints = Math.min(5, c.state.comboPoints + known.combo.amount);
+    gained = c.state.comboPoints - before;
+  }
+  capResource(c, sheet);
+
   const parts = [a.name];
   if (known.dice) parts.push(`(${known.dice})`);
   if (cost) parts.push(`for ${cost} ${sheet.resource.name}`);
   if (spent) parts.push(`with ${spent} Combo Point${spent > 1 ? "s" : ""}`);
-  return done(c, `${c.name} uses ${parts.join(" ")}.`);
+  let tail = hit === true ? ": hit" : hit === false ? ": miss" : "";
+  if (hit && sheet.resource.kind === "rage") tail += " (+1 Rage)";
+  if (gained) tail += ` (+${gained} Combo Point${gained > 1 ? "s" : ""} on ${c.state.comboTarget})`;
+  return done(c, `${c.name} uses ${parts.join(" ")}${tail}.`);
+}
+
+/** A plain weapon attack: a hit builds 1 Rage for Warriors. The dice are rolled at the table or with the roller. */
+export function weaponAttack(orig: Character, data: GameData, weapon: string, hit: boolean): Result {
+  const c = clone(orig);
+  const sheet = derive(c, data);
+  if (hit && sheet.resource.kind === "rage" && c.state.inCombat) c.state.resource += 1;
+  capResource(c, sheet);
+  return done(c, `${c.name} attacks with ${weapon.slice(0, 40)}: ${hit ? "hit" : "miss"}${hit && sheet.resource.kind === "rage" && c.state.inCombat ? " (+1 Rage)" : ""}.`);
 }
 
 /** Limited features that aren't abilities: Grit, Indomitable Will, Unbreakable, Stroke of Luck. */
-export function useTracker(orig: Character, data: GameData, trackerId: string): Result {
+export function useTracker(orig: Character, data: GameData, trackerId: string, opts: { total?: number } = {}): Result {
   const c = clone(orig);
   const sheet = derive(c, data);
   const t = sheet.trackers.find((x) => x.id === trackerId);
@@ -92,7 +122,8 @@ export function useTracker(orig: Character, data: GameData, trackerId: string): 
   c.state.used[t.id] = (c.state.used[t.id] ?? 0) + 1;
   let extra = "";
   if (t.id === "grit") {
-    const r = roll(`${c.level >= 11 ? 2 : 1}d10 + ${c.level}`);
+    // The total can come from real dice at the table; otherwise the app rolls.
+    const r = opts.total != null ? { total: Math.max(0, opts.total) } : roll(`${c.level >= 11 ? 2 : 1}d10 + ${c.level}`);
     c.state.hp = Math.min(sheet.hpMax, c.state.hp + r.total);
     extra = ` and regains ${r.total} HP`;
   }
@@ -119,8 +150,12 @@ export function startCombat(orig: Character, data: GameData): Result {
   if (sheet.resource.kind === "rage") c.state.resource = c.level >= 20 ? 4 : 1; // Warlord: 4 at 20th
   if (sheet.resource.kind === "energy") c.state.resource = sheet.resource.max;
   if (c.classId === "warrior" && !c.state.stance) c.state.stance = "battle";
+  c.state.potionUsed = false;
   capResource(c, sheet);
-  return done(c, `${c.name} rolls initiative.`);
+  // Well Fed: temporary hit points when you roll initiative.
+  const temp = Math.max(0, ...c.state.buffs.map((b) => b.effects?.tempHpOnInit ?? 0));
+  if (temp > c.state.tempHp) c.state.tempHp = temp;
+  return done(c, `${c.name} rolls initiative${temp ? ` (+${temp} temp HP from Well Fed)` : ""}.`);
 }
 
 /**
@@ -138,7 +173,7 @@ export function endTurn(orig: Character, data: GameData): Result {
   const before = c.state.resource;
   if (sheet.resource.kind === "energy") c.state.resource += 6;
   if (sheet.resource.kind === "mana") {
-    const regen = Math.max(1, sheet.mods.spi);
+    const regen = Math.max(1, sheet.mods.spi) + c.state.buffs.reduce((t, b) => t + (b.effects?.spiritRegen ?? 0), 0);
     const flow = c.classId === "priest"; // Spiritual Flow, 1st level
     if (!c.state.manaSpentThisTurn) c.state.resource += regen;
     else if (flow) c.state.resource += Math.max(1, Math.floor(regen / 2));
@@ -155,6 +190,7 @@ export function endCombat(orig: Character, data: GameData): Result {
   const c = clone(orig);
   const sheet = derive(c, data);
   c.state.inCombat = false;
+  c.state.potionUsed = false;
   c.state.turn = 0;
   c.state.cooldowns = {};
   c.state.comboPoints = 0;
@@ -206,11 +242,15 @@ export function takeDamage(orig: Character, data: GameData, amount: number): Res
   c.state.tempHp -= absorbed;
   left -= absorbed;
   c.state.hp = Math.max(0, c.state.hp - left);
-  // Warrior Rage from damage is a manual button: the once-per-creature-turn limit depends on who hit you.
+  // Warriors gain 1 Rage when a creature damages them (once per creature's turn: one Damage entry per hit).
   let note = "";
+  if (sheet.resource.kind === "rage" && c.state.inCombat && amount > 0) {
+    c.state.resource = Math.min(sheet.resource.max, c.state.resource + 1);
+    note = " (+1 Rage)";
+  }
   if (c.state.hp === 0) {
     const unbreakable = sheet.trackers.find((t) => t.id === "unbreakable");
-    note = unbreakable && (c.state.used.unbreakable ?? 0) < unbreakable.max ? " (Unbreakable is available)" : " and drops to 0 HP";
+    note += unbreakable && (c.state.used.unbreakable ?? 0) < unbreakable.max ? " (Unbreakable is available)" : " and drops to 0 HP";
   }
   return done(c, `${c.name} takes ${amount} damage${absorbed ? ` (${absorbed} to temp HP)` : ""}${note}.`);
 }
@@ -271,24 +311,50 @@ function resetUses(c: Character, data: GameData, sheet: Sheet, kind: "short" | "
 export function shortRest(
   orig: Character,
   data: GameData,
-  opts: { hitDice?: number; drank?: boolean; rng?: () => number } = {},
+  opts: { hitDice?: number; drank?: boolean; food?: string; drink?: string; rng?: () => number } = {},
 ): Result {
   let c = clone(orig);
   c = endCombat(c, data).character;
+  const extra: string[] = [];
+  // Eat: food adds its extra HP; cooked food also gives Well Fed.
+  const food = opts.food ? c.inventory.find((i) => i.uid === opts.food) : undefined;
+  let foodHp = 0;
+  if (food) {
+    const info = lookup(data, food.ref);
+    const tierFood = data.items.food.find((f) => f.tier === (info?.tier ?? 1));
+    if (info?.kind === "food" || info?.kind === "cooked") {
+      foodHp = roll(data.items.food.find((f) => `food:${f.id}` === food.ref)?.extraHp ?? tierFood?.extraHp ?? "0", opts.rng).total;
+      if (info.kind === "cooked") extra.push(applyWellFed(c, data, food.ref!));
+      takeOne(c, food.uid);
+      extra.push(`eats ${food.name}`);
+    }
+  }
+  // Drink: your tier or higher restores all Mana.
+  const drinkItem = opts.drink ? c.inventory.find((i) => i.uid === opts.drink) : undefined;
+  let drank = !!opts.drank && !drinkItem;
+  if (drinkItem) {
+    const info = lookup(data, drinkItem.ref);
+    if (info?.kind === "drink") {
+      drank = (info.tier ?? 1) >= tierFor(c.level);
+      takeOne(c, drinkItem.uid);
+      extra.push(`drinks ${drinkItem.name}${drank ? "" : " (too low a tier for full Mana)"}`);
+    }
+  }
   const sheet = derive(c, data);
   const dice = Math.max(0, Math.min(opts.hitDice ?? 0, sheet.hitDiceMax - c.state.hitDiceSpent));
-  let healed = 0;
+  let healed = foodHp;
   for (let i = 0; i < dice; i++) healed += Math.max(0, roll(`1d${sheet.hitDie}`, opts.rng).total + sheet.mods.sta);
   c.state.hitDiceSpent += dice;
   const before = c.state.hp;
   c.state.hp = Math.min(sheet.hpMax, c.state.hp + healed);
   if (sheet.resource.kind === "mana")
-    c.state.resource = opts.drank ? sheet.resource.max : Math.min(sheet.resource.max, c.state.resource + Math.floor(sheet.resource.max / 2));
+    c.state.resource = drank ? sheet.resource.max : Math.min(sheet.resource.max, c.state.resource + Math.floor(sheet.resource.max / 2));
   resetUses(c, data, sheet, "short");
   c.state.deathSaves = { successes: 0, failures: 0 };
   const parts = [`${c.name} takes a short rest`];
-  if (dice) parts.push(`spends ${dice} Hit ${dice === 1 ? "Die" : "Dice"} for ${c.state.hp - before} HP`);
-  if (sheet.resource.kind === "mana") parts.push(opts.drank ? "drinks (full Mana)" : "no drink (half Mana)");
+  parts.push(...extra.filter(Boolean));
+  if (c.state.hp > before) parts.push(`regains ${c.state.hp - before} HP`);
+  if (sheet.resource.kind === "mana") parts.push(drank ? "full Mana" : "half Mana");
   return done(c, parts.join(", ") + ".");
 }
 
@@ -302,6 +368,84 @@ export function longRest(orig: Character, data: GameData): Result {
   c.state.hitDiceSpent = Math.max(0, c.state.hitDiceSpent - Math.max(1, Math.floor(sheet.hitDiceMax / 2)));
   c.state.deathSaves = { successes: 0, failures: 0 };
   c.state.conditions = []; // 8 hours: Inner Fire and short effects end
+  c.state.buffs = c.state.buffs.filter((b) => b.source !== "food"); // Well Fed lasts 1 hour
   resetUses(c, data, sheet, "long");
   return done(c, `${c.name} takes a long rest.`);
+}
+
+// ----------------------------------------------------------------- items and buffs
+
+function takeOne(c: Character, uid: string) {
+  c.inventory = c.inventory.map((i) => (i.uid === uid ? { ...i, qty: i.qty - 1 } : i)).filter((i) => i.qty > 0);
+}
+
+/** Only one Well Fed at a time: a new one replaces the old. Returns a log fragment. */
+function applyWellFed(c: Character, data: GameData, ref: string): string {
+  const cooked = data.items.cooked.find((f) => `cooked:${f.id}` === ref);
+  if (!cooked) return "";
+  const cosmetic = /^No Well Fed/i.test(cooked.wellFed);
+  c.state.buffs = c.state.buffs.filter((b) => b.id !== "well-fed");
+  c.state.buffs.push({
+    id: "well-fed", name: cosmetic ? `${cooked.name} (just for fun)` : `Well Fed (${cooked.name})`,
+    text: cosmetic ? cooked.wellFed.replace(/^No Well Fed\. Instead, /i, "") : `${cooked.wellFed}. Lasts 1 hour.`,
+    source: "food", effects: cosmetic ? {} : wellFedEffects(cooked.wellFed),
+  });
+  return cosmetic ? "" : "is Well Fed";
+}
+
+/** Use a consumable from the bags: potions (one per combat), bandages, or cooked food for Well Fed. */
+export function useItem(orig: Character, data: GameData, uid: string, opts: { rng?: () => number } = {}): Result {
+  const c = clone(orig);
+  const item = c.inventory.find((i) => i.uid === uid);
+  if (!item) return fail(orig, "That item isn't in your bags.");
+  const info = lookup(data, item.ref);
+  const sheet = derive(c, data);
+  if (info?.kind === "potion-heal" || info?.kind === "potion-mana") {
+    if (c.state.inCombat && c.state.potionUsed) return fail(orig, "You've already had a potion this combat.");
+    const p = data.items.potions.find((x) => info.ref.endsWith(`:${x.id}`))!;
+    const r = roll((info.kind === "potion-heal" ? p.healing : p.mana).replace(/\s*(HP|Mana)$/i, ""), opts.rng);
+    if (info.kind === "potion-heal") c.state.hp = Math.min(sheet.hpMax, c.state.hp + r.total);
+    else if (sheet.resource.kind === "mana") c.state.resource = Math.min(sheet.resource.max, c.state.resource + r.total);
+    if (c.state.inCombat) c.state.potionUsed = true;
+    takeOne(c, uid);
+    return done(c, `${c.name} drinks a ${item.name}: +${r.total} ${info.kind === "potion-heal" ? "HP" : "Mana"}.`);
+  }
+  if (info?.kind === "bandage") {
+    const b = data.items.bandages.find((x) => info.ref.endsWith(`:${x.id}`))!;
+    const r = roll(b.heals, opts.rng);
+    takeOne(c, uid);
+    return done(c, `${c.name} applies a ${item.name}: ${r.total} HP at the start of their next turn, unless they take damage first.`);
+  }
+  if (info?.kind === "cooked") {
+    const msg = applyWellFed(c, data, info.ref);
+    takeOne(c, uid);
+    return done(c, `${c.name} eats ${item.name}${msg ? ` and ${msg}` : ""}.`);
+  }
+  if (info?.kind === "food" || info?.kind === "drink") return fail(orig, "Eat and drink during a short rest: choose it in the Short rest panel.");
+  return fail(orig, `${item.name} can't be used from here. Ask your DM.`);
+}
+
+export function removeBuff(orig: Character, buffId: string): Result {
+  const c = clone(orig);
+  const b = c.state.buffs.find((x) => x.id === buffId);
+  if (!b) return fail(orig, "That buff has already ended.");
+  c.state.buffs = c.state.buffs.filter((x) => x.id !== buffId);
+  return done(c, `${b.name} ends on ${c.name}.`);
+}
+
+export function clearBuffs(orig: Character, source: Buff["source"]): Result {
+  const c = clone(orig);
+  const ended = c.state.buffs.filter((b) => b.source === source);
+  if (!ended.length) return { character: orig };
+  c.state.buffs = c.state.buffs.filter((b) => b.source !== source);
+  return done(c, `${ended.map((b) => b.name).join(", ")} ended on ${c.name}.`);
+}
+
+/** The DM adds a buff by hand (Power Word: Fortitude, a blessing, a shrine...). */
+export function addBuff(orig: Character, name: string, text: string): Result {
+  const c = clone(orig);
+  const n = name.trim().slice(0, 60);
+  if (!n) return fail(orig, "Give the buff a name.");
+  c.state.buffs = [...c.state.buffs.filter((b) => b.name !== n), { id: `dm-${newUid()}`, name: n, text: text.trim().slice(0, 300), source: "dm" }];
+  return done(c, `${c.name} gains ${n}.`);
 }

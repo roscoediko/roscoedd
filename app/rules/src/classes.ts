@@ -2,7 +2,8 @@
 // Each value cites the chapter rule it implements. Everything else (abilities, costs, ranks, text)
 // comes from app/data, generated from chapters/.
 
-import type { AbilityId, Character, ClassData } from "./types";
+import { normalizeInventory } from "./items";
+import type { AbilityId, Character, ClassData, GameData } from "./types";
 
 export type ResourceKind = "rage" | "energy" | "mana";
 
@@ -14,6 +15,8 @@ export interface Tracker {
   reset: "short" | "long";
   /** Abilities that spend this tracker (shared limits like Desperate Measures). */
   abilities?: string[];
+  /** Class feature whose text explains it (and its "improved-" upgrade, if learned). */
+  featureId?: string;
 }
 
 export interface ClassRules {
@@ -43,13 +46,13 @@ export const CLASS_RULES: Record<string, ClassRules> = {
     castingAbility: "str",
     rankLevels: [9, 15],
     trackers: (c) => {
-      const t: Tracker[] = [{ id: "grit", name: "Grit", max: c.level >= 11 ? 2 : 1, reset: "short" }];
+      const t: Tracker[] = [{ id: "grit", name: "Grit", max: c.level >= 11 ? 2 : 1, reset: "short", featureId: "grit" }];
       if (c.level >= 7)
         t.push({ id: "desperate-measures", name: "Desperate Measures", max: 1, reset: "long",
-                 abilities: ["retaliation", "shield-wall", "recklessness"] });
+                 abilities: ["retaliation", "shield-wall", "recklessness"], featureId: "desperate-measures" });
       if (c.level >= 9)
-        t.push({ id: "indomitable-will", name: "Indomitable Will", max: c.level >= 17 ? 3 : c.level >= 13 ? 2 : 1, reset: "long" });
-      if (c.level >= 14) t.push({ id: "unbreakable", name: "Unbreakable", max: 1, reset: "long" });
+        t.push({ id: "indomitable-will", name: "Indomitable Will", max: c.level >= 17 ? 3 : c.level >= 13 ? 2 : 1, reset: "long", featureId: "indomitable-will" });
+      if (c.level >= 14) t.push({ id: "unbreakable", name: "Unbreakable", max: 1, reset: "long", featureId: "unbreakable" });
       return t;
     },
     stances: (level) => [
@@ -65,7 +68,7 @@ export const CLASS_RULES: Record<string, ClassRules> = {
     maxResource: (c) => (c.level >= 20 ? 12 : 10),
     castingAbility: "agi",
     rankLevels: [9, 15],
-    trackers: (c) => (c.level >= 18 ? [{ id: "stroke-of-luck", name: "Stroke of Luck", max: 1, reset: "short" }] : []),
+    trackers: (c) => (c.level >= 18 ? [{ id: "stroke-of-luck", name: "Stroke of Luck", max: 1, reset: "short", featureId: "stroke-of-luck" }] : []),
   },
   // Chapter 4, Priest: Mana = Base Mana + Spirit modifier (+ Spirit score at 20th, High Priest).
   priest: {
@@ -96,14 +99,15 @@ export const STARTING_EQUIPMENT: Record<string, { equipment: Character["equipmen
 };
 
 /** Kit A (gear and a few coins) or Kit B (coins to spend later). */
-export function startingGear(cls: ClassData, kit: "a" | "b", weapon?: string): Pick<Character, "equipment" | "money" | "inventory"> {
+export function startingGear(cls: ClassData, kit: "a" | "b", weapon?: string, data?: GameData): Pick<Character, "equipment" | "money" | "inventory"> {
   const k = cls.startingKit;
   if (!k) return { equipment: {}, money: 0, inventory: [] };
   if (kit === "b") return { equipment: {}, money: k.b.money, inventory: [] };
   const def = STARTING_EQUIPMENT[cls.id] ?? { equipment: {} };
   const equipment = { ...def.equipment };
   if (def.choices && weapon && def.choices.options.includes(weapon)) equipment[def.choices.slot] = weapon;
-  const inventory = k.a.items.map((i) => (/ or /.test(i) && weapon ? weapon[0].toUpperCase() + weapon.slice(1).replace(/-/g, " ") : i));
+  const names = k.a.items.map((i) => (/ or /.test(i) && weapon ? weapon[0].toUpperCase() + weapon.slice(1).replace(/-/g, " ") : i));
+  const inventory = normalizeInventory(names, data);
   return { equipment, money: k.a.money, inventory };
 }
 

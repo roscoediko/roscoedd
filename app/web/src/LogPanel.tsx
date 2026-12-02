@@ -11,9 +11,8 @@ export function LogPanel({ ctx, who }: { ctx: Ctx; who?: string }) {
   const doRoll = (e: React.FormEvent) => {
     e.preventDefault();
     try {
-      const r = roll(expr);
-      const dice = r.rolls.length ? ` [${r.rolls.join(", ")}]` : "";
-      ctx.say(`${name} rolls ${expr}${dice} = ${r.total}`);
+      roll(expr); // check it reads
+      ctx.roll({ title: "Roll", dice: expr, who: name });
       setError("");
     } catch (err) {
       setError((err as Error).message);

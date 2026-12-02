@@ -7,7 +7,7 @@ import { extname, join, normalize, resolve } from "node:path";
 import { WebSocketServer, type WebSocket } from "ws";
 import {
   ABILITY_IDS, addComboPoints, changeStance, deathSave, derive, endCombat, endTurn, freshState, gainResource,
-  heal, longRest, setTempHp, startingGear, shortRest, startCombat, takeDamage, toggleCondition, useAbility, useTracker,
+  heal, longRest, setTempHp, startingGear, useItem, removeBuff, addBuff, clearBuffs, weaponAttack, normalizeInventory, shortRest, startCombat, takeDamage, toggleCondition, useAbility, useTracker,
   type Character, type GameData, type Result,
 } from "@azeroth/rules";
 import { newId, publicAccount, type Account, type Store } from "./store";
@@ -70,7 +70,7 @@ function sanitizeChoices(input: any, data: GameData): Omit<Character, "id" | "ow
 }
 
 /** Gear, coins and items: set by the starting kit, and afterwards only by the DM. */
-function sanitizeGear(input: any): Pick<Character, "equipment" | "money" | "inventory"> {
+function sanitizeGear(input: any, data: GameData): Pick<Character, "equipment" | "money" | "inventory"> {
   const eq = input.equipment ?? {};
   const str = (v: unknown) => (typeof v === "string" && v.length < 80 ? v : undefined);
   return {
@@ -79,16 +79,24 @@ function sanitizeGear(input: any): Pick<Character, "equipment" | "money" | "inve
       quality: { chest: num(eq.quality?.chest ?? 0, 0, 5, "Armor bonus"), weapon: num(eq.quality?.weapon ?? 0, 0, 5, "Weapon bonus") },
     },
     money: num(input.money ?? 0, 0, 100_000_000, "Money"),
-    inventory: strList(input.inventory).map((x) => x.slice(0, 80)),
+    inventory: normalizeInventory(input.inventory, data),
   };
 }
 
 /** Apply one table action to a character. */
-function applyAction(c: Character, data: GameData, a: any): Result {
+function applyAction(c: Character, data: GameData, a: any, acc: Account): Result {
   const n = (v: unknown) => Math.max(-999, Math.min(999, Math.trunc(Number(v) || 0)));
   switch (a?.type) {
-    case "useAbility": return useAbility(c, data, String(a.abilityId), { extra: n(a.extra) });
-    case "useTracker": return useTracker(c, data, String(a.trackerId));
+    case "useAbility": return useAbility(c, data, String(a.abilityId), {
+      extra: n(a.extra), hit: a.hit === undefined ? undefined : !!a.hit, target: typeof a.target === "string" ? a.target.slice(0, 40) : undefined,
+    });
+    case "attack": return weaponAttack(c, data, String(a.weapon ?? "weapon"), !!a.hit);
+    case "useItem": return useItem(c, data, String(a.uid));
+    case "removeBuff": return removeBuff(c, String(a.buffId));
+    case "addBuff":
+      if (acc.role !== "dm") throw new HttpError(403, "Only the DM adds buffs.");
+      return addBuff(c, String(a.name ?? ""), String(a.text ?? ""));
+    case "useTracker": return useTracker(c, data, String(a.trackerId), { total: a.total == null ? undefined : Math.abs(n(a.total)) });
     case "startCombat": return startCombat(c, data);
     case "endTurn": return endTurn(c, data);
     case "endCombat": return endCombat(c, data);
@@ -100,7 +108,10 @@ function applyAction(c: Character, data: GameData, a: any): Result {
     case "tempHp": return setTempHp(c, Math.abs(n(a.amount)));
     case "deathSave": return deathSave(c, Math.max(1, Math.min(20, n(a.d20))));
     case "condition": return toggleCondition(c, String(a.condition).slice(0, 30));
-    case "shortRest": return shortRest(c, data, { hitDice: Math.abs(n(a.hitDice)), drank: !!a.drank });
+    case "shortRest": return shortRest(c, data, {
+      hitDice: Math.abs(n(a.hitDice)), drank: !!a.drank,
+      food: typeof a.food === "string" ? a.food : undefined, drink: typeof a.drink === "string" ? a.drink : undefined,
+    });
     case "longRest": return longRest(c, data);
     default: throw new HttpError(400, "Unknown action.");
   }
@@ -169,7 +180,7 @@ export function createApp(store: Store, data: GameData, webDir: string) {
     if (path === "/api/characters" && method === "POST") {
       const b = await body(req);
       const choices = sanitizeChoices(b, data);
-      const gear = startingGear(data.classes[choices.classId], b.kit === "b" ? "b" : "a", typeof b.weapon === "string" ? b.weapon : undefined);
+      const gear = startingGear(data.classes[choices.classId], b.kit === "b" ? "b" : "a", typeof b.weapon === "string" ? b.weapon : undefined, data);
       const c = { ...choices, ...gear, id: newId(), owner: acc.id } as Character;
       c.state = freshState(c, data);
       store.saveCharacter(c);
@@ -177,11 +188,26 @@ export function createApp(store: Store, data: GameData, webDir: string) {
       pushLog(`${acc.name} created ${c.name}, level ${c.level} ${data.classes[c.classId].name}.`, acc.name);
       return json(200, { character: c });
     }
+    // DM: end every food buff at the table (Well Fed lasts 1 hour).
+    if (path === "/api/party/clear-food" && method === "POST") {
+      if (acc.role !== "dm") throw new HttpError(403, "Only the DM can do that.");
+      let n = 0;
+      for (const ch of store.characterList()) {
+        const r = clearBuffs(ch, "food");
+        if (r.character !== ch) {
+          store.saveCharacter(r.character);
+          pushCharacter(r.character);
+          n++;
+        }
+      }
+      pushLog(`${acc.name} ended Well Fed for everyone${n ? ` (${n} character${n > 1 ? "s" : ""})` : ""}.`, acc.name);
+      return json(200, { cleared: n });
+    }
     const m = path.match(/^\/api\/characters\/([a-f0-9]+)(\/action)?$/);
     if (m) {
       const c = owned(acc, m[1]);
       if (m[2] && method === "POST") {
-        const r = applyAction(c, data, await body(req));
+        const r = applyAction(c, data, await body(req), acc);
         if (r.error) return json(409, { error: r.error, character: c });
         store.saveCharacter(r.character);
         pushCharacter(r.character);
@@ -190,7 +216,7 @@ export function createApp(store: Store, data: GameData, webDir: string) {
       }
       if (!m[2] && method === "PUT") {
         const b = await body(req);
-        const updated = { ...c, ...sanitizeChoices(b, data), ...(acc.role === "dm" ? sanitizeGear(b) : {}) } as Character;
+        const updated = { ...c, ...sanitizeChoices(b, data), ...(acc.role === "dm" ? sanitizeGear(b, data) : {}) } as Character;
         updated.state.hp = Math.min(updated.state.hp, derive(updated, data).hpMax);
         store.saveCharacter(updated);
         pushCharacter(updated);

@@ -12,7 +12,26 @@ export interface KnownAbility {
   cost: number | null;
   dice: string | null;
   maxUses: number | null; // per-rest abilities
+  /** Makes a weapon attack: the app asks "hit or miss?". */
+  attack: boolean;
+  /** Combo Points it gives, and whether only on a hit. */
+  combo: { amount: number; onHit: boolean } | null;
 }
+
+const WORDS: Record<string, number> = { one: 1, two: 2, three: 3 };
+
+/** Read "On a hit, ... you gain 1 Combo Point" / "Hit or miss, you gain 2" / "Either way..." from the rule text. */
+export function comboRule(text: string): KnownAbility["combo"] {
+  for (const sentence of text.split(/(?<=\.)\s+/)) {
+    const m = sentence.match(/you gain (\d+|one|two|three) (?:extra )?Combo Points?/i);
+    if (!m) continue;
+    const amount = Number(m[1]) || WORDS[m[1].toLowerCase()];
+    return { amount, onHit: /on a hit/i.test(sentence) && !/hit or miss|either way/i.test(sentence) };
+  }
+  return null;
+}
+
+export const isAttack = (text: string) => /\bmake (?:a|one) (?:melee |ranged )?weapon attack/i.test(text);
 
 export interface AcPart { label: string; value: number }
 
@@ -44,6 +63,8 @@ export function abilityScores(c: Character): Scores {
     if (asi.level > c.level) continue;
     for (const id of ABILITY_IDS) s[id] = Math.min(20, s[id] + (asi.increases[id] ?? 0));
   }
+  // Buffs that raise scores (Well Fed: +1 Strength).
+  for (const b of c.state?.buffs ?? []) if (b.effects?.str) s.str += b.effects.str;
   // Warrior 20th level, Warlord: Strength and Stamina +4, to a maximum of 24.
   if (c.classId === "warrior" && c.level >= 20) {
     s.str = Math.min(24, s.str + 4);
@@ -77,6 +98,8 @@ export function knownAbilities(c: Character, data: GameData): KnownAbility[] {
       cost: a.cost ? atRank(a.cost.byRank, rank) : null,
       dice: atRank(a.ranks, rank),
       maxUses: a.perRest && !a.sharedLimit ? 1 : null,
+      attack: isAttack(a.text),
+      combo: a.kind === "technique" && a.type !== "Finisher" ? comboRule(a.text) : null,
     }));
 }
 
@@ -89,7 +112,8 @@ export function derive(c: Character, data: GameData): Sheet {
 
   // Hit points: full hit die + Stamina at 1st, then half the die + 1 + Stamina per level (minimum 1 per level).
   const perLevel = Math.max(1, cls.hitDie / 2 + 1 + mods.sta);
-  const hpMax = Math.max(1, cls.hitDie + mods.sta) + perLevel * (c.level - 1);
+  const buffs = c.state?.buffs ?? [];
+  const hpMax = Math.max(1, cls.hitDie + mods.sta) + perLevel * (c.level - 1) + (buffs.some((b) => b.effects?.hpMaxPB) ? pb : 0);
 
   // Armor Class.
   const acParts: AcPart[] = [];
@@ -128,6 +152,7 @@ export function derive(c: Character, data: GameData): Sheet {
 
   // Weapon attacks: Strength for melee, Agility for ranged, the better of the two for Finesse.
   const weaponBonus = c.equipment.quality?.weapon ?? 0;
+  const attackBuff = buffs.reduce((t, b) => t + (b.effects?.attack ?? 0), 0);
   const attacks = (["mainHand", "offHand", "ranged"] as const)
     .map((slot) => ({ slot, w: data.items.weapons.find((x) => x.id === c.equipment[slot]) }))
     .filter((x): x is { slot: "mainHand" | "offHand" | "ranged"; w: NonNullable<typeof x.w> } => !!x.w)
@@ -140,7 +165,7 @@ export function derive(c: Character, data: GameData): Sheet {
       const bonus = (slot === "offHand" ? Math.min(0, ab) : ab) + weaponBonus;
       return {
         name: slot === "offHand" ? `${w.name} (off hand)` : w.name,
-        bonus: ab + pb + weaponBonus,
+        bonus: ab + pb + weaponBonus + attackBuff,
         damage: `${dice}${bonus ? (bonus > 0 ? ` + ${bonus}` : ` - ${-bonus}`) : ""} ${type.join(" ")}`.trim(),
         properties: w.properties,
       };
