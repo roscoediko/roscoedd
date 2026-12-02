@@ -230,7 +230,7 @@ These tables are **generated from the class chapters** by `tools/build_index.py`
 | 3 | Evasion | Bonus Action · 0 Energy | Until the start of your next turn, attack rolls against you have disadvantage. |
 | 4 | Kick | Reaction · 2 Energy | When a creature within your reach casts a spell, make a melee weapon attack against it. |
 | 4 | Sap | Opener · Action · 6 Energy | Choose a Humanoid or Beast within 5 feet of you that isn't in combat and hasn't noticed you. |
-| 4 | Slice and Dice | Finisher · 2 Energy | You fight in a blur for 2 rounds per Combo Point spent. While it lasts, each of your weapon hits deals an extra 1d4 damage. |
+| 4 | Slice and Dice | Finisher · 2 Energy | You fight in a blur for 2 rounds per Combo Point spent. While it lasts, once on each of your turns, one of your weapon hits deals an extra 1d4 damage. |
 | 4 | Sprint | Bonus Action · 0 Energy | Your speed is doubled for 3 rounds, and the Stealth speed penalty doesn't apply. |
 | 5 | Expose Armor | Finisher · 2 Energy | The target's AC is reduced by 1 for every 2 Combo Points spent (minimum 1) for 1 minute. |
 | 5 | Garrote | Opener · 5 Energy | Make a melee weapon attack. On a hit, the target bleeds: it takes 1d6 slashing damage at the start of each of its turns for 3 rounds, and it can't… |
@@ -253,7 +253,7 @@ These tables are **generated from the class chapters** by `tools/build_index.py`
 | 2 | Hunter's Mark | Bonus Action · 1 Mana | You mark a creature you can see within 120 feet for 1 minute. It can't become hidden from you, and once per turn, one of your ranged weapon hits… |
 | 2 | Serpent Sting | Sting · 2 / 3 / 4 Mana | The target takes 1d6 Nature damage at the start of each of its turns for 4 rounds. |
 | 3 | Concussive Shot | Shot · 2 Mana | Make a ranged weapon attack. On a hit, the target's speed is halved until the end of its next turn. |
-| 4 | Aspect of the Hawk | Aspect · Bonus Action · 1 Mana | +1 damage with ranged weapon hits (+2 at 9th level, +3 at 15th). |
+| 4 | Aspect of the Hawk | Aspect · Bonus Action · 1 Mana | +1 damage with ranged weapon hits (+3 at 9th level, +5 at 15th). |
 | 4 | Distracting Shot | Shot · 2 Mana | Make a ranged weapon attack. On a hit, the target is Taunted by you until the end of your next turn (no save). |
 | 4 | Wing Clip | Strike · 1 Mana | Make a melee weapon attack. On a hit, the target's speed is halved until the end of its next turn. |
 | 5 | Eagle Eye | Action · 2 Mana · Concentration, up to 1 minute | You see a point up to 1 mile away as if you were standing there. |
@@ -283,10 +283,10 @@ These tables are **generated from the class chapters** by `tools/build_index.py`
 
 | Lvl | Ability | Type · Cost | Summary |
 |---|---|---|---|
-| 1 | Devotion Aura | Aura · Bonus Action · 0 Mana | +1 to AC for you and allies within 5 feet of you (usually the tank you fight beside); +2 at 15th level. |
-| 1 | Holy Light | Holy · Slow Cast · 60 ft · Mana 3 / 5 / 7 | When the spell resolves, a creature you can see regains 2d8 + your Spirit modifier hit points. |
+| 1 | Devotion Aura | Aura · Bonus Action · 0 Mana | +1 to AC for allies within 10 feet of you (not you). |
+| 1 | Holy Light | Holy · Slow Cast · 60 ft · Mana 3 / 5 / 7 | When the spell resolves, a creature you can see regains 1d8 + your Spirit modifier hit points. |
 | 1 | Seal of Righteousness | Seal · Bonus Action · 2 / 3 / 4 Mana | While active: Once per turn, a weapon hit deals +1d4 Holy damage (II 1d6, III 1d8). |
-| 2 | Blessing of Might | Blessing · Bonus Action · 1 Mana | Once per turn, add 1d4 to one weapon damage roll (II 1d6, III 1d8). |
+| 2 | Blessing of Might | Blessing · Bonus Action · 1 Mana | Once per turn, add 1d4 to one weapon damage roll (III 1d6). |
 | 2 | Divine Protection | Holy · Bonus Action · Self · Mana 3 | Until the start of your next turn, you have resistance to all damage. You gain Forbearance. |
 | 2 | Judgement | Bonus Action · 30 ft · 1 Mana · Cooldown | You release your active Seal onto a creature you can see. The Seal's Judgement effect applies to it, and the Seal ends. |
 | 2 | Seal of the Crusader | Seal · Bonus Action · 2 / 3 / 4 Mana | While active: +1 to your weapon attack rolls. Judgement: For 1 minute, Holy damage against the target from anyone deals +1d4 on one roll (II 1d6,… |
@@ -296,16 +296,16 @@ These tables are **generated from the class chapters** by `tools/build_index.py`
 | 4 | Redemption | Holy · 1 minute · Touch · Mana 8 | As the priest's Resurrection: a creature that died within the last hour returns to life with a quarter of its hit points and Mana. |
 | 5 | Blessing of Wisdom | Blessing · Bonus Action · 1 Mana | The target's Spirit Regeneration restores +1 Mana (II +2, III +3), even on turns after it spent Mana. |
 | 6 | Blessing of Freedom | Blessing · Bonus Action · 1 Mana | Special: lasts 1 minute. The target ignores speed reductions and is immune to the Grappled and Restrained conditions. |
-| 6 | Lay on Hands | Holy · Action · Touch · Mana: all of it | The target regains hit points equal to 5 × your paladin level. You lose all your Mana, and the target gains Forbearance. |
+| 6 | Lay on Hands | Holy · Action · Touch · Mana: all of it | The target regains hit points equal to twice your paladin level. You lose all your Mana, and the target gains Forbearance. |
 | 6 | Retribution Aura | Aura · Bonus Action · 0 Mana | When a hostile creature hits an affected creature with a melee attack, the attacker takes 1d4 Holy damage (II 1d6, III 1d8). |
 | 6 | Righteous Fury | Holy · Bonus Action · Self · Mana 1 | For 1 hour, when you deal Holy damage to a creature, it has disadvantage on attack rolls against creatures other than you until the end of your next… |
 | 7 | Exorcism | Holy · Action · 30 ft · Mana 4 / 6 / 8 · Cooldown | An Undead or Demon you can see must make a Spirit saving throw. On a failure, it takes 3d8 Holy damage, or half as much on a success. |
-| 7 | Flash of Light | Holy · Bonus Action · 60 ft · Mana 2 / 3 / 4 | A creature you can see regains 1d8 + your Spirit modifier hit points. Rank II: 2d8. |
+| 7 | Flash of Light | Holy · Action · 60 ft · Mana 2 / 3 / 4 | A creature you can see regains 1d8 + your Spirit modifier hit points. Rank II: 2d8. |
 | 7 | Sense Undead | Holy · Bonus Action · Self · Mana 1 | For 1 hour, you know the direction of the nearest Undead within 1 mile. |
 | 8 | Concentration Aura | Aura · Bonus Action · 0 Mana | Advantage on Concentration saving throws. |
 | 8 | Seal of Justice | Seal · Bonus Action · 3 Mana | While active: Once per turn, when you hit and roll a 6 on a d6, the target makes a Stamina save or is Stunned until the start of your next turn. |
 | 8 | Turn Undead | Holy · Action · Self (30-ft radius) · Mana 4 | Each Undead within 30 feet of you must succeed on a Spirit saving throw or be Frightened of you for 1 minute. |
-| 9 | Blessing of Salvation | Blessing · Bonus Action · 1 Mana | The first attack roll made against the target each round has disadvantage, unless the attacker is Taunted by the target. |
+| 9 | Blessing of Salvation | Blessing · Bonus Action · 1 Mana | The first attack roll made against the target each round takes a −1 penalty, unless the attacker is Taunted by the target. |
 | 10 | Divine Intervention | Holy · Action · 30 ft · Mana 0 | You give your life force to protect an ally. You drop to 0 hit points and are Unconscious but stable. |
 | 10 | Seal of Light | Seal · Bonus Action · 3 / 4 Mana | While active: Once per turn, when you hit, you regain 1d6 hit points (III 2d6). |
 | 10 | Shadow Resistance Aura | Aura · Bonus Action · 0 Mana | Minor resistance to Shadow damage. |
@@ -323,10 +323,10 @@ These tables are **generated from the class chapters** by `tools/build_index.py`
 
 | Lvl | Ability | Type · Cost | Summary |
 |---|---|---|---|
-| 1 | Inner Fire | Holy · Action · Self · Mana 2 (one rank) · armor spell | For 8 hours, while you wear no armor, your base AC is 13 + your Agility modifier (14 at 9th level, 15 at 15th). |
+| 1 | Inner Fire | Holy · Action · Self · Mana 2 (one rank) · armor spell | For 8 hours, while you wear no armor, your base AC is 13 + your Agility modifier (15 at 9th level, 16 at 15th). |
 | 1 | Lesser Heal | Holy · Action · 60 ft · Mana 3 (one rank) | A creature you can see regains 3d8 + your Spirit modifier hit points. |
 | 1 | Power Word: Fortitude | Holy · Action · Touch · Mana 2 / 3 / 4 | For 1 hour, the target's hit point maximum and current hit points increase by 3. |
-| 1 | Smite | Holy · Action · 60 ft · Mana 3 / 5 / 7 | Make a ranged spell attack. On a hit, the target takes 2d6 Holy damage. |
+| 1 | Smite | Holy · Action · 60 ft · Mana 3 / 5 / 7 | Make a ranged spell attack. On a hit, the target takes 2d8 Holy damage. |
 | 2 | Power Word: Shield | Discipline · Bonus Action · 60 ft · Mana 3 / 5 / 7 | A creature you can see gains temporary hit points equal to 3d6 + your Spirit modifier for 1 minute. |
 | 2 | Shadow Word: Pain | Shadow · Bonus Action · 60 ft · Mana 2 / 3 / 4 | A creature you can see takes 1d6 Shadow damage at the start of each of its turns for 3 rounds. |
 | 3 | Fade | Shadow · Bonus Action · Self · Mana 1 (one rank) | You fade from your enemies' attention. Until the start of your next turn, attack rolls against you have disadvantage, and any creature Taunted by… |
@@ -364,7 +364,7 @@ These tables are **generated from the class chapters** by `tools/build_index.py`
 | 1 | Healing Wave | Nature · Action · 60 ft · Mana 3 / 5 / 7 | A creature you can see regains 3d8 + your Spirit modifier hit points. Rank II: 4d8. |
 | 1 | Lightning Bolt | Nature · Action · 120 ft · Mana 3 / 5 / 7 | Make a ranged spell attack. On a hit, the target takes 2d8 Nature damage. |
 | 1 | Rockbiter Weapon | Imbue · Bonus Action · 1 Mana | +1d4 damage of the weapon's type (II 1d6, III 1d8). Creatures you hit have disadvantage on attack rolls against creatures other than you until the… |
-| 1 | Stoneskin Totem | Totem · Bonus Action · Earth · 1 / 2 / 3 Mana | Damage affected creatures take from melee attacks is reduced by 1 (II 2, III 3). |
+| 1 | Stoneskin Totem | Totem · Bonus Action · Earth · 1 / 2 / 3 Mana | Damage affected creatures take from melee attacks is reduced by 1. |
 | 2 | Earth Shock | Nature · Bonus Action, or Reaction when a creature within 60 ft casts a spell · 60 ft · Mana 2 / 3 / 4 | Make a ranged spell attack. On a hit, the target takes 1d8 Nature damage. |
 | 2 | Earthbind Totem | Totem · Bonus Action · Earth · 2 Mana | Hostile creatures within 20 ft of the totem have their speed halved. |
 | 3 | Lightning Shield | Nature · Bonus Action · Self · Mana 1 / 2 / 3 | Three balls of lightning circle you for 10 minutes. When a creature hits you with a melee attack, one ball strikes it for 1d6 Nature damage and is… |
@@ -381,7 +381,7 @@ These tables are **generated from the class chapters** by `tools/build_index.py`
 | 7 | Frost Shock | Frost · Bonus Action · 60 ft · Mana 2 / 3 / 4 | Make a ranged spell attack. On a hit, the target takes 1d8 Frost damage, and its speed is halved until the end of its next turn. |
 | 7 | Frostbrand Weapon | Imbue · Bonus Action · 1 Mana | Once per turn, +1d4 Frost damage (II 1d6, III 1d8), and the target's speed is reduced by 10 feet until the end of its next turn. |
 | 7 | Ghost Wolf | Nature · Bonus Action · Self · Mana 2 | You become a spectral wolf. Your speed increases by 20 feet, but you can't attack or cast spells. |
-| 7 | Healing Stream Totem | Totem · Bonus Action · Water · 2 / 3 / 4 Mana | At the start of each of your turns, affected creatures regain 2 hit points (II 3, III 4). |
+| 7 | Healing Stream Totem | Totem · Bonus Action · Water · 2 / 3 / 4 Mana | At the start of each of your turns, affected creatures regain 1 hit point (II 2, III 4). |
 | 7 | Lesser Healing Wave | Nature · Bonus Action · 60 ft · Mana 4 / 6 / 8 | A creature you can see regains 2d8 + your Spirit modifier hit points. Rank II: 3d8. |
 | 8 | Frost Resistance Totem | Totem · Bonus Action · Fire · 2 Mana | Minor resistance to Frost damage. |
 | 8 | Poison Cleansing Totem | Totem · Bonus Action · Water · 2 Mana | At the start of each of your turns, one poison on one affected creature ends. |
@@ -390,6 +390,7 @@ These tables are **generated from the class chapters** by `tools/build_index.py`
 | 9 | Magma Totem | Totem · Bonus Action · Fire · 4 / 6 Mana | At the start of each of your turns, each hostile creature within 10 ft takes 2d4 Fire damage (III 3d4). |
 | 9 | Mana Spring Totem | Totem · Bonus Action · Water · 3 / 4 Mana | At the start of each of your turns, affected creatures regain 2 Mana (III 3). |
 | 10 | Astral Recall | Nature · 1 minute · Self · Mana 4 | You teleport to the inn you last rested at as your home. Once you cast this spell, you can't do so again until you finish a long rest. |
+| 10 | Chain Heal | Nature · Action · 60 ft · Mana 10 / 12 (Rank II and III only) | A creature you can see regains 3d8 + your Spirit modifier hit points. The healing then jumps to up to two more allies, each within 30 feet of the… |
 | 10 | Fire Resistance Totem | Totem · Bonus Action · Water · 2 Mana | Minor resistance to Fire damage. |
 | 10 | Grounding Totem | Totem · Bonus Action · Air · 2 Mana | The next harmful spell that targets an affected creature targets the totem instead, destroying it. |
 | 10 | Nature Resistance Totem | Totem · Bonus Action · Air · 2 Mana | Minor resistance to Nature damage. |
@@ -398,8 +399,7 @@ These tables are **generated from the class chapters** by `tools/build_index.py`
 | 11 | Windfury Totem | Totem · Bonus Action · Air · 3 / 4 Mana | Once per turn, when an affected creature hits with a melee weapon attack, it rolls a d6. |
 | 12 | Windwall Totem | Totem · Bonus Action · Air · 2 Mana | Ranged weapon attacks against affected creatures deal 1d6 less damage. |
 | 13 | Disease Cleansing Totem | Totem · Bonus Action · Water · 2 Mana | As Poison Cleansing, but for diseases. |
-| 14 | Chain Heal | Nature · Action · 60 ft · Mana 10 / 12 (Rank II and III only) | A creature you can see regains 3d8 + your Spirit modifier hit points. The healing then jumps to up to two more allies, each within 30 feet of the… |
-| 14 | Grace of Air Totem | Totem · Bonus Action · Air · 3 Mana | Affected creatures gain +1 to AC and to Agility checks. |
+| 14 | Grace of Air Totem | Totem · Bonus Action · Air · 3 Mana | Affected creatures gain +1 to Agility saving throws and Agility checks. |
 | 17 | Tranquil Air Totem | Totem · Bonus Action · Air · 3 Mana | The first attack roll made against each affected creature each round has disadvantage, unless the attacker is Taunted by that creature. |
 
 ### Mage
@@ -418,10 +418,10 @@ These tables are **generated from the class chapters** by `tools/build_index.py`
 | 4 | Frost Nova | Frost · Action · Self (10-ft radius) · Mana 3 / 4 / 5 · Cooldown | Each creature of your choice within 10 feet of you takes 1d6 Frost damage and must succeed on an Agility saving throw, or its speed becomes 0 until… |
 | 4 | Slow Fall | Arcane · Reaction (when you or a creature within 60 ft falls) · 60 ft · Mana 1 (one rank) | Up to five falling creatures in range descend at 60 feet per round for 1 minute and take no falling damage. |
 | 5 | Arcane Explosion | Arcane · Action · Self (10-ft radius) · Mana 4 / 6 / 8 | Each creature of your choice within 10 feet of you must make an Agility saving throw. |
+| 5 | Blink | Arcane · Bonus Action · Self · Mana 2 (one rank) · Cooldown | You teleport up to 40 feet to an unoccupied space you can see. Any nonmagical Grappled or Restrained condition on you ends, and your speed can't be… |
 | 6 | Detect Magic | Arcane · Action · Self · Mana 1 (one rank) | For 10 minutes, you sense magic within 30 feet of you. You can see a faint aura around any magical creature or object you can see and learn its… |
 | 6 | Flamestrike | Fire · Action · 60 ft (10-ft-radius column) · Mana 5 / 7 / 9 | Each creature in the area must make an Agility saving throw. On a failure, it takes 3d6 Fire damage, or half as much on a success. |
 | 6 | Remove Lesser Curse | Arcane · Action · Touch · Mana 2 (one rank) | You end one curse on the target. |
-| 7 | Blink | Arcane · Bonus Action · Self · Mana 2 (one rank) · Cooldown | You teleport up to 40 feet to an unoccupied space you can see. Any nonmagical Grappled or Restrained condition on you ends, and your speed can't be… |
 | 7 | Blizzard | Frost · Action · 120 ft (20-ft-radius area) · Mana 4 / 6 / 8 per round · Channeled, up to 1 minute | Ice falls in the area. When you cast Blizzard, and each time you continue it on a later turn, every creature in the area takes 2d4 Frost damage,… |
 | 7 | Evocation | Arcane · Action · Self · Mana 0 (one rank) | You draw in raw magic. You regain half your maximum Mana. You can't take reactions until the start of your next turn. |
 | 7 | Fire Ward / Frost Ward | Fire or Frost · Reaction (when you take damage of that school) · Self · Mana 2 / 3 / 4 | Reduce the triggering damage by 2d6. Rank II: 4d6. Rank III: 6d6. |
@@ -447,7 +447,7 @@ These tables are **generated from the class chapters** by `tools/build_index.py`
 | 2 | Immolate | Fire · Action · 60 ft · Mana 3 / 5 / 7 | Make a ranged spell attack. On a hit, the target takes 1d8 Fire damage and burns for 1d6 Fire damage at the start of each of its next 3 turns. |
 | 2 | Life Tap | Shadow · Bonus Action · Self · Mana 0 | You turn your blood into magic. Choose a number up to twice your proficiency bonus. |
 | 3 | Curse of Agony | Shadow · Bonus Action · 60 ft · Mana 2 / 3 / 4 · Curse | A creature you can see takes 1d4 Shadow damage at the start of each of its turns for 5 rounds. |
-| 3 | Fear | Shadow · Action · 60 ft · Mana 3 (one rank) | A creature you can see must succeed on a Spirit saving throw or be Frightened of you for 1 minute. |
+| 3 | Fear | Shadow · Action · 60 ft · Mana 3 (one rank) | A creature you can see must succeed on a Spirit saving throw or be Frightened of you for 3 rounds. |
 | 4 | Create Healthstone | Shadow · 1 minute · Self · Mana 4 · 1 Soul Shard | You create a Healthstone and give it to a creature. A creature can hold only one Healthstone at a time. |
 | 4 | Drain Soul | Shadow · Action · 30 ft · Mana 2 / 3 / 4 per round · Channeled, up to 3 rounds | When you cast it, and each time you continue it, one creature you can see takes 1d6 Shadow damage (no save). |
 | 4 | Health Funnel | Shadow · Action · 30 ft · Mana 2 per round · Channeled, up to 3 rounds | You lose 2d6 hit points, and your demon regains twice that amount. Rank II: 3d6. |

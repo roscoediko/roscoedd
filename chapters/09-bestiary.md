@@ -40,39 +40,42 @@ A monster of a different level simply uses its own row of the table: a red monst
 | Level | HP | AC | Attack | Attacks × damage | Saves | Save DC | Elite HP | Elite AC | Elite attack | Elite saves | Elite DC |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | 1 | 16 | 12 | +4 | 1 × 6 | +1 | 12 | 32 | 14 | +6 | +3 | 14 |
-| 2* | 24 | 12 | +4 | 1 × 8 | +1 | 12 | 48 | 14 | +6 | +3 | 14 |
-| 3 | 32 | 12 | +4 | 1 × 10 | +2 | 12 | 64 | 14 | +6 | +4 | 14 |
-| 4* | 40 | 13 | +4 | 1 × 13 | +2 | 12 | 80 | 15 | +6 | +4 | 14 |
-| 5 | 53 | 13 | +5 | 2 × 8 | +2 | 13 | 106 | 15 | +7 | +4 | 15 |
-| 6* | 62 | 13 | +5 | 2 × 10 | +3 | 13 | 124 | 15 | +7 | +5 | 15 |
-| 7* | 71 | 13 | +5 | 2 × 11 | +3 | 13 | 142 | 15 | +7 | +5 | 15 |
-| 8* | 80 | 14 | +5 | 2 × 12 | +3 | 13 | 160 | 16 | +7 | +5 | 15 |
-| 9* | 89 | 14 | +6 | 2 × 14 | +4 | 14 | 178 | 16 | +8 | +6 | 16 |
-| 10* | 98 | 14 | +6 | 2 × 15 | +4 | 14 | 196 | 16 | +8 | +6 | 16 |
-| 11* | 107 | 14 | +6 | 3 × 11 | +4 | 14 | 214 | 16 | +8 | +6 | 16 |
-| 12* | 116 | 15 | +6 | 3 × 12 | +5 | 14 | 232 | 17 | +8 | +7 | 16 |
-| 13* | 125 | 15 | +7 | 3 × 13 | +5 | 15 | 250 | 17 | +9 | +7 | 17 |
-| 14* | 134 | 15 | +7 | 3 × 14 | +5 | 15 | 268 | 17 | +9 | +7 | 17 |
-| 15* | 143 | 15 | +7 | 3 × 15 | +6 | 15 | 286 | 17 | +9 | +8 | 17 |
-| 16* | 152 | 16 | +7 | 3 × 16 | +6 | 15 | 304 | 18 | +9 | +8 | 17 |
-| 17* | 161 | 16 | +8 | 3 × 17 | +6 | 16 | 322 | 18 | +10 | +8 | 18 |
-| 18* | 170 | 16 | +8 | 3 × 18 | +7 | 16 | 340 | 18 | +10 | +9 | 18 |
-| 19* | 179 | 16 | +8 | 3 × 18 | +7 | 16 | 358 | 18 | +10 | +9 | 18 |
-| 20* | 188 | 17 | +8 | 3 × 19 | +7 | 16 | 376 | 19 | +10 | +9 | 18 |
+| 2 | 26 | 12 | +4 | 1 × 9 | +1 | 12 | 52 | 14 | +6 | +3 | 14 |
+| 3 | 34 | 12 | +4 | 1 × 11 | +2 | 12 | 68 | 14 | +6 | +4 | 14 |
+| 4 | 43 | 13 | +4 | 1 × 14 | +2 | 12 | 86 | 15 | +6 | +4 | 14 |
+| 5 | 78 | 13 | +5 | 2 × 11 | +2 | 13 | 156 | 15 | +7 | +4 | 15 |
+| 6 | 91 | 13 | +5 | 2 × 13 | +3 | 13 | 182 | 15 | +7 | +5 | 15 |
+| 7 | 104 | 13 | +5 | 2 × 15 | +3 | 13 | 208 | 15 | +7 | +5 | 15 |
+| 8 | 118 | 14 | +5 | 2 × 17 | +3 | 13 | 236 | 16 | +7 | +5 | 15 |
+| 9 | 143 | 14 | +6 | 2 × 22 | +4 | 14 | 286 | 16 | +8 | +6 | 16 |
+| 10 | 158 | 14 | +6 | 2 × 24 | +4 | 14 | 316 | 16 | +8 | +6 | 16 |
+| 11 | 183 | 14 | +6 | 3 × 18 | +4 | 14 | 366 | 16 | +8 | +6 | 16 |
+| 12 | 200 | 15 | +6 | 3 × 20 | +5 | 14 | 400 | 17 | +8 | +7 | 16 |
+| 13 | 216 | 15 | +7 | 3 × 22 | +5 | 15 | 432 | 17 | +9 | +7 | 17 |
+| 14 | 233 | 15 | +7 | 3 × 23 | +5 | 15 | 466 | 17 | +9 | +7 | 17 |
+| 15 | 250 | 15 | +7 | 3 × 25 | +6 | 15 | 500 | 17 | +9 | +8 | 17 |
+| 16 | 271 | 16 | +7 | 3 × 28 | +6 | 15 | 542 | 18 | +9 | +8 | 17 |
+| 17 | 288 | 16 | +8 | 3 × 29 | +6 | 16 | 576 | 18 | +10 | +8 | 18 |
+| 18 | 305 | 16 | +8 | 3 × 31 | +7 | 16 | 610 | 18 | +10 | +9 | 18 |
+| 19 | 322 | 16 | +8 | 3 × 33 | +7 | 16 | 644 | 18 | +10 | +9 | 18 |
+| 20 | 339 | 17 | +8 | 3 × 35 | +7 | 16 | 678 | 19 | +10 | +9 | 18 |
 
-\* Extrapolated; not yet simulated.
+Every level was simulated with five-person parties of all class combinations (Chapter 4 rules, levels 1–20). The table is tuned so that a day of three fights against **six elites** plus a boss succeeds about three times in four at every level from 2nd up (1st level is gentler).
 
 **Formulas** (for any level):
 
 | Stat | Normal |
 |---|---|
-| Hit points | 8 + 8 × level (9 × level from 5th) |
+| Hit points | 8 + 8 × level (levels 1–4); 10 + 12 × level (5–8); 12 + 13 × level (9–10); 15 × level (11–15); 16 × level (16–20); then the tuning factor |
 | AC | 12 + level ÷ 4 |
 | Attack bonus | 2 + proficiency bonus |
 | Attacks per turn | 1 (levels 1–4), 2 (5–10), 3 (11+) |
-| Damage per round | 3 + 2.5 × level (2.75 × level from 5th), split across the attacks |
+| Damage per round | 3 + 2.5 × level (1–4); 3 + 3.5 × level (5–8); 3 + 4 × level (9–10); 4.5 × level (11–15); 4.9 × level (16–20); then the tuning factor, split across the attacks |
+| Tuning factor | × 1.07 (levels 2–4), × 1.11 (5–15), × 1.06 (16–20), applied to hit points and damage |
 | Saving throws | +1 + level ÷ 3 (all six) |
 | Save DC for its abilities | 10 + proficiency bonus |
+
+The steps at 5th, 9th, 11th and 16th follow the characters: Extra Attack and Rank II spells at 5th, Rare gear and Rank II techniques at 9th, Rank III spells at 11th, Epic gear at 16th. When in doubt, use the table rather than the formulas.
 
 **Damage dice.** Turn the average into dice the way the SRD does: for example 6 = 1d6 + 2, 8 = 1d10 + 3, 13 = 2d8 + 4, 15 = 2d10 + 4, 19 = 3d8 + 5.
 
@@ -166,19 +169,19 @@ HP 16 · AC 12 · Speed 30 ft · Saves +1
 - *Candle on the Head.* Darkvision 60 ft. When reduced to half HP, it shouts, and the nearest other kobold comes to help.
 
 **Defias Wizard** *(from the SRD Mage, rebuilt; level 3 Normal Humanoid caster)*
-HP 32 · AC 12 · Saves +2 · Save DC 12
+HP 34 · AC 12 · Saves +2 · Save DC 12
 - *Staff.* +4 to hit, 1d6 + 1 bludgeoning.
 - *Fireball (Slow Cast).* Begins casting; at the start of its next turn, one creature within 60 ft makes an Agility save, taking 3d6 Fire damage (half on a success). Interruptible.
 - *Frost Armor.* Melee attackers that hit it have their speed reduced by 10 ft until the end of their turn.
 
 **Gnoll Brute** *(from the SRD Gnoll Pack Lord; level 5 Elite Humanoid)*
-HP 106 · AC 15 · Saves +4 · Save DC 15
+HP 156 · AC 15 · Saves +4 · Save DC 15
 - *Multiattack.* Two flail attacks.
-- *Flail.* +7 to hit, 1d10 + 3 bludgeoning.
+- *Flail.* +7 to hit, 2d8 + 2 bludgeoning.
 - *Rampage (once per short rest).* When it reduces a creature to 0 HP, it moves up to half its speed and makes one flail attack.
 
 **Hogger** *(Rare elite boss for a party of three; level 4)*
-HP 240 (Elite 80 × 3) · AC 16 · Saves +5 · Save DC 15
+HP 258 (Elite 86 × 3) · AC 16 · Saves +5 · Save DC 15
 - *Attacks.* Three bites per turn: +7 to hit, 2d6 + 3 piercing.
 - *Rally the Pack (Slow Cast, every third turn).* Alternately interruptible and Unstoppable. Two level 3 Normal gnolls join the fight.
 - *Bloodied.* One more bite per turn, and he tries to flee toward Lakeshire.
