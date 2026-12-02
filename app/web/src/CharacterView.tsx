@@ -88,7 +88,7 @@ function Combat({ ctx, c, sheet }: { ctx: Ctx; c: Character; sheet: Sheet }) {
   const now = enc?.active ? enc.entries[enc.turn] : undefined;
   const myTurn = now?.characterId === c.id;
   const inOrder = enc?.active && enc.entries.some((x) => x.characterId === c.id);
-  const nextUp = enc?.active && enc.entries.length ? enc.entries[(enc.turn + 1) % enc.entries.length] : undefined;
+  const nextUp = enc?.active && enc.entries.length && enc.turn >= 0 ? enc.entries[(enc.turn + 1) % enc.entries.length] : undefined;
 
   const effects = [
     ...s.buffs.map((b) => ({ key: `b-${b.id}`, name: b.name, text: `${b.text}${b.from ? ` (from ${b.from})` : ""}`, kind: "buff", tick: b.effects?.tick, ticks: b.effects?.ticksLeft, id: b.id,
@@ -102,7 +102,7 @@ function Combat({ ctx, c, sheet }: { ctx: Ctx; c: Character; sheet: Sheet }) {
       <section className="card sticky-bar">
         {enc?.active && inOrder && (
           <div className={`turn-banner ${myTurn ? "mine" : ""}`}>
-            {myTurn ? "Your turn!" : `${now?.name}'s turn`}<span className="muted small"> · Round {enc.round}{!myTurn && nextUp ? ` · next: ${nextUp.characterId === c.id ? "you" : nextUp.name}` : ""}</span>
+            {myTurn ? "Your turn!" : now ? `${now.name}'s turn` : "The enemy's turn"}<span className="muted small"> · Round {enc.round}{!myTurn && nextUp ? ` · next: ${nextUp.characterId === c.id ? "you" : nextUp.name}` : ""}</span>
           </div>
         )}
         <div className="row">

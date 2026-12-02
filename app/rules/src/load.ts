@@ -7,6 +7,7 @@ export interface RawData {
   races: { races: Race[]; classicRestrictions?: Record<string, string[]> };
   backgrounds: { backgrounds: Background[] };
   items: ItemsData;
+  bestiary?: import("./monsters").BestiaryData;
   classIndex: { classes: { id: string; enabled: boolean }[] } | { id: string; enabled: boolean }[];
   classes: ClassData[];
 }
@@ -20,6 +21,7 @@ export function loadGameData(raw: RawData): GameData {
     classicRestrictions: raw.races.classicRestrictions ?? {},
     backgrounds: raw.backgrounds.backgrounds,
     items: raw.items,
+    bestiary: raw.bestiary ?? { levels: [], examples: [] },
     classes: Object.fromEntries(raw.classes.filter((c) => enabled.has(c.id)).map((c) => [c.id, c])),
   };
 }

@@ -1,10 +1,14 @@
 // The initiative tracker: who's in the fight, in what order, and whose turn it is.
 
+import type { MonsterState } from "./monsters";
+
 export interface EncounterEntry {
   key: string; // character id, or "m-..." for a monster the DM added
   name: string;
   init: number;
   characterId?: string;
+  /** Monsters the DM runs from the battle screen have a full stat block. */
+  monster?: MonsterState;
 }
 
 export interface Encounter {
@@ -47,3 +51,22 @@ export function advance(e: Encounter, dir: 1 | -1 = 1): Encounter {
 }
 
 export const current = (e: Encounter) => (e.active ? e.entries[e.turn] : undefined);
+
+/**
+ * What players see of the fight: names and order, never monster stats. Hidden monsters are left out;
+ * a monster shows as Bloodied at half HP (the DM tells players that) and Down at 0.
+ */
+export function publicEncounter(e: Encounter): Encounter & { entries: (EncounterEntry & { status?: "bloodied" | "down" })[] } {
+  const current = e.entries[e.turn];
+  const entries = e.entries
+    .filter((x) => !x.monster?.hidden)
+    .map((x) => {
+      if (!x.monster) return x;
+      const m = x.monster;
+      const status = m.hpCurrent <= 0 ? "down" as const : m.hpCurrent <= m.hp / 2 ? "bloodied" as const : undefined;
+      return { key: x.key, name: x.name, init: x.init, status };
+    });
+  // Keep "whose turn" right after hiding: a hidden monster's turn shows as the DM's.
+  const turn = current && !current.monster?.hidden ? entries.findIndex((x) => x.key === current.key) : -1;
+  return { ...e, turn: turn < 0 ? -1 : turn, entries };
+}

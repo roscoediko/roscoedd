@@ -11,6 +11,7 @@ export const data: GameData = loadGameData({
   races: json("races.json"),
   backgrounds: json("backgrounds.json"),
   items: json("items.json"),
+  bestiary: json("bestiary.json"),
   classIndex: json("classes/index.json"),
   classes: ["warrior", "rogue", "priest"].map((id) => json(`classes/${id}.json`)),
 });

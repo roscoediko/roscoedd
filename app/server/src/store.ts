@@ -3,7 +3,7 @@
 import { randomBytes, scryptSync, timingSafeEqual } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { emptyEncounter, normalizeInventory, type Character, type Encounter } from "@azeroth/rules";
+import { emptyEncounter, normalizeInventory, type Character, type Encounter, type PremadeEncounter } from "@azeroth/rules";
 
 export interface Account {
   id: string;
@@ -110,6 +110,17 @@ export class Store {
 
   saveSettings(s: { shopOpen: boolean }) {
     writeJson(this.settingsFile(), s);
+  }
+
+  private premadeFile() { return join(this.dir, "premade-encounters.json"); }
+
+  getPremades(): PremadeEncounter[] {
+    try { return existsSync(this.premadeFile()) ? JSON.parse(readFileSync(this.premadeFile(), "utf8")) : []; }
+    catch { return []; }
+  }
+
+  savePremades(list: PremadeEncounter[]) {
+    writeJson(this.premadeFile(), list);
   }
 
   private encounterFile() { return join(this.dir, "encounter.json"); }

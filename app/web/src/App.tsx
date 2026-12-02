@@ -5,6 +5,7 @@ import { Login } from "./Login";
 import { CharacterList } from "./CharacterList";
 import { CharacterForm } from "./CharacterForm";
 import { CharacterView } from "./CharacterView";
+import { Battle } from "./Battle";
 import { RollDialog, type RollRequest } from "./Dice";
 
 export interface Ctx {
@@ -136,6 +137,7 @@ export function App() {
   const parts = route.split("/").filter(Boolean);
   let page: JSX.Element;
   if (parts[0] === "new") page = <CharacterForm ctx={ctx} />;
+  else if (parts[0] === "battle") page = <Battle ctx={ctx} />;
   else if (parts[0] === "c" && parts[1]) {
     const c = characters.find((x) => x.id === parts[1]);
     if (!c) page = <p className="muted">Character not found. <a href="#/">Back</a></p>;
@@ -147,6 +149,8 @@ export function App() {
     <div className="app">
       <header className="top">
         <a href="#/" className="brand">Heroes of Azeroth</a>
+        {account.role === "dm" && <a href="#/battle" className={`nav-link ${parts[0] === "battle" ? "on" : ""}`}>Battle</a>}
+        {account.role === "dm" && <a href="#/" className={`nav-link ${!parts[0] ? "on" : ""}`}>Party</a>}
         <span className={`dot ${online ? "on" : "off"}`} title={online ? "Connected" : "Reconnecting…"} />
         <span className="who">{account.name}{account.role === "dm" ? " (DM)" : ""}</span>
         <button className="link" onClick={logout}>Sign out</button>

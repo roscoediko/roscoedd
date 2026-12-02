@@ -27,6 +27,7 @@ export function Tracker({ ctx }: { ctx: Ctx }) {
     <section className="card tracker-card">
       <div className="row between wrap">
         <h3>{e.active ? `Round ${e.round}` : "Initiative"}</h3>
+        {dm && <a className="button ghost small" href="#/battle">Open the battle screen</a>}
         {dm && e.active && (
           <div className="row">
             <button className="ghost small" onClick={() => op({ op: "prev" })}>◀ Back</button>
@@ -39,7 +40,13 @@ export function Tracker({ ctx }: { ctx: Ctx }) {
         {e.entries.map((x, i) => (
           <li key={x.key} className={i === e.turn && e.active ? "now" : ""}>
             <span className="init">{x.init}</span>
-            <span className="grow">{x.name}{x.characterId ? "" : <span className="muted small"> · monster</span>}</span>
+            <span className="grow">
+              {x.name}
+              {!x.characterId && <span className="muted small"> · monster</span>}
+              {(x as { status?: string }).status === "bloodied" && <span className="tag warn small"> Bloodied</span>}
+              {(x as { status?: string }).status === "down" && <span className="tag small"> Down</span>}
+              {x.monster && <span className="muted small"> · {x.monster.hpCurrent}/{x.monster.hp} HP</span>}
+            </span>
             {dm && <button className="ghost small" onClick={() => op({ op: "remove", key: x.key })} aria-label={`Remove ${x.name}`}>✕</button>}
           </li>
         ))}

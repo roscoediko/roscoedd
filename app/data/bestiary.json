@@ -1,0 +1,418 @@
+{
+ "levels": [
+  {
+   "level": 1,
+   "hp": 16,
+   "ac": 12,
+   "attack": 4,
+   "attacks": 1,
+   "damage": 6,
+   "saves": 1,
+   "dc": 12,
+   "eliteHp": 32,
+   "eliteAc": 14,
+   "eliteAttack": 6,
+   "eliteSaves": 3,
+   "eliteDc": 14
+  },
+  {
+   "level": 2,
+   "hp": 26,
+   "ac": 12,
+   "attack": 4,
+   "attacks": 1,
+   "damage": 9,
+   "saves": 1,
+   "dc": 12,
+   "eliteHp": 52,
+   "eliteAc": 14,
+   "eliteAttack": 6,
+   "eliteSaves": 3,
+   "eliteDc": 14
+  },
+  {
+   "level": 3,
+   "hp": 34,
+   "ac": 12,
+   "attack": 4,
+   "attacks": 1,
+   "damage": 11,
+   "saves": 2,
+   "dc": 12,
+   "eliteHp": 68,
+   "eliteAc": 14,
+   "eliteAttack": 6,
+   "eliteSaves": 4,
+   "eliteDc": 14
+  },
+  {
+   "level": 4,
+   "hp": 43,
+   "ac": 13,
+   "attack": 4,
+   "attacks": 1,
+   "damage": 14,
+   "saves": 2,
+   "dc": 12,
+   "eliteHp": 86,
+   "eliteAc": 15,
+   "eliteAttack": 6,
+   "eliteSaves": 4,
+   "eliteDc": 14
+  },
+  {
+   "level": 5,
+   "hp": 78,
+   "ac": 13,
+   "attack": 5,
+   "attacks": 2,
+   "damage": 11,
+   "saves": 2,
+   "dc": 13,
+   "eliteHp": 156,
+   "eliteAc": 15,
+   "eliteAttack": 7,
+   "eliteSaves": 4,
+   "eliteDc": 15
+  },
+  {
+   "level": 6,
+   "hp": 91,
+   "ac": 13,
+   "attack": 5,
+   "attacks": 2,
+   "damage": 13,
+   "saves": 3,
+   "dc": 13,
+   "eliteHp": 182,
+   "eliteAc": 15,
+   "eliteAttack": 7,
+   "eliteSaves": 5,
+   "eliteDc": 15
+  },
+  {
+   "level": 7,
+   "hp": 104,
+   "ac": 13,
+   "attack": 5,
+   "attacks": 2,
+   "damage": 15,
+   "saves": 3,
+   "dc": 13,
+   "eliteHp": 208,
+   "eliteAc": 15,
+   "eliteAttack": 7,
+   "eliteSaves": 5,
+   "eliteDc": 15
+  },
+  {
+   "level": 8,
+   "hp": 118,
+   "ac": 14,
+   "attack": 5,
+   "attacks": 2,
+   "damage": 17,
+   "saves": 3,
+   "dc": 13,
+   "eliteHp": 236,
+   "eliteAc": 16,
+   "eliteAttack": 7,
+   "eliteSaves": 5,
+   "eliteDc": 15
+  },
+  {
+   "level": 9,
+   "hp": 143,
+   "ac": 14,
+   "attack": 6,
+   "attacks": 2,
+   "damage": 22,
+   "saves": 4,
+   "dc": 14,
+   "eliteHp": 286,
+   "eliteAc": 16,
+   "eliteAttack": 8,
+   "eliteSaves": 6,
+   "eliteDc": 16
+  },
+  {
+   "level": 10,
+   "hp": 158,
+   "ac": 14,
+   "attack": 6,
+   "attacks": 2,
+   "damage": 24,
+   "saves": 4,
+   "dc": 14,
+   "eliteHp": 316,
+   "eliteAc": 16,
+   "eliteAttack": 8,
+   "eliteSaves": 6,
+   "eliteDc": 16
+  },
+  {
+   "level": 11,
+   "hp": 183,
+   "ac": 14,
+   "attack": 6,
+   "attacks": 3,
+   "damage": 18,
+   "saves": 4,
+   "dc": 14,
+   "eliteHp": 366,
+   "eliteAc": 16,
+   "eliteAttack": 8,
+   "eliteSaves": 6,
+   "eliteDc": 16
+  },
+  {
+   "level": 12,
+   "hp": 200,
+   "ac": 15,
+   "attack": 6,
+   "attacks": 3,
+   "damage": 20,
+   "saves": 5,
+   "dc": 14,
+   "eliteHp": 400,
+   "eliteAc": 17,
+   "eliteAttack": 8,
+   "eliteSaves": 7,
+   "eliteDc": 16
+  },
+  {
+   "level": 13,
+   "hp": 216,
+   "ac": 15,
+   "attack": 7,
+   "attacks": 3,
+   "damage": 22,
+   "saves": 5,
+   "dc": 15,
+   "eliteHp": 432,
+   "eliteAc": 17,
+   "eliteAttack": 9,
+   "eliteSaves": 7,
+   "eliteDc": 17
+  },
+  {
+   "level": 14,
+   "hp": 233,
+   "ac": 15,
+   "attack": 7,
+   "attacks": 3,
+   "damage": 23,
+   "saves": 5,
+   "dc": 15,
+   "eliteHp": 466,
+   "eliteAc": 17,
+   "eliteAttack": 9,
+   "eliteSaves": 7,
+   "eliteDc": 17
+  },
+  {
+   "level": 15,
+   "hp": 250,
+   "ac": 15,
+   "attack": 7,
+   "attacks": 3,
+   "damage": 25,
+   "saves": 6,
+   "dc": 15,
+   "eliteHp": 500,
+   "eliteAc": 17,
+   "eliteAttack": 9,
+   "eliteSaves": 8,
+   "eliteDc": 17
+  },
+  {
+   "level": 16,
+   "hp": 271,
+   "ac": 16,
+   "attack": 7,
+   "attacks": 3,
+   "damage": 28,
+   "saves": 6,
+   "dc": 15,
+   "eliteHp": 542,
+   "eliteAc": 18,
+   "eliteAttack": 9,
+   "eliteSaves": 8,
+   "eliteDc": 17
+  },
+  {
+   "level": 17,
+   "hp": 277,
+   "ac": 16,
+   "attack": 8,
+   "attacks": 3,
+   "damage": 28,
+   "saves": 6,
+   "dc": 16,
+   "eliteHp": 554,
+   "eliteAc": 18,
+   "eliteAttack": 10,
+   "eliteSaves": 8,
+   "eliteDc": 18
+  },
+  {
+   "level": 18,
+   "hp": 294,
+   "ac": 16,
+   "attack": 8,
+   "attacks": 3,
+   "damage": 30,
+   "saves": 7,
+   "dc": 16,
+   "eliteHp": 588,
+   "eliteAc": 18,
+   "eliteAttack": 10,
+   "eliteSaves": 9,
+   "eliteDc": 18
+  },
+  {
+   "level": 19,
+   "hp": 310,
+   "ac": 16,
+   "attack": 8,
+   "attacks": 3,
+   "damage": 32,
+   "saves": 7,
+   "dc": 16,
+   "eliteHp": 620,
+   "eliteAc": 18,
+   "eliteAttack": 10,
+   "eliteSaves": 9,
+   "eliteDc": 18
+  },
+  {
+   "level": 20,
+   "hp": 326,
+   "ac": 17,
+   "attack": 8,
+   "attacks": 3,
+   "damage": 33,
+   "saves": 7,
+   "dc": 16,
+   "eliteHp": 652,
+   "eliteAc": 19,
+   "eliteAttack": 10,
+   "eliteSaves": 9,
+   "eliteDc": 18
+  }
+ ],
+ "examples": [
+  {
+   "name": "Kobold Tunneler",
+   "meta": "from the SRD Kobold; level 1 Normal Humanoid",
+   "level": 1,
+   "grade": "normal",
+   "type": "Humanoid",
+   "hp": 16,
+   "ac": 12,
+   "saves": 1,
+   "dc": null,
+   "attacks": [
+    {
+     "name": "Pickaxe",
+     "bonus": 4,
+     "damage": "1d6 + 2 bludgeoning",
+     "count": 1
+    }
+   ],
+   "features": [
+    {
+     "name": "Candle on the Head",
+     "text": "Darkvision 60 ft. When reduced to half HP, it shouts, and the nearest other kobold comes to help."
+    }
+   ]
+  },
+  {
+   "name": "Defias Wizard",
+   "meta": "from the SRD Mage, rebuilt; level 3 Normal Humanoid caster",
+   "level": 3,
+   "grade": "normal",
+   "type": "Humanoid",
+   "hp": 34,
+   "ac": 12,
+   "saves": 2,
+   "dc": 12,
+   "attacks": [
+    {
+     "name": "Staff",
+     "bonus": 4,
+     "damage": "1d6 + 1 bludgeoning",
+     "count": 1
+    }
+   ],
+   "features": [
+    {
+     "name": "Fireball (Slow Cast)",
+     "text": "Begins casting; at the start of its next turn, one creature within 60 ft makes an Agility save, taking 3d6 Fire damage (half on a success). Interruptible."
+    },
+    {
+     "name": "Frost Armor",
+     "text": "Melee attackers that hit it have their speed reduced by 10 ft until the end of their turn."
+    }
+   ]
+  },
+  {
+   "name": "Gnoll Brute",
+   "meta": "from the SRD Gnoll Pack Lord; level 5 Elite Humanoid",
+   "level": 5,
+   "grade": "elite",
+   "type": "Humanoid",
+   "hp": 156,
+   "ac": 15,
+   "saves": 4,
+   "dc": 15,
+   "attacks": [
+    {
+     "name": "Flail",
+     "bonus": 7,
+     "damage": "2d8 + 2 bludgeoning",
+     "count": 2
+    }
+   ],
+   "features": [
+    {
+     "name": "Multiattack",
+     "text": "Two flail attacks."
+    },
+    {
+     "name": "Rampage (once per short rest)",
+     "text": "When it reduces a creature to 0 HP, it moves up to half its speed and makes one flail attack."
+    }
+   ]
+  },
+  {
+   "name": "Hogger",
+   "meta": "Rare elite boss for a party of three; level 4",
+   "level": 4,
+   "grade": "boss",
+   "type": "Humanoid",
+   "hp": 258,
+   "ac": 16,
+   "saves": 5,
+   "dc": 15,
+   "attacks": [
+    {
+     "name": "Bite",
+     "bonus": 7,
+     "damage": "2d6 + 3 piercing",
+     "count": 3
+    }
+   ],
+   "features": [
+    {
+     "name": "Rally the Pack (Slow Cast, every third turn)",
+     "text": "Alternately interruptible and Unstoppable. Two level 3 Normal gnolls join the fight."
+    },
+    {
+     "name": "Bloodied",
+     "text": "One more bite per turn, and he tries to flee toward Lakeshire."
+    }
+   ]
+  }
+ ]
+}

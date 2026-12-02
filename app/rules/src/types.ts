@@ -142,6 +142,7 @@ export interface ItemsData {
 
 export interface GameData {
   rules: RulesData;
+  bestiary: import("./monsters").BestiaryData;
   races: Race[];
   /** Classic race/class combinations: race id -> allowed class ids. */
   classicRestrictions: Record<string, string[]>;

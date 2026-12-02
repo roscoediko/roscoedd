@@ -504,9 +504,56 @@ def parse_class(cid):
     return cls
 
 
+def export_bestiary():
+    """Chapter 9: the monster table (Normal and Elite by level) and the example monsters."""
+    text = (CH / "09-bestiary.md").read_text()
+    table = text.split("## The Monster Table", 1)[1]
+    num = lambda v: int(v.replace("+", "").strip())
+    levels = []
+    for r in first_table(table)[1:]:
+        n_att, dmg = [int(x) for x in r[4].split("×")]
+        levels.append({"level": int(r[0]), "hp": int(r[1]), "ac": int(r[2]), "attack": num(r[3]), "attacks": n_att, "damage": dmg,
+                       "saves": num(r[5]), "dc": int(r[6]), "eliteHp": int(r[7]), "eliteAc": int(r[8]), "eliteAttack": num(r[9]),
+                       "eliteSaves": num(r[10]), "eliteDc": int(r[11])})
+    examples = []
+    ex = text.split("### Examples", 1)[1]
+    for block in re.split(r"\n(?=\*\*[^*]+\*\* \*\()", "\n" + ex.strip()):
+        block = block.strip()
+        m = re.match(r"\*\*([^*]+)\*\* \*\(([^)]*)\)\*\s*\n(.+?)\n((?:- .+\n?)*)", block + "\n")
+        if not m:
+            continue
+        name, meta, stats, feats = m.groups()
+        lv = re.search(r"level (\d+)", meta)
+        grade = "boss" if re.search(r"\bboss\b", meta, re.I) else "rare" if re.search(r"rare elite", meta, re.I) else "elite" if re.search(r"\belite\b", meta, re.I) else "normal"
+        ctype = next((t for t in ["Beast", "Humanoid", "Undead", "Demon", "Elemental", "Dragonkin", "Giant", "Mechanical"] if t in meta), "Humanoid")
+        st = lambda key: (lambda mm: mm.group(1) if mm else None)(re.search(key + r" \+?(\d+)", stats))
+        features, attacks = [], []
+        for fm in re.finditer(r"^- \*([^*]+?)\.?\*\s*(.+)$", feats, re.M):
+            fname, ftext = fm.group(1).strip(), fm.group(2).strip()
+            am = re.match(r"(?:Three|Two)? ?\w* ?(?:per turn: )?\+(\d+) to hit, (\d+d\d+(?: [+-] \d+)?) (\w+)", ftext)
+            per = re.match(r"(Three|Two|Four) \w+ per turn: \+(\d+) to hit, (\d+d\d+(?: [+-] \d+)?) (\w+)", ftext)
+            if per:
+                attacks.append({"name": "Bite", "bonus": int(per.group(2)), "damage": f"{per.group(3)} {per.group(4)}", "count": {"Two": 2, "Three": 3, "Four": 4}[per.group(1)]})
+            elif am:
+                attacks.append({"name": fname, "bonus": int(am.group(1)), "damage": f"{am.group(2)} {am.group(3)}", "count": 1})
+            else:
+                features.append({"name": fname, "text": ftext})
+        multi = next((f for f in features if f["name"].lower() == "multiattack"), None)
+        if multi and attacks:
+            nm = re.search(r"(Two|Three|Four)", multi["text"])
+            if nm:
+                attacks[0]["count"] = {"Two": 2, "Three": 3, "Four": 4}[nm.group(1)]
+        examples.append({"name": name.strip(), "meta": meta.strip(), "level": int(lv.group(1)) if lv else 1, "grade": grade, "type": ctype,
+                         "hp": int(st("HP") or 0), "ac": int(st("AC") or 10), "saves": int(st("Saves") or 0), "dc": int(st("Save DC")) if st("Save DC") else None,
+                         "attacks": attacks, "features": features})
+    if len(levels) != 20 or len(examples) < 4:
+        PROBLEMS.append(f"bestiary: {len(levels)} levels, {len(examples)} examples")
+    return {"levels": levels, "examples": examples}
+
+
 def main():
     data = {"rules.json": export_rules(), "races.json": export_races(), "backgrounds.json": export_backgrounds(),
-            "items.json": export_items()}
+            "items.json": export_items(), "bestiary.json": export_bestiary()}
     classes = {cid: parse_class(cid) for cid in CLASSES}
     data["classes/index.json"] = {"classes": [{"id": c["id"], "name": c["name"], "primaryAbility": c["primaryAbility"],
                                                "enabled": c["id"] in ("warrior", "rogue", "priest")} for c in classes.values()]}

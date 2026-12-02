@@ -32,7 +32,10 @@ If the laptop has internet, it updates itself first (lines starting with `[updat
 ## Running a fight
 
 1. **Players tap Roll initiative** on their combat page (digital dice or their own roll). They appear in the turn order on your screen.
-2. **You add monsters** at the top of your party page: type a name (`Gnoll x3` adds three) and either their initiative bonus (the app rolls) or the roll itself.
+2. **Open the Battle screen** (top bar). Add monsters: **Build from the table** (name, level, grade, how many: the app fills in HP, AC, attacks from Chapter 9), the **Bestiary** examples, or a **Premade encounter** you saved earlier. Tick **Add hidden** for ambushes; untick "Hidden from players" to reveal them.
+   - Tap a monster to damage it, toggle conditions, or **Attack**: pick the player, roll (or enter your d20), and the app compares it to their AC and puts the damage on their sheet.
+   - Players see monster names and "Bloodied" or "Down", never their HP.
+   - Save the monsters in a fight as an encounter (Premade tab) to reuse it later.
 3. **Whose turn it is** shows in green on your screen and as "Your turn!" on that player's phone. When a player taps **End turn**, it moves on. For monsters, tap **Next turn**.
 4. **Damage:** use the box on each player's card, or tick several cards and use **Damage all** for area attacks.
 5. **Heals and buffs:** the Priest taps **Cast on…**, picks who, rolls, and it lands on that player's sheet.

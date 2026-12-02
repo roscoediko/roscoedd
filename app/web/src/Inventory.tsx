@@ -89,16 +89,29 @@ export function InventoryTab({ ctx, c }: { ctx: Ctx; c: Character }) {
             <select value={group} onChange={(e) => { setGroup(e.target.value); setSearch(""); }}>{groups.map((g) => <option key={g}>{g}</option>)}</select>
             <input className="grow" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search everything" aria-label="Search the shop" />
           </div>
-          <ul className="bags">
-            {list.map((s) => (
-              <li key={s.ref} className="row between wrap">
-                <button className="link name grow" onClick={() => setOpen(open === s.ref ? null : s.ref)}>{s.name} <span className="muted small">{formatMoney(s.price)}</span></button>
-                <input className="num tiny" type="number" min={1} value={qty[s.ref] ?? 1} onChange={(e) => setQty({ ...qty, [s.ref]: Math.max(1, Number(e.target.value) || 1) })} aria-label={`How many ${s.name}`} />
-                <button className="small" disabled={c.money < s.price * (qty[s.ref] ?? 1)} onClick={() => act({ type: "buy", ref: s.ref, qty: qty[s.ref] ?? 1 })}>Buy</button>
-                {open === s.ref && <p className="rule small full">{s.detail}</p>}
-              </li>
-            ))}
-          </ul>
+          <table className="shop">
+            <thead>
+              <tr><th>Item</th><th className="hide-narrow">Details</th><th className="num-col">Price</th><th className="num-col">Qty</th><th /></tr>
+            </thead>
+            <tbody>
+              {list.map((s) => (
+                <tr key={s.ref}>
+                  <td>
+                    <button className="link name" onClick={() => setOpen(open === s.ref ? null : s.ref)}>{s.name}</button>
+                    {open === s.ref && <div className="muted small show-narrow">{s.detail}</div>}
+                  </td>
+                  <td className="muted small hide-narrow">{s.detail}</td>
+                  <td className="num-col price">{formatMoney(s.price)}</td>
+                  <td className="num-col">
+                    <input className="num tiny" type="number" min={1} value={qty[s.ref] ?? 1} onChange={(e) => setQty({ ...qty, [s.ref]: Math.max(1, Number(e.target.value) || 1) })} aria-label={`How many ${s.name}`} />
+                  </td>
+                  <td className="num-col">
+                    <button className="small" disabled={c.money < s.price * (qty[s.ref] ?? 1)} onClick={() => act({ type: "buy", ref: s.ref, qty: qty[s.ref] ?? 1 })}>Buy</button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </section>
       ) : (
         <section className="card"><p className="muted">The shop is closed. Your DM opens it when you're near a merchant.</p></section>

@@ -9,7 +9,8 @@ import {
   ABILITY_IDS, addComboPoints, changeStance, deathSave, derive, endCombat, endTurn, freshState, gainResource,
   heal, longRest, setTempHp, startingGear, useItem, removeBuff, addBuff, clearBuffs, weaponAttack, normalizeInventory, setTalents, respec, talentProblems,
   advance, current, derive as deriveSheet, emptyEncounter, receive, removeEntry, startTurn, tickBuff, toggleEconomy, upsert,
-  spendHitDice, eat, lookup, tierFor, buy, sell, discard, equip, unequip, type Encounter, shortRest, startCombat, takeDamage, toggleCondition, useAbility, useTracker,
+  spendHitDice, eat, lookup, tierFor, buy, sell, discard, equip, unequip, publicEncounter, spawn, CONDITIONS,
+  type Encounter, type MonsterDef, type PremadeEncounter, shortRest, startCombat, takeDamage, toggleCondition, useAbility, useTracker,
   type Character, type GameData, type Result,
 } from "@azeroth/rules";
 import { newId, publicAccount, type Account, type Store } from "./store";
@@ -97,6 +98,27 @@ function cleanEffects(e: any) {
   };
 }
 
+/** A monster stat block from the DM's screen, kept to sane sizes. */
+function cleanMonster(m: any): MonsterDef {
+  if (!m || typeof m !== "object") throw new HttpError(400, "Missing monster.");
+  const int = (v: unknown, lo: number, hi: number, d: number) => Math.max(lo, Math.min(hi, Math.trunc(Number(v)) || d));
+  const str = (v: unknown, n: number) => String(v ?? "").slice(0, n);
+  const dice = (v: unknown) => (/^[\dd+\s-]+[a-z ]*$/i.test(String(v ?? "")) ? String(v).slice(0, 40) : "1d6");
+  return {
+    name: str(m.name, 40).trim() || "Monster",
+    level: int(m.level, 1, 20, 1),
+    grade: ["normal", "elite", "rare", "boss"].includes(m.grade) ? m.grade : "normal",
+    type: str(m.type, 20) || "Humanoid",
+    hp: int(m.hp, 1, 9999, 10), ac: int(m.ac, 1, 40, 12), saves: int(m.saves, -5, 20, 0), dc: int(m.dc, 1, 40, 12),
+    initBonus: int(m.initBonus, -5, 20, 0),
+    attacks: (Array.isArray(m.attacks) ? m.attacks : []).slice(0, 6).map((a: any) => ({
+      name: str(a?.name, 30) || "Attack", bonus: int(a?.bonus, -5, 30, 0), damage: dice(a?.damage), count: int(a?.count, 1, 10, 1),
+    })),
+    features: (Array.isArray(m.features) ? m.features : []).slice(0, 12).map((f: any) => ({ name: str(f?.name, 60), text: str(f?.text, 600) })),
+    notes: str(m.notes, 1000),
+  };
+}
+
 const cleanTalents = (t: any): Record<string, number> =>
   Object.fromEntries(Object.entries(t && typeof t === "object" ? t : {}).filter(([k, v]) => typeof k === "string" && Number.isInteger(v)).slice(0, 80)) as Record<string, number>;
 
@@ -168,8 +190,9 @@ export function createApp(store: Store, data: GameData, webDir: string) {
   }
 
   // ----- initiative tracker
+  const encounterFor = (acc: Account, e: Encounter) => (acc.role === "dm" ? e : publicEncounter(e));
   function pushEncounter(e: Encounter) {
-    for (const s of sockets) send(s.ws, { type: "encounter", encounter: e });
+    for (const s of sockets) send(s.ws, { type: "encounter", encounter: encounterFor(s.account, e) });
   }
   function setEncounter(e: Encounter, announce = true) {
     const before = current(store.getEncounter())?.key;
@@ -265,7 +288,29 @@ export function createApp(store: Store, data: GameData, webDir: string) {
       pushLog(next.shopOpen ? "The shop is open." : "The shop is closed.", acc.name);
       return json(200, next);
     }
-    if (path === "/api/encounter" && method === "GET") return json(200, { encounter: store.getEncounter() });
+    if (path === "/api/encounter" && method === "GET") return json(200, { encounter: encounterFor(acc, store.getEncounter()) });
+    // Premade encounters (DM only).
+    if (path === "/api/premades") {
+      if (acc.role !== "dm") throw new HttpError(403, "Only the DM sees encounters.");
+      if (method === "GET") return json(200, { premades: store.getPremades() });
+      if (method === "POST") {
+        const b = await body(req);
+        const p: PremadeEncounter = {
+          id: typeof b.id === "string" && /^[a-f0-9]+$/.test(b.id) ? b.id : newId(),
+          name: String(b.name ?? "").trim().slice(0, 60) || "Encounter",
+          notes: String(b.notes ?? "").slice(0, 2000),
+          groups: (Array.isArray(b.groups) ? b.groups : []).slice(0, 12).map((g: any) => ({ def: cleanMonster(g?.def), count: Math.max(1, Math.min(20, Math.trunc(Number(g?.count)) || 1)) })),
+        };
+        store.savePremades([...store.getPremades().filter((x) => x.id !== p.id), p]);
+        return json(200, { premade: p });
+      }
+    }
+    const pre = path.match(/^\/api\/premades\/([a-f0-9]+)$/);
+    if (pre && method === "DELETE") {
+      if (acc.role !== "dm") throw new HttpError(403, "Only the DM can do that.");
+      store.savePremades(store.getPremades().filter((x) => x.id !== pre[1]));
+      return json(200, {});
+    }
     if (path === "/api/encounter" && method === "POST") {
       if (acc.role !== "dm") throw new HttpError(403, "Only the DM runs the initiative tracker.");
       const b = await body(req);
@@ -282,6 +327,31 @@ export function createApp(store: Store, data: GameData, webDir: string) {
           break;
         }
         case "remove": e = removeEntry(e, String(b.key)); break;
+        case "addMonsters": {
+          for (const x of spawn(cleanMonster(b.def), Number(b.count) || 1, { hidden: !!b.hidden, sameInit: b.sameInit !== false })) e = upsert(e, x);
+          break;
+        }
+        case "loadPremade": {
+          const p = store.getPremades().find((x) => x.id === b.id);
+          if (!p) throw new HttpError(404, "Encounter not found.");
+          for (const g of p.groups) for (const x of spawn(g.def, g.count, { hidden: !!b.hidden })) e = upsert(e, x);
+          pushLog(`${acc.name} starts "${p.name}".`, acc.name);
+          break;
+        }
+        case "monster": {
+          const x = e.entries.find((y) => y.key === b.key && y.monster);
+          if (!x?.monster) throw new HttpError(404, "Monster not found.");
+          const m = x.monster;
+          if (b.damage != null) m.hpCurrent = Math.max(0, m.hpCurrent - Math.abs(Math.trunc(Number(b.damage) || 0)));
+          if (b.heal != null) m.hpCurrent = Math.min(m.hp, m.hpCurrent + Math.abs(Math.trunc(Number(b.heal) || 0)));
+          if (b.hp != null) m.hpCurrent = Math.max(0, Math.min(m.hp, Math.trunc(Number(b.hp) || 0)));
+          if (typeof b.hidden === "boolean") m.hidden = b.hidden;
+          if (typeof b.notes === "string") m.notes = b.notes.slice(0, 1000);
+          if (typeof b.condition === "string" && CONDITIONS.some((c) => c.id === b.condition))
+            m.conditions = m.conditions.includes(b.condition) ? m.conditions.filter((c) => c !== b.condition) : [...m.conditions, b.condition];
+          if (typeof b.name === "string" && b.name.trim()) { m.name = b.name.trim().slice(0, 40); x.name = m.name; }
+          break;
+        }
         case "next": e = advance(e, 1); break;
         case "prev": e = advance(e, -1); break;
         case "end": {
@@ -295,8 +365,8 @@ export function createApp(store: Store, data: GameData, webDir: string) {
         }
         default: throw new HttpError(400, "Unknown tracker action.");
       }
-      setEncounter(e, b.op === "next" || b.op === "prev" || b.op === "addMonster");
-      return json(200, { encounter: e });
+      setEncounter(e, ["next", "prev", "addMonster", "addMonsters", "loadPremade"].includes(b.op));
+      return json(200, { encounter: encounterFor(acc, e) });
     }
     // DM: the whole party rests. Short rest: each character drinks the best drink of their tier from their bags
     // (if any); Hit Dice and food are then spent on each player's Rest tab. Long rest: everything back.

@@ -29,6 +29,7 @@ const data = loadGameData({
   races: read("races.json"),
   backgrounds: read("backgrounds.json"),
   items: read("items.json"),
+  bestiary: read("bestiary.json"),
   classIndex,
   classes: classIndex.classes.filter((c: any) => c.enabled).map((c: any) => read(`classes/${c.id}.json`)),
 });

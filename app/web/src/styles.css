@@ -154,3 +154,27 @@ details.card { border-top: 1px solid var(--line); }
   background: #5e1d16; border: 1px solid var(--danger); color: #ffe1dc; padding: 12px 14px; border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,.5); }
 .ac-pill { font-weight: 700; border: 2px solid #9aa3ad; color: #dfe4ea; border-radius: 8px 8px 14px 14px; padding: 2px 8px; font-size: .85rem; white-space: nowrap; }
 .full { flex-basis: 100%; margin: 4px 0 0; }
+/* shop table */
+table.shop { width: 100%; border-collapse: collapse; margin-top: 8px; }
+table.shop th { text-align: left; font-weight: 600; color: var(--muted); font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; padding: 6px; border-bottom: 1px solid var(--line); }
+table.shop td { padding: 6px; border-top: 1px solid var(--line); vertical-align: middle; }
+table.shop tbody tr:hover { background: var(--panel-2); }
+table.shop .num-col { text-align: right; white-space: nowrap; width: 1%; }
+table.shop .price { color: var(--gold); font-variant-numeric: tabular-nums; }
+.show-narrow { display: none; }
+@media (max-width: 560px) { .hide-narrow { display: none; } .show-narrow { display: block; } }
+/* battle screen */
+.nav-link { text-decoration: none; color: var(--muted); padding: 4px 8px; border-radius: 6px; }
+.nav-link.on { color: var(--gold); background: var(--panel-2); }
+.app:has(.battle) { max-width: 1280px; }
+.battle { display: grid; grid-template-columns: 320px 1fr; gap: 14px; align-items: start; }
+.battle-order { position: sticky; top: 60px; max-height: calc(100vh - 80px); overflow-y: auto; }
+.battle-main { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.battle .order li { cursor: pointer; border: 1px solid transparent; }
+.battle .order li.picked { border-color: var(--gold); }
+.battle .order li.down { opacity: .5; text-decoration: line-through; }
+.battle .order li .grow { display: flex; flex-direction: column; gap: 2px; }
+.monster h2 { margin-bottom: 0; }
+.bar.monster-hp .fill { background: #b0413e; }
+@media (max-width: 860px) { .battle { grid-template-columns: 1fr; } .battle-order { position: static; max-height: none; } }
+.bags .link.name, table.shop .link.name { justify-content: flex-start; text-align: left; }

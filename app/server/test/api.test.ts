@@ -11,7 +11,7 @@ import { Store } from "../src/store";
 const dataDir = join(dirname(fileURLToPath(import.meta.url)), "../../data");
 const read = (p: string) => JSON.parse(readFileSync(join(dataDir, p), "utf8"));
 const data = loadGameData({
-  rules: read("rules.json"), races: read("races.json"), backgrounds: read("backgrounds.json"), items: read("items.json"),
+  rules: read("rules.json"), races: read("races.json"), backgrounds: read("backgrounds.json"), items: read("items.json"), bestiary: read("bestiary.json"),
   classIndex: read("classes/index.json"), classes: ["warrior", "rogue", "priest"].map((c) => read(`classes/${c}.json`)),
 });
 
@@ -102,6 +102,31 @@ describe("server", () => {
     expect((await call(`/characters/${id}`, p1)).json.character.state.hp).toBe(before + 6);
     // You can only cast from your own character.
     expect((await call(`/characters/${healer.id}/support`, p1, "POST", { targets: [id], kind: "heal", amount: 99 })).status).toBe(404);
+  });
+  it("monsters: the DM sees stats, players only names and status; hidden ones stay hidden", async () => {
+    const def = { name: "Gnoll", level: 3, grade: "normal", hp: 34, ac: 12, saves: 2, dc: 12, initBonus: 2, attacks: [{ name: "Spear", bonus: 4, damage: "1d8 + 2 piercing", count: 1 }], features: [] };
+    await call("/encounter", dm, "POST", { op: "addMonsters", def, count: 2 });
+    await call("/encounter", dm, "POST", { op: "addMonsters", def: { ...def, name: "Ambusher" }, count: 1, hidden: true });
+    const dmView = (await call("/encounter", dm)).json.encounter;
+    expect(dmView.entries.filter((x: any) => x.monster)).toHaveLength(3);
+    const key = dmView.entries.find((x: any) => x.name === "Gnoll 1").key;
+    await call("/encounter", dm, "POST", { op: "monster", key, damage: 20 });
+    const pv = (await call("/encounter", p1)).json.encounter;
+    expect(pv.entries.some((x: any) => x.name === "Ambusher")).toBe(false);
+    expect(pv.entries.every((x: any) => !x.monster)).toBe(true);
+    expect(pv.entries.find((x: any) => x.name === "Gnoll 1").status).toBe("bloodied");
+    expect((await call("/encounter", p1, "POST", { op: "monster", key, damage: 99 })).status).toBe(403);
+    await call("/encounter", dm, "POST", { op: "end" });
+  });
+  it("premade encounters save and load", async () => {
+    const def = { name: "Riverpaw Gnoll", level: 3, grade: "normal", hp: 34, ac: 12, saves: 2, dc: 12, initBonus: 2, attacks: [], features: [] };
+    const saved = (await call("/premades", dm, "POST", { name: "Hogger's camp", groups: [{ def, count: 4 }] })).json.premade;
+    expect((await call("/premades", p1)).status).toBe(403);
+    await call("/encounter", dm, "POST", { op: "loadPremade", id: saved.id });
+    expect((await call("/encounter", dm)).json.encounter.entries).toHaveLength(4);
+    await call(`/premades/${saved.id}`, dm, "DELETE");
+    expect((await call("/premades", dm)).json.premades).toHaveLength(0);
+    await call("/encounter", dm, "POST", { op: "end" });
   });
   it("saves to disk and reloads", () => {
     const again = new Store(dir);
