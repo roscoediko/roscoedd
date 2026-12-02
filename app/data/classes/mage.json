@@ -652,7 +652,7 @@
     "Self",
     "Mana 0 (one rank)"
    ],
-   "text": "You draw in raw magic. You regain half your maximum Mana. You can't take reactions until the start of your next turn. Once you cast Evocation, you can't do so again until you finish a short or long rest. From 11th level, you can cast it twice between rests.",
+   "text": "You draw in raw magic. You regain half your maximum Mana. You can't take reactions until the start of your next turn. Once you cast Evocation, you can't do so again until you finish a short or long rest.",
    "action": "Action",
    "school": "Arcane",
    "range": "Self",
@@ -1601,7 +1601,7 @@
   }
  ],
  "tips": [
-  "**Budget your Mana.** Your pool lasts about five or six full-power spells. Downrank on weak targets, and when you run dry, Evocation (once per fight) refills half your pool.",
+  "**Budget your Mana.** Your pool lasts about five or six full-power spells. Downrank on weak targets, and when you run dry, Evocation (once per short rest) refills half your pool.",
   "**Polymorph first.** Turning the most dangerous enemy into a sheep is often the strongest thing you can do.",
   "**Frost Nova, then step back.** Freeze what's next to you, move away, and keep casting. From 5th level, Blink gets you out of reach when Frost Nova isn't ready.",
   "**You make the water.** Every caster in the party refills Mana by drinking, so conjure plenty before the dungeon.",

@@ -340,7 +340,8 @@ class Warrior(Az):
         if self.level >= 5 and self.stance == "defensive" and melee and not self.reaction_used and self.rage >= 2:
             self.reaction_used = True
             self.rage -= 2                                    # Revenge: 2 Rage, fixed damage, no attack roll
-            battle.deal(self, attacker, (4, 6, 8)[self.tr - 1] + self.m("str") + 2 * self.tal("imp_revenge"))
+            battle.deal(self, attacker, (4, 6, 8)[self.tr - 1] + self.m("str") + self.gear + 2 * self.tal("imp_revenge"))
+            self.gain(1)                                      # counts as a weapon hit: magic bonus applies, gain 1 Rage
 
     def on_enemy_cast(self, battle, caster):
         if self.spec == "prot" and self.level >= 4 and not self.reaction_used and self.rage >= 2 and self.alive:
@@ -788,7 +789,7 @@ class Rogue(Az):
 
 class Mage(Az):
     EVO_LEVEL = 3                                                     # Evocation: 3rd level
-    EVO_USES = staticmethod(lambda m: 2 if m.level >= 11 else 1)      # once per short rest (twice from 11th)
+    EVO_USES = staticmethod(lambda m: 1)                              # once per short rest
     hit_die = 6
     role = "dps"
     melee = False
