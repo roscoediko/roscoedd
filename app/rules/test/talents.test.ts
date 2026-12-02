@@ -72,6 +72,22 @@ describe("talent effects", () => {
   });
 });
 
+describe("Meditation", () => {
+  it("rank 1: +1 Mana on turns with no Mana spent; rank 2: full regen after spending", async () => {
+    const { endTurn, startCombat, useAbility } = await import("../src");
+    const med = { "unbreakable-will": 1, "wand-specialization": 2, "improved-power-word-shield": 2, martyrdom: 1 };
+    let c = startCombat({ ...make("priest", 10, { spi: 16 }), talents: { ...med, meditation: 1 } }, data).character; // Spi +3
+    c.state.resource = 0;
+    expect(endTurn(c, data).character.state.resource).toBe(4);
+    c.state.resource = 10;
+    c = useAbility(c, data, "lesser-heal").character;
+    const before = c.state.resource;
+    expect(endTurn(c, data).character.state.resource - before).toBe(1); // half of 3 with Spiritual Flow
+    const c2 = { ...c, talents: { ...med, meditation: 2 } };
+    expect(endTurn(c2, data).character.state.resource - before).toBe(3);
+  });
+});
+
 describe("spending and respec", () => {
   it("players add ranks; taking them back is a respec with a fee", () => {
     let c = make("warrior", 5, {});

@@ -1429,7 +1429,7 @@
        "id": "meditation",
        "name": "Meditation",
        "ranks": 2,
-       "text": "Rank 1: Spirit Regeneration also works on turns after you spent Mana, at half the normal amount (minimum 1). Rank 2: It restores the full amount."
+       "text": "Rank 1: Your Spirit Regeneration restores 1 extra Mana on turns after you spent no Mana. Rank 2: Spirit Regeneration restores the full amount even on turns after you spent Mana (instead of half from Spiritual Flow)."
       },
       {
        "id": "improved-inner-fire",

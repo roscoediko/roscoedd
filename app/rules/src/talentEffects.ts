@@ -32,6 +32,8 @@ export interface TalentEffects {
   relentlessStrikes: boolean;
   openerBonusCombo: number;
   meditationFull: boolean;
+  /** Meditation rank 1: extra Mana from Spirit Regeneration on turns you spent none. */
+  restfulRegen: number;
   innerFireAc: number;
 }
 
@@ -39,7 +41,7 @@ const blank = (): TalentEffects => ({
   hpPerLevel: 0, ac: 0, acVsMelee: 0, initiative: 0, meleeAttack: 0, maxResource: 0,
   damageTwoHanded: 0, damageOneHanded: 0, damageAll: 0, cost: {}, bonusActionSpellCost: 0, extraUses: {}, diceBonus: {},
   rageGain: { charge: 2, bloodrage: 3, revenge: 1 }, ownLimit: {}, stanceKeep: 2, angerManagement: false,
-  relentlessStrikes: false, openerBonusCombo: 0, meditationFull: false, innerFireAc: 0,
+  relentlessStrikes: false, openerBonusCombo: 0, meditationFull: false, restfulRegen: 0, innerFireAc: 0,
 });
 
 type Rule = (e: TalentEffects, rank: number, c: Character, pb: number) => void;
@@ -84,7 +86,7 @@ const RULES: Record<string, Rule> = {
   "mental-agility": (e) => { e.bonusActionSpellCost = 1; },
   "mental-strength": (e, r) => { e.maxResource += 3 * r; },
   "improved-inner-fire": (e) => { e.innerFireAc += 1; },
-  "meditation": (e, r) => { if (r >= 2) e.meditationFull = true; },
+  "meditation": (e, r) => { e.restfulRegen = 1; if (r >= 2) e.meditationFull = true; },
   "improved-mind-blast": cheaper(["mind-blast"], 1, 1),
   "improved-prayer-of-healing": cheaper(["prayer-of-healing"], 3, 1),
   "improved-psychic-scream": (e) => { e.extraUses["psychic-scream"] = 1; },

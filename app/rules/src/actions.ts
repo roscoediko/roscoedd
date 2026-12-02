@@ -185,7 +185,8 @@ export function endTurn(orig: Character, data: GameData): Result {
   if (sheet.resource.kind === "mana") {
     const regen = Math.max(1, sheet.mods.spi) + c.state.buffs.reduce((t, b) => t + (b.effects?.spiritRegen ?? 0), 0);
     const flow = c.classId === "priest"; // Spiritual Flow, 1st level
-    if (!c.state.manaSpentThisTurn || sheet.talentEffects.meditationFull) c.state.resource += regen;
+    if (!c.state.manaSpentThisTurn) c.state.resource += regen + sheet.talentEffects.restfulRegen;
+    else if (sheet.talentEffects.meditationFull) c.state.resource += regen;
     else if (flow) c.state.resource += Math.max(1, Math.floor(regen / 2));
   }
   // Anger Management: start your turn with 0 Rage in combat, gain 1.

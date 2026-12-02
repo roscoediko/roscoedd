@@ -279,7 +279,7 @@ For 10 minutes, the next creature that hits you with a melee attack takes **1d8*
 - **Inner Focus (1 rank).** *Bonus Action.* Your next priest spell this turn costs no Mana, and you can reroll any of its healing or damage dice that roll 1 or 2 (you must use the new roll). Once you use this talent, you can't use it again until you finish a short or long rest.
 
 **Tier 3 (6 points)**
-- **Meditation (2 ranks).** Rank 1: Spirit Regeneration also works on turns after you spent Mana, at half the normal amount (minimum 1). Rank 2: It restores the full amount.
+- **Meditation (2 ranks).** Rank 1: Your Spirit Regeneration restores 1 extra Mana on turns after you spent no Mana. Rank 2: Spirit Regeneration restores the full amount even on turns after you spent Mana (instead of half from Spiritual Flow).
 - **Improved Inner Fire (1 rank).** Inner Fire gives you an extra +1 to AC.
 - **Mental Agility (1 rank).** Your bonus-action spells cost 1 less Mana (minimum 1).
 - **Mental Strength (2 ranks).** Your maximum Mana increases by 3 per rank.
