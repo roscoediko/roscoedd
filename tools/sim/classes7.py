@@ -722,7 +722,7 @@ class Hunter(Az):
 
     def make_pet(self):
         L, pb = self.level, self.pb
-        hp = 7 * L + 5 + self.tal("endurance") * L
+        hp = 6 * L + 5 + self.tal("endurance") * L
         dice = 1 if L < 9 else (2 if L < 15 else 3)
         return Pet("Cat", self, hp, 13 + pb, pb + self.m("agi"), 8, dice, pb // 2 + self.tal("unleashed_fury"))
 
@@ -1162,8 +1162,8 @@ class Druid(Az):
             self.rage = 1
         else:
             self.ac = max(16, self.base_ac) + getattr(self, "_buff_ac", 0) + self.tal("thick_hide")
-            self.max_hp += self.level
-            self.hp += self.level
+            self.max_hp += 2 * self.level
+            self.hp += 2 * self.level
             self.energy = 0
 
     def take_turn(self, battle):

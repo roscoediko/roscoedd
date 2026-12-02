@@ -171,7 +171,7 @@ Choose a creature you can see. On an ally, end one harmful magical effect. On an
 You fade from your enemies' attention. Until the start of your next turn, attack rolls against you have disadvantage, and any creature Taunted by you is no longer Taunted. Once you cast Fade, you can't do so again until you finish a short or long rest.
 
 **Inner Fire** · *Holy · Action · Self · Mana 2 (one rank) · armor spell*
-For 8 hours, while you wear no armor, your base AC is 12 + your Agility modifier (13 at 9th level, 14 at 15th). Your melee weapon hits deal +1 damage.
+For 8 hours, while you wear no armor, your base AC is 13 + your Agility modifier (14 at 9th level, 15 at 15th). Your melee weapon hits deal +1 damage.
 
 **Levitate** · *Holy · Action · Touch · Mana 3 (one rank)*
 For 10 minutes, the target hovers a few inches above the ground. It can walk across water and other liquids, and it takes no falling damage. The spell ends if the target takes damage.
