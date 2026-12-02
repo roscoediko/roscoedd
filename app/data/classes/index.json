@@ -1,0 +1,58 @@
+{
+ "classes": [
+  {
+   "id": "warrior",
+   "name": "Warrior",
+   "primaryAbility": "str",
+   "enabled": true
+  },
+  {
+   "id": "rogue",
+   "name": "Rogue",
+   "primaryAbility": "agi",
+   "enabled": true
+  },
+  {
+   "id": "mage",
+   "name": "Mage",
+   "primaryAbility": "int",
+   "enabled": false
+  },
+  {
+   "id": "priest",
+   "name": "Priest",
+   "primaryAbility": "spi",
+   "enabled": true
+  },
+  {
+   "id": "hunter",
+   "name": "Hunter",
+   "primaryAbility": "agi",
+   "enabled": false
+  },
+  {
+   "id": "warlock",
+   "name": "Warlock",
+   "primaryAbility": "int",
+   "enabled": false
+  },
+  {
+   "id": "paladin",
+   "name": "Paladin",
+   "primaryAbility": "str",
+   "enabled": false
+  },
+  {
+   "id": "shaman",
+   "name": "Shaman",
+   "primaryAbility": "spi",
+   "enabled": false
+  },
+  {
+   "id": "druid",
+   "name": "Druid",
+   "primaryAbility": "spi",
+   "enabled": false
+  }
+ ]
+}

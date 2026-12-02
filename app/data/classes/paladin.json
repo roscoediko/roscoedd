@@ -1,0 +1,1229 @@
+{
+ "id": "paladin",
+ "name": "Paladin",
+ "intro": "> *A knight of the Silver Hand rides through the plaguelands with a hammer of light and a grudge against the dead. A dwarf paladin stands in a burning doorway with shield raised so the wounded can get out. All paladins took the same oath: to carry the Light where it's needed most, in plate armor.*\n\nPaladins are holy warriors. They fight in heavy armor and fuel their strikes with the Light. A paladin keeps a **Seal** on their weapon and **Judges** it onto an enemy, surrounds the party with an **Aura**, and hands out **Blessings** before the fight. They can heal, and their Divine Shield is famously hard to break. Talents take a paladin toward healing (Holy), tanking (Protection), or two-handed fury (Retribution).\n\n*Classic Restrictions:* Alliance only (Human, Dwarf).",
+ "traits": {
+  "Primary Ability": "Strength and Spirit",
+  "Hit Point Die": "d10 per paladin level",
+  "Saving Throw Proficiencies": "Spirit, Presence",
+  "Skill Proficiencies": "Choose 2: Athletics, Insight, Intimidation, Medicine, Persuasion, Religion",
+  "Weapon Proficiencies": "Simple and martial weapons",
+  "Armor Training": "Light, medium and heavy armor; shields",
+  "Starting Equipment": "Choose A or B. **(A)** Chain mail, a longsword or warhammer, a shield, a holy symbol, a priest's pack, and 20 copper. **(B)** 1 gold, 50 silver"
+ },
+ "primaryAbility": "str",
+ "hitDie": 10,
+ "hitPointsText": "At 1st level you have 10 + your Stamina modifier. Each level after that, add 1d10 (or 6) + your Stamina modifier.",
+ "saves": [
+  "spi",
+  "pre"
+ ],
+ "skillChoices": {
+  "count": 2,
+  "from": [
+   "Athletics",
+   "Insight",
+   "Intimidation",
+   "Medicine",
+   "Persuasion",
+   "Religion"
+  ]
+ },
+ "levels": [
+  {
+   "level": 1,
+   "proficiencyBonus": 2,
+   "features": [
+    "Mana",
+    "Spellcasting",
+    "Seals and Judgement",
+    "Auras",
+    "Weapon Mastery"
+   ],
+   "columns": {
+    "Base Mana": "7",
+    "Talent Points": "—"
+   }
+  },
+  {
+   "level": 2,
+   "proficiencyBonus": 2,
+   "features": [
+    "Talents",
+    "Blessings"
+   ],
+   "columns": {
+    "Base Mana": "8",
+    "Talent Points": "1"
+   }
+  },
+  {
+   "level": 3,
+   "proficiencyBonus": 2,
+   "features": [],
+   "columns": {
+    "Base Mana": "9",
+    "Talent Points": "2"
+   }
+  },
+  {
+   "level": 4,
+   "proficiencyBonus": 2,
+   "features": [
+    "Ability Score Improvement"
+   ],
+   "columns": {
+    "Base Mana": "10",
+    "Talent Points": "3"
+   }
+  },
+  {
+   "level": 5,
+   "proficiencyBonus": 3,
+   "features": [
+    "Extra Attack",
+    "Rank II Spells"
+   ],
+   "columns": {
+    "Base Mana": "11",
+    "Talent Points": "4"
+   }
+  },
+  {
+   "level": 6,
+   "proficiencyBonus": 3,
+   "features": [
+    "Lay on Hands"
+   ],
+   "columns": {
+    "Base Mana": "12",
+    "Talent Points": "5"
+   }
+  },
+  {
+   "level": 7,
+   "proficiencyBonus": 3,
+   "features": [],
+   "columns": {
+    "Base Mana": "13",
+    "Talent Points": "6"
+   }
+  },
+  {
+   "level": 8,
+   "proficiencyBonus": 3,
+   "features": [
+    "Ability Score Improvement"
+   ],
+   "columns": {
+    "Base Mana": "14",
+    "Talent Points": "7"
+   }
+  },
+  {
+   "level": 9,
+   "proficiencyBonus": 4,
+   "features": [
+    "Holy Strikes"
+   ],
+   "columns": {
+    "Base Mana": "15",
+    "Talent Points": "8"
+   }
+  },
+  {
+   "level": 10,
+   "proficiencyBonus": 4,
+   "features": [],
+   "columns": {
+    "Base Mana": "16",
+    "Talent Points": "9"
+   }
+  },
+  {
+   "level": 11,
+   "proficiencyBonus": 4,
+   "features": [
+    "Efficient Casting",
+    "Rank III Spells"
+   ],
+   "columns": {
+    "Base Mana": "17",
+    "Talent Points": "10"
+   }
+  },
+  {
+   "level": 12,
+   "proficiencyBonus": 4,
+   "features": [
+    "Ability Score Improvement",
+    "Divine Shield"
+   ],
+   "columns": {
+    "Base Mana": "18",
+    "Talent Points": "11"
+   }
+  },
+  {
+   "level": 13,
+   "proficiencyBonus": 5,
+   "features": [],
+   "columns": {
+    "Base Mana": "19",
+    "Talent Points": "12"
+   }
+  },
+  {
+   "level": 14,
+   "proficiencyBonus": 5,
+   "features": [
+    "Summon Warhorse"
+   ],
+   "columns": {
+    "Base Mana": "20",
+    "Talent Points": "13"
+   }
+  },
+  {
+   "level": 15,
+   "proficiencyBonus": 5,
+   "features": [],
+   "columns": {
+    "Base Mana": "21",
+    "Talent Points": "14"
+   }
+  },
+  {
+   "level": 16,
+   "proficiencyBonus": 5,
+   "features": [
+    "Ability Score Improvement"
+   ],
+   "columns": {
+    "Base Mana": "22",
+    "Talent Points": "15"
+   }
+  },
+  {
+   "level": 17,
+   "proficiencyBonus": 6,
+   "features": [
+    "Aura Mastery"
+   ],
+   "columns": {
+    "Base Mana": "23",
+    "Talent Points": "16"
+   }
+  },
+  {
+   "level": 18,
+   "proficiencyBonus": 6,
+   "features": [
+    "Greater Blessings"
+   ],
+   "columns": {
+    "Base Mana": "24",
+    "Talent Points": "17"
+   }
+  },
+  {
+   "level": 19,
+   "proficiencyBonus": 6,
+   "features": [
+    "Ability Score Improvement"
+   ],
+   "columns": {
+    "Base Mana": "25",
+    "Talent Points": "18"
+   }
+  },
+  {
+   "level": 20,
+   "proficiencyBonus": 6,
+   "features": [
+    "Summon Charger",
+    "Avatar of the Light"
+   ],
+   "columns": {
+    "Base Mana": "26",
+    "Talent Points": "19"
+   }
+  }
+ ],
+ "features": [
+  {
+   "id": "mana-and-spellcasting",
+   "name": "Mana and Spellcasting",
+   "levels": [
+    1
+   ],
+   "text": "You have a pool of Mana (Chapter 2). **Spirit** is your spellcasting ability, and you know every paladin spell of your level or lower on the **Paladin Spells** table.\n\n- **Spell save DC** = 8 + your proficiency bonus + your Spirit modifier\n- **Spell attack bonus** = your proficiency bonus + your Spirit modifier"
+  },
+  {
+   "id": "seals-and-judgement",
+   "name": "Seals and Judgement",
+   "levels": [
+    1
+   ],
+   "text": "A **Seal** is a blessing on your weapon. Placing one is a bonus action that costs Mana, and it lasts 1 minute. You can have only one Seal active at a time.\n\n**Judgement** *(Bonus Action · 30 ft · 1 Mana · Cooldown).* You release your active Seal onto a creature you can see. The Seal's **Judgement** effect applies to it, and the Seal ends. You have to place a new one afterward.\n\nThe rhythm of a paladin fight: place a Seal, swing with it for a turn or two, Judge it, then reseal."
+  },
+  {
+   "id": "auras",
+   "name": "Auras",
+   "levels": [
+    1
+   ],
+   "text": "You radiate one **Aura** at a time. It affects you and each ally within **30 feet** of you, and lasts until you change it or are Incapacitated. Changing your Aura is a bonus action that costs no Mana. A creature can benefit from only one paladin's Aura of the same name."
+  },
+  {
+   "id": "weapon-mastery",
+   "name": "Weapon Mastery",
+   "levels": [
+    1
+   ],
+   "text": "You can use the mastery properties (SRD 5.2) of two kinds of weapons you are proficient with. When you finish a long rest, you can swap one of those kinds for another."
+  },
+  {
+   "id": "talents",
+   "name": "Talents",
+   "levels": [
+    2
+   ],
+   "text": "You gain your first talent point and choose from the Holy, Protection and Retribution trees (below). You gain another talent point at each paladin level after this one."
+  },
+  {
+   "id": "blessings",
+   "name": "Blessings",
+   "levels": [
+    2
+   ],
+   "text": "You can give **Blessings**. A Blessing is a bonus action that costs 1 Mana and lasts 10 minutes on one creature within 30 feet. A creature can have only one Blessing **from you** at a time, but it can have Blessings from more than one paladin. You can keep Blessings on a number of creatures equal to your Spirit modifier + 1 (minimum 1) at a time."
+  },
+  {
+   "id": "ability-score-improvement",
+   "name": "Ability Score Improvement",
+   "levels": [
+    4,
+    8,
+    12,
+    16,
+    19
+   ],
+   "text": "Increase one ability score by 2, or two ability scores by 1 each, to a maximum of 20. With your GM's permission, you can take a general feat instead."
+  },
+  {
+   "id": "extra-attack",
+   "name": "Extra Attack",
+   "levels": [
+    5
+   ],
+   "text": "When you take the Attack action on your turn, you can attack twice instead of once."
+  },
+  {
+   "id": "holy-strikes",
+   "name": "Holy Strikes",
+   "levels": [
+    9
+   ],
+   "text": "Your weapon is charged with the Light. Your melee weapon hits deal an extra **1d8** Holy damage (**2d8** at 14th level, **3d8** at 20th)."
+  },
+  {
+   "id": "efficient-casting",
+   "name": "Efficient Casting",
+   "levels": [
+    11
+   ],
+   "text": "When you cast a spell below your highest rank (downranking), it costs 1 less Mana, to a minimum of 1."
+  },
+  {
+   "id": "warhorse-and-charger",
+   "name": "Warhorse and Charger",
+   "levels": [
+    14,
+    20
+   ],
+   "text": "You learn **Summon Warhorse** at 14th level and **Summon Charger** at 20th level. These are paladin-only mounts.\n\n> **Charger trial.** In Classic, the charger was earned through one of the hardest class quests in the game. Your GM may make you earn it."
+  },
+  {
+   "id": "aura-mastery",
+   "name": "Aura Mastery",
+   "levels": [
+    17
+   ],
+   "text": "Your Auras reach 60 feet, and Greater Blessings aren't limited by your Spirit modifier."
+  },
+  {
+   "id": "greater-blessings",
+   "name": "Greater Blessings",
+   "levels": [
+    18
+   ],
+   "text": "When you give a Blessing, you can give it to every ally within 30 feet of you, and it lasts 1 hour. It costs 4 Mana."
+  },
+  {
+   "id": "avatar-of-the-light",
+   "name": "Avatar of the Light",
+   "levels": [
+    20
+   ],
+   "text": "Your maximum Mana increases by your Spirit score. Your Judgements deal or restore an extra **2d8**. You have advantage on saving throws against the spells and effects of Undead and Demons.\n\n---"
+  }
+ ],
+ "abilities": [
+  {
+   "id": "judgement",
+   "name": "Judgement",
+   "kind": "technique",
+   "meta": [
+    "Bonus Action",
+    "30 ft",
+    "1 Mana",
+    "Cooldown"
+   ],
+   "text": "You release your active Seal onto a creature you can see. The Seal's **Judgement** effect applies to it, and the Seal ends. You have to place a new one afterward.",
+   "action": "Bonus Action",
+   "type": "Bonus Action",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     1
+    ],
+    "more": false
+   },
+   "cooldown": true,
+   "perRest": null,
+   "level": 2
+  },
+  {
+   "id": "cleanse-purify",
+   "name": "Cleanse / Purify",
+   "kind": "spell",
+   "meta": [
+    "Holy",
+    "Action",
+    "Touch",
+    "Mana 2"
+   ],
+   "text": "End one poison or disease on the target. Cleanse also ends one harmful magical effect.",
+   "action": "Action",
+   "school": "Holy",
+   "range": "Touch",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     2
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "level": 14
+  },
+  {
+   "id": "divine-intervention",
+   "name": "Divine Intervention",
+   "kind": "spell",
+   "meta": [
+    "Holy",
+    "Action",
+    "30 ft",
+    "Mana 0"
+   ],
+   "text": "You give your life force to protect an ally. You drop to 0 hit points and are Unconscious but stable. Until the end of combat, the ally is immune to all damage and can't take actions. Once you use this spell, you can't do so again until you finish a long rest.",
+   "action": "Action",
+   "school": "Holy",
+   "range": "30 ft",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     0
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": "long",
+   "level": 10
+  },
+  {
+   "id": "divine-protection",
+   "name": "Divine Protection",
+   "kind": "spell",
+   "meta": [
+    "Holy",
+    "Bonus Action",
+    "Self",
+    "Mana 3"
+   ],
+   "text": "Until the start of your next turn, you have resistance to all damage. You gain **Forbearance**. Once you cast this spell, you can't do so again until you finish a short or long rest.",
+   "action": "Bonus Action",
+   "school": "Holy",
+   "range": "Self",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     3
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": "short",
+   "level": 2
+  },
+  {
+   "id": "divine-shield",
+   "name": "Divine Shield",
+   "kind": "spell",
+   "meta": [
+    "Holy",
+    "Bonus Action",
+    "Self",
+    "Mana 5"
+   ],
+   "text": "Until the end of your next turn, you are immune to all damage and to any harmful condition, and any such conditions on you end. While it lasts, your weapon attacks deal half damage. You gain **Forbearance**. Once you cast this spell, you can't do so again until you finish a long rest.\n> **Forbearance.** For 1 minute, you can't be targeted by Blessing of Protection, Divine Protection, Divine Shield or Lay on Hands.",
+   "action": "Bonus Action",
+   "school": "Holy",
+   "range": "Self",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     5
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": "long",
+   "level": 12
+  },
+  {
+   "id": "exorcism",
+   "name": "Exorcism",
+   "kind": "spell",
+   "meta": [
+    "Holy",
+    "Action",
+    "30 ft",
+    "Mana 4 / 6 / 8",
+    "Cooldown"
+   ],
+   "text": "An Undead or Demon you can see must make a Spirit saving throw. On a failure, it takes **3d8** Holy damage, or half as much on a success. *Rank II: 5d8. Rank III: 7d8.*",
+   "action": "Action",
+   "school": "Holy",
+   "range": "30 ft",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     4,
+     6,
+     8
+    ],
+    "perRound": false
+   },
+   "cooldown": true,
+   "perRest": null,
+   "ranks": [
+    "3d8",
+    "5d8",
+    "7d8"
+   ],
+   "level": 7
+  },
+  {
+   "id": "flash-of-light",
+   "name": "Flash of Light",
+   "kind": "spell",
+   "meta": [
+    "Holy",
+    "Action",
+    "60 ft",
+    "Mana 2 / 3 / 4"
+   ],
+   "text": "A creature you can see regains **1d8** + your Spirit modifier hit points. *Rank II: 2d8. Rank III: 3d8.* Small and cheap: the paladin's most Mana-efficient heal.",
+   "action": "Action",
+   "school": "Holy",
+   "range": "60 ft",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     2,
+     3,
+     4
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "ranks": [
+    "1d8",
+    "2d8",
+    "3d8"
+   ],
+   "level": 7
+  },
+  {
+   "id": "hammer-of-justice",
+   "name": "Hammer of Justice",
+   "kind": "spell",
+   "meta": [
+    "Holy",
+    "Bonus Action",
+    "30 ft",
+    "Mana 2"
+   ],
+   "text": "A creature you can see must succeed on a Stamina saving throw or be Stunned until the start of your next turn. If it was casting a Slow Cast or channeling a spell, that spell is **interrupted**. Once you cast this spell, you can't do so again until you finish a short or long rest.",
+   "action": "Bonus Action",
+   "school": "Holy",
+   "range": "30 ft",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     2
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": "short",
+   "level": 3
+  },
+  {
+   "id": "hammer-of-wrath",
+   "name": "Hammer of Wrath",
+   "kind": "spell",
+   "meta": [
+    "Holy",
+    "Action",
+    "30 ft",
+    "Mana 5 / 6 (Rank II and III only)",
+    "Cooldown"
+   ],
+   "text": "Only against a Bloodied creature. Make a ranged spell attack. On a hit, the target takes **4d8** Holy damage. *Rank III: 6d8.*",
+   "action": "Action",
+   "school": "Holy",
+   "range": "30 ft",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     null,
+     5,
+     6
+    ],
+    "perRound": false
+   },
+   "cooldown": true,
+   "perRest": null,
+   "ranks": [
+    null,
+    "4d8",
+    "6d8"
+   ],
+   "level": 15
+  },
+  {
+   "id": "holy-light",
+   "name": "Holy Light",
+   "kind": "spell",
+   "meta": [
+    "Holy",
+    "Slow Cast",
+    "60 ft",
+    "Mana 3 / 5 / 7"
+   ],
+   "text": "When the spell resolves, a creature you can see regains **1d8** + your Spirit modifier hit points. *Rank II: 2d8. Rank III: 3d8.* Paladins are hybrids, so a priest's Heal grows faster; for a quick heal, use Flash of Light.",
+   "action": "Slow Cast",
+   "school": "Holy",
+   "range": "60 ft",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     3,
+     5,
+     7
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "ranks": [
+    "1d8",
+    "2d8",
+    "3d8"
+   ],
+   "level": 1
+  },
+  {
+   "id": "holy-wrath",
+   "name": "Holy Wrath",
+   "kind": "spell",
+   "meta": [
+    "Holy",
+    "Action",
+    "Self (20-ft radius)",
+    "Mana 8 (Rank III)"
+   ],
+   "text": "Each Undead and Demon within 20 feet of you must make a Spirit saving throw. On a failure, it takes **6d8** Holy damage, or half as much on a success.",
+   "action": "Action",
+   "school": "Holy",
+   "range": "Self (20-ft radius)",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     null,
+     null,
+     8
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "ranks": [
+    null,
+    null,
+    "6d8"
+   ],
+   "level": 17
+  },
+  {
+   "id": "lay-on-hands",
+   "name": "Lay on Hands",
+   "kind": "spell",
+   "meta": [
+    "Holy",
+    "Action",
+    "Touch",
+    "Mana: all of it"
+   ],
+   "text": "The target regains hit points equal to **twice your paladin level**. You lose all your Mana, and the target gains Forbearance. Once you cast this spell, you can't do so again until you finish a long rest.",
+   "action": "Action",
+   "school": "Holy",
+   "range": "Touch",
+   "cooldown": false,
+   "perRest": "long",
+   "level": 6
+  },
+  {
+   "id": "redemption",
+   "name": "Redemption",
+   "kind": "spell",
+   "meta": [
+    "Holy",
+    "1 minute",
+    "Touch",
+    "Mana 8"
+   ],
+   "text": "As the priest's Resurrection: a creature that died within the last hour returns to life with a quarter of its hit points and Mana. You can't cast this spell while in combat.",
+   "action": null,
+   "school": "Holy",
+   "range": "Touch",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     8
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "level": 4
+  },
+  {
+   "id": "righteous-fury",
+   "name": "Righteous Fury",
+   "kind": "spell",
+   "meta": [
+    "Holy",
+    "Bonus Action",
+    "Self",
+    "Mana 1"
+   ],
+   "text": "For 1 hour, when you deal Holy damage to a creature, it has disadvantage on attack rolls against creatures other than you until the end of your next turn. This is the paladin's way of holding the attention of many enemies at once.",
+   "action": "Bonus Action",
+   "school": "Holy",
+   "range": "Self",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     1
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "level": 6
+  },
+  {
+   "id": "sense-undead",
+   "name": "Sense Undead",
+   "kind": "spell",
+   "meta": [
+    "Holy",
+    "Bonus Action",
+    "Self",
+    "Mana 1"
+   ],
+   "text": "For 1 hour, you know the direction of the nearest Undead within 1 mile.",
+   "action": "Bonus Action",
+   "school": "Holy",
+   "range": "Self",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     1
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "level": 7
+  },
+  {
+   "id": "summon-warhorse-summon-charger",
+   "name": "Summon Warhorse / Summon Charger",
+   "kind": "spell",
+   "meta": [
+    "Holy",
+    "Action",
+    "Self",
+    "Mana 4"
+   ],
+   "text": "A radiant horse appears and stays until you dismiss it or it takes damage. While mounted, your speed is 60 feet (Warhorse) or 70 feet (Charger).",
+   "action": "Action",
+   "school": "Holy",
+   "range": "Self",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     4
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "level": 14
+  },
+  {
+   "id": "turn-undead",
+   "name": "Turn Undead",
+   "kind": "spell",
+   "meta": [
+    "Holy",
+    "Action",
+    "Self (30-ft radius)",
+    "Mana 4"
+   ],
+   "text": "Each Undead within 30 feet of you must succeed on a Spirit saving throw or be Frightened of you for 1 minute. It repeats the save at the end of each of its turns, and the effect ends if it takes damage. Once you cast this spell, you can't do so again until you finish a short or long rest.",
+   "action": "Action",
+   "school": "Holy",
+   "range": "Self (30-ft radius)",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     4
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": "short",
+   "level": 8
+  }
+ ],
+ "talentTrees": [
+  {
+   "id": "holy",
+   "name": "Holy",
+   "blurb": "The healer in plate: Consecration, Illumination, Divine Favor and Holy Shock.",
+   "tiers": [
+    {
+     "tier": 1,
+     "points": 0,
+     "talents": [
+      {
+       "id": "divine-strength",
+       "name": "Divine Strength",
+       "ranks": 1,
+       "text": "Your Strength score increases by 1, to a maximum of 21."
+      },
+      {
+       "id": "divine-intellect",
+       "name": "Divine Intellect",
+       "ranks": 2,
+       "text": "Your maximum Mana increases by 3 per rank."
+      },
+      {
+       "id": "spiritual-focus",
+       "name": "Spiritual Focus",
+       "ranks": 1,
+       "text": "You have advantage on Concentration saves while casting healing spells."
+      },
+      {
+       "id": "improved-seal-of-righteousness",
+       "name": "Improved Seal of Righteousness",
+       "ranks": 1,
+       "text": "Seal of Righteousness's damage die grows by one size."
+      }
+     ]
+    },
+    {
+     "tier": 2,
+     "points": 3,
+     "talents": [
+      {
+       "id": "healing-light",
+       "name": "Healing Light",
+       "ranks": 2,
+       "text": "Holy Light and Flash of Light restore +2 hit points per rank."
+      },
+      {
+       "id": "consecration",
+       "name": "Consecration",
+       "ranks": 1,
+       "text": "*Holy · Action · Self (10-ft radius) · Mana 3 / 5 / 7 · Cooldown.* The ground around you is consecrated for 3 rounds. A hostile creature that starts its turn in the area or enters it for the first time on a turn takes **1d6** Holy damage. *Rank II: 2d6. Rank III: 3d6.*"
+      },
+      {
+       "id": "improved-lay-on-hands",
+       "name": "Improved Lay on Hands",
+       "ranks": 1,
+       "text": "A creature you heal with Lay on Hands gains +2 to AC for 1 minute, and you keep half your Mana."
+      }
+     ]
+    },
+    {
+     "tier": 3,
+     "points": 6,
+     "talents": [
+      {
+       "id": "unyielding-faith",
+       "name": "Unyielding Faith",
+       "ranks": 1,
+       "text": "You have advantage on saves against being Frightened."
+      },
+      {
+       "id": "illumination",
+       "name": "Illumination",
+       "ranks": 2,
+       "text": "When you cast a healing spell, roll a d6. On a 6 (rank 1) or a 5–6 (rank 2), you regain the Mana it cost."
+      },
+      {
+       "id": "improved-blessing-of-wisdom",
+       "name": "Improved Blessing of Wisdom",
+       "ranks": 1,
+       "text": "Blessing of Wisdom restores 1 extra Mana."
+      },
+      {
+       "id": "divine-favor",
+       "name": "Divine Favor",
+       "ranks": 1,
+       "text": "*Bonus Action.* Your next healing spell this turn restores the maximum possible, or your next weapon attack this turn is a critical hit if it hits. Once you use this talent, you can't use it again until you finish a short or long rest."
+      }
+     ]
+    },
+    {
+     "tier": 4,
+     "points": 9,
+     "talents": [
+      {
+       "id": "lasting-judgement",
+       "name": "Lasting Judgement",
+       "ranks": 1,
+       "text": "Your Judgement effects that last 1 minute last 10 minutes instead."
+      },
+      {
+       "id": "holy-power",
+       "name": "Holy Power",
+       "ranks": 2,
+       "text": "Your Holy spells deal or restore +1 per rank on one roll."
+      }
+     ]
+    },
+    {
+     "tier": 5,
+     "points": 12,
+     "talents": [
+      {
+       "id": "holy-shock",
+       "name": "Holy Shock",
+       "ranks": 1,
+       "text": "*Holy · Bonus Action · 60 ft · Mana 4 / 6 / 8 · Cooldown.* Choose a creature you can see. An ally regains **2d8** + your Spirit modifier hit points, **or** you make a ranged spell attack against an enemy and it takes **2d8** Holy damage on a hit. *Rank II: 4d8. Rank III: 6d8.*"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "protection",
+   "name": "Protection",
+   "blurb": "The shield: Blessing of Kings, Blessing of Sanctuary and Holy Shield.",
+   "tiers": [
+    {
+     "tier": 1,
+     "points": 0,
+     "talents": [
+      {
+       "id": "improved-devotion-aura",
+       "name": "Improved Devotion Aura",
+       "ranks": 1,
+       "text": "Devotion Aura also affects you."
+      },
+      {
+       "id": "redoubt",
+       "name": "Redoubt",
+       "ranks": 2,
+       "text": "When you take a critical hit, you gain +1 AC per rank until the end of your next turn."
+      },
+      {
+       "id": "precision",
+       "name": "Precision",
+       "ranks": 1,
+       "text": "+1 to melee weapon attack rolls."
+      },
+      {
+       "id": "guardian-s-favor",
+       "name": "Guardian's Favor",
+       "ranks": 1,
+       "text": "You can give Blessing of Protection and Blessing of Freedom twice between rests."
+      }
+     ]
+    },
+    {
+     "tier": 2,
+     "points": 3,
+     "talents": [
+      {
+       "id": "toughness",
+       "name": "Toughness",
+       "ranks": 2,
+       "text": "Your hit point maximum increases by 1 per paladin level per rank."
+      },
+      {
+       "id": "blessing-of-kings",
+       "name": "Blessing of Kings",
+       "ranks": 1,
+       "text": "*Blessing.* The target gains +1 to all ability checks and saving throws."
+      },
+      {
+       "id": "improved-righteous-fury",
+       "name": "Improved Righteous Fury",
+       "ranks": 1,
+       "text": "When Righteous Fury affects a creature, it also must succeed on a Spirit saving throw or be Taunted by you until the end of your next turn."
+      },
+      {
+       "id": "shield-specialization",
+       "name": "Shield Specialization",
+       "ranks": 1,
+       "text": "While you wield a shield, you gain +1 to AC."
+      }
+     ]
+    },
+    {
+     "tier": 3,
+     "points": 6,
+     "talents": [
+      {
+       "id": "anticipation",
+       "name": "Anticipation",
+       "ranks": 1,
+       "text": "You can't be surprised, and you add your proficiency bonus to initiative."
+      },
+      {
+       "id": "improved-hammer-of-justice",
+       "name": "Improved Hammer of Justice",
+       "ranks": 1,
+       "text": "You can cast Hammer of Justice twice between rests."
+      },
+      {
+       "id": "improved-concentration-aura",
+       "name": "Improved Concentration Aura",
+       "ranks": 1,
+       "text": "Concentration Aura also gives advantage on saves against being Charmed."
+      },
+      {
+       "id": "blessing-of-sanctuary",
+       "name": "Blessing of Sanctuary",
+       "ranks": 1,
+       "text": "*Blessing.* Damage the target takes from attacks is reduced by **1d4** *(II 1d6, III 1d8)*. A creature that hits it with a melee attack takes the same amount as Holy damage."
+      }
+     ]
+    },
+    {
+     "tier": 4,
+     "points": 9,
+     "talents": [
+      {
+       "id": "reckoning",
+       "name": "Reckoning",
+       "ranks": 2,
+       "text": "When you take a critical hit, the next time you take the Attack action before the end of your next turn, you can make one extra attack. At rank 2, that attack deals an extra 1d6 Holy damage."
+      },
+      {
+       "id": "one-handed-weapon-specialization",
+       "name": "One-Handed Weapon Specialization",
+       "ranks": 2,
+       "text": "+1 damage per rank with one-handed melee weapons."
+      }
+     ]
+    },
+    {
+     "tier": 5,
+     "points": 12,
+     "talents": [
+      {
+       "id": "holy-shield",
+       "name": "Holy Shield",
+       "ranks": 1,
+       "text": "*Holy · Bonus Action · Self · Mana 3 / 4 / 5 · Cooldown.* For 1 minute, while you wield a shield, you have +2 to AC against melee attacks. When a creature misses you with a melee attack, it takes **1d6** Holy damage *(II 2d6, III 3d6)*. The effect ends early after it has dealt damage 4 times."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "retribution",
+   "name": "Retribution",
+   "blurb": "The crusader: Seal of Command, Sanctity Aura, Vengeance and Repentance.",
+   "tiers": [
+    {
+     "tier": 1,
+     "points": 0,
+     "talents": [
+      {
+       "id": "improved-blessing-of-might",
+       "name": "Improved Blessing of Might",
+       "ranks": 1,
+       "text": "Blessing of Might's die grows by one size."
+      },
+      {
+       "id": "benediction",
+       "name": "Benediction",
+       "ranks": 1,
+       "text": "Your Seals and Judgement cost 1 less Mana (minimum 0 for Judgement)."
+      },
+      {
+       "id": "improved-judgement",
+       "name": "Improved Judgement",
+       "ranks": 1,
+       "text": "Judgement's range becomes 60 feet, and it no longer has Cooldown."
+      },
+      {
+       "id": "improved-seal-of-the-crusader",
+       "name": "Improved Seal of the Crusader",
+       "ranks": 1,
+       "text": "Seal of the Crusader's Judgement die grows by one size."
+      }
+     ]
+    },
+    {
+     "tier": 2,
+     "points": 3,
+     "talents": [
+      {
+       "id": "deflection",
+       "name": "Deflection",
+       "ranks": 1,
+       "text": "+1 to AC against melee attacks."
+      },
+      {
+       "id": "vindication",
+       "name": "Vindication",
+       "ranks": 1,
+       "text": "Once per turn, when you hit a creature, it subtracts 1 from its attack rolls until the end of its next turn."
+      },
+      {
+       "id": "conviction",
+       "name": "Conviction",
+       "ranks": 1,
+       "text": "+1 to your critical range with melee weapon attacks."
+      },
+      {
+       "id": "seal-of-command",
+       "name": "Seal of Command",
+       "ranks": 1,
+       "text": "*Seal · 2 / 3 / 4 Mana.* While active: once per turn, when you hit, roll a d6; on a 5–6, the target takes extra Holy damage equal to one roll of your weapon's damage dice. Judgement: the target takes **2d6** Holy damage *(II 4d6, III 6d6)*, doubled if it is Stunned or Incapacitated."
+      }
+     ]
+    },
+    {
+     "tier": 3,
+     "points": 6,
+     "talents": [
+      {
+       "id": "pursuit-of-justice",
+       "name": "Pursuit of Justice",
+       "ranks": 1,
+       "text": "Your speed increases by 10 feet."
+      },
+      {
+       "id": "eye-for-an-eye",
+       "name": "Eye for an Eye",
+       "ranks": 2,
+       "text": "When a creature within 30 feet scores a critical hit against you, it takes Holy damage equal to a quarter (rank 1) or half (rank 2) of the damage you took."
+      },
+      {
+       "id": "improved-retribution-aura",
+       "name": "Improved Retribution Aura",
+       "ranks": 1,
+       "text": "Retribution Aura deals one extra die."
+      },
+      {
+       "id": "two-handed-weapon-specialization",
+       "name": "Two-Handed Weapon Specialization",
+       "ranks": 2,
+       "text": "+1 damage per rank with two-handed melee weapons."
+      }
+     ]
+    },
+    {
+     "tier": 4,
+     "points": 9,
+     "talents": [
+      {
+       "id": "sanctity-aura",
+       "name": "Sanctity Aura",
+       "ranks": 1,
+       "text": "*Aura.* Affected creatures add +2 to one Holy damage roll on each of their turns. *(Stacks well with Seals of Righteousness and Command.)*"
+      },
+      {
+       "id": "vengeance",
+       "name": "Vengeance",
+       "ranks": 2,
+       "text": "After you score a critical hit with a weapon, your weapon and Holy damage rolls get +2 per rank until the end of your next turn."
+      }
+     ]
+    },
+    {
+     "tier": 5,
+     "points": 12,
+     "talents": [
+      {
+       "id": "repentance",
+       "name": "Repentance",
+       "ranks": 1,
+       "text": "*Holy · Bonus Action · 30 ft · Mana 4.* A Humanoid you can see must succeed on a Spirit saving throw or be Incapacitated for 1 minute. It repeats the save at the end of each of its turns, and the effect ends if it takes damage. Once you use this talent, you can't use it again until you finish a short or long rest.\n\n---"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "builds": [
+  {
+   "name": "Holy Healer",
+   "split": "31/20/0",
+   "picks": "13 Holy (Holy Shock, Illumination, Divine Favor, Divine Intellect), 6 Protection (Improved Devotion Aura, Precision, Guardian's Favor, Toughness, Blessing of Kings)"
+  },
+  {
+   "name": "Prot Tank",
+   "split": "0/31/20",
+   "picks": "13 Protection (Holy Shield, Blessing of Sanctuary, Reckoning), 6 Retribution (Improved Blessing of Might, Benediction, Improved Judgement, Deflection, Conviction, Seal of Command)"
+  },
+  {
+   "name": "Ret Crusader",
+   "split": "11/0/40",
+   "picks": "13 Retribution (Repentance, Sanctity Aura, Vengeance, Seal of Command), 6 Holy (Divine Strength, Divine Intellect, Healing Light, Consecration)"
+  }
+ ],
+ "tips": [
+  "**The Seal–Judgement rhythm:** place a Seal, attack, Judge it, reseal. Both use your bonus action, so alternate them.",
+  "**Blessings before the fight.** Might for warriors and rogues, Wisdom for casters, Salvation for anyone who doesn't want to be attacked.",
+  "**Choose your Aura for the fight.** Devotion (for the allies around you, not yourself) is the default, Concentration helps casters, and the Resistance auras are for specific bosses.",
+  "**Divine Shield is your escape button.** Save it for when you're about to die, not for when you're merely hurt.",
+  "**Flash of Light is your cheapest heal.** It costs your action, so save it for allies in real danger and keep swinging otherwise. Lay on Hands is the once-a-day emergency."
+ ]
+}

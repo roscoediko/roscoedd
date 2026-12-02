@@ -1,0 +1,196 @@
+{
+ "backgrounds": [
+  {
+   "id": "alliance-footman-horde-grunt",
+   "name": "Alliance Footman / Horde Grunt",
+   "description": "You served in your faction's army, at the Westfall garrison, on Theramore's walls, or at the Crossroads.",
+   "skills": [
+    "Athletics",
+    "Intimidation"
+   ],
+   "toolOrLanguage": "Gaming set",
+   "faction": "Either",
+   "feature": {
+    "name": "Rank and File",
+    "text": "Soldiers of your faction recognize your service. You can get food, rest and simple help at any military outpost of your faction."
+   },
+   "gear": "a uniform, a rank insignia, a set of dice, a bedroll, 30c."
+  },
+  {
+   "id": "argent-dawn-initiate",
+   "name": "Argent Dawn Initiate",
+   "description": "You joined the Argent Dawn to fight the Scourge without the Scarlet Crusade's madness. The Dawn accepts members of both factions.",
+   "skills": [
+    "Medicine",
+    "Religion"
+   ],
+   "toolOrLanguage": "Healer's kit",
+   "faction": "Either",
+   "feature": {
+    "name": "Dawn's Shelter",
+    "text": "Argent outposts (Light's Hope Chapel, Chillwind Camp) give you shelter and simple healing for free, whatever your faction."
+   },
+   "gear": "an Argent tabard, a healer's kit, a holy symbol, 20c."
+  },
+  {
+   "id": "cenarion-circle-initiate",
+   "name": "Cenarion Circle Initiate",
+   "description": "You studied under the druids of Moonglade or the Cenarion Hold.",
+   "skills": [
+    "Nature",
+    "Survival"
+   ],
+   "toolOrLanguage": "Herbalism kit",
+   "faction": "Either",
+   "feature": {
+    "name": "Friend of the Wild",
+    "text": "Druids and Cenarion outposts treat you as a friend, and you can find your way to Moonglade from any forest."
+   },
+   "gear": "a herbalism kit, a sprig of mistletoe, traveler's clothes, 15c."
+  },
+  {
+   "id": "darkspear-exile",
+   "name": "Darkspear Exile",
+   "description": "You fled the Echo Isles when the sea witch Zar'jira took them, and you carry old troll ways with you.",
+   "skills": [
+    "Stealth",
+    "Survival"
+   ],
+   "toolOrLanguage": "Zandali or fishing tackle",
+   "faction": "Horde",
+   "feature": {
+    "name": "Island Ways",
+    "text": "You can always find fresh water and fish on a coast, and you know which old Zandalari ruins are safe to rest in, and which aren't."
+   },
+   "gear": "a fishing pole, a voodoo charm, a shrunken head (decorative), 15c."
+  },
+  {
+   "id": "explorers-league-delver",
+   "name": "Explorers' League Delver",
+   "description": "You dug in Uldaman or mapped the Badlands for Ironforge's archaeologists.",
+   "skills": [
+    "History",
+    "Investigation"
+   ],
+   "toolOrLanguage": "Cartographer's tools",
+   "faction": "Alliance",
+   "feature": {
+    "name": "Field Notes",
+    "text": "You can identify titan, troll and dwarven ruins and their dangers. Ironforge's Hall of Explorers gives you research access."
+   },
+   "gear": "cartographer's tools, a pick, a lantern, a bundle of maps, 25c."
+  },
+  {
+   "id": "gnomeregan-refugee",
+   "name": "Gnomeregan Refugee",
+   "description": "You escaped when your city flooded with radiation, and you've been living off Ironforge's charity ever since.",
+   "skills": [
+    "Investigation",
+    "Sleight of Hand"
+   ],
+   "toolOrLanguage": "Tinker's tools",
+   "faction": "Alliance",
+   "feature": {
+    "name": "Tinker's Network",
+    "text": "Gnomes in any Alliance city will help you find parts, tools and gossip, and they'll lend you a workbench."
+   },
+   "gear": "tinker's tools, a dented wrench, a lucky gear, traveler's clothes, 10c."
+  },
+  {
+   "id": "kirin-tor-apprentice",
+   "name": "Kirin Tor Apprentice",
+   "description": "You studied magic in Dalaran before the Scourge came and Arthas's armies sacked the city.",
+   "skills": [
+    "Arcana",
+    "History"
+   ],
+   "toolOrLanguage": "Thalassian or calligrapher's supplies",
+   "faction": "Alliance",
+   "feature": {
+    "name": "Dalaran Credentials",
+    "text": "Mages of the Kirin Tor will answer your questions, and you can get into arcane libraries in human cities."
+   },
+   "gear": "a spellbook of notes, ink and quill, a fine robe, 30c."
+  },
+  {
+   "id": "plainsrunner-of-mulgore",
+   "name": "Plainsrunner of Mulgore",
+   "description": "You hunted kodo and plainstrider with the tauren tribes.",
+   "skills": [
+    "Animal Handling",
+    "Survival"
+   ],
+   "toolOrLanguage": "Leatherworker's tools",
+   "faction": "Horde",
+   "feature": {
+    "name": "Tribal Kinship",
+    "text": "Tauren and Horde nomads offer you food and a place by the fire, and you can always find a hunt on the plains."
+   },
+   "gear": "leatherworker's tools, a hunting knife, a waterskin, 15c."
+  },
+  {
+   "id": "royal-apothecary-society-assistant",
+   "name": "Royal Apothecary Society Assistant",
+   "description": "You mixed reagents in the Undercity's labs, where they brew new plagues.",
+   "skills": [
+    "Medicine",
+    "Nature"
+   ],
+   "toolOrLanguage": "Alchemist's supplies",
+   "faction": "Horde",
+   "feature": {
+    "name": "Lab Access",
+    "text": "You can use any Forsaken apothecary's laboratory, and you know the Society's chemical shorthand."
+   },
+   "gear": "alchemist's supplies, a stained apron, 3 empty vials, 20c."
+  },
+  {
+   "id": "scarlet-crusade-deserter",
+   "name": "Scarlet Crusade Deserter",
+   "description": "You marched with the Scarlet Crusade until you saw what they really do.",
+   "skills": [
+    "Religion",
+    "Deception"
+   ],
+   "toolOrLanguage": "Disguise kit",
+   "faction": "Either",
+   "feature": {
+    "name": "Crimson Memory",
+    "text": "You know the Crusade's signs, passwords (out of date but useful) and the layout of their strongholds. Scarlet Crusaders who catch you will kill you."
+   },
+   "gear": "a disguise kit, a torn Scarlet tabard, a holy symbol, 15c."
+  },
+  {
+   "id": "steamwheedle-cartel-hireling",
+   "name": "Steamwheedle Cartel Hireling",
+   "description": "You worked for the goblins of Booty Bay, Gadgetzan or Ratchet. Money talks, and you can speak it.",
+   "skills": [
+    "Persuasion",
+    "Deception"
+   ],
+   "toolOrLanguage": "Goblin",
+   "faction": "Neutral",
+   "feature": {
+    "name": "Neutral Ground",
+    "text": "In goblin towns (Booty Bay, Gadgetzan, Ratchet, Everlook) you can get a room, a job or a quiet word with the right goblin, no matter your faction. You speak **Goblin**, the trade tongue."
+   },
+   "gear": "a ledger, a set of fine clothes, a fake moustache, 50c."
+  },
+  {
+   "id": "stonemason-of-stormwind",
+   "name": "Stonemason of Stormwind",
+   "description": "You rebuilt Stormwind with your own hands, and you know the nobles never paid for it. Some of your old friends now wear red bandanas (the Defias Brotherhood).",
+   "skills": [
+    "Athletics",
+    "Persuasion"
+   ],
+   "toolOrLanguage": "Mason's tools",
+   "faction": "Alliance",
+   "feature": {
+    "name": "Unpaid Debts",
+    "text": "Laborers and some Defias in the Elwynn and Westfall region recognize you. They might tell you what you need to know, or tell someone else about you."
+   },
+   "gear": "mason's tools, a chisel, a worn work apron, 20c."
+  }
+ ]
+}

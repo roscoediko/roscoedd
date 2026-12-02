@@ -1,0 +1,1221 @@
+{
+ "id": "shaman",
+ "name": "Shaman",
+ "intro": "> *An orc farseer calls lightning down on the Burning Blade. A tauren plants a totem in the Barrens dust and lets the waters of life wash over her wounded friends. A troll with two crackling axes moves faster than the eye can follow. All three are shamans. They talk to the elements and ask for their help, and on a good day the elements say yes.*\n\nShamans are spiritual guides for the Horde and a true hybrid class. They can heal, cast lightning, or fight in melee with enchanted weapons. Their trademark is the **totem**: one each of Earth, Fire, Water and Air, planted in the ground to help the whole party. They use **Shocks** to interrupt and burn enemies, and **weapon imbues** to fight hand to hand. Talents take a shaman toward lightning and fire (Elemental), melee (Enhancement), or healing (Restoration).\n\n*Classic Restrictions:* Horde only (Orc, Tauren, Troll).",
+ "traits": {
+  "Primary Ability": "Spirit (Strength or Agility for melee)",
+  "Hit Point Die": "d8 per shaman level",
+  "Saving Throw Proficiencies": "Stamina, Spirit",
+  "Skill Proficiencies": "Choose 2: Animal Handling, Insight, Medicine, Nature, Perception, Religion, Survival",
+  "Weapon Proficiencies": "Simple weapons, one-handed axes and maces (battleaxe, handaxe, flail, mace, morningstar, warhammer), fist weapons",
+  "Armor Training": "Light and medium armor; shields",
+  "Starting Equipment": "Choose A or B. **(A)** Leather armor, a mace, a shield, a totem pouch (Earth Totem), an explorer's pack, 4 rations of water, and 20 copper. **(B)** 1 gold"
+ },
+ "primaryAbility": "spi",
+ "hitDie": 8,
+ "hitPointsText": "At 1st level you have 8 + your Stamina modifier. Each level after that, add 1d8 (or 5) + your Stamina modifier.",
+ "saves": [
+  "sta",
+  "spi"
+ ],
+ "skillChoices": {
+  "count": 2,
+  "from": [
+   "Animal Handling",
+   "Insight",
+   "Medicine",
+   "Nature",
+   "Perception",
+   "Religion",
+   "Survival"
+  ]
+ },
+ "levels": [
+  {
+   "level": 1,
+   "proficiencyBonus": 2,
+   "features": [
+    "Mana",
+    "Spellcasting",
+    "Spiritual Flow",
+    "Totems",
+    "Weapon Imbues"
+   ],
+   "columns": {
+    "Base Mana": "10",
+    "Talent Points": "—"
+   }
+  },
+  {
+   "level": 2,
+   "proficiencyBonus": 2,
+   "features": [
+    "Talents",
+    "Shocks"
+   ],
+   "columns": {
+    "Base Mana": "12",
+    "Talent Points": "1"
+   }
+  },
+  {
+   "level": 3,
+   "proficiencyBonus": 2,
+   "features": [],
+   "columns": {
+    "Base Mana": "14",
+    "Talent Points": "2"
+   }
+  },
+  {
+   "level": 4,
+   "proficiencyBonus": 2,
+   "features": [
+    "Ability Score Improvement"
+   ],
+   "columns": {
+    "Base Mana": "16",
+    "Talent Points": "3"
+   }
+  },
+  {
+   "level": 5,
+   "proficiencyBonus": 3,
+   "features": [
+    "Totem Call (2)",
+    "Rank II Spells"
+   ],
+   "columns": {
+    "Base Mana": "18",
+    "Talent Points": "4"
+   }
+  },
+  {
+   "level": 6,
+   "proficiencyBonus": 3,
+   "features": [
+    "Extra Attack"
+   ],
+   "columns": {
+    "Base Mana": "20",
+    "Talent Points": "5"
+   }
+  },
+  {
+   "level": 7,
+   "proficiencyBonus": 3,
+   "features": [
+    "Ghost Wolf"
+   ],
+   "columns": {
+    "Base Mana": "22",
+    "Talent Points": "6"
+   }
+  },
+  {
+   "level": 8,
+   "proficiencyBonus": 3,
+   "features": [
+    "Ability Score Improvement"
+   ],
+   "columns": {
+    "Base Mana": "24",
+    "Talent Points": "7"
+   }
+  },
+  {
+   "level": 9,
+   "proficiencyBonus": 4,
+   "features": [],
+   "columns": {
+    "Base Mana": "26",
+    "Talent Points": "8"
+   }
+  },
+  {
+   "level": 10,
+   "proficiencyBonus": 4,
+   "features": [
+    "Reincarnation"
+   ],
+   "columns": {
+    "Base Mana": "28",
+    "Talent Points": "9"
+   }
+  },
+  {
+   "level": 11,
+   "proficiencyBonus": 4,
+   "features": [
+    "Efficient Casting",
+    "Rank III Spells"
+   ],
+   "columns": {
+    "Base Mana": "30",
+    "Talent Points": "10"
+   }
+  },
+  {
+   "level": 12,
+   "proficiencyBonus": 4,
+   "features": [
+    "Ability Score Improvement"
+   ],
+   "columns": {
+    "Base Mana": "32",
+    "Talent Points": "11"
+   }
+  },
+  {
+   "level": 13,
+   "proficiencyBonus": 5,
+   "features": [
+    "Totem Call (3)"
+   ],
+   "columns": {
+    "Base Mana": "34",
+    "Talent Points": "12"
+   }
+  },
+  {
+   "level": 14,
+   "proficiencyBonus": 5,
+   "features": [],
+   "columns": {
+    "Base Mana": "36",
+    "Talent Points": "13"
+   }
+  },
+  {
+   "level": 15,
+   "proficiencyBonus": 5,
+   "features": [],
+   "columns": {
+    "Base Mana": "38",
+    "Talent Points": "14"
+   }
+  },
+  {
+   "level": 16,
+   "proficiencyBonus": 5,
+   "features": [
+    "Ability Score Improvement"
+   ],
+   "columns": {
+    "Base Mana": "40",
+    "Talent Points": "15"
+   }
+  },
+  {
+   "level": 17,
+   "proficiencyBonus": 6,
+   "features": [
+    "Totem Call (4)"
+   ],
+   "columns": {
+    "Base Mana": "42",
+    "Talent Points": "16"
+   }
+  },
+  {
+   "level": 18,
+   "proficiencyBonus": 6,
+   "features": [
+    "Signature Spells"
+   ],
+   "columns": {
+    "Base Mana": "44",
+    "Talent Points": "17"
+   }
+  },
+  {
+   "level": 19,
+   "proficiencyBonus": 6,
+   "features": [
+    "Ability Score Improvement"
+   ],
+   "columns": {
+    "Base Mana": "46",
+    "Talent Points": "18"
+   }
+  },
+  {
+   "level": 20,
+   "proficiencyBonus": 6,
+   "features": [
+    "Farseer"
+   ],
+   "columns": {
+    "Base Mana": "48",
+    "Talent Points": "19"
+   }
+  }
+ ],
+ "features": [
+  {
+   "id": "spiritual-flow",
+   "name": "Spiritual Flow",
+   "levels": [
+    1
+   ],
+   "text": "Your Spirit keeps refilling you even while you work. Your Spirit Regeneration also works on turns after you spent Mana, at half the normal amount (minimum 1)."
+  },
+  {
+   "id": "mana-and-spellcasting",
+   "name": "Mana and Spellcasting",
+   "levels": [
+    1
+   ],
+   "text": "You have a pool of Mana (Chapter 2). **Spirit** is your spellcasting ability, and you know every shaman spell of your level or lower on the **Shaman Spells** table.\n\n- **Spell save DC** = 8 + your proficiency bonus + your Spirit modifier\n- **Spell attack bonus** = your proficiency bonus + your Spirit modifier"
+  },
+  {
+   "id": "totems",
+   "name": "Totems",
+   "levels": [
+    1
+   ],
+   "text": "You can plant elemental totems (see **Totems** below).\n\n- **Placing.** Placing a totem is a bonus action that costs its Mana. It appears in an unoccupied space within 5 feet of you and lasts **1 minute**.\n- **One per element.** You can have one Earth, one Fire, one Water and one Air totem active at once. A new totem of the same element replaces the old one.\n- **Range.** A totem affects you and allies within **30 feet** of it, unless it says otherwise.\n- **Totems are objects.** AC 10, hit points equal to 5 + your shaman level, immune to poison and psychic effects. Enemies can destroy them.\n- **Totem Call.** From 5th level, one bonus action places **two** totems of different elements. From 13th level it places three, and from 17th level all four.\n\n> **Totem quests.** In Classic, a shaman earned each element's totem through a quest. Your GM may run one for each element: Earth at 1st level, Fire at 4th, Water at 7th, Air at 10th."
+  },
+  {
+   "id": "weapon-imbues",
+   "name": "Weapon Imbues",
+   "levels": [
+    1
+   ],
+   "text": "You can enchant one weapon with elemental power (see **Weapon Imbues** below). An imbue is a bonus action that costs 1 Mana and lasts 10 minutes. A weapon can carry only one imbue. Your melee weapon attacks can use Spirit instead of Strength for attack and damage rolls while the weapon is imbued."
+  },
+  {
+   "id": "talents",
+   "name": "Talents",
+   "levels": [
+    2
+   ],
+   "text": "You gain your first talent point and choose from the Elemental, Enhancement and Restoration trees (below). You gain another talent point at each shaman level after this one."
+  },
+  {
+   "id": "shocks",
+   "name": "Shocks",
+   "levels": [
+    2
+   ],
+   "text": "You learn **Earth Shock** (Flame Shock at 4th level, Frost Shock at 7th). **All Shocks share one Cooldown**: after you use any Shock, you can't use another until after the end of your next turn."
+  },
+  {
+   "id": "ability-score-improvement",
+   "name": "Ability Score Improvement",
+   "levels": [
+    4,
+    8,
+    12,
+    16,
+    19
+   ],
+   "text": "Increase one ability score by 2, or two ability scores by 1 each, to a maximum of 20. With your GM's permission, you can take a general feat instead."
+  },
+  {
+   "id": "extra-attack",
+   "name": "Extra Attack",
+   "levels": [
+    6
+   ],
+   "text": "When you take the Attack action on your turn, you can attack twice instead of once."
+  },
+  {
+   "id": "ghost-wolf",
+   "name": "Ghost Wolf",
+   "levels": [
+    7
+   ],
+   "text": "You learn the **Ghost Wolf** spell (see below)."
+  },
+  {
+   "id": "reincarnation",
+   "name": "Reincarnation",
+   "levels": [
+    10
+   ],
+   "text": "When you die, you can return to life at the start of your next turn where you fell, with a quarter of your hit points and Mana and no Resurrection Sickness. This uses up an **Ankh** (a reagent costing 2 silver). Once you use this feature, you can't use it again until you finish a long rest."
+  },
+  {
+   "id": "efficient-casting",
+   "name": "Efficient Casting",
+   "levels": [
+    11
+   ],
+   "text": "When you cast a spell below your highest rank (downranking), it costs 1 less Mana, to a minimum of 1."
+  },
+  {
+   "id": "signature-spells",
+   "name": "Signature Spells",
+   "levels": [
+    18
+   ],
+   "text": "Choose two shaman spells you know that cost Mana. You can cast the **Rank I** version of each without spending Mana. When you finish a long rest, you can swap either choice for another spell."
+  },
+  {
+   "id": "farseer",
+   "name": "Farseer",
+   "levels": [
+    20
+   ],
+   "text": "Your maximum Mana increases by your Spirit score. Your totems reach 60 feet and have twice as many hit points.\n\n---"
+  }
+ ],
+ "abilities": [
+  {
+   "id": "earth-shock",
+   "name": "Earth Shock",
+   "kind": "spell",
+   "meta": [
+    "Nature",
+    "Bonus Action, or Reaction when a creature within 60 ft casts a spell",
+    "60 ft",
+    "Mana 2 / 3 / 4"
+   ],
+   "text": "Make a ranged spell attack. On a hit, the target takes **1d8** Nature damage. If you used your reaction, the spell is also **interrupted**. *Rank II: 2d8. Rank III: 3d8.*",
+   "action": "Bonus Action",
+   "school": "Nature",
+   "range": "60 ft",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     2,
+     3,
+     4
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "ranks": [
+    "1d8",
+    "2d8",
+    "3d8"
+   ],
+   "level": 2
+  },
+  {
+   "id": "flame-shock",
+   "name": "Flame Shock",
+   "kind": "spell",
+   "meta": [
+    "Fire",
+    "Bonus Action",
+    "60 ft",
+    "Mana 2 / 3 / 4"
+   ],
+   "text": "Make a ranged spell attack. On a hit, the target takes **1d6** Fire damage and burns for **1d6** at the start of each of its next 3 turns. *Rank II: 2d6 + 2d6. Rank III: 3d6 + 3d6.*",
+   "action": "Bonus Action",
+   "school": "Fire",
+   "range": "60 ft",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     2,
+     3,
+     4
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "ranks": [
+    "1d6",
+    "2d6 + 2d6",
+    "3d6 + 3d6"
+   ],
+   "level": 4
+  },
+  {
+   "id": "frost-shock",
+   "name": "Frost Shock",
+   "kind": "spell",
+   "meta": [
+    "Frost",
+    "Bonus Action",
+    "60 ft",
+    "Mana 2 / 3 / 4"
+   ],
+   "text": "Make a ranged spell attack. On a hit, the target takes **1d8** Frost damage, and its speed is halved until the end of its next turn. *Rank II: 2d8. Rank III: 3d8.*",
+   "action": "Bonus Action",
+   "school": "Frost",
+   "range": "60 ft",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     2,
+     3,
+     4
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "ranks": [
+    "1d8",
+    "2d8",
+    "3d8"
+   ],
+   "level": 7
+  },
+  {
+   "id": "chain-lightning",
+   "name": "Chain Lightning",
+   "kind": "spell",
+   "meta": [
+    "Nature",
+    "Action",
+    "120 ft",
+    "Mana 8 / 10 (Rank II and III only)",
+    "Cooldown"
+   ],
+   "text": "Make a ranged spell attack against up to three creatures, each within 30 feet of the one before. Each one hit takes **3d8** Nature damage. *Rank III: 4d8.*",
+   "action": "Action",
+   "school": "Nature",
+   "range": "120 ft",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     null,
+     8,
+     10
+    ],
+    "perRound": false
+   },
+   "cooldown": true,
+   "perRest": null,
+   "ranks": [
+    null,
+    "3d8",
+    "4d8"
+   ],
+   "level": 11
+  },
+  {
+   "id": "lightning-bolt",
+   "name": "Lightning Bolt",
+   "kind": "spell",
+   "meta": [
+    "Nature",
+    "Action",
+    "120 ft",
+    "Mana 3 / 5 / 7"
+   ],
+   "text": "Make a ranged spell attack. On a hit, the target takes **2d8** Nature damage. *Rank II: 4d8. Rank III: 6d8.*",
+   "action": "Action",
+   "school": "Nature",
+   "range": "120 ft",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     3,
+     5,
+     7
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "ranks": [
+    "2d8",
+    "4d8",
+    "6d8"
+   ],
+   "level": 1
+  },
+  {
+   "id": "lightning-shield",
+   "name": "Lightning Shield",
+   "kind": "spell",
+   "meta": [
+    "Nature",
+    "Bonus Action",
+    "Self",
+    "Mana 1 / 2 / 3"
+   ],
+   "text": "Three balls of lightning circle you for 10 minutes. When a creature hits you with a melee attack, one ball strikes it for **1d6** Nature damage and is used up. *Rank II: 2d6. Rank III: 3d6.*",
+   "action": "Bonus Action",
+   "school": "Nature",
+   "range": "Self",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     1,
+     2,
+     3
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "ranks": [
+    "1d6",
+    "2d6",
+    "3d6"
+   ],
+   "level": 3
+  },
+  {
+   "id": "ancestral-spirit",
+   "name": "Ancestral Spirit",
+   "kind": "spell",
+   "meta": [
+    "Nature",
+    "1 minute",
+    "Touch",
+    "Mana 8"
+   ],
+   "text": "As the priest's Resurrection: a creature that died within the last hour returns to life with a quarter of its hit points and Mana. You can't cast this spell while in combat.",
+   "action": null,
+   "school": "Nature",
+   "range": "Touch",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     8
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "level": 4
+  },
+  {
+   "id": "chain-heal",
+   "name": "Chain Heal",
+   "kind": "spell",
+   "meta": [
+    "Nature",
+    "Action",
+    "60 ft",
+    "Mana 10 / 12 (Rank II and III only)"
+   ],
+   "text": "A creature you can see regains **4d8** + your Spirit modifier hit points. The healing then jumps to up to two more allies, each within 30 feet of the one before. Each regains half as much. *Rank III: 5d8.*",
+   "action": "Action",
+   "school": "Nature",
+   "range": "60 ft",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     null,
+     10,
+     12
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "ranks": [
+    null,
+    "4d8",
+    "5d8"
+   ],
+   "level": 10
+  },
+  {
+   "id": "cure-poison-cure-disease",
+   "name": "Cure Poison / Cure Disease",
+   "kind": "spell",
+   "meta": [
+    "Nature",
+    "Action",
+    "Touch",
+    "Mana 2"
+   ],
+   "text": "End one poison (or one disease) on the target.",
+   "action": "Action",
+   "school": "Nature",
+   "range": "Touch",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     2
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "level": 6
+  },
+  {
+   "id": "healing-wave",
+   "name": "Healing Wave",
+   "kind": "spell",
+   "meta": [
+    "Nature",
+    "Action",
+    "60 ft",
+    "Mana 3 / 5 / 7"
+   ],
+   "text": "A creature you can see regains **3d8** + your Spirit modifier hit points. *Rank II: 4d8. Rank III: 6d8.*",
+   "action": "Action",
+   "school": "Nature",
+   "range": "60 ft",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     3,
+     5,
+     7
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "ranks": [
+    "3d8",
+    "4d8",
+    "6d8"
+   ],
+   "level": 1
+  },
+  {
+   "id": "lesser-healing-wave",
+   "name": "Lesser Healing Wave",
+   "kind": "spell",
+   "meta": [
+    "Nature",
+    "Bonus Action",
+    "60 ft",
+    "Mana 4 / 6 / 8"
+   ],
+   "text": "A creature you can see regains **2d8** + your Spirit modifier hit points. *Rank II: 3d8. Rank III: 4d8.*",
+   "action": "Bonus Action",
+   "school": "Nature",
+   "range": "60 ft",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     4,
+     6,
+     8
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "ranks": [
+    "2d8",
+    "3d8",
+    "4d8"
+   ],
+   "level": 7
+  },
+  {
+   "id": "astral-recall",
+   "name": "Astral Recall",
+   "kind": "spell",
+   "meta": [
+    "Nature",
+    "1 minute",
+    "Self",
+    "Mana 4"
+   ],
+   "text": "You teleport to the inn you last rested at as your home. Once you cast this spell, you can't do so again until you finish a long rest.",
+   "action": null,
+   "school": "Nature",
+   "range": "Self",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     4
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": "long",
+   "level": 10
+  },
+  {
+   "id": "far-sight",
+   "name": "Far Sight",
+   "kind": "spell",
+   "meta": [
+    "Nature",
+    "Action",
+    "Self",
+    "Mana 2",
+    "Concentration, up to 1 minute"
+   ],
+   "text": "You see a point up to 1 mile away as if you were standing there.",
+   "action": "Action",
+   "school": "Nature",
+   "range": "Self",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     2
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "level": 9
+  },
+  {
+   "id": "ghost-wolf",
+   "name": "Ghost Wolf",
+   "kind": "spell",
+   "meta": [
+    "Nature",
+    "Bonus Action",
+    "Self",
+    "Mana 2"
+   ],
+   "text": "You become a spectral wolf. Your speed increases by 20 feet, but you can't attack or cast spells. You return to normal form when you choose (no action), when you are Incapacitated, or when you drop to 0 hit points.",
+   "action": "Bonus Action",
+   "school": "Nature",
+   "range": "Self",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     2
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "level": 7
+  },
+  {
+   "id": "purge",
+   "name": "Purge",
+   "kind": "spell",
+   "meta": [
+    "Nature",
+    "Action",
+    "60 ft",
+    "Mana 2 / 3 / 4"
+   ],
+   "text": "End one beneficial magical effect on a creature you can see. An unwilling creature can make a Spirit save to keep it. *Rank II and III: Up to two effects.*",
+   "action": "Action",
+   "school": "Nature",
+   "range": "60 ft",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     2,
+     3,
+     4
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "level": 4
+  },
+  {
+   "id": "water-breathing-water-walking",
+   "name": "Water Breathing / Water Walking",
+   "kind": "spell",
+   "meta": [
+    "Nature",
+    "Action",
+    "Touch",
+    "Mana 1"
+   ],
+   "text": "For 10 minutes, the target can breathe underwater, or walk on liquid surfaces.",
+   "action": "Action",
+   "school": "Nature",
+   "range": "Touch",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     1
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "level": 8
+  }
+ ],
+ "talentTrees": [
+  {
+   "id": "elemental",
+   "name": "Elemental",
+   "blurb": "The caster: Clearcasting, lightning crits and Elemental Mastery.",
+   "tiers": [
+    {
+     "tier": 1,
+     "points": 0,
+     "talents": [
+      {
+       "id": "convection",
+       "name": "Convection",
+       "ranks": 1,
+       "text": "Your Shocks, Lightning Bolt and Chain Lightning cost 1 less Mana (minimum 1)."
+      },
+      {
+       "id": "concussion",
+       "name": "Concussion",
+       "ranks": 2,
+       "text": "Your Shocks, Lightning Bolt and Chain Lightning deal +1 damage per rank on one roll."
+      },
+      {
+       "id": "earth-s-grasp",
+       "name": "Earth's Grasp",
+       "ranks": 1,
+       "text": "Your Earthbind and Stoneclaw Totems have twice as many hit points, and Earthbind's radius becomes 30 feet."
+      },
+      {
+       "id": "elemental-warding",
+       "name": "Elemental Warding",
+       "ranks": 1,
+       "text": "You have minor resistance to Fire, Frost and Nature damage."
+      }
+     ]
+    },
+    {
+     "tier": 2,
+     "points": 3,
+     "talents": [
+      {
+       "id": "call-of-flame",
+       "name": "Call of Flame",
+       "ranks": 2,
+       "text": "Your Fire totems deal +1 damage per rank on one roll."
+      },
+      {
+       "id": "elemental-focus",
+       "name": "Elemental Focus",
+       "ranks": 1,
+       "text": "After you score a critical hit with a damaging spell, you are **Clearcasting**: your next spell costs no Mana."
+      },
+      {
+       "id": "reverberation",
+       "name": "Reverberation",
+       "ranks": 1,
+       "text": "The shared Shock Cooldown applies only to using the **same** Shock again."
+      }
+     ]
+    },
+    {
+     "tier": 3,
+     "points": 6,
+     "talents": [
+      {
+       "id": "call-of-thunder",
+       "name": "Call of Thunder",
+       "ranks": 1,
+       "text": "Lightning Bolt and Chain Lightning score a critical hit on 19–20."
+      },
+      {
+       "id": "improved-fire-totems",
+       "name": "Improved Fire Totems",
+       "ranks": 1,
+       "text": "Fire Nova Totem explodes as soon as you place it instead of at the start of your next turn."
+      },
+      {
+       "id": "eye-of-the-storm",
+       "name": "Eye of the Storm",
+       "ranks": 1,
+       "text": "You have advantage on Concentration saves."
+      },
+      {
+       "id": "storm-reach",
+       "name": "Storm Reach",
+       "ranks": 1,
+       "text": "The range of Lightning Bolt and Chain Lightning increases by 30 feet."
+      }
+     ]
+    },
+    {
+     "tier": 4,
+     "points": 9,
+     "talents": [
+      {
+       "id": "elemental-fury",
+       "name": "Elemental Fury",
+       "ranks": 1,
+       "text": "When you score a critical hit with a Fire, Frost or Nature spell, roll two extra damage dice."
+      },
+      {
+       "id": "lightning-mastery",
+       "name": "Lightning Mastery",
+       "ranks": 2,
+       "text": "Lightning Bolt and Chain Lightning deal +1 damage per rank on one roll."
+      }
+     ]
+    },
+    {
+     "tier": 5,
+     "points": 12,
+     "talents": [
+      {
+       "id": "elemental-mastery",
+       "name": "Elemental Mastery",
+       "ranks": 1,
+       "text": "*Bonus Action.* Your next damaging spell this turn costs no Mana and has advantage on its attack roll (or its target has disadvantage on its save). Once you use this talent, you can't use it again until you finish a short or long rest."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "enhancement",
+   "name": "Enhancement",
+   "blurb": "The melee shaman: two-handed weapons, Flurry and Stormstrike.",
+   "tiers": [
+    {
+     "tier": 1,
+     "points": 0,
+     "talents": [
+      {
+       "id": "ancestral-knowledge",
+       "name": "Ancestral Knowledge",
+       "ranks": 2,
+       "text": "Your maximum Mana increases by 3 per rank."
+      },
+      {
+       "id": "shield-specialization",
+       "name": "Shield Specialization",
+       "ranks": 1,
+       "text": "While you wield a shield, you gain +1 to AC."
+      },
+      {
+       "id": "guardian-totems",
+       "name": "Guardian Totems",
+       "ranks": 1,
+       "text": "Stoneskin Totem reduces damage by 1 more, and Windwall Totem's die grows by one size."
+      },
+      {
+       "id": "thundering-strikes",
+       "name": "Thundering Strikes",
+       "ranks": 1,
+       "text": "+1 to your critical range with melee weapon attacks."
+      }
+     ]
+    },
+    {
+     "tier": 2,
+     "points": 3,
+     "talents": [
+      {
+       "id": "improved-ghost-wolf",
+       "name": "Improved Ghost Wolf",
+       "ranks": 1,
+       "text": "You can enter Ghost Wolf as part of your movement, without using a bonus action."
+      },
+      {
+       "id": "improved-lightning-shield",
+       "name": "Improved Lightning Shield",
+       "ranks": 1,
+       "text": "Lightning Shield deals one extra die and has 4 balls."
+      },
+      {
+       "id": "enhancing-totems",
+       "name": "Enhancing Totems",
+       "ranks": 1,
+       "text": "Strength of Earth Totem's die grows by one size, and Grace of Air gives +1 to Agility saving throws."
+      },
+      {
+       "id": "two-handed-axes-and-maces",
+       "name": "Two-Handed Axes and Maces",
+       "ranks": 1,
+       "text": "You are proficient with greataxes and mauls."
+      }
+     ]
+    },
+    {
+     "tier": 3,
+     "points": 6,
+     "talents": [
+      {
+       "id": "anticipation",
+       "name": "Anticipation",
+       "ranks": 1,
+       "text": "+1 to AC against melee attacks."
+      },
+      {
+       "id": "flurry",
+       "name": "Flurry",
+       "ranks": 1,
+       "text": "After you score a critical hit with a melee weapon, the next time you take the Attack action before the end of your next turn, you can make one additional attack."
+      },
+      {
+       "id": "toughness",
+       "name": "Toughness",
+       "ranks": 2,
+       "text": "Your hit point maximum increases by 1 per shaman level per rank."
+      }
+     ]
+    },
+    {
+     "tier": 4,
+     "points": 9,
+     "talents": [
+      {
+       "id": "improved-weapon-totems",
+       "name": "Improved Weapon Totems",
+       "ranks": 1,
+       "text": "Windfury Totem triggers on a 5–6. Strength of Earth Totem's bonus applies once per turn to each weapon hit instead of once per turn total."
+      },
+      {
+       "id": "elemental-weapons",
+       "name": "Elemental Weapons",
+       "ranks": 2,
+       "text": "Your weapon imbue dice grow by one size per rank."
+      },
+      {
+       "id": "weapon-mastery",
+       "name": "Weapon Mastery",
+       "ranks": 2,
+       "text": "+1 damage per rank with melee weapons."
+      }
+     ]
+    },
+    {
+     "tier": 5,
+     "points": 12,
+     "talents": [
+      {
+       "id": "stormstrike",
+       "name": "Stormstrike",
+       "ranks": 1,
+       "text": "*Strike (replaces one melee attack) · Mana 3 / 4 / 5 · Cooldown.* Make a melee weapon attack with advantage. On a hit, it deals one extra weapon damage die, and the next two Nature damage rolls against the target within 1 minute deal +**1d6**."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "restoration",
+   "name": "Restoration",
+   "blurb": "The healer: Chain Heal support, Nature's Swiftness and Mana Tide Totem.",
+   "tiers": [
+    {
+     "tier": 1,
+     "points": 0,
+     "talents": [
+      {
+       "id": "improved-healing-wave",
+       "name": "Improved Healing Wave",
+       "ranks": 2,
+       "text": "Healing Wave restores +1 hit point per rank."
+      },
+      {
+       "id": "tidal-focus",
+       "name": "Tidal Focus",
+       "ranks": 1,
+       "text": "Your healing spells cost 1 less Mana (minimum 1)."
+      },
+      {
+       "id": "improved-reincarnation",
+       "name": "Improved Reincarnation",
+       "ranks": 1,
+       "text": "Reincarnation doesn't need an Ankh, and you return with half your hit points."
+      }
+     ]
+    },
+    {
+     "tier": 2,
+     "points": 3,
+     "talents": [
+      {
+       "id": "ancestral-healing",
+       "name": "Ancestral Healing",
+       "ranks": 1,
+       "text": "When you restore hit points to an ally with a spell that takes an action, it gains +1 to AC until the start of your next turn."
+      },
+      {
+       "id": "totemic-focus",
+       "name": "Totemic Focus",
+       "ranks": 1,
+       "text": "Your totems cost 1 less Mana (minimum 1)."
+      },
+      {
+       "id": "nature-s-guidance",
+       "name": "Nature's Guidance",
+       "ranks": 1,
+       "text": "+1 to your spell and weapon attack rolls."
+      }
+     ]
+    },
+    {
+     "tier": 3,
+     "points": 6,
+     "talents": [
+      {
+       "id": "healing-focus",
+       "name": "Healing Focus",
+       "ranks": 1,
+       "text": "You have advantage on Concentration saves while casting healing spells."
+      },
+      {
+       "id": "totemic-mastery",
+       "name": "Totemic Mastery",
+       "ranks": 1,
+       "text": "Your totems reach 60 feet."
+      },
+      {
+       "id": "restorative-totems",
+       "name": "Restorative Totems",
+       "ranks": 2,
+       "text": "Healing Stream and Mana Spring Totems restore +1 per rank."
+      }
+     ]
+    },
+    {
+     "tier": 4,
+     "points": 9,
+     "talents": [
+      {
+       "id": "tidal-mastery",
+       "name": "Tidal Mastery",
+       "ranks": 1,
+       "text": "Lightning Bolt and Chain Lightning score a critical hit on 19–20."
+      },
+      {
+       "id": "nature-s-swiftness",
+       "name": "Nature's Swiftness",
+       "ranks": 1,
+       "text": "*Bonus Action.* The next shaman spell you cast this turn that takes an action (or is a Slow Cast) instead takes effect immediately without using your action. Once you use this talent, you can't use it again until you finish a short or long rest."
+      },
+      {
+       "id": "purification",
+       "name": "Purification",
+       "ranks": 2,
+       "text": "Your healing spells restore +2 hit points per rank on one roll."
+      }
+     ]
+    },
+    {
+     "tier": 5,
+     "points": 12,
+     "talents": [
+      {
+       "id": "mana-tide-totem",
+       "name": "Mana Tide Totem",
+       "ranks": 1,
+       "text": "*Water totem · Bonus Action · Mana 2.* For 3 rounds, at the start of each of your turns, you and each ally within 30 feet of the totem regain **2d6** Mana (**3d6** at 11th level). Once you use this talent, you can't use it again until you finish a short or long rest.\n\n---"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "builds": [
+  {
+   "name": "Elemental",
+   "split": "30/0/21",
+   "picks": "13 Elemental (Elemental Mastery, Elemental Fury, Call of Thunder), 6 Restoration (Improved Healing Wave, Tidal Focus, Totemic Focus, Nature's Guidance, Ancestral Healing)"
+  },
+  {
+   "name": "Enhancement",
+   "split": "0/30/21",
+   "picks": "13 Enhancement (Stormstrike, Flurry, Elemental Weapons, Two-Handed Axes and Maces), 6 Restoration (Improved Healing Wave, Improved Reincarnation, Tidal Focus, Nature's Guidance, Totemic Focus)"
+  },
+  {
+   "name": "Resto Healer",
+   "split": "0/5/46",
+   "picks": "13 Restoration (Mana Tide Totem, Nature's Swiftness, Purification), 6 Enhancement (Ancestral Knowledge, Thundering Strikes, Shield Specialization, Improved Ghost Wolf, Enhancing Totems)"
+  }
+ ],
+ "tips": [
+  "**Totems before the fight.** At 5th level and up, one bonus action plants two of them. Choose for the fight: Strength of Earth and Windfury for a melee group, Mana Spring for casters, Tremor against fear-casters, Grounding against a caster boss.",
+  "**Earth Shock is your interrupt.** Keep the shared Shock Cooldown free when an enemy caster is around.",
+  "**Protect your totems.** Enemies can destroy them, especially in a big fight. Don't put them in the front line.",
+  "**You're a hybrid.** A shaman can heal, cast and fight. Even a lightning-focused shaman keeps Healing Wave on hand for emergencies."
+ ]
+}

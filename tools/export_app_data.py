@@ -1,0 +1,381 @@
+"""Export the rules in chapters/ to JSON for the companion app (app/data/).
+
+The chapters stay the single source of truth: run this after any rules change.
+
+    python3 tools/export_app_data.py          # write app/data/*.json
+    python3 tools/export_app_data.py --check  # parse and validate only
+
+What is parsed:
+  races.json        races (faction, ability scores, size, speed, languages, traits), Classic restrictions
+  backgrounds.json  backgrounds (skills, tool or language, feature, gear)
+  rules.json        abilities and their skills, standard array, point-buy costs
+  classes/<id>.json core traits, level table, features, abilities (spells and techniques with
+                    costs by rank, level learned, action type, Cooldown, per-rest limits, text),
+                    talent trees, example builds, tips
+"""
+import json
+import pathlib
+import re
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+CH = ROOT / "chapters"
+OUT = ROOT / "app" / "data"
+CLASSES = ["warrior", "rogue", "mage", "priest", "hunter", "warlock", "paladin", "shaman", "druid"]
+ABILITIES = ["Strength", "Agility", "Stamina", "Intellect", "Spirit", "Presence"]
+ABBR = {"Strength": "str", "Agility": "agi", "Stamina": "sta", "Intellect": "int", "Spirit": "spi", "Presence": "pre"}
+ORD = r"(\d+)(?:st|nd|rd|th)"
+PROBLEMS = []
+
+
+def slug(s):
+    return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
+
+
+def clean(md):
+    """Keep Markdown emphasis (the app renders it) but trim whitespace."""
+    return md.strip()
+
+
+def sections(text, level):
+    """Split Markdown into (heading, body) at the given heading level."""
+    pat = re.compile(rf"^{'#' * level} (.+)$", re.M)
+    marks = list(pat.finditer(text))
+    out = []
+    for i, m in enumerate(marks):
+        end = marks[i + 1].start() if i + 1 < len(marks) else len(text)
+        out.append((m.group(1).strip(), text[m.end():end]))
+    return out
+
+
+def table_rows(block):
+    rows = []
+    for line in block.splitlines():
+        if line.startswith("|") and not line.startswith("|---"):
+            rows.append([c.strip() for c in line.strip().strip("|").split("|")])
+    return rows
+
+
+def first_table(block):
+    lines, started = [], False
+    for line in block.splitlines():
+        if line.startswith("|"):
+            started = True
+            lines.append(line)
+        elif started:
+            break
+    return table_rows("\n".join(lines))
+
+
+def kv_table(block):
+    return {re.sub(r"\*", "", r[0]).strip(): r[1] for r in first_table(block) if len(r) >= 2 and r[0]}
+
+
+# --------------------------------------------------------------------------- rules
+def export_rules():
+    text = (CH / "02-core-rules.md").read_text()
+    sec = dict(sections(text, 2))["Ability Scores"]
+    abilities = []
+    for row in first_table(sec)[1:]:
+        name = re.sub(r"\*", "", row[0]).strip()
+        skills = [s.strip() for s in row[3].split(",") if s.strip() and s.strip() != "—"]
+        abilities.append({"id": ABBR[name], "name": name, "dnd": row[1], "measures": row[2], "skills": skills})
+    return {
+        "abilities": abilities,
+        "standardArray": [15, 14, 13, 12, 10, 8],
+        "pointBuy": {"budget": 27, "min": 8, "max": 15, "cost": {"8": 0, "9": 1, "10": 2, "11": 3, "12": 4, "13": 5, "14": 7, "15": 9}},
+        "proficiencyBonus": {str(l): 2 + (l - 1) // 4 for l in range(1, 21)},
+    }
+
+
+# --------------------------------------------------------------------------- races
+def export_races():
+    text = (CH / "03-races.md").read_text()
+    races = []
+    for faction_title, fbody in sections(text, 1):
+        if not faction_title.startswith("The "):
+            continue
+        for name, body in sections(fbody, 2):
+            info = kv_table(body)
+            meta = re.search(r"^\*(Faction: .+?)\*$", body, re.M)
+            intro = body.split("| |")[0]
+            intro = "\n".join(l for l in intro.splitlines() if l.strip() and not l.startswith("*Faction")).strip()
+            traits = [{"name": m.group(1).strip(), "text": clean(m.group(2))}
+                      for m in re.finditer(r"^\*\*(.+?)\.\*\* (.+)$", body, re.M)]
+            scores = info.get("Ability Scores", "")
+            fixed = {ABBR[a]: int(v) for a, v in re.findall(r"(Strength|Agility|Stamina|Intellect|Spirit|Presence) \+(\d)", scores)}
+            races.append({
+                "id": slug(name.split("(")[0]), "name": name, "faction": faction_title.replace("The ", ""),
+                "meta": meta.group(1) if meta else "", "intro": intro,
+                "abilityScores": {"text": scores, "default": fixed, "flexible": True},
+                "size": info.get("Size"), "speed": info.get("Speed"), "languages": info.get("Languages"),
+                "traits": traits,
+            })
+    restr = {}
+    rows = first_table(dict(sections(text, 2))["Classic Restrictions (optional)"])
+    head = rows[0]
+    cls_cols = {"War": "warrior", "Pal": "paladin", "Hun": "hunter", "Rog": "rogue", "Pri": "priest",
+                "Sha": "shaman", "Mag": "mage", "Wlk": "warlock", "Dru": "druid"}
+    for r in rows[1:]:
+        restr[slug(r[0])] = [cls_cols[h] for h, c in zip(head[2:], r[2:]) if "✔" in c]
+    for r in races:
+        if not r["traits"]:
+            PROBLEMS.append(f"race {r['name']}: no traits parsed")
+    return {"races": races, "classicRestrictions": restr}
+
+
+# --------------------------------------------------------------------------- backgrounds
+def export_backgrounds():
+    text = (CH / "05-backgrounds-professions.md").read_text()
+    part1 = text.split("# Part 2")[0]
+    rows = {r[0]: r for r in first_table(part1.split("| Background |", 1)[1].join(["| Background |", ""]) if False else "")}
+    table = [r for r in table_rows(part1) if len(r) == 4 and r[0] != "Background"]
+    out = []
+    for name, body in sections(part1, 3):
+        row = next((r for r in table if r[0] == name), None)
+        feat = re.search(r"\*\*Feature: (.+?)\.\*\* (.+)", body)
+        gear = re.search(r"\*\*Gear:\*\* (.+)", body)
+        desc = body.strip().splitlines()[0] if body.strip() else ""
+        if not row:
+            PROBLEMS.append(f"background {name}: not in the table")
+        out.append({
+            "id": slug(name), "name": name, "description": desc,
+            "skills": [s.strip() for s in row[1].split(",")] if row else [],
+            "toolOrLanguage": row[2] if row else "", "faction": row[3] if row else "",
+            "feature": {"name": feat.group(1), "text": feat.group(2)} if feat else None,
+            "gear": gear.group(1) if gear else "",
+        })
+    return {"backgrounds": out}
+
+
+# --------------------------------------------------------------------------- classes
+COST = re.compile(r"(\d+)\+? (Rage|Energy|Mana)\b")
+SPELL_MANA = re.compile(r"Mana (\d+(?: / \d+)*)(?: \((.+?)\))?")
+ACTIONS = ["Bonus Action", "Reaction", "Slow Cast", "Action", "Channeled"]
+
+
+def ranks_from_text(text):
+    """Dice by rank: first bold dice, then 'Rank II: X. Rank III: Y.'"""
+    first = re.search(r"\*\*([^*]*\d[^*]*)\*\*", text)
+    r2 = re.search(r"Rank II: ([^.*]+)", text)
+    r3 = re.search(r"Rank III: ([^.*]+)", text)
+    if not (first or r2 or r3):
+        return None
+    return [first.group(1) if first else None, r2.group(1).strip() if r2 else None, r3.group(1).strip() if r3 else None]
+
+
+def per_rest(text, meta=""):
+    if "Desperate Measure" in meta:
+        return "long"
+    if re.search(r"can't (?:use|cast|do) (?:it|this|so) again until you finish a short or long rest", text):
+        return "short"
+    if re.search(r"can't (?:use|cast|do) (?:it|this|so) again until you finish a long rest", text):
+        return "long"
+    if "Desperate Measure" in text:
+        return "long"
+    return None
+
+
+def parse_abilities(text, resource):
+    out = []
+    lines = text.splitlines()
+    for i, line in enumerate(lines):
+        tech = re.match(r"^\*\*(.+?)\*\* \*\((.+?)\)\.?\*\.? ?(.*)$", line)
+        spell = re.match(r"^\*\*(.+?)\*\* · \*(.+?)\*\s*$", line)
+        if not (tech or spell):
+            continue
+        name = (tech or spell).group(1)
+        meta = [p.strip() for p in (tech or spell).group(2).split("·")]
+        body = [tech.group(3)] if tech and tech.group(3) else []
+        j = i + 1
+        while j < len(lines) and lines[j].strip() and not lines[j].startswith(("**", "#", "|")):
+            body.append(lines[j])
+            j += 1
+        if spell and not body and j < len(lines):
+            pass
+        desc = clean("\n".join(body))
+        entry = {"id": slug(name), "name": name, "kind": "spell" if spell else "technique", "meta": meta, "text": desc}
+        joined = " · ".join(meta)
+        entry["action"] = next((a for a in ACTIONS if a in joined), None)
+        if spell:
+            entry["school"] = meta[0]
+            entry["range"] = meta[2] if len(meta) > 2 else None
+            m = SPELL_MANA.search(joined)
+            if m:
+                amounts = [int(x) for x in re.findall(r"\d+", m.group(1))]
+                note = m.group(2) or ""
+                if "Rank II and III only" in note:
+                    amounts = [None] + amounts
+                elif "Rank III only" in note or "Rank III" == note:
+                    amounts = [None, None] + amounts
+                entry["cost"] = {"resource": "mana", "byRank": amounts, "perRound": "per round" in joined}
+            elif "Mana 0" in joined:
+                entry["cost"] = {"resource": "mana", "byRank": [0]}
+        else:
+            entry["type"] = meta[0]
+            m = COST.search(joined)
+            if m:
+                entry["cost"] = {"resource": m.group(2).lower(), "byRank": [int(m.group(1))], "more": "+" in joined.split(m.group(2))[0][-3:]}
+        entry["cooldown"] = "Cooldown" in meta
+        entry["perRest"] = per_rest(desc, joined)
+        if "Desperate Measure" in joined:
+            entry["sharedLimit"] = "desperate-measures"
+        r = ranks_from_text(desc)
+        if r:
+            first_rank = next((k for k, v in enumerate(entry.get("cost", {}).get("byRank", [0])) if v is not None), 0)
+            if first_rank:                                        # spells learned at Rank II or III
+                r = [None] * first_rank + [r[0]] + r[first_rank + 1:] if first_rank == 1 else [None, None, r[0]]
+            entry["ranks"] = r
+        out.append(entry)
+    return out
+
+
+def learned(text):
+    """Map ability name -> level from 'Level | ... Learned' tables (and stance notes)."""
+    levels = {}
+    for block in re.split(r"\n(?=\| Level \|)", text):
+        if not re.match(r"\| Level \| (?:Techniques|Spells)", block):
+            continue
+        for row in first_table(block)[1:]:
+            m = re.match(ORD, row[0])
+            if not m:
+                continue
+            cell = re.sub(r"\*\((.*?)\)\*", r", \1", row[1])
+            for name in re.split(r",| and ", cell):
+                name = name.strip().strip("*").strip()
+                if name and name != "—":
+                    levels.setdefault(name, int(m.group(1)))
+    return levels
+
+
+def parse_features(text):
+    out = []
+    sec = dict(sections(text, 2)).get("Class Features", "")
+    for head, body in sections(sec, 3):
+        m = re.match(r"(.+?) Levels?: (.+)$", head)
+        if not m:
+            continue
+        lvls = [int(x) for x in re.findall(ORD, m.group(1))]
+        out.append({"id": slug(m.group(2)), "name": m.group(2), "levels": lvls, "text": clean(body)})
+    return sorted(out, key=lambda f: f["levels"][0])
+
+
+def parse_talents(text):
+    sec = dict(sections(text, 2)).get("Talent Trees", "")
+    trees = []
+    for tree, body in sections(sec, 3):
+        blurb = re.search(r"^\*(.+?)\*$", body, re.M)
+        tiers = []
+        for m in re.finditer(r"\*\*Tier (\d+) \((\d+) points?\)\*\*\n((?:(?!\*\*Tier).)*)", body, re.S):
+            tals = []
+            for t in re.finditer(r"^- \*\*(.+?) \((\d+) ranks?\)\.\*\* (.+?)(?=^- \*\*|\Z)", m.group(3), re.S | re.M):
+                tals.append({"id": slug(t.group(1)), "name": t.group(1), "ranks": int(t.group(2)), "text": clean(t.group(3))})
+            tiers.append({"tier": int(m.group(1)), "points": int(m.group(2)), "talents": tals})
+        if tiers:
+            trees.append({"id": slug(tree), "name": tree, "blurb": blurb.group(1) if blurb else "", "tiers": tiers})
+    return trees
+
+
+def parse_class(cid):
+    text = (CH / "04-classes" / f"{cid}.md").read_text()
+    name = re.match(r"# (.+)", text).group(1)
+    intro = text.split("## Core")[0].split("\n", 1)[1].strip()
+    traits = kv_table(dict(sections(text, 2))[f"Core {name} Traits"])
+    hp_text = re.search(r"\*\*Hit points\.\*\* (.+)", text)
+    level_sec = dict(sections(text, 2))[f"The {name}"]
+    rows = first_table(level_sec)
+    head = rows[0]
+    levels = []
+    for r in rows[1:]:
+        lv = int(re.match(ORD, r[0]).group(1))
+        feats = [f.strip() for f in r[2].split(",") if f.strip() and f.strip() != "—"]
+        extra = {head[k]: r[k] for k in range(3, len(head))}
+        levels.append({"level": lv, "proficiencyBonus": int(r[1]), "features": feats, "columns": extra})
+    learn = learned(text)
+    abilities = parse_abilities(text, None)
+    seen = set()
+    uniq = []
+    for a in abilities:
+        if a["id"] in seen:
+            continue
+        seen.add(a["id"])
+        lvl = learn.get(a["name"])
+        if lvl is None:
+            for part in re.split(r" / ", a["name"]):
+                for k, v in learn.items():
+                    if part.strip() == k or part.strip().startswith(k) or k.startswith(part.strip()):
+                        lvl = v
+                        break
+                if lvl:
+                    break
+        stance = re.match(ORD + " level", a["meta"][0])
+        if stance:
+            lvl = int(stance.group(1))
+        a["level"] = lvl
+        uniq.append(a)
+    # Priest racial prayers: learned at 4th level, only by the listed races.
+    rp = dict(sections(text, 2)).get("Racial Prayers")
+    if rp:
+        by_prayer = {}
+        for r in first_table(rp)[1:]:
+            for pr in r[1].split(","):
+                by_prayer.setdefault(pr.strip(), []).append(slug(r[0]))
+        for a in uniq:
+            if a["name"] in by_prayer:
+                a["level"], a["races"] = 4, by_prayer[a["name"]]
+    talents = parse_talents(text)
+    builds = []
+    bsec = dict(sections(text, 2)).get("Example Builds", "")
+    for r in first_table(bsec)[1:]:
+        builds.append({"name": re.sub(r"\*", "", r[0]), "split": r[1], "picks": r[2]})
+    tips = [clean(m.group(1)) for m in re.finditer(r"^- (\*\*.+)$", dict(sections(text, 2)).get(f"Playing a {name}: Quick Tips", ""), re.M)]
+    saves = [ABBR[s.strip()] for s in traits.get("Saving Throw Proficiencies", "").split(",") if s.strip() in ABBR]
+    skills = traits.get("Skill Proficiencies", "")
+    sk = re.match(r"Choose (\d+): (.+)", skills)
+    cls = {
+        "id": cid, "name": name, "intro": intro, "traits": traits,
+        "primaryAbility": ABBR.get(traits.get("Primary Ability", "").split(" ")[0]),
+        "hitDie": int(re.search(r"d(\d+)", traits.get("Hit Point Die", "d8")).group(1)),
+        "hitPointsText": hp_text.group(1) if hp_text else "",
+        "saves": saves,
+        "skillChoices": {"count": int(sk.group(1)), "from": [s.strip() for s in sk.group(2).split(",")]} if sk else None,
+        "levels": levels, "features": parse_features(text), "abilities": uniq,
+        "talentTrees": talents, "builds": builds, "tips": tips,
+    }
+    # validation
+    if len(levels) != 20:
+        PROBLEMS.append(f"{cid}: level table has {len(levels)} rows")
+    if not cls["abilities"]:
+        PROBLEMS.append(f"{cid}: no abilities parsed")
+    for a in cls["abilities"]:
+        if a["level"] is None and not a["name"].startswith(("Tier", "Improved")):
+            PROBLEMS.append(f"{cid}: no learn level for {a['name']}")
+    for t in talents:
+        if sum(len(x["talents"]) for x in t["tiers"]) < 5:
+            PROBLEMS.append(f"{cid}: talent tree {t['name']} has few talents")
+    if len(talents) != 3:
+        PROBLEMS.append(f"{cid}: {len(talents)} talent trees")
+    return cls
+
+
+def main():
+    data = {"rules.json": export_rules(), "races.json": export_races(), "backgrounds.json": export_backgrounds()}
+    classes = {cid: parse_class(cid) for cid in CLASSES}
+    data["classes/index.json"] = {"classes": [{"id": c["id"], "name": c["name"], "primaryAbility": c["primaryAbility"],
+                                               "enabled": c["id"] in ("warrior", "rogue", "priest")} for c in classes.values()]}
+    for cid, c in classes.items():
+        data[f"classes/{cid}.json"] = c
+    for p in PROBLEMS:
+        print("CHECK:", p)
+    if "--check" in sys.argv:
+        print(f"{len(PROBLEMS)} problems")
+        return
+    for path, obj in data.items():
+        f = OUT / path
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_text(json.dumps(obj, indent=1, ensure_ascii=False) + "\n")
+    print(f"wrote {len(data)} files to {OUT.relative_to(ROOT)}; {len(PROBLEMS)} problems")
+
+
+if __name__ == "__main__":
+    main()

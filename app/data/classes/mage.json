@@ -1,0 +1,1610 @@
+{
+ "id": "mage",
+ "name": "Mage",
+ "intro": "> *A human scholar of the Kirin Tor turns a charging gnoll into a bleating sheep. A gnome battle-mage freezes a pack of troggs in place and walks away whistling. A Forsaken pyromancer stands calmly in a burning Scarlet chapel. All three are mages: students of the arcane who bend fire, frost and raw magic, and who keep the party supplied with conjured water.*\n\nMages are pure spellcasters. They wear cloth, carry wands, and run on a deep pool of **Mana**. In one fight a mage might Polymorph the most dangerous enemy, freeze the rest with Frost Nova, and Blink away before anything reaches them. Between fights, the mage conjures food and water for everyone. Talents take a mage toward raw power and mana tricks (Arcane), huge burst damage and burning crits (Fire), or freezing control and survival (Frost).",
+ "traits": {
+  "Primary Ability": "Intellect",
+  "Hit Point Die": "d6 per mage level",
+  "Saving Throw Proficiencies": "Intellect, Spirit",
+  "Skill Proficiencies": "Choose 2: Arcana, History, Insight, Investigation, Nature, Perception, Religion",
+  "Weapon Proficiencies": "Daggers, quarterstaffs, one-handed swords, wands",
+  "Armor Training": "None (mages wear cloth robes and rely on armor spells)",
+  "Starting Equipment": "Choose A or B. **(A)** An apprentice's wand, a quarterstaff, a dagger, a robe, a scholar's pack, 2 Runes of Teleportation, and 30 copper. **(B)** 1 gold"
+ },
+ "primaryAbility": "int",
+ "hitDie": 6,
+ "hitPointsText": "At 1st level you have 6 + your Stamina modifier. Each level after that, add 1d6 (or 4) + your Stamina modifier.",
+ "saves": [
+  "int",
+  "spi"
+ ],
+ "skillChoices": {
+  "count": 2,
+  "from": [
+   "Arcana",
+   "History",
+   "Insight",
+   "Investigation",
+   "Nature",
+   "Perception",
+   "Religion"
+  ]
+ },
+ "levels": [
+  {
+   "level": 1,
+   "proficiencyBonus": 2,
+   "features": [
+    "Mana",
+    "Spellcasting",
+    "Wand Training",
+    "Empowered Spells"
+   ],
+   "columns": {
+    "Base Mana": "10",
+    "Talent Points": "—"
+   }
+  },
+  {
+   "level": 2,
+   "proficiencyBonus": 2,
+   "features": [
+    "Talents",
+    "Conjured Refreshment"
+   ],
+   "columns": {
+    "Base Mana": "12",
+    "Talent Points": "1"
+   }
+  },
+  {
+   "level": 3,
+   "proficiencyBonus": 2,
+   "features": [],
+   "columns": {
+    "Base Mana": "14",
+    "Talent Points": "2"
+   }
+  },
+  {
+   "level": 4,
+   "proficiencyBonus": 2,
+   "features": [
+    "Ability Score Improvement"
+   ],
+   "columns": {
+    "Base Mana": "16",
+    "Talent Points": "3"
+   }
+  },
+  {
+   "level": 5,
+   "proficiencyBonus": 3,
+   "features": [
+    "Rank II Spells"
+   ],
+   "columns": {
+    "Base Mana": "18",
+    "Talent Points": "4"
+   }
+  },
+  {
+   "level": 6,
+   "proficiencyBonus": 3,
+   "features": [],
+   "columns": {
+    "Base Mana": "20",
+    "Talent Points": "5"
+   }
+  },
+  {
+   "level": 7,
+   "proficiencyBonus": 3,
+   "features": [
+    "Teleportation"
+   ],
+   "columns": {
+    "Base Mana": "22",
+    "Talent Points": "6"
+   }
+  },
+  {
+   "level": 8,
+   "proficiencyBonus": 3,
+   "features": [
+    "Ability Score Improvement"
+   ],
+   "columns": {
+    "Base Mana": "24",
+    "Talent Points": "7"
+   }
+  },
+  {
+   "level": 9,
+   "proficiencyBonus": 4,
+   "features": [],
+   "columns": {
+    "Base Mana": "26",
+    "Talent Points": "8"
+   }
+  },
+  {
+   "level": 10,
+   "proficiencyBonus": 4,
+   "features": [],
+   "columns": {
+    "Base Mana": "28",
+    "Talent Points": "9"
+   }
+  },
+  {
+   "level": 11,
+   "proficiencyBonus": 4,
+   "features": [
+    "Efficient Casting",
+    "Rank III Spells"
+   ],
+   "columns": {
+    "Base Mana": "30",
+    "Talent Points": "10"
+   }
+  },
+  {
+   "level": 12,
+   "proficiencyBonus": 4,
+   "features": [
+    "Ability Score Improvement"
+   ],
+   "columns": {
+    "Base Mana": "32",
+    "Talent Points": "11"
+   }
+  },
+  {
+   "level": 13,
+   "proficiencyBonus": 5,
+   "features": [],
+   "columns": {
+    "Base Mana": "34",
+    "Talent Points": "12"
+   }
+  },
+  {
+   "level": 14,
+   "proficiencyBonus": 5,
+   "features": [
+    "Portals"
+   ],
+   "columns": {
+    "Base Mana": "36",
+    "Talent Points": "13"
+   }
+  },
+  {
+   "level": 15,
+   "proficiencyBonus": 5,
+   "features": [],
+   "columns": {
+    "Base Mana": "38",
+    "Talent Points": "14"
+   }
+  },
+  {
+   "level": 16,
+   "proficiencyBonus": 5,
+   "features": [
+    "Ability Score Improvement"
+   ],
+   "columns": {
+    "Base Mana": "40",
+    "Talent Points": "15"
+   }
+  },
+  {
+   "level": 17,
+   "proficiencyBonus": 6,
+   "features": [
+    "Spell Resistance"
+   ],
+   "columns": {
+    "Base Mana": "42",
+    "Talent Points": "16"
+   }
+  },
+  {
+   "level": 18,
+   "proficiencyBonus": 6,
+   "features": [
+    "Signature Spells"
+   ],
+   "columns": {
+    "Base Mana": "44",
+    "Talent Points": "17"
+   }
+  },
+  {
+   "level": 19,
+   "proficiencyBonus": 6,
+   "features": [
+    "Ability Score Improvement"
+   ],
+   "columns": {
+    "Base Mana": "46",
+    "Talent Points": "18"
+   }
+  },
+  {
+   "level": 20,
+   "proficiencyBonus": 6,
+   "features": [
+    "Archmage"
+   ],
+   "columns": {
+    "Base Mana": "48",
+    "Talent Points": "19"
+   }
+  }
+ ],
+ "features": [
+  {
+   "id": "mana",
+   "name": "Mana",
+   "levels": [
+    1
+   ],
+   "text": "You have a pool of Mana (see Mana in Chapter 2). Your maximum is your Base Mana plus your Intellect modifier. You recover Mana through Spirit Regeneration in combat, by drinking during a short rest, and fully on a long rest."
+  },
+  {
+   "id": "spellcasting",
+   "name": "Spellcasting",
+   "levels": [
+    1
+   ],
+   "text": "You know every mage spell of your level or lower on the **Mage Spells** table (buy them from a mage trainer if you use the Trainers rule). **Intellect** is your spellcasting ability.\n\n- **Spell save DC** = 8 + your proficiency bonus + your Intellect modifier\n- **Spell attack bonus** = your proficiency bonus + your Intellect modifier"
+  },
+  {
+   "id": "wand-training",
+   "name": "Wand Training",
+   "levels": [
+    1
+   ],
+   "text": "You are proficient with wands. Your wand attacks (the Shoot action, Chapter 2) use Intellect. A wand attack costs no Mana and counts as not spending Mana for Spirit Regeneration, so firing a wand is how you recover Mana mid-fight."
+  },
+  {
+   "id": "empowered-spells",
+   "name": "Empowered Spells",
+   "levels": [
+    1
+   ],
+   "text": "When you cast a mage spell that deals damage, add your Intellect modifier to one damage roll of that spell."
+  },
+  {
+   "id": "talents",
+   "name": "Talents",
+   "levels": [
+    2
+   ],
+   "text": "You gain your first talent point and choose from the Arcane, Fire and Frost trees (below). You gain another talent point at each mage level after this one."
+  },
+  {
+   "id": "conjured-refreshment",
+   "name": "Conjured Refreshment",
+   "levels": [
+    2
+   ],
+   "text": "Water you make with Conjure Water counts as drink for refilling Mana during a short rest (Chapter 2). When you drink your own conjured water, you also regain Hit Dice equal to your proficiency bonus (the restored-life feeling of Classic's mage tables). You can do this once per long rest."
+  },
+  {
+   "id": "ability-score-improvement",
+   "name": "Ability Score Improvement",
+   "levels": [
+    4,
+    8,
+    12,
+    16,
+    19
+   ],
+   "text": "Increase one ability score by 2, or two ability scores by 1 each, to a maximum of 20. With your GM's permission, you can take a general feat instead."
+  },
+  {
+   "id": "teleportation",
+   "name": "Teleportation",
+   "levels": [
+    7
+   ],
+   "text": "You learn the **Teleport** spell (see below) for your faction's capital cities."
+  },
+  {
+   "id": "efficient-casting",
+   "name": "Efficient Casting",
+   "levels": [
+    11
+   ],
+   "text": "When you cast a spell below your highest rank (downranking), it costs 1 less Mana, to a minimum of 1."
+  },
+  {
+   "id": "portals",
+   "name": "Portals",
+   "levels": [
+    14
+   ],
+   "text": "You learn the **Portal** spell (see below)."
+  },
+  {
+   "id": "spell-resistance",
+   "name": "Spell Resistance",
+   "levels": [
+    17
+   ],
+   "text": "You have advantage on saving throws against spells."
+  },
+  {
+   "id": "signature-spells",
+   "name": "Signature Spells",
+   "levels": [
+    18
+   ],
+   "text": "Choose two mage spells you know that cost Mana. You can cast the **Rank I** version of each without spending Mana. When you finish a long rest, you can swap either choice for another spell."
+  },
+  {
+   "id": "archmage",
+   "name": "Archmage",
+   "levels": [
+    20
+   ],
+   "text": "Your maximum Mana increases by your Intellect score. Your Spirit Regeneration restores twice as much Mana.\n\n---"
+  }
+ ],
+ "abilities": [
+  {
+   "id": "amplify-magic-dampen-magic",
+   "name": "Amplify Magic / Dampen Magic",
+   "kind": "spell",
+   "meta": [
+    "Arcane",
+    "Action",
+    "Touch",
+    "Mana 2 (one rank)"
+   ],
+   "text": "For 1 hour, healing spells cast on the target restore an extra 1d4 hit points (Amplify), **or** damaging spells against the target deal 1d4 less damage, to a minimum of 0, but healing spells on it restore 1d4 less (Dampen). A creature can have only one of these at a time.",
+   "action": "Action",
+   "school": "Arcane",
+   "range": "Touch",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     2
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "level": 4
+  },
+  {
+   "id": "arcane-brilliance",
+   "name": "Arcane Brilliance",
+   "kind": "spell",
+   "meta": [
+    "Arcane",
+    "Action",
+    "30 ft",
+    "Mana 8 (one rank)"
+   ],
+   "text": "As Arcane Intellect, but it affects you and every ally within 30 feet at the Rank III amount.",
+   "action": "Action",
+   "school": "Arcane",
+   "range": "30 ft",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     8
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "level": 19
+  },
+  {
+   "id": "arcane-explosion",
+   "name": "Arcane Explosion",
+   "kind": "spell",
+   "meta": [
+    "Arcane",
+    "Action",
+    "Self (10-ft radius)",
+    "Mana 4 / 6 / 8"
+   ],
+   "text": "Each creature of your choice within 10 feet of you must make an Agility saving throw. On a failure, it takes **2d6** Arcane damage, or half as much on a success. *Rank II: 4d6. Rank III: 6d6.*",
+   "action": "Action",
+   "school": "Arcane",
+   "range": "Self (10-ft radius)",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     4,
+     6,
+     8
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "ranks": [
+    "2d6",
+    "4d6",
+    "6d6"
+   ],
+   "level": 5
+  },
+  {
+   "id": "arcane-intellect",
+   "name": "Arcane Intellect",
+   "kind": "spell",
+   "meta": [
+    "Arcane",
+    "Action",
+    "Touch",
+    "Mana 2 / 3 / 4"
+   ],
+   "text": "For 1 hour, the target gains +2 to Intellect checks. If it has a Mana pool, its maximum Mana increases by **2** (and it gains that Mana). *Rank II: +4. Rank III: +6.*",
+   "action": "Action",
+   "school": "Arcane",
+   "range": "Touch",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     2,
+     3,
+     4
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "ranks": [
+    "2",
+    "+4",
+    "+6"
+   ],
+   "level": 1
+  },
+  {
+   "id": "arcane-missiles",
+   "name": "Arcane Missiles",
+   "kind": "spell",
+   "meta": [
+    "Arcane",
+    "Action",
+    "120 ft",
+    "Mana 4 / 6 / 8"
+   ],
+   "text": "You fire **3** glowing missiles. Each one hits a creature of your choice that you can see within range, dealing 1d4 + 1 Arcane damage. You can split them among targets however you like. The missiles hit automatically. *Rank II: 5 missiles. Rank III: 7 missiles.*",
+   "action": "Action",
+   "school": "Arcane",
+   "range": "120 ft",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     4,
+     6,
+     8
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "ranks": [
+    "3",
+    "5 missiles",
+    "7 missiles"
+   ],
+   "level": 3
+  },
+  {
+   "id": "blink",
+   "name": "Blink",
+   "kind": "spell",
+   "meta": [
+    "Arcane",
+    "Bonus Action",
+    "Self",
+    "Mana 2 (one rank)",
+    "Cooldown"
+   ],
+   "text": "You teleport up to 40 feet to an unoccupied space you can see. Any nonmagical Grappled or Restrained condition on you ends, and your speed can't be reduced until the start of your next turn.",
+   "action": "Bonus Action",
+   "school": "Arcane",
+   "range": "Self",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     2
+    ],
+    "perRound": false
+   },
+   "cooldown": true,
+   "perRest": null,
+   "level": 5
+  },
+  {
+   "id": "conjure-food-conjure-water",
+   "name": "Conjure Food / Conjure Water",
+   "kind": "spell",
+   "meta": [
+    "Arcane",
+    "1 minute",
+    "Self",
+    "Mana 2 / 3 / 4"
+   ],
+   "text": "You create a number of rations of bread (Food) or water (Water) equal to **twice your proficiency bonus**. Each ration counts as food or drink for a short rest (Chapter 2). Conjured food and water count as Tier I, II or III to match the spell's Rank (Chapter 6). Conjured items vanish when you finish your next long rest.",
+   "action": null,
+   "school": "Arcane",
+   "range": "Self",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     2,
+     3,
+     4
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "level": 2
+  },
+  {
+   "id": "conjure-mana-gem",
+   "name": "Conjure Mana Gem",
+   "kind": "spell",
+   "meta": [
+    "Arcane",
+    "1 minute",
+    "Self",
+    "Mana 6 / 8 (Rank II and III only)"
+   ],
+   "text": "You create a mana gem. As a bonus action, you can crush it to regain **3d6** Mana (Rank III: 4d6). You can have only one gem at a time, and you can crush one only once per short rest.",
+   "action": null,
+   "school": "Arcane",
+   "range": "Self",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     null,
+     6,
+     8
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "ranks": [
+    null,
+    "3d6",
+    "4d6)"
+   ],
+   "level": 10
+  },
+  {
+   "id": "counterspell",
+   "name": "Counterspell",
+   "kind": "spell",
+   "meta": [
+    "Arcane",
+    "Reaction (when a creature within 60 ft casts a spell)",
+    "60 ft",
+    "Mana 4 (one rank)"
+   ],
+   "text": "The caster must succeed on an Intellect saving throw, or the spell is **interrupted**: it fails, and the caster is Locked Out of that school (Chapter 2). With Counterspell, the lockout lasts until the end of its **next two turns** instead of one.",
+   "action": "Reaction",
+   "school": "Arcane",
+   "range": "60 ft",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     4
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "ranks": [
+    ": it fails, and the caster is Locked Out of that school (Chapter 2). With Counterspell, the lockout lasts until the end of its ",
+    null,
+    null
+   ],
+   "level": 8
+  },
+  {
+   "id": "detect-magic",
+   "name": "Detect Magic",
+   "kind": "spell",
+   "meta": [
+    "Arcane",
+    "Action",
+    "Self",
+    "Mana 1 (one rank)"
+   ],
+   "text": "For 10 minutes, you sense magic within 30 feet of you. You can see a faint aura around any magical creature or object you can see and learn its school.",
+   "action": "Action",
+   "school": "Arcane",
+   "range": "Self",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     1
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "level": 6
+  },
+  {
+   "id": "evocation",
+   "name": "Evocation",
+   "kind": "spell",
+   "meta": [
+    "Arcane",
+    "Action",
+    "Self",
+    "Mana 0 (one rank)"
+   ],
+   "text": "You draw in raw magic. You regain half your maximum Mana. You can't take reactions until the start of your next turn. Once you cast Evocation, you can't do so again until you finish a short or long rest. From 11th level, you can cast it twice between rests.",
+   "action": "Action",
+   "school": "Arcane",
+   "range": "Self",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     0
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": "short",
+   "level": 3
+  },
+  {
+   "id": "mana-shield",
+   "name": "Mana Shield",
+   "kind": "spell",
+   "meta": [
+    "Arcane",
+    "Bonus Action",
+    "Self",
+    "Mana 1 / 2 / 3"
+   ],
+   "text": "For 1 minute, when you take damage, you can spend Mana instead: each Mana you spend prevents 2 damage. The shield ends after it has prevented **10** damage. *Rank II: 20. Rank III: 30.*",
+   "action": "Bonus Action",
+   "school": "Arcane",
+   "range": "Self",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     1,
+     2,
+     3
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "ranks": [
+    "10",
+    "20",
+    "30"
+   ],
+   "level": 7
+  },
+  {
+   "id": "polymorph",
+   "name": "Polymorph",
+   "kind": "spell",
+   "meta": [
+    "Arcane",
+    "Action",
+    "60 ft",
+    "Mana 4 (one rank)"
+   ],
+   "text": "A Humanoid or Beast you can see must succeed on a Spirit saving throw or be turned into a harmless sheep for 1 minute. As a sheep, it has 1 hit point (its normal hit points are kept separately), it can't attack or cast spells, and it wanders. There's no repeat save: the effect lasts the full minute unless the sheep takes any damage. Then it returns to its normal form with its normal hit points. Only one creature can be Polymorphed by you at a time.",
+   "action": "Action",
+   "school": "Arcane",
+   "range": "60 ft",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     4
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "level": 3
+  },
+  {
+   "id": "portal",
+   "name": "Portal",
+   "kind": "spell",
+   "meta": [
+    "Arcane",
+    "1 minute",
+    "10 ft",
+    "Mana 12 (one rank; uses 1 Rune of Portals, 20 silver)"
+   ],
+   "text": "You open a shimmering portal to one of your faction's capital cities. It lasts for 1 minute, and any creature can step through it.",
+   "action": null,
+   "school": "Arcane",
+   "range": "10 ft",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     12
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "level": 14
+  },
+  {
+   "id": "remove-lesser-curse",
+   "name": "Remove Lesser Curse",
+   "kind": "spell",
+   "meta": [
+    "Arcane",
+    "Action",
+    "Touch",
+    "Mana 2 (one rank)"
+   ],
+   "text": "You end one curse on the target.",
+   "action": "Action",
+   "school": "Arcane",
+   "range": "Touch",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     2
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "level": 6
+  },
+  {
+   "id": "slow-fall",
+   "name": "Slow Fall",
+   "kind": "spell",
+   "meta": [
+    "Arcane",
+    "Reaction (when you or a creature within 60 ft falls)",
+    "60 ft",
+    "Mana 1 (one rank)"
+   ],
+   "text": "Up to five falling creatures in range descend at 60 feet per round for 1 minute and take no falling damage.",
+   "action": "Reaction",
+   "school": "Arcane",
+   "range": "60 ft",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     1
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "level": 4
+  },
+  {
+   "id": "teleport",
+   "name": "Teleport",
+   "kind": "spell",
+   "meta": [
+    "Arcane",
+    "1 minute",
+    "Self",
+    "Mana 10 (one rank; uses 1 Rune of Teleportation, 10 silver)"
+   ],
+   "text": "You teleport to one of your faction's capital cities (Alliance: Stormwind, Ironforge, Darnassus; Horde: Orgrimmar, Undercity, Thunder Bluff).",
+   "action": null,
+   "school": "Arcane",
+   "range": "Self",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     10
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "level": 7
+  },
+  {
+   "id": "fire-blast",
+   "name": "Fire Blast",
+   "kind": "spell",
+   "meta": [
+    "Fire",
+    "Bonus Action",
+    "30 ft",
+    "Mana 2 / 3 / 4",
+    "Cooldown"
+   ],
+   "text": "Make a ranged spell attack. On a hit, the target takes **1d8** Fire damage. *Rank II: 3d8. Rank III: 5d8.*",
+   "action": "Bonus Action",
+   "school": "Fire",
+   "range": "30 ft",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     2,
+     3,
+     4
+    ],
+    "perRound": false
+   },
+   "cooldown": true,
+   "perRest": null,
+   "ranks": [
+    "1d8",
+    "3d8",
+    "5d8"
+   ],
+   "level": 2
+  },
+  {
+   "id": "fire-ward-frost-ward",
+   "name": "Fire Ward / Frost Ward",
+   "kind": "spell",
+   "meta": [
+    "Fire or Frost",
+    "Reaction (when you take damage of that school)",
+    "Self",
+    "Mana 2 / 3 / 4"
+   ],
+   "text": "Reduce the triggering damage by **2d6**. *Rank II: 4d6. Rank III: 6d6.*",
+   "action": "Reaction",
+   "school": "Fire or Frost",
+   "range": "Self",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     2,
+     3,
+     4
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "ranks": [
+    "2d6",
+    "4d6",
+    "6d6"
+   ],
+   "level": 7
+  },
+  {
+   "id": "fireball",
+   "name": "Fireball",
+   "kind": "spell",
+   "meta": [
+    "Fire",
+    "Action",
+    "120 ft",
+    "Mana 2 / 4 / 6"
+   ],
+   "text": "Make a ranged spell attack. On a hit, the target takes **2d10** Fire damage and burns, taking another **1d4** Fire damage at the start of its next turn. *Rank II: 10d8 + 2d4. Rank III: 16d8 + 3d4.*\n*Classic note: Fireball is a single-target bolt. For area fire, use Flamestrike.*",
+   "action": "Action",
+   "school": "Fire",
+   "range": "120 ft",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     2,
+     4,
+     6
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "ranks": [
+    "2d10",
+    "10d8 + 2d4",
+    "16d8 + 3d4"
+   ],
+   "level": 1
+  },
+  {
+   "id": "flamestrike",
+   "name": "Flamestrike",
+   "kind": "spell",
+   "meta": [
+    "Fire",
+    "Action",
+    "60 ft (10-ft-radius column)",
+    "Mana 5 / 7 / 9"
+   ],
+   "text": "Each creature in the area must make an Agility saving throw. On a failure, it takes **3d6** Fire damage, or half as much on a success. Until the start of your next turn the ground burns: a creature that enters the area or starts its turn there takes **1d6** Fire damage. *Rank II: 4d6 / 2d6. Rank III: 5d6 / 3d6.*",
+   "action": "Action",
+   "school": "Fire",
+   "range": "60 ft (10-ft-radius column)",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     5,
+     7,
+     9
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "ranks": [
+    "3d6",
+    "4d6 / 2d6",
+    "5d6 / 3d6"
+   ],
+   "level": 6
+  },
+  {
+   "id": "scorch",
+   "name": "Scorch",
+   "kind": "spell",
+   "meta": [
+    "Fire",
+    "Action",
+    "60 ft",
+    "Mana 2 / 3 / 4"
+   ],
+   "text": "Make a ranged spell attack. On a hit, the target takes **2d6** Fire damage. *Rank II: 3d6. Rank III: 4d6.* Scorch is cheap filler and a building block for the Fire talents.",
+   "action": "Action",
+   "school": "Fire",
+   "range": "60 ft",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     2,
+     3,
+     4
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "ranks": [
+    "2d6",
+    "3d6",
+    "4d6"
+   ],
+   "level": 8
+  },
+  {
+   "id": "blizzard",
+   "name": "Blizzard",
+   "kind": "spell",
+   "meta": [
+    "Frost",
+    "Action",
+    "120 ft (20-ft-radius area)",
+    "Mana 4 / 6 / 8 per round",
+    "Channeled, up to 1 minute"
+   ],
+   "text": "Ice falls in the area. When you cast Blizzard, and each time you continue it on a later turn, every creature in the area takes **2d4** Frost damage, with no save. *Rank II: 4d4. Rank III: 6d4.*",
+   "action": "Action",
+   "school": "Frost",
+   "range": "120 ft (20-ft-radius area)",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     4,
+     6,
+     8
+    ],
+    "perRound": true
+   },
+   "cooldown": false,
+   "perRest": null,
+   "ranks": [
+    "2d4",
+    "4d4",
+    "6d4"
+   ],
+   "level": 7
+  },
+  {
+   "id": "cone-of-cold",
+   "name": "Cone of Cold",
+   "kind": "spell",
+   "meta": [
+    "Frost",
+    "Action",
+    "Self (30-ft cone)",
+    "Mana 7 / 9 (Rank II and III only)",
+    "Cooldown"
+   ],
+   "text": "Each creature in the cone must make a Stamina saving throw. On a failure, it takes **3d8** Frost damage, and its speed is reduced by 10 feet until the end of its next turn. On a success, it takes half damage only. *Rank III: 4d8.*",
+   "action": "Action",
+   "school": "Frost",
+   "range": "Self (30-ft cone)",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     null,
+     7,
+     9
+    ],
+    "perRound": false
+   },
+   "cooldown": true,
+   "perRest": null,
+   "ranks": [
+    null,
+    "3d8",
+    "4d8"
+   ],
+   "level": 9
+  },
+  {
+   "id": "frost-armor",
+   "name": "Frost Armor",
+   "kind": "spell",
+   "meta": [
+    "Frost",
+    "Action",
+    "Self",
+    "Mana 2 (one rank)",
+    "armor spell"
+   ],
+   "text": "For 8 hours, while you wear no armor, your base AC is 13 + your Agility modifier. When a creature hits you with a melee attack, its speed is reduced by 10 feet until the end of its next turn.",
+   "action": "Action",
+   "school": "Frost",
+   "range": "Self",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     2
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "level": 1
+  },
+  {
+   "id": "frost-nova",
+   "name": "Frost Nova",
+   "kind": "spell",
+   "meta": [
+    "Frost",
+    "Action",
+    "Self (10-ft radius)",
+    "Mana 3 / 4 / 5",
+    "Cooldown"
+   ],
+   "text": "Each creature of your choice within 10 feet of you takes **1d6** Frost damage and must succeed on an Agility saving throw, or its speed becomes 0 until the end of your next turn (it is **frozen**). *Rank II: 2d6. Rank III: 3d6.*",
+   "action": "Action",
+   "school": "Frost",
+   "range": "Self (10-ft radius)",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     3,
+     4,
+     5
+    ],
+    "perRound": false
+   },
+   "cooldown": true,
+   "perRest": null,
+   "ranks": [
+    "1d6",
+    "2d6",
+    "3d6"
+   ],
+   "level": 4
+  },
+  {
+   "id": "frostbolt",
+   "name": "Frostbolt",
+   "kind": "spell",
+   "meta": [
+    "Frost",
+    "Action",
+    "120 ft",
+    "Mana 3 / 5 / 7"
+   ],
+   "text": "Make a ranged spell attack. On a hit, the target takes **2d6** Frost damage, and its speed is reduced by 10 feet until the end of its next turn. *Rank II: 4d6. Rank III: 6d6.*",
+   "action": "Action",
+   "school": "Frost",
+   "range": "120 ft",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     3,
+     5,
+     7
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "ranks": [
+    "2d6",
+    "4d6",
+    "6d6"
+   ],
+   "level": 2
+  },
+  {
+   "id": "ice-armor",
+   "name": "Ice Armor",
+   "kind": "spell",
+   "meta": [
+    "Frost",
+    "Action",
+    "Self",
+    "Mana 4 (one rank)",
+    "armor spell"
+   ],
+   "text": "As Frost Armor, but your base AC is 14 + your Agility modifier, and you have minor resistance to Frost damage.",
+   "action": "Action",
+   "school": "Frost",
+   "range": "Self",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     4
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "level": 10
+  },
+  {
+   "id": "mage-armor",
+   "name": "Mage Armor",
+   "kind": "spell",
+   "meta": [
+    "Arcane",
+    "Action",
+    "Self",
+    "Mana 4 (one rank)",
+    "armor spell"
+   ],
+   "text": "For 8 hours, while you wear no armor, your base AC is 13 + your Agility modifier. You have minor resistance to Arcane, Fire, Frost, Nature and Shadow damage. Spirit Regeneration also works on turns after you spent Mana, but at half the normal amount (minimum 1).",
+   "action": "Action",
+   "school": "Arcane",
+   "range": "Self",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     4
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "level": 12
+  }
+ ],
+ "talentTrees": [
+  {
+   "id": "arcane",
+   "name": "Arcane",
+   "blurb": "The scholar: mana efficiency, Clearcasting, and Presence of Mind for an instant spell.",
+   "tiers": [
+    {
+     "tier": 1,
+     "points": 0,
+     "talents": [
+      {
+       "id": "arcane-subtlety",
+       "name": "Arcane Subtlety",
+       "ranks": 1,
+       "text": "Your spells ignore minor resistance, and your Polymorph DC increases by 1."
+      },
+      {
+       "id": "arcane-focus",
+       "name": "Arcane Focus",
+       "ranks": 1,
+       "text": "+1 to spell attack rolls and save DCs of your Arcane spells."
+      },
+      {
+       "id": "improved-arcane-missiles",
+       "name": "Improved Arcane Missiles",
+       "ranks": 2,
+       "text": "Rank 1: Taking damage doesn't disrupt your Arcane Missiles, and you have advantage on Concentration saves while channeling. Rank 2: Arcane Missiles creates one extra missile."
+      },
+      {
+       "id": "wand-specialization",
+       "name": "Wand Specialization",
+       "ranks": 2,
+       "text": "Rank 1: Your wand attacks deal +1 damage. Rank 2: You add your Intellect modifier to wand damage instead."
+      }
+     ]
+    },
+    {
+     "tier": 2,
+     "points": 3,
+     "talents": [
+      {
+       "id": "magic-absorption",
+       "name": "Magic Absorption",
+       "ranks": 2,
+       "text": "When you succeed on a saving throw against a spell, you regain 1 Mana per rank. Rank 2 also gives you minor resistance to Arcane damage."
+      },
+      {
+       "id": "arcane-concentration",
+       "name": "Arcane Concentration",
+       "ranks": 2,
+       "text": "Once per turn, when you hit with a spell attack or a creature fails a save against your spell, roll a d10. On a 10 (rank 1) or a 9–10 (rank 2), you are **Clearcasting**: your next spell costs no Mana."
+      },
+      {
+       "id": "improved-arcane-explosion",
+       "name": "Improved Arcane Explosion",
+       "ranks": 1,
+       "text": "Arcane Explosion costs 1 less Mana and deals one extra damage die."
+      }
+     ]
+    },
+    {
+     "tier": 3,
+     "points": 6,
+     "talents": [
+      {
+       "id": "arcane-resilience",
+       "name": "Arcane Resilience",
+       "ranks": 1,
+       "text": "While an armor spell is active on you, you gain +1 to AC."
+      },
+      {
+       "id": "improved-mana-shield",
+       "name": "Improved Mana Shield",
+       "ranks": 2,
+       "text": "Each Mana spent on Mana Shield prevents 3 damage (rank 1) or 4 damage (rank 2)."
+      },
+      {
+       "id": "arcane-meditation",
+       "name": "Arcane Meditation",
+       "ranks": 2,
+       "text": "Rank 1: Spirit Regeneration also works on turns after you spent Mana, at half the normal amount (minimum 1). Rank 2: It restores the full amount. This doesn't stack with Mage Armor."
+      }
+     ]
+    },
+    {
+     "tier": 4,
+     "points": 9,
+     "talents": [
+      {
+       "id": "presence-of-mind",
+       "name": "Presence of Mind",
+       "ranks": 1,
+       "text": "*Bonus Action.* The next mage spell you cast this turn that takes an action (including a Slow Cast) instead takes no action and goes off immediately. Once you use this talent, you can't use it again until you finish a short or long rest. *(The classic \"PoM-Pyro\": take Pyroblast from the Fire tree.)*"
+      },
+      {
+       "id": "arcane-mind",
+       "name": "Arcane Mind",
+       "ranks": 2,
+       "text": "Your maximum Mana increases by 3 per rank."
+      },
+      {
+       "id": "arcane-instability",
+       "name": "Arcane Instability",
+       "ranks": 2,
+       "text": "Rank 1: Your damaging spells deal +1 damage on one damage roll. Rank 2: Your spell attacks also score a critical hit on 19–20."
+      }
+     ]
+    },
+    {
+     "tier": 5,
+     "points": 12,
+     "talents": [
+      {
+       "id": "arcane-power",
+       "name": "Arcane Power",
+       "ranks": 1,
+       "text": "*Bonus Action.* For 1 minute, when your damaging spells roll damage, you roll one extra damage die, but each spell costs 2 more Mana. Once you use this talent, you can't use it again until you finish a short or long rest."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fire",
+   "name": "Fire",
+   "blurb": "The pyromancer: crits, burns, Pyroblast and Combustion.",
+   "tiers": [
+    {
+     "tier": 1,
+     "points": 0,
+     "talents": [
+      {
+       "id": "improved-fireball",
+       "name": "Improved Fireball",
+       "ranks": 2,
+       "text": "Rank 1: Fireball's burn damage is doubled. Rank 2: Fireball costs 1 less Mana."
+      },
+      {
+       "id": "impact",
+       "name": "Impact",
+       "ranks": 1,
+       "text": "When you score a critical hit with a Fire spell, the target must succeed on a Stamina saving throw or be Stunned until the start of your next turn."
+      },
+      {
+       "id": "flame-throwing",
+       "name": "Flame Throwing",
+       "ranks": 1,
+       "text": "The range of your Fire spells increases by 30 feet."
+      }
+     ]
+    },
+    {
+     "tier": 2,
+     "points": 3,
+     "talents": [
+      {
+       "id": "ignite",
+       "name": "Ignite",
+       "ranks": 3,
+       "text": "When you score a critical hit with a Fire spell, the target burns. It takes 1d8 Fire damage per rank at the start of each of its next 2 turns."
+      },
+      {
+       "id": "improved-fire-blast",
+       "name": "Improved Fire Blast",
+       "ranks": 1,
+       "text": "Fire Blast no longer has Cooldown."
+      }
+     ]
+    },
+    {
+     "tier": 3,
+     "points": 6,
+     "talents": [
+      {
+       "id": "incineration",
+       "name": "Incineration",
+       "ranks": 2,
+       "text": "Your critical range with Fire Blast and Scorch increases by 1 per rank."
+      },
+      {
+       "id": "improved-flamestrike",
+       "name": "Improved Flamestrike",
+       "ranks": 1,
+       "text": "Flamestrike's save DC increases by 1, and its burning ground deals double damage."
+      },
+      {
+       "id": "pyroblast",
+       "name": "Pyroblast",
+       "ranks": 1,
+       "text": "*Fire · Slow Cast · 120 ft · Mana 6 / 9 / 12.* Make a ranged spell attack. On a hit, the target takes **4d10** Fire damage and burns for **2d6** Fire damage at the start of each of its next 2 turns. *Rank II: 7d10 + 3d6. Rank III: 10d10 + 4d6.*"
+      },
+      {
+       "id": "burning-soul",
+       "name": "Burning Soul",
+       "ranks": 1,
+       "text": "You have advantage on Concentration saves for Fire spells, including Slow Casts."
+      },
+      {
+       "id": "improved-scorch",
+       "name": "Improved Scorch",
+       "ranks": 1,
+       "text": "Each time you hit a creature with Scorch, it gains one stack of **Fire Vulnerability** for 1 minute, to a maximum of 5 stacks. Fire spells deal +1 damage per stack to it, on one damage roll per spell."
+      }
+     ]
+    },
+    {
+     "tier": 4,
+     "points": 9,
+     "talents": [
+      {
+       "id": "master-of-elements",
+       "name": "Master of Elements",
+       "ranks": 2,
+       "text": "When you score a critical hit with a Fire or Frost spell, you regain half that spell's Mana cost (rank 1), or all of it (rank 2)."
+      },
+      {
+       "id": "critical-mass",
+       "name": "Critical Mass",
+       "ranks": 1,
+       "text": "+1 to your critical range with Fire spell attacks."
+      },
+      {
+       "id": "blast-wave",
+       "name": "Blast Wave",
+       "ranks": 1,
+       "text": "*Fire · Action · Self (10-ft radius) · Mana 4 / 6 / 8 · Cooldown.* Each creature of your choice within 10 feet must make an Agility saving throw. On a failure, it takes **3d6** Fire damage and its speed is halved until the end of its next turn. On a success, it takes half damage only. *Rank II: 4d6. Rank III: 5d6.*"
+      },
+      {
+       "id": "fire-power",
+       "name": "Fire Power",
+       "ranks": 2,
+       "text": "Your Fire spells deal +1 damage per rank on one damage roll."
+      }
+     ]
+    },
+    {
+     "tier": 5,
+     "points": 12,
+     "talents": [
+      {
+       "id": "combustion",
+       "name": "Combustion",
+       "ranks": 1,
+       "text": "*Bonus Action.* Your next three Fire spell attacks made within 1 minute have advantage and score a critical hit on a roll of 17–20. This ignores the usual 18–20 limit. Once you use this talent, you can't use it again until you finish a short or long rest."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "frost",
+   "name": "Frost",
+   "blurb": "The ice mage: slows, freezes, Shatter crits and Ice Block.",
+   "tiers": [
+    {
+     "tier": 1,
+     "points": 0,
+     "talents": [
+      {
+       "id": "frost-warding",
+       "name": "Frost Warding",
+       "ranks": 1,
+       "text": "Your armor spells give +1 AC, and Frost Ward and Fire Ward reduce damage by one extra die."
+      },
+      {
+       "id": "improved-frostbolt",
+       "name": "Improved Frostbolt",
+       "ranks": 2,
+       "text": "Rank 1: Frostbolt reduces speed by 15 feet. Rank 2: Frostbolt costs 1 less Mana."
+      },
+      {
+       "id": "elemental-precision",
+       "name": "Elemental Precision",
+       "ranks": 1,
+       "text": "+1 to spell attack rolls with Fire and Frost spells."
+      },
+      {
+       "id": "ice-shards",
+       "name": "Ice Shards",
+       "ranks": 2,
+       "text": "When you score a critical hit with a Frost spell, roll one extra damage die per rank."
+      }
+     ]
+    },
+    {
+     "tier": 2,
+     "points": 3,
+     "talents": [
+      {
+       "id": "frostbite",
+       "name": "Frostbite",
+       "ranks": 2,
+       "text": "When you hit with Frostbolt, roll a d6. On a 6 (rank 1) or a 5–6 (rank 2), the target is **frozen**: its speed becomes 0 until the end of its next turn."
+      },
+      {
+       "id": "improved-frost-nova",
+       "name": "Improved Frost Nova",
+       "ranks": 1,
+       "text": "Frost Nova no longer has Cooldown."
+      },
+      {
+       "id": "permafrost",
+       "name": "Permafrost",
+       "ranks": 2,
+       "text": "Your speed-reducing Frost effects reduce speed by an extra 5 feet per rank."
+      }
+     ]
+    },
+    {
+     "tier": 3,
+     "points": 6,
+     "talents": [
+      {
+       "id": "piercing-ice",
+       "name": "Piercing Ice",
+       "ranks": 2,
+       "text": "Your Frost spells deal +1 damage per rank on one damage roll."
+      },
+      {
+       "id": "cold-snap",
+       "name": "Cold Snap",
+       "ranks": 1,
+       "text": "*Bonus Action.* You regain the use of Ice Block and Ice Barrier, and Frost Nova and Cone of Cold are ready again. Once you use this talent, you can't use it again until you finish a long rest."
+      },
+      {
+       "id": "improved-blizzard",
+       "name": "Improved Blizzard",
+       "ranks": 1,
+       "text": "Creatures that take damage from your Blizzard have their speed halved until the start of your next turn."
+      },
+      {
+       "id": "arctic-reach",
+       "name": "Arctic Reach",
+       "ranks": 1,
+       "text": "The range of your Frost spells increases by half, and the radius of Frost Nova and the length of Cone of Cold increase by 5 feet."
+      }
+     ]
+    },
+    {
+     "tier": 4,
+     "points": 9,
+     "talents": [
+      {
+       "id": "frost-channeling",
+       "name": "Frost Channeling",
+       "ranks": 1,
+       "text": "Your Frost spells cost 1 less Mana (minimum 1)."
+      },
+      {
+       "id": "shatter",
+       "name": "Shatter",
+       "ranks": 2,
+       "text": "Your spell attacks against a frozen creature (speed 0 from your Frost effects) score a critical hit on 19–20 (rank 1) or 18–20 (rank 2)."
+      },
+      {
+       "id": "ice-block",
+       "name": "Ice Block",
+       "ranks": 1,
+       "text": "*Bonus Action, or a Reaction when you take damage.* You encase yourself in ice until the start of your next turn. While encased, you are immune to all damage and conditions (other than this one), and you are Incapacitated with a speed of 0. You can end it early on your turn without an action. Once you use this talent, you can't use it again until you finish a long rest."
+      },
+      {
+       "id": "improved-cone-of-cold",
+       "name": "Improved Cone of Cold",
+       "ranks": 1,
+       "text": "Cone of Cold deals one extra damage die."
+      }
+     ]
+    },
+    {
+     "tier": 5,
+     "points": 12,
+     "talents": [
+      {
+       "id": "ice-barrier",
+       "name": "Ice Barrier",
+       "ranks": 1,
+       "text": "*Frost · Bonus Action · Self · Mana 4 / 6 / 8 · Cooldown.* You gain temporary hit points equal to **2d8** + your Intellect modifier. *Rank II: 4d8 + Int. Rank III: 6d8 + Int.*\n\n---"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "builds": [
+  {
+   "name": "Frost Leveler",
+   "split": "0/0/31+",
+   "picks": "13 Frost (Ice Barrier, Shatter, Ice Block), 6 Arcane (Arcane Subtlety, Arcane Focus, Wand Specialization, Arcane Concentration)"
+  },
+  {
+   "name": "PoM-Pyro",
+   "split": "30/21/0",
+   "picks": "10 Arcane (Presence of Mind), 9 Fire (Pyroblast, Improved Fireball, Ignite)"
+  },
+  {
+   "name": "Fire Raider",
+   "split": "17/34/0",
+   "picks": "13 Fire (Combustion, Master of Elements), 6 Arcane (Arcane Focus, Wand Specialization, Arcane Concentration, Improved Arcane Explosion)"
+  },
+  {
+   "name": "Elemental",
+   "split": "0/21/30",
+   "picks": "10 Frost (Ice Block), 9 Fire (Pyroblast, Ignite)"
+  }
+ ],
+ "tips": [
+  "**Budget your Mana.** Your pool lasts about five or six full-power spells. Downrank on weak targets, and when you run dry, Evocation (once per fight) refills half your pool.",
+  "**Polymorph first.** Turning the most dangerous enemy into a sheep is often the strongest thing you can do.",
+  "**Frost Nova, then step back.** Freeze what's next to you, move away, and keep casting. From 5th level, Blink gets you out of reach when Frost Nova isn't ready.",
+  "**You make the water.** Every caster in the party refills Mana by drinking, so conjure plenty before the dungeon.",
+  "**Save Counterspell for the big spell.** Make sure it stops the enemy healer or the boss's signature spell."
+ ]
+}

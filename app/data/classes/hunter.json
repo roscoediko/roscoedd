@@ -1,0 +1,1292 @@
+{
+ "id": "hunter",
+ "name": "Hunter",
+ "intro": "> *A night elf sentinel and her nightsaber move through Ashenvale without a sound. A dwarf mountaineer sights down a rifle while his bear holds off a pack of troggs. A troll headhunter laughs as a wind serpent spits lightning at the raptors closing in. All three are hunters. They live off the land, never miss a track, and are never alone.*\n\nHunters fight at range with **bow, crossbow or gun**, side by side with a tamed **beast companion**. They spend a small pool of **Mana** on special shots and stings, take on animal **Aspects**, and lay **traps** for anything that gets too close. Talents take a hunter toward a stronger pet (Beast Mastery), precise shooting (Marksmanship), or traps and melee tricks (Survival).",
+ "traits": {
+  "Primary Ability": "Agility",
+  "Hit Point Die": "d8 per hunter level",
+  "Saving Throw Proficiencies": "Agility, Spirit",
+  "Skill Proficiencies": "Choose 3: Animal Handling, Athletics, Insight, Investigation, Nature, Perception, Stealth, Survival",
+  "Weapon Proficiencies": "Simple and martial weapons, including all bows, crossbows and firearms",
+  "Armor Training": "Light and medium armor",
+  "Starting Equipment": "Choose A or B. **(A)** Leather armor, a shortbow (or a blunderbuss for dwarves), a quiver with 60 rough arrows (or a pouch with 60 light shot), a handaxe, an explorer's pack, and 20 copper. **(B)** 1 gold"
+ },
+ "primaryAbility": "agi",
+ "hitDie": 8,
+ "hitPointsText": "At 1st level you have 8 + your Stamina modifier. Each level after that, add 1d8 (or 5) + your Stamina modifier.",
+ "saves": [
+  "agi",
+  "spi"
+ ],
+ "skillChoices": {
+  "count": 3,
+  "from": [
+   "Animal Handling",
+   "Athletics",
+   "Insight",
+   "Investigation",
+   "Nature",
+   "Perception",
+   "Stealth",
+   "Survival"
+  ]
+ },
+ "levels": [
+  {
+   "level": 1,
+   "proficiencyBonus": 2,
+   "features": [
+    "Mana",
+    "Hunter Techniques",
+    "Ammunition",
+    "Archery",
+    "Tracking",
+    "Beast Companion"
+   ],
+   "columns": {
+    "Base Mana": "6",
+    "Talent Points": "—"
+   }
+  },
+  {
+   "level": 2,
+   "proficiencyBonus": 2,
+   "features": [
+    "Talents",
+    "Aspects"
+   ],
+   "columns": {
+    "Base Mana": "7",
+    "Talent Points": "1"
+   }
+  },
+  {
+   "level": 3,
+   "proficiencyBonus": 2,
+   "features": [],
+   "columns": {
+    "Base Mana": "8",
+    "Talent Points": "2"
+   }
+  },
+  {
+   "level": 4,
+   "proficiencyBonus": 2,
+   "features": [
+    "Ability Score Improvement"
+   ],
+   "columns": {
+    "Base Mana": "9",
+    "Talent Points": "3"
+   }
+  },
+  {
+   "level": 5,
+   "proficiencyBonus": 3,
+   "features": [
+    "Extra Attack",
+    "Rank II Techniques"
+   ],
+   "columns": {
+    "Base Mana": "10",
+    "Talent Points": "4"
+   }
+  },
+  {
+   "level": 6,
+   "proficiencyBonus": 3,
+   "features": [],
+   "columns": {
+    "Base Mana": "11",
+    "Talent Points": "5"
+   }
+  },
+  {
+   "level": 7,
+   "proficiencyBonus": 3,
+   "features": [
+    "Traps"
+   ],
+   "columns": {
+    "Base Mana": "12",
+    "Talent Points": "6"
+   }
+  },
+  {
+   "level": 8,
+   "proficiencyBonus": 3,
+   "features": [
+    "Ability Score Improvement"
+   ],
+   "columns": {
+    "Base Mana": "13",
+    "Talent Points": "7"
+   }
+  },
+  {
+   "level": 9,
+   "proficiencyBonus": 4,
+   "features": [],
+   "columns": {
+    "Base Mana": "14",
+    "Talent Points": "8"
+   }
+  },
+  {
+   "level": 10,
+   "proficiencyBonus": 4,
+   "features": [],
+   "columns": {
+    "Base Mana": "15",
+    "Talent Points": "9"
+   }
+  },
+  {
+   "level": 11,
+   "proficiencyBonus": 4,
+   "features": [
+    "Efficient Shots",
+    "Rank III Techniques"
+   ],
+   "columns": {
+    "Base Mana": "16",
+    "Talent Points": "10"
+   }
+  },
+  {
+   "level": 12,
+   "proficiencyBonus": 4,
+   "features": [
+    "Ability Score Improvement"
+   ],
+   "columns": {
+    "Base Mana": "17",
+    "Talent Points": "11"
+   }
+  },
+  {
+   "level": 13,
+   "proficiencyBonus": 5,
+   "features": [],
+   "columns": {
+    "Base Mana": "18",
+    "Talent Points": "12"
+   }
+  },
+  {
+   "level": 14,
+   "proficiencyBonus": 5,
+   "features": [
+    "Dual Aspects"
+   ],
+   "columns": {
+    "Base Mana": "19",
+    "Talent Points": "13"
+   }
+  },
+  {
+   "level": 15,
+   "proficiencyBonus": 5,
+   "features": [],
+   "columns": {
+    "Base Mana": "20",
+    "Talent Points": "14"
+   }
+  },
+  {
+   "level": 16,
+   "proficiencyBonus": 5,
+   "features": [
+    "Ability Score Improvement"
+   ],
+   "columns": {
+    "Base Mana": "21",
+    "Talent Points": "15"
+   }
+  },
+  {
+   "level": 17,
+   "proficiencyBonus": 6,
+   "features": [
+    "Deadly Aim"
+   ],
+   "columns": {
+    "Base Mana": "22",
+    "Talent Points": "16"
+   }
+  },
+  {
+   "level": 18,
+   "proficiencyBonus": 6,
+   "features": [
+    "Pack Leader"
+   ],
+   "columns": {
+    "Base Mana": "23",
+    "Talent Points": "17"
+   }
+  },
+  {
+   "level": 19,
+   "proficiencyBonus": 6,
+   "features": [
+    "Ability Score Improvement"
+   ],
+   "columns": {
+    "Base Mana": "24",
+    "Talent Points": "18"
+   }
+  },
+  {
+   "level": 20,
+   "proficiencyBonus": 6,
+   "features": [
+    "Master Hunter"
+   ],
+   "columns": {
+    "Base Mana": "25",
+    "Talent Points": "19"
+   }
+  }
+ ],
+ "features": [
+  {
+   "id": "mana",
+   "name": "Mana",
+   "levels": [
+    1
+   ],
+   "text": "You have a small pool of Mana (Chapter 2). Your maximum is your Base Mana plus your Spirit modifier. Your normal weapon attacks cost nothing. Mana pays for shots, stings, Aspects and traps."
+  },
+  {
+   "id": "hunter-techniques",
+   "name": "Hunter Techniques",
+   "levels": [
+    1
+   ],
+   "text": "You learn hunter techniques as shown in the **Hunter Techniques** table. They come in these types:\n\n- **Shot.** Replaces one ranged weapon attack of your Attack action. **You can use only one Shot per turn.**\n- **Strike.** Replaces one melee weapon attack of your Attack action. **Only one Strike per turn.**\n- **Sting.** Uses your **bonus action**. Make a ranged weapon attack that deals no weapon damage. On a hit, the sting takes effect. A creature can carry only one of your stings at a time.\n- **Aspect.** Uses your bonus action (see Aspects).\n- **Trap.** Uses your action (see Traps).\n\nUnless a technique says otherwise, its saving throw DC is **8 + your Agility modifier + your proficiency bonus**."
+  },
+  {
+   "id": "ammunition",
+   "name": "Ammunition",
+   "levels": [
+    1
+   ],
+   "text": "Your bow, crossbow or gun fires ammunition, as in the SRD. Ammunition comes in quality tiers (Chapter 6) that add to damage: rough or light (+0), sharp or heavy (+1), razor or solid (+2), jagged or accurate (+3), thorium (+4). Track ammunition in stacks. After a fight, you recover half the arrows you fired (rounded down). Bullets are lost.\n\n> **The dead zone (optional).** Classic hunters couldn't shoot a target standing right next to them. 5.5E already gives disadvantage on ranged attacks while a hostile creature is within 5 feet, which is close enough. Use Wing Clip, Disengage and Frost Trap to make space."
+  },
+  {
+   "id": "archery",
+   "name": "Archery",
+   "levels": [
+    1
+   ],
+   "text": "You gain a +1 bonus to attack rolls with ranged weapons."
+  },
+  {
+   "id": "tracking",
+   "name": "Tracking",
+   "levels": [
+    1
+   ],
+   "text": "As a bonus action, you can focus on one creature type: **Beasts** at 1st level, **Humanoids** at 3rd, **Undead** at 6th, **Hidden** (creatures in Stealth or Invisible) at 8th, and **Demons, Dragons, Elementals and Giants** at 10th. For the next hour, you know the direction and rough distance of the nearest creature of that type within 1 mile, and you have advantage on Spirit (Survival) checks to track it."
+  },
+  {
+   "id": "beast-companion",
+   "name": "Beast Companion",
+   "levels": [
+    1
+   ],
+   "text": "You can tame a Beast and make it your companion (Companion rules, Chapter 2, and **Pets** below).\n\n> **Taming trial.** In Classic, hunters learned to tame through a class quest. Your GM may run one at this level."
+  },
+  {
+   "id": "talents",
+   "name": "Talents",
+   "levels": [
+    2
+   ],
+   "text": "You gain your first talent point and choose from the Beast Mastery, Marksmanship and Survival trees (below). You gain another talent point at each hunter level after this one."
+  },
+  {
+   "id": "aspects",
+   "name": "Aspects",
+   "levels": [
+    2
+   ],
+   "text": "You can take on the Aspect of an animal (see **Aspects** below). Taking on an Aspect is a bonus action that costs 1 Mana. It lasts until you take on a different one, or until you are Incapacitated. You can have only one Aspect active at a time (two from 14th level)."
+  },
+  {
+   "id": "ability-score-improvement",
+   "name": "Ability Score Improvement",
+   "levels": [
+    4,
+    8,
+    12,
+    16,
+    19
+   ],
+   "text": "Increase one ability score by 2, or two ability scores by 1 each, to a maximum of 20. With your GM's permission, you can take a general feat instead."
+  },
+  {
+   "id": "extra-attack",
+   "name": "Extra Attack",
+   "levels": [
+    5
+   ],
+   "text": "When you take the Attack action on your turn, you can attack twice instead of once."
+  },
+  {
+   "id": "traps",
+   "name": "Traps",
+   "levels": [
+    7
+   ],
+   "text": "You can lay traps (see **Traps** below)."
+  },
+  {
+   "id": "efficient-shots",
+   "name": "Efficient Shots",
+   "levels": [
+    11
+   ],
+   "text": "When you use a technique below your highest rank (downranking), it costs 1 less Mana, to a minimum of 1."
+  },
+  {
+   "id": "dual-aspects",
+   "name": "Dual Aspects",
+   "levels": [
+    14
+   ],
+   "text": "You can have two different Aspects active at the same time."
+  },
+  {
+   "id": "deadly-aim",
+   "name": "Deadly Aim",
+   "levels": [
+    17
+   ],
+   "text": "Your ranged weapon attacks score a critical hit on a roll of 19–20, and your Hunter's Mark deals **2d8** instead of 1d8."
+  },
+  {
+   "id": "pack-leader",
+   "name": "Pack Leader",
+   "levels": [
+    18
+   ],
+   "text": "Your pet gains extra hit points equal to your hunter level, and its attacks deal an extra **1d8** damage."
+  },
+  {
+   "id": "master-hunter",
+   "name": "Master Hunter",
+   "levels": [
+    20
+   ],
+   "text": "Your Agility score increases by 2, to a maximum of 22. Once on each of your turns, when you and your pet both hit the same creature, that creature takes an extra **2d6** damage.\n\n---"
+  }
+ ],
+ "abilities": [
+  {
+   "id": "arcane-shot",
+   "name": "Arcane Shot",
+   "kind": "technique",
+   "meta": [
+    "Shot",
+    "2 / 3 / 4 Mana",
+    "Cooldown"
+   ],
+   "text": "Make a ranged weapon attack. On a hit, it deals an extra **1d6** Arcane damage. *Rank II: 2d6. Rank III: 3d6.*",
+   "action": null,
+   "type": "Shot",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     4
+    ],
+    "more": false
+   },
+   "cooldown": true,
+   "perRest": null,
+   "ranks": [
+    "1d6",
+    "2d6",
+    "3d6"
+   ],
+   "level": 2
+  },
+  {
+   "id": "concussive-shot",
+   "name": "Concussive Shot",
+   "kind": "technique",
+   "meta": [
+    "Shot",
+    "2 Mana"
+   ],
+   "text": "Make a ranged weapon attack. On a hit, the target's speed is halved until the end of its next turn.",
+   "action": null,
+   "type": "Shot",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     2
+    ],
+    "more": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "level": 3
+  },
+  {
+   "id": "distracting-shot",
+   "name": "Distracting Shot",
+   "kind": "technique",
+   "meta": [
+    "Shot",
+    "2 Mana"
+   ],
+   "text": "Make a ranged weapon attack. On a hit, the target is Taunted by you until the end of your next turn (no save). Use it to pull a monster off the healer and onto your pet.",
+   "action": null,
+   "type": "Shot",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     2
+    ],
+    "more": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "level": 4
+  },
+  {
+   "id": "multi-shot",
+   "name": "Multi-Shot",
+   "kind": "technique",
+   "meta": [
+    "Shot",
+    "3 / 4 / 5 Mana",
+    "Cooldown"
+   ],
+   "text": "Make a ranged weapon attack against each of up to two creatures within 10 feet of a point you can see.",
+   "action": null,
+   "type": "Shot",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     5
+    ],
+    "more": false
+   },
+   "cooldown": true,
+   "perRest": null,
+   "level": 6
+  },
+  {
+   "id": "rapid-fire",
+   "name": "Rapid Fire",
+   "kind": "technique",
+   "meta": [
+    "Bonus Action",
+    "4 Mana"
+   ],
+   "text": "Until the end of your next turn, you can make one additional ranged weapon attack whenever you take the Attack action. Once you use Rapid Fire, you can't use it again until you finish a short or long rest.",
+   "action": "Bonus Action",
+   "type": "Bonus Action",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     4
+    ],
+    "more": false
+   },
+   "cooldown": false,
+   "perRest": "short",
+   "level": 9
+  },
+  {
+   "id": "tranquilizing-shot",
+   "name": "Tranquilizing Shot",
+   "kind": "technique",
+   "meta": [
+    "Shot",
+    "4 Mana"
+   ],
+   "text": "Make a ranged weapon attack. On a hit, one magical or frenzied effect that is strengthening the target ends (for example a rage, a haste or a battle frenzy). This includes the \"frenzy\" ability of raid bosses.",
+   "action": null,
+   "type": "Shot",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     4
+    ],
+    "more": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "level": 20
+  },
+  {
+   "id": "volley",
+   "name": "Volley",
+   "kind": "technique",
+   "meta": [
+    "Action",
+    "5 / 7 Mana per round",
+    "Channeled, up to 3 rounds; Rank II and III only"
+   ],
+   "text": "Arrows rain on a 20-foot-radius area within your weapon's normal range. When you use it, and each time you continue it, each creature in the area takes **2d6** Arcane damage (Rank III: 3d6), with no save.",
+   "action": "Action",
+   "type": "Action",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     7
+    ],
+    "more": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "ranks": [
+    "2d6",
+    null,
+    "3d6), with no save"
+   ],
+   "level": 14
+  },
+  {
+   "id": "scorpid-sting",
+   "name": "Scorpid Sting",
+   "kind": "technique",
+   "meta": [
+    "Sting",
+    "2 Mana"
+   ],
+   "text": "For 1 minute, the target subtracts 1d4 from its attack rolls. It makes a Stamina saving throw at the end of each of its turns, ending the effect on a success.",
+   "action": null,
+   "type": "Sting",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     2
+    ],
+    "more": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "level": 8
+  },
+  {
+   "id": "serpent-sting",
+   "name": "Serpent Sting",
+   "kind": "technique",
+   "meta": [
+    "Sting",
+    "2 / 3 / 4 Mana"
+   ],
+   "text": "The target takes **1d6** Nature damage at the start of each of its turns for 4 rounds. *Rank II: 2d6. Rank III: 3d6.*",
+   "action": null,
+   "type": "Sting",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     4
+    ],
+    "more": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "ranks": [
+    "1d6",
+    "2d6",
+    "3d6"
+   ],
+   "level": 2
+  },
+  {
+   "id": "viper-sting",
+   "name": "Viper Sting",
+   "kind": "technique",
+   "meta": [
+    "Sting",
+    "2 Mana"
+   ],
+   "text": "For 3 rounds, at the start of each of its turns, a spellcasting target must succeed on a Stamina save, or you regain 1d6 Mana and it has disadvantage on its next spell attack (or its next spell's save DC drops by 2).",
+   "action": null,
+   "type": "Sting",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     2
+    ],
+    "more": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "level": 12
+  },
+  {
+   "id": "disengage",
+   "name": "Disengage",
+   "kind": "technique",
+   "meta": [
+    "Bonus Action",
+    "1 Mana"
+   ],
+   "text": "You take the Disengage action and leap up to 10 feet away from a creature within 5 feet of you. Any creature Taunted by you is no longer Taunted.",
+   "action": "Bonus Action",
+   "type": "Bonus Action",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     1
+    ],
+    "more": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "level": 7
+  },
+  {
+   "id": "mongoose-bite",
+   "name": "Mongoose Bite",
+   "kind": "technique",
+   "meta": [
+    "Reaction",
+    "2 / 3 / 4 Mana"
+   ],
+   "text": "When a creature misses you with a melee attack, make one melee weapon attack against it. On a hit, it deals an extra **1d8** damage. *Rank II: 2d8. Rank III: 3d8.*",
+   "action": "Reaction",
+   "type": "Reaction",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     4
+    ],
+    "more": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "ranks": [
+    "1d8",
+    "2d8",
+    "3d8"
+   ],
+   "level": 6
+  },
+  {
+   "id": "raptor-strike",
+   "name": "Raptor Strike",
+   "kind": "technique",
+   "meta": [
+    "Strike",
+    "1 / 2 / 3 Mana"
+   ],
+   "text": "Make a melee weapon attack. On a hit, it deals an extra **1d6** damage. *Rank II: 2d6. Rank III: 3d6.*",
+   "action": null,
+   "type": "Strike",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     3
+    ],
+    "more": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "ranks": [
+    "1d6",
+    "2d6",
+    "3d6"
+   ],
+   "level": 1
+  },
+  {
+   "id": "wing-clip",
+   "name": "Wing Clip",
+   "kind": "technique",
+   "meta": [
+    "Strike",
+    "1 Mana"
+   ],
+   "text": "Make a melee weapon attack. On a hit, the target's speed is halved until the end of its next turn. Then you can move up to half your speed without provoking opportunity attacks from it.",
+   "action": null,
+   "type": "Strike",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     1
+    ],
+    "more": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "level": 4
+  },
+  {
+   "id": "beast-lore",
+   "name": "Beast Lore",
+   "kind": "technique",
+   "meta": [
+    "Action",
+    "1 Mana"
+   ],
+   "text": "You learn a Beast's hit points, AC, attacks, diet and whether it can be tamed.",
+   "action": "Action",
+   "type": "Action",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     1
+    ],
+    "more": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "level": 8
+  },
+  {
+   "id": "eagle-eye",
+   "name": "Eagle Eye",
+   "kind": "technique",
+   "meta": [
+    "Action",
+    "2 Mana",
+    "Concentration, up to 1 minute"
+   ],
+   "text": "You see a point up to 1 mile away as if you were standing there.",
+   "action": "Action",
+   "type": "Action",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     2
+    ],
+    "more": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "level": 5
+  },
+  {
+   "id": "eyes-of-the-beast",
+   "name": "Eyes of the Beast",
+   "kind": "technique",
+   "meta": [
+    "Action",
+    "2 Mana",
+    "Concentration, up to 10 minutes"
+   ],
+   "text": "You see through your pet's eyes and control its movement directly. Your own body is Incapacitated.",
+   "action": "Action",
+   "type": "Action",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     2
+    ],
+    "more": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "level": 5
+  },
+  {
+   "id": "feign-death",
+   "name": "Feign Death",
+   "kind": "technique",
+   "meta": [
+    "Reaction or Bonus Action",
+    "2 Mana"
+   ],
+   "text": "You fall Prone and appear dead. Each creature that was hostile to you must succeed on a Spirit (Insight) check against your technique DC or treat you as dead and turn to other targets. Creatures Taunted by you stop being Taunted. The effect ends when you move or act. Once you use Feign Death, you can't use it again until you finish a short or long rest.",
+   "action": "Bonus Action",
+   "type": "Reaction or Bonus Action",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     2
+    ],
+    "more": false
+   },
+   "cooldown": false,
+   "perRest": "short",
+   "level": 10
+  },
+  {
+   "id": "flare",
+   "name": "Flare",
+   "kind": "technique",
+   "meta": [
+    "Action",
+    "2 Mana"
+   ],
+   "text": "A flare lights a 20-foot-radius area within 60 feet for 1 minute. Creatures in it can't be Invisible or benefit from Stealth.",
+   "action": "Action",
+   "type": "Action",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     2
+    ],
+    "more": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "level": 11
+  },
+  {
+   "id": "hunter-s-mark",
+   "name": "Hunter's Mark",
+   "kind": "technique",
+   "meta": [
+    "Bonus Action",
+    "1 Mana"
+   ],
+   "text": "You mark a creature you can see within 120 feet for 1 minute. It can't become hidden from you, and once per turn, one of your ranged weapon hits against it deals an extra **1d4** damage. You can mark only one creature at a time. *Rank II: 1d6. Rank III: 1d8, on every ranged hit against it instead of once per turn.*",
+   "action": "Bonus Action",
+   "type": "Bonus Action",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     1
+    ],
+    "more": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "ranks": [
+    "1d4",
+    "1d6",
+    "1d8, on every ranged hit against it instead of once per turn"
+   ],
+   "level": 2
+  },
+  {
+   "id": "scare-beast",
+   "name": "Scare Beast",
+   "kind": "technique",
+   "meta": [
+    "Action",
+    "2 Mana"
+   ],
+   "text": "A Beast within 60 feet must succeed on a Spirit saving throw or be Frightened of you for 1 minute. It repeats the save at the end of each of its turns, and the effect ends if it takes damage from an attack. Only one creature at a time.",
+   "action": "Action",
+   "type": "Action",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     2
+    ],
+    "more": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "level": 5
+  }
+ ],
+ "talentTrees": [
+  {
+   "id": "beast-mastery",
+   "name": "Beast Mastery",
+   "blurb": "The beast master: a tougher, deadlier pet that finishes in Bestial Wrath.",
+   "tiers": [
+    {
+     "tier": 1,
+     "points": 0,
+     "talents": [
+      {
+       "id": "improved-aspect-of-the-hawk",
+       "name": "Improved Aspect of the Hawk",
+       "ranks": 2,
+       "text": "While Aspect of the Hawk is active, when you hit with a ranged weapon attack, roll a d20. On a 20 (rank 1) or 19–20 (rank 2), you gain **Quick Shots**: you can make one extra ranged attack the next time you take the Attack action before the end of your next turn."
+      },
+      {
+       "id": "endurance-training",
+       "name": "Endurance Training",
+       "ranks": 2,
+       "text": "Your pet has extra hit points equal to your hunter level per rank."
+      },
+      {
+       "id": "improved-aspect-of-the-monkey",
+       "name": "Improved Aspect of the Monkey",
+       "ranks": 1,
+       "text": "Aspect of the Monkey also gives +1 to Agility saving throws."
+      }
+     ]
+    },
+    {
+     "tier": 2,
+     "points": 3,
+     "talents": [
+      {
+       "id": "thick-hide",
+       "name": "Thick Hide",
+       "ranks": 1,
+       "text": "Your pet gains +1 to AC."
+      },
+      {
+       "id": "improved-revive-pet",
+       "name": "Improved Revive Pet",
+       "ranks": 1,
+       "text": "Revive Pet takes an action instead of 1 minute, and the pet returns with full hit points. Once you revive this way, you can't do so again until you finish a long rest."
+      },
+      {
+       "id": "pathfinding",
+       "name": "Pathfinding",
+       "ranks": 1,
+       "text": "Aspect of the Cheetah and Aspect of the Pack give 10 more feet of speed."
+      },
+      {
+       "id": "bestial-swiftness",
+       "name": "Bestial Swiftness",
+       "ranks": 1,
+       "text": "Your pet's speed increases by 10 feet."
+      },
+      {
+       "id": "unleashed-fury",
+       "name": "Unleashed Fury",
+       "ranks": 2,
+       "text": "Your pet's attacks deal +1 damage per rank."
+      }
+     ]
+    },
+    {
+     "tier": 3,
+     "points": 6,
+     "talents": [
+      {
+       "id": "improved-mend-pet",
+       "name": "Improved Mend Pet",
+       "ranks": 1,
+       "text": "Mend Pet also ends one poison, disease, curse or magical effect on your pet."
+      },
+      {
+       "id": "ferocity",
+       "name": "Ferocity",
+       "ranks": 1,
+       "text": "Your pet's attacks score a critical hit on 19–20."
+      },
+      {
+       "id": "spirit-bond",
+       "name": "Spirit Bond",
+       "ranks": 2,
+       "text": "At the start of each of your turns, you and your pet each regain 1 hit point per rank, as long as you both have at least 1 hit point."
+      },
+      {
+       "id": "intimidation",
+       "name": "Intimidation",
+       "ranks": 1,
+       "text": "*Command your pet with your bonus action.* Its next hit before the end of your next turn also forces a Stamina save. On a failure, the target is Stunned until the start of your next turn. Once you use this talent, you can't use it again until you finish a short or long rest."
+      }
+     ]
+    },
+    {
+     "tier": 4,
+     "points": 9,
+     "talents": [
+      {
+       "id": "bestial-discipline",
+       "name": "Bestial Discipline",
+       "ranks": 1,
+       "text": "Your pet has advantage on its first attack roll in each combat, and on Growl's DC rolls it uses your DC + 2."
+      },
+      {
+       "id": "frenzy",
+       "name": "Frenzy",
+       "ranks": 2,
+       "text": "When your pet scores a critical hit, it can immediately make one more attack (rank 1, once per round; rank 2, no limit, but the extra attack can't trigger Frenzy)."
+      }
+     ]
+    },
+    {
+     "tier": 5,
+     "points": 12,
+     "talents": [
+      {
+       "id": "bestial-wrath",
+       "name": "Bestial Wrath",
+       "ranks": 1,
+       "text": "*Bonus Action, 4 Mana.* For 1 minute, your pet's attacks deal an extra **1d8** damage, and it is immune to the Charmed, Frightened and Incapacitated conditions. Once you use this talent, you can't use it again until you finish a short or long rest."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "marksmanship",
+   "name": "Marksmanship",
+   "blurb": "The sharpshooter: Aimed Shot, Scatter Shot and Trueshot Aura.",
+   "tiers": [
+    {
+     "tier": 1,
+     "points": 0,
+     "talents": [
+      {
+       "id": "improved-concussive-shot",
+       "name": "Improved Concussive Shot",
+       "ranks": 1,
+       "text": "A creature hit by Concussive Shot must also succeed on a Stamina save or be Stunned until the start of your next turn. Once a creature fails, it can't be stunned this way again until you finish a short rest."
+      },
+      {
+       "id": "efficiency",
+       "name": "Efficiency",
+       "ranks": 1,
+       "text": "Your Shots and Stings cost 1 less Mana (minimum 1)."
+      },
+      {
+       "id": "improved-hunter-s-mark",
+       "name": "Improved Hunter's Mark",
+       "ranks": 1,
+       "text": "Hunter's Mark's extra damage also applies to melee hits, from you and your allies."
+      },
+      {
+       "id": "lethal-shots",
+       "name": "Lethal Shots",
+       "ranks": 1,
+       "text": "+1 to your critical range with ranged weapon attacks."
+      }
+     ]
+    },
+    {
+     "tier": 2,
+     "points": 3,
+     "talents": [
+      {
+       "id": "aimed-shot",
+       "name": "Aimed Shot",
+       "ranks": 1,
+       "text": "*Shot · 3 / 5 / 7 Mana · Cooldown.* Usable only if you haven't moved this turn; your speed becomes 0 for the rest of the turn. Make a ranged weapon attack. On a hit, it deals an extra **2d8** damage. *Rank II: 4d8. Rank III: 6d8.*"
+      },
+      {
+       "id": "improved-arcane-shot",
+       "name": "Improved Arcane Shot",
+       "ranks": 1,
+       "text": "Arcane Shot no longer has Cooldown."
+      },
+      {
+       "id": "hawk-eye",
+       "name": "Hawk Eye",
+       "ranks": 1,
+       "text": "Attacking at long range doesn't give you disadvantage."
+      },
+      {
+       "id": "improved-serpent-sting",
+       "name": "Improved Serpent Sting",
+       "ranks": 2,
+       "text": "Serpent Sting deals +1 damage per tick per rank."
+      }
+     ]
+    },
+    {
+     "tier": 3,
+     "points": 6,
+     "talents": [
+      {
+       "id": "mortal-shots",
+       "name": "Mortal Shots",
+       "ranks": 2,
+       "text": "When you score a critical hit with a ranged weapon, roll one extra weapon damage die per rank."
+      },
+      {
+       "id": "scatter-shot",
+       "name": "Scatter Shot",
+       "ranks": 1,
+       "text": "*Shot · 2 Mana.* Make a ranged weapon attack within 30 feet that deals half damage. On a hit, the target is Incapacitated until the start of your next turn, or until it takes damage. Once you use this talent, you can't use it again until you finish a short or long rest."
+      },
+      {
+       "id": "improved-scorpid-sting",
+       "name": "Improved Scorpid Sting",
+       "ranks": 1,
+       "text": "Scorpid Sting also gives the target −1 to AC."
+      }
+     ]
+    },
+    {
+     "tier": 4,
+     "points": 9,
+     "talents": [
+      {
+       "id": "barrage",
+       "name": "Barrage",
+       "ranks": 2,
+       "text": "Multi-Shot and Volley deal one extra damage die per rank."
+      },
+      {
+       "id": "ranged-weapon-specialization",
+       "name": "Ranged Weapon Specialization",
+       "ranks": 2,
+       "text": "+1 damage per rank with ranged weapons."
+      }
+     ]
+    },
+    {
+     "tier": 5,
+     "points": 12,
+     "talents": [
+      {
+       "id": "trueshot-aura",
+       "name": "Trueshot Aura",
+       "ranks": 1,
+       "text": "You and each ally within 30 feet of you can add **1d4** to one weapon damage roll on each of your turns. This stacks with Battle Shout."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "survival",
+   "name": "Survival",
+   "blurb": "The trapper and skirmisher: melee tricks, better traps and Wyvern Sting.",
+   "tiers": [
+    {
+     "tier": 1,
+     "points": 0,
+     "talents": [
+      {
+       "id": "monster-slaying",
+       "name": "Monster Slaying",
+       "ranks": 2,
+       "text": "+1 damage per rank against Beasts, Giants and Dragons."
+      },
+      {
+       "id": "humanoid-slaying",
+       "name": "Humanoid Slaying",
+       "ranks": 2,
+       "text": "+1 damage per rank against Humanoids."
+      },
+      {
+       "id": "deflection",
+       "name": "Deflection",
+       "ranks": 1,
+       "text": "+1 to AC against melee attacks."
+      }
+     ]
+    },
+    {
+     "tier": 2,
+     "points": 3,
+     "talents": [
+      {
+       "id": "entrapment",
+       "name": "Entrapment",
+       "ranks": 1,
+       "text": "A creature damaged by your Immolation or Explosive Trap also has its speed reduced to 0 until the end of its next turn."
+      },
+      {
+       "id": "savage-strikes",
+       "name": "Savage Strikes",
+       "ranks": 1,
+       "text": "Raptor Strike and Mongoose Bite score a critical hit on 18–20."
+      },
+      {
+       "id": "improved-wing-clip",
+       "name": "Improved Wing Clip",
+       "ranks": 1,
+       "text": "A creature hit by Wing Clip must succeed on a Stamina save, or its speed becomes 0 until the end of its next turn."
+      },
+      {
+       "id": "clever-traps",
+       "name": "Clever Traps",
+       "ranks": 2,
+       "text": "Your trap DCs increase by 1 per rank, and Freezing Trap's duration doubles at rank 2."
+      }
+     ]
+    },
+    {
+     "tier": 3,
+     "points": 6,
+     "talents": [
+      {
+       "id": "survivalist",
+       "name": "Survivalist",
+       "ranks": 1,
+       "text": "Your hit point maximum increases by 1 per hunter level."
+      },
+      {
+       "id": "deterrence",
+       "name": "Deterrence",
+       "ranks": 1,
+       "text": "*Reaction, when you are attacked.* You gain +5 to AC until the start of your next turn, possibly causing the triggering attack to miss. Once you use this talent, you can't use it again until you finish a short or long rest."
+      },
+      {
+       "id": "trap-mastery",
+       "name": "Trap Mastery",
+       "ranks": 1,
+       "text": "You can have two traps set at once, and creatures have disadvantage on checks to spot them."
+      },
+      {
+       "id": "surefooted",
+       "name": "Surefooted",
+       "ranks": 1,
+       "text": "You gain +1 to attack rolls, and advantage on saves against effects that reduce your speed."
+      },
+      {
+       "id": "improved-feign-death",
+       "name": "Improved Feign Death",
+       "ranks": 1,
+       "text": "The Insight check against your Feign Death has disadvantage."
+      }
+     ]
+    },
+    {
+     "tier": 4,
+     "points": 9,
+     "talents": [
+      {
+       "id": "killer-instinct",
+       "name": "Killer Instinct",
+       "ranks": 1,
+       "text": "+1 to your critical range with all weapon attacks."
+      },
+      {
+       "id": "counterattack",
+       "name": "Counterattack",
+       "ranks": 1,
+       "text": "*Reaction, 2 Mana.* When a creature misses you with a melee attack, make one melee weapon attack against it. On a hit, its speed becomes 0 until the end of its next turn. Can be used instead of Mongoose Bite."
+      },
+      {
+       "id": "lightning-reflexes",
+       "name": "Lightning Reflexes",
+       "ranks": 2,
+       "text": "Your Agility score increases by 1 per rank, to a maximum of 22."
+      }
+     ]
+    },
+    {
+     "tier": 5,
+     "points": 12,
+     "talents": [
+      {
+       "id": "wyvern-sting",
+       "name": "Wyvern Sting",
+       "ranks": 1,
+       "text": "*Sting · 4 Mana.* On a hit, the target must succeed on a Stamina save or fall Unconscious for 1 minute. It wakes if it takes damage. When it wakes, it takes **2d6** Nature damage at the start of each of its next 2 turns (Rank III: 3d6). Once you use this talent, you can't use it again until you finish a short or long rest.\n\n---"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "builds": [
+  {
+   "name": "Beast Master",
+   "split": "31/20/0",
+   "picks": "13 Beast Mastery (Bestial Wrath, Frenzy), 6 Marksmanship (Efficiency, Lethal Shots, Improved Concussive Shot, Aimed Shot, Hawk Eye, Improved Arcane Shot)"
+  },
+  {
+   "name": "Marksman Raider",
+   "split": "20/31/0",
+   "picks": "13 Marksmanship (Trueshot Aura, Barrage, Mortal Shots), 6 Beast Mastery (Improved Aspect of the Hawk, Endurance Training, Unleashed Fury)"
+  },
+  {
+   "name": "Survival Trapper",
+   "split": "0/20/31",
+   "picks": "13 Survival (Wyvern Sting, Killer Instinct, Deterrence), 6 Marksmanship (Efficiency, Lethal Shots, Improved Concussive Shot, Aimed Shot, Hawk Eye, Improved Arcane Shot)"
+  }
+ ],
+ "tips": [
+  "**A typical turn:** Hunter's Mark or a Sting with your bonus action, then the Attack action with one Shot mixed in. Your pet attacks for free.",
+  "**Let the pet tank.** Use Distracting Shot or Growl to keep enemies on the pet, not you.",
+  "**Buy ammunition.** Better arrows are one of your cheapest damage upgrades.",
+  "**Set a trap before the pull.** Freezing Trap on the patrol's path takes one enemy out of the fight before it starts.",
+  "**Feign Death** clears Taunts and gets enemies off you. It's your best escape."
+ ]
+}

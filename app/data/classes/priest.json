@@ -1,0 +1,1765 @@
+{
+ "id": "priest",
+ "name": "Priest",
+ "intro": "> *A dwarf of the Explorers' League keeps an entire expedition alive in the dark of Uldaman. A night elf priestess of Elune calls down starlight on the satyrs of Ashenvale. A Forsaken who once served the Light now whispers in Shadow, and their enemies tear at their own minds. All three are priests. They hold the power of life and death and decide who gets which.*\n\nPriests are the party's healers, and their Mana pool is the real health bar of every group. They shield allies with **Power Word: Shield**, heal over time with **Renew**, and keep **Flash Heal** ready for emergencies. They know how to save Mana by casting lower ranks of their spells. The other side of the priest is Shadow: curses that eat at the mind, Mind Flay, and Psychic Scream. Talents take a priest toward willpower and mana efficiency (Discipline), pure healing (Holy), or the dark (Shadow).",
+ "traits": {
+  "Primary Ability": "Spirit",
+  "Hit Point Die": "d6 per priest level",
+  "Saving Throw Proficiencies": "Spirit, Presence",
+  "Skill Proficiencies": "Choose 2: Arcana, History, Insight, Medicine, Persuasion, Religion",
+  "Weapon Proficiencies": "Daggers, one-handed maces, quarterstaffs, wands",
+  "Armor Training": "None (priests wear cloth and rely on Inner Fire)",
+  "Starting Equipment": "Choose A or B. **(A)** An apprentice's wand, a mace, a robe, a holy symbol, a priest's pack, 4 rations of water, and 30 copper. **(B)** 1 gold"
+ },
+ "primaryAbility": "spi",
+ "hitDie": 6,
+ "hitPointsText": "At 1st level you have 6 + your Stamina modifier. Each level after that, add 1d6 (or 4) + your Stamina modifier.",
+ "saves": [
+  "spi",
+  "pre"
+ ],
+ "skillChoices": {
+  "count": 2,
+  "from": [
+   "Arcana",
+   "History",
+   "Insight",
+   "Medicine",
+   "Persuasion",
+   "Religion"
+  ]
+ },
+ "levels": [
+  {
+   "level": 1,
+   "proficiencyBonus": 2,
+   "features": [
+    "Mana",
+    "Spellcasting",
+    "Wand Training",
+    "Empowered Spells",
+    "Spiritual Flow"
+   ],
+   "columns": {
+    "Base Mana": "10",
+    "Talent Points": "—"
+   }
+  },
+  {
+   "level": 2,
+   "proficiencyBonus": 2,
+   "features": [
+    "Talents"
+   ],
+   "columns": {
+    "Base Mana": "12",
+    "Talent Points": "1"
+   }
+  },
+  {
+   "level": 3,
+   "proficiencyBonus": 2,
+   "features": [],
+   "columns": {
+    "Base Mana": "14",
+    "Talent Points": "2"
+   }
+  },
+  {
+   "level": 4,
+   "proficiencyBonus": 2,
+   "features": [
+    "Ability Score Improvement",
+    "Racial Prayers"
+   ],
+   "columns": {
+    "Base Mana": "16",
+    "Talent Points": "3"
+   }
+  },
+  {
+   "level": 5,
+   "proficiencyBonus": 3,
+   "features": [
+    "Rank II Spells"
+   ],
+   "columns": {
+    "Base Mana": "18",
+    "Talent Points": "4"
+   }
+  },
+  {
+   "level": 6,
+   "proficiencyBonus": 3,
+   "features": [],
+   "columns": {
+    "Base Mana": "20",
+    "Talent Points": "5"
+   }
+  },
+  {
+   "level": 7,
+   "proficiencyBonus": 3,
+   "features": [
+    "Shepherd of the Fallen"
+   ],
+   "columns": {
+    "Base Mana": "22",
+    "Talent Points": "6"
+   }
+  },
+  {
+   "level": 8,
+   "proficiencyBonus": 3,
+   "features": [
+    "Ability Score Improvement"
+   ],
+   "columns": {
+    "Base Mana": "24",
+    "Talent Points": "7"
+   }
+  },
+  {
+   "level": 9,
+   "proficiencyBonus": 4,
+   "features": [
+    "Blessed Strikes"
+   ],
+   "columns": {
+    "Base Mana": "26",
+    "Talent Points": "8"
+   }
+  },
+  {
+   "level": 10,
+   "proficiencyBonus": 4,
+   "features": [],
+   "columns": {
+    "Base Mana": "28",
+    "Talent Points": "9"
+   }
+  },
+  {
+   "level": 11,
+   "proficiencyBonus": 4,
+   "features": [
+    "Efficient Casting",
+    "Rank III Spells"
+   ],
+   "columns": {
+    "Base Mana": "30",
+    "Talent Points": "10"
+   }
+  },
+  {
+   "level": 12,
+   "proficiencyBonus": 4,
+   "features": [
+    "Ability Score Improvement"
+   ],
+   "columns": {
+    "Base Mana": "32",
+    "Talent Points": "11"
+   }
+  },
+  {
+   "level": 13,
+   "proficiencyBonus": 5,
+   "features": [],
+   "columns": {
+    "Base Mana": "34",
+    "Talent Points": "12"
+   }
+  },
+  {
+   "level": 14,
+   "proficiencyBonus": 5,
+   "features": [
+    "Improved Blessed Strikes",
+    "Serene Mind"
+   ],
+   "columns": {
+    "Base Mana": "36",
+    "Talent Points": "13"
+   }
+  },
+  {
+   "level": 15,
+   "proficiencyBonus": 5,
+   "features": [],
+   "columns": {
+    "Base Mana": "38",
+    "Talent Points": "14"
+   }
+  },
+  {
+   "level": 16,
+   "proficiencyBonus": 5,
+   "features": [
+    "Ability Score Improvement"
+   ],
+   "columns": {
+    "Base Mana": "40",
+    "Talent Points": "15"
+   }
+  },
+  {
+   "level": 17,
+   "proficiencyBonus": 6,
+   "features": [
+    "Unshakable Faith"
+   ],
+   "columns": {
+    "Base Mana": "42",
+    "Talent Points": "16"
+   }
+  },
+  {
+   "level": 18,
+   "proficiencyBonus": 6,
+   "features": [
+    "Signature Spells"
+   ],
+   "columns": {
+    "Base Mana": "44",
+    "Talent Points": "17"
+   }
+  },
+  {
+   "level": 19,
+   "proficiencyBonus": 6,
+   "features": [
+    "Ability Score Improvement"
+   ],
+   "columns": {
+    "Base Mana": "46",
+    "Talent Points": "18"
+   }
+  },
+  {
+   "level": 20,
+   "proficiencyBonus": 6,
+   "features": [
+    "High Priest"
+   ],
+   "columns": {
+    "Base Mana": "48",
+    "Talent Points": "19"
+   }
+  }
+ ],
+ "features": [
+  {
+   "id": "spiritual-flow",
+   "name": "Spiritual Flow",
+   "levels": [
+    1
+   ],
+   "text": "Your Spirit keeps refilling you even while you work. Your Spirit Regeneration also works on turns after you spent Mana, at half the normal amount (minimum 1)."
+  },
+  {
+   "id": "mana",
+   "name": "Mana",
+   "levels": [
+    1
+   ],
+   "text": "You have a pool of Mana (Chapter 2). Your maximum is your Base Mana plus your Spirit modifier."
+  },
+  {
+   "id": "spellcasting",
+   "name": "Spellcasting",
+   "levels": [
+    1
+   ],
+   "text": "You know every priest spell of your level or lower on the **Priest Spells** table. **Spirit** is your spellcasting ability.\n\n- **Spell save DC** = 8 + your proficiency bonus + your Spirit modifier\n- **Spell attack bonus** = your proficiency bonus + your Spirit modifier\n\n**Healing and Undead.** Your healing spells have no effect on Undead or Constructs, except creatures with the Forsaken's Humanoid type, who can be healed normally."
+  },
+  {
+   "id": "wand-training",
+   "name": "Wand Training",
+   "levels": [
+    1
+   ],
+   "text": "You are proficient with wands, and your wand attacks use Spirit. A wand attack costs no Mana and counts as not spending Mana for Spirit Regeneration."
+  },
+  {
+   "id": "empowered-spells",
+   "name": "Empowered Spells",
+   "levels": [
+    1
+   ],
+   "text": "When you cast a priest spell that deals damage, add your Spirit modifier to one damage roll of that spell."
+  },
+  {
+   "id": "talents",
+   "name": "Talents",
+   "levels": [
+    2
+   ],
+   "text": "You gain your first talent point and choose from the Discipline, Holy and Shadow trees (below). You gain another talent point at each priest level after this one."
+  },
+  {
+   "id": "ability-score-improvement",
+   "name": "Ability Score Improvement",
+   "levels": [
+    4,
+    8,
+    12,
+    16,
+    19
+   ],
+   "text": "Increase one ability score by 2, or two ability scores by 1 each, to a maximum of 20. With your GM's permission, you can take a general feat instead."
+  },
+  {
+   "id": "racial-prayers",
+   "name": "Racial Prayers",
+   "levels": [
+    4
+   ],
+   "text": "Your people's faith teaches you a unique prayer. You learn the spells listed for your race under **Racial Prayers** (below). If your race has none (or your table ignores Classic Restrictions), choose any one racial prayer."
+  },
+  {
+   "id": "shepherd-of-the-fallen",
+   "name": "Shepherd of the Fallen",
+   "levels": [
+    7
+   ],
+   "text": "When you cast Resurrection, the creature returns with half its hit points and Mana instead of a quarter. If your table uses Death and the Spirit Healer, a creature you resurrect never suffers gear damage."
+  },
+  {
+   "id": "blessed-strikes",
+   "name": "Blessed Strikes",
+   "levels": [
+    9
+   ],
+   "text": "Once on each of your turns, when you deal damage with a Holy spell, you can add **2d8** Holy damage to it. At 14th level (**Improved Blessed Strikes**), this becomes **4d8**."
+  },
+  {
+   "id": "efficient-casting",
+   "name": "Efficient Casting",
+   "levels": [
+    11
+   ],
+   "text": "When you cast a spell below your highest rank (downranking), it costs 1 less Mana, to a minimum of 1."
+  },
+  {
+   "id": "serene-mind",
+   "name": "Serene Mind",
+   "levels": [
+    14
+   ],
+   "text": "You have advantage on Concentration saving throws."
+  },
+  {
+   "id": "unshakable-faith",
+   "name": "Unshakable Faith",
+   "levels": [
+    17
+   ],
+   "text": "You are immune to the Frightened condition, and you have advantage on saving throws against being Charmed."
+  },
+  {
+   "id": "signature-spells",
+   "name": "Signature Spells",
+   "levels": [
+    18
+   ],
+   "text": "Choose two priest spells you know that cost Mana. You can cast the **Rank I** version of each without spending Mana. When you finish a long rest, you can swap either choice for another spell."
+  },
+  {
+   "id": "high-priest",
+   "name": "High Priest",
+   "levels": [
+    20
+   ],
+   "text": "Your maximum Mana increases by your Spirit score. Once per turn, when you restore hit points to a creature, you can treat any healing die that rolls 1 or 2 as a 3.\n\n---"
+  }
+ ],
+ "abilities": [
+  {
+   "id": "flash-heal",
+   "name": "Flash Heal",
+   "kind": "spell",
+   "meta": [
+    "Holy",
+    "Bonus Action",
+    "60 ft",
+    "Mana 5 / 7 / 9"
+   ],
+   "text": "A creature you can see regains **2d8** + your Spirit modifier hit points. *Rank II: 3d8. Rank III: 4d8.*",
+   "action": "Bonus Action",
+   "school": "Holy",
+   "range": "60 ft",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     5,
+     7,
+     9
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "ranks": [
+    "2d8",
+    "3d8",
+    "4d8"
+   ],
+   "level": 7
+  },
+  {
+   "id": "greater-heal",
+   "name": "Greater Heal",
+   "kind": "spell",
+   "meta": [
+    "Holy",
+    "Slow Cast",
+    "60 ft",
+    "Mana 12 / 15 (Rank II and III only)"
+   ],
+   "text": "When the spell resolves, a creature you can see regains **9d8** + your Spirit modifier hit points. *Rank III: 12d8.*",
+   "action": "Slow Cast",
+   "school": "Holy",
+   "range": "60 ft",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     null,
+     12,
+     15
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "ranks": [
+    null,
+    "9d8",
+    "12d8"
+   ],
+   "level": 14
+  },
+  {
+   "id": "heal",
+   "name": "Heal",
+   "kind": "spell",
+   "meta": [
+    "Holy",
+    "Action",
+    "60 ft",
+    "Mana 5 / 7 / 9"
+   ],
+   "text": "A creature you can see regains **3d8** + your Spirit modifier hit points. *Rank II: 5d8. Rank III: 7d8.*",
+   "action": "Action",
+   "school": "Holy",
+   "range": "60 ft",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     5,
+     7,
+     9
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "ranks": [
+    "3d8",
+    "5d8",
+    "7d8"
+   ],
+   "level": 6
+  },
+  {
+   "id": "lesser-heal",
+   "name": "Lesser Heal",
+   "kind": "spell",
+   "meta": [
+    "Holy",
+    "Action",
+    "60 ft",
+    "Mana 3 (one rank)"
+   ],
+   "text": "A creature you can see regains **3d8** + your Spirit modifier hit points.",
+   "action": "Action",
+   "school": "Holy",
+   "range": "60 ft",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     3
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "ranks": [
+    "3d8",
+    null,
+    null
+   ],
+   "level": 1
+  },
+  {
+   "id": "power-word-shield",
+   "name": "Power Word: Shield",
+   "kind": "spell",
+   "meta": [
+    "Discipline",
+    "Bonus Action",
+    "60 ft",
+    "Mana 3 / 5 / 7"
+   ],
+   "text": "A creature you can see gains temporary hit points equal to **3d6** + your Spirit modifier for 1 minute. While it has them, it has advantage on Concentration saves. Afterward, the creature has **Weakened Soul** for 3 rounds and can't be shielded again until that ends. *Rank II: 4d6. Rank III: 6d6.*",
+   "action": "Bonus Action",
+   "school": "Discipline",
+   "range": "60 ft",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     3,
+     5,
+     7
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "ranks": [
+    "3d6",
+    "4d6",
+    "6d6"
+   ],
+   "level": 2
+  },
+  {
+   "id": "prayer-of-healing",
+   "name": "Prayer of Healing",
+   "kind": "spell",
+   "meta": [
+    "Holy",
+    "Action",
+    "Self (30-ft radius)",
+    "Mana 16 (Rank III only)"
+   ],
+   "text": "You and each ally within 30 feet of you regain **5d8** + your Spirit modifier hit points.",
+   "action": "Action",
+   "school": "Holy",
+   "range": "Self (30-ft radius)",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     null,
+     null,
+     16
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "ranks": [
+    null,
+    null,
+    "5d8"
+   ],
+   "level": 12
+  },
+  {
+   "id": "renew",
+   "name": "Renew",
+   "kind": "spell",
+   "meta": [
+    "Holy",
+    "Bonus Action",
+    "60 ft",
+    "Mana 3 / 4 / 5"
+   ],
+   "text": "At the start of each of its next 4 turns, a creature you can see regains **2d6** hit points. A creature can have only one Renew at a time. *Rank II: 3d6. Rank III: 4d6.*",
+   "action": "Bonus Action",
+   "school": "Holy",
+   "range": "60 ft",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     3,
+     4,
+     5
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "ranks": [
+    "2d6",
+    "3d6",
+    "4d6"
+   ],
+   "level": 3
+  },
+  {
+   "id": "resurrection",
+   "name": "Resurrection",
+   "kind": "spell",
+   "meta": [
+    "Holy",
+    "1 minute",
+    "Touch",
+    "Mana 8 (one rank)"
+   ],
+   "text": "You return a creature that died within the last hour to life, as long as its body is mostly intact. It returns with a quarter of its hit point maximum and a quarter of its maximum Mana, and without Resurrection Sickness. You can't cast this spell while in combat.",
+   "action": null,
+   "school": "Holy",
+   "range": "Touch",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     8
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "level": 4
+  },
+  {
+   "id": "cure-disease",
+   "name": "Cure Disease",
+   "kind": "spell",
+   "meta": [
+    "Holy",
+    "Action",
+    "Touch",
+    "Mana 2 / 3 / 4"
+   ],
+   "text": "You end one disease on the target. *Rank II (Abolish Disease): The target is also immune to disease for 1 minute.*",
+   "action": "Action",
+   "school": "Holy",
+   "range": "Touch",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     2,
+     3,
+     4
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "level": 5
+  },
+  {
+   "id": "dispel-magic",
+   "name": "Dispel Magic",
+   "kind": "spell",
+   "meta": [
+    "Discipline",
+    "Action",
+    "60 ft",
+    "Mana 4 / 6 / 8"
+   ],
+   "text": "Choose a creature you can see. On an ally, end one harmful magical effect. On an enemy, end one beneficial magical effect; an unwilling creature can make a Spirit save to keep it. *Rank II and III: End up to two effects.*",
+   "action": "Action",
+   "school": "Discipline",
+   "range": "60 ft",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     4,
+     6,
+     8
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "level": 6
+  },
+  {
+   "id": "fade",
+   "name": "Fade",
+   "kind": "spell",
+   "meta": [
+    "Shadow",
+    "Bonus Action",
+    "Self",
+    "Mana 1 (one rank)"
+   ],
+   "text": "You fade from your enemies' attention. Until the start of your next turn, attack rolls against you have disadvantage, and any creature Taunted by you is no longer Taunted. Once you cast Fade, you can't do so again until you finish a short or long rest.",
+   "action": "Bonus Action",
+   "school": "Shadow",
+   "range": "Self",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     1
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": "short",
+   "level": 3
+  },
+  {
+   "id": "inner-fire",
+   "name": "Inner Fire",
+   "kind": "spell",
+   "meta": [
+    "Holy",
+    "Action",
+    "Self",
+    "Mana 2 (one rank)",
+    "armor spell"
+   ],
+   "text": "For 8 hours, while you wear no armor, your base AC is 13 + your Agility modifier (15 at 9th level, 16 at 15th). Your melee weapon hits deal +1 damage.",
+   "action": "Action",
+   "school": "Holy",
+   "range": "Self",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     2
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "level": 1
+  },
+  {
+   "id": "levitate",
+   "name": "Levitate",
+   "kind": "spell",
+   "meta": [
+    "Holy",
+    "Action",
+    "Touch",
+    "Mana 3 (one rank)"
+   ],
+   "text": "For 10 minutes, the target hovers a few inches above the ground. It can walk across water and other liquids, and it takes no falling damage. The spell ends if the target takes damage.",
+   "action": "Action",
+   "school": "Holy",
+   "range": "Touch",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     3
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "level": 12
+  },
+  {
+   "id": "mind-control",
+   "name": "Mind Control",
+   "kind": "spell",
+   "meta": [
+    "Shadow",
+    "Action",
+    "30 ft",
+    "Mana 6 per round",
+    "Channeled, up to 1 minute"
+   ],
+   "text": "A Humanoid whose level or CR is no higher than half your level must succeed on a Spirit saving throw, or you control it. On your turn, you decide how it moves and acts. While you channel Mind Control, you are Incapacitated and your speed is 0. The target repeats the save at the end of each of its turns, ending the effect on a success. When the spell ends, the target knows what happened.",
+   "action": "Action",
+   "school": "Shadow",
+   "range": "30 ft",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     6
+    ],
+    "perRound": true
+   },
+   "cooldown": false,
+   "perRest": null,
+   "level": 10
+  },
+  {
+   "id": "mind-soothe",
+   "name": "Mind Soothe",
+   "kind": "spell",
+   "meta": [
+    "Shadow",
+    "Action",
+    "60 ft",
+    "Mana 2 (one rank)"
+   ],
+   "text": "For 1 minute, Beasts and Humanoids of your choice within a 20-foot radius have disadvantage on Spirit (Perception) checks to notice you, and they won't become hostile toward you unless you or your allies harm them.",
+   "action": "Action",
+   "school": "Shadow",
+   "range": "60 ft",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     2
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "level": 7
+  },
+  {
+   "id": "mind-vision",
+   "name": "Mind Vision",
+   "kind": "spell",
+   "meta": [
+    "Shadow",
+    "Action",
+    "1 mile",
+    "Mana 2 (one rank)",
+    "Concentration, up to 1 minute"
+   ],
+   "text": "You see and hear through the senses of a creature you can see or have touched within the last hour. An unwilling target can make a Spirit save to resist.",
+   "action": "Action",
+   "school": "Shadow",
+   "range": "1 mile",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     2
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "level": 8
+  },
+  {
+   "id": "power-word-fortitude",
+   "name": "Power Word: Fortitude",
+   "kind": "spell",
+   "meta": [
+    "Holy",
+    "Action",
+    "Touch",
+    "Mana 2 / 3 / 4"
+   ],
+   "text": "For 1 hour, the target's hit point maximum and current hit points increase by **3**. *Rank II: +6. Rank III: +9, and you can target up to five creatures within 30 feet (Prayer of Fortitude).*",
+   "action": "Action",
+   "school": "Holy",
+   "range": "Touch",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     2,
+     3,
+     4
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "ranks": [
+    "3",
+    "+6",
+    "+9, and you can target up to five creatures within 30 feet (Prayer of Fortitude)"
+   ],
+   "level": 1
+  },
+  {
+   "id": "shackle-undead",
+   "name": "Shackle Undead",
+   "kind": "spell",
+   "meta": [
+    "Holy",
+    "Action",
+    "60 ft",
+    "Mana 3 (one rank)"
+   ],
+   "text": "An Undead creature you can see must succeed on a Spirit saving throw or be Incapacitated with a speed of 0 for 1 minute. It repeats the save at the end of each of its turns. Damage doesn't end this effect. Only one creature can be Shackled by you at a time.",
+   "action": "Action",
+   "school": "Holy",
+   "range": "60 ft",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     3
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "level": 7
+  },
+  {
+   "id": "shadow-protection",
+   "name": "Shadow Protection",
+   "kind": "spell",
+   "meta": [
+    "Shadow",
+    "Action",
+    "Touch",
+    "Mana 3 / 4 (Rank II and III only)"
+   ],
+   "text": "For 1 hour, the target has minor resistance to Shadow damage and advantage on saving throws against Shadow spells. *Rank III: You can target up to five creatures within 30 feet.*",
+   "action": "Action",
+   "school": "Shadow",
+   "range": "Touch",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     null,
+     3,
+     4
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "ranks": [
+    null,
+    null,
+    "You can target up to five creatures within 30 feet"
+   ],
+   "level": 10
+  },
+  {
+   "id": "holy-fire",
+   "name": "Holy Fire",
+   "kind": "spell",
+   "meta": [
+    "Holy",
+    "Action",
+    "60 ft",
+    "Mana 5 / 7 / 9"
+   ],
+   "text": "Make a ranged spell attack. On a hit, the target takes **2d8** Holy damage and burns for **1d6** Holy damage at the start of each of its next 2 turns. *Rank II: 4d8 + 2d6. Rank III: 7d8 + 3d6.*",
+   "action": "Action",
+   "school": "Holy",
+   "range": "60 ft",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     5,
+     7,
+     9
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "ranks": [
+    "2d8",
+    "4d8 + 2d6",
+    "7d8 + 3d6"
+   ],
+   "level": 7
+  },
+  {
+   "id": "mind-blast",
+   "name": "Mind Blast",
+   "kind": "spell",
+   "meta": [
+    "Shadow",
+    "Action",
+    "60 ft",
+    "Mana 4 / 6 / 8",
+    "Cooldown"
+   ],
+   "text": "Make a ranged spell attack. On a hit, the target takes **2d8** Shadow damage. *Rank II: 4d8. Rank III: 6d8.*",
+   "action": "Action",
+   "school": "Shadow",
+   "range": "60 ft",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     4,
+     6,
+     8
+    ],
+    "perRound": false
+   },
+   "cooldown": true,
+   "perRest": null,
+   "ranks": [
+    "2d8",
+    "4d8",
+    "6d8"
+   ],
+   "level": 4
+  },
+  {
+   "id": "psychic-scream",
+   "name": "Psychic Scream",
+   "kind": "spell",
+   "meta": [
+    "Shadow",
+    "Action",
+    "Self (10-ft radius)",
+    "Mana 4 (one rank)"
+   ],
+   "text": "Each creature of your choice within 10 feet of you must succeed on a Spirit saving throw or be Frightened of you for 1 minute. A Frightened creature must use its movement to get away from you. It repeats the save at the end of each of its turns, and the effect ends early if it takes damage. Once you cast this spell, you can't do so again until you finish a short or long rest.",
+   "action": "Action",
+   "school": "Shadow",
+   "range": "Self (10-ft radius)",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     4
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": "short",
+   "level": 5
+  },
+  {
+   "id": "shadow-word-pain",
+   "name": "Shadow Word: Pain",
+   "kind": "spell",
+   "meta": [
+    "Shadow",
+    "Bonus Action",
+    "60 ft",
+    "Mana 2 / 3 / 4"
+   ],
+   "text": "A creature you can see takes **1d6** Shadow damage at the start of each of its turns for 3 rounds. There's no save or attack roll. A creature can have only one Shadow Word: Pain on it at a time. *Rank II: 2d6. Rank III: 3d6.*",
+   "action": "Bonus Action",
+   "school": "Shadow",
+   "range": "60 ft",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     2,
+     3,
+     4
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "ranks": [
+    "1d6",
+    "2d6",
+    "3d6"
+   ],
+   "level": 2
+  },
+  {
+   "id": "smite",
+   "name": "Smite",
+   "kind": "spell",
+   "meta": [
+    "Holy",
+    "Action",
+    "60 ft",
+    "Mana 3 / 5 / 7"
+   ],
+   "text": "Make a ranged spell attack. On a hit, the target takes **2d8** Holy damage. *Rank II: 4d8. Rank III: 6d8.*",
+   "action": "Action",
+   "school": "Holy",
+   "range": "60 ft",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     3,
+     5,
+     7
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "ranks": [
+    "2d8",
+    "4d8",
+    "6d8"
+   ],
+   "level": 1
+  },
+  {
+   "id": "desperate-prayer",
+   "name": "Desperate Prayer",
+   "kind": "spell",
+   "meta": [
+    "Holy",
+    "Bonus Action",
+    "Self",
+    "Mana 0"
+   ],
+   "text": "You regain **3d8** + your Spirit modifier hit points. Once you cast this spell, you can't do so again until you finish a short or long rest. *Rank II: 5d8. Rank III: 7d8.*",
+   "action": "Bonus Action",
+   "school": "Holy",
+   "range": "Self",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     0
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": "short",
+   "ranks": [
+    "3d8",
+    "5d8",
+    "7d8"
+   ],
+   "level": 4,
+   "races": [
+    "human",
+    "dwarf"
+   ]
+  },
+  {
+   "id": "devouring-plague",
+   "name": "Devouring Plague",
+   "kind": "spell",
+   "meta": [
+    "Shadow",
+    "Action",
+    "60 ft",
+    "Mana 5 / 7 / 9"
+   ],
+   "text": "A creature you can see takes **1d8** Shadow damage at the start of each of its turns for 3 rounds. You regain hit points equal to half the damage dealt each time. Once you cast this spell, you can't do so again until you finish a short or long rest. *Rank II: 2d8. Rank III: 3d8.*",
+   "action": "Action",
+   "school": "Shadow",
+   "range": "60 ft",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     5,
+     7,
+     9
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": "short",
+   "ranks": [
+    "1d8",
+    "2d8",
+    "3d8"
+   ],
+   "level": 4,
+   "races": [
+    "undead"
+   ]
+  },
+  {
+   "id": "elune-s-grace",
+   "name": "Elune's Grace",
+   "kind": "spell",
+   "meta": [
+    "Holy",
+    "Bonus Action",
+    "Self",
+    "Mana 2 (one rank)"
+   ],
+   "text": "For 1 minute, you gain +2 to AC against ranged attacks, and you have advantage on Agility saving throws. Once you cast this spell, you can't do so again until you finish a short or long rest.",
+   "action": "Bonus Action",
+   "school": "Holy",
+   "range": "Self",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     2
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": "short",
+   "level": 4,
+   "races": [
+    "night-elf"
+   ]
+  },
+  {
+   "id": "fear-ward",
+   "name": "Fear Ward",
+   "kind": "spell",
+   "meta": [
+    "Holy",
+    "Action",
+    "Touch",
+    "Mana 2 (one rank)"
+   ],
+   "text": "For 10 minutes, the next time the target would become Frightened, it doesn't, and the spell ends.",
+   "action": "Action",
+   "school": "Holy",
+   "range": "Touch",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     2
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "level": 4,
+   "races": [
+    "dwarf"
+   ]
+  },
+  {
+   "id": "feedback",
+   "name": "Feedback",
+   "kind": "spell",
+   "meta": [
+    "Shadow",
+    "Bonus Action",
+    "Self",
+    "Mana 3 / 4 / 5"
+   ],
+   "text": "For 1 minute, whenever a creature you can see within 60 feet of you casts a spell that targets you or includes you in its area, it takes **1d6** Shadow damage. *Rank II: 2d6. Rank III: 3d6.*",
+   "action": "Bonus Action",
+   "school": "Shadow",
+   "range": "Self",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     3,
+     4,
+     5
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "ranks": [
+    "1d6",
+    "2d6",
+    "3d6"
+   ],
+   "level": 4,
+   "races": [
+    "human"
+   ]
+  },
+  {
+   "id": "hex-of-weakness",
+   "name": "Hex of Weakness",
+   "kind": "spell",
+   "meta": [
+    "Shadow",
+    "Bonus Action",
+    "60 ft",
+    "Mana 3 (one rank)"
+   ],
+   "text": "A creature you can see must succeed on a Spirit saving throw, or for 1 minute it subtracts 1d4 from its damage rolls, and healing it receives is reduced by 1d4. It repeats the save at the end of each of its turns.",
+   "action": "Bonus Action",
+   "school": "Shadow",
+   "range": "60 ft",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     3
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "level": 4,
+   "races": [
+    "troll"
+   ]
+  },
+  {
+   "id": "shadowguard",
+   "name": "Shadowguard",
+   "kind": "spell",
+   "meta": [
+    "Shadow",
+    "Bonus Action",
+    "Self",
+    "Mana 3 / 4 / 5"
+   ],
+   "text": "Three dark orbs circle you for 10 minutes. When a creature hits you with an attack, one orb strikes it for **1d6** Shadow damage and is used up. *Rank II: 2d6. Rank III: 3d6.*",
+   "action": "Bonus Action",
+   "school": "Shadow",
+   "range": "Self",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     3,
+     4,
+     5
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "ranks": [
+    "1d6",
+    "2d6",
+    "3d6"
+   ],
+   "level": 4,
+   "races": [
+    "troll"
+   ]
+  },
+  {
+   "id": "starshards",
+   "name": "Starshards",
+   "kind": "spell",
+   "meta": [
+    "Arcane",
+    "Action",
+    "120 ft",
+    "Mana 3 / 5 / 7 per round",
+    "Channeled, up to 3 rounds"
+   ],
+   "text": "When you cast Starshards, and each time you continue it, make a ranged spell attack against one creature. On a hit, it takes **2d6** Arcane damage. *Rank II: 4d6. Rank III: 6d6.*",
+   "action": "Action",
+   "school": "Arcane",
+   "range": "120 ft",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     3,
+     5,
+     7
+    ],
+    "perRound": true
+   },
+   "cooldown": false,
+   "perRest": null,
+   "ranks": [
+    "2d6",
+    "4d6",
+    "6d6"
+   ],
+   "level": 4,
+   "races": [
+    "night-elf"
+   ]
+  },
+  {
+   "id": "touch-of-weakness",
+   "name": "Touch of Weakness",
+   "kind": "spell",
+   "meta": [
+    "Shadow",
+    "Bonus Action",
+    "Self",
+    "Mana 2 / 3 / 4"
+   ],
+   "text": "For 10 minutes, the next creature that hits you with a melee attack takes **1d8** Shadow damage and subtracts 2 from its damage rolls for 1 minute. Then the spell ends. *Rank II: 2d8. Rank III: 3d8.*",
+   "action": "Bonus Action",
+   "school": "Shadow",
+   "range": "Self",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     2,
+     3,
+     4
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "ranks": [
+    "1d8",
+    "2d8",
+    "3d8"
+   ],
+   "level": 4,
+   "races": [
+    "undead"
+   ]
+  }
+ ],
+ "talentTrees": [
+  {
+   "id": "discipline",
+   "name": "Discipline",
+   "blurb": "Willpower and efficiency: stronger shields, Inner Focus and Power Infusion.",
+   "tiers": [
+    {
+     "tier": 1,
+     "points": 0,
+     "talents": [
+      {
+       "id": "unbreakable-will",
+       "name": "Unbreakable Will",
+       "ranks": 1,
+       "text": "You have advantage on saving throws against being Stunned or Frightened."
+      },
+      {
+       "id": "wand-specialization",
+       "name": "Wand Specialization",
+       "ranks": 2,
+       "text": "Rank 1: Your wand attacks deal +1 damage. Rank 2: You add your Spirit modifier to wand damage instead."
+      },
+      {
+       "id": "improved-power-word-fortitude",
+       "name": "Improved Power Word: Fortitude",
+       "ranks": 1,
+       "text": "Power Word: Fortitude grants 50% more hit points."
+      }
+     ]
+    },
+    {
+     "tier": 2,
+     "points": 3,
+     "talents": [
+      {
+       "id": "improved-power-word-shield",
+       "name": "Improved Power Word: Shield",
+       "ranks": 2,
+       "text": "Power Word: Shield grants one extra die per rank."
+      },
+      {
+       "id": "martyrdom",
+       "name": "Martyrdom",
+       "ranks": 1,
+       "text": "When you take a critical hit, you have advantage on Concentration saves until the end of your next turn."
+      },
+      {
+       "id": "inner-focus",
+       "name": "Inner Focus",
+       "ranks": 1,
+       "text": "*Bonus Action.* Your next priest spell this turn costs no Mana, and you can reroll any of its healing or damage dice that roll 1 or 2 (you must use the new roll). Once you use this talent, you can't use it again until you finish a short or long rest."
+      }
+     ]
+    },
+    {
+     "tier": 3,
+     "points": 6,
+     "talents": [
+      {
+       "id": "meditation",
+       "name": "Meditation",
+       "ranks": 2,
+       "text": "Rank 1: Spirit Regeneration also works on turns after you spent Mana, at half the normal amount (minimum 1). Rank 2: It restores the full amount."
+      },
+      {
+       "id": "improved-inner-fire",
+       "name": "Improved Inner Fire",
+       "ranks": 1,
+       "text": "Inner Fire gives you an extra +1 to AC."
+      },
+      {
+       "id": "mental-agility",
+       "name": "Mental Agility",
+       "ranks": 1,
+       "text": "Your bonus-action spells cost 1 less Mana (minimum 1)."
+      },
+      {
+       "id": "mental-strength",
+       "name": "Mental Strength",
+       "ranks": 2,
+       "text": "Your maximum Mana increases by 3 per rank."
+      }
+     ]
+    },
+    {
+     "tier": 4,
+     "points": 9,
+     "talents": [
+      {
+       "id": "divine-spirit",
+       "name": "Divine Spirit",
+       "ranks": 1,
+       "text": "*Holy · Action · Touch · Mana 4.* For 1 hour, the target's Spirit Regeneration restores 2 extra Mana, and it has +2 to Spirit checks."
+      },
+      {
+       "id": "force-of-will",
+       "name": "Force of Will",
+       "ranks": 2,
+       "text": "Rank 1: Your damaging spells deal +1 damage on one roll. Rank 2: Your spell attacks score a critical hit on 19–20."
+      }
+     ]
+    },
+    {
+     "tier": 5,
+     "points": 12,
+     "talents": [
+      {
+       "id": "power-infusion",
+       "name": "Power Infusion",
+       "ranks": 1,
+       "text": "*Bonus Action · 60 ft · Mana 4.* For 1 minute, a creature you can see has its spells cost 2 less Mana (minimum 1), and once on each of its turns it can add your proficiency bonus to one damage or healing roll. Once you use this talent, you can't use it again until you finish a short or long rest."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "holy",
+   "name": "Holy",
+   "blurb": "The healer: efficient heals, Holy Nova, Spirit of Redemption and the Lightwell.",
+   "tiers": [
+    {
+     "tier": 1,
+     "points": 0,
+     "talents": [
+      {
+       "id": "healing-focus",
+       "name": "Healing Focus",
+       "ranks": 1,
+       "text": "You have advantage on Concentration saves while slow-casting a healing spell."
+      },
+      {
+       "id": "improved-renew",
+       "name": "Improved Renew",
+       "ranks": 2,
+       "text": "Renew restores +1 hit point per tick per rank."
+      },
+      {
+       "id": "holy-specialization",
+       "name": "Holy Specialization",
+       "ranks": 2,
+       "text": "Your Holy spells deal or restore +1 on one roll per rank."
+      }
+     ]
+    },
+    {
+     "tier": 2,
+     "points": 3,
+     "talents": [
+      {
+       "id": "divine-fury",
+       "name": "Divine Fury",
+       "ranks": 1,
+       "text": "+1 to spell attack rolls with Smite and Holy Fire."
+      },
+      {
+       "id": "holy-nova",
+       "name": "Holy Nova",
+       "ranks": 1,
+       "text": "*Holy · Action · Self (10-ft radius) · Mana 4 / 6 / 8.* Each ally of your choice within 10 feet of you regains **1d8** hit points, and each enemy of your choice there must succeed on an Agility saving throw or take **1d8** Holy damage. *Rank II: 2d8. Rank III: 3d8.*"
+      },
+      {
+       "id": "spell-warding",
+       "name": "Spell Warding",
+       "ranks": 1,
+       "text": "You have minor resistance to Arcane, Fire, Frost, Nature and Shadow damage."
+      }
+     ]
+    },
+    {
+     "tier": 3,
+     "points": 6,
+     "talents": [
+      {
+       "id": "blessed-recovery",
+       "name": "Blessed Recovery",
+       "ranks": 2,
+       "text": "When you take a critical hit, you regain 1d8 hit points per rank at the start of your next turn."
+      },
+      {
+       "id": "inspiration",
+       "name": "Inspiration",
+       "ranks": 1,
+       "text": "When you restore hit points to an ally with a spell that takes an action, it gains +1 to AC until the start of your next turn."
+      },
+      {
+       "id": "holy-reach",
+       "name": "Holy Reach",
+       "ranks": 1,
+       "text": "The range of your healing spells and Smite increases by 30 feet."
+      },
+      {
+       "id": "improved-healing",
+       "name": "Improved Healing",
+       "ranks": 2,
+       "text": "Lesser Heal, Heal and Greater Heal cost 1 less Mana per rank (minimum 1)."
+      },
+      {
+       "id": "searing-light",
+       "name": "Searing Light",
+       "ranks": 1,
+       "text": "Smite and Holy Fire deal one extra damage die."
+      }
+     ]
+    },
+    {
+     "tier": 4,
+     "points": 9,
+     "talents": [
+      {
+       "id": "improved-prayer-of-healing",
+       "name": "Improved Prayer of Healing",
+       "ranks": 1,
+       "text": "Prayer of Healing costs 3 less Mana."
+      },
+      {
+       "id": "spirit-of-redemption",
+       "name": "Spirit of Redemption",
+       "ranks": 1,
+       "text": "When you drop to 0 hit points, you instead become a spirit of light until the end of your second turn after this one. As a spirit, you can't be targeted or damaged, you can't take any action except casting healing spells, and your healing spells cost no Mana. When it ends, you drop to 0 hit points and start making death saving throws. Once this happens, it can't happen again until you finish a long rest."
+      },
+      {
+       "id": "spiritual-healing",
+       "name": "Spiritual Healing",
+       "ranks": 2,
+       "text": "Your healing spells restore +2 hit points per rank on one roll."
+      }
+     ]
+    },
+    {
+     "tier": 5,
+     "points": 12,
+     "talents": [
+      {
+       "id": "lightwell",
+       "name": "Lightwell",
+       "ranks": 1,
+       "text": "*Holy · Action · 30 ft · Mana 8.* You create a Lightwell in an unoccupied space for 1 minute, with 5 charges. An ally within 5 feet of it can use a bonus action to take a charge and regain **3d8** + your Spirit modifier hit points (**4d8** at 15th level). Once you cast this spell, you can't do so again until you finish a short or long rest."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shadow",
+   "name": "Shadow",
+   "blurb": "The dark: Mind Flay, Shadow Weaving, Silence, Vampiric Embrace and Shadowform.",
+   "tiers": [
+    {
+     "tier": 1,
+     "points": 0,
+     "talents": [
+      {
+       "id": "spirit-tap",
+       "name": "Spirit Tap",
+       "ranks": 2,
+       "text": "Once per turn, when you reduce a creature to 0 hit points, you regain 2 Mana per rank."
+      },
+      {
+       "id": "blackout",
+       "name": "Blackout",
+       "ranks": 1,
+       "text": "Once per turn, when you score a critical hit with a Shadow spell, or a creature rolls a natural 1 on a save against your Shadow spell, it is Stunned until the start of your next turn."
+      },
+      {
+       "id": "improved-shadow-word-pain",
+       "name": "Improved Shadow Word: Pain",
+       "ranks": 2,
+       "text": "Shadow Word: Pain lasts 1 extra round per rank."
+      }
+     ]
+    },
+    {
+     "tier": 2,
+     "points": 3,
+     "talents": [
+      {
+       "id": "shadow-focus",
+       "name": "Shadow Focus",
+       "ranks": 1,
+       "text": "+1 to spell attack rolls and save DCs of your Shadow spells."
+      },
+      {
+       "id": "improved-psychic-scream",
+       "name": "Improved Psychic Scream",
+       "ranks": 1,
+       "text": "You can cast Psychic Scream twice between rests, and its radius becomes 15 feet."
+      },
+      {
+       "id": "improved-mind-blast",
+       "name": "Improved Mind Blast",
+       "ranks": 1,
+       "text": "Mind Blast costs 1 less Mana, and its range becomes 120 feet."
+      }
+     ]
+    },
+    {
+     "tier": 3,
+     "points": 6,
+     "talents": [
+      {
+       "id": "mind-flay",
+       "name": "Mind Flay",
+       "ranks": 1,
+       "text": "*Shadow · Action · 30 ft · Mana 3 / 5 / 7 per round · Channeled, up to 3 rounds.* When you cast it, and each time you continue it, one creature you can see must make a Spirit saving throw. On a failure, it takes **2d6** Shadow damage, and its speed is halved until the start of your next turn. On a success, it takes half damage only. *Rank II: 4d6. Rank III: 6d6.*"
+      },
+      {
+       "id": "improved-fade",
+       "name": "Improved Fade",
+       "ranks": 1,
+       "text": "You can cast Fade twice between rests."
+      },
+      {
+       "id": "shadow-reach",
+       "name": "Shadow Reach",
+       "ranks": 1,
+       "text": "The range of your Shadow spells increases by 30 feet."
+      },
+      {
+       "id": "shadow-weaving",
+       "name": "Shadow Weaving",
+       "ranks": 2,
+       "text": "When your Shadow Word: Pain, Mind Blast or Mind Flay deals damage, the target gains a stack of **Shadow Vulnerability** for 1 minute, to a maximum of 5 stacks. Shadow spells deal +1 damage per stack to it, on one roll per spell. At rank 1, roll a d6 and add the stack only on a 4–6. At rank 2, it always applies."
+      }
+     ]
+    },
+    {
+     "tier": 4,
+     "points": 9,
+     "talents": [
+      {
+       "id": "silence",
+       "name": "Silence",
+       "ranks": 1,
+       "text": "*Shadow · Reaction (when a creature within 60 ft casts a spell) · Mana 4.* The caster must succeed on an Intellect saving throw, or the spell is **interrupted** and the caster can't cast any spells until the end of its next turn. Once you use this talent, you can't use it again until you finish a short or long rest."
+      },
+      {
+       "id": "vampiric-embrace",
+       "name": "Vampiric Embrace",
+       "ranks": 1,
+       "text": "*Shadow · Bonus Action · 60 ft · Mana 2.* For 1 minute, whenever you deal Shadow damage to the target, you and each ally within 30 feet of you regain hit points equal to one-fifth of that damage (minimum 1)."
+      },
+      {
+       "id": "improved-vampiric-embrace",
+       "name": "Improved Vampiric Embrace",
+       "ranks": 2,
+       "text": "Vampiric Embrace heals 1 extra hit point per rank each time."
+      },
+      {
+       "id": "darkness",
+       "name": "Darkness",
+       "ranks": 2,
+       "text": "Your Shadow spells deal +1 damage per rank on one roll."
+      }
+     ]
+    },
+    {
+     "tier": 5,
+     "points": 12,
+     "talents": [
+      {
+       "id": "shadowform",
+       "name": "Shadowform",
+       "ranks": 1,
+       "text": "*Bonus Action.* You become a shadow until you end it as a bonus action. While in Shadowform, your Shadow spells deal extra damage equal to your proficiency bonus on one roll, you have minor resistance to Physical damage, and **you can't cast Holy spells**, including heals.\n\n---"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "builds": [
+  {
+   "name": "Holy Healer",
+   "split": "21/30/0",
+   "picks": "13 Holy (Lightwell, Spirit of Redemption, Improved Healing), 6 Discipline (Wand Specialization, Improved Power Word: Shield, Inner Focus)"
+  },
+  {
+   "name": "Disc-Holy Raid Healer",
+   "split": "31/20/0",
+   "picks": "13 Discipline (Power Infusion, Meditation, Divine Spirit), 6 Holy (Holy Specialization, Holy Nova, Improved Renew)"
+  },
+  {
+   "name": "Shadow",
+   "split": "5/0/46",
+   "picks": "13 Shadow (Shadowform, Shadow Weaving, Vampiric Embrace), 6 Discipline (Wand Specialization, Inner Focus, Improved Power Word: Shield)"
+  }
+ ],
+ "tips": [
+  "**Use your bonus action every turn.** Shield the tank and Renew whoever is taking damage, then use your action for a Heal, Smite or wand shot.",
+  "**Downrank.** Rank I Heal on someone missing 15 hit points saves Mana you'll need later.",
+  "**Mana is the party's health bar.** Tell the group when you're low and when you need a short rest to drink.",
+  "**Shadow priests still heal.** Drop out of Shadowform when the party is in trouble. Taking the bonus action to switch is worth it.",
+  "**Your Shackle and Psychic Scream** are crowd control. In crypts full of Undead, Shackle Undead is as good as Polymorph."
+ ]
+}

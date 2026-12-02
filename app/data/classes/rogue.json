@@ -1,0 +1,1292 @@
+{
+ "id": "rogue",
+ "name": "Rogue",
+ "intro": "> *A gnome cutpurse lifts a coin purse in the Trade District. A Forsaken assassin waits in the shadows of a Scarlet chapel with a poisoned blade. A troll duelist laughs as they slip past a knight's guard and open an artery. All three are rogues. They do the dirty work and live by speed and nerve, and they strike before you know they are there.*\n\nRogues fight with **Energy** and **Combo Points**. Each **builder** strike adds a Combo Point to a target. A **finisher** spends all of them at once: a gutting Eviscerate, a bleeding Rupture, or a Kidney Shot that leaves the victim helpless. Before the fight starts, a rogue moves in **Stealth** and opens with Ambush, Cheap Shot or Sap. Talents take a rogue toward poisons and precision kills (Assassination), dueling and raw weapon skill (Combat), or tricks from the shadows (Subtlety).",
+ "traits": {
+  "Primary Ability": "Agility",
+  "Hit Point Die": "d8 per rogue level",
+  "Saving Throw Proficiencies": "Agility, Intellect",
+  "Skill Proficiencies": "Choose 4: Acrobatics, Athletics, Deception, Insight, Intimidation, Investigation, Perception, Persuasion, Sleight of Hand, Stealth",
+  "Weapon Proficiencies": "Simple weapons; martial weapons with the Finesse or Light property; fist weapons; bows, crossbows and firearms",
+  "Tool Proficiencies": "Thieves' tools, poisoner's kit",
+  "Armor Training": "Light armor",
+  "Starting Equipment": "Choose A or B. **(A)** Leather armor, 2 daggers, a shortsword, 6 throwing knives, thieves' tools, a burglar's pack, 2 doses of Flash Powder, and 20 copper. **(B)** 1 gold"
+ },
+ "primaryAbility": "agi",
+ "hitDie": 8,
+ "hitPointsText": "At 1st level you have 8 + your Stamina modifier. Each level after that, add 1d8 (or 5) + your Stamina modifier.",
+ "saves": [
+  "agi",
+  "int"
+ ],
+ "skillChoices": {
+  "count": 4,
+  "from": [
+   "Acrobatics",
+   "Athletics",
+   "Deception",
+   "Insight",
+   "Intimidation",
+   "Investigation",
+   "Perception",
+   "Persuasion",
+   "Sleight of Hand",
+   "Stealth"
+  ]
+ },
+ "levels": [
+  {
+   "level": 1,
+   "proficiencyBonus": 2,
+   "features": [
+    "Energy",
+    "Combo Points",
+    "Stealth",
+    "Expertise",
+    "Weapon Mastery",
+    "Techniques"
+   ],
+   "columns": {
+    "Talent Points": "—"
+   }
+  },
+  {
+   "level": 2,
+   "proficiencyBonus": 2,
+   "features": [
+    "Talents",
+    "Techniques"
+   ],
+   "columns": {
+    "Talent Points": "1"
+   }
+  },
+  {
+   "level": 3,
+   "proficiencyBonus": 2,
+   "features": [
+    "Techniques"
+   ],
+   "columns": {
+    "Talent Points": "2"
+   }
+  },
+  {
+   "level": 4,
+   "proficiencyBonus": 2,
+   "features": [
+    "Ability Score Improvement",
+    "Techniques"
+   ],
+   "columns": {
+    "Talent Points": "3"
+   }
+  },
+  {
+   "level": 5,
+   "proficiencyBonus": 3,
+   "features": [
+    "Extra Attack",
+    "Techniques"
+   ],
+   "columns": {
+    "Talent Points": "4"
+   }
+  },
+  {
+   "level": 6,
+   "proficiencyBonus": 3,
+   "features": [
+    "Expertise",
+    "Techniques"
+   ],
+   "columns": {
+    "Talent Points": "5"
+   }
+  },
+  {
+   "level": 7,
+   "proficiencyBonus": 3,
+   "features": [
+    "Poisons",
+    "Techniques"
+   ],
+   "columns": {
+    "Talent Points": "6"
+   }
+  },
+  {
+   "level": 8,
+   "proficiencyBonus": 3,
+   "features": [
+    "Ability Score Improvement",
+    "Techniques"
+   ],
+   "columns": {
+    "Talent Points": "7"
+   }
+  },
+  {
+   "level": 9,
+   "proficiencyBonus": 4,
+   "features": [
+    "Rank II Techniques",
+    "Techniques"
+   ],
+   "columns": {
+    "Talent Points": "8"
+   }
+  },
+  {
+   "level": 10,
+   "proficiencyBonus": 4,
+   "features": [
+    "Ability Score Improvement",
+    "Techniques"
+   ],
+   "columns": {
+    "Talent Points": "9"
+   }
+  },
+  {
+   "level": 11,
+   "proficiencyBonus": 4,
+   "features": [
+    "Master of the Trade"
+   ],
+   "columns": {
+    "Talent Points": "10"
+   }
+  },
+  {
+   "level": 12,
+   "proficiencyBonus": 4,
+   "features": [
+    "Ability Score Improvement",
+    "Techniques"
+   ],
+   "columns": {
+    "Talent Points": "11"
+   }
+  },
+  {
+   "level": 13,
+   "proficiencyBonus": 5,
+   "features": [
+    "Safe Fall"
+   ],
+   "columns": {
+    "Talent Points": "12"
+   }
+  },
+  {
+   "level": 14,
+   "proficiencyBonus": 5,
+   "features": [
+    "Slippery Mind"
+   ],
+   "columns": {
+    "Talent Points": "13"
+   }
+  },
+  {
+   "level": 15,
+   "proficiencyBonus": 5,
+   "features": [
+    "Rank III Techniques",
+    "Rank II Poisons"
+   ],
+   "columns": {
+    "Talent Points": "14"
+   }
+  },
+  {
+   "level": 16,
+   "proficiencyBonus": 5,
+   "features": [
+    "Ability Score Improvement"
+   ],
+   "columns": {
+    "Talent Points": "15"
+   }
+  },
+  {
+   "level": 17,
+   "proficiencyBonus": 6,
+   "features": [
+    "Elusive"
+   ],
+   "columns": {
+    "Talent Points": "16"
+   }
+  },
+  {
+   "level": 18,
+   "proficiencyBonus": 6,
+   "features": [
+    "Stroke of Luck"
+   ],
+   "columns": {
+    "Talent Points": "17"
+   }
+  },
+  {
+   "level": 19,
+   "proficiencyBonus": 6,
+   "features": [
+    "Ability Score Improvement"
+   ],
+   "columns": {
+    "Talent Points": "18"
+   }
+  },
+  {
+   "level": 20,
+   "proficiencyBonus": 6,
+   "features": [
+    "Master of Shadows"
+   ],
+   "columns": {
+    "Talent Points": "19"
+   }
+  }
+ ],
+ "features": [
+  {
+   "id": "energy",
+   "name": "Energy",
+   "levels": [
+    1
+   ],
+   "text": "You fuel your techniques with **Energy**.\n\n- **Maximum.** Your maximum Energy is 10.\n- **Regaining Energy.** At the start of each of your turns, you regain 6 Energy, up to your maximum. When you roll initiative, and whenever you aren't in combat, your Energy is full.\n- Unspent Energy carries over between turns, up to your maximum, so you can save up for an expensive move."
+  },
+  {
+   "id": "combo-points",
+   "name": "Combo Points",
+   "levels": [
+    1
+   ],
+   "text": "Builders give you **Combo Points** on a creature. Finishers spend them.\n\n- **Gaining.** Builders and openers give you Combo Points on the creature they hit, as listed in each technique.\n- **One target.** Your Combo Points are always on a single creature. If you gain Combo Points on a different creature, the old ones are lost.\n- **Maximum.** You can have at most 5 Combo Points.\n- **Spending.** A finisher spends **all** your Combo Points on its target, and its effect scales with the number spent. A finisher needs at least 1 Combo Point.\n- **Losing.** Your Combo Points are lost when combat ends, or if the creature dies or moves more than 60 feet away from you."
+  },
+  {
+   "id": "stealth",
+   "name": "Stealth",
+   "levels": [
+    1
+   ],
+   "text": "As a bonus action, you can enter **Stealth** if no hostile creature can clearly see you, or if you aren't in combat. Make an Agility (Stealth) check. The total is the DC for any creature's Spirit (Perception) check to find you.\n\n- While in Stealth, you have the **Invisible** condition against any creature that hasn't found you, and your speed is halved.\n- Stealth ends immediately when you make an attack roll, cast a spell, take damage, or are found.\n- **Openers** (Ambush, Cheap Shot, Garrote, Sap) and Pick Pocket can only be used from Stealth. Your Stealth ends after the opener resolves."
+  },
+  {
+   "id": "expertise",
+   "name": "Expertise",
+   "levels": [
+    1
+   ],
+   "text": "Choose two of your skill proficiencies. Your proficiency bonus is doubled for ability checks using those skills. At 6th level, choose two more."
+  },
+  {
+   "id": "weapon-mastery",
+   "name": "Weapon Mastery",
+   "levels": [
+    1
+   ],
+   "text": "You can use the **mastery properties** (SRD 5.2) of two kinds of weapons you are proficient with, such as daggers (Nick) and shortswords (Vex). When you finish a long rest, you can swap one of those kinds for another."
+  },
+  {
+   "id": "techniques",
+   "name": "Techniques",
+   "levels": [
+    1
+   ],
+   "text": "You learn rogue techniques as shown in the **Rogue Techniques** table, buying them from a rogue trainer if you use the optional Trainers rule. Rogue techniques come in these types:\n\n- **Builder.** Replaces one attack of your Attack action. On a hit, you gain Combo Points on the target. **You can use only one Builder or Opener per turn.**\n- **Opener.** Like a Builder, but only usable from Stealth.\n- **Finisher.** Uses your **bonus action**. Spends all your Combo Points on its target.\n- **Action, Bonus Action, Reaction.** Uses that part of your turn.\n\nUnless a technique says otherwise, its saving throw DC is **8 + your Agility modifier + your proficiency bonus**.\n\n> **Two weapons and finishers.** Finishers and off-hand attacks both use your bonus action. The Nick weapon mastery (daggers) makes the off-hand attack part of your Attack action, so you can do both in one turn."
+  },
+  {
+   "id": "talents",
+   "name": "Talents",
+   "levels": [
+    2
+   ],
+   "text": "You gain your first talent point and choose from the Assassination, Combat and Subtlety trees (below). You gain another talent point at each rogue level after this one."
+  },
+  {
+   "id": "ability-score-improvement",
+   "name": "Ability Score Improvement",
+   "levels": [
+    4,
+    8,
+    10,
+    12,
+    16,
+    19
+   ],
+   "text": "Increase one ability score by 2, or two ability scores by 1 each, to a maximum of 20. With your GM's permission, you can take a general feat instead."
+  },
+  {
+   "id": "extra-attack",
+   "name": "Extra Attack",
+   "levels": [
+    5
+   ],
+   "text": "When you take the Attack action on your turn, you can attack twice instead of once."
+  },
+  {
+   "id": "poisons",
+   "name": "Poisons",
+   "levels": [
+    7
+   ],
+   "text": "You learn to brew and apply poisons.\n\n> **Poison Trial.** In Classic, rogues learned poisons through a class quest. Your GM may ask you to complete one, such as retrieving a rare venom gland, before you gain this feature.\n\n**Making poisons.** During a short or long rest, with a poisoner's kit, you can make doses of any poison you know. Each dose costs 5 silver in reagents (15 silver for Rank II).\n\n**Applying poisons.** As an action, you can coat one weapon with a dose of poison. It stays potent for 1 hour. A weapon can carry only one poison at a time. You can poison your main-hand and off-hand weapons with different poisons.\n\n**Effect.** Once on each of your turns, when you hit a creature with a poisoned weapon, the poison's effect applies. Creatures immune to the Poisoned condition are immune to rogue poisons. You know these poisons:\n\n| Poison | Effect (Rank I) | Rank II (15th level) |\n|---|---|---|\n| **Instant Poison** | +1d6 Nature damage | +1d8 |\n| **Deadly Poison** | The target takes 1d4 Nature damage at the start of each of its turns for 1 minute. Each new application adds another 1d4, up to 3d4. A Stamina save at the end of each of its turns ends the effect. | d6s, up to 3d6 |\n| **Crippling Poison** | Stamina save, or the target's speed is reduced by 15 feet until the end of its next turn | Speed halved instead |\n| **Mind-Numbing Poison** | Stamina save, or the target has disadvantage on spell attack rolls and Concentration saves until the end of its next turn | Also can't cast spells that take more than one action |\n| **Wound Poison** | Stamina save, or healing the target receives is halved until the end of its next turn | No save on a critical hit |"
+  },
+  {
+   "id": "master-of-the-trade",
+   "name": "Master of the Trade",
+   "levels": [
+    11
+   ],
+   "text": "When you make an ability check that uses a skill or tool you're proficient with, you can treat a d20 roll of 9 or lower as a 10."
+  },
+  {
+   "id": "safe-fall",
+   "name": "Safe Fall",
+   "levels": [
+    13
+   ],
+   "text": "When you fall, you reduce any falling damage you take by five times your rogue level. You land on your feet."
+  },
+  {
+   "id": "slippery-mind",
+   "name": "Slippery Mind",
+   "levels": [
+    14
+   ],
+   "text": "You gain proficiency in Spirit and Presence saving throws."
+  },
+  {
+   "id": "elusive",
+   "name": "Elusive",
+   "levels": [
+    17
+   ],
+   "text": "No attack roll has advantage against you unless you are Incapacitated."
+  },
+  {
+   "id": "stroke-of-luck",
+   "name": "Stroke of Luck",
+   "levels": [
+    18
+   ],
+   "text": "When you miss with an attack roll, you can turn the miss into a hit. Alternatively, when you fail an ability check, you can treat the d20 roll as a 20. Once you use this feature, you can't use it again until you finish a short or long rest."
+  },
+  {
+   "id": "master-of-shadows",
+   "name": "Master of Shadows",
+   "levels": [
+    20
+   ],
+   "text": "Your maximum Energy becomes 12. When you roll initiative, you can give yourself 2 Combo Points on a creature you can see.\n\n---"
+  }
+ ],
+ "abilities": [
+  {
+   "id": "sinister-strike",
+   "name": "Sinister Strike",
+   "kind": "technique",
+   "meta": [
+    "Builder",
+    "4 Energy"
+   ],
+   "text": "Make a melee weapon attack. On a hit, you gain 1 Combo Point, and from 2nd level it deals an extra **1d4** damage. *Rank II: 2d6. Rank III: 2d6 + 2.*",
+   "action": null,
+   "type": "Builder",
+   "cost": {
+    "resource": "energy",
+    "byRank": [
+     4
+    ],
+    "more": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "ranks": [
+    "1d4",
+    "2d6",
+    "2d6 + 2"
+   ],
+   "level": 1
+  },
+  {
+   "id": "backstab",
+   "name": "Backstab",
+   "kind": "technique",
+   "meta": [
+    "Builder",
+    "6 Energy; requires a dagger"
+   ],
+   "text": "You can use this only if you have advantage on the attack, or if an ally of yours is within 5 feet of the target and isn't Incapacitated. Make a melee weapon attack. On a hit, it deals an extra **2d6** damage, and you gain 1 Combo Point. *Rank II: 4d6. Rank III: 6d6.*",
+   "action": null,
+   "type": "Builder",
+   "cost": {
+    "resource": "energy",
+    "byRank": [
+     6
+    ],
+    "more": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "ranks": [
+    "2d6",
+    "4d6",
+    "6d6"
+   ],
+   "level": 2
+  },
+  {
+   "id": "gouge",
+   "name": "Gouge",
+   "kind": "technique",
+   "meta": [
+    "Builder",
+    "4 Energy"
+   ],
+   "text": "Make a melee weapon attack that deals no damage on a hit. Instead, the target must succeed on a Stamina saving throw or be Incapacitated until the start of your next turn. The effect also ends if the target takes damage. Either way, you gain 1 Combo Point. *Classic trick: Gouge, step behind, then Backstab next turn.*",
+   "action": null,
+   "type": "Builder",
+   "cost": {
+    "resource": "energy",
+    "byRank": [
+     4
+    ],
+    "more": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "level": 2
+  },
+  {
+   "id": "ambush",
+   "name": "Ambush",
+   "kind": "technique",
+   "meta": [
+    "Opener",
+    "8 Energy; requires a dagger"
+   ],
+   "text": "Make a melee weapon attack with advantage. On a hit, it deals an extra **3d6** damage, and you gain 1 Combo Point. *Rank II: 6d6. Rank III: 9d6.*",
+   "action": null,
+   "type": "Opener",
+   "cost": {
+    "resource": "energy",
+    "byRank": [
+     8
+    ],
+    "more": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "ranks": [
+    "3d6",
+    "6d6",
+    "9d6"
+   ],
+   "level": 6
+  },
+  {
+   "id": "cheap-shot",
+   "name": "Cheap Shot",
+   "kind": "technique",
+   "meta": [
+    "Opener",
+    "6 Energy"
+   ],
+   "text": "Make a melee weapon attack that deals no damage on a hit. Instead, the target must succeed on a Stamina saving throw or be Stunned until the end of your next turn. Hit or miss, you gain 2 Combo Points on the target.",
+   "action": null,
+   "type": "Opener",
+   "cost": {
+    "resource": "energy",
+    "byRank": [
+     6
+    ],
+    "more": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "level": 9
+  },
+  {
+   "id": "garrote",
+   "name": "Garrote",
+   "kind": "technique",
+   "meta": [
+    "Opener",
+    "5 Energy"
+   ],
+   "text": "Make a melee weapon attack. On a hit, the target bleeds: it takes **1d6** slashing damage at the start of each of its turns for 3 rounds, and it can't speak until the end of its next turn. You gain 1 Combo Point. Creatures without blood are immune to the bleed. *Rank II: 2d6. Rank III: 3d6.*",
+   "action": null,
+   "type": "Opener",
+   "cost": {
+    "resource": "energy",
+    "byRank": [
+     5
+    ],
+    "more": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "ranks": [
+    "1d6",
+    "2d6",
+    "3d6"
+   ],
+   "level": 5
+  },
+  {
+   "id": "sap",
+   "name": "Sap",
+   "kind": "technique",
+   "meta": [
+    "Opener",
+    "Action",
+    "6 Energy"
+   ],
+   "text": "Choose a Humanoid or Beast within 5 feet of you that isn't in combat and hasn't noticed you. It must succeed on a Stamina saving throw or fall Unconscious for 1 minute. It wakes up if it takes damage or if someone uses an action to shake it awake. No Combo Points are gained.",
+   "action": "Action",
+   "type": "Opener",
+   "cost": {
+    "resource": "energy",
+    "byRank": [
+     6
+    ],
+    "more": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "level": 4
+  },
+  {
+   "id": "eviscerate",
+   "name": "Eviscerate",
+   "kind": "technique",
+   "meta": [
+    "Finisher",
+    "3 Energy"
+   ],
+   "text": "Make a melee weapon attack against the creature your Combo Points are on. On a hit, it deals an extra **1d4 per Combo Point**. *Rank II: 1d8 per point. Rank III: 1d10 per point.*",
+   "action": null,
+   "type": "Finisher",
+   "cost": {
+    "resource": "energy",
+    "byRank": [
+     3
+    ],
+    "more": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "ranks": [
+    "1d4 per Combo Point",
+    "1d8 per point",
+    "1d10 per point"
+   ],
+   "level": 1
+  },
+  {
+   "id": "expose-armor",
+   "name": "Expose Armor",
+   "kind": "technique",
+   "meta": [
+    "Finisher",
+    "2 Energy"
+   ],
+   "text": "The target's AC is reduced by 1 for every 2 Combo Points spent (minimum 1) for 1 minute. This doesn't stack with Sunder Armor; use the larger reduction.",
+   "action": null,
+   "type": "Finisher",
+   "cost": {
+    "resource": "energy",
+    "byRank": [
+     2
+    ],
+    "more": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "level": 5
+  },
+  {
+   "id": "kidney-shot",
+   "name": "Kidney Shot",
+   "kind": "technique",
+   "meta": [
+    "Finisher",
+    "2 Energy"
+   ],
+   "text": "Make a melee weapon attack. On a hit, the target must make a Stamina saving throw, with the DC increased by 1 for each Combo Point beyond the first. On a failure, it is Stunned until the end of your next turn. Once you use Kidney Shot, you can't use it again until you finish a short or long rest.",
+   "action": null,
+   "type": "Finisher",
+   "cost": {
+    "resource": "energy",
+    "byRank": [
+     2
+    ],
+    "more": false
+   },
+   "cooldown": false,
+   "perRest": "short",
+   "level": 10
+  },
+  {
+   "id": "rupture",
+   "name": "Rupture",
+   "kind": "technique",
+   "meta": [
+    "Finisher",
+    "2 Energy"
+   ],
+   "text": "The target bleeds for **1d4 per Combo Point** slashing damage at the start of each of its turns, for the next 2 rounds. Creatures without blood are immune. *Rank II: d6s. Rank III: d8s.*",
+   "action": null,
+   "type": "Finisher",
+   "cost": {
+    "resource": "energy",
+    "byRank": [
+     2
+    ],
+    "more": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "ranks": [
+    "1d4 per Combo Point",
+    "d6s",
+    "d8s"
+   ],
+   "level": 7
+  },
+  {
+   "id": "slice-and-dice",
+   "name": "Slice and Dice",
+   "kind": "technique",
+   "meta": [
+    "Finisher",
+    "2 Energy"
+   ],
+   "text": "You fight in a blur for 2 rounds per Combo Point spent. While it lasts, once on each of your turns, one of your weapon hits deals an extra **1d4** damage. *Rank II: 1d6. Rank III: 1d8.*",
+   "action": null,
+   "type": "Finisher",
+   "cost": {
+    "resource": "energy",
+    "byRank": [
+     2
+    ],
+    "more": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "ranks": [
+    "1d4",
+    "1d6",
+    "1d8"
+   ],
+   "level": 4
+  },
+  {
+   "id": "blind",
+   "name": "Blind",
+   "kind": "technique",
+   "meta": [
+    "Action",
+    "3 Energy; uses 1 dose of Blinding Powder, 25 copper"
+   ],
+   "text": "One creature within 5 feet of you must succeed on a Stamina saving throw or be Blinded for 1 minute. The effect ends early if it takes damage. Once you use Blind, you can't use it again until you finish a short or long rest.",
+   "action": "Action",
+   "type": "Action",
+   "cost": {
+    "resource": "energy",
+    "byRank": [
+     3
+    ],
+    "more": false
+   },
+   "cooldown": false,
+   "perRest": "short",
+   "level": 12
+  },
+  {
+   "id": "distract",
+   "name": "Distract",
+   "kind": "technique",
+   "meta": [
+    "Bonus Action",
+    "3 Energy"
+   ],
+   "text": "You throw a pebble or make a sound at a point within 60 feet of you. Each creature within 10 feet of that point must succeed on a Spirit saving throw or turn to face it. For 1 minute, you have advantage on Stealth checks against those creatures.",
+   "action": "Bonus Action",
+   "type": "Bonus Action",
+   "cost": {
+    "resource": "energy",
+    "byRank": [
+     3
+    ],
+    "more": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "level": 8
+  },
+  {
+   "id": "evasion",
+   "name": "Evasion",
+   "kind": "technique",
+   "meta": [
+    "Bonus Action",
+    "0 Energy"
+   ],
+   "text": "Until the start of your next turn, attack rolls against you have disadvantage. When you make an Agility saving throw for half damage during that time, you take no damage on a success and half damage on a failure. Once you use Evasion, you can't use it again until you finish a short or long rest.",
+   "action": "Bonus Action",
+   "type": "Bonus Action",
+   "cost": {
+    "resource": "energy",
+    "byRank": [
+     0
+    ],
+    "more": false
+   },
+   "cooldown": false,
+   "perRest": "short",
+   "level": 3
+  },
+  {
+   "id": "feint",
+   "name": "Feint",
+   "kind": "technique",
+   "meta": [
+    "Bonus Action",
+    "2 Energy"
+   ],
+   "text": "Choose a creature within 5 feet of you. Until the start of your next turn, it has disadvantage on attack rolls against you, and if it is Taunted by you, that ends.",
+   "action": "Bonus Action",
+   "type": "Bonus Action",
+   "cost": {
+    "resource": "energy",
+    "byRank": [
+     2
+    ],
+    "more": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "level": 6
+  },
+  {
+   "id": "kick",
+   "name": "Kick",
+   "kind": "technique",
+   "meta": [
+    "Reaction",
+    "2 Energy"
+   ],
+   "text": "When a creature within your reach casts a spell, make a melee weapon attack against it. On a hit, the spell is **interrupted**: it fails, and the caster is Locked Out of that school (Chapter 2).",
+   "action": "Reaction",
+   "type": "Reaction",
+   "cost": {
+    "resource": "energy",
+    "byRank": [
+     2
+    ],
+    "more": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "level": 4
+  },
+  {
+   "id": "pick-pocket",
+   "name": "Pick Pocket",
+   "kind": "technique",
+   "meta": [
+    "Action",
+    "0 Energy; from Stealth"
+   ],
+   "text": "Make an Agility (Sleight of Hand) check against the target's passive Perception to steal a small item it carries but isn't holding. On a success, you stay in Stealth.",
+   "action": "Action",
+   "type": "Action",
+   "cost": {
+    "resource": "energy",
+    "byRank": [
+     0
+    ],
+    "more": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "level": 2
+  },
+  {
+   "id": "sprint",
+   "name": "Sprint",
+   "kind": "technique",
+   "meta": [
+    "Bonus Action",
+    "0 Energy"
+   ],
+   "text": "Your speed is doubled for 3 rounds, and the Stealth speed penalty doesn't apply. Once you use Sprint, you can't use it again until you finish a short or long rest.",
+   "action": "Bonus Action",
+   "type": "Bonus Action",
+   "cost": {
+    "resource": "energy",
+    "byRank": [
+     0
+    ],
+    "more": false
+   },
+   "cooldown": false,
+   "perRest": "short",
+   "level": 4
+  },
+  {
+   "id": "vanish",
+   "name": "Vanish",
+   "kind": "technique",
+   "meta": [
+    "Bonus Action",
+    "0 Energy; uses 1 dose of Flash Powder, 25 copper"
+   ],
+   "text": "You enter Stealth even while creatures can see you. You automatically succeed on the Stealth check with a total of 10 + your Stealth bonus. Any nonmagical Grappled or Restrained condition on you ends. Once you use Vanish, you can't use it again until you finish a short or long rest.",
+   "action": "Bonus Action",
+   "type": "Bonus Action",
+   "cost": {
+    "resource": "energy",
+    "byRank": [
+     0
+    ],
+    "more": false
+   },
+   "cooldown": false,
+   "perRest": "short",
+   "level": 8
+  }
+ ],
+ "talentTrees": [
+  {
+   "id": "assassination",
+   "name": "Assassination",
+   "blurb": "The killer: crits, extra Combo Points, poisons, and a Cold Blood Eviscerate that ends fights.",
+   "tiers": [
+    {
+     "tier": 1,
+     "points": 0,
+     "talents": [
+      {
+       "id": "improved-eviscerate",
+       "name": "Improved Eviscerate",
+       "ranks": 2,
+       "text": "Eviscerate deals +1 damage per Combo Point spent, per rank."
+      },
+      {
+       "id": "remorseless-attacks",
+       "name": "Remorseless Attacks",
+       "ranks": 1,
+       "text": "When you reduce a creature to 0 hit points, your next attack roll before the end of your next turn has advantage."
+      },
+      {
+       "id": "malice",
+       "name": "Malice",
+       "ranks": 1,
+       "text": "+1 to your critical range with weapon attacks."
+      }
+     ]
+    },
+    {
+     "tier": 2,
+     "points": 3,
+     "talents": [
+      {
+       "id": "ruthlessness",
+       "name": "Ruthlessness",
+       "ranks": 2,
+       "text": "After you use a finisher, roll a d6. On a 5–6 (rank 1) or 4–6 (rank 2), you gain 1 Combo Point on your current target."
+      },
+      {
+       "id": "murder",
+       "name": "Murder",
+       "ranks": 2,
+       "text": "Your weapon hits deal +1 damage per rank against Beasts, Dragons, Giants and Humanoids."
+      },
+      {
+       "id": "improved-slice-and-dice",
+       "name": "Improved Slice and Dice",
+       "ranks": 1,
+       "text": "Slice and Dice lasts 3 rounds per Combo Point."
+      }
+     ]
+    },
+    {
+     "tier": 3,
+     "points": 6,
+     "talents": [
+      {
+       "id": "relentless-strikes",
+       "name": "Relentless Strikes",
+       "ranks": 1,
+       "text": "When you use a finisher, regain 1 Energy for each Combo Point spent."
+      },
+      {
+       "id": "lethality",
+       "name": "Lethality",
+       "ranks": 2,
+       "text": "When you score a critical hit with a Builder or Opener, roll one extra damage die per rank."
+      },
+      {
+       "id": "improved-expose-armor",
+       "name": "Improved Expose Armor",
+       "ranks": 1,
+       "text": "Expose Armor reduces AC by 1 per Combo Point, to a maximum of −3."
+      },
+      {
+       "id": "improved-poisons",
+       "name": "Improved Poisons",
+       "ranks": 2,
+       "text": "Your poison saving throw DCs increase by 1 per rank."
+      },
+      {
+       "id": "vile-poisons",
+       "name": "Vile Poisons",
+       "ranks": 2,
+       "text": "Your poisons' damage dice grow by one size per rank (d6 to d8 to d10)."
+      }
+     ]
+    },
+    {
+     "tier": 4,
+     "points": 9,
+     "talents": [
+      {
+       "id": "seal-fate",
+       "name": "Seal Fate",
+       "ranks": 2,
+       "text": "Rank 1: When you score a critical hit with a Builder, you gain 1 extra Combo Point. Rank 2: This also works for critical hits with Openers and with any other weapon attack, once per turn."
+      },
+      {
+       "id": "vigor",
+       "name": "Vigor",
+       "ranks": 1,
+       "text": "Your maximum Energy increases by 2."
+      },
+      {
+       "id": "improved-kidney-shot",
+       "name": "Improved Kidney Shot",
+       "ranks": 1,
+       "text": "While a creature is Stunned by your Kidney Shot, your weapon hits against it deal an extra 1d4 damage."
+      }
+     ]
+    },
+    {
+     "tier": 5,
+     "points": 12,
+     "talents": [
+      {
+       "id": "cold-blood",
+       "name": "Cold Blood",
+       "ranks": 1,
+       "text": "*Bonus Action, 0 Energy.* Your next Builder or Eviscerate this turn has advantage, and if it hits, it is a critical hit. Once you use this talent, you can't use it again until you finish a short or long rest."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "combat",
+   "name": "Combat",
+   "blurb": "The duelist: blades, parries and an Adrenaline Rush of nonstop attacks.",
+   "tiers": [
+    {
+     "tier": 1,
+     "points": 0,
+     "talents": [
+      {
+       "id": "improved-gouge",
+       "name": "Improved Gouge",
+       "ranks": 1,
+       "text": "Gouge lasts until the end of the target's next turn instead of the start of your next turn (it still ends if the target takes damage)."
+      },
+      {
+       "id": "improved-sinister-strike",
+       "name": "Improved Sinister Strike",
+       "ranks": 2,
+       "text": "Sinister Strike costs 1 less Energy per rank (minimum 2)."
+      },
+      {
+       "id": "lightning-reflexes",
+       "name": "Lightning Reflexes",
+       "ranks": 1,
+       "text": "While wearing light armor or no armor, you gain +1 to AC."
+      }
+     ]
+    },
+    {
+     "tier": 2,
+     "points": 3,
+     "talents": [
+      {
+       "id": "improved-backstab",
+       "name": "Improved Backstab",
+       "ranks": 1,
+       "text": "+1 to your critical range with Backstab."
+      },
+      {
+       "id": "deflection",
+       "name": "Deflection",
+       "ranks": 1,
+       "text": "You gain +1 to AC against melee attacks."
+      },
+      {
+       "id": "precision",
+       "name": "Precision",
+       "ranks": 1,
+       "text": "You gain a +1 bonus to melee weapon attack rolls."
+      },
+      {
+       "id": "endurance",
+       "name": "Endurance",
+       "ranks": 1,
+       "text": "When you roll initiative, you regain your use of Sprint or Evasion (your choice) if you have spent it."
+      }
+     ]
+    },
+    {
+     "tier": 3,
+     "points": 6,
+     "talents": [
+      {
+       "id": "riposte",
+       "name": "Riposte",
+       "ranks": 1,
+       "text": "*Reaction, 2 Energy.* When a creature misses you with a melee attack, make a melee weapon attack against it. On a hit, you gain 1 Combo Point, and the target must succeed on a Strength saving throw or drop its weapon."
+      },
+      {
+       "id": "improved-sprint",
+       "name": "Improved Sprint",
+       "ranks": 1,
+       "text": "Sprint also ends any effect reducing your speed, and any nonmagical Grappled or Restrained condition on you."
+      },
+      {
+       "id": "improved-kick",
+       "name": "Improved Kick",
+       "ranks": 1,
+       "text": "A creature interrupted by your Kick is Locked Out of all schools, not only one."
+      },
+      {
+       "id": "dagger-specialization",
+       "name": "Dagger Specialization",
+       "ranks": 1,
+       "text": "+1 to your critical range with daggers."
+      },
+      {
+       "id": "dual-wield-specialization",
+       "name": "Dual Wield Specialization",
+       "ranks": 2,
+       "text": "Rank 1: You add your ability modifier to off-hand attack damage. Rank 2: Off-hand hits deal +1 damage."
+      }
+     ]
+    },
+    {
+     "tier": 4,
+     "points": 9,
+     "talents": [
+      {
+       "id": "weapon-specialization",
+       "name": "Weapon Specialization",
+       "ranks": 1,
+       "text": "Choose one:\n  - *Sword:* Once per turn, when you roll a natural 17 or higher on a sword attack and hit, you can immediately make one additional sword attack against the same target. That attack can't trigger this talent.\n  - *Mace:* When you score a critical hit with a mace, the target must succeed on a Stamina saving throw or be Stunned until the start of your next turn.\n  - *Fist:* +1 to your critical range with fist weapons."
+      },
+      {
+       "id": "blade-flurry",
+       "name": "Blade Flurry",
+       "ranks": 1,
+       "text": "*Bonus Action, 2 Energy.* Until the end of your next turn, whenever you hit a creature with a melee weapon attack, a different creature within your reach takes damage equal to your weapon's damage die + your Agility modifier. Once you use this talent, you can't use it again until you finish a short or long rest."
+      },
+      {
+       "id": "weapon-expertise",
+       "name": "Weapon Expertise",
+       "ranks": 2,
+       "text": "When you score a critical hit, you regain 1 Energy per rank."
+      },
+      {
+       "id": "aggression",
+       "name": "Aggression",
+       "ranks": 2,
+       "text": "Sinister Strike and Eviscerate deal +2 damage per rank."
+      }
+     ]
+    },
+    {
+     "tier": 5,
+     "points": 12,
+     "talents": [
+      {
+       "id": "adrenaline-rush",
+       "name": "Adrenaline Rush",
+       "ranks": 1,
+       "text": "*Bonus Action, 0 Energy.* For 1 minute, you regain 12 Energy at the start of each of your turns instead of 6. Once you use this talent, you can't use it again until you finish a short or long rest."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "subtlety",
+   "name": "Subtlety",
+   "blurb": "The shadow: better Stealth, devastating openers and a Premeditated first strike.",
+   "tiers": [
+    {
+     "tier": 1,
+     "points": 0,
+     "talents": [
+      {
+       "id": "master-of-deception",
+       "name": "Master of Deception",
+       "ranks": 2,
+       "text": "You gain +1 per rank to Stealth checks and to the DC for creatures to find you while you are in Stealth."
+      },
+      {
+       "id": "opportunity",
+       "name": "Opportunity",
+       "ranks": 2,
+       "text": "Backstab, Ambush and Garrote deal +2 damage per rank."
+      },
+      {
+       "id": "sleight-of-hand",
+       "name": "Sleight of Hand",
+       "ranks": 1,
+       "text": "When you use Feint, you can also take the Disengage action as part of the same bonus action."
+      }
+     ]
+    },
+    {
+     "tier": 2,
+     "points": 3,
+     "talents": [
+      {
+       "id": "elusiveness",
+       "name": "Elusiveness",
+       "ranks": 1,
+       "text": "You can use Vanish twice between rests instead of once."
+      },
+      {
+       "id": "camouflage",
+       "name": "Camouflage",
+       "ranks": 2,
+       "text": "Rank 1: Your speed isn't halved in Stealth. Rank 2: You gain +1 to Stealth checks."
+      },
+      {
+       "id": "initiative",
+       "name": "Initiative",
+       "ranks": 1,
+       "text": "Your Openers give you 1 extra Combo Point."
+      }
+     ]
+    },
+    {
+     "tier": 3,
+     "points": 6,
+     "talents": [
+      {
+       "id": "ghostly-strike",
+       "name": "Ghostly Strike",
+       "ranks": 1,
+       "text": "*Builder, 4 Energy.* Make a melee weapon attack. On a hit, it deals an extra 1d6 damage (2d6 at 9th level, 3d6 at 15th), and you gain 1 Combo Point. Until the start of your next turn, attack rolls against you have disadvantage. You can't use this talent on two turns in a row."
+      },
+      {
+       "id": "improved-sap",
+       "name": "Improved Sap",
+       "ranks": 1,
+       "text": "After you use Sap, you stay in Stealth."
+      },
+      {
+       "id": "improved-ambush",
+       "name": "Improved Ambush",
+       "ranks": 2,
+       "text": "+1 to your critical range with Ambush per rank."
+      },
+      {
+       "id": "setup",
+       "name": "Setup",
+       "ranks": 1,
+       "text": "Once per round, when a creature misses you with an attack or fails a saving throw against one of your techniques or poisons, you gain 1 Combo Point on it."
+      }
+     ]
+    },
+    {
+     "tier": 4,
+     "points": 9,
+     "talents": [
+      {
+       "id": "serrated-blades",
+       "name": "Serrated Blades",
+       "ranks": 2,
+       "text": "Your weapon hits deal +1 damage per rank. Your Rupture and Garrote damage dice grow by one size at rank 2."
+      },
+      {
+       "id": "heightened-senses",
+       "name": "Heightened Senses",
+       "ranks": 2,
+       "text": "Rank 1: +2 to your passive Perception, and creatures in Stealth or Invisible within 10 feet of you can't gain advantage from it against you. Rank 2: The distance becomes 30 feet."
+      },
+      {
+       "id": "preparation",
+       "name": "Preparation",
+       "ranks": 1,
+       "text": "*Action.* You regain all expended uses of Evasion, Sprint, Vanish, Blind, Kidney Shot, Cold Blood and Premeditation. Once you use this talent, you can't use it again until you finish a long rest."
+      },
+      {
+       "id": "dirty-deeds",
+       "name": "Dirty Deeds",
+       "ranks": 2,
+       "text": "Cheap Shot and Garrote cost 1 less Energy per rank."
+      },
+      {
+       "id": "hemorrhage",
+       "name": "Hemorrhage",
+       "ranks": 1,
+       "text": "*Builder, 4 Energy.* Make a melee weapon attack. On a hit, it deals an extra 1d6 damage (2d6 at 9th level, 3d6 at 15th), and you gain 1 Combo Point. The next 3 physical weapon hits against the target, from anyone, each deal +1d4 damage."
+      }
+     ]
+    },
+    {
+     "tier": 5,
+     "points": 12,
+     "talents": [
+      {
+       "id": "premeditation",
+       "name": "Premeditation",
+       "ranks": 1,
+       "text": "*Bonus Action, 0 Energy; from Stealth.* You gain 2 Combo Points on a creature you can see within 30 feet of you. If you haven't spent them by the end of your next turn, they are lost. Once you use this talent, you can't use it again until you finish a short or long rest.\n\n---"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "builds": [
+  {
+   "name": "Combat Swords",
+   "split": "15/31/5",
+   "picks": "13 Combat (Adrenaline Rush, Sword Specialization), 6 Assassination (Malice, Improved Eviscerate, Ruthlessness, Improved Slice and Dice)"
+  },
+  {
+   "name": "Seal Fate Assassin",
+   "split": "31/8/12",
+   "picks": "13 Assassination (Cold Blood, Seal Fate), 6 Combat (Improved Sinister Strike, Lightning Reflexes, Precision, Deflection, Improved Backstab)"
+  },
+  {
+   "name": "Hemorrhage Subtlety",
+   "split": "0/19/32",
+   "picks": "13 Subtlety (Premeditation, Hemorrhage, Preparation), 6 Combat (Improved Sinister Strike, Lightning Reflexes, Precision, Deflection, Endurance)"
+  }
+ ],
+ "tips": [
+  "**A typical turn:** use a Builder for one attack, make a normal attack with the other, then spend your bonus action on a finisher once you have 3 or more Combo Points.",
+  "**Watch your Energy.** You regain 6 a turn and can bank up to 10. A Sinister Strike (4) and an Eviscerate (3) cost more than one turn's Energy, so alternate between building and finishing.",
+  "**Open from Stealth.** Cheap Shot gives you 2 Combo Points and a stunned target before anyone else acts.",
+  "**Switching targets throws away your Combo Points.** Pick one target and stay on it.",
+  "**Kick the healer.** Kick is your interrupt, and it is one of the most useful reactions in the game."
+ ]
+}

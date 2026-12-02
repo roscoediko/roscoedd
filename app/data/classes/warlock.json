@@ -1,0 +1,1705 @@
+{
+ "id": "warlock",
+ "name": "Warlock",
+ "intro": "> *A gnome in a stained robe mutters over a summoning circle in the depths of Ironforge, and a cackling imp hops out. An orc whose grandfather drank the Blood of Mannoroth reaches for the same power with open eyes. A Forsaken scholar pays for every spell in their own blood and doesn't mind. All three are warlocks: they bargain with the Burning Legion and hope they can keep paying.*\n\nWarlocks command demons and deal in slow death. They stack **curses** and **damage-over-time** spells, then let a demon companion do the rest. They pay for power with their own life (**Life Tap**), collect **Soul Shards** from dying enemies, and hand out Healthstones and Soulstones that can bring a fallen ally back. Talents take a warlock toward curses and drains (Affliction), stronger demons (Demonology), or raw fire and shadow (Destruction).",
+ "traits": {
+  "Primary Ability": "Intellect",
+  "Hit Point Die": "d6 per warlock level",
+  "Saving Throw Proficiencies": "Intellect, Spirit",
+  "Skill Proficiencies": "Choose 2: Arcana, Deception, History, Intimidation, Investigation, Religion",
+  "Weapon Proficiencies": "Daggers, one-handed swords, quarterstaffs, wands",
+  "Armor Training": "None (warlocks wear cloth and rely on Demon Skin and Demon Armor)",
+  "Starting Equipment": "Choose A or B. **(A)** An apprentice's wand, a dagger, a robe, a scholar's pack, a small soul pouch, and 30 copper. **(B)** 1 gold"
+ },
+ "primaryAbility": "int",
+ "hitDie": 6,
+ "hitPointsText": "At 1st level you have 6 + your Stamina modifier. Each level after that, add 1d6 (or 4) + your Stamina modifier.",
+ "saves": [
+  "int",
+  "spi"
+ ],
+ "skillChoices": {
+  "count": 2,
+  "from": [
+   "Arcana",
+   "Deception",
+   "History",
+   "Intimidation",
+   "Investigation",
+   "Religion"
+  ]
+ },
+ "levels": [
+  {
+   "level": 1,
+   "proficiencyBonus": 2,
+   "features": [
+    "Mana",
+    "Spellcasting",
+    "Wand Training",
+    "Demonic Companion (Imp)",
+    "Soul Shards",
+    "Empowered Spells"
+   ],
+   "columns": {
+    "Base Mana": "10",
+    "Talent Points": "—"
+   }
+  },
+  {
+   "level": 2,
+   "proficiencyBonus": 2,
+   "features": [
+    "Talents"
+   ],
+   "columns": {
+    "Base Mana": "12",
+    "Talent Points": "1"
+   }
+  },
+  {
+   "level": 3,
+   "proficiencyBonus": 2,
+   "features": [],
+   "columns": {
+    "Base Mana": "14",
+    "Talent Points": "2"
+   }
+  },
+  {
+   "level": 4,
+   "proficiencyBonus": 2,
+   "features": [
+    "Ability Score Improvement",
+    "Voidwalker"
+   ],
+   "columns": {
+    "Base Mana": "16",
+    "Talent Points": "3"
+   }
+  },
+  {
+   "level": 5,
+   "proficiencyBonus": 3,
+   "features": [
+    "Rank II Spells"
+   ],
+   "columns": {
+    "Base Mana": "18",
+    "Talent Points": "4"
+   }
+  },
+  {
+   "level": 6,
+   "proficiencyBonus": 3,
+   "features": [],
+   "columns": {
+    "Base Mana": "20",
+    "Talent Points": "5"
+   }
+  },
+  {
+   "level": 7,
+   "proficiencyBonus": 3,
+   "features": [
+    "Succubus"
+   ],
+   "columns": {
+    "Base Mana": "22",
+    "Talent Points": "6"
+   }
+  },
+  {
+   "level": 8,
+   "proficiencyBonus": 3,
+   "features": [
+    "Ability Score Improvement"
+   ],
+   "columns": {
+    "Base Mana": "24",
+    "Talent Points": "7"
+   }
+  },
+  {
+   "level": 9,
+   "proficiencyBonus": 4,
+   "features": [],
+   "columns": {
+    "Base Mana": "26",
+    "Talent Points": "8"
+   }
+  },
+  {
+   "level": 10,
+   "proficiencyBonus": 4,
+   "features": [
+    "Felhunter"
+   ],
+   "columns": {
+    "Base Mana": "28",
+    "Talent Points": "9"
+   }
+  },
+  {
+   "level": 11,
+   "proficiencyBonus": 4,
+   "features": [
+    "Efficient Casting",
+    "Rank III Spells"
+   ],
+   "columns": {
+    "Base Mana": "30",
+    "Talent Points": "10"
+   }
+  },
+  {
+   "level": 12,
+   "proficiencyBonus": 4,
+   "features": [
+    "Ability Score Improvement"
+   ],
+   "columns": {
+    "Base Mana": "32",
+    "Talent Points": "11"
+   }
+  },
+  {
+   "level": 13,
+   "proficiencyBonus": 5,
+   "features": [],
+   "columns": {
+    "Base Mana": "34",
+    "Talent Points": "12"
+   }
+  },
+  {
+   "level": 14,
+   "proficiencyBonus": 5,
+   "features": [
+    "Felsteed"
+   ],
+   "columns": {
+    "Base Mana": "36",
+    "Talent Points": "13"
+   }
+  },
+  {
+   "level": 15,
+   "proficiencyBonus": 5,
+   "features": [],
+   "columns": {
+    "Base Mana": "38",
+    "Talent Points": "14"
+   }
+  },
+  {
+   "level": 16,
+   "proficiencyBonus": 5,
+   "features": [
+    "Ability Score Improvement"
+   ],
+   "columns": {
+    "Base Mana": "40",
+    "Talent Points": "15"
+   }
+  },
+  {
+   "level": 17,
+   "proficiencyBonus": 6,
+   "features": [
+    "Inferno"
+   ],
+   "columns": {
+    "Base Mana": "42",
+    "Talent Points": "16"
+   }
+  },
+  {
+   "level": 18,
+   "proficiencyBonus": 6,
+   "features": [
+    "Signature Spells"
+   ],
+   "columns": {
+    "Base Mana": "44",
+    "Talent Points": "17"
+   }
+  },
+  {
+   "level": 19,
+   "proficiencyBonus": 6,
+   "features": [
+    "Ability Score Improvement"
+   ],
+   "columns": {
+    "Base Mana": "46",
+    "Talent Points": "18"
+   }
+  },
+  {
+   "level": 20,
+   "proficiencyBonus": 6,
+   "features": [
+    "Dreadsteed",
+    "Lord of Demons"
+   ],
+   "columns": {
+    "Base Mana": "48",
+    "Talent Points": "19"
+   }
+  }
+ ],
+ "features": [
+  {
+   "id": "mana-spellcasting-and-wand-training",
+   "name": "Mana, Spellcasting and Wand Training",
+   "levels": [
+    1
+   ],
+   "text": "These work as they do for the Mage. **Intellect** is your spellcasting ability, and you know every warlock spell of your level or lower on the **Warlock Spells** table.\n\n- **Spell save DC** = 8 + your proficiency bonus + your Intellect modifier\n- **Spell attack bonus** = your proficiency bonus + your Intellect modifier\n\nYour wand attacks use Intellect and cost no Mana."
+  },
+  {
+   "id": "demonic-companion",
+   "name": "Demonic Companion",
+   "levels": [
+    1
+   ],
+   "text": "You can summon a demon to serve you, using the Companion rules (Chapter 2). You start with the **Imp**, and you gain more demons as you level: the **Voidwalker** at 4th level, the **Succubus** at 7th and the **Felhunter** at 10th. Each demon's stat block is under **Demons** below.\n\n- **Summoning.** *Summon [Demon]* is a **Slow Cast** costing 4 Mana. Summoning the Imp is free. Summoning any other demon also costs **1 Soul Shard**. A newly summoned demon replaces the old one.\n- **Banished.** If your demon drops to 0 hit points, it returns to the Twisting Nether, and you must summon it again.\n\n> **Demon trials.** In Classic, each new demon was earned through a class quest: you hunt down the demon and bind it. Your GM may run a short trial before you gain each one."
+  },
+  {
+   "id": "soul-shards",
+   "name": "Soul Shards",
+   "levels": [
+    1
+   ],
+   "text": "Soul Shards are crystals holding the trapped soul of a defeated creature. You get them with **Drain Soul** (see below). You can carry up to 5 Soul Shards. A soul pouch raises that limit (Chapter 6). Shards power these warlock abilities:\n\n| Uses 1 Soul Shard |\n|---|\n| Summoning any demon except the Imp, Create Healthstone, Create Soulstone, Ritual of Summoning, Enslave Demon, Soul Fire, Shadowburn (talent), Inferno |"
+  },
+  {
+   "id": "empowered-spells",
+   "name": "Empowered Spells",
+   "levels": [
+    1
+   ],
+   "text": "When you cast a warlock spell that deals damage, add your Intellect modifier to one damage roll of that spell. For damage over time, add it to the first tick only."
+  },
+  {
+   "id": "talents",
+   "name": "Talents",
+   "levels": [
+    2
+   ],
+   "text": "You gain your first talent point and choose from the Affliction, Demonology and Destruction trees (below). You gain another talent point at each warlock level after this one."
+  },
+  {
+   "id": "ability-score-improvement",
+   "name": "Ability Score Improvement",
+   "levels": [
+    4,
+    8,
+    12,
+    16,
+    19
+   ],
+   "text": "Increase one ability score by 2, or two ability scores by 1 each, to a maximum of 20. With your GM's permission, you can take a general feat instead."
+  },
+  {
+   "id": "efficient-casting",
+   "name": "Efficient Casting",
+   "levels": [
+    11
+   ],
+   "text": "When you cast a spell below your highest rank (downranking), it costs 1 less Mana, to a minimum of 1."
+  },
+  {
+   "id": "felsteed-and-dreadsteed",
+   "name": "Felsteed and Dreadsteed",
+   "levels": [
+    14,
+    20
+   ],
+   "text": "You learn **Summon Felsteed** at 14th level and **Summon Dreadsteed** at 20th (see spells). These are warlock-only mounts."
+  },
+  {
+   "id": "inferno",
+   "name": "Inferno",
+   "levels": [
+    17
+   ],
+   "text": "You learn the **Inferno** spell (see below)."
+  },
+  {
+   "id": "signature-spells",
+   "name": "Signature Spells",
+   "levels": [
+    18
+   ],
+   "text": "Choose two warlock spells you know that cost Mana. You can cast the **Rank I** version of each without spending Mana. When you finish a long rest, you can swap either choice for another spell."
+  },
+  {
+   "id": "lord-of-demons",
+   "name": "Lord of Demons",
+   "levels": [
+    20
+   ],
+   "text": "Your maximum Mana increases by your Intellect score. Your demon gains extra hit points equal to your warlock level, and its attacks deal an extra 1d8 damage.\n\n---"
+  }
+ ],
+ "abilities": [
+  {
+   "id": "corruption",
+   "name": "Corruption",
+   "kind": "spell",
+   "meta": [
+    "Shadow",
+    "Action",
+    "60 ft",
+    "Mana 2 / 3 / 4"
+   ],
+   "text": "A creature you can see takes **1d6** Shadow damage at the start of each of its turns for 4 rounds. There's no save or attack roll. *Rank II: 3d6. Rank III: 5d6.*",
+   "action": "Action",
+   "school": "Shadow",
+   "range": "60 ft",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     2,
+     3,
+     4
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "ranks": [
+    "1d6",
+    "3d6",
+    "5d6"
+   ],
+   "level": 2
+  },
+  {
+   "id": "curse-of-agony",
+   "name": "Curse of Agony",
+   "kind": "spell",
+   "meta": [
+    "Shadow",
+    "Bonus Action",
+    "60 ft",
+    "Mana 2 / 3 / 4",
+    "Curse"
+   ],
+   "text": "A creature you can see takes **1d4** Shadow damage at the start of each of its turns for 5 rounds. There's no save. *Rank II: 2d4. Rank III: 3d4.*",
+   "action": "Bonus Action",
+   "school": "Shadow",
+   "range": "60 ft",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     2,
+     3,
+     4
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "ranks": [
+    "1d4",
+    "2d4",
+    "3d4"
+   ],
+   "level": 3
+  },
+  {
+   "id": "curse-of-doom",
+   "name": "Curse of Doom",
+   "kind": "spell",
+   "meta": [
+    "Shadow",
+    "Bonus Action",
+    "60 ft",
+    "Mana 10 (one rank)",
+    "Curse"
+   ],
+   "text": "After 1 minute (10 rounds), the target takes **10d10** Shadow damage. If the curse is removed or replaced before then, nothing happens. You can have only one Curse of Doom active at a time.",
+   "action": "Bonus Action",
+   "school": "Shadow",
+   "range": "60 ft",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     10
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "ranks": [
+    "10d10",
+    null,
+    null
+   ],
+   "level": 20
+  },
+  {
+   "id": "curse-of-recklessness",
+   "name": "Curse of Recklessness",
+   "kind": "spell",
+   "meta": [
+    "Shadow",
+    "Bonus Action",
+    "60 ft",
+    "Mana 3 (one rank)",
+    "Curse"
+   ],
+   "text": "For 1 minute, the target's AC is reduced by 2, its attack rolls gain +1, and it can't be Frightened. Use this to keep enemies from running away.",
+   "action": "Bonus Action",
+   "school": "Shadow",
+   "range": "60 ft",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     3
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "level": 5
+  },
+  {
+   "id": "curse-of-shadow-curse-of-the-elements",
+   "name": "Curse of Shadow / Curse of the Elements",
+   "kind": "spell",
+   "meta": [
+    "Shadow",
+    "Bonus Action",
+    "60 ft",
+    "Mana 4 / 5",
+    "Curse"
+   ],
+   "text": "For 1 minute, the target loses minor resistance and Resistance to **Shadow and Arcane** (Curse of Shadow) or **Fire and Frost** (Curse of the Elements). Damage of those types deals +2 on one roll per spell or attack against it. *Rank III: +3.*",
+   "action": "Bonus Action",
+   "school": "Shadow",
+   "range": "60 ft",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     4,
+     5
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "ranks": [
+    null,
+    null,
+    "+3"
+   ],
+   "level": 15
+  },
+  {
+   "id": "curse-of-tongues",
+   "name": "Curse of Tongues",
+   "kind": "spell",
+   "meta": [
+    "Shadow",
+    "Bonus Action",
+    "60 ft",
+    "Mana 3 (one rank)",
+    "Curse"
+   ],
+   "text": "The target must succeed on an Intellect saving throw, or for 1 minute its spells that take an action become Slow Casts. It repeats the save at the end of each of its turns.",
+   "action": "Bonus Action",
+   "school": "Shadow",
+   "range": "60 ft",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     3
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "level": 9
+  },
+  {
+   "id": "curse-of-weakness",
+   "name": "Curse of Weakness",
+   "kind": "spell",
+   "meta": [
+    "Shadow",
+    "Bonus Action",
+    "60 ft",
+    "Mana 2 (one rank)",
+    "Curse"
+   ],
+   "text": "The target must succeed on a Stamina saving throw, or for 1 minute it subtracts **1d4** from its weapon damage rolls. *Rank II: 1d6. Rank III: 1d8.*",
+   "action": "Bonus Action",
+   "school": "Shadow",
+   "range": "60 ft",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     2
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "ranks": [
+    "1d4",
+    "1d6",
+    "1d8"
+   ],
+   "level": 2
+  },
+  {
+   "id": "death-coil",
+   "name": "Death Coil",
+   "kind": "spell",
+   "meta": [
+    "Shadow",
+    "Bonus Action",
+    "30 ft",
+    "Mana 6 / 8 (Rank II and III only)"
+   ],
+   "text": "The target must make a Spirit saving throw. On a failure, it takes **4d8** Shadow damage and is Frightened of you until the end of its next turn. On a success, it takes half damage only. You regain hit points equal to the damage dealt. Once you cast this spell, you can't do so again until you finish a short or long rest. *Rank III: 6d8.*",
+   "action": "Bonus Action",
+   "school": "Shadow",
+   "range": "30 ft",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     null,
+     6,
+     8
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": "short",
+   "ranks": [
+    null,
+    "4d8",
+    "6d8"
+   ],
+   "level": 14
+  },
+  {
+   "id": "drain-life",
+   "name": "Drain Life",
+   "kind": "spell",
+   "meta": [
+    "Shadow",
+    "Action",
+    "30 ft",
+    "Mana 3 / 5 / 7 per round",
+    "Channeled, up to 3 rounds"
+   ],
+   "text": "When you cast it, and each time you continue it, one creature you can see must make a Stamina saving throw. On a failure, it takes **2d6** Shadow damage, or half as much on a success. You regain hit points equal to the damage dealt. *Rank II: 3d6. Rank III: 4d6.*",
+   "action": "Action",
+   "school": "Shadow",
+   "range": "30 ft",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     3,
+     5,
+     7
+    ],
+    "perRound": true
+   },
+   "cooldown": false,
+   "perRest": null,
+   "ranks": [
+    "2d6",
+    "3d6",
+    "4d6"
+   ],
+   "level": 5
+  },
+  {
+   "id": "drain-mana",
+   "name": "Drain Mana",
+   "kind": "spell",
+   "meta": [
+    "Shadow",
+    "Action",
+    "30 ft",
+    "Mana 0",
+    "Channeled, up to 3 rounds"
+   ],
+   "text": "One spellcasting creature must make a Stamina saving throw each round. On a failure, you regain **2d6** Mana, and the target has disadvantage on its next spell attack roll, or its next spell's save DC is reduced by 2. Against a creature that tracks Mana, it loses the amount you gain. *Rank II: 3d6. Rank III: 4d6.*",
+   "action": "Action",
+   "school": "Shadow",
+   "range": "30 ft",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     0
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "ranks": [
+    "2d6",
+    "3d6",
+    "4d6"
+   ],
+   "level": 8
+  },
+  {
+   "id": "drain-soul",
+   "name": "Drain Soul",
+   "kind": "spell",
+   "meta": [
+    "Shadow",
+    "Action",
+    "30 ft",
+    "Mana 2 / 3 / 4 per round",
+    "Channeled, up to 3 rounds"
+   ],
+   "text": "When you cast it, and each time you continue it, one creature you can see takes **1d6** Shadow damage (no save). If the creature dies while you channel Drain Soul, and it has a soul (Beasts, Humanoids, Giants, Dragons and most Monstrosities; not Undead, Constructs or Elementals), you gain **1 Soul Shard**. *Rank II: 2d6. Rank III: 3d6.*",
+   "action": "Action",
+   "school": "Shadow",
+   "range": "30 ft",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     2,
+     3,
+     4
+    ],
+    "perRound": true
+   },
+   "cooldown": false,
+   "perRest": null,
+   "ranks": [
+    "1d6",
+    "2d6",
+    "3d6"
+   ],
+   "level": 4
+  },
+  {
+   "id": "fear",
+   "name": "Fear",
+   "kind": "spell",
+   "meta": [
+    "Shadow",
+    "Action",
+    "60 ft",
+    "Mana 3 (one rank)"
+   ],
+   "text": "A creature you can see must succeed on a Spirit saving throw or be Frightened of you for 3 rounds. A Frightened creature must use its movement to run from you. There's no repeat save, but the effect ends if the creature takes damage from an **attack**. Your damage-over-time spells don't end it. Only one creature can be Feared by you at a time.",
+   "action": "Action",
+   "school": "Shadow",
+   "range": "60 ft",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     3
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "level": 3
+  },
+  {
+   "id": "howl-of-terror",
+   "name": "Howl of Terror",
+   "kind": "spell",
+   "meta": [
+    "Shadow",
+    "Action",
+    "Self (15-ft radius)",
+    "Mana 6 (one rank)"
+   ],
+   "text": "As Fear, but it affects each creature of your choice within 15 feet of you. Once you cast this spell, you can't do so again until you finish a short or long rest.",
+   "action": "Action",
+   "school": "Shadow",
+   "range": "Self (15-ft radius)",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     6
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": "short",
+   "level": 14
+  },
+  {
+   "id": "life-tap",
+   "name": "Life Tap",
+   "kind": "spell",
+   "meta": [
+    "Shadow",
+    "Bonus Action",
+    "Self",
+    "Mana 0"
+   ],
+   "text": "You turn your blood into magic. Choose a number up to twice your proficiency bonus. You lose that many hit points and regain that much Mana. This hit point loss can't be reduced in any way.",
+   "action": "Bonus Action",
+   "school": "Shadow",
+   "range": "Self",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     0
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "level": 2
+  },
+  {
+   "id": "hellfire",
+   "name": "Hellfire",
+   "kind": "spell",
+   "meta": [
+    "Fire",
+    "Action",
+    "Self (10-ft radius)",
+    "Mana 5 / 7 per round (Rank II and III only)",
+    "Channeled, up to 3 rounds"
+   ],
+   "text": "When you cast it, and each time you continue it, each creature within 10 feet of you takes **3d6** Fire damage (no save), and **you** take 1d6 Fire damage. *Rank III: 5d6.*",
+   "action": "Action",
+   "school": "Fire",
+   "range": "Self (10-ft radius)",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     5,
+     7
+    ],
+    "perRound": true
+   },
+   "cooldown": false,
+   "perRest": null,
+   "ranks": [
+    "3d6",
+    null,
+    "5d6"
+   ],
+   "level": 10
+  },
+  {
+   "id": "immolate",
+   "name": "Immolate",
+   "kind": "spell",
+   "meta": [
+    "Fire",
+    "Action",
+    "60 ft",
+    "Mana 3 / 5 / 7"
+   ],
+   "text": "Make a ranged spell attack. On a hit, the target takes **1d8** Fire damage and burns for **1d6** Fire damage at the start of each of its next 3 turns. *Rank II: 2d8 + 2d6. Rank III: 3d8 + 3d6.*",
+   "action": "Action",
+   "school": "Fire",
+   "range": "60 ft",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     3,
+     5,
+     7
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "ranks": [
+    "1d8",
+    "2d8 + 2d6",
+    "3d8 + 3d6"
+   ],
+   "level": 2
+  },
+  {
+   "id": "rain-of-fire",
+   "name": "Rain of Fire",
+   "kind": "spell",
+   "meta": [
+    "Fire",
+    "Action",
+    "120 ft (15-ft radius)",
+    "Mana 4 / 6 / 8 per round",
+    "Channeled, up to 1 minute"
+   ],
+   "text": "When you cast it, and each time you continue it, each creature in the area takes **2d4** Fire damage (no save). *Rank II: 4d4. Rank III: 6d4.*",
+   "action": "Action",
+   "school": "Fire",
+   "range": "120 ft (15-ft radius)",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     4,
+     6,
+     8
+    ],
+    "perRound": true
+   },
+   "cooldown": false,
+   "perRest": null,
+   "ranks": [
+    "2d4",
+    "4d4",
+    "6d4"
+   ],
+   "level": 7
+  },
+  {
+   "id": "searing-pain",
+   "name": "Searing Pain",
+   "kind": "spell",
+   "meta": [
+    "Fire",
+    "Action",
+    "60 ft",
+    "Mana 2 / 3 / 4"
+   ],
+   "text": "Make a ranged spell attack. On a hit, the target takes **2d6** Fire damage. *Rank II: 3d6. Rank III: 4d6.*",
+   "action": "Action",
+   "school": "Fire",
+   "range": "60 ft",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     2,
+     3,
+     4
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "ranks": [
+    "2d6",
+    "3d6",
+    "4d6"
+   ],
+   "level": 6
+  },
+  {
+   "id": "shadow-bolt",
+   "name": "Shadow Bolt",
+   "kind": "spell",
+   "meta": [
+    "Shadow",
+    "Action",
+    "120 ft",
+    "Mana 3 / 5 / 7"
+   ],
+   "text": "Make a ranged spell attack. On a hit, the target takes **2d6** Shadow damage. *Rank II: 6d6. Rank III: 10d6.*",
+   "action": "Action",
+   "school": "Shadow",
+   "range": "120 ft",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     3,
+     5,
+     7
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "ranks": [
+    "2d6",
+    "6d6",
+    "10d6"
+   ],
+   "level": 1
+  },
+  {
+   "id": "soul-fire",
+   "name": "Soul Fire",
+   "kind": "spell",
+   "meta": [
+    "Fire",
+    "Slow Cast",
+    "120 ft",
+    "Mana 10 (Rank III only)",
+    "1 Soul Shard"
+   ],
+   "text": "Make a ranged spell attack. On a hit, the target takes **10d10** Fire damage.",
+   "action": "Slow Cast",
+   "school": "Fire",
+   "range": "120 ft",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     null,
+     null,
+     10
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "ranks": [
+    null,
+    null,
+    "10d10"
+   ],
+   "level": 16
+  },
+  {
+   "id": "banish",
+   "name": "Banish",
+   "kind": "spell",
+   "meta": [
+    "Shadow",
+    "Action",
+    "60 ft",
+    "Mana 5 (one rank)"
+   ],
+   "text": "A Demon or Elemental you can see must succeed on a Spirit saving throw, or it is banished to a harmless pocket of the Nether for 1 minute. While banished, it can't act and can't be targeted or harmed. It repeats the save at the end of each of its turns. Only one creature can be Banished by you at a time.",
+   "action": "Action",
+   "school": "Shadow",
+   "range": "60 ft",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     5
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "level": 10
+  },
+  {
+   "id": "create-healthstone",
+   "name": "Create Healthstone",
+   "kind": "spell",
+   "meta": [
+    "Shadow",
+    "1 minute",
+    "Self",
+    "Mana 4",
+    "1 Soul Shard"
+   ],
+   "text": "You create a Healthstone and give it to a creature. A creature can hold only one Healthstone at a time. As a bonus action, the holder can crush it to regain **3d6** + your Intellect modifier hit points (Rank II: 6d6; Rank III: 9d6). A creature can use a Healthstone only once per short rest. Healthstones crumble after 8 hours.",
+   "action": null,
+   "school": "Shadow",
+   "range": "Self",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     4
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "ranks": [
+    "3d6",
+    "6d6; Rank III: 9d6)",
+    "9d6)"
+   ],
+   "level": 4
+  },
+  {
+   "id": "create-soulstone",
+   "name": "Create Soulstone",
+   "kind": "spell",
+   "meta": [
+    "Shadow",
+    "1 minute",
+    "Touch",
+    "Mana 6",
+    "1 Soul Shard"
+   ],
+   "text": "You bind part of a willing creature's soul into a stone for 1 hour. If the creature dies during that time, at the start of its next turn it can choose to return to life where it died, with a quarter of its hit points and Mana and without Resurrection Sickness. This works even in combat. Once you cast this spell, you can't do so again until you finish a long rest.",
+   "action": null,
+   "school": "Shadow",
+   "range": "Touch",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     6
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": "long",
+   "level": 6
+  },
+  {
+   "id": "demon-skin-demon-armor",
+   "name": "Demon Skin / Demon Armor",
+   "kind": "spell",
+   "meta": [
+    "Shadow",
+    "Action",
+    "Self",
+    "Mana 2 / 4",
+    "armor spell"
+   ],
+   "text": "For 8 hours, while you wear no armor, your base AC is 12 + your Agility modifier (Demon Skin) or 14 + your Agility modifier (Demon Armor). When you spend Hit Dice, you regain 1 extra hit point per die. Demon Armor also gives you minor resistance to Shadow damage. Only one armor spell can be active on you at a time.",
+   "action": "Action",
+   "school": "Shadow",
+   "range": "Self",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     2,
+     4
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "level": 1
+  },
+  {
+   "id": "detect-invisibility-sense-demons-unending-breath",
+   "name": "Detect Invisibility / Sense Demons / Unending Breath",
+   "kind": "spell",
+   "meta": [
+    "Shadow",
+    "Action",
+    "Touch",
+    "Mana 1"
+   ],
+   "text": "For 10 minutes, the target sees Invisible creatures within 30 feet (Detect Invisibility), senses the direction of Demons within 1 mile (Sense Demons), or can breathe underwater (Unending Breath).",
+   "action": "Action",
+   "school": "Shadow",
+   "range": "Touch",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     1
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "level": 8
+  },
+  {
+   "id": "enslave-demon",
+   "name": "Enslave Demon",
+   "kind": "spell",
+   "meta": [
+    "Shadow",
+    "Action",
+    "60 ft",
+    "Mana 6",
+    "1 Soul Shard",
+    "Concentration, up to 10 minutes"
+   ],
+   "text": "A Demon whose level or CR is no higher than your level must succeed on a Spirit saving throw or become your companion in place of your current demon. It repeats the save every minute. When the spell ends, the demon is hostile.",
+   "action": "Action",
+   "school": "Shadow",
+   "range": "60 ft",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     6
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "level": 10
+  },
+  {
+   "id": "eye-of-kilrogg",
+   "name": "Eye of Kilrogg",
+   "kind": "spell",
+   "meta": [
+    "Shadow",
+    "Action",
+    "Self",
+    "Mana 3",
+    "Concentration, up to 10 minutes"
+   ],
+   "text": "You summon a floating demonic eye (AC 12, 1 hit point, speed 30 feet, Invisible while it doesn't move). While you concentrate, you see through it instead of your own eyes.",
+   "action": "Action",
+   "school": "Shadow",
+   "range": "Self",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     3
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "level": 7
+  },
+  {
+   "id": "health-funnel",
+   "name": "Health Funnel",
+   "kind": "spell",
+   "meta": [
+    "Shadow",
+    "Action",
+    "30 ft",
+    "Mana 2 per round",
+    "Channeled, up to 3 rounds"
+   ],
+   "text": "You lose **2d6** hit points, and your demon regains twice that amount. *Rank II: 3d6. Rank III: 4d6.*",
+   "action": "Action",
+   "school": "Shadow",
+   "range": "30 ft",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     2
+    ],
+    "perRound": true
+   },
+   "cooldown": false,
+   "perRest": null,
+   "ranks": [
+    "2d6",
+    "3d6",
+    "4d6"
+   ],
+   "level": 4
+  },
+  {
+   "id": "inferno",
+   "name": "Inferno",
+   "kind": "spell",
+   "meta": [
+    "Fire",
+    "Action",
+    "120 ft",
+    "Mana 12",
+    "1 Soul Shard",
+    "uses an Infernal Stone (50 silver)",
+    "Concentration, up to 1 minute"
+   ],
+   "text": "An Infernal crashes down at a point you can see. Each creature within 10 feet of the impact must make a Stamina saving throw. On a failure, it takes **4d10** bludgeoning damage plus **4d10** Fire damage and is Stunned until the start of your next turn. On a success, it takes half damage only. The **Infernal** (stat block below) then fights for you as an extra companion while you concentrate. When your Concentration ends, it **breaks free and attacks the nearest creature** unless you bind it with Enslave Demon. Once you cast this spell, you can't do so again until you finish a long rest.",
+   "action": "Action",
+   "school": "Fire",
+   "range": "120 ft",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     12
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": "long",
+   "ranks": [
+    "4d10",
+    null,
+    null
+   ],
+   "level": 17
+  },
+  {
+   "id": "ritual-of-summoning",
+   "name": "Ritual of Summoning",
+   "kind": "spell",
+   "meta": [
+    "Shadow",
+    "10 minutes",
+    "Self",
+    "Mana 10",
+    "1 Soul Shard"
+   ],
+   "text": "You and two willing allies open a portal and summon a willing ally you know from anywhere on the same continent.",
+   "action": null,
+   "school": "Shadow",
+   "range": "Self",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     10
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "level": 7
+  },
+  {
+   "id": "shadow-ward",
+   "name": "Shadow Ward",
+   "kind": "spell",
+   "meta": [
+    "Shadow",
+    "Reaction (when you take Shadow damage)",
+    "Self",
+    "Mana 2 / 3"
+   ],
+   "text": "You reduce the triggering damage by **4d6**. *Rank III: 6d6.*",
+   "action": "Reaction",
+   "school": "Shadow",
+   "range": "Self",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     2,
+     3
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "ranks": [
+    "4d6",
+    null,
+    "6d6"
+   ],
+   "level": 11
+  },
+  {
+   "id": "summon-felsteed-summon-dreadsteed",
+   "name": "Summon Felsteed / Summon Dreadsteed",
+   "kind": "spell",
+   "meta": [
+    "Shadow",
+    "Action",
+    "Self",
+    "Mana 4"
+   ],
+   "text": "You summon a demonic horse until you dismiss it or it takes damage. While mounted, your speed is 60 feet (Felsteed) or 70 feet (Dreadsteed). The Dreadsteed can also run over water.",
+   "action": "Action",
+   "school": "Shadow",
+   "range": "Self",
+   "cost": {
+    "resource": "mana",
+    "byRank": [
+     4
+    ],
+    "perRound": false
+   },
+   "cooldown": false,
+   "perRest": null,
+   "level": 14
+  }
+ ],
+ "talentTrees": [
+  {
+   "id": "affliction",
+   "name": "Affliction",
+   "blurb": "The curser: faster Corruption, stronger drains, Nightfall and Siphon Life.",
+   "tiers": [
+    {
+     "tier": 1,
+     "points": 0,
+     "talents": [
+      {
+       "id": "suppression",
+       "name": "Suppression",
+       "ranks": 1,
+       "text": "+1 to the save DCs of your Affliction spells (curses, Fear, Howl of Terror, Death Coil, the Drain spells)."
+      },
+      {
+       "id": "improved-corruption",
+       "name": "Improved Corruption",
+       "ranks": 1,
+       "text": "You can cast Corruption as a bonus action."
+      },
+      {
+       "id": "improved-curse-of-weakness",
+       "name": "Improved Curse of Weakness",
+       "ranks": 1,
+       "text": "Curse of Weakness's die grows by one size."
+      },
+      {
+       "id": "improved-drain-soul",
+       "name": "Improved Drain Soul",
+       "ranks": 1,
+       "text": "When Drain Soul kills a creature, you also regain 3 Mana."
+      }
+     ]
+    },
+    {
+     "tier": 2,
+     "points": 3,
+     "talents": [
+      {
+       "id": "improved-life-tap",
+       "name": "Improved Life Tap",
+       "ranks": 2,
+       "text": "Life Tap gives you 1 extra Mana per rank each time you use it."
+      },
+      {
+       "id": "improved-drain-life",
+       "name": "Improved Drain Life",
+       "ranks": 1,
+       "text": "Drain Life deals one extra damage die."
+      },
+      {
+       "id": "improved-curse-of-agony",
+       "name": "Improved Curse of Agony",
+       "ranks": 2,
+       "text": "Curse of Agony deals +1 damage per tick per rank."
+      }
+     ]
+    },
+    {
+     "tier": 3,
+     "points": 6,
+     "talents": [
+      {
+       "id": "fel-concentration",
+       "name": "Fel Concentration",
+       "ranks": 1,
+       "text": "You have advantage on Concentration saves while channeling Drain spells."
+      },
+      {
+       "id": "amplify-curse",
+       "name": "Amplify Curse",
+       "ranks": 1,
+       "text": "*Bonus Action.* The next curse you cast within 1 minute has its effect increased by half (damage, penalty or bonus, rounded down). Once you use this talent, you can't use it again until you finish a short or long rest."
+      },
+      {
+       "id": "grim-reach",
+       "name": "Grim Reach",
+       "ranks": 1,
+       "text": "The range of your Affliction spells increases by 30 feet."
+      },
+      {
+       "id": "nightfall",
+       "name": "Nightfall",
+       "ranks": 2,
+       "text": "When your Corruption or Drain Life deals damage, roll a d20. On a 20 (rank 1) or a 19–20 (rank 2), you enter a **Shadow Trance**: the next Shadow Bolt you cast before the end of your next turn takes a bonus action instead of an action."
+      }
+     ]
+    },
+    {
+     "tier": 4,
+     "points": 9,
+     "talents": [
+      {
+       "id": "siphon-life",
+       "name": "Siphon Life",
+       "ranks": 1,
+       "text": "*Shadow · Bonus Action · 60 ft · Mana 3 / 4 / 5.* A creature you can see takes **1d6** Shadow damage at the start of each of its turns for 3 rounds, and you regain hit points equal to the damage each time. *Rank II: 2d6. Rank III: 3d6.*"
+      },
+      {
+       "id": "curse-of-exhaustion",
+       "name": "Curse of Exhaustion",
+       "ranks": 1,
+       "text": "*Shadow · Bonus Action · 60 ft · Mana 3 · Curse.* For 1 minute, the target's speed is halved."
+      },
+      {
+       "id": "shadow-mastery",
+       "name": "Shadow Mastery",
+       "ranks": 2,
+       "text": "Your Shadow spells deal +1 damage per rank on one roll."
+      }
+     ]
+    },
+    {
+     "tier": 5,
+     "points": 12,
+     "talents": [
+      {
+       "id": "dark-pact",
+       "name": "Dark Pact",
+       "ranks": 1,
+       "text": "*Bonus Action.* You draw Mana from your demon. Choose a number up to twice your proficiency bonus. Your demon loses twice that many hit points (it can't drop below 1 this way), and you regain that much Mana. You can use this talent and Life Tap in the same turn."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "demonology",
+   "name": "Demonology",
+   "blurb": "The summoner: tougher demons, Soul Link and Demonic Sacrifice.",
+   "tiers": [
+    {
+     "tier": 1,
+     "points": 0,
+     "talents": [
+      {
+       "id": "improved-healthstone",
+       "name": "Improved Healthstone",
+       "ranks": 2,
+       "text": "Your Healthstones restore one extra die per rank."
+      },
+      {
+       "id": "improved-imp",
+       "name": "Improved Imp",
+       "ranks": 2,
+       "text": "The Imp's Firebolt deals +1 damage per rank, and Blood Pact grants +1 hit point per rank."
+      },
+      {
+       "id": "demonic-embrace",
+       "name": "Demonic Embrace",
+       "ranks": 1,
+       "text": "Your hit point maximum increases by 1 per warlock level. Your Spirit Regeneration restores 1 less Mana (minimum 1)."
+      }
+     ]
+    },
+    {
+     "tier": 2,
+     "points": 3,
+     "talents": [
+      {
+       "id": "improved-health-funnel",
+       "name": "Improved Health Funnel",
+       "ranks": 1,
+       "text": "Health Funnel heals your demon for three times the hit points you lose."
+      },
+      {
+       "id": "improved-voidwalker",
+       "name": "Improved Voidwalker",
+       "ranks": 1,
+       "text": "Torment's DC increases by 2, and Sacrifice grants half again as many temporary hit points."
+      },
+      {
+       "id": "fel-intellect",
+       "name": "Fel Intellect",
+       "ranks": 1,
+       "text": "Your maximum Mana increases by 3."
+      },
+      {
+       "id": "improved-succubus",
+       "name": "Improved Succubus",
+       "ranks": 1,
+       "text": "Seduction's DC increases by 2, and Lash of Pain deals +2 damage."
+      }
+     ]
+    },
+    {
+     "tier": 3,
+     "points": 6,
+     "talents": [
+      {
+       "id": "fel-domination",
+       "name": "Fel Domination",
+       "ranks": 1,
+       "text": "*Bonus Action.* Your next Summon demon spell takes a bonus action instead of being a Slow Cast, and it costs no Mana. Once you use this talent, you can't use it again until you finish a short or long rest."
+      },
+      {
+       "id": "fel-stamina",
+       "name": "Fel Stamina",
+       "ranks": 1,
+       "text": "Your demons have extra hit points equal to your warlock level."
+      },
+      {
+       "id": "master-summoner",
+       "name": "Master Summoner",
+       "ranks": 1,
+       "text": "Your Summon demon spells cost no Mana and take an action instead of being Slow Casts."
+      },
+      {
+       "id": "unholy-power",
+       "name": "Unholy Power",
+       "ranks": 2,
+       "text": "Your demons' attacks deal +1 damage per rank."
+      }
+     ]
+    },
+    {
+     "tier": 4,
+     "points": 9,
+     "talents": [
+      {
+       "id": "improved-enslave-demon",
+       "name": "Improved Enslave Demon",
+       "ranks": 1,
+       "text": "Enslave Demon's DC increases by 2, and the demon repeats its save only every 10 minutes."
+      },
+      {
+       "id": "demonic-sacrifice",
+       "name": "Demonic Sacrifice",
+       "ranks": 1,
+       "text": "*Action.* You banish your demon to gain a blessing that lasts 1 hour or until you summon a demon again:\n  - *Imp:* Your Fire spells deal extra damage equal to your proficiency bonus on one roll.\n  - *Voidwalker:* At the start of each of your turns, you regain 1d6 hit points.\n  - *Succubus:* Your Shadow spells deal extra damage equal to your proficiency bonus on one roll.\n  - *Felhunter:* At the start of each of your turns, you regain 2 Mana."
+      },
+      {
+       "id": "master-demonologist",
+       "name": "Master Demonologist",
+       "ranks": 2,
+       "text": "While your demon is summoned, you gain a bonus based on the demon: +1 per rank to AC (Voidwalker), to one damage roll per turn (Succubus), to saving throws against spells (Felhunter), or to Stealth checks and initiative (Imp)."
+      }
+     ]
+    },
+    {
+     "tier": 5,
+     "points": 12,
+     "talents": [
+      {
+       "id": "soul-link",
+       "name": "Soul Link",
+       "ranks": 1,
+       "text": "While your demon is within 60 feet of you, once per turn when you take damage, your demon takes one-third of it instead (rounded down). Your spells also deal +1 damage on one roll."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "destruction",
+   "name": "Destruction",
+   "blurb": "The pyromancer of the Legion: Shadowburn, Ruin and Conflagrate.",
+   "tiers": [
+    {
+     "tier": 1,
+     "points": 0,
+     "talents": [
+      {
+       "id": "improved-shadow-bolt",
+       "name": "Improved Shadow Bolt",
+       "ranks": 2,
+       "text": "When you score a critical hit with Shadow Bolt, the next 4 Shadow damage hits against the target from anyone deal +1 damage per rank."
+      },
+      {
+       "id": "cataclysm",
+       "name": "Cataclysm",
+       "ranks": 1,
+       "text": "Your Destruction spells (Shadow Bolt, Immolate, Searing Pain, Rain of Fire, Hellfire, Soul Fire, Shadowburn and Conflagrate) cost 1 less Mana (minimum 1)."
+      },
+      {
+       "id": "bane",
+       "name": "Bane",
+       "ranks": 1,
+       "text": "Shadow Bolt and Immolate gain +1 to hit."
+      }
+     ]
+    },
+    {
+     "tier": 2,
+     "points": 3,
+     "talents": [
+      {
+       "id": "aftermath",
+       "name": "Aftermath",
+       "ranks": 1,
+       "text": "When you score a critical hit with a Destruction spell, the target's speed is halved until the end of its next turn."
+      },
+      {
+       "id": "improved-firebolt",
+       "name": "Improved Firebolt",
+       "ranks": 1,
+       "text": "The Imp's Firebolt deals one extra damage die."
+      },
+      {
+       "id": "improved-lash-of-pain",
+       "name": "Improved Lash of Pain",
+       "ranks": 1,
+       "text": "The Succubus's Lash of Pain deals one extra damage die."
+      },
+      {
+       "id": "devastation",
+       "name": "Devastation",
+       "ranks": 1,
+       "text": "Your Destruction spell attacks score a critical hit on 19–20."
+      }
+     ]
+    },
+    {
+     "tier": 3,
+     "points": 6,
+     "talents": [
+      {
+       "id": "shadowburn",
+       "name": "Shadowburn",
+       "ranks": 1,
+       "text": "*Shadow · Bonus Action · 60 ft · Mana 4 / 6 / 8 · 1 Soul Shard · Cooldown.* Make a ranged spell attack. On a hit, the target takes **2d8** Shadow damage. If the target dies before the end of your next turn, you get the Soul Shard back. *Rank II: 4d8. Rank III: 6d8.*"
+      },
+      {
+       "id": "intensity",
+       "name": "Intensity",
+       "ranks": 1,
+       "text": "You have advantage on Concentration saves while channeling Rain of Fire or Hellfire, or slow-casting Soul Fire."
+      },
+      {
+       "id": "destructive-reach",
+       "name": "Destructive Reach",
+       "ranks": 1,
+       "text": "The range of your Destruction spells increases by 30 feet."
+      },
+      {
+       "id": "improved-searing-pain",
+       "name": "Improved Searing Pain",
+       "ranks": 1,
+       "text": "Searing Pain scores a critical hit on 19–20."
+      }
+     ]
+    },
+    {
+     "tier": 4,
+     "points": 9,
+     "talents": [
+      {
+       "id": "pyroclasm",
+       "name": "Pyroclasm",
+       "ranks": 1,
+       "text": "When Rain of Fire or Hellfire damages a creature, roll a d6. On a 6, it is Stunned until the start of your next turn."
+      },
+      {
+       "id": "improved-immolate",
+       "name": "Improved Immolate",
+       "ranks": 2,
+       "text": "Immolate's initial hit deals one extra damage die per rank."
+      },
+      {
+       "id": "ruin",
+       "name": "Ruin",
+       "ranks": 1,
+       "text": "When you score a critical hit with a Destruction spell, roll two extra damage dice."
+      },
+      {
+       "id": "emberstorm",
+       "name": "Emberstorm",
+       "ranks": 2,
+       "text": "Your Fire spells deal +1 damage per rank on one roll."
+      }
+     ]
+    },
+    {
+     "tier": 5,
+     "points": 12,
+     "talents": [
+      {
+       "id": "conflagrate",
+       "name": "Conflagrate",
+       "ranks": 1,
+       "text": "*Fire · Bonus Action · 60 ft · Mana 4 / 6 / 8 · Cooldown.* Usable only on a creature burning from your Immolate. Make a ranged spell attack. On a hit, the target takes **3d8** Fire damage, and your Immolate on it ends. *Rank II: 5d8. Rank III: 7d8.*\n\n---"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "builds": [
+  {
+   "name": "SM/Shadowburn",
+   "split": "31/0/20",
+   "picks": "10 Affliction (Siphon Life, Nightfall, Improved Corruption), 9 Destruction (Shadowburn, Devastation, Cataclysm, Bane)"
+  },
+  {
+   "name": "Soul Link Leveler",
+   "split": "30/21/0",
+   "picks": "13 Demonology (Soul Link, Demonic Sacrifice, Master Demonologist, Fel Stamina), 6 Affliction (Improved Corruption, Suppression, Improved Life Tap, Improved Curse of Agony)"
+  },
+  {
+   "name": "Fire Destruction",
+   "split": "0/21/30",
+   "picks": "13 Destruction (Conflagrate, Shadowburn, Improved Immolate), 6 Demonology (Improved Imp, Demonic Embrace, Fel Intellect, Improved Healthstone)"
+  }
+ ],
+ "tips": [
+  "**A typical turn:** use your bonus action on a curse or Corruption (with the talent), your action on Shadow Bolt or Drain Life, and command your demon for free.",
+  "**Get your damage-over-time spells running early.** Corruption and Curse of Agony do most of their damage over several turns, so cast them at the start of a fight.",
+  "**Fear one enemy and keep it burning.** Damage-over-time doesn't break Fear, but your party's attacks do. Tell them which enemy to leave alone.",
+  "**Life Tap, then drink.** Turn hit points into Mana mid-fight, then let the priest heal you, or eat during the short rest.",
+  "**Collect Soul Shards.** Finish enemies off with Drain Soul so you have shards for Healthstones, a Soulstone on the healer, and demon summons.",
+  "**Pick the right demon.** In a group, keep the Imp out for Blood Pact. The Voidwalker tanks while you're leveling alone, the Succubus crowd-controls Humanoids, and the Felhunter stops enemy spellcasters."
+ ]
+}
