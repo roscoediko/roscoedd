@@ -352,9 +352,9 @@ These tables are **generated from the class chapters** by `tools/build_index.py`
 | 7 | Shackle Undead | Holy · Action · 60 ft · Mana 3 (one rank) | An Undead creature you can see must succeed on a Spirit saving throw or be Incapacitated with a speed of 0 for 1 minute. |
 | 8 | Mind Vision | Shadow · Action · 1 mile · Mana 2 (one rank) · Concentration, up to 1 minute | You see and hear through the senses of a creature you can see or have touched within the last hour. |
 | 10 | Mind Control | Shadow · Action · 30 ft · Mana 6 per round · Channeled, up to 1 minute | A Humanoid whose level or CR is no higher than half your level must succeed on a Spirit saving throw, or you control it. |
-| 10 | Prayer of Healing | Holy · Action · Self (30-ft radius) · Mana 12 / 16 (Rank II and III only) | You and each ally within 30 feet of you regain 3d8 + your Spirit modifier hit points. |
 | 10 | Shadow Protection | Shadow · Action · Touch · Mana 3 / 4 (Rank II and III only) | For 1 hour, the target has minor resistance to Shadow damage and advantage on saving throws against Shadow spells. |
 | 12 | Levitate | Holy · Action · Touch · Mana 3 (one rank) | For 10 minutes, the target hovers a few inches above the ground. It can walk across water and other liquids, and it takes no falling damage. |
+| 12 | Prayer of Healing | Holy · Action · Self (30-ft radius) · Mana 16 (Rank III only) | You and each ally within 30 feet of you regain 5d8 + your Spirit modifier hit points. |
 | 14 | Greater Heal | Holy · Slow Cast · 60 ft · Mana 12 / 15 (Rank II and III only) | When the spell resolves, a creature you can see regains 9d8 + your Spirit modifier hit points. |
 
 ### Shaman
@@ -390,7 +390,7 @@ These tables are **generated from the class chapters** by `tools/build_index.py`
 | 9 | Magma Totem | Totem · Bonus Action · Fire · 4 / 6 Mana | At the start of each of your turns, each hostile creature within 10 ft takes 2d4 Fire damage (III 3d4). |
 | 9 | Mana Spring Totem | Totem · Bonus Action · Water · 3 / 4 Mana | At the start of each of your turns, affected creatures regain 2 Mana (III 3). |
 | 10 | Astral Recall | Nature · 1 minute · Self · Mana 4 | You teleport to the inn you last rested at as your home. Once you cast this spell, you can't do so again until you finish a long rest. |
-| 10 | Chain Heal | Nature · Action · 60 ft · Mana 10 / 12 (Rank II and III only) | A creature you can see regains 3d8 + your Spirit modifier hit points. The healing then jumps to up to two more allies, each within 30 feet of the… |
+| 10 | Chain Heal | Nature · Action · 60 ft · Mana 10 / 12 (Rank II and III only) | A creature you can see regains 4d8 + your Spirit modifier hit points. The healing then jumps to up to two more allies, each within 30 feet of the… |
 | 10 | Fire Resistance Totem | Totem · Bonus Action · Water · 2 Mana | Minor resistance to Fire damage. |
 | 10 | Grounding Totem | Totem · Bonus Action · Air · 2 Mana | The next harmful spell that targets an affected creature targets the totem instead, destroying it. |
 | 10 | Nature Resistance Totem | Totem · Bonus Action · Air · 2 Mana | Minor resistance to Nature damage. |
@@ -429,7 +429,7 @@ These tables are **generated from the class chapters** by `tools/build_index.py`
 | 7 | Teleport | Arcane · 1 minute · Self · Mana 10 (one rank; uses 1 Rune of Teleportation, 10 silver) | You teleport to one of your faction's capital cities (Alliance: Stormwind, Ironforge, Darnassus; Horde: Orgrimmar, Undercity, Thunder Bluff). |
 | 8 | Counterspell | Arcane · Reaction (when a creature within 60 ft casts a spell) · 60 ft · Mana 4 (one rank) | The caster must succeed on an Intellect saving throw, or the spell is interrupted: it fails, and the caster is Locked Out of that school (Chapter 2). |
 | 8 | Scorch | Fire · Action · 60 ft · Mana 2 / 3 / 4 | Make a ranged spell attack. On a hit, the target takes 2d6 Fire damage. |
-| 9 | Cone of Cold | Frost · Action · Self (30-ft cone) · Mana 7 / 9 (Rank II and III only) · Cooldown | Each creature in the cone must make a Stamina saving throw. On a failure, it takes 4d8 Frost damage, and its speed is reduced by 10 feet until the… |
+| 9 | Cone of Cold | Frost · Action · Self (30-ft cone) · Mana 7 / 9 (Rank II and III only) · Cooldown | Each creature in the cone must make a Stamina saving throw. On a failure, it takes 3d8 Frost damage, and its speed is reduced by 10 feet until the… |
 | 10 | Conjure Mana Gem | Arcane · 1 minute · Self · Mana 6 / 8 (Rank II and III only) | You create a mana gem. As a bonus action, you can crush it to regain 3d6 Mana (Rank III: 4d6). |
 | 10 | Ice Armor | Frost · Action · Self · Mana 4 (one rank) · armor spell | As Frost Armor, but your base AC is 14 + your Agility modifier, and you have minor resistance to Frost damage. |
 | 12 | Mage Armor | Arcane · Action · Self · Mana 4 (one rank) · armor spell | For 8 hours, while you wear no armor, your base AC is 13 + your Agility modifier. |
@@ -478,7 +478,7 @@ These tables are **generated from the class chapters** by `tools/build_index.py`
 | Lvl | Ability | Type · Cost | Summary |
 |---|---|---|---|
 | 1 | Claw | Builder · 4 Energy | As the rogue's Sinister Strike: +1d6 damage (from 1st level) (II 2d6, III 3d6), and you gain 1 Combo Point. |
-| 1 | Ferocious Bite | Finisher · 3 Energy | As the rogue's Eviscerate: +1d6 per Combo Point (II 2d6, III 3d6 per point). |
+| 1 | Ferocious Bite | Finisher · 3 Energy | As the rogue's Eviscerate: +1d6 per Combo Point (II 1d8, III 1d10 per point). |
 | 1 | Healing Touch | Nature · Action · 60 ft · Mana 3 / 5 / 7 | A creature you can see regains 2d8 + your Spirit modifier hit points. Rank II: 4d8. |
 | 1 | Mark of the Wild / Gift of the Wild | Nature · Action · Touch (Gift: 30 ft) · Mana 2 / 3 / 4 (Gift: 8) | For 1 hour, the target gains +1 to AC. At Rank II, it also gains +1 to saving throws. |
 | 1 | Prowl | Bonus Action | As the rogue's Stealth. |
@@ -499,6 +499,7 @@ These tables are **generated from the class chapters** by `tools/build_index.py`
 | 4 | Tiger's Fury | Bonus Action · 3 Energy | Until the end of your next turn, your claw hits deal an extra 1d4 damage (1d6 at 9th level, 1d8 at 15th). |
 | 5 | Cure Poison / Remove Curse | Nature · Action · Touch · Mana 2 | End one poison (Cure Poison; Rank II also grants immunity to poison for 1 minute) or one curse (Remove Curse) on the target. |
 | 5 | Swipe | Strike · 2 Rage | Make a melee attack against each of up to three creatures within your reach. |
+| 6 | Cower | Bonus Action · 2 Energy | As the rogue's Feint. |
 | 6 | Faerie Fire | Nature · Bonus Action · 60 ft · Mana 2 | For 1 minute, a creature you can see can't become Invisible or benefit from Stealth, and its AC is reduced by 1 (2 at 9th level). |
 | 6 | Hibernate | Nature · Action · 60 ft · Mana 4 | A Beast or Dragon you can see must succeed on a Spirit saving throw or fall Unconscious for 1 minute. |
 | 6 | Rake | Builder · 4 Energy | Make a melee attack. On a hit, it deals an extra 1d4 damage, the target bleeds for 1d4 at the start of each of its next 3 turns, and you gain 1… |
@@ -508,7 +509,6 @@ These tables are **generated from the class chapters** by `tools/build_index.py`
 | 7 | Soothe Animal | Nature · Action · 60 ft · Mana 2 | A Beast must succeed on a Spirit saving throw or stop being hostile toward you and your allies for 1 minute, unless they harm it. |
 | 7 | Starfire | Arcane · Action · 120 ft · Mana 5 / 7 / 9 | Make a ranged spell attack. On a hit, the target takes 3d8 Arcane damage. |
 | 8 | Challenging Roar | Action · 3 Rage | As the warrior's Challenging Shout: every creature of your choice within 30 feet of you is Taunted by you until the end of your next turn, with no… |
-| 8 | Cower | Bonus Action · 2 Energy | As the rogue's Feint. |
 | 9 | Ravage | Opener · 8 Energy | As the rogue's Ambush: an attack with advantage, +3d6 damage (II 6d6, III 9d6), and 1 Combo Point. |
 | 10 | Frenzied Regeneration | Bonus Action · 2+ Rage | Spend any amount of Rage. You regain 1d6 hit points for each Rage spent (Rank III: 1d8). |
 | 10 | Pounce | Opener · 6 Energy | As the rogue's Cheap Shot, and the target also bleeds for 1d4 at the start of each of its next 2 turns. |

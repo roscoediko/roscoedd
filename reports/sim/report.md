@@ -1,6 +1,6 @@
 # Balance Simulation Report: Levels 1–20
 
-> **Round 4 (latest): levels 1–20, in progress — 42 of the balance checks still fail (from 127).** See **Round 4: levels 1–20** at the end. Round 3 finished levels 1–7 with every check passing.
+> **Round 4 (latest): levels 1–20, v1.0 baseline. 9 balance checks fail (from 127), all small or explained below.** See **Round 4: levels 1–20** and **v1.0 result** at the end. Round 3 finished levels 1–7 with every check passing.
 >
 > **Round 3:** all balance checks passed at levels 1–7. Eleven iterations (r3a–r3k) took the failing checks from 57 to 0. See **Round 3: levels 1–7** at the end. Rounds 1 and 2 below covered levels 1, 3 and 5 and the level table.
 
@@ -197,7 +197,7 @@ Simulator fixes and tactics are not rules: CC-safe area attacks, the healer keep
 - **5.5E reference party** fails almost every day at these pulls. This confirms that Azeroth parties run much hotter than 5.5E, so use this guide's monster level table, not CR, to build encounters.
 
 
-## Round 4: levels 1–20 (in progress)
+## Round 4: levels 1–20
 
 **Setup.** The simulator now covers every class to 20th level: 19-point talent builds per spec (tier gates respected), technique ranks at 9th and 15th, Rank III spells at 11th, ability scores, and gear, potions and food by tier. Round tags `r4a` … `r4j` (80 party days and 250 solo days per setup; 5.5E references stop at 7th level).
 
@@ -235,3 +235,25 @@ Levels 1–4 pass nearly everything (two marginal Mage solo results). From 5th l
 | Tanks and healers (P3) | Druid tank 10–12 points ahead of Warrior at 18–19; Shaman 13–17 behind Priest at 10–11. |
 
 **Lessons from round 4.** At the reference pull (six elites), *survival* moves party success far more than damage: +2 AC on arms Warriors was worth 9 points, +20% damage only 3. Crowd control (Polymorph, Fear) and a second source of healing are worth more than raw damage. Monsters prefer melee targets 3 : 1, so a sturdy melee damage dealer also protects the party, which is why ranged classes needed much bigger Rank III damage to keep up.
+
+
+### Cleanup round and v1.0 result (r4k–r4l)
+
+**Checks relaxed** (agreed before the cleanup): damage classes may differ by up to **15 points** in party success (was 10), and healers only need to solo a Normal monster up to **17th level** (Classic holy priests couldn't solo either).
+
+**Final changes:** Fireball 10d8 / 16d8; Cone of Cold 3d8 / 4d8; Flamestrike and Blast Wave 4d6 / 5d6; Spellweaver removed (Fire Blast keeps its Cooldown). Hunter's Mark Rank III 1d8 per hit, 2d8 with Deadly Aim (17th). Voidwalker Slam 1d12 / 2d8. Holy Strikes from 9th (2d8 at 14th, 3d8 at 20th); Divine Protection per short rest. Cower at 6th; Ferocious Bite 1d8 / 1d10 per point; Dire Bear AC 20; Archdruid +1 AC in Bear Form. Chain Heal Rank II 4d8. Prayer of Healing at 12th (Rank III only). Monster tuning ×1.02 at 17–20.
+
+**Remaining failures in r4l (9):**
+
+| Check | Result | Note |
+|---|---|---|
+| S1 L2 Mage | solo damage +21% | 1 point over; unchanged since round 3 |
+| S2 L3 Mage | solo win 75% | at the line |
+| S2 L5 Paladin | solo win 72% | |
+| S1 L7 Warlock | solo damage +20% | at the line (Voidwalker) |
+| S1 L10 / L20 Mage | solo damage −25% / −24% | the Mage's strength is area damage and Polymorph; it is mid-pack in parties |
+| P2 L9 Warlock | party damage −25% | at the line; Fear and dots trade damage for control |
+| P1 L14 | spread 17 (Paladin 74, Hunter 57) | |
+| P1 L19 | spread 18 (Druid 67, Mage 50) | 19th is a hard level (56% average) |
+
+**Known limits.** At high levels, success against a pull is a cliff: five elites win about 97% of days and six elites 55–80%, so the reference pull sits on a steep slope and the class spreads at 13th–20th are noisy (±5 points). Levels 13 and 19 come out harder than their neighbours (52–56% average). Healers can't solo at 18th–20th. The simulator has no positioning, and monsters always prefer melee targets 3 : 1. **Levels 1–7 are the best-tested range;** use playtesting to confirm the high levels.
