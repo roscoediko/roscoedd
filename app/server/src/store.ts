@@ -3,7 +3,7 @@
 import { randomBytes, scryptSync, timingSafeEqual } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { normalizeInventory, type Character } from "@azeroth/rules";
+import { emptyEncounter, normalizeInventory, type Character, type Encounter } from "@azeroth/rules";
 
 export interface Account {
   id: string;
@@ -98,6 +98,17 @@ export class Store {
 
   characterList(): Character[] {
     return [...this.characters.values()];
+  }
+
+  private encounterFile() { return join(this.dir, "encounter.json"); }
+
+  getEncounter(): Encounter {
+    try { return existsSync(this.encounterFile()) ? JSON.parse(readFileSync(this.encounterFile(), "utf8")) : emptyEncounter(); }
+    catch { return emptyEncounter(); }
+  }
+
+  saveEncounter(e: Encounter) {
+    writeJson(this.encounterFile(), e);
   }
 
   getCharacter(id: string) {

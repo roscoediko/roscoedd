@@ -46,6 +46,17 @@ const capResource = (c: Character, s: Sheet) => {
  * Use a spell or technique. For weapon attacks, `hit` says whether it hit: a hit gives Warriors 1 Rage and
  * gives Rogues the Combo Points the technique lists ("on a hit"); "hit or miss" points come either way.
  */
+/** Which part of your turn an ability uses. Strikes and riders without an action are part of the Attack action. */
+export function slotOf(action: string | null | undefined): "action" | "bonus" | "reaction" | null {
+  if (!action) return null;
+  if (/^Bonus/.test(action)) return "bonus";
+  if (/^Reaction/.test(action)) return "reaction";
+  if (/^(Action|Slow Cast)/.test(action)) return "action";
+  return null;
+}
+const SLOT_NAME = { action: "action", bonus: "bonus action", reaction: "reaction" } as const;
+export const freshEconomy = () => ({ action: false, bonus: false, reaction: false });
+
 export function useAbility(orig: Character, data: GameData, abilityId: string, opts: { extra?: number; target?: string; hit?: boolean } = {}): Result {
   const c = clone(orig);
   const sheet = derive(c, data);
@@ -61,6 +72,18 @@ export function useAbility(orig: Character, data: GameData, abilityId: string, o
     if ((c.state.used[limitId] ?? 0) >= max)
       return fail(orig, `${a.sharedLimit ? "Your Desperate Measure is" : a.name + " is"} spent until a ${a.perRest ?? "long"} rest.`);
   }
+
+  // Action economy: a second bonus action or reaction (or a second spell with your action) is blocked.
+  const slot = slotOf(a.action);
+  const eco = c.state.economy ?? freshEconomy();
+  if (c.state.inCombat && slot && eco[slot] && (slot !== "action" || a.kind === "spell"))
+    return fail(orig, `You've already used your ${SLOT_NAME[slot]} this turn. (Tap the marker to free it if that's wrong.)`);
+  // Once per combat (Charge).
+  if (/only once per combat/i.test(a.text) && c.state.inCombat && (c.state.combatUses?.[a.id] ?? 0) >= 1)
+    return fail(orig, `${a.name} works only once per combat.`);
+  // Openers are used from Stealth.
+  if (a.type === "Opener" && !c.state.conditions.includes("stealthed"))
+    return fail(orig, `${a.name} is an Opener: you need to be in Stealth. Mark Stealthed under Conditions first.`);
 
   // Resource cost; "2+ Rage" techniques may spend more.
   const cost = (known.cost ?? 0) + (a.cost?.more ? Math.max(0, opts.extra ?? 0) : 0);
@@ -80,6 +103,11 @@ export function useAbility(orig: Character, data: GameData, abilityId: string, o
   if (a.cooldown) c.state.cooldowns[a.id] = 2; // usable again after the end of your next turn
   if (limitId) c.state.used[limitId] = (c.state.used[limitId] ?? 0) + 1;
   if (a.id === "inner-fire" && !c.state.conditions.includes("inner-fire")) c.state.conditions.push("inner-fire");
+  if (c.state.inCombat && slot) c.state.economy = { ...eco, [slot]: true };
+  if (/only once per combat/i.test(a.text)) c.state.combatUses = { ...(c.state.combatUses ?? {}), [a.id]: 1 };
+  // Attacking from Stealth reveals you (Improved Sap keeps you hidden after Sap).
+  if (a.type === "Opener" && !(a.id === "sap" && (c.talents?.["improved-sap"] ?? 0) > 0))
+    c.state.conditions = c.state.conditions.filter((x) => x !== "stealthed");
 
   const fx = sheet.talentEffects;
   // Rage from the technique itself (Charge 2, Bloodrage 3, Revenge 1, plus talents).
@@ -118,6 +146,7 @@ export function weaponAttack(orig: Character, data: GameData, weapon: string, hi
   const c = clone(orig);
   const sheet = derive(c, data);
   if (hit && sheet.resource.kind === "rage" && c.state.inCombat) c.state.resource += 1;
+  if (c.state.inCombat) c.state.economy = { ...(c.state.economy ?? freshEconomy()), action: true };
   capResource(c, sheet);
   return done(c, `${c.name} attacks with ${weapon.slice(0, 40)}: ${hit ? "hit" : "miss"}${hit && sheet.resource.kind === "rage" && c.state.inCombat ? " (+1 Rage)" : ""}.`);
 }
@@ -148,10 +177,13 @@ export function useTracker(orig: Character, data: GameData, trackerId: string, o
 
 // ----------------------------------------------------------------- turns
 
-export function startCombat(orig: Character, data: GameData): Result {
+export function startCombat(orig: Character, data: GameData, opts: { initiative?: number } = {}): Result {
   const c = clone(orig);
   const sheet = derive(c, data);
   c.state.inCombat = true;
+  c.state.initiative = opts.initiative;
+  c.state.economy = freshEconomy();
+  c.state.combatUses = {};
   c.state.turn = 1;
   c.state.cooldowns = {};
   c.state.manaSpentThisTurn = false;
@@ -165,14 +197,15 @@ export function startCombat(orig: Character, data: GameData): Result {
   // Well Fed: temporary hit points when you roll initiative.
   const temp = Math.max(0, ...c.state.buffs.map((b) => b.effects?.tempHpOnInit ?? 0));
   if (temp > c.state.tempHp) c.state.tempHp = temp;
-  return done(c, `${c.name} rolls initiative${temp ? ` (+${temp} temp HP from Well Fed)` : ""}.`);
+  const init = opts.initiative != null ? ` (${opts.initiative})` : "";
+  return done(c, `${c.name} rolls initiative${init}${temp ? ` (+${temp} temp HP from Well Fed)` : ""}.`);
 }
 
 /**
  * End your turn: cooldowns tick and the next turn's regeneration is applied
  * (Energy +6; Mana by Spirit Regeneration, halved with Spiritual Flow after spending Mana).
  */
-export function endTurn(orig: Character, data: GameData): Result {
+export function endTurn(orig: Character, data: GameData, opts: { keepReaction?: boolean } = {}): Result {
   const c = clone(orig);
   const sheet = derive(c, data);
   for (const id of Object.keys(c.state.cooldowns)) {
@@ -196,6 +229,10 @@ export function endTurn(orig: Character, data: GameData): Result {
   c.state.manaSpentThisTurn = false;
   c.state.turn += 1;
   c.state.stanceChanged = false;
+  // Action and bonus action come back for your next turn. Your reaction comes back when your turn starts
+  // (the initiative tracker does that); without a tracker, it comes back now.
+  const eco = c.state.economy ?? freshEconomy();
+  c.state.economy = { action: false, bonus: false, reaction: opts.keepReaction ? eco.reaction : false };
   return done(c, `${c.name} ends the turn${gained ? ` (+${gained} ${sheet.resource.name})` : ""}.`);
 }
 
@@ -204,6 +241,8 @@ export function endCombat(orig: Character, data: GameData): Result {
   const sheet = derive(c, data);
   c.state.inCombat = false;
   c.state.potionUsed = false;
+  c.state.economy = freshEconomy();
+  c.state.combatUses = {};
   c.state.turn = 0;
   c.state.cooldowns = {};
   c.state.comboPoints = 0;
@@ -494,4 +533,70 @@ export function respec(orig: Character, opts: { free?: boolean } = {}): Result {
   c.talents = {};
   if (!opts.free) c.respecs = (c.respecs ?? 0) + 1;
   return done(c, `${c.name} resets their talents${fee ? ` (${fee / 10000} gold to the trainer)` : ""}.`);
+}
+
+// ----------------------------------------------------------------- turn order and support
+
+/** Your turn starts (initiative tracker): your reaction comes back. */
+export function startTurn(orig: Character): Result {
+  const c = clone(orig);
+  c.state.economy = { ...(c.state.economy ?? freshEconomy()), reaction: false };
+  return { character: c };
+}
+
+/** Tap a marker to mark a part of your turn used or free. */
+export function toggleEconomy(orig: Character, slot: "action" | "bonus" | "reaction"): Result {
+  const c = clone(orig);
+  const eco = c.state.economy ?? freshEconomy();
+  c.state.economy = { ...eco, [slot]: !eco[slot] };
+  return { character: c };
+}
+
+/**
+ * A spell or technique from someone else lands on this character: healing, temporary hit points,
+ * or a buff (Power Word: Fortitude, Renew, Divine Spirit...).
+ */
+export function receive(
+  orig: Character,
+  data: GameData,
+  from: string,
+  what: { kind: "heal" | "temp" | "buff"; name: string; amount?: number; text?: string; id?: string; effects?: Buff["effects"] },
+): Result {
+  let c = clone(orig);
+  const amt = Math.max(0, Math.trunc(what.amount ?? 0));
+  if (what.kind === "heal") {
+    const sheet = derive(c, data);
+    const before = c.state.hp;
+    c.state.hp = Math.min(sheet.hpMax, c.state.hp + amt);
+    if (c.state.hp > 0) c.state.deathSaves = { successes: 0, failures: 0 };
+    return done(c, `${from}'s ${what.name} heals ${c.name} for ${c.state.hp - before}.`);
+  }
+  if (what.kind === "temp") {
+    c.state.tempHp = Math.max(c.state.tempHp, amt);
+    return done(c, `${from}'s ${what.name} gives ${c.name} ${amt} temporary HP.`);
+  }
+  const id = what.id ?? `spell-${newUid()}`;
+  const hpBefore = derive(c, data).hpMax;
+  c.state.buffs = [...c.state.buffs.filter((b) => b.id !== id), {
+    id, name: what.name.slice(0, 60), text: (what.text ?? "").slice(0, 400), source: "spell", from, effects: what.effects,
+  }];
+  // Fortitude raises current hit points along with the maximum.
+  const gain = derive(c, data).hpMax - hpBefore;
+  if (gain > 0) c.state.hp += gain;
+  return done(c, `${from} casts ${what.name} on ${c.name}.`);
+}
+
+/** One tick of a heal over time (Renew), rolled at the start of the target's turn. */
+export function tickBuff(orig: Character, data: GameData, buffId: string, amount: number): Result {
+  const c = clone(orig);
+  const b = c.state.buffs.find((x) => x.id === buffId);
+  if (!b?.effects?.tick) return fail(orig, "That effect has no tick.");
+  const sheet = derive(c, data);
+  const before = c.state.hp;
+  c.state.hp = Math.min(sheet.hpMax, c.state.hp + Math.max(0, Math.trunc(amount)));
+  const left = (b.effects.ticksLeft ?? 1) - 1;
+  c.state.buffs = left > 0
+    ? c.state.buffs.map((x) => (x.id === buffId ? { ...x, effects: { ...x.effects, ticksLeft: left } } : x))
+    : c.state.buffs.filter((x) => x.id !== buffId);
+  return done(c, `${b.name} heals ${c.name} for ${c.state.hp - before}${left > 0 ? ` (${left} left)` : " (ended)"}.`);
 }

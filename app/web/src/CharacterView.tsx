@@ -1,11 +1,12 @@
 import { useState } from "react";
-import { CONDITIONS, conditionInfo, derive, formatMoney, lookup, tierFor, type Character, type KnownAbility, type Sheet } from "@azeroth/rules";
+import { CONDITIONS, conditionInfo, derive, formatMoney, lookup, supportOf, tierFor, type Character, type KnownAbility, type Sheet } from "@azeroth/rules";
 import { call } from "./api";
 import type { Ctx } from "./App";
 import { Bar } from "./CharacterList";
 import { LogPanel } from "./LogPanel";
 import { Text } from "./Text";
 import { Talents, talentSummary } from "./Talents";
+import { TargetPicker } from "./Target";
 
 const fmt = (n: number) => (n >= 0 ? `+${n}` : `${n}`);
 /** "1d8 + 3 slashing" -> "1d8 + 3". */
@@ -58,39 +59,102 @@ function useAct(ctx: Ctx, c: Character) {
 
 // ----------------------------------------------------------------- combat
 
+/** Roll initiative through the dice window, then join the fight (and the DM's turn order). */
+export function rollInitiative(ctx: Ctx, c: Character, sheet: Sheet, act: (a: Record<string, unknown>) => Promise<boolean>) {
+  ctx.roll({ title: "Initiative", dice: `1d20 + ${sheet.initiative}`, who: c.name, onResult: (total) => act({ type: "startCombat", initiative: total }) });
+}
+
 function Combat({ ctx, c, sheet }: { ctx: Ctx; c: Character; sheet: Sheet }) {
   const { error, act } = useAct(ctx, c);
   const [amount, setAmount] = useState("");
-  const [rest, setRest] = useState<null | "short">(null);
   const [target, setTarget] = useState(c.state.comboTarget || "");
   const [openTracker, setOpenTracker] = useState<string | null>(null);
+  const [openEffect, setOpenEffect] = useState<string | null>(null);
   const s = c.state;
   const n = Number(amount) || 0;
+  const eco = s.economy ?? { action: false, bonus: false, reaction: false };
+  const enc = ctx.encounter;
+  const now = enc?.active ? enc.entries[enc.turn] : undefined;
+  const myTurn = now?.characterId === c.id;
+  const inOrder = enc?.active && enc.entries.some((x) => x.characterId === c.id);
+  const nextUp = enc?.active && enc.entries.length ? enc.entries[(enc.turn + 1) % enc.entries.length] : undefined;
 
-  const active = [
-    ...s.buffs.map((b) => ({ key: `b-${b.id}`, name: b.name, text: b.text, kind: "buff", remove: () => act({ type: "removeBuff", buffId: b.id }) })),
-    ...s.conditions.map((id) => ({ key: `c-${id}`, name: conditionInfo(id)?.name ?? id, text: conditionInfo(id)?.text ?? "", kind: "condition", remove: () => act({ type: "condition", condition: id }) })),
+  const effects = [
+    ...s.buffs.map((b) => ({ key: `b-${b.id}`, name: b.name, text: `${b.text}${b.from ? ` (from ${b.from})` : ""}`, kind: "buff", tick: b.effects?.tick, ticks: b.effects?.ticksLeft, id: b.id,
+      remove: () => act({ type: "removeBuff", buffId: b.id }) })),
+    ...s.conditions.map((id) => ({ key: `c-${id}`, name: conditionInfo(id)?.name ?? id, text: conditionInfo(id)?.text ?? "", kind: "condition", tick: undefined, ticks: undefined, id,
+      remove: () => act({ type: "condition", condition: id }) })),
   ];
 
   return (
     <div className="stack">
-      {active.length > 0 && (
-        <section className="card effects">
-          <h3>Buffs and conditions</h3>
-          {active.map((e) => (
-            <div key={e.key} className={`effect ${e.kind}`}>
-              <div className="row between">
-                <strong>{e.name}</strong>
-                <button className="ghost small" onClick={e.remove} title="End it">End</button>
-              </div>
-              <p className="small">{e.text}</p>
-            </div>
-          ))}
-        </section>
-      )}
-      <section className="card">
+      <section className="card sticky-bar">
+        {enc?.active && inOrder && (
+          <div className={`turn-banner ${myTurn ? "mine" : ""}`}>
+            {myTurn ? "Your turn!" : `${now?.name}'s turn`}<span className="muted small"> · Round {enc.round}{!myTurn && nextUp ? ` · next: ${nextUp.characterId === c.id ? "you" : nextUp.name}` : ""}</span>
+          </div>
+        )}
         <Bar value={s.hp} max={sheet.hpMax} kind="hp" temp={s.tempHp}
           label={`${s.hp} / ${sheet.hpMax} HP${s.tempHp ? ` + ${s.tempHp} temp` : ""}${s.hp > 0 && s.hp <= sheet.hpMax / 2 ? " · Bloodied" : ""}`} />
+        <div className="row">
+          <div className="grow">
+            <Bar value={s.resource} max={sheet.resource.max} kind={`${sheet.resource.kind} slim`} label={`${s.resource} / ${sheet.resource.max} ${sheet.resource.name}`} />
+          </div>
+          {sheet.resource.kind === "energy" && (
+            <span className="pips" title={s.comboTarget ? `Combo Points on ${s.comboTarget}` : "Combo Points"}>{[1, 2, 3, 4, 5].map((i) => <i key={i} className={i <= s.comboPoints ? "on" : ""} />)}</span>
+          )}
+        </div>
+        <div className="row wrap between">
+          {s.inCombat ? (
+            <span className="economy">
+              {(["action", "bonus", "reaction"] as const).map((k) => (
+                <button key={k} className={`eco ${eco[k] ? "used" : ""}`} title="Tap to mark used or free" onClick={() => act({ type: "economy", slot: k })}>
+                  {k === "action" ? "Action" : k === "bonus" ? "Bonus" : "Reaction"}
+                </button>
+              ))}
+            </span>
+          ) : <span className="muted small">Not in combat</span>}
+          {!s.inCombat
+            ? <button className="primary" onClick={() => rollInitiative(ctx, c, sheet, act)}>Roll initiative</button>
+            : <button className={myTurn || !inOrder ? "primary" : ""} onClick={() => act({ type: "endTurn" })}>End turn</button>}
+        </div>
+        {error && <p className="error">{error}</p>}
+      </section>
+
+      {s.hp === 0 && (
+        <section className="card death">
+          <strong>Death saves</strong> ✓ {s.deathSaves.successes} ✗ {s.deathSaves.failures}
+          <button onClick={() => ctx.roll({ title: "Death save", dice: "1d20", who: c.name, onResult: (_t, nat) => act({ type: "deathSave", d20: nat[0] }) })}>Roll death save</button>
+        </section>
+      )}
+
+      {effects.length > 0 && (
+        <section className="card effects">
+          <div className="chips">
+            {effects.map((e) => (
+              <button key={e.key} className={`chip effect-chip ${e.kind}`} onClick={() => setOpenEffect(openEffect === e.key ? null : e.key)}>
+                {e.name}{e.ticks ? ` (${e.ticks})` : ""}
+              </button>
+            ))}
+          </div>
+          {effects.filter((e) => e.key === openEffect).map((e) => (
+            <div key={e.key} className="rule small">
+              <p>{e.text}</p>
+              <div className="row">
+                {e.tick && (
+                  <button onClick={() => ctx.roll({ title: `${e.name} tick`, dice: e.tick!, who: c.name, onResult: (total) => act({ type: "tickBuff", buffId: e.id, amount: total }) })}>
+                    Roll {e.name} ({e.tick})
+                  </button>
+                )}
+                <button className="ghost small" onClick={e.remove}>End it</button>
+              </div>
+            </div>
+          ))}
+          {s.buffs.some((b) => b.effects?.tick) && !openEffect && <p className="muted small">Tap a heal-over-time to roll it at the start of your turn.</p>}
+        </section>
+      )}
+
+      <section className="card">
         <div className="row wrap">
           <input className="num" inputMode="numeric" value={amount} onChange={(e) => setAmount(e.target.value.replace(/\D/g, ""))} placeholder="0" aria-label="Amount" />
           <button className="danger" disabled={!n} onClick={() => act({ type: "damage", amount: n }).then(() => setAmount(""))}>Damage</button>
@@ -99,49 +163,10 @@ function Combat({ ctx, c, sheet }: { ctx: Ctx; c: Character; sheet: Sheet }) {
         </div>
         <div className="row wrap small">
           <span>AC <strong>{sheet.ac}</strong></span>
-          <span>Initiative <strong>{fmt(sheet.initiative)}</strong></span>
-          <span>Hit Dice <strong>{sheet.hitDiceMax - s.hitDiceSpent}/{sheet.hitDiceMax}</strong> d{sheet.hitDie}</span>
+          <span>Init <strong>{fmt(sheet.initiative)}</strong></span>
           <span>{cls(c)} DC <strong>{sheet.dc}</strong></span>
+          {sheet.resource.kind === "mana" && <span className="muted">Regen +{Math.max(1, sheet.mods.spi) + s.buffs.reduce((t, b) => t + (b.effects?.spiritRegen ?? 0), 0)}{s.manaSpentThisTurn ? " (halved: Mana spent)" : ""}</span>}
         </div>
-        {s.hp === 0 && (
-          <div className="death">
-            <strong>Death saves</strong> ✓ {s.deathSaves.successes} ✗ {s.deathSaves.failures}
-            <button onClick={() => ctx.roll({ title: "Death save", dice: "1d20", who: c.name, onResult: (_t, nat) => act({ type: "deathSave", d20: nat[0] }) })}>Roll death save</button>
-          </div>
-        )}
-      </section>
-
-      <section className="card">
-        <Bar value={s.resource} max={sheet.resource.max} kind={sheet.resource.kind} label={`${s.resource} / ${sheet.resource.max} ${sheet.resource.name}`} />
-        {sheet.resource.kind === "rage" && (
-          <div className="row wrap">
-            <button className="ghost" onClick={() => act({ type: "gainResource", amount: 1 })}>+1</button>
-            <button className="ghost" onClick={() => act({ type: "gainResource", amount: -1 })}>−1</button>
-            <span className="muted small">You gain Rage automatically: initiative, weapon hits (Hit button), and each time you enter damage in combat.</span>
-          </div>
-        )}
-        {sheet.resource.kind === "energy" && (
-          <>
-            <div className="row wrap">
-              <span>Combo Points</span>
-              <span className="pips">{[1, 2, 3, 4, 5].map((i) => <i key={i} className={i <= s.comboPoints ? "on" : ""} />)}</span>
-              {s.comboTarget && <span className="muted small">on {s.comboTarget}</span>}
-            </div>
-            <div className="row wrap">
-              <input value={target} onChange={(e) => setTarget(e.target.value)} placeholder="Target (who you're attacking)" className="grow" aria-label="Combo target" />
-              <button onClick={() => act({ type: "combo", amount: 1, target })}>+1</button>
-              <button onClick={() => act({ type: "combo", amount: 2, target })}>+2</button>
-              <button className="ghost" onClick={() => act({ type: "combo", amount: -5, target: s.comboTarget })}>Clear</button>
-            </div>
-          </>
-        )}
-        {sheet.resource.kind === "mana" && (
-          <div className="row wrap">
-            <button className="ghost" onClick={() => act({ type: "gainResource", amount: 1 })}>+1</button>
-            <button className="ghost" onClick={() => act({ type: "gainResource", amount: -1 })}>−1</button>
-            <span className="muted small">{s.manaSpentThisTurn ? "Mana spent this turn: Spiritual Flow regen is halved." : `Regen at end of turn: +${Math.max(1, sheet.mods.spi) + s.buffs.reduce((t, b) => t + (b.effects?.spiritRegen ?? 0), 0)}`}</span>
-          </div>
-        )}
         {sheet.stances.length > 0 && (
           <div className="chips">
             {sheet.stances.map((st) => (
@@ -149,27 +174,45 @@ function Combat({ ctx, c, sheet }: { ctx: Ctx; c: Character; sheet: Sheet }) {
             ))}
           </div>
         )}
+        {sheet.resource.kind === "energy" && (
+          <div className="row wrap">
+            <input value={target} onChange={(e) => setTarget(e.target.value)} placeholder="Target (who you're attacking)" className="grow" aria-label="Combo target" />
+            <button className="ghost small" onClick={() => act({ type: "combo", amount: 1, target })}>+1 CP</button>
+            <button className="ghost small" onClick={() => act({ type: "combo", amount: -5, target: s.comboTarget })}>Clear</button>
+          </div>
+        )}
+        {sheet.resource.kind !== "energy" && (
+          <div className="row small">
+            <span className="muted grow">{sheet.resource.kind === "rage" ? "Rage comes from initiative, weapon hits and damage you take in combat." : ""}</span>
+            <button className="ghost small" onClick={() => act({ type: "gainResource", amount: 1 })}>+1 {sheet.resource.name}</button>
+            <button className="ghost small" onClick={() => act({ type: "gainResource", amount: -1 })}>−1</button>
+          </div>
+        )}
       </section>
 
-      <section className="card turn">
-        {!s.inCombat ? (
-          <button className="primary big" onClick={() => act({ type: "startCombat" })}>Roll initiative</button>
-        ) : (
-          <>
-            <span className="muted">Turn {s.turn}</span>
-            <button className="primary big" onClick={() => act({ type: "endTurn" })}>End turn</button>
-            <button className="ghost" onClick={() => act({ type: "endCombat" })}>End combat</button>
-          </>
-        )}
-        <button onClick={() => setRest(rest ? null : "short")}>Short rest</button>
-        <button onClick={() => confirm("Take a long rest? Everything is restored.") && act({ type: "longRest" })}>Long rest</button>
-      </section>
-      {rest && <ShortRest ctx={ctx} c={c} sheet={sheet} onRest={(o) => act({ type: "shortRest", ...o }).then((ok) => ok && setRest(null))} />}
-      {error && <p className="error">{error}</p>}
+      {sheet.attacks.length > 0 && (
+        <section className="card">
+          <h3>Weapon attacks</h3>
+          {sheet.attacks.map((w, i) => (
+            <div key={i} className="row wrap attack">
+              <span className="grow"><strong>{w.name}</strong> <span className="muted small">{fmt(w.bonus)} · {w.damage}</span></span>
+              <button className="ghost small" onClick={() => ctx.roll({ title: `${w.name} attack`, dice: `1d20 + ${w.bonus}`, who: c.name })}>To hit</button>
+              <button className="ghost small" onClick={() => ctx.roll({ title: `${w.name} damage`, dice: dmgExpr(w.damage), who: c.name })}>Damage</button>
+              <button className="good small" onClick={() => {
+                if (!s.inCombat && sheet.resource.kind === "rage" && confirm("You haven't rolled initiative: Rage from this hit would be lost. Roll initiative first?")) return rollInitiative(ctx, c, sheet, act);
+                act({ type: "attack", weapon: w.name, hit: true });
+              }}>Hit</button>
+              <button className="small" onClick={() => act({ type: "attack", weapon: w.name, hit: false })}>Miss</button>
+            </div>
+          ))}
+        </section>
+      )}
+
+      <AbilityList ctx={ctx} c={c} sheet={sheet} compact target={target} />
 
       {sheet.trackers.length > 0 && (
-        <section className="card">
-          <h3>Limited features</h3>
+        <details className="card fold" open>
+          <summary>Limited features</summary>
           <div className="trackers">
             {sheet.trackers.map((t) => {
               const left = t.max - (s.used[t.id] ?? 0);
@@ -181,7 +224,7 @@ function Combat({ ctx, c, sheet }: { ctx: Ctx; c: Character; sheet: Sheet }) {
                     <button className="link name" onClick={() => setOpenTracker(openTracker === t.id ? null : t.id)}>
                       {t.name} <span className="muted small">{left}/{t.max} · {t.reset} rest</span>
                     </button>
-                    {!t.abilities && <button disabled={left <= 0} onClick={() =>
+                    {!t.abilities && <button className="small" disabled={left <= 0} onClick={() =>
                       t.id === "grit"
                         ? ctx.roll({ title: "Grit", dice: `${c.level >= 11 ? 2 : 1}d10 + ${c.level}`, who: c.name, onResult: (total) => act({ type: "useTracker", trackerId: t.id, total }) })
                         : act({ type: "useTracker", trackerId: t.id })}>Use</button>}
@@ -193,30 +236,22 @@ function Combat({ ctx, c, sheet }: { ctx: Ctx; c: Character; sheet: Sheet }) {
               );
             })}
           </div>
-        </section>
+        </details>
       )}
-
-      {sheet.attacks.length > 0 && (
-        <section className="card">
-          <h3>Weapon attacks</h3>
-          {sheet.attacks.map((w, i) => (
-            <div key={i} className="row wrap attack">
-              <span className="grow"><strong>{w.name}</strong> <span className="muted small">{fmt(w.bonus)} to hit · {w.damage}</span></span>
-              <button className="ghost" onClick={() => ctx.roll({ title: `${w.name} attack`, dice: `1d20 + ${w.bonus}`, who: c.name })}>To hit</button>
-              <button className="ghost" onClick={() => ctx.roll({ title: `${w.name} damage`, dice: dmgExpr(w.damage), who: c.name })}>Damage</button>
-              <button className="good" onClick={() => act({ type: "attack", weapon: w.name, hit: true })}>Hit</button>
-              <button onClick={() => act({ type: "attack", weapon: w.name, hit: false })}>Miss</button>
-            </div>
-          ))}
-        </section>
-      )}
-
-      <AbilityList ctx={ctx} c={c} sheet={sheet} compact target={target} />
 
       <Bags ctx={ctx} c={c} act={act} />
 
-      <section className="card">
-        <h3>Conditions</h3>
+      <details className="card fold">
+        <summary>Rest</summary>
+        <ShortRest ctx={ctx} c={c} sheet={sheet} onRest={(o) => act({ type: "shortRest", ...o })} />
+        <div className="row wrap">
+          <button onClick={() => confirm("Take a long rest? Everything is restored.") && act({ type: "longRest" })}>Long rest (8 hours)</button>
+          {s.inCombat && <button className="ghost" onClick={() => act({ type: "endCombat" })}>End combat</button>}
+        </div>
+      </details>
+
+      <details className="card fold">
+        <summary>Conditions</summary>
         <div className="chips">
           {CONDITIONS.filter((x) => !x.classes || x.classes.includes(c.classId)).map((x) => (
             <button key={x.id} className={s.conditions.includes(x.id) ? "chip on" : "chip"} onClick={() => act({ type: "condition", condition: x.id })}>{x.name}</button>
@@ -226,7 +261,7 @@ function Combat({ ctx, c, sheet }: { ctx: Ctx; c: Character; sheet: Sheet }) {
           const info = conditionInfo(id);
           return info ? <p key={id} className="small"><strong>{info.name}.</strong> {info.text}</p> : null;
         })}
-      </section>
+      </details>
 
       {ctx.account.role === "dm" && <DmBuff act={act} />}
 
@@ -255,8 +290,8 @@ function ShortRest({ ctx, c, sheet, onRest }: {
   const [drank, setDrank] = useState(false);
   const TIER = ["", "I", "II", "III"];
   return (
-    <section className="card">
-      <h3>Short rest (10 minutes)</h3>
+    <div className="stack-sm">
+      <h4>Short rest (10 minutes)</h4>
       <div className="fields">
         <label>Spend Hit Dice (d{sheet.hitDie} {fmt(sheet.mods.sta)} each, {left} left)
           <input type="number" className="num" min={0} max={left} value={dice} onChange={(e) => setDice(Math.max(0, Math.min(left, Number(e.target.value))))} />
@@ -284,7 +319,7 @@ function ShortRest({ ctx, c, sheet, onRest }: {
         </p>
       )}
       <button className="primary" onClick={() => onRest({ hitDice: dice, drank, food: food || undefined, drink: drink || undefined })}>Rest</button>
-    </section>
+    </div>
   );
 }
 
@@ -292,8 +327,8 @@ function ShortRest({ ctx, c, sheet, onRest }: {
 function Bags({ ctx, c, act }: { ctx: Ctx; c: Character; act: (a: Record<string, unknown>) => Promise<boolean> }) {
   if (!c.inventory.length) return null;
   return (
-    <section className="card">
-      <h3>Bags <span className="muted small">{formatMoney(c.money)}</span></h3>
+    <details className="card fold">
+      <summary>Bags <span className="muted small">{formatMoney(c.money)}</span></summary>
       <ul className="bags">
         {c.inventory.map((i) => {
           const info = lookup(ctx.data, i.ref);
@@ -307,7 +342,7 @@ function Bags({ ctx, c, act }: { ctx: Ctx; c: Character; act: (a: Record<string,
           );
         })}
       </ul>
-    </section>
+    </details>
   );
 }
 
@@ -315,14 +350,14 @@ function DmBuff({ act }: { act: (a: Record<string, unknown>) => Promise<boolean>
   const [name, setName] = useState("");
   const [text, setText] = useState("");
   return (
-    <section className="card">
-      <h3>DM: add a buff</h3>
+    <details className="card fold">
+      <summary>DM: add a buff</summary>
       <div className="fields">
         <label>Name<input value={name} onChange={(e) => setName(e.target.value)} placeholder="Power Word: Fortitude" /></label>
         <label>What it does<input value={text} onChange={(e) => setText(e.target.value)} placeholder="+HP, 1 hour" /></label>
       </div>
       <button disabled={!name.trim()} onClick={() => act({ type: "addBuff", name, text }).then((ok) => ok && (setName(""), setText("")))}>Add buff</button>
-    </section>
+    </details>
   );
 }
 
@@ -333,6 +368,7 @@ function AbilityList({ ctx, c, sheet, compact, target }: { ctx: Ctx; c: Characte
   const [open, setOpen] = useState<string | null>(null);
   const [extra, setExtra] = useState<Record<string, number>>({});
   const [filter, setFilter] = useState("");
+  const [picking, setPicking] = useState<KnownAbility | null>(null);
   const list = sheet.abilities
     .filter((k) => !filter || k.ability.name.toLowerCase().includes(filter.toLowerCase()))
     .sort((a, b) => (a.ability.level ?? 0) - (b.ability.level ?? 0) || a.ability.name.localeCompare(b.ability.name));
@@ -342,21 +378,49 @@ function AbilityList({ ctx, c, sheet, compact, target }: { ctx: Ctx; c: Characte
     if (c.state.cooldowns[a.id]) return "Cooldown";
     const limit = a.sharedLimit ?? (a.perRest ? a.id : null);
     if (limit) {
-      const max = a.sharedLimit ? sheet.trackers.find((t) => t.id === a.sharedLimit)?.max ?? 1 : 1;
+      const max = a.sharedLimit ? sheet.trackers.find((t) => t.id === a.sharedLimit)?.max ?? 1 : k.maxUses ?? 1;
       if ((c.state.used[limit] ?? 0) >= max) return "Used";
     }
+    if (c.state.inCombat && /only once per combat/i.test(a.text) && c.state.combatUses?.[a.id]) return "Used";
     if ((k.cost ?? 0) > c.state.resource) return `Need ${k.cost}`;
     if (a.type === "Finisher" && c.state.comboPoints < 1) return "No CP";
     return null;
   };
 
+  /** Spend the cost, then (for heals and buffs) land it on the chosen characters. */
+  const cast = async (k: KnownAbility, targets: string[], hit?: boolean) => {
+    const a = k.ability;
+    const ok = await act({ type: "useAbility", abilityId: a.id, extra: extra[a.id] ?? 0, target, hit });
+    const sup = supportOf(a);
+    if (!ok || !sup) return;
+    const send = (amount?: number) =>
+      call(`/characters/${c.id}/support`, "POST", {
+        targets, kind: sup.kind, name: a.name, amount, text: a.text.replace(/\*/g, ""), buffId: a.id, effects: sup.effects?.(k.rank, k.dice),
+      }).catch(() => {});
+    if (sup.kind === "buff") send();
+    else if (k.dice && /\dd\d/.test(k.dice)) ctx.roll({ title: a.name, dice: abilityDice(k.dice, c.state.comboPoints), who: c.name, onResult: (total) => send(total) });
+  };
+  const use = (k: KnownAbility, hit?: boolean) => {
+    const a = k.ability;
+    const rageUse = sheet.resource.kind === "rage" && !c.state.inCombat && (k.attack || (k.cost ?? 0) > 0 || sheet.talentEffects.rageGain[a.id]);
+    if (rageUse && confirm("You haven't rolled initiative: Rage you gain or spend now won't count in the fight. Roll initiative first?"))
+      return rollInitiative(ctx, c, sheet, act);
+    const sup = supportOf(a);
+    if (sup && sup.targets !== "self") return setPicking(k);
+    if (sup?.targets === "self") return cast(k, [c.id], hit);
+    act({ type: "useAbility", abilityId: a.id, extra: extra[a.id] ?? 0, hit, target });
+  };
+
   return (
     <section className="card">
+      {picking && (
+        <TargetPicker title={picking.ability.name} many={supportOf(picking.ability)?.targets === "many"} selfId={c.id}
+          onClose={() => setPicking(null)} onPick={(ids) => { const k = picking; setPicking(null); cast(k, ids); }} />
+      )}
       <div className="row between">
         <h3>{c.classId === "priest" ? "Spells" : "Techniques"}</h3>
         <input value={filter} onChange={(e) => setFilter(e.target.value)} placeholder="Search" className="search" aria-label="Search abilities" />
       </div>
-      {error && <p className="error">{error}</p>}
       <ul className="abilities">
         {list.map((k) => {
           const a = k.ability;
@@ -383,11 +447,11 @@ function AbilityList({ ctx, c, sheet, compact, target }: { ctx: Ctx; c: Characte
                 )}
                 {k.attack && !st ? (
                   <span className="row">
-                    <button className="good" onClick={() => act({ type: "useAbility", abilityId: a.id, extra: extra[a.id] ?? 0, hit: true, target })}>Hit</button>
-                    <button onClick={() => act({ type: "useAbility", abilityId: a.id, extra: extra[a.id] ?? 0, hit: false, target })}>Miss</button>
+                    <button className="good" onClick={() => use(k, true)}>Hit</button>
+                    <button onClick={() => use(k, false)}>Miss</button>
                   </span>
                 ) : (
-                  <button disabled={!!st} onClick={() => act({ type: "useAbility", abilityId: a.id, extra: extra[a.id] ?? 0, target })}>{st ?? "Use"}</button>
+                  <button disabled={!!st} onClick={() => use(k)}>{st ?? (supportOf(a) && supportOf(a)!.targets !== "self" ? "Cast on…" : "Use")}</button>
                 )}
               </div>
               {open === a.id && (

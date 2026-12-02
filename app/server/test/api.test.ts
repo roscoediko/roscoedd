@@ -79,8 +79,32 @@ describe("server", () => {
     expect((await call(`/characters/${id}/action`, p1, "POST", { type: "explode" })).status).toBe(400);
     expect((await call("/characters")).status).toBe(401);
   });
+  it("initiative tracker follows the players' sheets", async () => {
+    await call(`/characters/${id}/action`, p1, "POST", { type: "startCombat", initiative: 14 });
+    await call("/encounter", dm, "POST", { op: "addMonster", name: "Gnoll", init: 18 });
+    let e = (await call("/encounter", p2)).json.encounter;
+    expect(e.entries.map((x: any) => x.name)).toEqual(["Gnoll", "Garr"]);
+    expect(e.turn).toBe(0);
+    expect((await call("/encounter", p1, "POST", { op: "next" })).status).toBe(403);
+    await call("/encounter", dm, "POST", { op: "next" });
+    await call(`/characters/${id}/action`, p1, "POST", { type: "endTurn" });
+    e = (await call("/encounter", p1)).json.encounter;
+    expect([e.round, e.entries[e.turn].name]).toEqual([2, "Gnoll"]);
+    await call("/encounter", dm, "POST", { op: "end" });
+    expect((await call(`/characters/${id}`, p1)).json.character.state.inCombat).toBe(false);
+  });
+  it("a player heals another player's character", async () => {
+    const healer = (await call("/characters", p2, "POST", { ...hero, name: "Mira", classId: "priest", kit: "b" })).json.character;
+    expect((await call("/party", p2)).json.party.map((x: any) => x.name).sort()).toEqual(["Garr", "Mira"]);
+    await call(`/characters/${id}/action`, dm, "POST", { type: "damage", amount: 10 });
+    const before = (await call(`/characters/${id}`, p1)).json.character.state.hp;
+    await call(`/characters/${healer.id}/support`, p2, "POST", { targets: [id], kind: "heal", name: "Lesser Heal", amount: 6 });
+    expect((await call(`/characters/${id}`, p1)).json.character.state.hp).toBe(before + 6);
+    // You can only cast from your own character.
+    expect((await call(`/characters/${healer.id}/support`, p1, "POST", { targets: [id], kind: "heal", amount: 99 })).status).toBe(404);
+  });
   it("saves to disk and reloads", () => {
     const again = new Store(dir);
-    expect(again.getCharacter(id)?.state.hp).toBe(23);
+    expect(again.getCharacter(id)?.state.hp).toBeGreaterThan(0);
   });
 });

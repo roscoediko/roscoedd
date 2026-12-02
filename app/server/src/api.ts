@@ -7,7 +7,9 @@ import { extname, join, normalize, resolve } from "node:path";
 import { WebSocketServer, type WebSocket } from "ws";
 import {
   ABILITY_IDS, addComboPoints, changeStance, deathSave, derive, endCombat, endTurn, freshState, gainResource,
-  heal, longRest, setTempHp, startingGear, useItem, removeBuff, addBuff, clearBuffs, weaponAttack, normalizeInventory, setTalents, respec, talentProblems, shortRest, startCombat, takeDamage, toggleCondition, useAbility, useTracker,
+  heal, longRest, setTempHp, startingGear, useItem, removeBuff, addBuff, clearBuffs, weaponAttack, normalizeInventory, setTalents, respec, talentProblems,
+  advance, current, derive as deriveSheet, emptyEncounter, receive, removeEntry, startTurn, tickBuff, toggleEconomy, upsert,
+  type Encounter, shortRest, startCombat, takeDamage, toggleCondition, useAbility, useTracker,
   type Character, type GameData, type Result,
 } from "@azeroth/rules";
 import { newId, publicAccount, type Account, type Store } from "./store";
@@ -95,6 +97,8 @@ function applyAction(c: Character, data: GameData, a: any, acc: Account): Result
     });
     case "attack": return weaponAttack(c, data, String(a.weapon ?? "weapon"), !!a.hit);
     case "useItem": return useItem(c, data, String(a.uid));
+    case "tickBuff": return tickBuff(c, data, String(a.buffId), Math.abs(n(a.amount)));
+    case "economy": return toggleEconomy(c, a.slot === "bonus" ? "bonus" : a.slot === "reaction" ? "reaction" : "action");
     case "setTalents": return setTalents(c, data, cleanTalents(a.talents), { allowRemove: acc.role === "dm" });
     case "respec": return respec(c, { free: acc.role === "dm" && !!a.free });
     case "removeBuff": return removeBuff(c, String(a.buffId));
@@ -102,8 +106,8 @@ function applyAction(c: Character, data: GameData, a: any, acc: Account): Result
       if (acc.role !== "dm") throw new HttpError(403, "Only the DM adds buffs.");
       return addBuff(c, String(a.name ?? ""), String(a.text ?? ""));
     case "useTracker": return useTracker(c, data, String(a.trackerId), { total: a.total == null ? undefined : Math.abs(n(a.total)) });
-    case "startCombat": return startCombat(c, data);
-    case "endTurn": return endTurn(c, data);
+    case "startCombat": return startCombat(c, data, { initiative: a.initiative == null ? undefined : n(a.initiative) });
+    case "endTurn": return endTurn(c, data, { keepReaction: !!a.keepReaction });
     case "endCombat": return endCombat(c, data);
     case "changeStance": return changeStance(c, data, String(a.stanceId));
     case "gainResource": return gainResource(c, data, n(a.amount), String(a.reason ?? "").slice(0, 40));
@@ -136,6 +140,35 @@ export function createApp(store: Store, data: GameData, webDir: string) {
   function pushLog(text: string, from: string) {
     for (const s of sockets) send(s.ws, { type: "log", at: Date.now(), from, text });
   }
+
+  // ----- initiative tracker
+  function pushEncounter(e: Encounter) {
+    for (const s of sockets) send(s.ws, { type: "encounter", encounter: e });
+  }
+  function setEncounter(e: Encounter, announce = true) {
+    const before = current(store.getEncounter())?.key;
+    store.saveEncounter(e);
+    pushEncounter(e);
+    const now = current(e);
+    if (announce && now && now.key !== before) {
+      pushLog(`Round ${e.round}: ${now.name}'s turn.`, "Table");
+      if (now.characterId) {
+        const ch = store.getCharacter(now.characterId);
+        if (ch) { const r = startTurn(ch); store.saveCharacter(r.character); pushCharacter(r.character); }
+      }
+    }
+  }
+  /** Keep the tracker in step with what players do on their own sheets. */
+  function afterAction(c: Character, a: any) {
+    const e = store.getEncounter();
+    if (a?.type === "startCombat" && a.initiative != null) setEncounter(upsert(e, { key: c.id, name: c.name, init: Number(a.initiative), characterId: c.id }));
+    else if (a?.type === "endTurn" && current(e)?.characterId === c.id) setEncounter(advance(e));
+    else if (a?.type === "endCombat" && e.entries.some((x) => x.key === c.id)) setEncounter(removeEntry(e, c.id), false);
+  }
+  const partyList = () => store.characterList().map((c) => {
+    const s = deriveSheet(c, data);
+    return { id: c.id, name: c.name, classId: c.classId, level: c.level, hp: c.state.hp, hpMax: s.hpMax, tempHp: c.state.tempHp, owner: c.owner };
+  });
 
   function auth(req: IncomingMessage): Account {
     const token = req.headers.authorization?.replace(/^Bearer /, "");
@@ -195,6 +228,84 @@ export function createApp(store: Store, data: GameData, webDir: string) {
       pushLog(`${acc.name} created ${c.name}, level ${c.level} ${data.classes[c.classId].name}.`, acc.name);
       return json(200, { character: c });
     }
+    if (path === "/api/party" && method === "GET") return json(200, { party: partyList() });
+    if (path === "/api/encounter" && method === "GET") return json(200, { encounter: store.getEncounter() });
+    if (path === "/api/encounter" && method === "POST") {
+      if (acc.role !== "dm") throw new HttpError(403, "Only the DM runs the initiative tracker.");
+      const b = await body(req);
+      let e = store.getEncounter();
+      const name = String(b.name ?? "").trim().slice(0, 40);
+      switch (b.op) {
+        case "addMonster":
+          if (!name) throw new HttpError(400, "Give the monster a name.");
+          e = upsert(e, { key: `m-${newId()}`, name, init: Math.trunc(Number(b.init) || 0) });
+          break;
+        case "setInit": {
+          const x = e.entries.find((y) => y.key === b.key);
+          if (x) e = upsert(e, { ...x, init: Math.trunc(Number(b.init) || 0) });
+          break;
+        }
+        case "remove": e = removeEntry(e, String(b.key)); break;
+        case "next": e = advance(e, 1); break;
+        case "prev": e = advance(e, -1); break;
+        case "end": {
+          for (const x of e.entries) {
+            const ch = x.characterId && store.getCharacter(x.characterId);
+            if (ch && ch.state.inCombat) { const r = endCombat(ch, data); store.saveCharacter(r.character); pushCharacter(r.character); }
+          }
+          e = emptyEncounter();
+          pushLog(`${acc.name} ends the fight.`, acc.name);
+          break;
+        }
+        default: throw new HttpError(400, "Unknown tracker action.");
+      }
+      setEncounter(e, b.op === "next" || b.op === "prev" || b.op === "addMonster");
+      return json(200, { encounter: e });
+    }
+    // DM: damage or heal several characters at once (area attacks).
+    if (path === "/api/party/hp" && method === "POST") {
+      if (acc.role !== "dm") throw new HttpError(403, "Only the DM can do that.");
+      const b = await body(req);
+      const amount = Math.abs(Math.trunc(Number(b.amount) || 0));
+      const ids: string[] = Array.isArray(b.ids) ? b.ids.map(String).slice(0, 20) : [];
+      for (const id of ids) {
+        const ch = store.getCharacter(id);
+        if (!ch) continue;
+        const r = b.kind === "heal" ? heal(ch, data, amount) : takeDamage(ch, data, amount);
+        store.saveCharacter(r.character);
+        pushCharacter(r.character);
+        if (r.message) pushLog(r.message, acc.name);
+      }
+      return json(200, {});
+    }
+    // A heal or buff from one character lands on others (anyone may be the target; the caster must be yours).
+    const sup = path.match(/^\/api\/characters\/([a-f0-9]+)\/support$/);
+    if (sup && method === "POST") {
+      const caster = owned(acc, sup[1]);
+      const b = await body(req);
+      const kind = b.kind === "temp" ? "temp" : b.kind === "buff" ? "buff" : "heal";
+      const ids: string[] = Array.isArray(b.targets) ? b.targets.map(String).slice(0, 10) : [];
+      const effects = b.effects && typeof b.effects === "object" ? {
+        hpMax: b.effects.hpMax != null ? Math.min(50, Math.abs(Math.trunc(Number(b.effects.hpMax) || 0))) : undefined,
+        spiritRegen: b.effects.spiritRegen != null ? Math.min(10, Math.abs(Math.trunc(Number(b.effects.spiritRegen) || 0))) : undefined,
+        tick: typeof b.effects.tick === "string" && /^[\dd+\s-]+$/.test(b.effects.tick) ? b.effects.tick.slice(0, 20) : undefined,
+        ticksLeft: b.effects.ticksLeft != null ? Math.min(10, Math.abs(Math.trunc(Number(b.effects.ticksLeft) || 0))) : undefined,
+      } : undefined;
+      const out: Character[] = [];
+      for (const id of ids) {
+        const target = store.getCharacter(id);
+        if (!target) continue;
+        const r = receive(target, data, caster.name, {
+          kind, name: String(b.name ?? "spell").slice(0, 60), amount: Math.abs(Math.trunc(Number(b.amount) || 0)),
+          text: String(b.text ?? "").slice(0, 400), id: typeof b.buffId === "string" ? b.buffId.slice(0, 40) : undefined, effects,
+        });
+        store.saveCharacter(r.character);
+        pushCharacter(r.character);
+        if (r.message) pushLog(r.message, acc.name);
+        out.push(r.character);
+      }
+      return json(200, { characters: out });
+    }
     // DM: end every food buff at the table (Well Fed lasts 1 hour).
     if (path === "/api/party/clear-food" && method === "POST") {
       if (acc.role !== "dm") throw new HttpError(403, "Only the DM can do that.");
@@ -214,11 +325,16 @@ export function createApp(store: Store, data: GameData, webDir: string) {
     if (m) {
       const c = owned(acc, m[1]);
       if (m[2] && method === "POST") {
-        const r = applyAction(c, data, await body(req), acc);
+        const a = await body(req);
+        // With the initiative tracker running, your reaction comes back when your turn starts, not at End turn.
+        const enc = store.getEncounter();
+        if (a?.type === "endTurn") a.keepReaction = enc.active && enc.entries.some((x) => x.characterId === c.id);
+        const r = applyAction(c, data, a, acc);
         if (r.error) return json(409, { error: r.error, character: c });
         store.saveCharacter(r.character);
         pushCharacter(r.character);
         if (r.message) pushLog(r.message, acc.name);
+        afterAction(r.character, a);
         return json(200, { character: r.character, message: r.message });
       }
       if (!m[2] && method === "PUT") {

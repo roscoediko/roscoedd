@@ -156,7 +156,8 @@ export function derive(c: Character, data: GameData): Sheet {
   // Hit points: full hit die + Stamina at 1st, then half the die + 1 + Stamina per level (minimum 1 per level).
   const perLevel = Math.max(1, cls.hitDie / 2 + 1 + mods.sta);
   const buffs = c.state?.buffs ?? [];
-  const hpMax = Math.max(1, cls.hitDie + mods.sta) + perLevel * (c.level - 1) + (buffs.some((b) => b.effects?.hpMaxPB) ? pb : 0) + fx.hpPerLevel * c.level;
+  const hpMax = Math.max(1, cls.hitDie + mods.sta) + perLevel * (c.level - 1) + (buffs.some((b) => b.effects?.hpMaxPB) ? pb : 0) + fx.hpPerLevel * c.level
+    + buffs.reduce((t, b) => t + (b.effects?.hpMax ?? 0), 0);
 
   // Armor Class.
   const acParts: AcPart[] = [];

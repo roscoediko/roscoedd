@@ -1,6 +1,6 @@
 // Talks to the laptop server. The token lives in localStorage so a phone stays signed in.
 
-import type { Character } from "@azeroth/rules";
+import type { Character, Encounter } from "@azeroth/rules";
 
 export interface Account { id: string; name: string; role: "dm" | "player" }
 export interface LogLine { at: number; from: string; text: string }
@@ -35,6 +35,7 @@ export type ServerMessage =
   | { type: "hello"; account: Account }
   | { type: "character"; character: Character }
   | { type: "deleted"; id: string }
+  | { type: "encounter"; encounter: Encounter }
   | ({ type: "log" } & LogLine);
 
 /** Live connection; reconnects on its own when the Wi-Fi drops. */

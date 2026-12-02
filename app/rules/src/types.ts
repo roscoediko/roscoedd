@@ -167,13 +167,20 @@ export interface BuffEffects {
   attack?: number;
   str?: number;
   hpMaxPB?: boolean;
+  /** Power Word: Fortitude: maximum (and current) hit points. */
+  hpMax?: number;
+  /** Heal over time (Renew): dice rolled at the start of each of the target's turns. */
+  tick?: string;
+  ticksLeft?: number;
 }
 
 export interface Buff {
   id: string;
   name: string;
   text: string;
-  source: "food" | "dm" | "other";
+  source: "food" | "dm" | "spell" | "other";
+  /** Who cast it, for the log. */
+  from?: string;
   effects?: BuffEffects;
 }
 
@@ -200,6 +207,12 @@ export interface CombatState {
   deathSaves: { successes: number; failures: number };
   conditions: string[];
   buffs: Buff[];
+  /** Action economy this turn (markers on the combat page). */
+  economy?: { action: boolean; bonus: boolean; reaction: boolean };
+  /** Abilities limited to once per combat (Charge). */
+  combatUses?: Record<string, number>;
+  /** Last initiative rolled. */
+  initiative?: number;
   potionUsed: boolean; // one potion per combat
   stance?: string;
   stanceChanged?: boolean; // Warrior: once per turn in combat

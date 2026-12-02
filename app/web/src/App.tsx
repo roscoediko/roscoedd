@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import type { Character, GameData } from "@azeroth/rules";
+import type { Character, Encounter, GameData } from "@azeroth/rules";
 import { call, connect, getToken, setToken, type Account, type LogLine } from "./api";
 import { Login } from "./Login";
 import { CharacterList } from "./CharacterList";
@@ -14,6 +14,8 @@ export interface Ctx {
   characters: Character[];
   log: LogLine[];
   online: boolean;
+  /** The initiative tracker (everyone sees it; the DM runs it). */
+  encounter: Encounter | null;
   /** Run an action on the server; returns an error message or null. */
   act(id: string, action: Record<string, unknown>): Promise<string | null>;
   say(text: string): void;
@@ -41,6 +43,14 @@ export function App() {
   const [log, setLog] = useState<LogLine[]>([]);
   const [online, setOnline] = useState(true);
   const [rollReq, setRollReq] = useState<RollRequest | null>(null);
+  const [encounter, setEncounter] = useState<Encounter | null>(null);
+  const [toast, setToast] = useState<string>("");
+  const toastTimer = useRef<number>();
+  const showToast = (msg: string) => {
+    setToast(msg);
+    clearTimeout(toastTimer.current);
+    toastTimer.current = window.setTimeout(() => setToast(""), 4500);
+  };
   const [loadError, setLoadError] = useState("");
   const conn = useRef<ReturnType<typeof connect> | null>(null);
   const knownOwners = useRef(new Set<string>());
@@ -64,12 +74,14 @@ export function App() {
         knownOwners.current = new Set(r.accounts.map((a) => a.id));
       });
     load();
+    call<{ encounter: Encounter }>("/encounter").then((r) => setEncounter(r.encounter)).catch(() => {});
     conn.current = connect(
       (m) => {
         if (m.type === "character" && !knownOwners.current.has(m.character.owner)) load(); // a new player joined
         if (m.type === "character")
           setCharacters((cs) => (cs.some((c) => c.id === m.character.id) ? cs.map((c) => (c.id === m.character.id ? m.character : c)) : [...cs, m.character]));
         if (m.type === "deleted") setCharacters((cs) => cs.filter((c) => c.id !== m.id));
+        if (m.type === "encounter") setEncounter(m.encounter);
         if (m.type === "log") setLog((l) => [...l.slice(-199), m]);
         if (m.type === "hello") load(); // catch up after a reconnect
       },
@@ -82,13 +94,14 @@ export function App() {
     () =>
       data && account
         ? {
-            data, account, accounts, characters, log, online,
+            data, account, accounts, characters, log, online, encounter,
             async act(id, action) {
               try {
                 const r = await call<{ character: Character }>(`/characters/${id}/action`, "POST", action);
                 setCharacters((cs) => cs.map((c) => (c.id === id ? r.character : c)));
                 return null;
               } catch (e) {
+                showToast((e as Error).message);
                 return (e as Error).message;
               }
             },
@@ -97,7 +110,7 @@ export function App() {
             go: (path) => { location.hash = path; },
           }
         : null,
-    [data, account, accounts, characters, log, online],
+    [data, account, accounts, characters, log, online, encounter],
   );
 
   if (loadError) return <div className="center"><p className="error">{loadError}</p><button onClick={() => location.reload()}>Retry</button></div>;
@@ -132,6 +145,7 @@ export function App() {
       </header>
       {!online && <div className="banner">Lost the connection to the laptop. Reconnecting…</div>}
       <main>{page}</main>
+      {toast && <div className="toast" role="alert" onClick={() => setToast("")}>{toast}</div>}
       {rollReq && <RollDialog req={rollReq} onClose={() => setRollReq(null)} say={(t) => conn.current?.say(t)} />}
     </div>
   );

@@ -58,7 +58,10 @@ export function normalizeInventory(raw: unknown, data?: GameData): InventoryItem
         const m = x.trim().match(/^(\d+)\s+(?:doses? of\s+)?(.+)$/i);
         const qty = m ? Number(m[1]) : 1;
         const name = (m ? m[2] : x.trim()).replace(/^./, (c) => c.toUpperCase());
-        return { uid: newUid(), name, qty, ref: data ? guessRef(name, data) : undefined };
+        const ref = data ? guessRef(name, data) : undefined;
+        // "Rations of water" in a starting kit is the Tier I drink: use the item's real name so stacks merge clearly.
+        const real = ref && data && /^(ration|water)/i.test(name) ? lookup(data, ref)?.name : undefined;
+        return { uid: newUid(), name: real ?? name, qty, ref };
       }
       if (x && typeof x === "object" && typeof (x as any).name === "string") {
         const it = x as InventoryItem;

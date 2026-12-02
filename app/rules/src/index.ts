@@ -8,3 +8,5 @@ export * from "./items";
 export * from "./conditions";
 export * from "./talents";
 export * from "./talentEffects";
+export * from "./support";
+export * from "./encounter";

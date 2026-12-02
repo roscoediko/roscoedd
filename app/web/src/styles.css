@@ -121,3 +121,34 @@ button.small { min-height: 30px; padding: 4px 10px; font-size: .85rem; }
 .talent.has { border-color: #8a6d2c; } .talent.max { border-color: var(--gold); }
 .talent .rank { font-weight: 700; color: var(--gold); }
 .good-tag { color: #8fd68f; border-color: #3f6b3f; }
+/* compact combat page */
+.sticky-bar { position: sticky; top: 49px; z-index: 4; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; box-shadow: 0 6px 16px rgba(0,0,0,.45); }
+.sticky-bar .bar { margin: 2px 0; }
+.bar.slim { height: 22px; } .bar.slim span { line-height: 20px; font-size: .8rem; }
+.economy { display: inline-flex; gap: 4px; }
+.eco { min-height: 32px; padding: 4px 10px; font-size: .8rem; border-color: #3f6b3f; color: #8fd68f; }
+.eco.used { border-color: var(--line); color: var(--muted); text-decoration: line-through; opacity: .7; }
+.turn-banner { font-weight: 700; padding: 4px 8px; border-radius: 6px; background: var(--panel-2); }
+.turn-banner.mine { background: #3a5a1f; color: #d9f5c9; }
+details.fold > summary { font-family: Georgia, serif; color: var(--gold); font-size: 1.05rem; padding: 2px 0; }
+details.fold[open] > summary { margin-bottom: 8px; }
+details.card { border-top: 1px solid var(--line); }
+.stack-sm { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+.effect-chip.buff { border-color: #3f6b3f; color: #8fd68f; } .effect-chip.condition { border-color: #6b3f3f; color: #ff9a8a; }
+/* targets */
+.targets { display: grid; gap: 6px; max-height: 50vh; overflow-y: auto; }
+.target { flex-direction: column; align-items: stretch; text-align: left; gap: 2px; }
+.target.on { border-color: var(--gold); background: #4a3a1f; }
+.hpline { display: block; height: 4px; background: #120e0a; border-radius: 2px; overflow: hidden; } .hpline i { display: block; height: 100%; background: var(--hp); }
+/* party + tracker */
+.char-link { text-decoration: none; color: inherit; }
+.char-card.their-turn { border-color: #8fd68f; } .char-card.selected { border-color: var(--gold); }
+.quick-hp input { width: 4.5em; }
+.group-bar { position: sticky; top: 49px; z-index: 4; }
+.order { list-style: none; margin: 6px 0; padding: 0; }
+.order li { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 8px; }
+.order li.now { background: #3a5a1f; color: #d9f5c9; font-weight: 600; }
+.order .init { min-width: 2.2em; text-align: center; font-weight: 700; color: var(--gold); }
+.order li.now .init { color: #d9f5c9; }
+.toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 60; width: min(440px, calc(100% - 32px));
+  background: #5e1d16; border: 1px solid var(--danger); color: #ffe1dc; padding: 12px 14px; border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,.5); }

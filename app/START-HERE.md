@@ -29,6 +29,15 @@ If the laptop has internet, it updates itself first (lines starting with `[updat
 - **Don't let the laptop sleep.** Set it to never sleep while plugged in (Windows: Settings → System → Power; Mac: System Settings → Battery).
 - If a phone says "Reconnecting…", check the terminal is still open, then refresh the page on the phone.
 
+## Running a fight
+
+1. **Players tap Roll initiative** on their combat page (digital dice or their own roll). They appear in the turn order on your screen.
+2. **You add monsters** at the top of your party page: type a name (`Gnoll x3` adds three) and either their initiative bonus (the app rolls) or the roll itself.
+3. **Whose turn it is** shows in green on your screen and as "Your turn!" on that player's phone. When a player taps **End turn**, it moves on. For monsters, tap **Next turn**.
+4. **Damage:** use the box on each player's card, or tick several cards and use **Damage all** for area attacks.
+5. **Heals and buffs:** the Priest taps **Cast on…**, picks who, rolls, and it lands on that player's sheet.
+6. **End fight** takes everyone out of combat (Rage resets, Energy refills).
+
 ## Stop it
 
 Press **Ctrl + C** in the terminal (on Windows, answer `Y` if it asks), or just close the window. Everything is already saved.
