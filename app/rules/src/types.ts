@@ -99,8 +99,23 @@ export interface ClassData {
   abilities: Ability[];
   talentTrees: TalentTree[];
   builds: { name: string; split: string; picks: string; howItPlays: string }[];
+  companions?: CompanionDef[];
   startingKit: { a: { text: string; items: string[]; money: number }; b: { text: string; money: number } } | null;
   tips: string[];
+}
+
+/** A demon or pet. Stats are formulas in L (owner level) and PB, as written in the chapter. */
+export interface CompanionDef {
+  id: string;
+  name: string;
+  level: number;
+  description: string;
+  ac: string;
+  hp: string;
+  speed: string;
+  attack: { name: string; spell: boolean; ranks: string[]; plus: string; type: string } | null;
+  features: { name: string; text: string }[];
+  summon: boolean;
 }
 
 export interface Armor {
@@ -159,6 +174,8 @@ export interface InventoryItem {
   name: string;
   qty: number;
   ref?: string;
+  /** Conjured food and water vanish at the next long rest. */
+  conjured?: boolean;
 }
 
 /** Mechanical parts of a buff that the sheet applies automatically. */
@@ -214,6 +231,10 @@ export interface CombatState {
   combatUses?: Record<string, number>;
   /** Last initiative rolled. */
   initiative?: number;
+  /** Warlock: Soul Shards carried. */
+  soulShards?: number;
+  /** The active demon or pet and its current hit points. */
+  companion?: { id: string; hp: number };
   potionUsed: boolean; // one potion per combat
   stance?: string;
   stanceChanged?: boolean; // Warrior: once per turn in combat

@@ -2,6 +2,11 @@
 
 export const CONDITIONS: { id: string; name: string; text: string; classes?: string[] }[] = [
   { id: "inner-fire", name: "Inner Fire", classes: ["priest"], text: "Your base AC is 13 + Agility while you wear no armor (15 at 9th level, 16 at 15th), and your melee weapon hits deal +1 damage. Lasts 8 hours." },
+  { id: "frost-armor", name: "Frost Armor", classes: ["mage"], text: "Unarmored base AC 13 + Agility. Melee attackers that hit you lose 10 feet of speed until the end of their next turn. 8 hours." },
+  { id: "ice-armor", name: "Ice Armor", classes: ["mage"], text: "Unarmored base AC 14 + Agility, minor resistance to Frost. Melee attackers that hit you lose 10 feet of speed. 8 hours." },
+  { id: "mage-armor", name: "Mage Armor", classes: ["mage"], text: "Unarmored base AC 13 + Agility, minor resistance to Arcane, Fire, Frost, Nature and Shadow; Spirit Regeneration works at half after spending Mana. 8 hours." },
+  { id: "demon-skin", name: "Demon Skin", classes: ["warlock"], text: "Unarmored base AC 12 + Agility. +1 hit point per Hit Die you spend. 8 hours." },
+  { id: "demon-armor", name: "Demon Armor", classes: ["warlock"], text: "Unarmored base AC 14 + Agility, minor resistance to Shadow. +1 hit point per Hit Die you spend. 8 hours." },
   { id: "stealthed", name: "Stealthed", text: "You're hidden. Attacks against you have disadvantage if the attacker can't see you, and your attacks have advantage. Attacking or making noise can reveal you." },
   { id: "blinded", name: "Blinded", text: "You can't see and automatically fail checks that need sight. Attacks against you have advantage; your attacks have disadvantage." },
   { id: "charmed", name: "Charmed", text: "You can't attack the charmer or target it with harmful abilities, and it has advantage on social checks with you." },

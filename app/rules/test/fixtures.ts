@@ -13,7 +13,7 @@ export const data: GameData = loadGameData({
   items: json("items.json"),
   bestiary: json("bestiary.json"),
   classIndex: json("classes/index.json"),
-  classes: ["warrior", "rogue", "priest"].map((id) => json(`classes/${id}.json`)),
+  classes: ["warrior", "rogue", "priest", "mage", "warlock"].map((id) => json(`classes/${id}.json`)),
 });
 
 const scores = (s: Partial<Scores>): Scores => ({ str: 10, agi: 10, sta: 10, int: 10, spi: 10, pre: 10, ...s });

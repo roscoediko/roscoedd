@@ -22,6 +22,12 @@ const STARTING_SCORES: Record<string, Scores> = {
   warrior: { str: 15, agi: 13, sta: 14, int: 8, spi: 10, pre: 12 },
   rogue: { str: 10, agi: 15, sta: 14, int: 12, spi: 8, pre: 13 },
   priest: { str: 8, agi: 12, sta: 14, int: 10, spi: 15, pre: 13 },
+  mage: { str: 8, agi: 14, sta: 13, int: 15, spi: 12, pre: 10 },
+  warlock: { str: 8, agi: 14, sta: 13, int: 15, spi: 12, pre: 10 },
+  hunter: { str: 10, agi: 15, sta: 14, int: 8, spi: 13, pre: 12 },
+  druid: { str: 10, agi: 14, sta: 13, int: 12, spi: 15, pre: 8 },
+  paladin: { str: 15, agi: 8, sta: 14, int: 10, spi: 12, pre: 13 },
+  shaman: { str: 13, agi: 10, sta: 14, int: 8, spi: 15, pre: 12 },
 };
 
 /** Armor types a class is trained in, read from the class's Armor Training line. */

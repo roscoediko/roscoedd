@@ -1005,8 +1005,8 @@
    "perRest": null,
    "ranks": [
     "3d6",
-    "6d6; Rank III: 9d6)",
-    "9d6)"
+    "6d6",
+    "9d6"
    ],
    "level": 4
   },
@@ -1714,6 +1714,199 @@
    "money": 10000
   }
  },
+ "companions": [
+  {
+   "id": "imp",
+   "name": "Imp",
+   "level": 1,
+   "description": "Tiny Demon. A cackling fire-spitter that stays at the back and complains.",
+   "ac": "12 + PB",
+   "hp": "3 × L + 2",
+   "speed": "30 ft",
+   "attack": {
+    "name": "Firebolt",
+    "spell": true,
+    "ranks": [
+     "1d10",
+     "2d10",
+     "3d10"
+    ],
+    "plus": "PB",
+    "type": "Fire"
+   },
+   "features": [
+    {
+     "name": "Firebolt",
+     "text": "*Ranged Spell Attack,* 60 ft. Hit: **1d10** + PB Fire damage. *(Rank II: 2d10, Rank III: 3d10.)*"
+    },
+    {
+     "name": "Blood Pact (aura)",
+     "text": "You and each ally within 30 feet of the Imp have your hit point maximum increased by your proficiency bonus + 1."
+    },
+    {
+     "name": "Phase Shift",
+     "text": "*Imp's bonus action.* The Imp becomes Invisible until it attacks or uses Fire Shield."
+    },
+    {
+     "name": "Fire Shield",
+     "text": "*Your bonus action to command.* For 10 minutes, any creature that hits one chosen ally with a melee attack takes **1d4** Fire damage (Rank II: 2d4; Rank III: 3d4)."
+    }
+   ],
+   "summon": true
+  },
+  {
+   "id": "voidwalker",
+   "name": "Voidwalker",
+   "level": 4,
+   "description": "Medium Demon. A hulking void creature that takes hits for you.",
+   "ac": "13 + PB",
+   "hp": "8 × L + 5",
+   "speed": "30 ft",
+   "attack": {
+    "name": "Slam",
+    "spell": false,
+    "ranks": [
+     "1d8",
+     "1d12",
+     "2d8"
+    ],
+    "plus": "PB",
+    "type": "bludgeoning"
+   },
+   "features": [
+    {
+     "name": "Slam",
+     "text": "*Melee Attack,* reach 5 ft. Hit: **1d8** + PB bludgeoning damage. *(Rank II: 1d12, Rank III: 2d8.)*"
+    },
+    {
+     "name": "Torment",
+     "text": "*Your bonus action to command.* One creature within 5 feet of the Voidwalker must succeed on a Spirit saving throw or be Taunted by it until the end of your next turn."
+    },
+    {
+     "name": "Suffering",
+     "text": "*Replaces the Voidwalker's attack; once per short rest.* Each creature of your choice within 10 feet of it is Taunted by it until the end of your next turn, with no save."
+    },
+    {
+     "name": "Consume Shadows",
+     "text": "*Replaces its attack.* The Voidwalker regains **2d8** + L hit points."
+    },
+    {
+     "name": "Sacrifice",
+     "text": "*Your bonus action to command.* The Voidwalker is banished, and you gain temporary hit points equal to its current hit points (maximum 3 × L) for 1 minute."
+    }
+   ],
+   "summon": true
+  },
+  {
+   "id": "succubus",
+   "name": "Succubus",
+   "level": 7,
+   "description": "Medium Demon. A charming, whip-wielding killer.",
+   "ac": "13 + PB",
+   "hp": "5 × L + 5",
+   "speed": "30 ft",
+   "attack": {
+    "name": "Lash of Pain",
+    "spell": true,
+    "ranks": [
+     "1d10",
+     "2d10",
+     "3d10"
+    ],
+    "plus": "PB",
+    "type": "Shadow"
+   },
+   "features": [
+    {
+     "name": "Lash of Pain",
+     "text": "*Melee Spell Attack,* reach 10 ft. Hit: **1d10** + PB Shadow damage. *(Rank II: 2d10, Rank III: 3d10.)*"
+    },
+    {
+     "name": "Seduction",
+     "text": "*Your bonus action to command.* A Humanoid within 30 feet of the Succubus must succeed on a Spirit saving throw or be Charmed and Incapacitated for 1 minute. It repeats the save at the end of each of its turns, and the effect ends if it takes damage. The Succubus can't attack while it holds a target, and it can seduce only one creature at a time."
+    },
+    {
+     "name": "Lesser Invisibility",
+     "text": "*Succubus's bonus action.* The Succubus becomes Invisible until it attacks or uses Seduction."
+    }
+   ],
+   "summon": true
+  },
+  {
+   "id": "felhunter",
+   "name": "Felhunter",
+   "level": 10,
+   "description": "Medium Demon. A tentacled hound that feeds on magic.",
+   "ac": "13 + PB",
+   "hp": "6 × L + 5",
+   "speed": "40 ft",
+   "attack": {
+    "name": "Bite",
+    "spell": false,
+    "ranks": [
+     "1d8",
+     "2d8",
+     "3d8"
+    ],
+    "plus": "PB",
+    "type": "piercing"
+   },
+   "features": [
+    {
+     "name": "Bite",
+     "text": "*Melee Attack,* reach 5 ft. Hit: **1d8** + PB piercing damage. *(Rank II: 2d8, Rank III: 3d8.)*"
+    },
+    {
+     "name": "Spell Lock",
+     "text": "*Felhunter's reaction; Cooldown.* When a creature within 60 feet of it casts a spell, the caster must succeed on an Intellect saving throw, or the spell is **interrupted** and the caster is Locked Out of that school until the end of its next two turns."
+    },
+    {
+     "name": "Devour Magic",
+     "text": "*Your bonus action to command.* The Felhunter ends one harmful magical effect on an ally within 30 feet of it, or one beneficial magical effect on an enemy within 30 feet (which can make a Spirit save to keep it). It regains **2d6** hit points."
+    },
+    {
+     "name": "Tainted Blood",
+     "text": "When a creature hits the Felhunter with a melee attack, that creature takes **1d6** Shadow damage. *(Rank III: 2d6.)*"
+    }
+   ],
+   "summon": true
+  },
+  {
+   "id": "infernal",
+   "name": "Infernal",
+   "level": 17,
+   "description": "Large Demon. A burning giant of fel stone.",
+   "ac": "17",
+   "hp": "12 × L",
+   "speed": "30 ft",
+   "attack": {
+    "name": "Slam",
+    "spell": false,
+    "ranks": [
+     "3d10",
+     "3d10",
+     "3d10"
+    ],
+    "plus": "PB",
+    "type": "bludgeoning"
+   },
+   "features": [
+    {
+     "name": "Slam",
+     "text": "*Melee Attack,* reach 5 ft. Hit: **3d10** + PB bludgeoning damage."
+    },
+    {
+     "name": "Immolation Aura",
+     "text": "At the start of each of the Infernal's turns, each other creature within 5 feet of it takes **2d6** Fire damage."
+    },
+    {
+     "name": "Unbound",
+     "text": "If it isn't controlled, the Infernal is hostile to everyone."
+    }
+   ],
+   "summon": false
+  }
+ ],
  "tips": [
   "**A typical turn:** use your bonus action on a curse or Corruption (with the talent), your action on Shadow Bolt or Drain Life, and command your demon for free.",
   "**Get your damage-over-time spells running early.** Corruption and Curse of Agony do most of their damage over several turns, so cast them at the start of a fight.",

@@ -12,3 +12,6 @@ export * from "./support";
 export * from "./encounter";
 export * from "./inventory";
 export * from "./monsters";
+export * from "./armorSpells";
+export * from "./variants";
+export * from "./companions";

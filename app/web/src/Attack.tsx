@@ -12,31 +12,36 @@ const sign = (n: number) => (n ? (n > 0 ? ` + ${n}` : ` − ${-n}`) : "");
 export const dmgExpr = (damage: string) => damage.replace(/[a-z]+$/i, "").trim().replace(/\s+/g, " ");
 /** An ability's dice as a roll: "1d4 per Combo Point" uses your current Combo Points. */
 export function abilityDice(dice: string, combo: number): string {
-  const m = dice.match(/(\d*)d(\d+)(\s*[+-]\s*\d+)?/);
-  if (!m) return "";
-  const n = Number(m[1] || 1) * (/per Combo Point/i.test(dice) ? Math.max(1, combo) : 1);
-  return `${n}d${m[2]}${m[3] ?? ""}`;
+  // Keep every dice term ("10d8 + 2d4", "3d8 + 3"); stop at the first word ("per Combo Point").
+  const expr = (dice.match(/^[\dd+\s-]+/i)?.[0] ?? "").trim().replace(/[+-]\s*$/, "").trim();
+  if (!/\d*d\d+/.test(expr)) return "";
+  if (!/per Combo Point/i.test(dice)) return expr;
+  return expr.replace(/^(\d*)d/, (_m, n) => `${Number(n || 1) * Math.max(1, combo)}d`);
 }
 /** Critical hit: roll all the damage dice twice. */
 const doubleDice = (expr: string) => expr.replace(/(\d*)d(\d+)/g, (_m, n, d) => `${2 * Number(n || 1)}d${d}`);
 
-export function AttackDialog({ ctx, c, sheet, weapon, technique, target, act, onClose }: {
+export function AttackDialog({ ctx, c, sheet, weapon, technique, target, act, onClose, companion }: {
   ctx: Ctx; c: Character; sheet: Sheet; weapon: Weapon | undefined; technique?: KnownAbility; target?: string;
   act: (a: Record<string, unknown>) => Promise<boolean>; onClose: () => void;
+  /** A demon or pet attacking: logged only, it doesn't use your action. */
+  companion?: string;
 }) {
+  const spell = !!technique?.spellAttack;
+  if (spell) weapon = undefined;
   const [step, setStep] = useState<"tohit" | "result" | "damage" | "done">("tohit");
   const [nat, setNat] = useState(0);
   const [manual, setManual] = useState("");
   const [rider, setRider] = useState<string>("");
   const [dmgManual, setDmgManual] = useState("");
   const [result, setResult] = useState<{ total: number; dice: number[] } | null>(null);
-  const bonus = weapon?.bonus ?? sheet.proficiencyBonus + sheet.mods.str;
-  const title = technique ? `${technique.ability.name}${weapon ? ` (${weapon.name})` : ""}` : `${weapon?.name ?? "Unarmed"} attack`;
+  const bonus = spell ? sheet.spellAttack : weapon?.bonus ?? sheet.proficiencyBonus + sheet.mods.str;
+  const title = companion ? `${companion}: ${weapon?.name}` : technique ? `${technique.ability.name}${weapon ? ` (${weapon.name})` : ""}` : `${weapon?.name ?? "Unarmed"} attack`;
   const noDamage = technique && /deals no damage/i.test(technique.ability.text);
   const crit = nat === 20;
 
   // Riders (Warrior): one per hit, paid with Rage, only in the right stance.
-  const riders = sheet.abilities.filter((k) => k.ability.type === "Rider" && (k.cost ?? 0) <= c.state.resource - (technique?.cost ?? 0))
+  const riders = spell || companion ? [] : sheet.abilities.filter((k) => k.ability.type === "Rider" && (k.cost ?? 0) <= c.state.resource - (technique?.cost ?? 0))
     .filter((k) => {
       const m = k.ability.meta.join(" ").match(/(Battle|Defensive|Berserker)(?:, (Battle|Defensive|Berserker))*/);
       if (!m || /\bAny\b/.test(k.ability.meta.join(" "))) return true;
@@ -45,7 +50,12 @@ export function AttackDialog({ ctx, c, sheet, weapon, technique, target, act, on
   const riderK = riders.find((k) => k.ability.id === rider);
   const riderDice = riderK?.dice && /extra/i.test(riderK.ability.text) && /\dd\d/.test(riderK.dice) ? abilityDice(riderK.dice, 0) : "";
 
-  const base = [weapon ? dmgExpr(weapon.damage) : "1", technique?.dice ? abilityDice(technique.dice, c.state.comboPoints) : "", riderDice].filter(Boolean).join(" + ");
+  const base = [
+    weapon ? dmgExpr(weapon.damage) : spell ? "" : "1",
+    technique?.dice ? abilityDice(technique.dice, c.state.comboPoints) : "",
+    spell && sheet.spellDamageBonus && !/[+-]\s*\d+$/.test(technique?.dice ?? "") ? String(sheet.spellDamageBonus) : "",
+    riderDice,
+  ].filter(Boolean).join(" + ") || "1";
   const damageExpr = crit ? doubleDice(base) : base;
 
   const toHit = (n: number) => {
@@ -54,6 +64,10 @@ export function AttackDialog({ ctx, c, sheet, weapon, technique, target, act, on
     ctx.say(`${c.name}: ${title}: ${n + bonus} to hit (d20 ${n}${sign(bonus)}).${n === 20 ? " Natural 20!" : n === 1 ? " Natural 1." : ""}`);
   };
   const resolve = async (hit: boolean) => {
+    if (companion) {
+      ctx.say(`${c.name}'s ${companion}: ${hit ? "hit" : "miss"}.`);
+      return hit ? setStep("damage") : onClose();
+    }
     const ok = technique
       ? await act({ type: "useAbility", abilityId: technique.ability.id, hit, target })
       : await act({ type: "attack", weapon: weapon?.name ?? "unarmed strike", hit });

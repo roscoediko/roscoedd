@@ -583,7 +583,7 @@
    "ranks": [
     null,
     "3d6",
-    "4d6)"
+    "4d6"
    ],
    "level": 10
   },
@@ -611,7 +611,7 @@
    "cooldown": false,
    "perRest": null,
    "ranks": [
-    ": it fails, and the caster is Locked Out of that school (Chapter 2). With Counterspell, the lockout lasts until the end of its ",
+    ": it fails, and the caster is Locked Out of that school (Chapter 2",
     null,
     null
    ],
@@ -1622,6 +1622,7 @@
    "money": 10000
   }
  },
+ "companions": [],
  "tips": [
   "**Budget your Mana.** Your pool lasts about five or six full-power spells. Downrank on weak targets, and when you run dry, Evocation (once per short rest) refills half your pool.",
   "**Polymorph first.** Turning the most dangerous enemy into a sheep is often the strongest thing you can do.",

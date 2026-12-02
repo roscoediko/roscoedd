@@ -30,6 +30,8 @@ export interface ClassRules {
   rankLevels: [number, number];
   /** Features with limited uses (abilities with "once per rest" are added automatically). */
   trackers(c: Character): Tracker[];
+  /** Spirit Regeneration also works (at half) on turns after spending Mana (Priest, Shaman). */
+  spiritualFlow?: boolean;
   /** Stances (Warrior). */
   stances?(level: number): { id: string; name: string; text: string; ac?: number }[];
 }
@@ -79,6 +81,25 @@ export const CLASS_RULES: Record<string, ClassRules> = {
     castingAbility: "spi",
     rankLevels: [5, 11],
     trackers: () => [],
+    spiritualFlow: true,
+  },
+  // Chapter 4, Mage: Mana = Base Mana + Intellect modifier (+ Intellect score at 20th, Archmage).
+  mage: {
+    resource: "mana",
+    resourceName: "Mana",
+    maxResource: (c, cls, mod, score) => tableColumn(cls, c.level, "Base Mana") + mod("int") + (c.level >= 20 ? score("int") : 0),
+    castingAbility: "int",
+    rankLevels: [5, 11],
+    trackers: (c) => (c.level >= 2 ? [{ id: "conjured-refreshment", name: "Conjured Refreshment", max: 1, reset: "long", featureId: "conjured-refreshment" }] : []),
+  },
+  // Chapter 4, Warlock: as the Mage (Lord of Demons adds the Intellect score at 20th); Soul Shards; demons.
+  warlock: {
+    resource: "mana",
+    resourceName: "Mana",
+    maxResource: (c, cls, mod, score) => tableColumn(cls, c.level, "Base Mana") + mod("int") + (c.level >= 20 ? score("int") : 0),
+    castingAbility: "int",
+    rankLevels: [5, 11],
+    trackers: () => [],
   },
 };
 
@@ -95,7 +116,9 @@ export const STARTING_EQUIPMENT: Record<string, { equipment: Character["equipmen
   warrior: { equipment: { armor: "chain-mail", shield: true, mainHand: "longsword", ranged: "throwing-knife" },
              choices: { slot: "mainHand", options: ["longsword", "battleaxe"] } },
   rogue: { equipment: { armor: "leather-armor", mainHand: "shortsword", offHand: "dagger", ranged: "throwing-knife" } },
-  priest: { equipment: { armor: "robe-or-vestments", mainHand: "mace" } },
+  priest: { equipment: { armor: "robe-or-vestments", mainHand: "mace", ranged: "apprentice-s-wand" } },
+  mage: { equipment: { armor: "robe-or-vestments", mainHand: "quarterstaff", ranged: "apprentice-s-wand" } },
+  warlock: { equipment: { armor: "robe-or-vestments", mainHand: "dagger", ranged: "apprentice-s-wand" } },
 };
 
 /** Kit A (gear and a few coins) or Kit B (coins to spend later). */
@@ -107,10 +130,12 @@ export function startingGear(cls: ClassData, kit: "a" | "b", weapon?: string, da
   const equipment = { ...def.equipment };
   if (def.choices && weapon && def.choices.options.includes(weapon)) equipment[def.choices.slot] = weapon;
   // Equipped pieces (armor, shield, the weapons in hand) are worn, not carried in the bags.
-  const worn = [equipment.armor, equipment.mainHand, equipment.shield ? "shield" : undefined].filter(Boolean).map((x) => String(x).replace(/-/g, " "));
+  const worn = [equipment.armor, equipment.mainHand, equipment.ranged, equipment.shield ? "shield" : undefined].filter(Boolean)
+    .map((x) => String(x).replace(/-s-/g, "'s ").replace(/-/g, " "));
   const names = k.a.items
     .map((i) => (/ or /.test(i) && weapon ? weapon[0].toUpperCase() + weapon.slice(1).replace(/-/g, " ") : i))
     .filter((i) => !worn.some((w) => i.toLowerCase() === w || (w === "robe or vestments" && /^robe$/i.test(i))));
+  // (Wands like "Apprentice's wand" match by name; a starting dagger the warlock wields isn't also in the bags.)
   const inventory = normalizeInventory(names, data);
   return { equipment, money: k.a.money, inventory };
 }

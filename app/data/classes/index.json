@@ -16,7 +16,7 @@
    "id": "mage",
    "name": "Mage",
    "primaryAbility": "int",
-   "enabled": false
+   "enabled": true
   },
   {
    "id": "priest",
@@ -34,7 +34,7 @@
    "id": "warlock",
    "name": "Warlock",
    "primaryAbility": "int",
-   "enabled": false
+   "enabled": true
   },
   {
    "id": "paladin",

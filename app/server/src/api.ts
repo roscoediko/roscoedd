@@ -10,6 +10,7 @@ import {
   heal, longRest, setTempHp, startingGear, useItem, removeBuff, addBuff, clearBuffs, weaponAttack, normalizeInventory, setTalents, respec, talentProblems,
   advance, current, derive as deriveSheet, emptyEncounter, receive, removeEntry, startTurn, tickBuff, toggleEconomy, upsert,
   spendHitDice, eat, lookup, tierFor, buy, sell, discard, equip, unequip, publicEncounter, spawn, CONDITIONS,
+  summon, dismissCompanion, companionHp, changeShards,
   type Encounter, type MonsterDef, type PremadeEncounter, shortRest, startCombat, takeDamage, toggleCondition, useAbility, useTracker,
   type Character, type GameData, type Result,
 } from "@azeroth/rules";
@@ -128,7 +129,12 @@ function applyAction(c: Character, data: GameData, a: any, acc: Account, shopOpe
   switch (a?.type) {
     case "useAbility": return useAbility(c, data, String(a.abilityId), {
       extra: n(a.extra), hit: a.hit === undefined ? undefined : !!a.hit, target: typeof a.target === "string" ? a.target.slice(0, 40) : undefined,
+      variant: typeof a.variant === "string" ? a.variant.slice(0, 40) : undefined, amount: a.amount == null ? undefined : Math.abs(n(a.amount)),
     });
+    case "summon": return summon(c, data, String(a.companionId));
+    case "dismiss": return dismissCompanion(c);
+    case "companionHp": return companionHp(c, data, n(a.delta));
+    case "shards": return changeShards(c, n(a.delta) >= 0 ? 1 : -1);
     case "attack": return weaponAttack(c, data, String(a.weapon ?? "weapon"), !!a.hit);
     case "useItem": return useItem(c, data, String(a.uid));
     case "tickBuff": return tickBuff(c, data, String(a.buffId), Math.abs(n(a.amount)));

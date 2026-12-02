@@ -11,6 +11,8 @@ import { AttackDialog, abilityDice, dmgExpr } from "./Attack";
 import { RestTab } from "./Rest";
 import { InventoryTab } from "./Inventory";
 import { ShortRestDialog } from "./RestDialog";
+import { CompanionCard } from "./Companion";
+import { variantsFor } from "@azeroth/rules";
 import { useEffect } from "react";
 import { itemInfo, supportOf as supportFor, wellFedEffects as wellFed } from "@azeroth/rules";
 const itemInfoOf = (ctx: Ctx, i: { name: string; ref?: string }) => itemInfo(ctx.data, i).detail;
@@ -231,6 +233,8 @@ function Combat({ ctx, c, sheet }: { ctx: Ctx; c: Character; sheet: Sheet }) {
           act={act} onClose={() => setAttacking(null)} />
       )}
 
+      <CompanionCard ctx={ctx} c={c} sheet={sheet} act={act} />
+
       <AbilityList ctx={ctx} c={c} sheet={sheet} compact target={target} onAttack={(k) => setAttacking({ technique: k })} />
 
       {sheet.trackers.length > 0 && (
@@ -381,6 +385,7 @@ function AbilityList({ ctx, c, sheet, compact, target, onAttack }: {
   const [extra, setExtra] = useState<Record<string, number>>({});
   const [filter, setFilter] = useState("");
   const [picking, setPicking] = useState<KnownAbility | null>(null);
+  const [variant, setVariant] = useState<Record<string, string>>({});
   const list = sheet.abilities
     .filter((k) => !filter || k.ability.name.toLowerCase().includes(filter.toLowerCase()))
     .sort((a, b) => (a.ability.level ?? 0) - (b.ability.level ?? 0) || a.ability.name.localeCompare(b.ability.name));
@@ -414,6 +419,12 @@ function AbilityList({ ctx, c, sheet, compact, target, onAttack }: {
   };
   const use = (k: KnownAbility, hit?: boolean) => {
     const a = k.ability;
+    const vs = variantsFor(a.id, c.level);
+    if (vs.length && !variant[a.id]) return setVariant({ ...variant, [a.id]: vs[0].id });
+    if (a.id === "health-funnel" && k.dice)
+      return ctx.roll({ title: "Health Funnel (HP you lose)", dice: k.dice, who: c.name, onResult: (total) => act({ type: "useAbility", abilityId: a.id, amount: total }) });
+    if (a.id === "life-tap") return act({ type: "useAbility", abilityId: a.id, amount: extra[a.id] ?? 2 * sheet.proficiencyBonus });
+    if (vs.length) return act({ type: "useAbility", abilityId: a.id, variant: variant[a.id] }).then(() => setVariant({ ...variant, [a.id]: "" }));
     const rageUse = sheet.resource.kind === "rage" && !c.state.inCombat && (k.attack || (k.cost ?? 0) > 0 || sheet.talentEffects.rageGain[a.id]);
     if (rageUse && confirm("You haven't rolled initiative: Rage you gain or spend now won't count in the fight. Roll initiative first?"))
       return rollInitiative(ctx, c, sheet, act);
@@ -454,10 +465,16 @@ function AbilityList({ ctx, c, sheet, compact, target, onAttack }: {
                   {a.cooldown && <span className="muted">CD</span>}
                   {a.perRest && <span className="muted">1/{a.perRest} rest</span>}
                 </span>
+                {a.id === "life-tap" && (
+                  <input className="num tiny" type="number" min={1} max={2 * sheet.proficiencyBonus} value={extra[a.id] ?? 2 * sheet.proficiencyBonus}
+                    onChange={(e) => setExtra({ ...extra, [a.id]: Number(e.target.value) })} aria-label="HP to turn into Mana" title="HP to turn into Mana" />
+                )}
                 {a.cost?.more && (
                   <input className="num tiny" type="number" min={0} value={extra[a.id] ?? 0} onChange={(e) => setExtra({ ...extra, [a.id]: Number(e.target.value) })} aria-label="Extra Rage" title="Extra Rage" />
                 )}
-                {k.attack && !st && onAttack ? (
+                {k.spellAttack && !st && onAttack && !supportOf(a) ? (
+                  <button className="primary" onClick={() => onAttack(k)}>Cast</button>
+                ) : k.attack && !st && onAttack ? (
                   <button className="primary" onClick={() => {
                     const rageUse = sheet.resource.kind === "rage" && !c.state.inCombat;
                     if (rageUse && confirm("You haven't rolled initiative: Rage you gain or spend now won't count in the fight. Roll initiative first?")) return rollInitiative(ctx, c, sheet, act);
@@ -472,6 +489,17 @@ function AbilityList({ ctx, c, sheet, compact, target, onAttack }: {
                   <button disabled={!!st} onClick={() => use(k)}>{st ?? (supportOf(a) && supportOf(a)!.targets !== "self" ? "Cast on…" : "Use")}</button>
                 )}
               </div>
+              {variant[a.id] && (
+                <div className="chips">
+                  {variantsFor(a.id, c.level).map((v) => (
+                    <button key={v.id} className={variant[a.id] === v.id ? "chip on" : "chip"} onClick={() => setVariant({ ...variant, [a.id]: v.id })}>
+                      {v.name}{v.cost ? ` (${v.cost} Mana)` : ""}
+                    </button>
+                  ))}
+                  <button className="primary small" onClick={() => use(k)}>Cast {variantsFor(a.id, c.level).find((v) => v.id === variant[a.id])?.name}</button>
+                  <button className="ghost small" onClick={() => setVariant({ ...variant, [a.id]: "" })}>Cancel</button>
+                </div>
+              )}
               {open === a.id && (
                 <div className="rule">
                   <p className="muted small">{a.meta.join(" · ")}{k.rank > 1 ? ` · Rank ${["I", "II", "III"][k.rank - 1]}` : ""}</p>

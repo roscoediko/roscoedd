@@ -5,6 +5,9 @@ import { derive, type Sheet } from "./derive";
 import { roll } from "./dice";
 import { lookup, newUid, tierFor, wellFedEffects } from "./items";
 import { findTalent, talentProblems } from "./talents";
+import { ARMOR_SPELLS } from "./armorSpells";
+import { variantsFor, VARIANTS } from "./variants";
+import { classRules } from "./classes";
 import type { Buff, Character, CombatState, GameData } from "./types";
 
 export interface Result {
@@ -57,7 +60,7 @@ export function slotOf(action: string | null | undefined): "action" | "bonus" | 
 const SLOT_NAME = { action: "action", bonus: "bonus action", reaction: "reaction" } as const;
 export const freshEconomy = () => ({ action: false, bonus: false, reaction: false });
 
-export function useAbility(orig: Character, data: GameData, abilityId: string, opts: { extra?: number; target?: string; hit?: boolean } = {}): Result {
+export function useAbility(orig: Character, data: GameData, abilityId: string, opts: { extra?: number; target?: string; hit?: boolean; variant?: string; amount?: number } = {}): Result {
   const c = clone(orig);
   const sheet = derive(c, data);
   const known = sheet.abilities.find((k) => k.ability.id === abilityId);
@@ -85,8 +88,16 @@ export function useAbility(orig: Character, data: GameData, abilityId: string, o
   if (a.type === "Opener" && !c.state.conditions.includes("stealthed"))
     return fail(orig, `${a.name} is an Opener: you need to be in Stealth. Mark Stealthed under Conditions first.`);
 
+  // Two spells in one entry: pick the variant (it may have its own level and cost).
+  const variants = VARIANTS[a.id];
+  const variant = variants ? variantsFor(a.id, c.level).find((v) => v.id === opts.variant) ?? variantsFor(a.id, c.level)[0] : undefined;
+  if (variants && opts.variant && variant?.id !== opts.variant) return fail(orig, "You can't cast that one yet.");
+  // Soul Shards (Warlock).
+  const needsShard = a.meta.some((m) => /1 Soul Shard/i.test(m));
+  if (needsShard && (c.state.soulShards ?? 0) < 1) return fail(orig, `${variant?.name ?? a.name} needs a Soul Shard. Drain Soul gives you one.`);
+
   // Resource cost; "2+ Rage" techniques may spend more.
-  const cost = (known.cost ?? 0) + (a.cost?.more ? Math.max(0, opts.extra ?? 0) : 0);
+  const cost = (variant?.cost ?? known.cost ?? 0) + (a.cost?.more ? Math.max(0, opts.extra ?? 0) : 0);
   if (cost > c.state.resource) return fail(orig, `Not enough ${sheet.resource.name} (${a.name} costs ${cost}).`);
 
   // Finishers need and spend all Combo Points.
@@ -102,7 +113,12 @@ export function useAbility(orig: Character, data: GameData, abilityId: string, o
   if (sheet.resource.kind === "mana" && cost > 0) c.state.manaSpentThisTurn = true;
   if (a.cooldown) c.state.cooldowns[a.id] = 2; // usable again after the end of your next turn
   if (limitId) c.state.used[limitId] = (c.state.used[limitId] ?? 0) + 1;
-  if (a.id === "inner-fire" && !c.state.conditions.includes("inner-fire")) c.state.conditions.push("inner-fire");
+  if (needsShard) c.state.soulShards = (c.state.soulShards ?? 0) - 1;
+  // Armor spells: only one at a time; each is shown as a condition with its AC.
+  const armorId = ARMOR_SPELLS[variant?.id ?? ""] ? variant!.id : ARMOR_SPELLS[a.id] ? a.id : null;
+  if (armorId) c.state.conditions = [...c.state.conditions.filter((x) => !ARMOR_SPELLS[x]), armorId];
+  const special = specialEffects(c, data, sheet, a.id, known.rank, known.dice, variant?.id, opts.amount);
+  if (special.error) return fail(orig, special.error);
   if (c.state.inCombat && slot) c.state.economy = { ...eco, [slot]: true };
   // Strikes and Riders are part of the Attack action: they use your action too (not blocked: Extra Attack).
   else if (c.state.inCombat && (known.attack || a.type === "Rider")) c.state.economy = { ...eco, action: true };
@@ -140,7 +156,62 @@ export function useAbility(orig: Character, data: GameData, abilityId: string, o
   if (spent && fx.relentlessStrikes) tail += ` (+${spent} Energy, Relentless Strikes)`;
   if (hit && sheet.resource.kind === "rage") tail += " (+1 Rage)";
   if (gained) tail += ` (+${gained} Combo Point${gained > 1 ? "s" : ""} on ${c.state.comboTarget})`;
+  if (special.note) tail += ` (${special.note})`;
+  if (variant) parts[0] = variant.name;
   return done(c, `${c.name} uses ${parts.join(" ")}${tail}.`);
+}
+
+/** What a few spells do to your own sheet: Evocation, Life Tap, conjuring, Healthstones, Health Funnel. */
+function specialEffects(c: Character, data: GameData, sheet: Sheet, id: string, rank: number, dice: string | null, variant: string | undefined, amount?: number): { error?: string; note?: string } {
+  const pb = sheet.proficiencyBonus;
+  const tierItem = <T extends { tier: number }>(list: T[]) => list.find((x) => x.tier === Math.min(3, rank)) ?? list[0];
+  switch (id) {
+    case "evocation": {
+      const gain = Math.floor(sheet.resource.max / 2);
+      c.state.resource = Math.min(sheet.resource.max, c.state.resource + gain);
+      return { note: `+${gain} Mana` };
+    }
+    case "life-tap": {
+      const n = Math.max(0, Math.min(2 * pb, Math.trunc(amount ?? 2 * pb)));
+      if (n >= c.state.hp) return { error: "Life Tap would drop you to 0 hit points." };
+      const gain = n + sheet.talentEffects.lifeTapBonus;
+      c.state.hp -= n;
+      c.state.resource = Math.min(sheet.resource.max, c.state.resource + gain);
+      return { note: `−${n} HP, +${gain} Mana` };
+    }
+    case "conjure-food-conjure-water": {
+      const water = variant === "water";
+      const ref = water ? `drink:${tierItem(data.items.drink).id}` : `food:${tierItem(data.items.food).id}`;
+      const name = water ? "Conjured water" : "Conjured bread";
+      const qty = 2 * pb;
+      const stack = c.inventory.find((i) => i.conjured && i.ref === ref);
+      if (stack) stack.qty += qty;
+      else c.inventory.push({ uid: newUid(), name, qty, ref, conjured: true });
+      return { note: `${qty} ${name.toLowerCase()}, Tier ${["I", "II", "III"][Math.min(3, rank) - 1]}` };
+    }
+    case "conjure-mana-gem":
+      c.inventory = c.inventory.filter((i) => !i.ref?.startsWith("gem:"));
+      c.inventory.push({ uid: newUid(), name: "Mana gem", qty: 1, ref: `gem:${dice ?? "3d6"}` });
+      return {};
+    case "create-healthstone": {
+      const m = sheet.mods.int;
+      c.inventory = c.inventory.filter((i) => !i.ref?.startsWith("healthstone:"));
+      const extra = sheet.talentEffects.healthstoneDice;
+      const d = (dice ?? "3d6").replace(/^(\d+)d6/, (_x, k) => `${Number(k) + 3 * extra}d6`);
+      // The dice already carry "+ Intellect modifier" from the spell text.
+      c.inventory.push({ uid: newUid(), name: "Healthstone", qty: 1, ref: `healthstone:${/[+-]\s*\d+$/.test(d) || !m ? d : `${d} + ${m}`}` });
+      return {};
+    }
+    case "health-funnel": {
+      if (!c.state.companion || !sheet.companion) return { error: "You have no demon out." };
+      const n = Math.max(0, Math.trunc(amount ?? roll(dice ?? "2d6").total));
+      c.state.hp = Math.max(1, c.state.hp - n);
+      const k = sheet.talentEffects.funnelMultiplier;
+      c.state.companion.hp = Math.min(sheet.companion.hpMax, c.state.companion.hp + k * n);
+      return { note: `−${n} HP, demon +${k * n} HP` };
+    }
+  }
+  return {};
 }
 
 /** A plain weapon attack: a hit builds 1 Rage for Warriors. The dice are rolled at the table or with the roller. */
@@ -218,8 +289,11 @@ export function endTurn(orig: Character, data: GameData, opts: { keepReaction?: 
   const before = c.state.resource;
   if (sheet.resource.kind === "energy") c.state.resource += 6;
   if (sheet.resource.kind === "mana") {
-    const regen = Math.max(1, sheet.mods.spi) + c.state.buffs.reduce((t, b) => t + (b.effects?.spiritRegen ?? 0), 0);
-    const flow = c.classId === "priest"; // Spiritual Flow, 1st level
+    const regen = Math.max(1, (Math.max(1, sheet.mods.spi) + c.state.buffs.reduce((t, b) => t + (b.effects?.spiritRegen ?? 0), 0))
+      * (c.classId === "mage" && c.level >= 20 ? 2 : 1) // Archmage: twice as much
+      + sheet.talentEffects.regenDelta);
+    // Spiritual Flow (Priest, Shaman) or Mage Armor: half regen after spending Mana.
+    const flow = !!classRules(c.classId).spiritualFlow || c.state.conditions.includes("mage-armor") || sheet.talentEffects.flow;
     if (!c.state.manaSpentThisTurn) c.state.resource += regen + sheet.talentEffects.restfulRegen;
     else if (sheet.talentEffects.meditationFull) c.state.resource += regen;
     else if (flow) c.state.resource += Math.max(1, Math.floor(regen / 2));
@@ -356,6 +430,8 @@ function resetUses(c: Character, data: GameData, sheet: Sheet, kind: "short" | "
     if (a.perRest && !a.sharedLimit && (kind === "long" || a.perRest === "short")) delete c.state.used[a.id];
   }
   if (kind === "long") c.state.used = {};
+  delete c.state.used["mana-gem"];
+  delete c.state.used["healthstone"];
 }
 
 /**
@@ -423,6 +499,8 @@ export function longRest(orig: Character, data: GameData): Result {
   c.state.deathSaves = { successes: 0, failures: 0 };
   c.state.conditions = []; // 8 hours: Inner Fire and short effects end
   c.state.buffs = c.state.buffs.filter((b) => b.source !== "food"); // Well Fed lasts 1 hour
+  c.inventory = c.inventory.filter((i) => !i.conjured); // conjured food and water vanish
+  if (c.state.companion && sheet.companion) c.state.companion.hp = sheet.companion.hpMax;
   resetUses(c, data, sheet, "long");
   return done(c, `${c.name} takes a long rest.`);
 }
@@ -454,6 +532,17 @@ export function useItem(orig: Character, data: GameData, uid: string, opts: { rn
   if (!item) return fail(orig, "That item isn't in your bags.");
   const info = lookup(data, item.ref);
   const sheet = derive(c, data);
+  const special = item.ref?.match(/^(gem|healthstone):(.+)$/);
+  if (special) {
+    const key = special[1] === "gem" ? "mana-gem" : "healthstone";
+    if (c.state.used[key]) return fail(orig, `You can use a ${item.name} only once per short rest.`);
+    const r = roll(special[2], opts.rng);
+    if (key === "mana-gem") c.state.resource = Math.min(sheet.resource.max, c.state.resource + r.total);
+    else c.state.hp = Math.min(sheet.hpMax, c.state.hp + r.total);
+    c.state.used[key] = 1;
+    takeOne(c, uid);
+    return done(c, `${c.name} crushes a ${item.name}: +${r.total} ${key === "mana-gem" ? "Mana" : "HP"}.`);
+  }
   if (info?.kind === "potion-heal" || info?.kind === "potion-mana") {
     if (c.state.inCombat && c.state.potionUsed) return fail(orig, "You've already had a potion this combat.");
     const p = data.items.potions.find((x) => info.ref.endsWith(`:${x.id}`))!;
@@ -615,6 +704,8 @@ export function spendHitDice(orig: Character, data: GameData, count: number, tot
   if (!n) return fail(orig, "No Hit Dice left. A long rest restores half of them.");
   let healed = total ?? 0;
   if (total == null) for (let i = 0; i < n; i++) healed += Math.max(0, roll(`1d${sheet.hitDie}`, opts.rng).total + sheet.mods.sta);
+  // Demon Skin / Demon Armor: +1 hit point per Hit Die.
+  if (c.state.conditions.some((x) => x === "demon-skin" || x === "demon-armor")) healed += n;
   const before = c.state.hp;
   c.state.hp = Math.min(sheet.hpMax, c.state.hp + Math.max(0, healed));
   c.state.hitDiceSpent += n;
@@ -636,4 +727,63 @@ export function eat(orig: Character, data: GameData, uid: string, total?: number
   const fed = info.kind === "cooked" ? applyWellFed(c, data, item.ref!) : "";
   takeOne(c, uid);
   return done(c, `${c.name} eats ${item.name}${c.state.hp > before ? ` and regains ${c.state.hp - before} HP` : ""}${fed ? ` and ${fed}` : ""}.`);
+}
+
+// ----------------------------------------------------------------- companions (Warlock demons; Hunter pets)
+
+/** Soul Shards you can carry: 5, or more with a soul pouch (10) or felcloth bag (20). */
+export const shardLimit = (c: Character) =>
+  c.inventory.some((i) => /felcloth/i.test(i.name)) ? 20 : c.inventory.some((i) => /soul pouch/i.test(i.name)) ? 10 : 5;
+
+export function changeShards(orig: Character, delta: number): Result {
+  const c = clone(orig);
+  const before = c.state.soulShards ?? 0;
+  c.state.soulShards = Math.max(0, Math.min(shardLimit(c), before + Math.trunc(delta)));
+  if (c.state.soulShards === before) return fail(orig, delta > 0 ? `You can carry ${shardLimit(c)} Soul Shards.` : "No Soul Shards left.");
+  return done(c, `${c.name} ${delta > 0 ? "gains" : "spends"} a Soul Shard (${c.state.soulShards}).`);
+}
+
+/** Summon a demon: 4 Mana and a Soul Shard, except the Imp, which is free. A new demon replaces the old one. */
+export function summon(orig: Character, data: GameData, companionId: string): Result {
+  const cls = data.classes[orig.classId];
+  const def = cls.companions?.find((d) => d.id === companionId && d.summon);
+  if (!def) return fail(orig, "You can't summon that.");
+  if (def.level > orig.level) return fail(orig, `${def.name} comes at ${def.level}th level.`);
+  const c = clone(orig);
+  const free = def.id === "imp";
+  const noMana = derive(c, data).talentEffects.freeSummon;
+  if (!free) {
+    if (!noMana && c.state.resource < 4) return fail(orig, `Summoning ${def.name} costs 4 Mana.`);
+    if ((c.state.soulShards ?? 0) < 1) return fail(orig, `Summoning ${def.name} costs a Soul Shard.`);
+    if (!noMana) c.state.resource -= 4;
+    c.state.soulShards = (c.state.soulShards ?? 0) - 1;
+  }
+  c.state.companion = { id: def.id, hp: 0 };
+  const sheet = derive(c, data);
+  c.state.companion.hp = sheet.companion?.hpMax ?? 1;
+  if (sheet.resource.kind === "mana") c.state.manaSpentThisTurn = c.state.manaSpentThisTurn || !free;
+  return done(c, `${c.name} summons ${def.name}${free ? "" : " (4 Mana, 1 Soul Shard)"}.`);
+}
+
+export function dismissCompanion(orig: Character): Result {
+  if (!orig.state.companion) return fail(orig, "No companion out.");
+  const c = clone(orig);
+  c.state.companion = undefined;
+  return done(c, `${c.name}'s companion is dismissed.`);
+}
+
+/** Damage (negative) or heal (positive) the companion. At 0 a demon is banished. */
+export function companionHp(orig: Character, data: GameData, delta: number): Result {
+  if (!orig.state.companion) return fail(orig, "No companion out.");
+  const c = clone(orig);
+  const sheet = derive(c, data);
+  const max = sheet.companion?.hpMax ?? 1;
+  const comp = c.state.companion!;
+  comp.hp = Math.max(0, Math.min(max, comp.hp + Math.trunc(delta)));
+  const name = sheet.companion?.def.name ?? "Companion";
+  if (comp.hp === 0) {
+    c.state.companion = c.classId === "warlock" ? undefined : comp;
+    return done(c, `${name} drops to 0 HP${c.classId === "warlock" ? " and returns to the Twisting Nether" : ""}.`);
+  }
+  return done(c, `${name} ${delta < 0 ? `takes ${-delta} damage` : `regains ${delta} HP`} (${comp.hp}/${max}).`);
 }

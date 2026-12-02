@@ -48,11 +48,14 @@ const armorDetail = (a: GameData["items"]["armor"][number]) =>
   a.type === "Shield" ? `Shield: +${a.acBonus} AC` : `${a.type} armor: AC ${a.baseAc}${a.addAgi ? (a.agiMax != null ? ` + Agility (max ${a.agiMax})` : " + Agility") : ""}${a.stealthDisadvantage ? " · Stealth disadvantage" : ""}`;
 
 /** What any item is: rules for consumables, stats for gear, price if it has one. */
-export function itemInfo(data: GameData, item: { name: string; ref?: string }): { detail: string; price: number | null; slot?: "weapon" | "armor" | "shield" } {
+export function itemInfo(data: GameData, item: { name: string; ref?: string; conjured?: boolean }): { detail: string; price: number | null; slot?: "weapon" | "armor" | "shield" | "wand" } {
   const ref = item.ref ?? gearRef(data, item.name);
+  const sp = ref?.match(/^(gem|healthstone):(.+)$/);
+  if (sp) return { detail: sp[1] === "gem" ? `Bonus action: crush it to regain ${sp[2]} Mana. Once per short rest.` : `Bonus action: crush it to regain ${sp[2]} hit points. Once per short rest. Crumbles after 8 hours.`, price: null };
+  if (item.conjured) return { detail: `${catalog(data).find((c) => c.ref === ref)?.detail ?? "Conjured"}. Conjured: vanishes at your next long rest.`, price: null };
   const shop = ref ? shopItems(data).find((s) => s.ref === ref) : undefined;
   const cat = ref ? catalog(data).find((c) => c.ref === ref) : undefined;
-  const slot = ref?.startsWith("weapon:") ? "weapon" : ref === "armor:shield" ? "shield" : ref?.startsWith("armor:") ? "armor" : undefined;
+  const slot = ref?.startsWith("weapon:") ? "weapon" : ref === "armor:shield" ? "shield" : ref?.startsWith("armor:") ? "armor" : ref?.startsWith("wand:") ? "wand" : undefined;
   return {
     detail: shop?.detail ?? cat?.detail ?? "Adventuring gear. No special rules: ask your DM what it can do.",
     price: shop?.price ?? null,
@@ -140,7 +143,8 @@ export function equip(orig: Character, data: GameData, uid: string, slot?: Slot)
   const id = ref.split(":")[1];
   const c = clone(orig);
   let target: Slot;
-  if (kind === "armor") target = "armor";
+  if (kind === "wand") target = "ranged";
+  else if (kind === "armor") target = "armor";
   else if (kind === "shield") target = "shield";
   else {
     const w = data.items.weapons.find((x) => x.id === id)!;
@@ -152,8 +156,9 @@ export function equip(orig: Character, data: GameData, uid: string, slot?: Slot)
   // Return what was there.
   const old = target === "shield" ? (c.equipment.shield ? "shield" : undefined) : c.equipment[target];
   if (old) {
-    const back = target === "armor" || target === "shield" ? `armor:${old}` : `weapon:${old}`;
-    addItem(c, { name: data.items.weapons.find((x) => x.id === old)?.name ?? data.items.armor.find((x) => x.id === old)?.name ?? old, qty: 1, ref: back });
+    const isWand = data.items.wands.some((x) => x.id === old);
+    const back = target === "armor" || target === "shield" ? `armor:${old}` : isWand ? `wand:${old}` : `weapon:${old}`;
+    addItem(c, { name: data.items.weapons.find((x) => x.id === old)?.name ?? data.items.armor.find((x) => x.id === old)?.name ?? data.items.wands.find((x) => x.id === old)?.name ?? old, qty: 1, ref: back });
   }
   removeQty(c, uid, 1);
   if (target === "shield") c.equipment.shield = true;
@@ -166,8 +171,9 @@ export function unequip(orig: Character, data: GameData, slot: Slot): R {
   const id = slot === "shield" ? (c.equipment.shield ? "shield" : undefined) : c.equipment[slot];
   if (!id) return fail(orig, "Nothing there.");
   const isArmor = slot === "armor" || slot === "shield";
-  const name = isArmor ? data.items.armor.find((x) => x.id === id)?.name : data.items.weapons.find((x) => x.id === id)?.name;
-  addItem(c, { name: name ?? id, qty: 1, ref: `${isArmor ? "armor" : "weapon"}:${id}` });
+  const wand = data.items.wands.find((x) => x.id === id);
+  const name = isArmor ? data.items.armor.find((x) => x.id === id)?.name : wand?.name ?? data.items.weapons.find((x) => x.id === id)?.name;
+  addItem(c, { name: name ?? id, qty: 1, ref: `${isArmor ? "armor" : wand ? "wand" : "weapon"}:${id}` });
   if (slot === "shield") c.equipment.shield = false;
   else c.equipment[slot] = undefined;
   return done(c, `${c.name} takes off ${name ?? id}.`);

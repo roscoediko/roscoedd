@@ -365,6 +365,7 @@ def parse_abilities(text, resource):
             entry["sharedLimit"] = "desperate-measures"
         r = ranks_from_text(desc)
         if r:
+            r = [re.sub(r"[;)].*$", "", v).strip() if isinstance(v, str) else v for v in r]  # "6d6; Rank III: 9d6)" -> "6d6"
             first_rank = next((k for k, v in enumerate(entry.get("cost", {}).get("byRank", [0])) if v is not None), 0)
             if first_rank:                                        # spells learned at Rank II or III
                 r = [None] * first_rank + [r[0]] + r[first_rank + 1:] if first_rank == 1 else [None, None, r[0]]
@@ -417,6 +418,33 @@ def parse_talents(text):
         if tiers:
             trees.append({"id": slug(tree), "name": tree, "blurb": blurb.group(1) if blurb else "", "tiers": tiers})
     return trees
+
+
+
+def parse_companions(cid, text):
+    """Warlock demons and hunter pet types: stat formulas in L (level) and PB, an attack whose dice grow by Rank."""
+    out = []
+    if cid == "warlock":
+        sec = dict(sections(text, 2)).get("Demons", "")
+        for name, body in sections(sec, 3):
+            lvl = re.search(r"\((\d+)\w\w level\)", name)
+            nm = re.sub(r"\s*\*?\(.*$", "", name).strip()
+            row = first_table(body)
+            stats = dict(zip(row[0], row[1])) if len(row) > 1 else {}
+            desc = (re.search(r"^\*([^*]+)\*", body.strip(), re.M) or [None, ""])[1]
+            feats, attack = [], None
+            for fm in re.finditer(r"^- \*\*(.+?)\.\*\* (.+)$", body, re.M):
+                fname, ftext = fm.group(1), fm.group(2).strip()
+                dice = re.findall(r"\*\*(\d+d\d+)\*\*", ftext)
+                if attack is None and re.search(r"Attack\*?,", ftext) and dice:
+                    later = re.findall(r"Rank (?:II|III): (\d+d\d+)", ftext)
+                    attack = {"name": fname, "spell": "Spell Attack" in ftext, "ranks": (dice[:1] + later + [later[-1]] * 3)[:3] if later else dice[:1] * 3,
+                              "plus": "PB" if "+ PB" in ftext else "", "type": (re.search(r"\+ PB (\w+) damage", ftext) or [None, ""])[1]}
+                feats.append({"name": fname, "text": clean(ftext)})
+            out.append({"id": slug(nm), "name": nm, "level": int(lvl.group(1)) if lvl else (17 if nm == "Infernal" else 1), "description": desc.strip(),
+                        "ac": stats.get("AC", "12"), "hp": stats.get("HP", "10"), "speed": stats.get("Speed", "30 ft"),
+                        "attack": attack, "features": feats, "summon": nm != "Infernal"})
+    return out
 
 
 def parse_class(cid):
@@ -486,7 +514,7 @@ def parse_class(cid):
         "saves": saves,
         "skillChoices": {"count": int(sk.group(1)), "from": [s.strip() for s in sk.group(2).split(",")]} if sk else None,
         "levels": levels, "features": parse_features(text), "abilities": uniq,
-        "talentTrees": talents, "builds": builds, "startingKit": kit, "tips": tips,
+        "talentTrees": talents, "builds": builds, "startingKit": kit, "companions": parse_companions(cid, text), "tips": tips,
     }
     # validation
     if len(levels) != 20:
@@ -556,7 +584,7 @@ def main():
             "items.json": export_items(), "bestiary.json": export_bestiary()}
     classes = {cid: parse_class(cid) for cid in CLASSES}
     data["classes/index.json"] = {"classes": [{"id": c["id"], "name": c["name"], "primaryAbility": c["primaryAbility"],
-                                               "enabled": c["id"] in ("warrior", "rogue", "priest")} for c in classes.values()]}
+                                               "enabled": c["id"] in ("warrior", "rogue", "priest", "mage", "warlock")} for c in classes.values()]}
     for cid, c in classes.items():
         data[f"classes/{cid}.json"] = c
     for p in PROBLEMS:

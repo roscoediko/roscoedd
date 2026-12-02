@@ -178,3 +178,6 @@ table.shop .price { color: var(--gold); font-variant-numeric: tabular-nums; }
 .bar.monster-hp .fill { background: #b0413e; }
 @media (max-width: 860px) { .battle { grid-template-columns: 1fr; } .battle-order { position: static; max-height: none; } }
 .bags .link.name, table.shop .link.name { justify-content: flex-start; text-align: left; }
+.companion { border-color: #6b4fa0; }
+.bar.pet-hp .fill { background: #7d5bbf; }
+.shards { color: #c58bff; }

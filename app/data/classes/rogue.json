@@ -1304,6 +1304,7 @@
    "money": 10000
   }
  },
+ "companions": [],
  "tips": [
   "**A typical turn:** use a Builder for one attack, make a normal attack with the other, then spend your bonus action on a finisher once you have 3 or more Combo Points.",
   "**Watch your Energy.** You regain 6 a turn and can bank up to 10. A Sinister Strike (4) and an Eviscerate (3) cost more than one turn's Energy, so alternate between building and finishing.",

@@ -35,6 +35,30 @@ export interface TalentEffects {
   /** Meditation rank 1: extra Mana from Spirit Regeneration on turns you spent none. */
   restfulRegen: number;
   innerFireAc: number;
+  /** Wand Specialization: bonus to wand damage (rank 2: your casting modifier, set in derive). */
+  wandDamage?: number;
+  wandBonus?: number;
+  wandAddsMod?: boolean;
+  /** Extra AC while an armor spell is active (Arcane Resilience, Frost Warding). */
+  armorSpellAc: number;
+  /** Abilities that lose Cooldown, or change action (Improved Corruption). */
+  noCooldown: string[];
+  actionOverride: Record<string, string>;
+  /** Mana cost changes by spell school ("Frost": −1, min 1). */
+  schoolCost: Record<string, number>;
+  /** Spiritual Flow from a talent (Arcane Meditation 1), full regen (rank 2), and regen changes (Demonic Embrace −1). */
+  flow: boolean;
+  regenDelta: number;
+  /** Warlock: Life Tap bonus Mana, Healthstone extra dice, Health Funnel multiplier, free summons. */
+  lifeTapBonus: number;
+  healthstoneDice: number;
+  funnelMultiplier: number;
+  freeSummon: boolean;
+  /** Companion: +HP, +damage, and extra dice per companion id. */
+  companionHp: number;
+  companionDamage: number;
+  companionExtraDie: Record<string, number>;
+  bloodPactBonus: number;
 }
 
 const blank = (): TalentEffects => ({
@@ -42,6 +66,9 @@ const blank = (): TalentEffects => ({
   damageTwoHanded: 0, damageOneHanded: 0, damageAll: 0, cost: {}, bonusActionSpellCost: 0, extraUses: {}, diceBonus: {},
   rageGain: { charge: 2, bloodrage: 3, revenge: 1 }, ownLimit: {}, stanceKeep: 2, angerManagement: false,
   relentlessStrikes: false, openerBonusCombo: 0, meditationFull: false, restfulRegen: 0, innerFireAc: 0,
+  armorSpellAc: 0, noCooldown: [], actionOverride: {}, schoolCost: {}, flow: false, regenDelta: 0,
+  lifeTapBonus: 0, healthstoneDice: 0, funnelMultiplier: 2, freeSummon: false,
+  companionHp: 0, companionDamage: 0, companionExtraDie: {}, bloodPactBonus: 0,
 });
 
 type Rule = (e: TalentEffects, rank: number, c: Character, pb: number) => void;
@@ -91,6 +118,32 @@ const RULES: Record<string, Rule> = {
   "improved-prayer-of-healing": cheaper(["prayer-of-healing"], 3, 1),
   "improved-psychic-scream": (e) => { e.extraUses["psychic-scream"] = 1; },
   "improved-fade": (e) => { e.extraUses["fade"] = 1; },
+  "wand-specialization": (e, r) => { if (r >= 2) e.wandAddsMod = true; else e.wandDamage = 1; },
+  // Mage
+  "arcane-mind": (e, r) => { e.maxResource += 3 * r; },
+  "arcane-resilience": (e) => { e.armorSpellAc += 1; },
+  "frost-warding": (e) => { e.armorSpellAc += 1; },
+  "arcane-meditation": (e, r) => { e.flow = true; if (r >= 2) e.meditationFull = true; },
+  "improved-arcane-explosion": cheaper(["arcane-explosion"], 1, 1),
+  "improved-fireball": (e, r) => { if (r >= 2) cheaper(["fireball"], 1, 1)(e, 1, {} as Character, 0); },
+  "improved-frostbolt": (e, r) => { if (r >= 2) cheaper(["frostbolt"], 1, 1)(e, 1, {} as Character, 0); },
+  "frost-channeling": (e) => { e.schoolCost["Frost"] = -1; },
+  "improved-fire-blast": (e) => { e.noCooldown.push("fire-blast"); },
+  "improved-frost-nova": (e) => { e.noCooldown.push("frost-nova"); },
+  // Warlock
+  "fel-intellect": (e) => { e.maxResource += 3; },
+  "demonic-embrace": (e) => { e.hpPerLevel += 1; e.regenDelta -= 1; },
+  "improved-life-tap": (e, r) => { e.lifeTapBonus = r; },
+  "improved-healthstone": (e, r) => { e.healthstoneDice = r; },
+  "improved-health-funnel": (e) => { e.funnelMultiplier = 3; },
+  "master-summoner": (e) => { e.freeSummon = true; },
+  "fel-stamina": (e, _r, c) => { e.companionHp += c.level; },
+  "unholy-power": (e, r) => { e.companionDamage += r; },
+  "improved-imp": (e, r) => { e.companionExtraDie["imp-flat"] = r; e.bloodPactBonus = r; },
+  "improved-firebolt": (e) => { e.companionExtraDie["imp"] = 1; },
+  "improved-lash-of-pain": (e) => { e.companionExtraDie["succubus"] = 1; },
+  "improved-succubus": (e) => { e.companionExtraDie["succubus-flat"] = 2; },
+  "improved-corruption": (e) => { e.actionOverride["corruption"] = "Bonus Action"; },
 };
 
 /** Which talents the app applies by itself (the rest are applied at the table). */

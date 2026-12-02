@@ -1233,6 +1233,7 @@
    "money": 10000
   }
  },
+ "companions": [],
  "tips": [
   "**Totems before the fight.** At 5th level and up, one bonus action plants two of them. Choose for the fight: Strength of Earth and Windfury for a melee group, Mana Spring for casters, Tremor against fear-casters, Grounding against a caster boss.",
   "**Earth Shock is your interrupt.** Keep the shared Shock Cooldown free when an enemy caster is around.",

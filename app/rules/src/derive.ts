@@ -2,6 +2,8 @@
 // Nothing here is stored; when a rule changes in the chapters, every sheet follows.
 
 import { classRules, type Tracker } from "./classes";
+import { ARMOR_SPELLS } from "./armorSpells";
+import { companionSheet, type CompanionSheet } from "./companions";
 import { talentEffects, type TalentEffects } from "./talentEffects";
 import { findTalent, talentAbility } from "./talents";
 import { ABILITY_IDS, type Ability, type AbilityId, type Character, type GameData, type Scores } from "./types";
@@ -16,6 +18,8 @@ export interface KnownAbility {
   maxUses: number | null; // per-rest abilities
   /** Makes a weapon attack: the app asks "hit or miss?". */
   attack: boolean;
+  /** Makes a spell attack (Fireball, Shadow Bolt, Smite): rolled with your spell attack bonus. */
+  spellAttack: boolean;
   /** Combo Points it gives, and whether only on a hit. */
   combo: { amount: number; onHit: boolean } | null;
 }
@@ -57,6 +61,9 @@ export interface Sheet {
   trackers: Tracker[];
   stances: { id: string; name: string; text: string; ac?: number }[];
   talentEffects: TalentEffects;
+  companion: (CompanionSheet & { hp: number }) | null;
+  /** Empowered Spells: add your casting modifier to one damage roll of your damaging spells. */
+  spellDamageBonus: number;
 }
 
 export function abilityScores(c: Character): Scores {
@@ -127,10 +134,13 @@ export function knownAbilities(c: Character, data: GameData, fx?: TalentEffects)
     ...fromTalents,
   ].map((orig) => {
     // Improved Shield Wall and similar: the ability gets its own limit instead of a shared one.
-    const a = e.ownLimit[orig.id] ? { ...orig, sharedLimit: undefined, perRest: e.ownLimit[orig.id] } : orig;
+    let a = e.ownLimit[orig.id] ? { ...orig, sharedLimit: undefined, perRest: e.ownLimit[orig.id] } : orig;
+    if (e.noCooldown.includes(a.id)) a = { ...a, cooldown: false };
+    if (e.actionOverride[a.id]) a = { ...a, action: e.actionOverride[a.id] };
     let cost = a.cost ? atRank(a.cost.byRank, rank) : null;
     if (cost != null && e.cost[a.id]) cost = Math.max(e.cost[a.id].min, cost + e.cost[a.id].delta);
     if (cost != null && e.bonusActionSpellCost && a.kind === "spell" && a.action === "Bonus Action") cost = Math.max(1, cost - e.bonusActionSpellCost);
+    if (cost != null && cost > 0 && a.school && e.schoolCost[a.school]) cost = Math.max(1, cost + e.schoolCost[a.school]);
     let dice = withModifiers(atRank(a.ranks, rank), a.text, mods);
     if (dice && e.diceBonus[a.id]) dice = `${dice} + ${e.diceBonus[a.id]}`;
     return {
@@ -140,6 +150,7 @@ export function knownAbilities(c: Character, data: GameData, fx?: TalentEffects)
       dice,
       maxUses: a.perRest && !a.sharedLimit ? 1 + (e.extraUses[a.id] ?? 0) : null,
       attack: isAttack(a.text),
+      spellAttack: /\bmake an? (?:ranged |melee )?spell attack/i.test(a.text),
       combo: a.kind === "technique" && a.type !== "Finisher" ? comboRule(a.text) : null,
     };
   });
@@ -157,14 +168,17 @@ export function derive(c: Character, data: GameData): Sheet {
   const perLevel = Math.max(1, cls.hitDie / 2 + 1 + mods.sta);
   const buffs = c.state?.buffs ?? [];
   const hpMax = Math.max(1, cls.hitDie + mods.sta) + perLevel * (c.level - 1) + (buffs.some((b) => b.effects?.hpMaxPB) ? pb : 0) + fx.hpPerLevel * c.level
-    + buffs.reduce((t, b) => t + (b.effects?.hpMax ?? 0), 0);
+    + buffs.reduce((t, b) => t + (b.effects?.hpMax ?? 0), 0)
+    // Imp's Blood Pact: +PB + 1 maximum HP for the warlock while the Imp is out (allies get it as a buff).
+    + (c.classId === "warlock" && c.state?.companion?.id === "imp" && !buffs.some((b) => b.id === "blood-pact") ? pb + 1 + fx.bloodPactBonus : 0);
 
   // Armor Class.
   const acParts: AcPart[] = [];
   const armor = c.equipment.armor ? data.items.armor.find((a) => a.id === c.equipment.armor) : undefined;
-  const innerFire = c.classId === "priest" && c.state.conditions.includes("inner-fire") && (!armor || armor.type === "Cloth");
-  if (innerFire) {
-    acParts.push({ label: "Inner Fire", value: (c.level >= 15 ? 16 : c.level >= 9 ? 15 : 13) + fx.innerFireAc });
+  // Armor spells (Inner Fire, Frost/Ice/Mage Armor, Demon Skin/Armor) replace your base AC while unarmored.
+  const armorSpell = c.state.conditions.map((id) => ({ id, spell: ARMOR_SPELLS[id] })).find((x) => x.spell && x.spell.classId === c.classId);
+  if (armorSpell && (!armor || armor.type === "Cloth")) {
+    acParts.push({ label: armorSpell.spell.name, value: armorSpell.spell.base(c.level) + (armorSpell.id === "inner-fire" ? fx.innerFireAc : 0) + fx.armorSpellAc });
     acParts.push({ label: "Agility", value: mods.agi });
   } else if (armor && armor.baseAc != null) {
     acParts.push({ label: armor.name, value: armor.baseAc });
@@ -220,7 +234,30 @@ export function derive(c: Character, data: GameData): Sheet {
       };
     });
 
+  // Wands (Wand Training): spell attack with your casting ability, no Mana.
+  const wand = data.items.wands.find((w) => w.id === c.equipment.ranged);
+  if (wand) {
+    const m = mods[rules.castingAbility];
+    const extra = fx.wandAddsMod ? m : fx.wandDamage ?? 0;
+    attacks.push({ name: wand.name, bonus: pb + m + (fx.wandBonus ?? 0), damage: wand.damage.replace(/^(\d+d\d+)/, `$1${extra ? ` + ${extra}` : ""}`), properties: [`Range ${wand.range}`, "Wand"] });
+  }
+
   const usedTrackers = rules.trackers(c);
+
+  // Companion (demon or pet).
+  const compDef = c.state?.companion ? cls.companions?.find((d) => d.id === c.state.companion!.id) : undefined;
+  const rank = rankAt(c.classId, c.level);
+  const companion: (CompanionSheet & { hp: number }) | null = compDef
+    ? {
+        ...companionSheet(compDef, c.level, pb, rank, c.classId === "warlock" ? pb + mods.int : pb + mods.agi, {
+          hp: (c.classId === "warlock" && c.level >= 20 ? c.level : 0) + fx.companionHp,
+          dice: c.classId === "warlock" && c.level >= 20 ? "1d8" : undefined,
+          flat: fx.companionDamage + (fx.companionExtraDie[`${compDef.id}-flat`] ?? 0),
+          extraDie: fx.companionExtraDie[compDef.id] ?? 0,
+        }),
+        hp: c.state.companion!.hp,
+      }
+    : null;
   return {
     scores,
     mods,
@@ -243,6 +280,8 @@ export function derive(c: Character, data: GameData): Sheet {
     attacks,
     abilities: knownAbilities(c, data, fx),
     talentEffects: fx,
+    companion,
+    spellDamageBonus: cls.features.some((f) => f.id === "empowered-spells") ? mods[rules.castingAbility] : 0,
     trackers: usedTrackers,
     stances: rules.stances?.(c.level) ?? [],
   };
