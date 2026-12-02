@@ -562,7 +562,7 @@ class Mage(Az):
         tgt = self.focus_target(battle)
         if tgt is None:
             return
-        cost = 1 + 2 * r - (1 if self.tal("imp_fireball") >= 2 else 0)
+        cost = 2 * r - (1 if self.tal("imp_fireball") >= 2 else 0)
         if self.mana >= cost:
             self.spend(cost)
             if (self.fire_hit(battle, tgt, 2, 10) if r == 1 else self.fire_hit(battle, tgt, (6, 8)[r - 2], 8)) and tgt.alive:
@@ -619,18 +619,22 @@ class Priest(Az):
         elif self.maybe_potion(battle):
             pass
         else:
-            st = tank if (tank and (battle.round == 1 or pct(tank) < 0.7)) else (worst if pct(worst) < 0.6 else None)
-            if (self.level >= 2 and st and not st.down and "weakened_soul" not in st.cond and self.mana >= 1 + 2 * r):
+            on_me = [f for f in battle.enemies_of(self) if getattr(f, "_last_target", None) is self]
+            if on_me and pct(self) < 0.7 and "weakened_soul" not in self.cond:
+                st = self
+            else:
+                st = tank if (tank and (battle.round == 1 or pct(tank) < 0.7)) else (worst if pct(worst) < 0.6 else None)
+            if (self.level >= 2 and st and not st.down and "weakened_soul" not in st.cond and self.mana >= 1 + 2 * r + 3):
                 self.spend(1 + 2 * r)
                 st.temp_hp = max(st.temp_hp, d.d(6, 3 if r == 1 else 2 * r) + self.m("spi") + self.tal("holy_spec"))
                 st.cond["weakened_soul"] = 4
             else:
                 hurt = [p for p in pats if not p.down and pct(p) < 0.8 and not any(h["name"] == "renew" for h in p.hots)]
-                if self.level >= 3 and hurt and self.mana >= 2 + r:
+                if self.level >= 3 and hurt and self.mana >= 2 + r + 3:
                     p = min(hurt, key=pct)
                     self.spend(2 + r)
                     bonus = self.tal("imp_renew")
-                    p.hots.append({"name": "renew", "rounds": 4, "src": self, "amt": lambda: d.d(6, r) + bonus})
+                    p.hots.append({"name": "renew", "rounds": 4, "src": self, "amt": lambda: d.d(6, r + 1) + bonus})
                 elif self.level >= 2 and self.mana >= self.max_mana * 0.6:
                     t = next((f for f in battle.enemies_of(self) if not any(x["name"] == "swp" for x in f.dots)), None)
                     if t:
@@ -950,7 +954,7 @@ class Paladin(Az):
         if self.level >= 4 and self.lr_ready("loh") and worst.down:
             self.lr_use("loh")
             self.mana = 0
-            battle.heal(self, worst, 5 * self.level)
+            battle.heal(self, worst, 3 * self.level)
             return
         if self.pct(worst) < 0.3 and self.mana >= 1 + 2 * r and not getattr(self, "pending_hl", None):
             self.spend(1 + 2 * r)
@@ -1034,8 +1038,7 @@ class Shaman(Az):
         tf = self.tal("totemic_focus")
         per_action = 2 if self.level >= 5 else 1
         wanted = []
-        if self.level >= 2:
-            wanted.append("earth")
+        wanted.append("earth")
         if self.level >= 4:
             wanted.append("fire")
         if self.level >= 7:
@@ -1077,7 +1080,7 @@ class Shaman(Az):
         cost = max(1, 1 + 2 * r - self.tal("tidal_focus"))
         if (worst.down or self.pct(worst) < 0.55) and self.mana >= cost:
             self.spend(cost)
-            battle.heal(self, worst, d.d(8, 2 * r) + self.m("spi") + 2 * self.tal("imp_hw"))
+            battle.heal(self, worst, d.d(8, 3 if r == 1 else 2 * r) + self.m("spi") + self.tal("imp_hw"))
             if self.tal("ancestral_healing") and not worst.down:
                 worst.cond["ancestral"] = NEXT_TURN
             return
