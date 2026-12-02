@@ -36,7 +36,7 @@ Paladins are holy warriors. They fight in heavy armor and fuel their strikes wit
 | 8th | +3 | Ability Score Improvement | 14 | 7 |
 | 9th | +4 | — | 15 | 8 |
 | 10th | +4 | — | 16 | 9 |
-| 11th | +4 | Efficient Casting, Rank III Spells | 17 | 10 |
+| 11th | +4 | Efficient Casting, Holy Strikes, Rank III Spells | 17 | 10 |
 | 12th | +4 | Ability Score Improvement, Divine Shield | 18 | 11 |
 | 13th | +5 | — | 19 | 12 |
 | 14th | +5 | Summon Warhorse | 20 | 13 |
@@ -87,6 +87,10 @@ Increase one ability score by 2, or two ability scores by 1 each, to a maximum o
 ### 5th Level: Extra Attack
 
 When you take the Attack action on your turn, you can attack twice instead of once.
+
+### 11th Level: Holy Strikes
+
+Your weapon is charged with the Light. Your melee weapon hits deal an extra **1d8** Holy damage.
 
 ### 11th Level: Efficient Casting
 

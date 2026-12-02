@@ -117,7 +117,7 @@ Your ranged weapon attacks score a critical hit on a roll of 19–20.
 
 ### 18th Level: Pack Leader
 
-Your pet gains extra hit points equal to your hunter level. When you take the Attack action, your pet can make one extra attack as part of its turn.
+Your pet gains extra hit points equal to your hunter level, and its attacks deal an extra **1d8** damage.
 
 ### 20th Level: Master Hunter
 

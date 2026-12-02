@@ -216,7 +216,7 @@ class HunterPet(Pet):
             tgt = foes[0] if foes else None
         if tgt is None:
             return
-        n = 2 if o.level >= 18 else 1                                 # Pack Leader: one extra attack
+        n = 1
         frenzy_used = False
         i = 0
         while i < n and tgt is not None and tgt.alive:
@@ -228,6 +228,8 @@ class HunterPet(Pet):
                 dmg = battle.dice.d(self.die, self.n_dice * (2 if crit else 1)) + self.bonus
                 if "bestial_wrath" in o.cond:
                     dmg += battle.dice.d(8)
+                if o.level >= 18:
+                    dmg += battle.dice.d(8, 2 if crit else 1)        # Pack Leader: +1d8
                 if o.level >= 20 and getattr(o, "_hit_turn", None) == (battle.round, id(tgt)) \
                         and getattr(o, "_mh_turn", None) != battle.round:
                     o._mh_turn = battle.round                         # Master Hunter: +2d6
@@ -745,8 +747,7 @@ class Rogue(Az):
                 hit, crit, _ = battle.attack_roll(self, t, self.atk, 1 if self.vex is t else 0, True)
                 if hit:
                     n = 2 if crit else 1
-                    per = 4 if self.level < 9 else 6
-                    k = 1 if self.tr == 1 else self.tr                   # Eviscerate: 1d4 / 2d6 / 3d6 per point
+                    per, k = ((4, 1), (8, 1), (6, 2))[self.tr - 1]          # Eviscerate: 1d4 / 1d8 / 2d6 per point
                     battle.deal(self, t, battle.dice.d(6, n) + battle.dice.d(per, k * cp * n) + self.m("agi") + self.gear
                                 + 2 * self.tal("aggression"))
         if self.cp_target is not None and not self.cp_target.alive:
@@ -776,7 +777,7 @@ class Mage(Az):
 
     def reset_fight(self):
         super().reset_fight()
-        self.fb_cd = self.nova_cd = self.cone_cd = self.wave_cd = 0
+        self.fb_cd = self.nova_cd = self.cone_cd = self.wave_cd = self.blink_cd = 0
         self.poly = None
         self.shield = 0
         self.pyro = None
@@ -794,6 +795,7 @@ class Mage(Az):
         self.nova_cd = max(0, self.nova_cd - 1)
         self.cone_cd = max(0, self.cone_cd - 1)
         self.wave_cd = max(0, self.wave_cd - 1)
+        self.blink_cd = max(0, self.blink_cd - 1)
         t, self.pyro = self.pyro, None
         if t is not None and t.alive:                             # Pyroblast resolves (Slow Cast)
             r = self.r
@@ -839,6 +841,10 @@ class Mage(Az):
         # Bonus action
         if self.maybe_potion(battle):
             pass
+        elif self.level >= 5 and on_me and self.blink_cd == 0 and self.mana >= 2 and self.hp < self.max_hp * 0.7:
+            self.spend(2)                                          # Blink: out of melee reach until your next turn
+            self.blink_cd = 2
+            self.cond["far"] = NEXT_TURN
         elif self.level >= 7 and on_me and self.hp < self.max_hp * 0.35 and not self.shield and self.mana >= 2:
             self.spend(r)
             self.shield = 10 * r
@@ -919,7 +925,7 @@ class Mage(Az):
         cost = 2 * r - (1 if self.tal("imp_fireball") >= 2 else 0)
         if self.mana >= cost:
             self.spend(cost)
-            if (self.fire_hit(battle, tgt, 2, 10, cost=cost) if r == 1 else self.fire_hit(battle, tgt, (6, 8)[r - 2], 8, cost=cost)) and tgt.alive:
+            if (self.fire_hit(battle, tgt, 2, 10, cost=cost) if r == 1 else self.fire_hit(battle, tgt, (6, 10)[r - 2], 8, cost=cost)) and tgt.alive:
                 burn_n = r * (2 if self.tal("imp_fireball") else 1)
                 tgt.dots = [x for x in tgt.dots if x["name"] != "fireball"]
                 tgt.dots.append({"name": "fireball", "rounds": 1, "src": self, "dmg": lambda: d.d(4, burn_n)})
@@ -1526,6 +1532,8 @@ class Paladin(Az):
                     dmg += 2 * self.tal("vengeance")                   # Vengeance
                 if crit and self.tal("vengeance"):
                     self.veng = battle.round
+                if self.level >= 11:
+                    dmg += d.d(8, 2 if crit else 1)                    # Holy Strikes (11th)
                 if self.seal and getattr(self, "_seal_turn", None) != battle.round:
                     self._seal_turn = battle.round                     # Seal of Righteousness: once per turn
                     dmg += d.d(2 + 2 * r)

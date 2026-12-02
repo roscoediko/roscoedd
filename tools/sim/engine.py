@@ -261,6 +261,10 @@ class Monster(Combatant):
             return None
         if self.taunted_by is not None and self.taunted_by.alive:
             return self.taunted_by
+        near = [f for f in foes if "far" not in f.cond]       # Blink: out of reach this turn
+        if not near:
+            return None
+        foes = near
         rooted = "rooted" in self.cond
         if rooted:
             reach = [f for f in foes if f.melee]
