@@ -254,7 +254,7 @@ class Monster(Combatant):
 
     def start_of_turn(self, battle: "Battle") -> None:
         # Repeat saves against lasting control effects (made at the start of the turn for simplicity).
-        for cond, ability in (("asleep", "spi"), ("feared", "spi"), ("feared_wl", "spi")):   # Polymorph: no repeat save
+        for cond, ability in (("asleep", "spi"), ("feared", "spi")):   # Polymorph and Warlock Fear: no repeat save
             if cond in self.cond and battle.save(self, ability, self.cond_dc.get(cond, 12)):
                 self.cond.pop(cond, None)
 

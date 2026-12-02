@@ -172,13 +172,13 @@ One spellcasting creature must make a Stamina saving throw each round. On a fail
 When you cast it, and each time you continue it, one creature you can see takes **1d6** Shadow damage (no save). If the creature dies while you channel Drain Soul, and it has a soul (Beasts, Humanoids, Giants, Dragons and most Monstrosities; not Undead, Constructs or Elementals), you gain **1 Soul Shard**. *Rank II: 2d6. Rank III: 3d6.*
 
 **Fear** · *Shadow · Action · 60 ft · Mana 3 (one rank)*
-A creature you can see must succeed on a Spirit saving throw or be Frightened of you for 1 minute. A Frightened creature must use its movement to run from you. It repeats the save at the end of each of its turns, and the effect ends if the creature takes damage from an **attack**. Your damage-over-time spells don't end it. Only one creature can be Feared by you at a time.
+A creature you can see must succeed on a Spirit saving throw or be Frightened of you for 3 rounds. A Frightened creature must use its movement to run from you. There's no repeat save, but the effect ends if the creature takes damage from an **attack**. Your damage-over-time spells don't end it. Only one creature can be Feared by you at a time.
 
 **Howl of Terror** · *Shadow · Action · Self (15-ft radius) · Mana 6 (one rank)*
 As Fear, but it affects each creature of your choice within 15 feet of you. Once you cast this spell, you can't do so again until you finish a short or long rest.
 
 **Life Tap** · *Shadow · Bonus Action · Self · Mana 0*
-You turn your blood into magic. Choose a number up to twice your proficiency bonus. You lose twice that many hit points and regain that much Mana. This hit point loss can't be reduced in any way.
+You turn your blood into magic. Choose a number up to twice your proficiency bonus. You lose that many hit points and regain that much Mana. This hit point loss can't be reduced in any way.
 
 ### Destruction: Fire and Shadow
 

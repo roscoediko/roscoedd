@@ -206,7 +206,7 @@ When the spell resolves, a creature you can see regains **1d8** + your Spirit mo
 Each Undead and Demon within 20 feet of you must make a Spirit saving throw. On a failure, it takes **6d8** Holy damage, or half as much on a success.
 
 **Lay on Hands** · *Holy · Action · Touch · Mana: all of it*
-The target regains hit points equal to **5 × your paladin level**. You lose all your Mana, and the target gains Forbearance. Once you cast this spell, you can't do so again until you finish a long rest.
+The target regains hit points equal to **twice your paladin level**. You lose all your Mana, and the target gains Forbearance. Once you cast this spell, you can't do so again until you finish a long rest.
 
 **Redemption** · *Holy · 1 minute · Touch · Mana 8*
 As the priest's Resurrection: a creature that died within the last hour returns to life with a quarter of its hit points and Mana. You can't cast this spell while in combat.

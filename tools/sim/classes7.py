@@ -282,6 +282,7 @@ class Warrior(Az):
         self.sunder = {}
         self.sweeping = 0
         self.block_turn = None
+        self._shouted = False
 
     def gain(self, n):
         self.rage = min(self.max_rage, self.rage + n)
@@ -446,6 +447,21 @@ class Warrior(Az):
             return loose[0] if loose else min(foes, key=lambda f: f.hp)
         return self.focus_target(battle)
 
+    def intimidate(self, battle):
+        """Intimidating Shout (8th, action, 2 Rage): fear up to three enemies that aren't held by the tank."""
+        act = [f for f in self.active_foes(battle) if not f.boss and f.taunted_by is None]
+        if (self.spec != "arms" or self.level < 8 or self.rage < 2 or len(self.active_foes(battle)) < 3
+                or not act or getattr(self, "_shouted", False)):
+            return False
+        self._shouted = True
+        self.rage -= 2
+        dc = 8 + self.m("str") + self.pb
+        for f in act[:3]:
+            if not battle.save(f, "spi", dc):
+                f.cond["feared"] = 10
+                f.cond_dc["feared"] = dc
+        return True
+
     def strike(self, battle, tgt):
         """One Strike per turn. Returns True if a Strike replaced the attack."""
         d = battle.dice
@@ -497,6 +513,8 @@ class Warrior(Az):
         if self.sweeping:
             self.sweeping -= 1
         self.bonus_action(battle)
+        if self.intimidate(battle):
+            return
         struck = False
         for i in range(self.n_attacks):
             tgt = self.target(battle)
@@ -552,6 +570,13 @@ class Warrior(Az):
                     if not battle.save(f, "spi", dc):
                         f.cond["demoralized"] = 10
                 return
+        if (self.role == "dps" and self.level >= 5 and self.rage >= 1 and len(foes) >= 2
+                and not any("demoralized" in f.cond for f in foes)):
+            self.rage -= 1                                             # Demoralizing Shout
+            for f in foes:
+                if not battle.save(f, "spi", dc):
+                    f.cond["demoralized"] = 10
+            return
         if self.level >= 3 and self.ready("bloodrage") and self.rage <= 2:
             self.use("bloodrage")
             self.hp = max(1, self.hp - self.level)
@@ -1213,7 +1238,7 @@ class Hunter(Az):
                 if hit:
                     tgt.dots.append({"name": "sting", "rounds": 4, "src": self, "dmg": lambda: d.d(6, r)})
         act = self.active_foes(battle)
-        if self.level >= 14 and len(act) >= 3 and self.mana >= (5 if r < 3 else 7):
+        if self.level >= 14 and len(act) >= 4 and self.mana >= (5 if r < 3 else 7):
             self.spend(5 if r < 3 else 7)                           # Volley
             for f in act:
                 battle.deal(self, f, d.d(6, 2 if r < 3 else 3))
@@ -1353,10 +1378,10 @@ class Warlock(Az):
                 me = self
                 tgt.dots.append({"name": "siphon", "rounds": 3, "src": self,
                                  "dmg": lambda: me._siphon(battle, d.d(6, r))})
-            elif self.level >= 2 and self.mana < 6 and self.hp > self.max_hp * 0.6:
-                n = min(2 * self.pb, (self.hp - self.max_hp // 2) // 2)
+            elif self.level >= 2 and self.mana < 2 * (1 + 2 * r) and self.hp > self.max_hp * 0.4:
+                n = min(2 * self.pb, self.hp - int(self.max_hp * 0.4))   # Life Tap: 1 hit point per Mana
                 if n > 0:
-                    self.hp -= 2 * n
+                    self.hp -= n
                     self.mana = min(self.max_mana, self.mana + n + self.tal("imp_tap"))
             if self.tal("dark_pact") and self.mana < 6:
                 pet = next((p for p in battle.pcs if getattr(p, "owner", None) is self and p.alive), None)
@@ -1372,15 +1397,14 @@ class Warlock(Az):
         if self.level >= 2 and not self.tal("imp_corruption") and tgt.hp > 12 and not self.has(tgt, "corruption") and self.mana >= 1 + r:
             self.corruption(battle, tgt)
             return
-        tanks = [p for p in battle.alive("pc") if p.role == "tank"]
-        if (self.level >= 3 and len(foes) >= 2 and self.mana >= 3 and not tanks
+        if (self.level >= 3 and len(foes) >= 2 and self.mana >= 3
                 and (self.fear_t is None or not self.fear_t.alive or "feared_wl" not in self.fear_t.cond)):
             cand = [f for f in foes if f is not tgt and not f.boss and f.taunted_by is None]
             if cand:
                 f = max(cand, key=lambda x: x.hp)
                 self.spend(3)
                 if not battle.save(f, "spi", self.dc):
-                    f.cond["feared_wl"] = 99
+                    f.cond["feared_wl"] = 3                                  # Fear: 3 rounds, no repeat save
                     f.cond_dc["feared_wl"] = self.dc
                     self.fear_t = f
                 return
@@ -1404,7 +1428,7 @@ class Warlock(Az):
             self.spend(10)                                           # Soul Fire (Slow Cast)
             self.soulfire = tgt
             return
-        if self.level >= 7 and len(foes) >= 3 and self.mana >= 2 + 2 * r:
+        if self.level >= 7 and len(self.active_foes(battle)) >= 4 and self.mana >= 2 + 2 * r:
             self.spend(2 + 2 * r)                                    # Rain of Fire
             for f in self.active_foes(battle)[:4]:
                 battle.deal(self, f, d.d(4, 2 * r))
@@ -1431,6 +1455,7 @@ class Warlock(Az):
 # =========================================================================== Paladin
 
 class Paladin(Az):
+    LOH_MULT = 2                                                      # Lay on Hands: 2 x level
     FLASH_ACTION = True                                               # Flash of Light takes an action
     HL_LESS = 1                                                       # Holy Light: 1d8 / 2d8 / 3d8
     hit_die = 10
@@ -1516,7 +1541,7 @@ class Paladin(Az):
         if self.level >= 6 and self.lr_ready("loh") and worst.down:
             self.lr_use("loh")
             self.mana = 0
-            battle.heal(self, worst, 5 * self.level)
+            battle.heal(self, worst, self.LOH_MULT * self.level)
             return
         if self.FLASH_ACTION and self.level >= 7 and self.pct(worst) < 0.4 and self.mana >= 1 + r:
             self.spend(1 + r)                                         # Flash of Light (Action)
@@ -1552,6 +1577,7 @@ class Paladin(Az):
 # =========================================================================== Shaman
 
 class Shaman(Az):
+    STONESKIN = True                   # healer keeps Stoneskin (damage reduction) instead of Strength of Earth
     flow = True
     hit_die = 8
     role = "healer"
@@ -1647,7 +1673,7 @@ class Shaman(Az):
                 for p in pats:
                     p.cond["grace_air"] = 99                         # Grace of Air: +1 AC
             elif w == "earth":
-                if self.level >= 4:
+                if self.level >= 4 and not self.STONESKIN:
                     for p in pats:
                         set_buff(p, "strength_earth", RANK_DIE[self.r], 99)
                 else:
@@ -1765,6 +1791,7 @@ class Druid(Az):
     def reset_fight(self):
         super().reset_fight()
         self.shifted = False
+        self._prowl = None
         self.rage = 0
         self.energy = 0
         self.cp, self.cp_target = 0, None
@@ -1962,6 +1989,24 @@ class Druid(Az):
         d = battle.dice
         if not self.shifted:
             self.shift(battle)
+        if getattr(self, "_prowl", None) is None:
+            self._prowl = battle.dice.chance(0.5)                    # Prowl: hidden at the start of half the fights
+        if self._prowl and self.level >= 10 and self.energy >= 6:
+            self._prowl = False
+            t0 = self.focus_target(battle)
+            if t0 is not None and not t0.boss:
+                self.energy -= 6                                     # Pounce: stun and bleed, 2 Combo Points
+                hit, _, _ = battle.attack_roll(self, t0, self.atk, 1, True)
+                if hit and not battle.save(t0, "sta", self.dc):
+                    t0.cond["stunned"] = NEXT_TURN
+                t0.dots.append({"name": "pounce", "rounds": 2, "src": self, "dmg": lambda: d.d(4)})
+                self.cp, self.cp_target = 2, t0
+        self._prowl = False
+        on_me = [f for f in foes if getattr(f, "_last_target", None) is self]
+        if self.level >= 8 and on_me and self.hp < self.max_hp * 0.55 and self.energy >= 2 + 4:
+            self.energy -= 2                                         # Cower (as Feint)
+            for f in on_me:
+                f.cond["slowed_attack"] = NEXT_TURN
         if (self.level >= 15 and self.ready("barkskin") and self.hp < self.max_hp * 0.5 and self.mana >= 2
                 and any(getattr(f, "_last_target", None) is self for f in foes)):
             self.use("barkskin")                                     # Barkskin works in any form
