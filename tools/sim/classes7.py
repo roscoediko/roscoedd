@@ -350,7 +350,7 @@ class Rogue(Az):
         super().reset_fight()
         self.energy = 10
         self.cp, self.cp_target = 0, None
-        self.stealth = True
+        self.stealth = None          # decided at the first turn: hidden in half of fights
         self.vex = None
         if self.tal("endurance"):
             self.sr_used = getattr(self, "sr_used", set()) - {"evasion"}
@@ -399,6 +399,8 @@ class Rogue(Az):
     def take_turn(self, battle):
         if self.focus_target(battle) is None:
             return
+        if self.stealth is None:
+            self.stealth = battle.dice.chance(0.5)
         used_bonus = False
         on_me = [f for f in battle.enemies_of(self) if getattr(f, "_last_target", None) is self]
         if self.level >= 3 and self.ready("evasion") and self.hp < self.max_hp * 0.4 and on_me:
@@ -561,7 +563,7 @@ class Mage(Az):
         cost = 1 + 2 * r - (1 if self.tal("imp_fireball") >= 2 else 0)
         if self.mana >= cost:
             self.spend(cost)
-            if self.fire_hit(battle, tgt, (2, 5, 7)[r - 1], 8) and tgt.alive:
+            if self.fire_hit(battle, tgt, (2, 6, 8)[r - 1], 8) and tgt.alive:
                 burn_n = r * (2 if self.tal("imp_fireball") else 1)
                 tgt.dots = [x for x in tgt.dots if x["name"] != "fireball"]
                 tgt.dots.append({"name": "fireball", "rounds": 1, "src": self, "dmg": lambda: d.d(4, burn_n)})
@@ -881,7 +883,7 @@ class Paladin(Az):
 
     def __init__(self, level, gear=0):
         super().__init__("Paladin (retribution)", level, {"str": self.primary(level), "agi": 12, "sta": 13, "int": 10, "spi": 15, "pre": 8}, gear)
-        self.init_common(("spi", "pre"), mana_base=6 + level, mana_ability="spi")
+        self.init_common(("spi", "pre"), mana_base=4 + level, mana_ability="spi")
         self.ac = 16
         self.atk = self.m("str") + self.pb + self.gear
         self.dc = 8 + self.m("spi") + self.pb
@@ -935,7 +937,7 @@ class Paladin(Az):
             self.seal = False
             self.judge_cd = 0 if self.tal("imp_judgement") else 2
             tgt = self.focus_target(battle)
-            battle.deal(self, tgt, d.d(6, 2 * r))
+            battle.deal(self, tgt, d.d(6, 1 + r))                    # Judgement of Righteousness
         else:
             self.maybe_potion(battle)
         if self.level >= 4 and self.lr_ready("loh") and worst.down:
@@ -954,7 +956,8 @@ class Paladin(Az):
             hit, crit, _ = battle.attack_roll(self, tgt, self.atk, 0, True, 19 if self.tal("conviction") else 20)
             if hit:
                 dmg = d.d(6, 4 if crit else 2) + self.m("str") + self.gear + buff_bonus(self, battle)
-                if self.seal:
+                if self.seal and getattr(self, "_seal_turn", None) != battle.round:
+                    self._seal_turn = battle.round                     # Seal of Righteousness: once per turn
                     dmg += d.d(2 + 2 * r)
                 battle.deal(self, tgt, dmg)
                 if self.tal("vindication"):
@@ -1139,8 +1142,8 @@ class Druid(Az):
         self.spend(2)
         if self.form == "bear":
             self.ac = max(18, self.base_ac + 3) + getattr(self, "_buff_ac", 0) + self.tal("thick_hide")
-            self.max_hp += 2 * self.level
-            self.hp += 2 * self.level
+            self.max_hp += 3 * self.level
+            self.hp += 3 * self.level
             self.rage = 1
         else:
             self.ac = max(15, self.base_ac) + getattr(self, "_buff_ac", 0) + self.tal("thick_hide")
@@ -1265,6 +1268,13 @@ class Druid(Az):
                 builder = True
                 self.energy -= 6                                     # Shred
                 hit, crit = self.claw_hit(battle, tgt, 8, extra_dice=2)
+            elif (not builder and self.level >= 6 and self.energy >= cost and tgt.hp > 15
+                  and not any(x["name"] == "rake" for x in tgt.dots)):
+                builder = True
+                self.energy -= cost                                  # Rake
+                hit, crit = self.claw_hit(battle, tgt, 8, extra_dice=1, extra_die=4)
+                if hit:
+                    tgt.dots.append({"name": "rake", "rounds": 3, "src": self, "dmg": lambda: d.d(4)})
             elif not builder and self.energy >= cost:
                 builder = True
                 self.energy -= cost                                  # Claw

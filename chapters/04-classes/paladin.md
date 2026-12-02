@@ -22,7 +22,7 @@ Paladins are holy warriors. They fight in heavy armor and fuel their strikes wit
 
 ## The Paladin
 
-**Maximum Mana** = Base Mana (from the table) + your Spirit modifier.
+**Maximum Mana** = Base Mana (from the table) − 2 + your Spirit modifier.
 
 | Level | Prof. Bonus | Features | Base Mana | Talent Points |
 |---|---|---|---|---|
@@ -116,7 +116,7 @@ Your maximum Mana increases by your Spirit score. Your Judgements deal or restor
 
 | Seal | Level | Mana | While active | Judgement |
 |---|---|---|---|---|
-| **Righteousness** | 1st | 2 / 3 / 4 | Your weapon hits deal +**1d4** Holy damage *(II 1d6, III 1d8)*. | The target takes **2d6** Holy damage *(II 4d6, III 6d6)*. |
+| **Righteousness** | 1st | 2 / 3 / 4 | Once per turn, a weapon hit deals +**1d4** Holy damage *(II 1d6, III 1d8)*. | The target takes **2d6** Holy damage *(II 3d6, III 4d6)*. |
 | **the Crusader** | 2nd | 2 / 3 / 4 | +1 to your weapon attack rolls. | For 1 minute, Holy damage against the target from anyone deals +**1d4** on one roll *(II 1d6, III 1d8)*. |
 | **Justice** | 8th | 3 | Once per turn, when you hit and roll a 6 on a d6, the target makes a Stamina save or is Stunned until the start of your next turn. | For 1 minute, the target can't take the Dash action, and its speed can't exceed 15 feet. |
 | **Light** | 10th | 3 / 4 | Once per turn, when you hit, you regain **1d6** hit points *(III 2d6)*. | For 1 minute, once per turn, a creature that hits the target with a melee attack regains **1d6** hit points *(III 2d6)*. |
