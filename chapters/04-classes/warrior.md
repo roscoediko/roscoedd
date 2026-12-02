@@ -32,7 +32,7 @@ Warriors don't cast spells. They fight. Each blow they land and each wound they 
 | 8th | +3 | Ability Score Improvement, Techniques | 8 | 7 |
 | 9th | +4 | Indomitable Will (1), Rank II Techniques | 10 | 8 |
 | 10th | +4 | Berserker Stance, Techniques | 10 | 9 |
-| 11th | +4 | Two Extra Attacks, Techniques | 10 | 10 |
+| 11th | +4 | Improved Grit, Techniques | 10 | 10 |
 | 12th | +4 | Ability Score Improvement, Techniques | 10 | 11 |
 | 13th | +5 | Indomitable Will (2), Techniques | 10 | 12 |
 | 14th | +5 | Unbreakable | 12 | 13 |
@@ -108,9 +108,9 @@ You learn **Retaliation**, the first of three last-resort techniques. You learn 
 
 When you fail a saving throw, you can reroll it, and you must use the new roll. You can do this once, then regain the use when you finish a long rest. You gain a second use at 13th level and a third at 17th.
 
-### 11th Level: Two Extra Attacks
+### 11th Level: Improved Grit
 
-When you take the Attack action on your turn, you can attack three times instead of once.
+You can use Grit twice, then regain both uses when you finish a short or long rest. Grit now restores **2d10 + your warrior level** hit points.
 
 ### 14th Level: Unbreakable
 

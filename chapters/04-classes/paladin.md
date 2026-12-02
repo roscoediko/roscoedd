@@ -137,7 +137,7 @@ Your maximum Mana increases by your Spirit score. Your Judgements deal or restor
 
 | Blessing | Level | Effect (10 minutes) |
 |---|---|---|
-| **Might** | 2nd | Once per turn, add **1d4** to one weapon damage roll *(II 1d6, III 1d8)*. |
+| **Might** | 2nd | Once per turn, add **1d4** to one weapon damage roll *(III 1d6)*. |
 | **Protection** | 4th | *Special:* lasts until the start of your next turn. The target is immune to Physical damage but can't make weapon attacks. It gains Forbearance (see Divine Shield). Once you give this Blessing, you can't give it again until you finish a short or long rest. |
 | **Wisdom** | 5th | The target's Spirit Regeneration restores +1 Mana *(II +2, III +3)*, even on turns after it spent Mana. |
 | **Freedom** | 6th | *Special:* lasts 1 minute. The target ignores speed reductions and is immune to the Grappled and Restrained conditions. Once you give this Blessing, you can't give it again until you finish a short or long rest. |
@@ -186,8 +186,8 @@ Until the end of your next turn, you are immune to all damage and to any harmful
 **Exorcism** · *Holy · Action · 30 ft · Mana 4 / 6 / 8 · Cooldown*
 An Undead or Demon you can see must make a Spirit saving throw. On a failure, it takes **3d8** Holy damage, or half as much on a success. *Rank II: 5d8. Rank III: 7d8.*
 
-**Flash of Light** · *Holy · Bonus Action · 60 ft · Mana 2 / 3 / 4*
-A creature you can see regains **1d8** + your Spirit modifier hit points. *Rank II: 2d8. Rank III: 3d8.* Small, cheap and fast: the paladin's best Mana-efficient heal.
+**Flash of Light** · *Holy · Action · 60 ft · Mana 2 / 3 / 4*
+A creature you can see regains **1d8** + your Spirit modifier hit points. *Rank II: 2d8. Rank III: 3d8.* Small and cheap: the paladin's most Mana-efficient heal.
 
 **Hammer of Justice** · *Holy · Bonus Action · 30 ft · Mana 2*
 A creature you can see must succeed on a Stamina saving throw or be Stunned until the start of your next turn. If it was casting a Slow Cast or channeling a spell, that spell is **interrupted**. Once you cast this spell, you can't do so again until you finish a short or long rest.

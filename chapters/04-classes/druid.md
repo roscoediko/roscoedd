@@ -66,10 +66,12 @@ You learn forms as you level: **Cat** at 1st level, **Bear** at 3rd, **Aquatic**
 - **Natural weapons.** In Bear and Cat Form, your claws are melee weapons that use Strength, Agility or Spirit (your choice), so a druid can rely on one ability in every form. Bear claws deal **1d8** slashing damage, and cat claws deal **1d8**.
 - **Form resources.** Bear Form uses **Rage** and Cat Form uses **Energy and Combo Points**, exactly as for warriors and rogues (Chapter 4). When you shift into Bear Form, your Rage starts at 0. When you shift into Cat Form, your Energy starts at 0 and refills at the start of your turn as usual. Rage, Energy and Combo Points are lost when you leave the form.
 
+A form's AC also adds any magic AC bonus from your armor (a Rare chest +1, an Epic chest +2).
+
 | Form | AC | Other effects |
 |---|---|---|
-| **Bear** (3rd) | 18, or your normal AC + 3 if higher | Your hit point maximum increases by three times your druid level. You gain Rage like a warrior (max 10). |
-| **Dire Bear** (14th) | 19, or your normal AC + 4 if higher | Your hit point maximum increases by four times your druid level. |
+| **Bear** (3rd) | 18 (19 at 5th level, 20 at 9th), or your normal AC + 3 if higher | Your hit point maximum increases by three times your druid level. You gain Rage like a warrior (max 10). |
+| **Dire Bear** (14th) | 21, or your normal AC + 4 if higher | Your hit point maximum increases by four times your druid level. |
 | **Aquatic** (6th) | Normal | Swim speed 60 feet. You can breathe underwater. |
 | **Cat** (1st) | 16, or your normal AC if higher | Your hit point maximum increases by twice your druid level. Your speed increases by 10 feet. When you take the Attack action, you can make one extra claw attack (no ability modifier to its damage), like the Nick mastery. You use Energy (max 10, +6 per turn) and Combo Points (max 5). You can use Prowl (as the rogue's Stealth). |
 | **Travel** (10th) | Normal | Your speed is 60 feet. You can't attack. |
