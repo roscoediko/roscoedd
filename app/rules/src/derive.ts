@@ -128,18 +128,18 @@ export function derive(c: Character, data: GameData): Sheet {
 
   // Weapon attacks: Strength for melee, Agility for ranged, the better of the two for Finesse.
   const weaponBonus = c.equipment.quality?.weapon ?? 0;
-  const attacks = [c.equipment.mainHand, c.equipment.offHand, c.equipment.ranged]
-    .filter((id): id is string => !!id)
-    .map((id) => data.items.weapons.find((w) => w.id === id))
-    .filter((w) => !!w)
-    .map((w) => {
+  const attacks = (["mainHand", "offHand", "ranged"] as const)
+    .map((slot) => ({ slot, w: data.items.weapons.find((x) => x.id === c.equipment[slot]) }))
+    .filter((x): x is { slot: "mainHand" | "offHand" | "ranged"; w: NonNullable<typeof x.w> } => !!x.w)
+    .map(({ slot, w }) => {
       const finesse = w.properties.some((p) => p.startsWith("Finesse"));
       const ranged = w.category.toLowerCase().includes("ranged");
       const ab = ranged ? mods.agi : finesse ? Math.max(mods.str, mods.agi) : mods.str;
       const [dice, ...type] = w.damage.split(" ");
-      const bonus = ab + weaponBonus;
+      // Off-hand (two-weapon) attacks don't add a positive ability modifier to damage.
+      const bonus = (slot === "offHand" ? Math.min(0, ab) : ab) + weaponBonus;
       return {
-        name: w.name,
+        name: slot === "offHand" ? `${w.name} (off hand)` : w.name,
         bonus: ab + pb + weaponBonus,
         damage: `${dice}${bonus ? (bonus > 0 ? ` + ${bonus}` : ` - ${-bonus}`) : ""} ${type.join(" ")}`.trim(),
         properties: w.properties,

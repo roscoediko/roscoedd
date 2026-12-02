@@ -6,7 +6,7 @@
   "workspaces": ["rules", "server", "web"],
   "scripts": {
     "data": "python3 ../tools/export_app_data.py",
-    "test": "npm -w rules test",
+    "test": "npm -w rules test && npm -w server test",
     "build": "npm -w web run build",
     "start": "npm -w server start",
     "dev": "npm -w server run dev"

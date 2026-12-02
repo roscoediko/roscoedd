@@ -1,0 +1,132 @@
+import { useEffect, useMemo, useRef, useState } from "react";
+import type { Character, GameData } from "@azeroth/rules";
+import { call, connect, getToken, setToken, type Account, type LogLine } from "./api";
+import { Login } from "./Login";
+import { CharacterList } from "./CharacterList";
+import { CharacterForm } from "./CharacterForm";
+import { CharacterView } from "./CharacterView";
+
+export interface Ctx {
+  data: GameData;
+  account: Account;
+  accounts: Account[];
+  characters: Character[];
+  log: LogLine[];
+  online: boolean;
+  /** Run an action on the server; returns an error message or null. */
+  act(id: string, action: Record<string, unknown>): Promise<string | null>;
+  say(text: string): void;
+  go(path: string): void;
+}
+
+function useRoute() {
+  const [hash, setHash] = useState(location.hash.slice(1) || "/");
+  useEffect(() => {
+    const on = () => setHash(location.hash.slice(1) || "/");
+    addEventListener("hashchange", on);
+    return () => removeEventListener("hashchange", on);
+  }, []);
+  return hash;
+}
+
+export function App() {
+  const [account, setAccount] = useState<Account | null>(null);
+  const [checking, setChecking] = useState(!!getToken());
+  const [data, setData] = useState<GameData | null>(null);
+  const [characters, setCharacters] = useState<Character[]>([]);
+  const [accounts, setAccounts] = useState<Account[]>([]);
+  const [log, setLog] = useState<LogLine[]>([]);
+  const [online, setOnline] = useState(true);
+  const [loadError, setLoadError] = useState("");
+  const conn = useRef<ReturnType<typeof connect> | null>(null);
+  const knownOwners = useRef(new Set<string>());
+  const route = useRoute();
+
+  useEffect(() => {
+    call<GameData>("/data").then(setData).catch(() => setLoadError("Can't reach the laptop. Check the Wi-Fi and try again."));
+    if (getToken())
+      call<{ account: Account }>("/me")
+        .then((r) => setAccount(r.account))
+        .catch(() => setToken(null))
+        .finally(() => setChecking(false));
+  }, []);
+
+  useEffect(() => {
+    if (!account) return;
+    const load = () =>
+      call<{ characters: Character[]; accounts: Account[] }>("/characters").then((r) => {
+        setCharacters(r.characters);
+        setAccounts(r.accounts);
+        knownOwners.current = new Set(r.accounts.map((a) => a.id));
+      });
+    load();
+    conn.current = connect(
+      (m) => {
+        if (m.type === "character" && !knownOwners.current.has(m.character.owner)) load(); // a new player joined
+        if (m.type === "character")
+          setCharacters((cs) => (cs.some((c) => c.id === m.character.id) ? cs.map((c) => (c.id === m.character.id ? m.character : c)) : [...cs, m.character]));
+        if (m.type === "deleted") setCharacters((cs) => cs.filter((c) => c.id !== m.id));
+        if (m.type === "log") setLog((l) => [...l.slice(-199), m]);
+        if (m.type === "hello") load(); // catch up after a reconnect
+      },
+      setOnline,
+    );
+    return () => conn.current?.close();
+  }, [account]);
+
+  const ctx = useMemo<Ctx | null>(
+    () =>
+      data && account
+        ? {
+            data, account, accounts, characters, log, online,
+            async act(id, action) {
+              try {
+                const r = await call<{ character: Character }>(`/characters/${id}/action`, "POST", action);
+                setCharacters((cs) => cs.map((c) => (c.id === id ? r.character : c)));
+                return null;
+              } catch (e) {
+                return (e as Error).message;
+              }
+            },
+            say: (text) => conn.current?.say(text),
+            go: (path) => { location.hash = path; },
+          }
+        : null,
+    [data, account, accounts, characters, log, online],
+  );
+
+  if (loadError) return <div className="center"><p className="error">{loadError}</p><button onClick={() => location.reload()}>Retry</button></div>;
+  if (!data || checking) return <div className="center muted">Loading…</div>;
+  if (!account) return <Login onDone={(a) => setAccount(a)} />;
+  if (!ctx) return null;
+
+  const logout = async () => {
+    await call("/logout", "POST").catch(() => {});
+    setToken(null);
+    setAccount(null);
+    location.hash = "/";
+  };
+
+  const parts = route.split("/").filter(Boolean);
+  let page: JSX.Element;
+  if (parts[0] === "new") page = <CharacterForm ctx={ctx} />;
+  else if (parts[0] === "c" && parts[1]) {
+    const c = characters.find((x) => x.id === parts[1]);
+    if (!c) page = <p className="muted">Character not found. <a href="#/">Back</a></p>;
+    else if (parts[2] === "edit") page = <CharacterForm ctx={ctx} existing={c} />;
+    else page = <CharacterView ctx={ctx} c={c} tab={parts[2] ?? "combat"} />;
+  } else page = <CharacterList ctx={ctx} />;
+
+  return (
+    <div className="app">
+      <header className="top">
+        <a href="#/" className="brand">Heroes of Azeroth</a>
+        <span className={`dot ${online ? "on" : "off"}`} title={online ? "Connected" : "Reconnecting…"} />
+        <span className="who">{account.name}{account.role === "dm" ? " (DM)" : ""}</span>
+        <button className="link" onClick={logout}>Sign out</button>
+      </header>
+      {!online && <div className="banner">Lost the connection to the laptop. Reconnecting…</div>}
+      <main>{page}</main>
+    </div>
+  );
+}

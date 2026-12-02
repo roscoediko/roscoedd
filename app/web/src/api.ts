@@ -1,0 +1,55 @@
+// Talks to the laptop server. The token lives in localStorage so a phone stays signed in.
+
+import type { Character } from "@azeroth/rules";
+
+export interface Account { id: string; name: string; role: "dm" | "player" }
+export interface LogLine { at: number; from: string; text: string }
+
+const TOKEN_KEY = "azeroth.token";
+export const storage = {
+  get(key: string) { try { return localStorage.getItem(key); } catch { return null; } },
+  set(key: string, v: string | null) {
+    try { if (v == null) localStorage.removeItem(key); else localStorage.setItem(key, v); } catch { /* private mode */ }
+  },
+};
+export const getToken = () => storage.get(TOKEN_KEY);
+export const setToken = (t: string | null) => storage.set(TOKEN_KEY, t);
+
+export async function call<T = any>(path: string, method = "GET", payload?: unknown): Promise<T> {
+  const res = await fetch(`/api${path}`, {
+    method,
+    headers: { "content-type": "application/json", ...(getToken() ? { authorization: `Bearer ${getToken()}` } : {}) },
+    body: payload === undefined ? undefined : JSON.stringify(payload),
+  });
+  const json = await res.json().catch(() => ({}));
+  if (!res.ok) throw Object.assign(new Error(json.error ?? `Error ${res.status}`), { status: res.status, body: json });
+  return json as T;
+}
+
+export type ServerMessage =
+  | { type: "hello"; account: Account }
+  | { type: "character"; character: Character }
+  | { type: "deleted"; id: string }
+  | ({ type: "log" } & LogLine);
+
+/** Live connection; reconnects on its own when the Wi-Fi drops. */
+export function connect(onMessage: (m: ServerMessage) => void, onStatus: (online: boolean) => void) {
+  let ws: WebSocket | null = null;
+  let closed = false;
+  let delay = 500;
+  const open = () => {
+    const proto = location.protocol === "https:" ? "wss" : "ws";
+    ws = new WebSocket(`${proto}://${location.host}/ws?token=${getToken()}`);
+    ws.onopen = () => { delay = 500; onStatus(true); };
+    ws.onmessage = (e) => { try { onMessage(JSON.parse(e.data)); } catch { /* ignore */ } };
+    ws.onclose = () => {
+      onStatus(false);
+      if (!closed) setTimeout(open, (delay = Math.min(delay * 2, 8000)));
+    };
+  };
+  open();
+  return {
+    say(text: string) { if (ws?.readyState === WebSocket.OPEN) ws.send(JSON.stringify({ type: "log", text })); },
+    close() { closed = true; ws?.close(); },
+  };
+}

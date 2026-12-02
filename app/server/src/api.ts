@@ -1,0 +1,249 @@
+// HTTP API and live sync. Every change to a character goes through here, is saved, and is pushed
+// over WebSocket to its owner and to the DM. Log lines go to everyone at the table.
+
+import { existsSync, readFileSync, statSync } from "node:fs";
+import type { IncomingMessage, ServerResponse } from "node:http";
+import { extname, join, normalize, resolve } from "node:path";
+import { WebSocketServer, type WebSocket } from "ws";
+import {
+  ABILITY_IDS, addComboPoints, changeStance, deathSave, derive, endCombat, endTurn, freshState, gainResource,
+  heal, longRest, setTempHp, shortRest, startCombat, takeDamage, toggleCondition, useAbility, useTracker,
+  type Character, type GameData, type Result,
+} from "@azeroth/rules";
+import { newId, publicAccount, type Account, type Store } from "./store";
+
+class HttpError extends Error {
+  constructor(public status: number, message: string) { super(message); }
+}
+
+const MIME: Record<string, string> = {
+  ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".json": "application/json",
+  ".svg": "image/svg+xml", ".png": "image/png", ".ico": "image/x-icon", ".webmanifest": "application/manifest+json",
+  ".woff2": "font/woff2",
+};
+
+async function body(req: IncomingMessage): Promise<any> {
+  let raw = "";
+  for await (const chunk of req) {
+    raw += chunk;
+    if (raw.length > 1_000_000) throw new HttpError(413, "Too much data.");
+  }
+  try { return raw ? JSON.parse(raw) : {}; } catch { throw new HttpError(400, "Bad JSON."); }
+}
+
+const num = (v: unknown, min: number, max: number, name: string) => {
+  const n = Number(v);
+  if (!Number.isInteger(n) || n < min || n > max) throw new HttpError(400, `${name} must be a whole number from ${min} to ${max}.`);
+  return n;
+};
+const strList = (v: unknown) => (Array.isArray(v) ? v.filter((x) => typeof x === "string").slice(0, 40) : []);
+
+/** Keep only the fields a player chooses; derived numbers and live state are the server's. */
+function sanitizeChoices(input: any, data: GameData): Omit<Character, "id" | "owner" | "state"> {
+  if (!data.classes[input.classId]) throw new HttpError(400, "That class isn't available yet.");
+  if (!data.races.some((r) => r.id === input.race)) throw new HttpError(400, "Unknown race.");
+  if (!data.backgrounds.some((b) => b.id === input.background)) throw new HttpError(400, "Unknown background.");
+  const scores = (o: any, min: number, max: number, partial: boolean) => {
+    const out: any = {};
+    for (const id of ABILITY_IDS) {
+      if (partial && (o?.[id] == null || o[id] === 0)) continue;
+      out[id] = num(o?.[id], min, max, id.toUpperCase());
+    }
+    return out;
+  };
+  const eq = input.equipment ?? {};
+  const str = (v: unknown) => (typeof v === "string" && v.length < 80 ? v : undefined);
+  return {
+    name: String(input.name ?? "").trim().slice(0, 60) || "Unnamed hero",
+    race: input.race,
+    classId: input.classId,
+    level: num(input.level, 1, 20, "Level"),
+    background: input.background,
+    baseScores: scores(input.baseScores, 3, 20, false),
+    racialIncreases: scores(input.racialIncreases ?? {}, -2, 2, true),
+    asi: (Array.isArray(input.asi) ? input.asi : []).slice(0, 10).map((a: any) => ({
+      level: num(a.level, 1, 20, "ASI level"), increases: scores(a.increases ?? {}, -2, 2, true),
+    })),
+    skills: strList(input.skills),
+    expertise: strList(input.expertise),
+    talents: Object.fromEntries(Object.entries(input.talents ?? {}).filter(([, v]) => Number.isInteger(v)).slice(0, 80)) as Record<string, number>,
+    equipment: {
+      armor: str(eq.armor), shield: !!eq.shield, mainHand: str(eq.mainHand), offHand: str(eq.offHand), ranged: str(eq.ranged),
+      quality: { chest: num(eq.quality?.chest ?? 0, 0, 5, "Armor bonus"), weapon: num(eq.quality?.weapon ?? 0, 0, 5, "Weapon bonus") },
+    },
+    notes: String(input.notes ?? "").slice(0, 20_000),
+  };
+}
+
+/** Apply one table action to a character. */
+function applyAction(c: Character, data: GameData, a: any): Result {
+  const n = (v: unknown) => Math.max(-999, Math.min(999, Math.trunc(Number(v) || 0)));
+  switch (a?.type) {
+    case "useAbility": return useAbility(c, data, String(a.abilityId), { extra: n(a.extra) });
+    case "useTracker": return useTracker(c, data, String(a.trackerId));
+    case "startCombat": return startCombat(c, data);
+    case "endTurn": return endTurn(c, data);
+    case "endCombat": return endCombat(c, data);
+    case "changeStance": return changeStance(c, data, String(a.stanceId));
+    case "gainResource": return gainResource(c, data, n(a.amount), String(a.reason ?? "").slice(0, 40));
+    case "combo": return addComboPoints(c, n(a.amount), String(a.target ?? "").slice(0, 40));
+    case "damage": return takeDamage(c, data, Math.abs(n(a.amount)));
+    case "heal": return heal(c, data, Math.abs(n(a.amount)));
+    case "tempHp": return setTempHp(c, Math.abs(n(a.amount)));
+    case "deathSave": return deathSave(c, Math.max(1, Math.min(20, n(a.d20))));
+    case "condition": return toggleCondition(c, String(a.condition).slice(0, 30));
+    case "shortRest": return shortRest(c, data, { hitDice: Math.abs(n(a.hitDice)), drank: !!a.drank });
+    case "longRest": return longRest(c, data);
+    default: throw new HttpError(400, "Unknown action.");
+  }
+}
+
+export function createApp(store: Store, data: GameData, webDir: string) {
+  const sockets = new Set<{ ws: WebSocket; account: Account }>();
+
+  const send = (ws: WebSocket, msg: unknown) => ws.readyState === ws.OPEN && ws.send(JSON.stringify(msg));
+  const canSee = (acc: Account, c: Character) => acc.role === "dm" || c.owner === acc.id;
+  function pushCharacter(c: Character) {
+    for (const s of sockets) if (canSee(s.account, c)) send(s.ws, { type: "character", character: c });
+  }
+  function pushDeleted(c: Character) {
+    for (const s of sockets) if (canSee(s.account, c)) send(s.ws, { type: "deleted", id: c.id });
+  }
+  function pushLog(text: string, from: string) {
+    for (const s of sockets) send(s.ws, { type: "log", at: Date.now(), from, text });
+  }
+
+  function auth(req: IncomingMessage): Account {
+    const token = req.headers.authorization?.replace(/^Bearer /, "");
+    const acc = store.byToken(token);
+    if (!acc) throw new HttpError(401, "Please sign in.");
+    return acc;
+  }
+  function owned(acc: Account, id: string): Character {
+    const c = store.getCharacter(id);
+    if (!c || !canSee(acc, c)) throw new HttpError(404, "Character not found.");
+    return c;
+  }
+
+  async function api(req: IncomingMessage, res: ServerResponse, path: string) {
+    const method = req.method ?? "GET";
+    const json = (status: number, value: unknown) => {
+      res.writeHead(status, { "content-type": "application/json" });
+      res.end(JSON.stringify(value));
+    };
+
+    if (path === "/api/register" && method === "POST") {
+      const b = await body(req);
+      try {
+        const { account, token } = store.register(String(b.name ?? ""), String(b.pin ?? ""));
+        return json(200, { token, account: publicAccount(account) });
+      } catch (e) { throw new HttpError(400, (e as Error).message); }
+    }
+    if (path === "/api/login" && method === "POST") {
+      const b = await body(req);
+      try {
+        const { account, token } = store.login(String(b.name ?? ""), String(b.pin ?? ""));
+        return json(200, { token, account: publicAccount(account) });
+      } catch (e) { throw new HttpError(401, (e as Error).message); }
+    }
+    if (path === "/api/data" && method === "GET") return json(200, data);
+
+    const acc = auth(req);
+    if (path === "/api/me") return json(200, { account: publicAccount(acc) });
+    if (path === "/api/logout" && method === "POST") {
+      store.logout(req.headers.authorization!.replace(/^Bearer /, ""));
+      return json(200, {});
+    }
+    if (path === "/api/characters" && method === "GET") {
+      const list = store.characterList().filter((c) => canSee(acc, c));
+      return json(200, { characters: list, accounts: acc.role === "dm" ? store.listAccounts() : [publicAccount(acc)] });
+    }
+    if (path === "/api/characters" && method === "POST") {
+      const b = await body(req);
+      const c = { ...sanitizeChoices(b, data), id: newId(), owner: acc.id } as Character;
+      c.state = freshState(c, data);
+      store.saveCharacter(c);
+      pushCharacter(c);
+      pushLog(`${acc.name} created ${c.name}, level ${c.level} ${data.classes[c.classId].name}.`, acc.name);
+      return json(200, { character: c });
+    }
+    const m = path.match(/^\/api\/characters\/([a-f0-9]+)(\/action)?$/);
+    if (m) {
+      const c = owned(acc, m[1]);
+      if (m[2] && method === "POST") {
+        const r = applyAction(c, data, await body(req));
+        if (r.error) return json(409, { error: r.error, character: c });
+        store.saveCharacter(r.character);
+        pushCharacter(r.character);
+        if (r.message) pushLog(r.message, acc.name);
+        return json(200, { character: r.character, message: r.message });
+      }
+      if (!m[2] && method === "PUT") {
+        const updated = { ...c, ...sanitizeChoices(await body(req), data) } as Character;
+        updated.state.hp = Math.min(updated.state.hp, derive(updated, data).hpMax);
+        store.saveCharacter(updated);
+        pushCharacter(updated);
+        return json(200, { character: updated });
+      }
+      if (!m[2] && method === "DELETE") {
+        store.deleteCharacter(c.id);
+        pushDeleted(c);
+        return json(200, {});
+      }
+      if (!m[2] && method === "GET") return json(200, { character: c });
+    }
+    throw new HttpError(404, "Not found.");
+  }
+
+  function serveStatic(res: ServerResponse, path: string) {
+    const root = resolve(webDir);
+    let file = resolve(join(root, normalize(decodeURIComponent(path))));
+    if (!file.startsWith(root)) file = join(root, "index.html");
+    if (!existsSync(file) || statSync(file).isDirectory()) file = join(root, "index.html"); // single-page app
+    if (!existsSync(file)) {
+      res.writeHead(503, { "content-type": "text/plain" });
+      return res.end("The web app isn't built yet. Run: npm run build");
+    }
+    const immutable = file.includes(`${join(root, "assets")}`);
+    res.writeHead(200, {
+      "content-type": MIME[extname(file)] ?? "application/octet-stream",
+      "cache-control": immutable ? "public, max-age=31536000, immutable" : "no-cache",
+    });
+    res.end(readFileSync(file));
+  }
+
+  async function handle(req: IncomingMessage, res: ServerResponse) {
+    const path = new URL(req.url ?? "/", "http://x").pathname;
+    try {
+      if (path.startsWith("/api/")) await api(req, res, path);
+      else serveStatic(res, path);
+    } catch (e) {
+      const status = e instanceof HttpError ? e.status : 500;
+      if (status === 500) console.error(e);
+      if (!res.headersSent) res.writeHead(status, { "content-type": "application/json" });
+      res.end(JSON.stringify({ error: status === 500 ? "Something went wrong on the server." : (e as Error).message }));
+    }
+  }
+
+  const wss = new WebSocketServer({ noServer: true });
+  function upgrade(req: IncomingMessage, socket: any, head: Buffer) {
+    const url = new URL(req.url ?? "/", "http://x");
+    const account = url.pathname === "/ws" ? store.byToken(url.searchParams.get("token") ?? undefined) : undefined;
+    if (!account) return socket.destroy();
+    wss.handleUpgrade(req, socket, head, (ws) => {
+      const entry = { ws, account };
+      sockets.add(entry);
+      ws.on("close", () => sockets.delete(entry));
+      ws.on("message", (raw) => {
+        // Table chat / dice results shared with everyone.
+        try {
+          const msg = JSON.parse(String(raw));
+          if (msg.type === "log" && typeof msg.text === "string") pushLog(msg.text.slice(0, 300), account.name);
+        } catch { /* ignore */ }
+      });
+      send(ws, { type: "hello", account: publicAccount(account) });
+    });
+  }
+
+  return { handle, upgrade };
+}

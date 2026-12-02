@@ -56,6 +56,12 @@ describe("derived stats", () => {
     const lh = derive(make("priest", 11, {}), data).abilities.find((k) => k.ability.id === "lesser-heal")!;
     expect(lh.dice).toBe("3d8");
   });
+
+  it("off-hand attacks don't add a positive modifier to damage", () => {
+    const s = derive(make("rogue", 1, { agi: 16 }, { equipment: { mainHand: "shortsword", offHand: "dagger" } }), data);
+    expect(s.attacks.map((a) => a.damage)).toEqual(["1d6 + 3 piercing", "1d4 piercing"]);
+    expect(s.attacks[1].bonus).toBe(5);
+  });
 });
 
 describe("combat", () => {

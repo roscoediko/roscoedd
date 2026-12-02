@@ -1,0 +1,9 @@
+{
+  "name": "Heroes of Azeroth",
+  "short_name": "Azeroth",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#16120d",
+  "theme_color": "#16120d",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

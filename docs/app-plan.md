@@ -27,7 +27,7 @@ DM laptop ── runs the server (npm start) ── serves the web app and store
 
 | Part | What it is |
 |---|---|
-| `app/data/` | JSON generated from the chapters by `app/tools/parse-chapters.ts`: races, backgrounds, classes (features by level, resource rules), spells and techniques (costs per rank, level learned, action type, cooldown, per-rest limits, full text), talents (trees, tiers, ranks), items |
+| `app/data/` | JSON generated from the chapters by `tools/export_app_data.py`: races, backgrounds, classes (features by level, resource rules), spells and techniques (costs per rank, level learned, action type, cooldown, per-rest limits, full text), talents (trees, tiers, ranks), items |
 | `app/rules/` | TypeScript rules engine, shared by server and web: derived stats (HP, AC, attack bonus, save DCs, Mana/Rage/Energy maximum, ranks), and actions (use ability, End Turn, short rest, long rest, take damage, heal, equip, use item). Unit-tested against the class chapters. |
 | `app/server/` | Node server: accounts, characters, campaign, live sync, serves the web app |
 | `app/web/` | React web app: login, creation wizard, character sheet, combat page, talents, inventory, professions, compendium, DM view |

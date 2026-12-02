@@ -4,7 +4,7 @@ import type { Background, ClassData, GameData, ItemsData, Race, RulesData } from
 
 export interface RawData {
   rules: RulesData;
-  races: { races: Race[] };
+  races: { races: Race[]; classicRestrictions?: Record<string, string[]> };
   backgrounds: { backgrounds: Background[] };
   items: ItemsData;
   classIndex: { classes: { id: string; enabled: boolean }[] } | { id: string; enabled: boolean }[];
@@ -17,6 +17,7 @@ export function loadGameData(raw: RawData): GameData {
   return {
     rules: raw.rules,
     races: raw.races.races,
+    classicRestrictions: raw.races.classicRestrictions ?? {},
     backgrounds: raw.backgrounds.backgrounds,
     items: raw.items,
     classes: Object.fromEntries(raw.classes.filter((c) => enabled.has(c.id)).map((c) => [c.id, c])),

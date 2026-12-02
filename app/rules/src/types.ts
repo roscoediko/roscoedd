@@ -138,6 +138,8 @@ export interface ItemsData {
 export interface GameData {
   rules: RulesData;
   races: Race[];
+  /** Classic race/class combinations: race id -> allowed class ids. */
+  classicRestrictions: Record<string, string[]>;
   backgrounds: Background[];
   classes: Record<string, ClassData>;
   items: ItemsData;

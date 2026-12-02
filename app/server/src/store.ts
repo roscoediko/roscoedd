@@ -1,0 +1,114 @@
+// Campaign storage: plain JSON files in a folder (default app/campaign). Backup = copy the folder.
+
+import { randomBytes, scryptSync, timingSafeEqual } from "node:crypto";
+import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import type { Character } from "@azeroth/rules";
+
+export interface Account {
+  id: string;
+  name: string;
+  role: "dm" | "player";
+  salt: string;
+  pinHash: string;
+  tokens: string[];
+}
+
+export type PublicAccount = Pick<Account, "id" | "name" | "role">;
+export const publicAccount = (a: Account): PublicAccount => ({ id: a.id, name: a.name, role: a.role });
+
+function writeJson(path: string, value: unknown) {
+  const tmp = `${path}.tmp`;
+  writeFileSync(tmp, JSON.stringify(value, null, 2));
+  renameSync(tmp, path); // atomic: a crash never leaves half a file
+}
+
+const hashPin = (pin: string, salt: string) => scryptSync(pin, salt, 32).toString("hex");
+export const newId = () => randomBytes(8).toString("hex");
+
+export class Store {
+  private accounts: Account[] = [];
+  private characters = new Map<string, Character>();
+  private charDir: string;
+  private accountsFile: string;
+
+  constructor(private dir: string) {
+    this.charDir = join(dir, "characters");
+    this.accountsFile = join(dir, "accounts.json");
+    mkdirSync(this.charDir, { recursive: true });
+    if (existsSync(this.accountsFile)) this.accounts = JSON.parse(readFileSync(this.accountsFile, "utf8"));
+    for (const f of readdirSync(this.charDir).filter((f) => f.endsWith(".json"))) {
+      const c = JSON.parse(readFileSync(join(this.charDir, f), "utf8")) as Character;
+      this.characters.set(c.id, c);
+    }
+  }
+
+  private saveAccounts() {
+    writeJson(this.accountsFile, this.accounts);
+  }
+
+  /** The first account created on a campaign becomes the DM. */
+  register(name: string, pin: string): { account: Account; token: string } {
+    name = name.trim();
+    if (!name || name.length > 40) throw new Error("Pick a name up to 40 characters.");
+    if (!/^\d{4,8}$/.test(pin)) throw new Error("The PIN must be 4 to 8 digits.");
+    if (this.accounts.some((a) => a.name.toLowerCase() === name.toLowerCase())) throw new Error("That name is taken.");
+    const salt = randomBytes(16).toString("hex");
+    const account: Account = {
+      id: newId(), name, role: this.accounts.length === 0 ? "dm" : "player",
+      salt, pinHash: hashPin(pin, salt), tokens: [],
+    };
+    const token = randomBytes(24).toString("hex");
+    account.tokens.push(token);
+    this.accounts.push(account);
+    this.saveAccounts();
+    return { account, token };
+  }
+
+  login(name: string, pin: string): { account: Account; token: string } {
+    const a = this.accounts.find((x) => x.name.toLowerCase() === name.trim().toLowerCase());
+    if (!a || !timingSafeEqual(Buffer.from(hashPin(pin, a.salt), "hex"), Buffer.from(a.pinHash, "hex")))
+      throw new Error("Wrong name or PIN.");
+    const token = randomBytes(24).toString("hex");
+    a.tokens = [...a.tokens.slice(-9), token]; // keep the last 10 devices signed in
+    this.saveAccounts();
+    return { account: a, token };
+  }
+
+  logout(token: string) {
+    for (const a of this.accounts) a.tokens = a.tokens.filter((t) => t !== token);
+    this.saveAccounts();
+  }
+
+  byToken(token: string | undefined): Account | undefined {
+    return token ? this.accounts.find((a) => a.tokens.includes(token)) : undefined;
+  }
+
+  accountName(id: string) {
+    return this.accounts.find((a) => a.id === id)?.name ?? "?";
+  }
+
+  listAccounts(): PublicAccount[] {
+    return this.accounts.map(publicAccount);
+  }
+
+  characterList(): Character[] {
+    return [...this.characters.values()];
+  }
+
+  getCharacter(id: string) {
+    return this.characters.get(id);
+  }
+
+  saveCharacter(c: Character) {
+    if (!/^[a-f0-9]+$/.test(c.id)) throw new Error("Bad character id");
+    this.characters.set(c.id, c);
+    writeJson(join(this.charDir, `${c.id}.json`), c);
+  }
+
+  deleteCharacter(id: string) {
+    if (!/^[a-f0-9]+$/.test(id)) return;
+    this.characters.delete(id);
+    rmSync(join(this.charDir, `${id}.json`), { force: true });
+  }
+}
