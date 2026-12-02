@@ -957,7 +957,7 @@ class Priest(Az):
         if level >= 20:
             self.max_mana += self.scores["spi"]                     # High Priest
             self.mana = self.max_mana
-        self.ac = (13 if level < 9 else (14 if level < 15 else 15)) + self.m("agi") + armor_quality(level)   # Inner Fire
+        self.ac = (13 if level < 9 else (15 if level < 15 else 16)) + self.m("agi") + armor_quality(level)   # Inner Fire
         self.spell_atk = self.m("spi") + self.pb + self.tal("divine_fury")
         self.dc = 8 + self.m("spi") + self.pb
         self.hs = 2 * self.tal("holy_spec") // 2 if self.tal("holy_spec") else 0
@@ -1035,7 +1035,7 @@ class Priest(Az):
                     self.spend(2 + r)
                     bonus = self.tal("imp_renew")
                     p.hots.append({"name": "renew", "rounds": 4, "src": self, "amt": lambda: d.d(6, r + 1) + bonus})
-                elif self.level >= 2 and self.mana >= self.max_mana * 0.6:
+                elif self.level >= 2 and self.mana >= self.max_mana * (0.25 if len(pats) == 1 else 0.6):
                     t = next((f for f in battle.enemies_of(self) if not any(x["name"] == "swp" for x in f.dots)), None)
                     if t:
                         self.spend(1 + r)
@@ -1088,11 +1088,12 @@ class Priest(Az):
         if tgt is None:
             return
         emp = self.m("spi")
-        if self.level >= 7 and self.mana >= 3 + 2 * r + 6 and self.mana >= self.max_mana * 0.6:
+        keep = 0.25 if len(self.patients(battle)) == 1 else 0.6      # alone: spend Mana on damage, not reserves
+        if self.level >= 7 and self.mana >= 3 + 2 * r + 6 and self.mana >= self.max_mana * keep:
             self.spend(3 + 2 * r)                                          # Holy Fire
             hit, crit, _ = battle.attack_roll(self, tgt, self.spell_atk, 0, False)
             if hit:
-                n8, n6 = (4, 2) if r < 3 else (5, 3)
+                n8, n6 = (4, 2) if r < 3 else (7, 3)
                 battle.deal(self, tgt, d.d(8, n8 * (2 if crit else 1)) + emp + self.tal("holy_spec"))
                 tgt.dots.append({"name": "holyfire", "rounds": 2, "src": self, "dmg": lambda: d.d(6, n6)})
             return
@@ -1103,11 +1104,11 @@ class Priest(Az):
             if hit:
                 battle.deal(self, tgt, d.d(8, 2 * r * (2 if crit else 1)) + emp)
             return
-        if self.mana >= max(1 + 2 * r + 6, self.max_mana * 0.6):
+        if self.mana >= max(1 + 2 * r + 6, self.max_mana * keep):
             self.spend(1 + 2 * r)
             hit, crit, _ = battle.attack_roll(self, tgt, self.spell_atk, 0, False)
             if hit:
-                battle.deal(self, tgt, d.d(6, 2 * r * (2 if crit else 1)) + emp + self.tal("holy_spec"))
+                battle.deal(self, tgt, d.d(8, 2 * r * (2 if crit else 1)) + emp + self.tal("holy_spec"))   # Smite (d8s)
             return
         hit, crit, _ = battle.attack_roll(self, tgt, self.spell_atk - self.tal("divine_fury"), 0, False)
         if hit:
