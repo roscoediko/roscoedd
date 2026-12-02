@@ -90,7 +90,7 @@ def day_buffs(pcs):
     devotion = any(isinstance(p, C.Paladin) for p in pcs)
     for p in pcs:
         # Devotion Aura reaches the front line only (melee characters within 10 ft of the paladin).
-        ac = mark + (1 if devotion and (p.melee or isinstance(p, C.Paladin)) else 0)
+        ac = mark + (1 if devotion and (p.role == "tank" or isinstance(p, C.Paladin)) else 0)
         p.max_hp += hp
         p.hp += hp
         p.ac += ac
