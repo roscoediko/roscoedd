@@ -1,0 +1,132 @@
+# Level 3: Druid (feral tank), Shaman (restoration), Warlock (affliction), Paladin (retribution), Rogue (combat) vs 5 x Defias (elite:5); seed 4
+party: Druid HP 33 AC 19; Shaman HP 27 AC 17; Warlock HP 23 AC 14; Paladin HP 28 AC 17; Rogue HP 27 AC 15; Warlock's Imp HP 11 AC 14
+foes: HP 68 AC 14 atk +6 1 x 11
+1 | Rogue | Sinister Strike | Defias A | miss | (d20 2)
+1 | Rogue | off-hand dagger | Defias A | 3 dmg | 65/68
+1 | Defias E | attack | Shaman | miss | (d20 6)
+1 | Paladin | greatsword | Defias A | miss | (d20 4)
+1 | Paladin | Graze (on a miss) | Defias A | 3 dmg | 62/68
+1 | Defias D | attack | Shaman | miss | (d20 1)
+1 | Shaman | Lightning Bolt | Defias A | 9 dmg | 53/68
+1 | Druid | claw (Maul) | Defias A | 15 dmg | 38/68
+1 | Druid | effect | Defias A | sapped | 
+1 | Druid | Taunt | Defias A | taunted | 
+1 | Warlock's Imp | attack | Defias A | miss | (d20 3)
+1 | Warlock | Curse of Agony | Defias A | 3 dmg | 35/68
+1 | Defias A | attack | Druid | 10 dmg | 23/33
+1 | Shaman | Lightning Shield | Defias B | 3 dmg | 65/68
+1 | Defias B | attack | Shaman | 12 dmg | 15/27
+1 | Defias C | attack | Druid | miss | (d20 10)
+2 | Rogue | Sinister Strike | Defias A | 13 dmg | 22/68
+2 | Rogue | off-hand dagger | Defias A | 4 dmg | 18/68
+2 | Defias E | attack | Warlock | 9 dmg | 14/23
+2 | Paladin | Judgement | Defias A | 6 dmg | 12/68
+2 | Paladin | greatsword | Defias A | miss | (d20 2)
+2 | Paladin | Graze (on a miss) | Defias A | 3 dmg | 9/68
+2 | Defias D | attack | Druid | 11 dmg | 12/33
+2 | Shaman | Healing Wave | Druid | +21 HP | 33/33
+2 | Druid | claw (Maul) | Defias A | miss | (d20 7)
+2 | Druid | Taunt | Defias B | taunted | 
+2 | Warlock | effect | Defias C | feared_wl | 
+2 | Warlock's Imp | attack | Defias A | 6 dmg | 3/68
+2 | Warlock | Curse of Agony | Defias A | 3 dmg | 0/68 DEAD
+2 | Defias B | attack | Druid | miss | (d20 9)
+3 | Rogue | Sinister Strike | Defias B | miss | (d20 6)
+3 | Rogue | off-hand dagger | Defias B | 4 dmg | 61/68
+3 | Defias E | attack | Rogue | 9 dmg | 18/27
+3 | Paladin | greatsword | Defias B | 14 dmg | 47/68
+3 | Shaman | Lightning Shield | Defias D | 5 dmg | 63/68
+3 | Defias D | attack | Shaman | 9 dmg | 6/27
+3 | Shaman | potion / Healthstone | Shaman | +5 HP | 11/27
+3 | Shaman | Healing Wave | Shaman | +16 HP | 27/27
+3 | Druid | claw (Maul) | Defias B | miss | (d20 1)
+3 | Warlock | Shadow Bolt | Defias B | miss | (d20 2)
+3 | Warlock's Imp | attack | Defias B | 4 dmg | 43/68
+3 | Warlock | Curse of Agony | Defias B | 3 dmg | 40/68
+3 | Defias B | attack | Rogue | 13 dmg | 5/27
+4 | Rogue | Sinister Strike | Defias B | miss | (d20 5)
+4 | Rogue | off-hand dagger | Defias B | 1 dmg | 39/68
+4 | Rogue | effect | Rogue | evasion | 
+4 | Defias E | attack | Shaman | miss | (d20 7)
+4 | Paladin | Judgement | Defias B | 7 dmg | 32/68
+4 | Defias D | attack | Druid | 10 dmg | 23/33
+4 | Shaman | Healing Wave | Rogue | +15 HP | 20/27
+4 | Druid | claw (Maul) | Defias B | miss | (d20 2)
+4 | Warlock | Shadow Bolt | Defias B | miss | (d20 6)
+4 | Warlock's Imp | attack | Defias B | 8 dmg | 24/68
+4 | Warlock | Curse of Agony | Defias B | 3 dmg | 21/68
+4 | Defias B | attack | Paladin | 13 dmg | 15/28
+4 | Defias C | attack | Druid | miss | (d20 2)
+5 | Rogue | Sinister Strike | Defias B | miss | (d20 2)
+5 | Rogue | off-hand dagger | Defias B | miss | (d20 2)
+5 | Defias E | attack | Rogue | miss | (d20 5)
+5 | Paladin | Holy Light | Rogue | +3 HP | 23/27
+5 | Paladin | greatsword | Defias B | 14 dmg | 7/68
+5 | Defias D | attack | Warlock's Imp | miss | (d20 4)
+5 | Shaman | Healing Wave | Paladin | +13 HP | 28/28
+5 | Druid | claw (Maul) | Defias B | miss | (d20 7)
+5 | Warlock | effect | Defias C | feared_wl | 
+5 | Warlock's Imp | attack | Defias B | 7 dmg | 0/68 DEAD
+6 | Rogue | Sinister Strike | Defias D | 7 dmg | 56/68
+6 | Rogue | off-hand dagger | Defias D | 2 dmg | 54/68
+6 | Defias E | attack | Paladin | 10 dmg | 18/28
+6 | Paladin | greatsword | Defias D | miss | (d20 7)
+6 | Paladin | Graze (on a miss) | Defias D | 3 dmg | 51/68
+6 | Defias D | attack | Paladin | miss | (d20 2)
+6 | Shaman | mace | Defias D | miss | (d20 2)
+6 | Druid | claw (Maul) | Defias D | 17 dmg | 34/68
+6 | Druid | effect | Defias D | sapped | 
+6 | Warlock | wand | Defias D | miss | (d20 8)
+6 | Warlock's Imp | attack | Defias D | 7 dmg | 27/68
+7 | Rogue | Sinister Strike | Defias D | 8 dmg | 19/68
+7 | Rogue | off-hand dagger | Defias D | 4 dmg | 15/68
+7 | Defias E | attack | Warlock's Imp | miss | (d20 2)
+7 | Paladin | Judgement | Defias D | 8 dmg | 7/68
+7 | Paladin | greatsword | Defias D | miss | (d20 3)
+7 | Paladin | Graze (on a miss) | Defias D | 3 dmg | 4/68
+7 | Warlock | Curse of Agony | Defias D | 4 dmg | 0/68 DEAD
+7 | Shaman | mace | Defias E | miss | (d20 7)
+7 | Druid | claw (Maul) | Defias E | miss | (d20 6)
+7 | Warlock | Shadow Bolt | Defias E | 13 dmg | 55/68
+7 | Warlock's Imp | attack | Defias E | 8 dmg | 47/68
+7 | Defias C | attack | Rogue | 11 dmg | 12/27
+8 | Rogue | Sinister Strike | Defias E | 11 dmg | 36/68
+8 | Rogue | off-hand dagger | Defias E | 3 dmg | 33/68
+8 | Defias E | attack | Warlock's Imp | miss | (d20 7)
+8 | Paladin | greatsword | Defias E | miss | (d20 2)
+8 | Paladin | Graze (on a miss) | Defias E | 3 dmg | 30/68
+8 | Shaman | Healing Wave | Warlock | +13 HP | 23/23
+8 | Druid | claw (Maul) | Defias C | miss | (d20 6)
+8 | Druid | Taunt | Defias C | taunted | 
+8 | Warlock | wand | Defias E | 5 dmg | 25/68
+8 | Warlock's Imp | attack | Defias E | 9 dmg | 16/68
+8 | Defias C | attack | Druid | 15 dmg | 8/33
+9 | Rogue | Sinister Strike | Defias E | miss | (d20 7)
+9 | Rogue | off-hand dagger | Defias E | miss | (d20 7)
+9 | Warlock | Curse of Agony | Defias E | 1 dmg | 15/68
+9 | Defias E | attack | Paladin | miss | (d20 9)
+9 | Paladin | Judgement | Defias E | 5 dmg | 10/68
+9 | Shaman | Healing Wave | Druid | +17 HP | 25/33
+9 | Druid | claw (Maul) | Defias C | miss | (d20 6)
+9 | Druid | Taunt | Defias E | taunted | 
+9 | Warlock | Shadow Bolt | Defias E | CRIT | 
+9 | Warlock | Shadow Bolt | Defias E | 10 dmg | 0/68 DEAD
+9 | Warlock's Imp | attack | Defias C | 3 dmg | 65/68
+9 | Defias C | attack | Druid | CRIT | 
+9 | Defias C | attack | Druid | 21 dmg | 4/33
+10 | Rogue | Sinister Strike | Defias C | 11 dmg | 54/68
+10 | Rogue | off-hand dagger | Defias C | 1 dmg | 53/68
+10 | Paladin | Holy Light | Druid | +3 HP | 7/33
+10 | Paladin | greatsword | Defias C | 9 dmg | 44/68
+10 | Shaman | Healing Wave | Druid | +24 HP | 31/33
+10 | Druid | claw (Maul) | Defias C | 19 dmg | 25/68
+10 | Druid | effect | Defias C | sapped | 
+10 | Warlock | Shadow Bolt | Defias C | miss | (d20 4)
+10 | Warlock's Imp | attack | Defias C | miss | (d20 3)
+10 | Defias C | attack | Druid | miss | (d20 12)
+11 | Rogue | Sinister Strike | Defias C | 12 dmg | 13/68
+11 | Rogue | off-hand dagger | Defias C | miss | (d20 7)
+11 | Rogue | Eviscerate | Defias C | 11 dmg | 2/68
+11 | Paladin | greatsword | Defias C | 2 dmg | 0/68 DEAD
+RESULT win rounds 11 | end HP: Druid 31/33; Shaman 27/27; Warlock 15/23; Paladin 18/28; Rogue 12/27
+damage: Druid 51; Shaman 17; Warlock 45; Paladin 80; Rogue 95; Warlock's Imp 52 | healing: Shaman 124; Paladin 6

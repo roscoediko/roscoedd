@@ -1,0 +1,231 @@
+# Level 5: Warrior (prot), Priest (holy), Mage (fire), Hunter (beast mastery), Druid (feral) vs 6 x Gnoll (elite:6); seed 8
+party: Warrior HP 55 AC 20; Priest HP 38 AC 15; Mage HP 38 AC 16; Hunter HP 44 AC 17; Druid HP 49 AC 18; Hunter's Cat HP 45 AC 16
+foes: HP 156 AC 13 atk +7 2 x 11
+1 | Gnoll D | attack | Druid | 9 dmg | 30/39
+1 | Gnoll D | attack | Druid | 12 dmg | 18/39
+1 | Mage | Fire Blast | Gnoll A | miss | (d20 3)
+1 | Priest | Lesser Heal | Druid | +21 HP | 39/39
+1 | Gnoll F | attack | Druid | 16 dmg | 23/39
+1 | Gnoll F | attack | Mage | 14 dmg | 24/38
+1 | Warrior | weapon attack | Gnoll B | miss | (d20 2)
+1 | Warrior | weapon attack | Gnoll B | 9 dmg | 147/156
+1 | Warrior | Taunt | Gnoll A | taunted | 
+1 | Warrior | effect | Gnoll B | sapped | 
+1 | Hunter | Arcane Shot | Gnoll B | miss | (d20 3)
+1 | Hunter | bow shot | Gnoll B | 16 dmg | 131/156
+1 | Druid | Claw | Gnoll B | 10 dmg | 121/156
+1 | Druid | claw | Gnoll B | 8 dmg | 113/156
+1 | Druid | extra claw | Gnoll B | 8 dmg | 105/156
+1 | Druid | effect | Druid | tf | 
+1 | Gnoll C | attack | Druid | 11 dmg | 22/49
+1 | Gnoll C | attack | Hunter's Cat | miss | (d20 5)
+1 | Gnoll E | attack | Warrior | CRIT | 
+1 | Gnoll E | attack | Warrior | 22 dmg | 51/55
+1 | Gnoll E | attack | Warrior | miss | (d20 11)
+1 | Warrior | Revenge | Gnoll E | 18 dmg | 138/156
+1 | Gnoll E | effect | Gnoll E | sapped | 
+1 | Gnoll B | attack | Druid | miss | (d20 5)
+1 | Gnoll B | attack | Mage | 10 dmg | 14/38
+1 | Gnoll A | attack | Warrior | 11 dmg | 40/55
+1 | Gnoll A | attack | Warrior | 12 dmg | 28/55
+1 | Hunter's Cat | bite | Gnoll B | miss | (d20 1)
+2 | Gnoll D | attack | Priest | 13 dmg | 25/38
+2 | Gnoll D | attack | Priest | 11 dmg | 14/38
+2 | Mage | effect | Mage | far | 
+2 | Priest | Lesser Heal | Priest | +19 HP | 33/38
+2 | Priest | effect | Priest | evasion | 
+2 | Gnoll F | attack | Warrior | miss | (d20 1)
+2 | Gnoll F | attack | Warrior | miss | (d20 6)
+2 | Warrior | weapon attack | Gnoll C | miss | (d20 4)
+2 | Warrior | weapon attack | Gnoll C | miss | (d20 1)
+2 | Warrior | Taunt | Gnoll B | taunted | 
+2 | Hunter | bow shot | Gnoll B | 15 dmg | 90/156
+2 | Hunter | bow shot | Gnoll B | 10 dmg | 80/156
+2 | Druid | Claw | Gnoll B | 21 dmg | 59/156
+2 | Druid | claw | Gnoll B | miss | (d20 3)
+2 | Druid | extra claw | Gnoll B | 5 dmg | 54/156
+2 | Gnoll C | attack | Druid | miss | (d20 2)
+2 | Gnoll C | attack | Warrior | miss | (d20 4)
+2 | Warrior | Revenge | Gnoll C | 13 dmg | 143/156
+2 | Gnoll C | effect | Gnoll C | sapped | 
+2 | Gnoll E | attack | Hunter's Cat | 14 dmg | 31/45
+2 | Gnoll E | attack | Druid | CRIT | 
+2 | Gnoll E | attack | Druid | 20 dmg | 2/49
+2 | Hunter | Serpent Sting | Gnoll B | 5 dmg | 49/156
+2 | Gnoll B | attack | Warrior | miss | (d20 13)
+2 | Gnoll B | attack | Warrior | 12 dmg | 16/55
+2 | Gnoll A | attack | Warrior | miss | (d20 10)
+2 | Gnoll A | attack | Priest | miss | (d20 1)
+2 | Hunter's Cat | bite | Gnoll B | 5 dmg | 44/156
+3 | Gnoll D | attack | Warrior | CRIT | 
+3 | Gnoll D | attack | Warrior | 16 dmg | 0/55 DOWN
+3 | Gnoll D | attack | Hunter's Cat | 13 dmg | 18/45
+3 | Mage | Fire Blast | Gnoll B | miss | (d20 6)
+3 | Mage | effect | Gnoll A | polymorph | 
+3 | Priest | Lesser Heal | Warrior | +28 HP | 28/55
+3 | Gnoll F | attack | Warrior | miss | (d20 7)
+3 | Gnoll F | attack | Druid | 2 dmg | 0/49 DOWN
+3 | Warrior | weapon attack | Gnoll C | miss | (d20 4)
+3 | Warrior | weapon attack | Gnoll C | miss | (d20 4)
+3 | Hunter | Arcane Shot | Gnoll B | 29 dmg | 15/156
+3 | Hunter | bow shot | Gnoll B | 9 dmg | 6/156
+3 | Gnoll C | attack | Warrior | miss | (d20 12)
+3 | Warrior | Revenge | Gnoll C | 8 dmg | 135/156
+3 | Gnoll C | attack | Warrior | miss | (d20 4)
+3 | Gnoll E | attack | Warrior | miss | (d20 1)
+3 | Gnoll E | attack | Hunter's Cat | CRIT | 
+3 | Gnoll E | attack | Hunter's Cat | 15 dmg | 3/45
+3 | Hunter | Serpent Sting | Gnoll B | 6 dmg | 0/156 DEAD
+3 | Hunter's Cat | bite | Gnoll C | 8 dmg | 127/156
+4 | Gnoll D | attack | Priest | 13 dmg | 20/38
+4 | Gnoll D | attack | Priest | 8 dmg | 12/38
+4 | Mage | Fireball | Gnoll C | 46 dmg | 81/156
+4 | Priest | Desperate Prayer | Priest | +26 HP | 38/38
+4 | Priest | Lesser Heal | Druid | +18 HP | 18/49
+4 | Gnoll F | attack | Hunter | 17 dmg | 27/44
+4 | Gnoll F | attack | Priest | 10 dmg | 28/38
+4 | Warrior | weapon attack | Gnoll C | CRIT | 
+4 | Warrior | weapon attack | Gnoll C | 18 dmg | 63/156
+4 | Warrior | weapon attack | Gnoll C | CRIT | 
+4 | Warrior | weapon attack | Gnoll C | 18 dmg | 45/156
+4 | Warrior | effect | Gnoll C | sapped | 
+4 | Hunter | Mend Pet | Hunter's Cat | +7 HP | 10/45
+4 | Priest | Renew | Druid | +15 HP | 33/49
+4 | Druid | Claw | Gnoll C | 12 dmg | 33/156
+4 | Druid | claw | Gnoll C | 10 dmg | 23/156
+4 | Druid | extra claw | Gnoll C | 5 dmg | 18/156
+4 | Druid | effect | Druid | tf | 
+4 | Mage | Fireball (burn) | Gnoll C | 12 dmg | 6/156
+4 | Gnoll C | attack | Priest | 11 dmg | 17/38
+4 | Gnoll C | attack | Hunter's Cat | CRIT | 
+4 | Gnoll C | attack | Hunter's Cat | 10 dmg | 0/45 DEAD
+4 | Gnoll E | attack | Priest | miss | (d20 7)
+4 | Gnoll E | attack | Warrior | miss | (d20 4)
+4 | Warrior | Revenge | Gnoll E | miss | (d20 4)
+5 | Gnoll D | attack | Priest | miss | (d20 6)
+5 | Gnoll D | attack | Druid | 16 dmg | 17/49
+5 | Mage | Fire Blast | Gnoll C | miss | (d20 5)
+5 | Mage | Fireball | Gnoll C | miss | (d20 1)
+5 | Priest | Lesser Heal | Druid | +19 HP | 36/49
+5 | Gnoll F | attack | Priest | 9 dmg | 17/38
+5 | Gnoll F | attack | Druid | miss | (d20 3)
+5 | Warrior | weapon attack | Gnoll D | CRIT | 
+5 | Warrior | weapon attack | Gnoll D | 13 dmg | 143/156
+5 | Warrior | weapon attack | Gnoll D | 6 dmg | 137/156
+5 | Warrior | Taunt | Gnoll C | taunted | 
+5 | Warrior | effect | Gnoll D | sapped | 
+5 | Hunter | Arcane Shot | Gnoll C | miss | (d20 3)
+5 | Hunter | bow shot | Gnoll C | 6 dmg | 0/156 DEAD
+5 | Priest | Renew | Druid | +13 HP | 49/49
+5 | Druid | Claw | Gnoll D | 15 dmg | 122/156
+5 | Druid | claw | Gnoll D | 8 dmg | 114/156
+5 | Druid | extra claw | Gnoll D | CRIT | 
+5 | Druid | extra claw | Gnoll D | 15 dmg | 99/156
+5 | Gnoll E | attack | Warrior | miss | (d20 13)
+5 | Warrior | Revenge | Gnoll E | miss | (d20 5)
+5 | Gnoll E | attack | Priest | miss | (d20 3)
+6 | Gnoll D | attack | Warrior | miss | (d20 3)
+6 | Gnoll D | attack | Priest | miss | (d20 6)
+6 | Mage | wand | Gnoll D | 6 dmg | 93/156
+6 | Priest | wand | Gnoll D | 1 dmg | 92/156
+6 | Gnoll F | attack | Druid | miss | (d20 2)
+6 | Gnoll F | attack | Mage | miss | (d20 6)
+6 | Warrior | weapon attack | Gnoll E | 11 dmg | 127/156
+6 | Warrior | weapon attack | Gnoll E | 9 dmg | 118/156
+6 | Warrior | Taunt | Gnoll D | taunted | 
+6 | Warrior | effect | Gnoll E | sapped | 
+6 | Hunter | bow shot | Gnoll D | 16 dmg | 76/156
+6 | Hunter | bow shot | Gnoll D | miss | (d20 3)
+6 | Priest | Renew | Druid | +0 HP | 49/49
+6 | Druid | Claw | Gnoll D | 13 dmg | 63/156
+6 | Druid | claw | Gnoll D | 8 dmg | 55/156
+6 | Druid | extra claw | Gnoll D | 3 dmg | 52/156
+6 | Druid | effect | Druid | tf | 
+6 | Gnoll E | attack | Druid | miss | (d20 2)
+6 | Gnoll E | attack | Mage | CRIT | 
+6 | Gnoll E | attack | Mage | 14 dmg | 0/38 DOWN
+7 | Gnoll D | attack | Warrior | 16 dmg | 12/55
+7 | Gnoll D | attack | Warrior | 10 dmg | 2/55
+7 | Priest | Lesser Heal | Mage | +24 HP | 24/38
+7 | Gnoll F | attack | Warrior | 2 dmg | 0/55 DOWN
+7 | Gnoll F | attack | Druid | miss | (d20 9)
+7 | Hunter | bow shot | Gnoll D | 14 dmg | 38/156
+7 | Hunter | bow shot | Gnoll D | 14 dmg | 24/156
+7 | Hunter | bow shot | Gnoll D | 15 dmg | 9/156
+7 | Priest | Renew | Druid | +0 HP | 49/49
+7 | Druid | Claw | Gnoll D | miss | (d20 2)
+7 | Druid | claw | Gnoll D | 9 dmg | 0/156 DEAD
+7 | Druid | extra claw | Gnoll E | 3 dmg | 115/156
+7 | Gnoll E | attack | Druid | miss | (d20 1)
+7 | Gnoll E | attack | Priest | miss | (d20 6)
+8 | Mage | Fireball | Gnoll E | miss | (d20 5)
+8 | Priest | Lesser Heal | Warrior | +22 HP | 22/55
+8 | Gnoll F | attack | Druid | miss | (d20 2)
+8 | Gnoll F | attack | Druid | 14 dmg | 35/49
+8 | Warrior | weapon attack | Gnoll E | miss | (d20 4)
+8 | Warrior | weapon attack | Gnoll E | 12 dmg | 103/156
+8 | Warrior | effect | Gnoll E | sapped | 
+8 | Hunter | bow shot | Gnoll E | 18 dmg | 85/156
+8 | Hunter | bow shot | Gnoll E | 14 dmg | 71/156
+8 | Hunter | bow shot | Gnoll E | miss | (d20 2)
+8 | Druid | Claw | Gnoll E | 12 dmg | 59/156
+8 | Druid | claw | Gnoll E | miss | (d20 2)
+8 | Druid | extra claw | Gnoll E | 6 dmg | 53/156
+8 | Druid | effect | Druid | tf | 
+8 | Gnoll E | attack | Mage | 11 dmg | 13/38
+8 | Gnoll E | attack | Warrior | miss | (d20 5)
+8 | Warrior | Revenge | Gnoll E | 10 dmg | 43/156
+9 | Mage | Fire Blast | Gnoll E | 23 dmg | 20/156
+9 | Mage | Fireball | Gnoll E | 20 dmg | 0/156 DEAD
+9 | Priest | Lesser Heal | Mage | +25 HP | 38/38
+9 | Gnoll F | attack | Mage | miss | (d20 7)
+9 | Gnoll F | attack | Mage | 12 dmg | 26/38
+9 | Warrior | weapon attack | Gnoll F | miss | (d20 3)
+9 | Warrior | weapon attack | Gnoll F | 10 dmg | 146/156
+9 | Warrior | effect | Gnoll F | sapped | 
+9 | Warrior | Taunt | Gnoll F | taunted | 
+9 | Hunter | bow shot | Gnoll F | 16 dmg | 130/156
+9 | Hunter | bow shot | Gnoll F | 11 dmg | 119/156
+9 | Druid | Claw | Gnoll F | miss | (d20 1)
+9 | Druid | claw | Gnoll F | miss | (d20 2)
+9 | Druid | extra claw | Gnoll F | 7 dmg | 112/156
+10 | Mage | Fireball | Gnoll F | 33 dmg | 79/156
+10 | Priest | Lesser Heal | Warrior | +22 HP | 44/55
+10 | Mage | Fireball (burn) | Gnoll F | 6 dmg | 73/156
+10 | Gnoll F | attack | Warrior | 13 dmg | 31/55
+10 | Gnoll F | attack | Warrior | miss | (d20 4)
+10 | Warrior | Revenge | Gnoll F | 9 dmg | 64/156
+10 | Warrior | weapon attack | Gnoll F | CRIT | 
+10 | Warrior | weapon attack | Gnoll F | 13 dmg | 51/156
+10 | Warrior | weapon attack | Gnoll F | 16 dmg | 35/156
+10 | Warrior | effect | Gnoll A | demoralized | 
+10 | Hunter | bow shot | Gnoll F | miss | (d20 1)
+10 | Hunter | bow shot | Gnoll F | 13 dmg | 22/156
+10 | Druid | Claw | Gnoll F | 10 dmg | 12/156
+10 | Druid | claw | Gnoll F | 10 dmg | 2/156
+10 | Druid | extra claw | Gnoll F | 2 dmg | 0/156 DEAD
+10 | Druid | effect | Druid | tf | 
+11 | Mage | wand | Gnoll A | 5 dmg | 151/156
+11 | Priest | wand | Gnoll A | miss | (d20 1)
+11 | Warrior | weapon attack | Gnoll A | 9 dmg | 142/156
+11 | Warrior | weapon attack | Gnoll A | 7 dmg | 135/156
+11 | Warrior | effect | Gnoll A | sapped | 
+11 | Hunter | bow shot | Gnoll A | 16 dmg | 119/156
+11 | Hunter | bow shot | Gnoll A | 9 dmg | 110/156
+11 | Druid | Claw | Gnoll A | 20 dmg | 90/156
+11 | Druid | claw | Gnoll A | CRIT | 
+11 | Druid | claw | Gnoll A | 15 dmg | 75/156
+11 | Druid | extra claw | Gnoll A | miss | (d20 4)
+11 | Gnoll A | attack | Warrior | miss | (d20 11)
+11 | Warrior | Revenge | Gnoll A | 11 dmg | 64/156
+11 | Gnoll A | attack | Priest | miss | (d20 7)
+12 | Mage | wand | Gnoll A | 6 dmg | 58/156
+12 | Priest | Lesser Heal | Priest | +17 HP | 34/38
+12 | Warrior | weapon attack | Gnoll A | 12 dmg | 46/156
+12 | Warrior | weapon attack | Gnoll A | CRIT | 
+12 | Warrior | weapon attack | Gnoll A | 26 dmg | 20/156
+12 | Warrior | effect | Gnoll A | sapped | 
+12 | Hunter | bow shot | Gnoll A | 13 dmg | 7/156
+12 | Hunter | bow shot | Gnoll A | 7 dmg | 0/156 DEAD
+RESULT win rounds 12 | end HP: Warrior 31/55; Priest 34/38; Mage 26/38; Hunter 27/44; Druid 35/49
+damage: Warrior 258; Priest 1; Mage 157; Hunter 272; Druid 235; Hunter's Cat 13 | healing: Priest 269; Hunter 7

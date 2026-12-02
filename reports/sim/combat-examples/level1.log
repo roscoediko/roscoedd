@@ -1,0 +1,51 @@
+# Level 1: Warrior (prot), Priest (holy), Rogue (combat), Mage (fire), Hunter (beast mastery) vs 4 x Kobold (elite:4); seed 3
+party: Warrior HP 15 AC 18; Priest HP 11 AC 14; Rogue HP 13 AC 14; Mage HP 11 AC 15; Hunter HP 13 AC 14; Hunter's Cat HP 11 AC 15
+foes: HP 32 AC 14 atk +6 1 x 6
+1 | Rogue | Sinister Strike | Kobold A | 8 dmg | 24/32
+1 | Rogue | off-hand dagger | Kobold A | miss | (d20 8)
+1 | Priest | Smite | Kobold A | 18 dmg | 6/32
+1 | Hunter's Cat | bite | Kobold A | miss | (d20 5)
+1 | Kobold D | attack | Warrior | miss | (d20 5)
+1 | Kobold B | attack | Hunter's Cat | 5 dmg | 6/11
+1 | Kobold A | attack | Hunter | miss | (d20 6)
+1 | Hunter | bow shot | Kobold A | 4 dmg | 2/32
+1 | Warrior | weapon attack | Kobold A | miss | (d20 1)
+1 | Mage | Fireball | Kobold A | 2 dmg | 0/32 DEAD
+1 | Kobold C | attack | Hunter | 6 dmg | 7/13
+2 | Rogue | Sinister Strike | Kobold B | 7 dmg | 25/32
+2 | Rogue | off-hand dagger | Kobold B | 2 dmg | 23/32
+2 | Priest | Lesser Heal | Hunter | +6 HP | 13/13
+2 | Hunter's Cat | bite | Kobold B | miss | (d20 5)
+2 | Kobold D | attack | Rogue | 7 dmg | 6/13
+2 | Kobold B | attack | Rogue | 5 dmg | 1/13
+2 | Hunter | bow shot | Kobold B | 10 dmg | 13/32
+2 | Warrior | weapon attack | Kobold B | 13 dmg | 0/32 DEAD
+2 | Warrior | effect | Kobold B | sapped | 
+2 | Mage | Fireball | Kobold C | 9 dmg | 23/32
+2 | Mage | Fireball (burn) | Kobold C | 2 dmg | 21/32
+2 | Kobold C | attack | Mage | 8 dmg | 3/11
+3 | Rogue | potion / Healthstone | Rogue | +5 HP | 6/13
+3 | Rogue | Sinister Strike | Kobold C | 6 dmg | 15/32
+3 | Rogue | off-hand dagger | Kobold C | 1 dmg | 14/32
+3 | Priest | Lesser Heal | Mage | +8 HP | 11/11
+3 | Hunter's Cat | bite | Kobold C | 3 dmg | 11/32
+3 | Kobold D | attack | Rogue | miss | (d20 5)
+3 | Hunter | bow shot | Kobold C | miss | (d20 1)
+3 | Warrior | weapon attack | Kobold C | 11 dmg | 0/32 DEAD
+3 | Warrior | effect | Kobold C | sapped | 
+3 | Mage | Fireball | Kobold D | miss | (d20 2)
+4 | Rogue | Sinister Strike | Kobold D | CRIT | 
+4 | Rogue | Sinister Strike | Kobold D | 9 dmg | 23/32
+4 | Rogue | off-hand dagger | Kobold D | 3 dmg | 20/32
+4 | Priest | Lesser Heal | Rogue | +7 HP | 13/13
+4 | Hunter's Cat | bite | Kobold D | 2 dmg | 18/32
+4 | Kobold D | attack | Warrior | CRIT | 
+4 | Kobold D | attack | Warrior | 9 dmg | 6/15
+4 | Hunter | bow shot | Kobold D | 4 dmg | 14/32
+4 | Warrior | weapon attack | Kobold D | 13 dmg | 1/32
+4 | Warrior | effect | Kobold D | sapped | 
+4 | Warrior | Taunt | Kobold D | taunted | 
+4 | Mage | Fireball | Kobold D | miss | (d20 5)
+5 | Rogue | Sinister Strike | Kobold D | 1 dmg | 0/32 DEAD
+RESULT win rounds 5 | end HP: Warrior 6/15; Priest 11/11; Rogue 13/13; Mage 11/11; Hunter 13/13
+damage: Warrior 37; Priest 18; Rogue 37; Mage 13; Hunter 18; Hunter's Cat 5 | healing: Priest 21; Rogue 5
