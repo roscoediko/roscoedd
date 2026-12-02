@@ -115,3 +115,9 @@ button.small { min-height: 30px; padding: 4px 10px; font-size: .85rem; }
 .center-text { text-align: center; margin: 0; } .crit-text { color: #8fd68f; } .fumble-text { color: #ff8a7a; }
 .tag.roll { cursor: pointer; border-color: var(--gold); color: var(--gold); background: none; min-height: 0; padding: 1px 6px; font-size: .8rem; }
 .attack > .grow { flex: 1 1 100%; }
+.tier.locked { opacity: .55; }
+.talents { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px; }
+.talent { border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; display: flex; flex-direction: column; gap: 4px; background: var(--panel-2); }
+.talent.has { border-color: #8a6d2c; } .talent.max { border-color: var(--gold); }
+.talent .rank { font-weight: 700; color: var(--gold); }
+.good-tag { color: #8fd68f; border-color: #3f6b3f; }

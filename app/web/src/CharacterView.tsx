@@ -5,6 +5,7 @@ import type { Ctx } from "./App";
 import { Bar } from "./CharacterList";
 import { LogPanel } from "./LogPanel";
 import { Text } from "./Text";
+import { Talents, talentSummary } from "./Talents";
 
 const fmt = (n: number) => (n >= 0 ? `+${n}` : `${n}`);
 /** "1d8 + 3 slashing" -> "1d8 + 3". */
@@ -22,13 +23,14 @@ export function CharacterView({ ctx, c, tab }: { ctx: Ctx; c: Character; tab: st
   const sheet = derive(c, ctx.data);
   const cls = ctx.data.classes[c.classId];
   const race = ctx.data.races.find((r) => r.id === c.race);
-  const tabs = [["combat", "Combat"], ["abilities", cls.id === "priest" ? "Spells" : "Techniques"], ["sheet", "Sheet"], ["features", "Features"]];
+  const unspent = Math.max(0, c.level - 1 - Object.values(c.talents ?? {}).reduce((a, b) => a + b, 0));
+  const tabs = [["combat", "Combat"], ["abilities", cls.id === "priest" ? "Spells" : "Techniques"], ["talents", unspent ? `Talents (${unspent})` : "Talents"], ["sheet", "Sheet"], ["features", "Features"]];
   return (
     <div className="stack">
       <div className="row between wrap">
         <div>
           <h2>{c.name}</h2>
-          <div className="muted">Level {c.level} {race?.name} {cls.name}</div>
+          <div className="muted">Level {c.level} {race?.name} {cls.name}{talentSummary(ctx, c) ? ` · ${talentSummary(ctx, c)}` : ""}</div>
         </div>
         <a className="button ghost" href={`#/c/${c.id}/edit`}>Edit</a>
       </div>
@@ -37,6 +39,7 @@ export function CharacterView({ ctx, c, tab }: { ctx: Ctx; c: Character; tab: st
       </nav>
       {tab === "combat" && <Combat ctx={ctx} c={c} sheet={sheet} />}
       {tab === "abilities" && <AbilityList ctx={ctx} c={c} sheet={sheet} />}
+      {tab === "talents" && <Talents ctx={ctx} c={c} />}
       {tab === "sheet" && <SheetTab ctx={ctx} c={c} sheet={sheet} />}
       {tab === "features" && <Features c={c} ctx={ctx} />}
     </div>
@@ -432,6 +435,7 @@ function SheetTab({ ctx, c, sheet }: { ctx: Ctx; c: Character; sheet: Sheet }) {
       <section className="card">
         <h3>Armor Class {sheet.ac}</h3>
         <p className="small">{sheet.acParts.map((p) => `${p.label} ${p.value >= 0 && p !== sheet.acParts[0] ? "+" : ""}${p.value}`).join(" · ")}</p>
+        {sheet.talentEffects.acVsMelee > 0 && <p className="small muted">+{sheet.talentEffects.acVsMelee} more against melee attacks (Deflection).</p>}
       </section>
 
       {sheet.attacks.length > 0 && (

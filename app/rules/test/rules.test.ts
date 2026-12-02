@@ -266,6 +266,6 @@ describe("food, drink, potions and buffs", () => {
     c = useItem(c, data, "cooked:herb-baked-egg").character;
     c = addBuff(c, "Power Word: Fortitude", "+HP").character;
     c = clearBuffs(c, "food").character;
-    expect(c.state.buffs.map((b) => b.name)).toEqual(["Power Word: Fortitude"]);
+    expect(c.state.buffs.map((b: { name: string }) => b.name)).toEqual(["Power Word: Fortitude"]);
   });
 });

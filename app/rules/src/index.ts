@@ -6,3 +6,5 @@ export * from "./actions";
 export * from "./load";
 export * from "./items";
 export * from "./conditions";
+export * from "./talents";
+export * from "./talentEffects";

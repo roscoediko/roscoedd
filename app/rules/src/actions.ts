@@ -4,6 +4,7 @@
 import { derive, type Sheet } from "./derive";
 import { roll } from "./dice";
 import { lookup, newUid, tierFor, wellFedEffects } from "./items";
+import { findTalent, talentProblems } from "./talents";
 import type { Buff, Character, CombatState, GameData } from "./types";
 
 export interface Result {
@@ -56,7 +57,7 @@ export function useAbility(orig: Character, data: GameData, abilityId: string, o
   // Per-rest limits: either the ability's own use, or a shared tracker (Desperate Measures).
   const limitId = a.sharedLimit ?? (a.perRest ? a.id : null);
   if (limitId) {
-    const max = a.sharedLimit ? sheet.trackers.find((t) => t.id === a.sharedLimit)?.max ?? 1 : 1;
+    const max = a.sharedLimit ? sheet.trackers.find((t) => t.id === a.sharedLimit)?.max ?? 1 : known.maxUses ?? 1;
     if ((c.state.used[limitId] ?? 0) >= max)
       return fail(orig, `${a.sharedLimit ? "Your Desperate Measure is" : a.name + " is"} spent until a ${a.perRest ?? "long"} rest.`);
   }
@@ -80,6 +81,13 @@ export function useAbility(orig: Character, data: GameData, abilityId: string, o
   if (limitId) c.state.used[limitId] = (c.state.used[limitId] ?? 0) + 1;
   if (a.id === "inner-fire" && !c.state.conditions.includes("inner-fire")) c.state.conditions.push("inner-fire");
 
+  const fx = sheet.talentEffects;
+  // Rage from the technique itself (Charge 2, Bloodrage 3, Revenge 1, plus talents).
+  const rageGain = sheet.resource.kind === "rage" ? fx.rageGain[a.id] ?? 0 : 0;
+  c.state.resource += rageGain;
+  if (a.id === "bloodrage") c.state.hp = Math.max(0, c.state.hp - c.level);
+  // Relentless Strikes: a finisher refunds 1 Energy per Combo Point spent.
+  if (spent && fx.relentlessStrikes) c.state.resource += spent;
   const hit = known.attack ? opts.hit !== false : undefined;
   if (hit && sheet.resource.kind === "rage") c.state.resource += 1; // hitting with a weapon builds Rage
   let gained = 0;
@@ -88,7 +96,7 @@ export function useAbility(orig: Character, data: GameData, abilityId: string, o
     if (target !== c.state.comboTarget) c.state.comboPoints = 0;
     c.state.comboTarget = target;
     const before = c.state.comboPoints;
-    c.state.comboPoints = Math.min(5, c.state.comboPoints + known.combo.amount);
+    c.state.comboPoints = Math.min(5, c.state.comboPoints + known.combo.amount + (a.type === "Opener" ? fx.openerBonusCombo : 0));
     gained = c.state.comboPoints - before;
   }
   capResource(c, sheet);
@@ -98,6 +106,8 @@ export function useAbility(orig: Character, data: GameData, abilityId: string, o
   if (cost) parts.push(`for ${cost} ${sheet.resource.name}`);
   if (spent) parts.push(`with ${spent} Combo Point${spent > 1 ? "s" : ""}`);
   let tail = hit === true ? ": hit" : hit === false ? ": miss" : "";
+  if (rageGain) tail += ` (+${rageGain} Rage${a.id === "bloodrage" ? `, −${c.level} HP` : ""})`;
+  if (spent && fx.relentlessStrikes) tail += ` (+${spent} Energy, Relentless Strikes)`;
   if (hit && sheet.resource.kind === "rage") tail += " (+1 Rage)";
   if (gained) tail += ` (+${gained} Combo Point${gained > 1 ? "s" : ""} on ${c.state.comboTarget})`;
   return done(c, `${c.name} uses ${parts.join(" ")}${tail}.`);
@@ -175,9 +185,11 @@ export function endTurn(orig: Character, data: GameData): Result {
   if (sheet.resource.kind === "mana") {
     const regen = Math.max(1, sheet.mods.spi) + c.state.buffs.reduce((t, b) => t + (b.effects?.spiritRegen ?? 0), 0);
     const flow = c.classId === "priest"; // Spiritual Flow, 1st level
-    if (!c.state.manaSpentThisTurn) c.state.resource += regen;
+    if (!c.state.manaSpentThisTurn || sheet.talentEffects.meditationFull) c.state.resource += regen;
     else if (flow) c.state.resource += Math.max(1, Math.floor(regen / 2));
   }
+  // Anger Management: start your turn with 0 Rage in combat, gain 1.
+  if (sheet.resource.kind === "rage" && c.state.inCombat && sheet.talentEffects.angerManagement && c.state.resource === 0) c.state.resource = 1;
   capResource(c, sheet);
   gained = c.state.resource - before;
   c.state.manaSpentThisTurn = false;
@@ -207,7 +219,7 @@ export function changeStance(orig: Character, data: GameData, stanceId: string):
   if (!st) return fail(orig, "You don't know that stance.");
   if (c.state.inCombat) {
     if (c.state.stanceChanged) return fail(orig, "You already changed stance this turn.");
-    c.state.resource = Math.min(c.state.resource, 2); // Rage above 2 is lost
+    c.state.resource = Math.min(c.state.resource, sheet.talentEffects.stanceKeep); // Rage above 2 is lost (more with Tactical Mastery)
     c.state.stanceChanged = true;
   }
   c.state.stance = st.id;
@@ -448,4 +460,37 @@ export function addBuff(orig: Character, name: string, text: string): Result {
   if (!n) return fail(orig, "Give the buff a name.");
   c.state.buffs = [...c.state.buffs.filter((b) => b.name !== n), { id: `dm-${newUid()}`, name: n, text: text.trim().slice(0, 300), source: "dm" }];
   return done(c, `${c.name} gains ${n}.`);
+}
+
+// ----------------------------------------------------------------- talents
+
+/**
+ * Spend talent points. Players can only add ranks (taking points back is a respec at a trainer);
+ * the DM can change anything. The allocation must follow the tier rules.
+ */
+export function setTalents(orig: Character, data: GameData, talents: Record<string, number>, opts: { allowRemove?: boolean } = {}): Result {
+  const cls = data.classes[orig.classId];
+  const clean = Object.fromEntries(Object.entries(talents).filter(([, r]) => Number.isInteger(r) && r > 0));
+  if (!opts.allowRemove)
+    for (const [id, r] of Object.entries(orig.talents ?? {}))
+      if ((clean[id] ?? 0) < r) return fail(orig, "Taking talent points back is a respec: use Reset talents.");
+  const problems = talentProblems(cls, orig.level, clean);
+  if (problems.length) return fail(orig, problems[0]);
+  const c = clone(orig);
+  const added = Object.entries(clean).filter(([id, r]) => r > (orig.talents?.[id] ?? 0)).map(([id]) => findTalent(cls, id)?.talent.name ?? id);
+  c.talents = clean;
+  return done(c, added.length ? `${c.name} learns ${added.join(", ")}.` : `${c.name}'s talents are updated.`);
+}
+
+/** Trainer's fee for a respec: 1 gold the first time, 5 gold the second, 10 gold after that. */
+export const respecFee = (respecs: number) => [10000, 50000, 100000][Math.min(respecs, 2)];
+
+export function respec(orig: Character, opts: { free?: boolean } = {}): Result {
+  const fee = opts.free ? 0 : respecFee(orig.respecs ?? 0);
+  if (orig.money < fee) return fail(orig, `A respec costs ${fee / 10000} gold, and you have less than that.`);
+  const c = clone(orig);
+  c.money -= fee;
+  c.talents = {};
+  if (!opts.free) c.respecs = (c.respecs ?? 0) + 1;
+  return done(c, `${c.name} resets their talents${fee ? ` (${fee / 10000} gold to the trainer)` : ""}.`);
 }

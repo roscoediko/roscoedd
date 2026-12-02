@@ -4,7 +4,7 @@
 
 import { useMemo, useState } from "react";
 import {
-  ABILITY_IDS, STARTING_EQUIPMENT, abilityScores, derive, emptyState, formatMoney, modifier, startingGear,
+  ABILITY_IDS, STARTING_EQUIPMENT, buildTalents, talentPoints, abilityScores, derive, emptyState, formatMoney, modifier, startingGear,
   type AbilityId, type Character, type Scores,
 } from "@azeroth/rules";
 import { call } from "./api";
@@ -50,6 +50,7 @@ export function CharacterForm({ ctx, existing }: { ctx: Ctx; existing?: Characte
   const [kit, setKit] = useState<"a" | "b">("a");
   const [weapon, setWeapon] = useState<string>("");
   const [showMissing, setShowMissing] = useState(false);
+  const [buildPick, setBuildPick] = useState("");
   const dm = ctx.account.role === "dm";
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -58,6 +59,9 @@ export function CharacterForm({ ctx, existing }: { ctx: Ctx; existing?: Characte
   const cls = data.classes[d.classId];
   const race = data.races.find((r) => r.id === d.race)!;
   const bg = data.backgrounds.find((b) => b.id === d.background)!;
+  const asiLevels = cls.features.find((f) => f.id === "ability-score-improvement")?.levels.filter((l) => l <= d.level) ?? [];
+  // Unchosen improvements default to +2 in the class's main ability (what the menus show).
+  const asiFilled = asiLevels.map((l) => d.asi.find((a) => a.level === l) ?? { level: l, increases: { [cls.primaryAbility]: 2 } });
   const restricted = (raceId: string, classId: string) => {
     const allowed = data.classicRestrictions[raceId];
     return allowed ? !allowed.includes(classId) : false;
@@ -70,20 +74,20 @@ export function CharacterForm({ ctx, existing }: { ctx: Ctx; existing?: Characte
   // Preview the derived sheet as choices change.
   const preview = useMemo(() => {
     try {
-      const c = { ...d, ...(gear ?? {}), id: "preview", owner: "", state: emptyState() } as Character;
+      const c = { ...d, asi: asiFilled, ...(gear ?? {}), id: "preview", owner: "", state: emptyState() } as Character;
       return { sheet: derive(c, data), scores: abilityScores(c) };
     } catch {
       return null;
     }
-  }, [d, data, gear?.equipment]);
+  }, [d, data, gear?.equipment, JSON.stringify(asiFilled)]);
 
-  const asiLevels = cls.features.find((f) => f.id === "ability-score-improvement")?.levels.filter((l) => l <= d.level) ?? [];
   const expertiseCount = d.classId === "rogue" ? (d.level >= 6 ? 4 : 2) : 0;
   const classSkillCount = cls.skillChoices?.count ?? 0;
   const chosenClassSkills = d.skills.filter((s) => !bg.skills.includes(s));
 
   const pickClass = (id: string) => {
     setWeapon("");
+    setBuildPick("");
     pickClassInner(id);
   };
   const pickClassInner = (id: string) =>
@@ -122,7 +126,6 @@ export function CharacterForm({ ctx, existing }: { ctx: Ctx; existing?: Characte
   }
   if (chosenClassSkills.length < classSkillCount) missing.push(`${classSkillCount - chosenClassSkills.length} more class skill${classSkillCount - chosenClassSkills.length > 1 ? "s" : ""}`);
   if (d.expertise.length < expertiseCount) missing.push(`${expertiseCount - d.expertise.length} more Expertise pick${expertiseCount - d.expertise.length > 1 ? "s" : ""}`);
-  for (const lvl of asiLevels) if (!d.asi.some((a) => a.level === lvl)) missing.push(`your level ${lvl} Ability Score Improvement`);
 
   const save = async () => {
     if (missing.length) {
@@ -132,7 +135,8 @@ export function CharacterForm({ ctx, existing }: { ctx: Ctx; existing?: Characte
     setBusy(true);
     setError("");
     try {
-      const body = { ...d, kit, weapon: weapon || kitChoice?.options[0], skills: [...new Set([...bg.skills, ...d.skills])], asi: d.asi.filter((a) => a.level <= d.level) };
+      const talents = existing ? d.talents : buildPick ? buildTalents(cls, buildPick, d.level) : {};
+      const body = { ...d, talents, kit, weapon: weapon || kitChoice?.options[0], skills: [...new Set([...bg.skills, ...d.skills])], asi: asiFilled };
       const r = existing
         ? await call<{ character: Character }>(`/characters/${existing.id}`, "PUT", body)
         : await call<{ character: Character }>("/characters", "POST", body);
@@ -242,7 +246,7 @@ export function CharacterForm({ ctx, existing }: { ctx: Ctx; existing?: Characte
           <>
             <h4>Ability Score Improvements</h4>
             {asiLevels.map((lvl) => {
-              const cur = d.asi.find((a) => a.level === lvl)?.increases ?? {};
+              const cur = asiFilled.find((a) => a.level === lvl)!.increases;
               return (
                 <div key={lvl} className="row">
                   <span className="label">Level {lvl}</span>
@@ -295,6 +299,17 @@ export function CharacterForm({ ctx, existing }: { ctx: Ctx; existing?: Characte
           </>
         )}
       </section>
+
+      {!existing && talentPoints(d.level) > 0 && (
+        <section className="card">
+          <h3>Talents ({talentPoints(d.level)} points)</h3>
+          <p className="muted small">Start from one of the class builds, or leave it and spend your points on the Talents tab after creating.</p>
+          <select value={buildPick} onChange={(e) => setBuildPick(e.target.value)}>
+            <option value="">I'll choose on the Talents tab</option>
+            {cls.builds.map((b) => <option key={b.name} value={b.picks}>{b.name}</option>)}
+          </select>
+        </section>
+      )}
 
       {!existing && cls.startingKit && (
         <section className="card">

@@ -2,6 +2,8 @@
 // Nothing here is stored; when a rule changes in the chapters, every sheet follows.
 
 import { classRules, type Tracker } from "./classes";
+import { talentEffects, type TalentEffects } from "./talentEffects";
+import { findTalent, talentAbility } from "./talents";
 import { ABILITY_IDS, type Ability, type AbilityId, type Character, type GameData, type Scores } from "./types";
 
 export const modifier = (score: number) => Math.floor((score - 10) / 2);
@@ -54,6 +56,7 @@ export interface Sheet {
   abilities: KnownAbility[];
   trackers: Tracker[];
   stances: { id: string; name: string; text: string; ac?: number }[];
+  talentEffects: TalentEffects;
 }
 
 export function abilityScores(c: Character): Scores {
@@ -86,21 +89,37 @@ function atRank<T>(values: (T | null)[] | undefined, rank: number): T | null {
   return null;
 }
 
-export function knownAbilities(c: Character, data: GameData): KnownAbility[] {
+export function knownAbilities(c: Character, data: GameData, fx?: TalentEffects): KnownAbility[] {
   const cls = data.classes[c.classId];
   const rank = rankAt(c.classId, c.level);
-  return cls.abilities
-    .filter((a) => a.level != null && a.level <= c.level)
-    .filter((a) => !a.races || a.races.includes(c.race))
-    .map((a) => ({
+  const e = fx ?? talentEffects(c, data.rules.proficiencyBonus[String(c.level)]);
+  // Talents that give a new ability (Mortal Strike, Hemorrhage, Shadowform...).
+  const fromTalents = Object.entries(c.talents ?? {})
+    .filter(([, r]) => r > 0)
+    .map(([id]) => findTalent(cls, id))
+    .map((f) => (f ? talentAbility(f.talent, cls) : null))
+    .filter((a): a is Ability => !!a);
+  return [
+    ...cls.abilities.filter((a) => a.level != null && a.level <= c.level).filter((a) => !a.races || a.races.includes(c.race)),
+    ...fromTalents,
+  ].map((orig) => {
+    // Improved Shield Wall and similar: the ability gets its own limit instead of a shared one.
+    const a = e.ownLimit[orig.id] ? { ...orig, sharedLimit: undefined, perRest: e.ownLimit[orig.id] } : orig;
+    let cost = a.cost ? atRank(a.cost.byRank, rank) : null;
+    if (cost != null && e.cost[a.id]) cost = Math.max(e.cost[a.id].min, cost + e.cost[a.id].delta);
+    if (cost != null && e.bonusActionSpellCost && a.kind === "spell" && a.action === "Bonus Action") cost = Math.max(1, cost - e.bonusActionSpellCost);
+    let dice = atRank(a.ranks, rank);
+    if (dice && e.diceBonus[a.id]) dice = `${dice} + ${e.diceBonus[a.id]}`;
+    return {
       ability: a,
       rank,
-      cost: a.cost ? atRank(a.cost.byRank, rank) : null,
-      dice: atRank(a.ranks, rank),
-      maxUses: a.perRest && !a.sharedLimit ? 1 : null,
+      cost,
+      dice,
+      maxUses: a.perRest && !a.sharedLimit ? 1 + (e.extraUses[a.id] ?? 0) : null,
       attack: isAttack(a.text),
       combo: a.kind === "technique" && a.type !== "Finisher" ? comboRule(a.text) : null,
-    }));
+    };
+  });
 }
 
 export function derive(c: Character, data: GameData): Sheet {
@@ -109,18 +128,19 @@ export function derive(c: Character, data: GameData): Sheet {
   const scores = abilityScores(c);
   const mods = Object.fromEntries(ABILITY_IDS.map((id) => [id, modifier(scores[id])])) as Scores;
   const pb = data.rules.proficiencyBonus[String(c.level)];
+  const fx = talentEffects(c, pb);
 
   // Hit points: full hit die + Stamina at 1st, then half the die + 1 + Stamina per level (minimum 1 per level).
   const perLevel = Math.max(1, cls.hitDie / 2 + 1 + mods.sta);
   const buffs = c.state?.buffs ?? [];
-  const hpMax = Math.max(1, cls.hitDie + mods.sta) + perLevel * (c.level - 1) + (buffs.some((b) => b.effects?.hpMaxPB) ? pb : 0);
+  const hpMax = Math.max(1, cls.hitDie + mods.sta) + perLevel * (c.level - 1) + (buffs.some((b) => b.effects?.hpMaxPB) ? pb : 0) + fx.hpPerLevel * c.level;
 
   // Armor Class.
   const acParts: AcPart[] = [];
   const armor = c.equipment.armor ? data.items.armor.find((a) => a.id === c.equipment.armor) : undefined;
   const innerFire = c.classId === "priest" && c.state.conditions.includes("inner-fire") && (!armor || armor.type === "Cloth");
   if (innerFire) {
-    acParts.push({ label: "Inner Fire", value: c.level >= 15 ? 16 : c.level >= 9 ? 15 : 13 });
+    acParts.push({ label: "Inner Fire", value: (c.level >= 15 ? 16 : c.level >= 9 ? 15 : 13) + fx.innerFireAc });
     acParts.push({ label: "Agility", value: mods.agi });
   } else if (armor && armor.baseAc != null) {
     acParts.push({ label: armor.name, value: armor.baseAc });
@@ -133,6 +153,7 @@ export function derive(c: Character, data: GameData): Sheet {
   if (c.equipment.quality?.chest) acParts.push({ label: "Armor quality", value: c.equipment.quality.chest });
   const stance = rules.stances?.(c.level).find((s) => s.id === c.state.stance);
   if (stance?.ac) acParts.push({ label: stance.name, value: stance.ac });
+  if (fx.ac) acParts.push({ label: "Talents", value: fx.ac });
   const ac = acParts.reduce((t, p) => t + p.value, 0);
 
   const saves = Object.fromEntries(
@@ -161,11 +182,15 @@ export function derive(c: Character, data: GameData): Sheet {
       const ranged = w.category.toLowerCase().includes("ranged");
       const ab = ranged ? mods.agi : finesse ? Math.max(mods.str, mods.agi) : mods.str;
       const [dice, ...type] = w.damage.split(" ");
-      // Off-hand (two-weapon) attacks don't add a positive ability modifier to damage.
-      const bonus = (slot === "offHand" ? Math.min(0, ab) : ab) + weaponBonus;
+      // Off-hand (two-weapon) attacks don't add a positive ability modifier to damage, unless Dual Wield Specialization.
+      const dws = c.talents?.["dual-wield-specialization"] ?? 0;
+      const twoHanded = w.properties.some((p) => /two-handed/i.test(p));
+      const talentDmg = ranged ? 0 : fx.damageAll + (twoHanded ? fx.damageTwoHanded : fx.damageOneHanded);
+      const innerFire = c.state?.conditions.includes("inner-fire") && !ranged ? 1 : 0;
+      const bonus = (slot === "offHand" ? (dws >= 1 ? ab : Math.min(0, ab)) + (dws >= 2 ? 1 : 0) : ab) + weaponBonus + talentDmg + innerFire;
       return {
         name: slot === "offHand" ? `${w.name} (off hand)` : w.name,
-        bonus: ab + pb + weaponBonus + attackBuff,
+        bonus: ab + pb + weaponBonus + attackBuff + (ranged ? 0 : fx.meleeAttack),
         damage: `${dice}${bonus ? (bonus > 0 ? ` + ${bonus}` : ` - ${-bonus}`) : ""} ${type.join(" ")}`.trim(),
         properties: w.properties,
       };
@@ -183,16 +208,17 @@ export function derive(c: Character, data: GameData): Sheet {
     acParts,
     saves,
     skills,
-    initiative: mods.agi,
+    initiative: mods.agi + fx.initiative,
     resource: {
       kind: rules.resource,
       name: rules.resourceName,
-      max: rules.maxResource(c, cls, (a) => mods[a], (a) => scores[a]),
+      max: rules.maxResource(c, cls, (a) => mods[a], (a) => scores[a]) + fx.maxResource,
     },
     dc: 8 + pb + mods[rules.castingAbility],
     spellAttack: pb + mods[rules.castingAbility],
     attacks,
-    abilities: knownAbilities(c, data),
+    abilities: knownAbilities(c, data, fx),
+    talentEffects: fx,
     trackers: usedTrackers,
     stances: rules.stances?.(c.level) ?? [],
   };

@@ -7,7 +7,7 @@ import { extname, join, normalize, resolve } from "node:path";
 import { WebSocketServer, type WebSocket } from "ws";
 import {
   ABILITY_IDS, addComboPoints, changeStance, deathSave, derive, endCombat, endTurn, freshState, gainResource,
-  heal, longRest, setTempHp, startingGear, useItem, removeBuff, addBuff, clearBuffs, weaponAttack, normalizeInventory, shortRest, startCombat, takeDamage, toggleCondition, useAbility, useTracker,
+  heal, longRest, setTempHp, startingGear, useItem, removeBuff, addBuff, clearBuffs, weaponAttack, normalizeInventory, setTalents, respec, talentProblems, shortRest, startCombat, takeDamage, toggleCondition, useAbility, useTracker,
   type Character, type GameData, type Result,
 } from "@azeroth/rules";
 import { newId, publicAccount, type Account, type Store } from "./store";
@@ -64,7 +64,7 @@ function sanitizeChoices(input: any, data: GameData): Omit<Character, "id" | "ow
     })),
     skills: strList(input.skills),
     expertise: strList(input.expertise),
-    talents: Object.fromEntries(Object.entries(input.talents ?? {}).filter(([, v]) => Number.isInteger(v)).slice(0, 80)) as Record<string, number>,
+    talents: cleanTalents(input.talents),
     notes: String(input.notes ?? "").slice(0, 20_000),
   };
 }
@@ -83,6 +83,9 @@ function sanitizeGear(input: any, data: GameData): Pick<Character, "equipment" |
   };
 }
 
+const cleanTalents = (t: any): Record<string, number> =>
+  Object.fromEntries(Object.entries(t && typeof t === "object" ? t : {}).filter(([k, v]) => typeof k === "string" && Number.isInteger(v)).slice(0, 80)) as Record<string, number>;
+
 /** Apply one table action to a character. */
 function applyAction(c: Character, data: GameData, a: any, acc: Account): Result {
   const n = (v: unknown) => Math.max(-999, Math.min(999, Math.trunc(Number(v) || 0)));
@@ -92,6 +95,8 @@ function applyAction(c: Character, data: GameData, a: any, acc: Account): Result
     });
     case "attack": return weaponAttack(c, data, String(a.weapon ?? "weapon"), !!a.hit);
     case "useItem": return useItem(c, data, String(a.uid));
+    case "setTalents": return setTalents(c, data, cleanTalents(a.talents), { allowRemove: acc.role === "dm" });
+    case "respec": return respec(c, { free: acc.role === "dm" && !!a.free });
     case "removeBuff": return removeBuff(c, String(a.buffId));
     case "addBuff":
       if (acc.role !== "dm") throw new HttpError(403, "Only the DM adds buffs.");
@@ -182,6 +187,8 @@ export function createApp(store: Store, data: GameData, webDir: string) {
       const choices = sanitizeChoices(b, data);
       const gear = startingGear(data.classes[choices.classId], b.kit === "b" ? "b" : "a", typeof b.weapon === "string" ? b.weapon : undefined, data);
       const c = { ...choices, ...gear, id: newId(), owner: acc.id } as Character;
+      const problems = talentProblems(data.classes[c.classId], c.level, c.talents);
+      if (problems.length) throw new HttpError(400, problems[0]);
       c.state = freshState(c, data);
       store.saveCharacter(c);
       pushCharacter(c);
@@ -217,6 +224,10 @@ export function createApp(store: Store, data: GameData, webDir: string) {
       if (!m[2] && method === "PUT") {
         const b = await body(req);
         const updated = { ...c, ...sanitizeChoices(b, data), ...(acc.role === "dm" ? sanitizeGear(b, data) : {}) } as Character;
+        if (acc.role !== "dm") updated.talents = c.talents; // players spend points on the Talents tab
+        if (updated.classId !== c.classId) updated.talents = {};
+        const problems = talentProblems(data.classes[updated.classId], updated.level, updated.talents);
+        if (problems.length) throw new HttpError(400, `${problems[0]} Lower the talents first (Talents tab), then the level.`);
         updated.state.hp = Math.min(updated.state.hp, derive(updated, data).hpMax);
         store.saveCharacter(updated);
         pushCharacter(updated);

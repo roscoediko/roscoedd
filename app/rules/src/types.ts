@@ -221,6 +221,7 @@ export interface Character {
   skills: string[]; // chosen skill proficiencies (class + background + race)
   expertise: string[];
   talents: Record<string, number>; // talent id -> ranks
+  respecs?: number; // talent resets bought, for the trainer's fee
   equipment: Equipment;
   /** Coins, in copper (100c = 1s, 100s = 1g). */
   money: number;
