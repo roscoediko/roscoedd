@@ -26,8 +26,8 @@ Druids are the most flexible class in the game. In caster form they heal and cas
 
 | Level | Prof. Bonus | Features | Base Mana | Talent Points |
 |---|---|---|---|---|
-| 1st | +2 | Mana, Spellcasting, Shapeshifting | 10 | — |
-| 2nd | +2 | Talents, Cat Form | 12 | 1 |
+| 1st | +2 | Mana, Spellcasting, Shapeshifting, Cat Form | 10 | — |
+| 2nd | +2 | Talents | 12 | 1 |
 | 3rd | +2 | Bear Form | 14 | 2 |
 | 4th | +2 | Ability Score Improvement | 16 | 3 |
 | 5th | +3 | Rank II Spells, Extra Attack (forms) | 18 | 4 |
@@ -58,20 +58,20 @@ You have a pool of Mana (Chapter 2). **Spirit** is your spellcasting ability, an
 
 ### 1st Level: Shapeshifting
 
-You learn forms as you level: **Cat** at 2nd level, **Bear** at 3rd, **Aquatic** at 6th, **Travel** at 10th and **Dire Bear** at 14th (it replaces Bear). **Moonkin** is a Balance talent.
+You learn forms as you level: **Cat** at 1st level, **Bear** at 3rd, **Aquatic** at 6th, **Travel** at 10th and **Dire Bear** at 14th (it replaces Bear). **Moonkin** is a Balance talent.
 
 - **Shifting** into a form is a bonus action that costs 2 Mana. You can shift from one form straight into another.
 - **Leaving** a form costs nothing: you can do it at any point on your turn. You also return to your normal form if you are Incapacitated or drop to 0 hit points.
 - **In a form,** you keep your hit points, ability scores, proficiencies and Hit Dice. Your gear merges into the form and still counts (armor, rings, weapon bonuses). You **can't cast spells**, except where a form says otherwise, and you can't use objects that need hands.
-- **Natural weapons.** In Bear and Cat Form, your claws are melee weapons that use Strength, Agility or Spirit (your choice), so a druid can rely on one ability in every form. Bear claws deal **1d8** slashing damage, and cat claws deal **1d6**.
+- **Natural weapons.** In Bear and Cat Form, your claws are melee weapons that use Strength, Agility or Spirit (your choice), so a druid can rely on one ability in every form. Bear claws deal **1d8** slashing damage, and cat claws deal **1d8**.
 - **Form resources.** Bear Form uses **Rage** and Cat Form uses **Energy and Combo Points**, exactly as for warriors and rogues (Chapter 4). When you shift into Bear Form, your Rage starts at 0. When you shift into Cat Form, your Energy starts at 0 and refills at the start of your turn as usual. Rage, Energy and Combo Points are lost when you leave the form.
 
 | Form | AC | Other effects |
 |---|---|---|
-| **Bear** (3rd) | 17, or your normal AC + 3 if higher | Your hit point maximum increases by twice your druid level. You gain Rage like a warrior (max 10). |
+| **Bear** (3rd) | 18, or your normal AC + 3 if higher | Your hit point maximum increases by twice your druid level. You gain Rage like a warrior (max 10). |
 | **Dire Bear** (14th) | Your normal AC + 4 | Your hit point maximum increases by twice your druid level. |
 | **Aquatic** (6th) | Normal | Swim speed 60 feet. You can breathe underwater. |
-| **Cat** (2nd) | 15, or your normal AC if higher | Your speed increases by 10 feet. When you take the Attack action, you can make one extra claw attack (no ability modifier to its damage), like the Nick mastery. You use Energy (max 10, +6 per turn) and Combo Points (max 5). You can use Prowl (as the rogue's Stealth). |
+| **Cat** (1st) | 15, or your normal AC if higher | Your speed increases by 10 feet. When you take the Attack action, you can make one extra claw attack (no ability modifier to its damage), like the Nick mastery. You use Energy (max 10, +6 per turn) and Combo Points (max 5). You can use Prowl (as the rogue's Stealth). |
 | **Travel** (10th) | Normal | Your speed is 60 feet. You can't attack. |
 | **Moonkin** (talent) | Your normal AC + 3 | You can cast Balance spells only (Wrath, Starfire, Moonfire, Insect Swarm, Hurricane, Entangling Roots, Faerie Fire). You and allies within 30 feet score critical hits with spells on 19–20. |
 
@@ -137,7 +137,7 @@ These follow the rogue's rules: **Builders** and **Openers** replace one attack 
 
 | Level | Techniques |
 |---|---|
-| 2nd | Claw, Ferocious Bite, Prowl, Rip |
+| 1st | Claw, Ferocious Bite, Prowl, Rip |
 | 6th | Rake, Shred, Tiger's Fury |
 | 7th | Dash |
 | 8th | Cower |

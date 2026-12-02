@@ -20,7 +20,7 @@ Mages are pure spellcasters. They wear cloth, carry wands, and run on a deep poo
 
 ## The Mage
 
-**Maximum Mana** = Base Mana (from the table) + your Intellect modifier.
+**Maximum Mana** = Base Mana (from the table) + 2 + your Intellect modifier.
 
 | Level | Prof. Bonus | Features | Base Mana | Talent Points |
 |---|---|---|---|---|
@@ -186,7 +186,7 @@ Make a ranged spell attack. On a hit, the target takes **1d8** Fire damage. *Ran
 Reduce the triggering damage by **2d6**. *Rank II: 4d6. Rank III: 6d6.*
 
 **Fireball** · *Fire · Action · 120 ft · Mana 3 / 5 / 7*
-Make a ranged spell attack. On a hit, the target takes **2d8** Fire damage and burns, taking another **1d4** Fire damage at the start of its next turn. *Rank II: 4d8 + 2d4. Rank III: 6d8 + 3d4.*
+Make a ranged spell attack. On a hit, the target takes **2d8** Fire damage and burns, taking another **1d4** Fire damage at the start of its next turn. *Rank II: 5d8 + 2d4. Rank III: 7d8 + 3d4.*
 *Classic note: Fireball is a single-target bolt. For area fire, use Flamestrike.*
 
 **Flamestrike** · *Fire · Action · 60 ft (10-ft-radius column) · Mana 5 / 7 / 9*

@@ -173,7 +173,7 @@ Format: **Name** *(Type · Energy cost)*.
 
 ### Builders and Openers
 
-**Sinister Strike** *(Builder · 4 Energy).* Make a melee weapon attack. On a hit, it deals an extra **1d6** damage, and you gain 1 Combo Point. *Rank II: 2d6. Rank III: 3d6.*
+**Sinister Strike** *(Builder · 4 Energy).* Make a melee weapon attack. On a hit, it deals an extra **1d4** damage, and you gain 1 Combo Point. *Rank II: 2d6. Rank III: 3d6.*
 
 **Backstab** *(Builder · 6 Energy; requires a dagger).* You can use this only if you have advantage on the attack, or if an ally of yours is within 5 feet of the target and isn't Incapacitated. Make a melee weapon attack. On a hit, it deals an extra **2d6** damage, and you gain 1 Combo Point. *Rank II: 4d6. Rank III: 6d6.*
 

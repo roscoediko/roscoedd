@@ -126,7 +126,7 @@ Your maximum Mana increases by your Spirit score. Your Judgements deal or restor
 
 | Aura | Level | Effect |
 |---|---|---|
-| **Devotion** | 1st | +1 to AC (+2 at 15th level). |
+| **Devotion** | 1st | +1 to AC for you and allies within **10 feet** of you (the front line); +2 at 15th level. |
 | **Retribution** | 6th | When a hostile creature hits an affected creature with a melee attack, the attacker takes **1d4** Holy damage *(II 1d6, III 1d8)*. |
 | **Concentration** | 8th | Advantage on Concentration saving throws. |
 | **Shadow Resistance** | 10th | Minor resistance to Shadow damage. |
@@ -196,7 +196,7 @@ A creature you can see must succeed on a Stamina saving throw or be Stunned unti
 Only against a Bloodied creature. Make a ranged spell attack. On a hit, the target takes **4d8** Holy damage. *Rank III: 6d8.*
 
 **Holy Light** · *Holy · Action · 60 ft · Mana 3 / 5 / 7*
-A creature you can see regains **2d8** + your Spirit modifier hit points. *Rank II: 4d8. Rank III: 6d8.*
+A creature you can see regains **2d8** + your Spirit modifier hit points. *Rank II: 3d8. Rank III: 4d8.* Paladins are hybrids, so a priest's Heal grows faster.
 
 **Holy Wrath** · *Holy · Action · Self (20-ft radius) · Mana 8 (Rank III)*
 Each Undead and Demon within 20 feet of you must make a Spirit saving throw. On a failure, it takes **6d8** Holy damage, or half as much on a success.
