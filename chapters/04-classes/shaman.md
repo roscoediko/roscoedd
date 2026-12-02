@@ -118,7 +118,7 @@ Your maximum Mana increases by your Spirit score. Your totems reach 60 feet and 
 
 | Totem | Element | Level | Mana | Effect |
 |---|---|---|---|---|
-| **Stoneskin** | Earth | 1st | 1 / 2 / 3 | Damage affected creatures take from melee attacks is reduced by 1 *(III 2)*. |
+| **Stoneskin** | Earth | 1st | 1 / 2 / 3 | Damage affected creatures take from melee attacks is reduced by 1. |
 | **Earthbind** | Earth | 2nd | 2 | Hostile creatures within 20 ft of the totem have their speed halved. |
 | **Stoneclaw** | Earth | 3rd | 2 | The totem has 5 × your level hit points. At the start of each of your turns, each hostile creature within 10 ft of it must succeed on a Spirit save or be Taunted by the totem until the start of your next turn. |
 | **Strength of Earth** | Earth | 4th | 2 / 3 / 4 | Once per turn, add **1d4** to one weapon damage roll *(II 1d6, III 1d8)*. |
@@ -127,7 +127,7 @@ Your maximum Mana increases by your Spirit score. Your totems reach 60 feet and 
 | **Fire Nova** | Fire | 4th | 3 / 5 / 7 | At the start of your next turn, the totem explodes. Each hostile creature within 10 ft makes an Agility save, taking **2d8** Fire damage on a failure or half on a success *(II 4d8, III 6d8)*. The totem is then destroyed. Cooldown. |
 | **Frost Resistance** | Fire | 8th | 2 | Minor resistance to Frost damage. |
 | **Magma** | Fire | 9th | 4 / 6 | At the start of each of your turns, each hostile creature within 10 ft takes **2d4** Fire damage *(III 3d4)*. |
-| **Healing Stream** | Water | 7th | 2 / 3 / 4 | At the start of each of your turns, affected creatures regain **2** hit points *(II 3, III 4)*. |
+| **Healing Stream** | Water | 7th | 2 / 3 / 4 | At the start of each of your turns, affected creatures regain **1** hit point *(II 2, III 3)*. |
 | **Poison Cleansing** | Water | 8th | 2 | At the start of each of your turns, one poison on one affected creature ends. |
 | **Mana Spring** | Water | 9th | 3 / 4 | At the start of each of your turns, affected creatures regain **2** Mana *(III 3)*. |
 | **Fire Resistance** | Water | 10th | 2 | Minor resistance to Fire damage. |

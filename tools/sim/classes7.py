@@ -752,7 +752,7 @@ class Rogue(Az):
                 self.energy -= ss_cost
                 ss_n = (1 if self.level >= 2 else 0) if self.tr == 1 else 2          # Sinister Strike 1d4 / 2d6 / 2d6
                 self.hit(battle, tgt, 6, extra=ss_n, builder=True, extra_die=4 if self.level < 9 else 6,
-                         flat=2 * self.tal("aggression"))
+                         flat=2 * self.tal("aggression") + (2 if self.tr >= 3 else 0))
             else:
                 self.hit(battle, tgt, 6)
         tgt = self.focus_target(battle)
@@ -889,7 +889,7 @@ class Mage(Az):
             tgt = self.focus_target(battle)
             self.spend(1 + r)
             self.fb_cd = 0 if self.level >= 11 else 2                # Spellweaver (11th): no Cooldown
-            self.fire_hit(battle, tgt, (1, 3, 4)[r - 1], 8, crit_range=20 - self.tal("incineration"), cost=1 + r)
+            self.fire_hit(battle, tgt, (1, 3, 6)[r - 1], 8, crit_range=20 - self.tal("incineration"), cost=1 + r)
         foes = battle.enemies_of(self)
         if not foes:
             return
@@ -956,7 +956,7 @@ class Mage(Az):
         cost = 2 * r - (1 if self.tal("imp_fireball") >= 2 else 0)
         if self.mana >= cost:
             self.spend(cost)
-            if (self.fire_hit(battle, tgt, 2, 10, cost=cost) if r == 1 else self.fire_hit(battle, tgt, (8, 14)[r - 2], 8, cost=cost)) and tgt.alive:
+            if (self.fire_hit(battle, tgt, 2, 10, cost=cost) if r == 1 else self.fire_hit(battle, tgt, (8, 18)[r - 2], 8, cost=cost)) and tgt.alive:
                 burn_n = r * (2 if self.tal("imp_fireball") else 1)
                 tgt.dots = [x for x in tgt.dots if x["name"] != "fireball"]
                 tgt.dots.append({"name": "fireball", "rounds": 1, "src": self, "dmg": lambda: d.d(4, burn_n)})
@@ -1045,7 +1045,7 @@ class Priest(Az):
             self.use("fade")                                         # Fade: attacks against you have disadvantage
             self.spend(1)
             self.cond["evasion"] = NEXT_TURN
-        elif self.level >= 7 and (worst.down or pct(worst) < 0.35) and self.mana >= 3 + 2 * r:
+        elif self.level >= 7 and (worst.down or pct(worst) < 0.35) and self.mana >= 3 + 2 * r + 3 + 4:
             self.spend(3 + 2 * r)                                    # Flash Heal (Rank II/III)
             self.cure(battle, worst, self.hd(battle, 1 + r) + self.heal_bonus(), action=False)
         elif self.maybe_potion(battle):
@@ -1161,7 +1161,7 @@ class Hunter(Az):
         self.ac = leather(level) + self.m("agi") + armor_quality(level)
         self.atk = self.m("agi") + self.pb + self.gear + 1               # Archery
         self.ammo = 1 if level >= 5 else 0
-        self.hawk = (1 if level < 9 else (2 if level < 15 else 3)) if level >= 4 else 0
+        self.hawk = (1 if level < 9 else (3 if level < 15 else 5)) if level >= 4 else 0
         self.crit_at = 20 - self.tal("lethal_shots") - (1 if level >= 17 else 0)   # Deadly Aim
         self.reset_fight()
 
@@ -1208,7 +1208,7 @@ class Hunter(Az):
         dmg = d.d(8, n) + self.m("agi") + self.gear + self.ammo + self.hawk + buff_bonus(self, battle) + d.d(6, extra * n)
         if self.mark is tgt and (self.level >= 11 or getattr(self, "_mark_turn", None) != battle.round):
             self._mark_turn = battle.round                            # Hunter's Mark: once per turn (every hit from 11th)
-            dmg += d.d(RANK_DIE[self.r])
+            dmg += d.d(8, 2) if self.r >= 3 else d.d(RANK_DIE[self.r])   # Hunter's Mark 1d4 / 1d6 / 2d8
         if self.tal("imp_hawk") and self.hawk and d.d20() >= 21 - self.tal("imp_hawk"):
             self.quick = True
         battle.deal(self, tgt, dmg)
@@ -1307,6 +1307,7 @@ class Warlock(Az):
     def reset_fight(self):
         super().reset_fight()
         self.fear_t = None
+        self.fears = 0
         self.trance = False
         self.soulfire = None
         self.infernal = 0
@@ -1339,7 +1340,7 @@ class Warlock(Az):
 
     def bolt(self, battle, tgt, free_rank1=False):
         d, r = battle.dice, self.r
-        n = 2 if free_rank1 else (2, 5, 8)[r - 1]                      # Shadow Bolt 2d6 / 5d6 / 8d6
+        n = 2 if free_rank1 else (2, 5, 12)[r - 1]                     # Shadow Bolt 2d6 / 5d6 / 12d6
         hit, crit, _ = battle.attack_roll(self, tgt, self.spell_atk, 0, False)
         if hit:
             battle.deal(self, tgt, d.d(6, n * (2 if crit else 1)) + self.gear + self.m("int") + self.tal("shadow_mastery"))
@@ -1354,7 +1355,7 @@ class Warlock(Az):
     def corruption(self, battle, tgt):
         self.spend(1 + self.r)
         r = self.r
-        k = (1, 3, 4)[r - 1]                                         # Corruption 1d6 / 3d6 / 4d6
+        k = (1, 3, 5)[r - 1]                                         # Corruption 1d6 / 3d6 / 5d6
         tgt.dots.append({"name": "corruption", "rounds": 4, "src": self, "dmg": lambda: battle.dice.d(6, k)})
 
     def take_turn(self, battle):
@@ -1573,7 +1574,7 @@ class Paladin(Az):
                     dmg += 2 * self.tal("vengeance")                   # Vengeance
                 if crit and self.tal("vengeance"):
                     self.veng = battle.round
-                if self.level >= 11:
+                if self.level >= 11 and not getattr(self, "NO_STRIKES", False):
                     dmg += d.d(8, (2 if self.level >= 17 else 1) * (2 if crit else 1))   # Holy Strikes (2d8 at 17th)
                 if self.seal and getattr(self, "_seal_turn", None) != battle.round:
                     self._seal_turn = battle.round                     # Seal of Righteousness: once per turn
@@ -1644,7 +1645,7 @@ class Shaman(Az):
         if self.stream:
             for p in self.patients(battle):
                 if not p.down:
-                    battle.heal(self, p, 1 + self.r + self.tal("restorative_totems"))
+                    battle.heal(self, p, self.r + self.tal("restorative_totems"))   # Healing Stream 1 / 2 / 3
 
     def on_enemy_cast(self, battle, caster):
         if self.level >= 2 and not self.reaction_used and self.shock_cd == 0 and self.mana >= 1 + self.r and self.alive:
@@ -1689,7 +1690,7 @@ class Shaman(Az):
                         set_buff(p, "strength_earth", RANK_DIE[self.r], 99)
                 else:
                     for p in pats:
-                        p.flat_reduction = (1, 1, 2)[self.r - 1]            # Stoneskin 1 / 1 / 2
+                        p.flat_reduction = 1                                # Stoneskin: 1 at every rank
             elif w == "fire":
                 self.searing = True
             elif w == "water":

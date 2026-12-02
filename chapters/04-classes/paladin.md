@@ -130,7 +130,7 @@ Your maximum Mana increases by your Spirit score. Your Judgements deal or restor
 
 | Aura | Level | Effect |
 |---|---|---|
-| **Devotion** | 1st | +1 to AC for you. With Improved Devotion Aura, also for allies within 10 feet of you. |
+| **Devotion** | 1st | +1 to AC for allies within 10 feet of you (not you). |
 | **Retribution** | 6th | When a hostile creature hits an affected creature with a melee attack, the attacker takes **1d4** Holy damage *(II 1d6, III 1d8)*. |
 | **Concentration** | 8th | Advantage on Concentration saving throws. |
 | **Shadow Resistance** | 10th | Minor resistance to Shadow damage. |
@@ -145,7 +145,7 @@ Your maximum Mana increases by your Spirit score. Your Judgements deal or restor
 | **Protection** | 4th | *Special:* lasts until the start of your next turn. The target is immune to Physical damage but can't make weapon attacks. It gains Forbearance (see Divine Shield). Once you give this Blessing, you can't give it again until you finish a short or long rest. |
 | **Wisdom** | 5th | The target's Spirit Regeneration restores +1 Mana *(II +2, III +3)*, even on turns after it spent Mana. |
 | **Freedom** | 6th | *Special:* lasts 1 minute. The target ignores speed reductions and is immune to the Grappled and Restrained conditions. Once you give this Blessing, you can't give it again until you finish a short or long rest. |
-| **Salvation** | 9th | The first attack roll made against the target each round takes a −2 penalty, unless the attacker is Taunted by the target. *(Give this to the party's casters, not the tank.)* |
+| **Salvation** | 9th | The first attack roll made against the target each round takes a −1 penalty, unless the attacker is Taunted by the target. *(Give this to the party's casters, not the tank.)* |
 | **Light** | 14th | Healing spells cast on the target restore an extra **1d6** hit points *(III 2d6)*. |
 | **Sacrifice** | 16th | *Special:* lasts until the start of your next turn. Whenever the target takes damage, you take half of it instead (the target takes the rest). |
 
@@ -260,7 +260,7 @@ Each Undead within 30 feet of you must succeed on a Spirit saving throw or be Fr
 *The shield: Blessing of Kings, Blessing of Sanctuary and Holy Shield.*
 
 **Tier 1 (0 points)**
-- **Improved Devotion Aura (1 rank).** Devotion Aura also affects allies within 10 feet of you.
+- **Improved Devotion Aura (1 rank).** Devotion Aura also affects you.
 - **Redoubt (2 ranks).** When you take a critical hit, you gain +1 AC per rank until the end of your next turn.
 - **Precision (1 rank).** +1 to melee weapon attack rolls.
 - **Guardian's Favor (1 rank).** You can give Blessing of Protection and Blessing of Freedom twice between rests.

@@ -94,8 +94,8 @@ def day_buffs(pcs):
     dev = 1 if pal else 0                                            # Devotion Aura
     for p in pcs:
         # Devotion Aura reaches allies within 5 ft (the tank the paladin fights beside); Aura Mastery (17th): everyone.
-        # Devotion Aura affects the paladin; Improved Devotion Aura (not in the retribution build) extends it to allies.
-        near = isinstance(p, C.Paladin)
+        # Devotion Aura reaches allies within 10 ft, not the paladin; a retribution paladin on the flank reaches no one.
+        near = False
         ac = mark + (dev if near else 0)
         if druid and druid.r >= 2:
             p.saves = {k: v + 1 for k, v in p.saves.items()}         # Mark of the Wild Rank II: +1 saves
@@ -116,6 +116,10 @@ def healthstones(pcs):
                 p.hs_bonus = w.m("int")
 
 
+BLESS_CAP = lambda pal: max(1, pal.m("spi") + 1)
+SALVATION = True
+
+
 def fight_buffs(pcs):
     """Blessings, recast before each fight: 1 Mana per creature (keeps 3 Mana for a seal and a heal).
     Might for weapon users; from 9th, Salvation for the back line. Greater Blessings (18th): 4 Mana per blessing, everyone."""
@@ -124,7 +128,7 @@ def fight_buffs(pcs):
             die = (6 if pal.r >= 3 else 4) + (2 if pal.tal("imp_might") else 0)   # Might: d4, d6 at Rank III; Improved +1 size
             shout = any(isinstance(w, C.Warrior) for w in pcs)
             alive = [p for p in pcs if not p.dead]
-            back = [p for p in alive if not p.melee and p.role != "tank"] if pal.level >= 9 else []
+            back = [p for p in alive if not p.melee and p.role != "tank"] if (pal.level >= 9 and SALVATION) else []
             front = [p for p in alive if p not in back]
             if shout and not pal.tal("imp_might"):
                 front = []                                           # Battle Shout already covers it
@@ -139,7 +143,7 @@ def fight_buffs(pcs):
                                 p.cond["salvation"] = 99
                 continue
             order = back + sorted(front, key=lambda p: (p.role == "healer", not p.melee))
-            cap = max(1, pal.m("spi") + 1)                           # Blessings on at most Spirit modifier + 1 creatures
+            cap = BLESS_CAP(pal)                                     # creatures that can hold your Blessings
             for p in order[:cap]:
                 if pal.mana <= 3:
                     break

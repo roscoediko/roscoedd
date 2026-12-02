@@ -168,7 +168,7 @@ def cr_for_xp(xp: float) -> float:
     return keys[-1] if xp > XP_BY_CR[keys[-1]] else keys[0]
 
 
-SALVATION_PENALTY = 2                    # 0 = disadvantage; otherwise a flat penalty to the first attack each round
+SALVATION_PENALTY = 1                    # 0 = disadvantage; otherwise a flat penalty to the first attack each round
 LEVEL_SCALE: dict[int, float] = {}       # calibration override: multiplies HP and damage at a level
 
 
