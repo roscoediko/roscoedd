@@ -896,7 +896,7 @@
     "2 Rage",
     "Defensive"
    ],
-   "text": "When a creature misses you with a melee attack, you strike back: it takes **4 + your Strength modifier** damage of your weapon's type. No attack roll is needed. This counts as a hit with your weapon: its magic bonus applies and you gain 1 Rage. *Rank II: 6 + Strength modifier. Rank III: 8 + Strength modifier.*",
+   "text": "When a creature misses you with a melee attack, you strike back: it takes **4 + your Strength modifier** damage of your weapon's type. No attack roll is needed. This counts as a hit with your weapon: its magic bonus applies and you gain 1 Rage. *Rank II: 8 + Strength modifier. Rank III: 12 + Strength modifier.*",
    "action": "Reaction",
    "type": "Reaction",
    "cost": {
@@ -910,8 +910,8 @@
    "perRest": null,
    "ranks": [
     "4 + your Strength modifier",
-    "6 + Strength modifier",
-    "8 + Strength modifier"
+    "8 + Strength modifier",
+    "12 + Strength modifier"
    ],
    "level": 5
   },

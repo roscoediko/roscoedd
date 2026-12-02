@@ -257,3 +257,15 @@ Levels 1–4 pass nearly everything (two marginal Mage solo results). From 5th l
 | P1 L19 | spread 18 (Druid 67, Mage 50) | 19th is a hard level (56% average) |
 
 **Known limits.** At high levels, success against a pull is a cliff: five elites win about 97% of days and six elites 55–80%, so the reference pull sits on a steep slope and the class spreads at 13th–20th are noisy (±5 points). Levels 13 and 19 come out harder than their neighbours (52–56% average). Healers can't solo at 18th–20th. The simulator has no positioning, and monsters always prefer melee targets 3 : 1. **Levels 1–7 are the best-tested range;** use playtesting to confirm the high levels.
+
+
+## Round 5: Evocation and Revenge follow-up (r4m–r4o)
+
+| Round | Change | Failing checks |
+|---|---|---|
+| r4m | Evocation at 3rd, once per short rest (twice from 11th); Revenge fixed 4/6/8 + Str | 17 |
+| r4n | Revenge counts as a weapon hit (magic bonus, +1 Rage); Evocation once per short rest at all levels | 14 |
+| r4o (9th–20th only) | Revenge 4/8/12 + Str | 8 at 9th–20th (10 in r4n) |
+
+Combined with r4n's levels 1–8, the current state has **12 failing checks** (v1.0 had 9). Mage party damage is back in band. Still open:
+Warrior tanks trail Druid tanks at 13th and 18th (by 11–13 points), and the earlier Mage/Warlock solo flags remain. These are for the next balance pass.

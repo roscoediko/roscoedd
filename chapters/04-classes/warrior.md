@@ -187,7 +187,7 @@ Format: **Name** *(Type · Rage cost · Stances)*. "Any" means every stance.
 
 **Retaliation** *(Desperate Measure · Bonus Action · 0 Rage · Battle).* Until the start of your next turn, whenever a creature within your reach hits you with a melee attack, you can make one melee weapon attack against it. This doesn't use your reaction.
 
-**Revenge** *(Reaction · 2 Rage · Defensive).* When a creature misses you with a melee attack, you strike back: it takes **4 + your Strength modifier** damage of your weapon's type. No attack roll is needed. This counts as a hit with your weapon: its magic bonus applies and you gain 1 Rage. *Rank II: 6 + Strength modifier. Rank III: 8 + Strength modifier.*
+**Revenge** *(Reaction · 2 Rage · Defensive).* When a creature misses you with a melee attack, you strike back: it takes **4 + your Strength modifier** damage of your weapon's type. No attack roll is needed. This counts as a hit with your weapon: its magic bonus applies and you gain 1 Rage. *Rank II: 8 + Strength modifier. Rank III: 12 + Strength modifier.*
 
 **Shield Bash** *(Reaction · 2 Rage · Battle, Defensive; requires a shield).* When a creature within 5 feet of you casts a spell, bash it with your shield. Make a melee weapon attack (1d4 + your Strength modifier bludgeoning damage). On a hit, the spell is **interrupted**.
 
