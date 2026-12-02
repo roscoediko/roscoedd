@@ -26,7 +26,7 @@ Shamans are spiritual guides for the Horde and a true hybrid class. They can hea
 
 | Level | Prof. Bonus | Features | Base Mana | Talent Points |
 |---|---|---|---|---|
-| 1st | +2 | Mana, Spellcasting, Totems, Weapon Imbues | 10 | — |
+| 1st | +2 | Mana, Spellcasting, Spiritual Flow, Totems, Weapon Imbues | 10 | — |
 | 2nd | +2 | Talents, Shocks | 12 | 1 |
 | 3rd | +2 | — | 14 | 2 |
 | 4th | +2 | Ability Score Improvement | 16 | 3 |
@@ -48,6 +48,10 @@ Shamans are spiritual guides for the Horde and a true hybrid class. They can hea
 | 20th | +6 | Farseer | 48 | 19 |
 
 ## Class Features
+
+### 1st Level: Spiritual Flow
+
+Your Spirit keeps refilling you even while you work. Your Spirit Regeneration also works on turns after you spent Mana, at half the normal amount (minimum 1).
 
 ### 1st Level: Mana and Spellcasting
 
@@ -132,7 +136,7 @@ Your maximum Mana increases by your Spirit score. Your totems reach 60 feet and 
 | **Nature Resistance** | Air | 10th | 2 | Minor resistance to Nature damage. |
 | **Windfury** | Air | 11th | 3 / 4 | Once per turn, when an affected creature hits with a melee weapon attack, it rolls a d6. On a 6, it can make one extra melee attack. |
 | **Windwall** | Air | 12th | 2 | Ranged weapon attacks against affected creatures deal 1d6 less damage. |
-| **Grace of Air** | Air | 14th | 3 | Affected creatures gain +1 to AC and to Agility checks. |
+| **Grace of Air** | Air | 14th | 3 | Affected creatures gain +1 to Agility saving throws and Agility checks. |
 | **Tranquil Air** | Air | 17th | 3 | The first attack roll made against each affected creature each round has disadvantage, unless the attacker is Taunted by that creature. *(The Horde's answer to Blessing of Salvation.)* |
 
 ## Weapon Imbues
@@ -159,10 +163,10 @@ Your maximum Mana increases by your Spirit score. Your totems reach 60 feet and 
 | 8th | Cure Disease, Frost Resistance Totem, Poison Cleansing Totem, Water Breathing |
 | 9th | Far Sight, Magma Totem, Mana Spring Totem |
 | 10th | Astral Recall, Fire Resistance Totem, Grounding Totem, Nature Resistance Totem, Water Walking, Windfury Weapon |
-| 11th | Chain Lightning, Windfury Totem |
+| 11th | Chain Heal, Chain Lightning, Windfury Totem |
 | 12th | Windwall Totem |
 | 13th | Disease Cleansing Totem |
-| 14th | Chain Heal, Grace of Air Totem |
+| 14th | Grace of Air Totem |
 | 17th | Tranquil Air Totem |
 
 ### Shocks *(shared Cooldown)*

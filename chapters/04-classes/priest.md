@@ -24,7 +24,7 @@ Priests are the party's healers, and their Mana pool is the real health bar of e
 
 | Level | Prof. Bonus | Features | Base Mana | Talent Points |
 |---|---|---|---|---|
-| 1st | +2 | Mana, Spellcasting, Wand Training, Empowered Spells | 10 | — |
+| 1st | +2 | Mana, Spellcasting, Wand Training, Empowered Spells, Spiritual Flow | 10 | — |
 | 2nd | +2 | Talents | 12 | 1 |
 | 3rd | +2 | — | 14 | 2 |
 | 4th | +2 | Ability Score Improvement, Racial Prayers | 16 | 3 |
@@ -46,6 +46,10 @@ Priests are the party's healers, and their Mana pool is the real health bar of e
 | 20th | +6 | High Priest | 48 | 19 |
 
 ## Class Features
+
+### 1st Level: Spiritual Flow
+
+Your Spirit keeps refilling you even while you work. Your Spirit Regeneration also works on turns after you spent Mana, at half the normal amount (minimum 1).
 
 ### 1st Level: Mana
 
@@ -171,7 +175,7 @@ Choose a creature you can see. On an ally, end one harmful magical effect. On an
 You fade from your enemies' attention. Until the start of your next turn, attack rolls against you have disadvantage, and any creature Taunted by you is no longer Taunted. Once you cast Fade, you can't do so again until you finish a short or long rest.
 
 **Inner Fire** · *Holy · Action · Self · Mana 2 (one rank) · armor spell*
-For 8 hours, while you wear no armor, your base AC is 13 + your Agility modifier (14 at 9th level, 15 at 15th). Your melee weapon hits deal +1 damage.
+For 8 hours, while you wear no armor, your base AC is 13 + your Agility modifier (15 at 9th level, 16 at 15th). Your melee weapon hits deal +1 damage.
 
 **Levitate** · *Holy · Action · Touch · Mana 3 (one rank)*
 For 10 minutes, the target hovers a few inches above the ground. It can walk across water and other liquids, and it takes no falling damage. The spell ends if the target takes damage.
@@ -197,7 +201,7 @@ For 1 hour, the target has minor resistance to Shadow damage and advantage on sa
 ### Holy and Shadow Damage
 
 **Holy Fire** · *Holy · Action · 60 ft · Mana 5 / 7 / 9*
-Make a ranged spell attack. On a hit, the target takes **2d8** Holy damage and burns for **1d6** Holy damage at the start of each of its next 2 turns. *Rank II: 4d8 + 2d6. Rank III: 5d8 + 3d6.*
+Make a ranged spell attack. On a hit, the target takes **2d8** Holy damage and burns for **1d6** Holy damage at the start of each of its next 2 turns. *Rank II: 4d8 + 2d6. Rank III: 7d8 + 3d6.*
 
 **Mind Blast** · *Shadow · Action · 60 ft · Mana 4 / 6 / 8 · Cooldown*
 Make a ranged spell attack. On a hit, the target takes **2d8** Shadow damage. *Rank II: 4d8. Rank III: 6d8.*
@@ -209,7 +213,7 @@ Each creature of your choice within 10 feet of you must succeed on a Spirit savi
 A creature you can see takes **1d6** Shadow damage at the start of each of its turns for 3 rounds. There's no save or attack roll. A creature can have only one Shadow Word: Pain on it at a time. *Rank II: 2d6. Rank III: 3d6.*
 
 **Smite** · *Holy · Action · 60 ft · Mana 3 / 5 / 7*
-Make a ranged spell attack. On a hit, the target takes **2d6** Holy damage. *Rank II: 4d6. Rank III: 6d6.*
+Make a ranged spell attack. On a hit, the target takes **2d8** Holy damage. *Rank II: 4d8. Rank III: 6d8.*
 
 ---
 

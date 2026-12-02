@@ -197,7 +197,7 @@ Format: **Name** *(Type · Energy cost)*.
 
 **Rupture** *(Finisher · 2 Energy).* The target bleeds for **1d4 per Combo Point** slashing damage at the start of each of its turns, for the next 2 rounds. Creatures without blood are immune. *Rank II: d6s. Rank III: d8s.*
 
-**Slice and Dice** *(Finisher · 2 Energy).* You fight in a blur for 2 rounds per Combo Point spent. While it lasts, each of your weapon hits deals an extra **1d4** damage. *Rank II: 1d6. Rank III: 1d8.*
+**Slice and Dice** *(Finisher · 2 Energy).* You fight in a blur for 2 rounds per Combo Point spent. While it lasts, once on each of your turns, one of your weapon hits deals an extra **1d4** damage. *Rank II: 1d6. Rank III: 1d8.*
 
 ### Other Techniques
 

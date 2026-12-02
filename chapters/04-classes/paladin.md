@@ -78,7 +78,7 @@ You gain your first talent point and choose from the Holy, Protection and Retrib
 
 ### 2nd Level: Blessings
 
-You can give **Blessings**. A Blessing is a bonus action that costs 1 Mana and lasts 10 minutes on one creature within 30 feet. A creature can have only one Blessing **from you** at a time, but it can have Blessings from more than one paladin.
+You can give **Blessings**. A Blessing is a bonus action that costs 1 Mana and lasts 10 minutes on one creature within 30 feet. A creature can have only one Blessing **from you** at a time, but it can have Blessings from more than one paladin. You can keep Blessings on a number of creatures equal to your Spirit modifier + 1 (minimum 1) at a time.
 
 ### 4th, 8th, 12th, 16th and 19th Levels: Ability Score Improvement
 
@@ -90,7 +90,7 @@ When you take the Attack action on your turn, you can attack twice instead of on
 
 ### 11th Level: Holy Strikes
 
-Your weapon is charged with the Light. Your melee weapon hits deal an extra **1d8** Holy damage.
+Your weapon is charged with the Light. Your melee weapon hits deal an extra **1d8** Holy damage (**2d8** at 17th level).
 
 ### 11th Level: Efficient Casting
 
@@ -104,7 +104,7 @@ You learn **Summon Warhorse** at 14th level and **Summon Charger** at 20th level
 
 ### 17th Level: Aura Mastery
 
-Your Auras reach 60 feet.
+Your Auras reach 60 feet, and Greater Blessings aren't limited by your Spirit modifier.
 
 ### 18th Level: Greater Blessings
 
@@ -130,7 +130,7 @@ Your maximum Mana increases by your Spirit score. Your Judgements deal or restor
 
 | Aura | Level | Effect |
 |---|---|---|
-| **Devotion** | 1st | +1 to AC for you and allies within **5 feet** of you (usually the tank you fight beside); +2 at 15th level. |
+| **Devotion** | 1st | +1 to AC for you. With Improved Devotion Aura, also for allies within 10 feet of you. |
 | **Retribution** | 6th | When a hostile creature hits an affected creature with a melee attack, the attacker takes **1d4** Holy damage *(II 1d6, III 1d8)*. |
 | **Concentration** | 8th | Advantage on Concentration saving throws. |
 | **Shadow Resistance** | 10th | Minor resistance to Shadow damage. |
@@ -260,7 +260,7 @@ Each Undead within 30 feet of you must succeed on a Spirit saving throw or be Fr
 *The shield: Blessing of Kings, Blessing of Sanctuary and Holy Shield.*
 
 **Tier 1 (0 points)**
-- **Improved Devotion Aura (1 rank).** Devotion Aura gives 1 extra AC.
+- **Improved Devotion Aura (1 rank).** Devotion Aura also affects allies within 10 feet of you.
 - **Redoubt (2 ranks).** When you take a critical hit, you gain +1 AC per rank until the end of your next turn.
 - **Precision (1 rank).** +1 to melee weapon attack rolls.
 - **Guardian's Favor (1 rank).** You can give Blessing of Protection and Blessing of Freedom twice between rests.
