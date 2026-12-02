@@ -17,3 +17,4 @@ export * from "./variants";
 export * from "./companions";
 export * from "./aspects";
 export * from "./forms";
+export * from "./boons";

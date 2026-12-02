@@ -1527,6 +1527,7 @@
   }
  },
  "companions": [],
+ "boons": [],
  "tips": [
   "**Open with Charge.** It is free Rage and pins your target.",
   "**Spend Rage, don't sit on it.** It drops to 0 after every fight. Heroic Strike is your default use for spare Rage.",

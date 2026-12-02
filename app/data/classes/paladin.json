@@ -1240,6 +1240,228 @@
   }
  },
  "companions": [],
+ "boons": [
+  {
+   "id": "righteousness",
+   "kind": "seal",
+   "name": "Seal of Righteousness",
+   "level": 1,
+   "mana": [
+    2,
+    3,
+    4
+   ],
+   "effect": "Once per turn, a weapon hit deals +**1d4** Holy damage *(II 1d6, III 1d8)*.",
+   "dice": [
+    "1d4",
+    "1d6",
+    "1d8"
+   ],
+   "judgement": "The target takes **2d6** Holy damage *(II 3d6, III 4d6)*.",
+   "judgementDice": [
+    "2d6",
+    "3d6",
+    "4d6"
+   ]
+  },
+  {
+   "id": "crusader",
+   "kind": "seal",
+   "name": "Seal of the Crusader",
+   "level": 2,
+   "mana": [
+    2,
+    3,
+    4
+   ],
+   "effect": "+1 to your weapon attack rolls.",
+   "dice": null,
+   "judgement": "For 1 minute, Holy damage against the target from anyone deals +**1d4** on one roll *(II 1d6, III 1d8)*.",
+   "judgementDice": [
+    "1d4",
+    "1d6",
+    "1d8"
+   ]
+  },
+  {
+   "id": "justice",
+   "kind": "seal",
+   "name": "Seal of Justice",
+   "level": 8,
+   "mana": [
+    3
+   ],
+   "effect": "Once per turn, when you hit and roll a 6 on a d6, the target makes a Stamina save or is Stunned until the start of your next turn.",
+   "dice": null,
+   "judgement": "For 1 minute, the target can't take the Dash action, and its speed can't exceed 15 feet.",
+   "judgementDice": null
+  },
+  {
+   "id": "light",
+   "kind": "seal",
+   "name": "Seal of Light",
+   "level": 10,
+   "mana": [
+    3,
+    4
+   ],
+   "effect": "Once per turn, when you hit, you regain **1d6** hit points *(III 2d6)*.",
+   "dice": [
+    "1d6",
+    "1d6",
+    "2d6"
+   ],
+   "judgement": "For 1 minute, once per turn, a creature that hits the target with a melee attack regains **1d6** hit points *(III 2d6)*.",
+   "judgementDice": [
+    "1d6",
+    "1d6",
+    "2d6"
+   ]
+  },
+  {
+   "id": "wisdom",
+   "kind": "seal",
+   "name": "Seal of Wisdom",
+   "level": 13,
+   "mana": [
+    3,
+    4
+   ],
+   "effect": "Once per turn, when you hit, you regain 1 Mana *(III 2)*.",
+   "dice": null,
+   "judgement": "For 1 minute, once per turn, a creature that hits the target with a melee attack regains 1 Mana *(III 2)*.",
+   "judgementDice": null
+  },
+  {
+   "id": "devotion",
+   "kind": "aura",
+   "name": "Devotion Aura",
+   "level": 1,
+   "mana": [],
+   "effect": "+1 to AC for allies within 10 feet of you (not you).",
+   "dice": null
+  },
+  {
+   "id": "retribution",
+   "kind": "aura",
+   "name": "Retribution Aura",
+   "level": 6,
+   "mana": [],
+   "effect": "When a hostile creature hits an affected creature with a melee attack, the attacker takes **1d4** Holy damage *(II 1d6, III 1d8)*.",
+   "dice": [
+    "1d4",
+    "1d6",
+    "1d8"
+   ]
+  },
+  {
+   "id": "concentration",
+   "kind": "aura",
+   "name": "Concentration Aura",
+   "level": 8,
+   "mana": [],
+   "effect": "Advantage on Concentration saving throws.",
+   "dice": null
+  },
+  {
+   "id": "shadow-resistance",
+   "kind": "aura",
+   "name": "Shadow Resistance Aura",
+   "level": 10,
+   "mana": [],
+   "effect": "Minor resistance to Shadow damage.",
+   "dice": null
+  },
+  {
+   "id": "frost-resistance",
+   "kind": "aura",
+   "name": "Frost Resistance Aura",
+   "level": 11,
+   "mana": [],
+   "effect": "Minor resistance to Frost damage.",
+   "dice": null
+  },
+  {
+   "id": "fire-resistance",
+   "kind": "aura",
+   "name": "Fire Resistance Aura",
+   "level": 12,
+   "mana": [],
+   "effect": "Minor resistance to Fire damage.",
+   "dice": null
+  },
+  {
+   "id": "might",
+   "kind": "blessing",
+   "name": "Blessing of Might",
+   "level": 2,
+   "mana": [],
+   "effect": "Once per turn, add **1d4** to one weapon damage roll *(III 1d6)*.",
+   "dice": [
+    "1d4",
+    "1d4",
+    "1d6"
+   ]
+  },
+  {
+   "id": "protection",
+   "kind": "blessing",
+   "name": "Blessing of Protection",
+   "level": 4,
+   "mana": [],
+   "effect": "*Special:* lasts until the start of your next turn. The target is immune to Physical damage but can't make weapon attacks. It gains Forbearance (see Divine Shield). Once you give this Blessing, you can't give it again until you finish a short or long rest.",
+   "dice": null
+  },
+  {
+   "id": "wisdom",
+   "kind": "blessing",
+   "name": "Blessing of Wisdom",
+   "level": 5,
+   "mana": [],
+   "effect": "The target's Spirit Regeneration restores +1 Mana *(II +2, III +3)*, even on turns after it spent Mana.",
+   "dice": null
+  },
+  {
+   "id": "freedom",
+   "kind": "blessing",
+   "name": "Blessing of Freedom",
+   "level": 6,
+   "mana": [],
+   "effect": "*Special:* lasts 1 minute. The target ignores speed reductions and is immune to the Grappled and Restrained conditions. Once you give this Blessing, you can't give it again until you finish a short or long rest.",
+   "dice": null
+  },
+  {
+   "id": "salvation",
+   "kind": "blessing",
+   "name": "Blessing of Salvation",
+   "level": 9,
+   "mana": [],
+   "effect": "The first attack roll made against the target each round takes a −1 penalty, unless the attacker is Taunted by the target. *(Give this to the party's casters, not the tank.)*",
+   "dice": null
+  },
+  {
+   "id": "light",
+   "kind": "blessing",
+   "name": "Blessing of Light",
+   "level": 14,
+   "mana": [],
+   "effect": "Healing spells cast on the target restore an extra **1d6** hit points *(III 2d6)*.",
+   "dice": [
+    "1d6",
+    "1d6",
+    "2d6"
+   ]
+  },
+  {
+   "id": "sacrifice",
+   "kind": "blessing",
+   "name": "Blessing of Sacrifice",
+   "level": 16,
+   "mana": [],
+   "effect": "*Special:* lasts until the start of your next turn. Whenever the target takes damage, you take half of it instead (the target takes the rest).",
+   "dice": null
+  }
+ ],
  "tips": [
   "**The Seal–Judgement rhythm:** place a Seal, attack, Judge it, reseal. Both use your bonus action, so alternate them.",
   "**Blessings before the fight.** Might for warriors and rogues, Wisdom for casters, Salvation for anyone who doesn't want to be attacked.",

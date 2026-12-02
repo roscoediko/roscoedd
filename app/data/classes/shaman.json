@@ -1234,6 +1234,333 @@
   }
  },
  "companions": [],
+ "boons": [
+  {
+   "id": "stoneskin",
+   "kind": "totem",
+   "name": "Stoneskin Totem",
+   "level": 1,
+   "mana": [
+    1,
+    2,
+    3
+   ],
+   "effect": "Damage affected creatures take from melee attacks is reduced by 1.",
+   "dice": null,
+   "element": "Earth"
+  },
+  {
+   "id": "earthbind",
+   "kind": "totem",
+   "name": "Earthbind Totem",
+   "level": 2,
+   "mana": [
+    2
+   ],
+   "effect": "Hostile creatures within 20 ft of the totem have their speed halved.",
+   "dice": null,
+   "element": "Earth"
+  },
+  {
+   "id": "stoneclaw",
+   "kind": "totem",
+   "name": "Stoneclaw Totem",
+   "level": 3,
+   "mana": [
+    2
+   ],
+   "effect": "The totem has 5 × your level hit points. At the start of each of your turns, each hostile creature within 10 ft of it must succeed on a Spirit save or be Taunted by the totem until the start of your next turn.",
+   "dice": null,
+   "element": "Earth"
+  },
+  {
+   "id": "strength-of-earth",
+   "kind": "totem",
+   "name": "Strength of Earth Totem",
+   "level": 4,
+   "mana": [
+    2,
+    3,
+    4
+   ],
+   "effect": "Once per turn, add **1d4** to one weapon damage roll *(II 1d6, III 1d8)*.",
+   "dice": [
+    "1d4",
+    "1d6",
+    "1d8"
+   ],
+   "element": "Earth"
+  },
+  {
+   "id": "tremor",
+   "kind": "totem",
+   "name": "Tremor Totem",
+   "level": 6,
+   "mana": [
+    2
+   ],
+   "effect": "At the start of each of your turns, the Charmed and Frightened conditions and magical sleep end on affected creatures.",
+   "dice": null,
+   "element": "Earth"
+  },
+  {
+   "id": "searing",
+   "kind": "totem",
+   "name": "Searing Totem",
+   "level": 4,
+   "mana": [
+    2,
+    3,
+    4
+   ],
+   "effect": "At the start of each of your turns, the totem makes a ranged spell attack (your bonus) against a hostile creature within 20 ft, dealing **1d6** Fire damage *(II 2d6, III 3d6)*.",
+   "dice": [
+    "1d6",
+    "2d6",
+    "3d6"
+   ],
+   "element": "Fire"
+  },
+  {
+   "id": "fire-nova",
+   "kind": "totem",
+   "name": "Fire Nova Totem",
+   "level": 4,
+   "mana": [
+    3,
+    5,
+    7
+   ],
+   "effect": "At the start of your next turn, the totem explodes. Each hostile creature within 10 ft makes an Agility save, taking **2d8** Fire damage on a failure or half on a success *(II 4d8, III 6d8)*. The totem is then destroyed. Cooldown.",
+   "dice": [
+    "2d8",
+    "4d8",
+    "6d8"
+   ],
+   "element": "Fire"
+  },
+  {
+   "id": "frost-resistance",
+   "kind": "totem",
+   "name": "Frost Resistance Totem",
+   "level": 8,
+   "mana": [
+    2
+   ],
+   "effect": "Minor resistance to Frost damage.",
+   "dice": null,
+   "element": "Fire"
+  },
+  {
+   "id": "magma",
+   "kind": "totem",
+   "name": "Magma Totem",
+   "level": 9,
+   "mana": [
+    4,
+    6
+   ],
+   "effect": "At the start of each of your turns, each hostile creature within 10 ft takes **2d4** Fire damage *(III 3d4)*.",
+   "dice": [
+    "2d4",
+    "2d4",
+    "3d4"
+   ],
+   "element": "Fire"
+  },
+  {
+   "id": "healing-stream",
+   "kind": "totem",
+   "name": "Healing Stream Totem",
+   "level": 7,
+   "mana": [
+    2,
+    3,
+    4
+   ],
+   "effect": "At the start of each of your turns, affected creatures regain **1** hit point *(II 2, III 4)*.",
+   "dice": [
+    "1",
+    "2",
+    "4"
+   ],
+   "element": "Water"
+  },
+  {
+   "id": "poison-cleansing",
+   "kind": "totem",
+   "name": "Poison Cleansing Totem",
+   "level": 8,
+   "mana": [
+    2
+   ],
+   "effect": "At the start of each of your turns, one poison on one affected creature ends.",
+   "dice": null,
+   "element": "Water"
+  },
+  {
+   "id": "mana-spring",
+   "kind": "totem",
+   "name": "Mana Spring Totem",
+   "level": 9,
+   "mana": [
+    3,
+    4
+   ],
+   "effect": "At the start of each of your turns, affected creatures regain **2** Mana *(III 3)*.",
+   "dice": [
+    "2",
+    "2",
+    "3"
+   ],
+   "element": "Water"
+  },
+  {
+   "id": "fire-resistance",
+   "kind": "totem",
+   "name": "Fire Resistance Totem",
+   "level": 10,
+   "mana": [
+    2
+   ],
+   "effect": "Minor resistance to Fire damage.",
+   "dice": null,
+   "element": "Water"
+  },
+  {
+   "id": "disease-cleansing",
+   "kind": "totem",
+   "name": "Disease Cleansing Totem",
+   "level": 13,
+   "mana": [
+    2
+   ],
+   "effect": "As Poison Cleansing, but for diseases.",
+   "dice": null,
+   "element": "Water"
+  },
+  {
+   "id": "grounding",
+   "kind": "totem",
+   "name": "Grounding Totem",
+   "level": 10,
+   "mana": [
+    2
+   ],
+   "effect": "The next harmful spell that targets an affected creature targets the totem instead, destroying it.",
+   "dice": null,
+   "element": "Air"
+  },
+  {
+   "id": "nature-resistance",
+   "kind": "totem",
+   "name": "Nature Resistance Totem",
+   "level": 10,
+   "mana": [
+    2
+   ],
+   "effect": "Minor resistance to Nature damage.",
+   "dice": null,
+   "element": "Air"
+  },
+  {
+   "id": "windfury",
+   "kind": "totem",
+   "name": "Windfury Totem",
+   "level": 11,
+   "mana": [
+    3,
+    4
+   ],
+   "effect": "Once per turn, when an affected creature hits with a melee weapon attack, it rolls a d6. On a 6, it can make one extra melee attack.",
+   "dice": null,
+   "element": "Air"
+  },
+  {
+   "id": "windwall",
+   "kind": "totem",
+   "name": "Windwall Totem",
+   "level": 12,
+   "mana": [
+    2
+   ],
+   "effect": "Ranged weapon attacks against affected creatures deal 1d6 less damage.",
+   "dice": null,
+   "element": "Air"
+  },
+  {
+   "id": "grace-of-air",
+   "kind": "totem",
+   "name": "Grace of Air Totem",
+   "level": 14,
+   "mana": [
+    3
+   ],
+   "effect": "Affected creatures gain +1 to Agility saving throws and Agility checks.",
+   "dice": null,
+   "element": "Air"
+  },
+  {
+   "id": "tranquil-air",
+   "kind": "totem",
+   "name": "Tranquil Air Totem",
+   "level": 17,
+   "mana": [
+    3
+   ],
+   "effect": "The first attack roll made against each affected creature each round has disadvantage, unless the attacker is Taunted by that creature. *(The Horde's answer to Blessing of Salvation.)*",
+   "dice": null,
+   "element": "Air"
+  },
+  {
+   "id": "rockbiter",
+   "kind": "imbue",
+   "name": "Rockbiter Weapon",
+   "level": 1,
+   "mana": [],
+   "effect": "+**1d4** damage of the weapon's type *(II 1d6, III 1d8)*. Creatures you hit have disadvantage on attack rolls against creatures other than you until the end of your next turn.",
+   "dice": [
+    "1d4",
+    "1d6",
+    "1d8"
+   ]
+  },
+  {
+   "id": "flametongue",
+   "kind": "imbue",
+   "name": "Flametongue Weapon",
+   "level": 4,
+   "mana": [],
+   "effect": "+**1d4** Fire damage *(II 1d6, III 1d8)*.",
+   "dice": [
+    "1d4",
+    "1d6",
+    "1d8"
+   ]
+  },
+  {
+   "id": "frostbrand",
+   "kind": "imbue",
+   "name": "Frostbrand Weapon",
+   "level": 7,
+   "mana": [],
+   "effect": "Once per turn, +**1d4** Frost damage *(II 1d6, III 1d8)*, and the target's speed is reduced by 10 feet until the end of its next turn.",
+   "dice": [
+    "1d4",
+    "1d6",
+    "1d8"
+   ]
+  },
+  {
+   "id": "windfury",
+   "kind": "imbue",
+   "name": "Windfury Weapon",
+   "level": 10,
+   "mana": [],
+   "effect": "Once per turn, when you hit, roll a d6. On a 5–6, you make one extra melee attack against the same target, with +1d6 damage on a hit.",
+   "dice": null
+  }
+ ],
  "tips": [
   "**Totems before the fight.** At 5th level and up, one bonus action plants two of them. Choose for the fight: Strength of Earth and Windfury for a melee group, Mana Spring for casters, Tremor against fear-casters, Grounding against a caster boss.",
   "**Earth Shock is your interrupt.** Keep the shared Shock Cooldown free when an enemy caster is around.",

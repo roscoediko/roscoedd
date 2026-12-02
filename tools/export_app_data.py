@@ -481,6 +481,55 @@ def parse_companions(cid, text):
     return out
 
 
+def parse_boons(cid, text):
+    """Paladin Seals, Auras and Blessings; Shaman Totems and Weapon Imbues (their own tables in the chapter)."""
+    groups = {"paladin": [("Seals", "seal"), ("Auras", "aura"), ("Blessings", "blessing")],
+              "shaman": [("Totems", "totem"), ("Weapon Imbues", "imbue")]}.get(cid, [])
+    secs = dict(sections(text, 2))
+    out = []
+    for title, kind in groups:
+        rows = first_table(secs.get(title, ""))
+        if not rows:
+            continue
+        head = [h.lower() for h in rows[0]]
+        col = lambda name: next((i for i, h in enumerate(head) if h.startswith(name)), None)
+        for r in rows[1:]:
+            name = re.sub(r"\*", "", r[0]).strip()
+            lvl = int(re.match(r"(\d+)", r[col("level")]).group(1))
+            mana = [int(x) for x in re.findall(r"\d+", r[col("mana")])] if col("mana") is not None else []
+            effect_cols = [i for i, h in enumerate(head) if h.startswith(("effect", "while active"))]
+            effect = clean(r[effect_cols[0]]) if effect_cols else ""
+            judge = clean(r[col("judgement")]) if col("judgement") is not None else None
+
+            def dice(txt):
+                if not txt:
+                    return None
+                first = re.search(r"\*\*\+?(\d+d\d+|\d+)\*\*", txt)
+                if not first:
+                    return None
+                ii = re.search(r"(?<!I)II \+?(\d+d\d+|\d+)", txt)
+                iii = re.search(r"III \+?(\d+d\d+|\d+)", txt)
+                r1 = first.group(1)
+                r2 = ii.group(1) if ii else r1
+                return [r1, r2, iii.group(1) if iii else r2]
+            entry = {"id": slug(name.replace("the ", "")), "kind": kind, "name": name if kind != "seal" else f"Seal of {name}", "level": lvl,
+                     "mana": mana, "effect": effect, "dice": dice(r[effect_cols[0]] if effect_cols else "")}
+            if kind == "totem":
+                entry["element"] = r[col("element")].strip()
+                entry["name"] = f"{name} Totem"
+            if kind == "aura":
+                entry["name"] = f"{name} Aura"
+            if kind == "blessing":
+                entry["name"] = f"Blessing of {name}"
+            if kind == "imbue":
+                entry["name"] = f"{name} Weapon"
+            if judge is not None:
+                entry["judgement"] = judge
+                entry["judgementDice"] = dice(r[col("judgement")])
+            out.append(entry)
+    return out
+
+
 def parse_class(cid):
     text = (CH / "04-classes" / f"{cid}.md").read_text()
     name = re.match(r"# (.+)", text).group(1)
@@ -548,7 +597,7 @@ def parse_class(cid):
         "saves": saves,
         "skillChoices": {"count": int(sk.group(1)), "from": [s.strip() for s in sk.group(2).split(",")]} if sk else None,
         "levels": levels, "features": parse_features(text), "abilities": uniq,
-        "talentTrees": talents, "builds": builds, "startingKit": kit, "companions": parse_companions(cid, text), "tips": tips,
+        "talentTrees": talents, "builds": builds, "startingKit": kit, "companions": parse_companions(cid, text), "boons": parse_boons(cid, text), "tips": tips,
     }
     # validation
     if len(levels) != 20:
@@ -618,7 +667,7 @@ def main():
             "items.json": export_items(), "bestiary.json": export_bestiary()}
     classes = {cid: parse_class(cid) for cid in CLASSES}
     data["classes/index.json"] = {"classes": [{"id": c["id"], "name": c["name"], "primaryAbility": c["primaryAbility"],
-                                               "enabled": c["id"] in ("warrior", "rogue", "priest", "mage", "warlock", "hunter", "druid")} for c in classes.values()]}
+                                               "enabled": True} for c in classes.values()]}
     for cid, c in classes.items():
         data[f"classes/{cid}.json"] = c
     for p in PROBLEMS:

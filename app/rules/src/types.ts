@@ -100,8 +100,23 @@ export interface ClassData {
   talentTrees: TalentTree[];
   builds: { name: string; split: string; picks: string; howItPlays: string }[];
   companions?: CompanionDef[];
+  /** Paladin Seals, Auras, Blessings; Shaman Totems and Weapon Imbues. */
+  boons?: Boon[];
   startingKit: { a: { text: string; items: string[]; money: number }; b: { text: string; money: number } } | null;
   tips: string[];
+}
+
+export interface Boon {
+  id: string;
+  kind: "seal" | "aura" | "blessing" | "totem" | "imbue";
+  name: string;
+  level: number;
+  mana: number[];
+  effect: string;
+  dice: string[] | null;
+  element?: string;
+  judgement?: string;
+  judgementDice?: string[] | null;
 }
 
 /** A demon or pet. Stats are formulas in L (owner level) and PB, as written in the chapter. */
@@ -188,6 +203,10 @@ export interface BuffEffects {
   hpMaxPB?: boolean;
   /** Power Word: Fortitude: maximum (and current) hit points. */
   hpMax?: number;
+  /** +AC (Devotion Aura). */
+  ac?: number;
+  /** Spirit Regeneration bonus that also works after spending Mana (Blessing of Wisdom). */
+  regenAlways?: number;
   /** Heal over time (Renew): dice rolled at the start of each of the target's turns. */
   tick?: string;
   ticksLeft?: number;
@@ -243,6 +262,11 @@ export interface CombatState {
   aspects?: string[];
   ammoFired?: number;
   ammoRef?: string;
+  /** Paladin: active Seal and Aura. Shaman: totems by element and weapon imbue. */
+  seal?: string;
+  aura?: string;
+  totems?: Record<string, string>;
+  imbue?: string;
   potionUsed: boolean; // one potion per combat
   stance?: string;
   stanceChanged?: boolean; // Warrior: once per turn in combat

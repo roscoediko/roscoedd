@@ -181,3 +181,5 @@ table.shop .price { color: var(--gold); font-variant-numeric: tabular-nums; }
 .companion { border-color: #6b4fa0; }
 .bar.pet-hp .fill { background: #7d5bbf; }
 .shards { color: #c58bff; }
+.class-panel { border-color: #a08a3f; }
+.boons h4 { margin: 4px 0 0; }

@@ -6,6 +6,7 @@ import { ARMOR_SPELLS } from "./armorSpells";
 import { companionSheet, type CompanionSheet } from "./companions";
 import { formById } from "./forms";
 import { hawkBonus } from "./aspects";
+import { boonDice, findBoon, weaponExtras } from "./boons";
 import { talentEffects, type TalentEffects } from "./talentEffects";
 import { findTalent, talentAbility } from "./talents";
 import { ABILITY_IDS, type Ability, type AbilityId, type Character, type GameData, type Scores } from "./types";
@@ -160,6 +161,11 @@ export function knownAbilities(c: Character, data: GameData, fx?: TalentEffects)
     if (cost != null && cost > 0 && a.school && e.schoolCost[a.school]) cost = Math.max(1, cost + e.schoolCost[a.school]);
     if (cost != null && cost > 0 && a.type && e.typeCost[a.type]) cost = Math.max(1, cost + e.typeCost[a.type]);
     let dice = withModifiers(atRank(a.ranks, rank), a.text, mods);
+    if (a.id === "judgement") {
+      const seal = findBoon(c, data, "seal", c.state?.seal);
+      const jd = seal?.judgementDice?.[Math.min(rank, seal.judgementDice.length) - 1] ?? null;
+      dice = jd ? `${jd}${c.level >= 20 ? " + 2d8" : ""}` : null;
+    }
     if (dice && e.diceBonus[a.id]) dice = `${dice} + ${e.diceBonus[a.id]}`;
     return {
       ability: a,
@@ -211,6 +217,8 @@ export function derive(c: Character, data: GameData): Sheet {
   const stance = rules.stances?.(c.level).find((s) => s.id === c.state.stance);
   if (stance?.ac) acParts.push({ label: stance.name, value: stance.ac });
   if (fx.ac) acParts.push({ label: "Talents", value: fx.ac });
+  const buffAc = (c.state?.buffs ?? []).reduce((t, b) => t + (b.effects?.ac ?? 0), 0);
+  if (buffAc) acParts.push({ label: "Buffs", value: buffAc });
   // Druid forms: a form AC (or your normal AC plus a bonus, if higher), plus magic armor bonuses and form talents.
   const form = c.classId === "druid" ? formById(c.state?.form) : undefined;
   if (form) {
@@ -249,7 +257,9 @@ export function derive(c: Character, data: GameData): Sheet {
     .map(({ slot, w }) => {
       const finesse = w.properties.some((p) => p.startsWith("Finesse"));
       const ranged = w.category.toLowerCase().includes("ranged");
-      const ab = ranged ? mods.agi : finesse ? Math.max(mods.str, mods.agi) : mods.str;
+      // A shaman's imbued weapon can use Spirit for attack and damage.
+      const imbued = !ranged && c.classId === "shaman" && !!c.state?.imbue;
+      const ab = ranged ? mods.agi : Math.max(finesse ? Math.max(mods.str, mods.agi) : mods.str, imbued ? mods.spi : -99);
       const [dice, ...type] = w.damage.split(" ");
       // Off-hand (two-weapon) attacks don't add a positive ability modifier to damage, unless Dual Wield Specialization.
       const dws = c.talents?.["dual-wield-specialization"] ?? 0;
@@ -262,11 +272,13 @@ export function derive(c: Character, data: GameData): Sheet {
       const hawk = ranged && c.state?.aspects?.includes("hawk") ? hawkBonus(c.level) : 0;
       const ammo = ranged ? bestAmmo(c, data, w) : undefined;
       const total = bonus + hawk + (ammo?.bonus ?? 0) + (ranged ? fx.rangedDamage : 0);
+      const extras = slot === "offHand" ? [] : weaponExtras(c, data, !ranged);
+      const crusader = c.state?.seal === "crusader" ? 1 : 0;
       return {
         slot: slot as string,
         name: slot === "offHand" ? `${w.name} (off hand)` : w.name,
-        bonus: ab + pb + weaponBonus + attackBuff + (ranged ? archery + fx.rangedAttack : fx.meleeAttack),
-        damage: `${dice}${total ? (total > 0 ? ` + ${total}` : ` - ${-total}`) : ""} ${type.join(" ")}`.trim(),
+        bonus: ab + pb + weaponBonus + attackBuff + crusader + (ranged ? archery + fx.rangedAttack : fx.meleeAttack),
+        damage: `${dice}${total ? (total > 0 ? ` + ${total}` : ` - ${-total}`) : ""} ${type.join(" ")}${extras.map((x) => ` + ${x}`).join("")}`.trim(),
         properties: ammo ? [...w.properties, `${ammo.name} (${ammo.qty})`] : w.properties,
       };
     });

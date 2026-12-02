@@ -40,13 +40,13 @@
    "id": "paladin",
    "name": "Paladin",
    "primaryAbility": "str",
-   "enabled": false
+   "enabled": true
   },
   {
    "id": "shaman",
    "name": "Shaman",
    "primaryAbility": "spi",
-   "enabled": false
+   "enabled": true
   },
   {
    "id": "druid",

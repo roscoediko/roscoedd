@@ -7,6 +7,8 @@ export interface Support {
   kind: "heal" | "temp" | "buff";
   /** Up to how many targets (Prayer of Healing: the whole party). */
   targets: "one" | "many" | "self";
+  /** A fixed amount instead of dice (Lay on Hands: twice your level). */
+  fixed?: (level: number) => number;
   /** Buff details applied to the target. */
   effects?: (rank: number, dice: string | null) => BuffEffects;
 }
@@ -17,6 +19,7 @@ const BY_ID: Record<string, Support> = {
   "divine-spirit": { kind: "buff", targets: "one", effects: () => ({ spiritRegen: 2 }) },
   "power-infusion": { kind: "buff", targets: "one" },
   "prayer-of-healing": { kind: "heal", targets: "many" },
+  "lay-on-hands": { kind: "heal", targets: "one", fixed: (l) => 2 * l },
 };
 
 export function supportOf(a: Ability): Support | null {

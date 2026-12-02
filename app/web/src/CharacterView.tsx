@@ -12,6 +12,7 @@ import { RestTab } from "./Rest";
 import { InventoryTab } from "./Inventory";
 import { ShortRestDialog } from "./RestDialog";
 import { CompanionCard } from "./Companion";
+import { ClassPanel } from "./ClassPanel";
 import { variantsFor, formsFor, ASPECTS } from "@azeroth/rules";
 import { useEffect } from "react";
 import { itemInfo, supportOf as supportFor, wellFedEffects as wellFed } from "@azeroth/rules";
@@ -256,6 +257,8 @@ function Combat({ ctx, c, sheet }: { ctx: Ctx; c: Character; sheet: Sheet }) {
           act={act} onClose={() => setAttacking(null)} />
       )}
 
+      <ClassPanel ctx={ctx} c={c} act={act} />
+
       <CompanionCard ctx={ctx} c={c} sheet={sheet} act={act} />
 
       <AbilityList ctx={ctx} c={c} sheet={sheet} compact target={target} onAttack={(k) => setAttacking({ technique: k })} />
@@ -443,6 +446,7 @@ function AbilityList({ ctx, c, sheet, compact, target, onAttack }: {
         targets, kind: sup.kind, name: a.name, amount, text: a.text.replace(/\*/g, ""), buffId: a.id, effects: sup.effects?.(k.rank, k.dice),
       }).catch(() => {});
     if (sup.kind === "buff") send();
+    else if (sup.fixed) send(sup.fixed(c.level));
     else if (k.dice && /\dd\d/.test(k.dice)) ctx.roll({ title: a.name, dice: abilityDice(k.dice, c.state.comboPoints), who: c.name, onResult: (total) => send(total) });
   };
   const use = (k: KnownAbility, hit?: boolean) => {

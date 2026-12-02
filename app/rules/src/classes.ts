@@ -110,6 +110,25 @@ export const CLASS_RULES: Record<string, ClassRules> = {
     rankLevels: [5, 11],
     trackers: () => [],
   },
+  // Chapter 4, Paladin: Mana = Base Mana + Spirit modifier (+ Spirit score at 20th, Avatar of the Light).
+  paladin: {
+    resource: "mana",
+    resourceName: "Mana",
+    maxResource: (c, cls, mod, score) => tableColumn(cls, c.level, "Base Mana") + mod("spi") + (c.level >= 20 ? score("spi") : 0),
+    castingAbility: "spi",
+    rankLevels: [5, 11],
+    trackers: () => [],
+  },
+  // Chapter 4, Shaman: Mana = Base Mana + Spirit modifier (+ Spirit score at 20th, Farseer); Spiritual Flow; Reincarnation.
+  shaman: {
+    resource: "mana",
+    resourceName: "Mana",
+    maxResource: (c, cls, mod, score) => tableColumn(cls, c.level, "Base Mana") + mod("spi") + (c.level >= 20 ? score("spi") : 0),
+    castingAbility: "spi",
+    rankLevels: [5, 11],
+    trackers: (c) => (c.level >= 10 ? [{ id: "reincarnation", name: "Reincarnation", max: 1, reset: "long", featureId: "reincarnation" }] : []),
+    spiritualFlow: true,
+  },
   // Chapter 4, Warlock: as the Mage (Lord of Demons adds the Intellect score at 20th); Soul Shards; demons.
   warlock: {
     resource: "mana",
@@ -139,6 +158,8 @@ export const STARTING_EQUIPMENT: Record<string, { equipment: Character["equipmen
   warlock: { equipment: { armor: "robe-or-vestments", mainHand: "dagger", ranged: "apprentice-s-wand" } },
   hunter: { equipment: { armor: "leather-armor", mainHand: "handaxe", ranged: "shortbow" } },
   druid: { equipment: { armor: "leather-armor", mainHand: "quarterstaff" } },
+  paladin: { equipment: { armor: "chain-mail", shield: true, mainHand: "longsword" }, choices: { slot: "mainHand", options: ["longsword", "warhammer"] } },
+  shaman: { equipment: { armor: "leather-armor", shield: true, mainHand: "mace" } },
 };
 
 /** Kit A (gear and a few coins) or Kit B (coins to spend later). */

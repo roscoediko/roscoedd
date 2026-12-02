@@ -11,6 +11,7 @@ import {
   advance, current, derive as deriveSheet, emptyEncounter, receive, removeEntry, startTurn, tickBuff, toggleEconomy, upsert,
   spendHitDice, eat, lookup, tierFor, buy, sell, discard, equip, unequip, publicEncounter, spawn, CONDITIONS,
   summon, dismissCompanion, companionHp, changeShards, shift, setAspect, tamePet, mendPet, revivePet,
+  setSeal, setAura, bless, placeTotem, setImbue, auraBuff, totemBuffs, totemTicks,
   type Encounter, type MonsterDef, type PremadeEncounter, shortRest, startCombat, takeDamage, toggleCondition, useAbility, useTracker,
   type Character, type GameData, type Result,
 } from "@azeroth/rules";
@@ -141,6 +142,10 @@ function applyAction(c: Character, data: GameData, a: any, acc: Account, shopOpe
     case "tame": return tamePet(c, data, String(a.familyId), typeof a.name === "string" ? a.name : undefined);
     case "mendPet": return mendPet(c, data, Math.abs(n(a.total)));
     case "revivePet": return revivePet(c, data);
+    case "seal": return setSeal(c, data, String(a.id));
+    case "aura": return setAura(c, data, typeof a.id === "string" && a.id ? a.id : null);
+    case "totem": return placeTotem(c, data, String(a.id));
+    case "imbue": return setImbue(c, data, String(a.id));
     case "useItem": return useItem(c, data, String(a.uid));
     case "tickBuff": return tickBuff(c, data, String(a.buffId), Math.abs(n(a.amount)));
     case "economy": return toggleEconomy(c, a.slot === "bonus" ? "bonus" : a.slot === "reaction" ? "reaction" : "action");
@@ -218,8 +223,49 @@ export function createApp(store: Store, data: GameData, webDir: string) {
       }
     }
   }
+  /** Put (or take off) one character's party buff on everyone else. */
+  function syncPartyBuffs(source: Character, prefix: string, buffs: { buff: import("@azeroth/rules").Buff; self: boolean }[]) {
+    for (const ch of store.characterList()) {
+      const keep = ch.state.buffs.filter((b) => !b.id.startsWith(prefix));
+      const add = buffs.filter((x) => x.self || ch.id !== source.id).map((x) => x.buff);
+      const before = JSON.stringify(ch.state.buffs);
+      const next = { ...ch, state: { ...ch.state, buffs: [...keep, ...add] } };
+      if (JSON.stringify(next.state.buffs) !== before) {
+        // Devotion and Fortitude-like buffs change AC/HP: keep HP within the new maximum.
+        next.state.hp = Math.min(next.state.hp, deriveSheet(next, data).hpMax);
+        store.saveCharacter(next);
+        pushCharacter(next);
+      }
+    }
+  }
+  /** Auras and totems follow the paladin's and shaman's sheets; totems tick at the end of the shaman's turn. */
+  function partyEffects(c: Character, a: any) {
+    if (c.classId === "paladin" && ["aura", "longRest"].includes(a?.type)) {
+      const ab = auraBuff(c, data);
+      syncPartyBuffs(c, `aura:${c.id}`, ab ? [ab] : []);
+    }
+    if (c.classId === "shaman" && ["totem", "endCombat", "longRest", "shortRest"].includes(a?.type))
+      syncPartyBuffs(c, `totem:${c.id}:`, totemBuffs(c, data).map((t) => ({ buff: t.buff, self: true })));
+    if (c.classId === "shaman" && a?.type === "endTurn") {
+      const { heal: h, mana } = totemTicks(c, data);
+      if (h || mana) {
+        for (const ch of store.characterList()) {
+          if (!ch.state.buffs.some((b) => b.id === `totem:${c.id}:Water`)) continue;
+          const s2 = deriveSheet(ch, data);
+          const next = structuredClone(ch);
+          if (h) next.state.hp = Math.min(s2.hpMax, next.state.hp + h);
+          if (mana && s2.resource.kind === "mana") next.state.resource = Math.min(s2.resource.max, next.state.resource + mana);
+          store.saveCharacter(next);
+          pushCharacter(next);
+        }
+        pushLog(`${c.name}'s ${h ? "Healing Stream" : "Mana Spring"} Totem: +${h || mana} ${h ? "HP" : "Mana"} to the party.`, "Table");
+      }
+    }
+  }
+
   /** Keep the tracker in step with what players do on their own sheets. */
   function afterAction(c: Character, a: any) {
+    partyEffects(c, a);
     const e = store.getEncounter();
     if (a?.type === "startCombat" && a.initiative != null) setEncounter(upsert(e, { key: c.id, name: c.name, init: Number(a.initiative), characterId: c.id }));
     else if (a?.type === "endTurn" && current(e)?.characterId === c.id) setEncounter(advance(e));
@@ -414,6 +460,32 @@ export function createApp(store: Store, data: GameData, webDir: string) {
         store.saveCharacter(r.character);
         pushCharacter(r.character);
         if (r.message) pushLog(r.message, acc.name);
+      }
+      return json(200, {});
+    }
+    // Paladin Blessings: one creature (1 Mana), or everyone with a Greater Blessing (18th level, 4 Mana).
+    const bl = path.match(/^\/api\/characters\/([a-f0-9]+)\/bless$/);
+    if (bl && method === "POST") {
+      const pal = owned(acc, bl[1]);
+      const b = await body(req);
+      const greater = !!b.greater;
+      const targets: string[] = greater ? store.characterList().map((x) => x.id) : (Array.isArray(b.targets) ? b.targets.map(String).slice(0, 1) : []);
+      if (!targets.length) throw new HttpError(400, "Pick who to bless.");
+      // You can keep Blessings on Spirit modifier + 1 creatures (Greater Blessings aren't limited from 17th, Aura Mastery).
+      const limit = Math.max(1, deriveSheet(pal, data).mods.spi + 1);
+      const holding = store.characterList().filter((x) => x.state.buffs.some((y) => y.id === `blessing:${pal.id}`) && !targets.includes(x.id)).length;
+      if (!greater && holding + targets.length > limit) throw new HttpError(409, `You can keep Blessings on ${limit} creature${limit > 1 ? "s" : ""} at a time. Let one end first.`);
+      const { result, buff } = bless(pal, data, String(b.id), greater);
+      if (result.error || !buff) return json(409, { error: result.error });
+      store.saveCharacter(result.character);
+      pushCharacter(result.character);
+      if (result.message) pushLog(result.message, acc.name);
+      for (const id of targets) {
+        const t = store.getCharacter(id);
+        if (!t) continue;
+        const r = receive(t.id === pal.id ? result.character : t, data, pal.name, { kind: "buff", name: buff.name, text: buff.text, id: buff.id, effects: buff.effects });
+        store.saveCharacter(r.character);
+        pushCharacter(r.character);
       }
       return json(200, {});
     }

@@ -9,7 +9,8 @@ type Weapon = Sheet["attacks"][number];
 
 const sign = (n: number) => (n ? (n > 0 ? ` + ${n}` : ` − ${-n}`) : "");
 /** "1d8 + 4 slashing" -> "1d8 + 4". */
-export const dmgExpr = (damage: string) => damage.replace(/[a-z]+$/i, "").trim().replace(/\s+/g, " ");
+export const dmgExpr = (damage: string) =>
+  damage.replace(/\b[a-z]{2,}\b/gi, "").replace(/\s+/g, " ").replace(/\+\s*\+/g, "+").trim().replace(/[+-]\s*$/, "").trim();
 /** An ability's dice as a roll: "1d4 per Combo Point" uses your current Combo Points. */
 export function abilityDice(dice: string, combo: number): string {
   // Keep every dice term ("10d8 + 2d4", "3d8 + 3"); stop at the first word ("per Combo Point").

@@ -11,6 +11,7 @@ import { classRules } from "./classes";
 import { formById, formsFor } from "./forms";
 import { ASPECTS, aspectLimit } from "./aspects";
 import { bestAmmo } from "./derive";
+import { findBoon } from "./boons";
 import type { Buff, Character, CombatState, GameData } from "./types";
 
 export interface Result {
@@ -85,6 +86,10 @@ export function useAbility(orig: Character, data: GameData, abilityId: string, o
   if (!known) return fail(orig, "You don't know that ability at this level.");
   const a = known.ability;
   if ((c.state.cooldowns[a.id] ?? 0) > 0) return fail(orig, `${a.name} is on cooldown.`);
+  // Shaman Shocks share one Cooldown.
+  const SHOCKS = ["earth-shock", "flame-shock", "frost-shock"];
+  if (SHOCKS.includes(a.id) && SHOCKS.some((x) => (c.state.cooldowns[x] ?? 0) > 0)) return fail(orig, "Your Shocks share a Cooldown: wait until after the end of your next turn.");
+  if (a.id === "judgement" && !c.state.seal) return fail(orig, "Judgement needs an active Seal. Place one first.");
 
   // Per-rest limits: either the ability's own use, or a shared tracker (Desperate Measures).
   const limitId = a.sharedLimit ?? (a.perRest ? a.id : null);
@@ -140,6 +145,7 @@ export function useAbility(orig: Character, data: GameData, abilityId: string, o
   else c.state.resource -= cost;
   if (pool === "resource" && sheet.resource.kind === "mana" && cost > 0) c.state.manaSpentThisTurn = true;
   if (a.cooldown) c.state.cooldowns[a.id] = 2; // usable again after the end of your next turn
+  if (SHOCKS.includes(a.id)) for (const x of SHOCKS) c.state.cooldowns[x] = 2;
   if (limitId) c.state.used[limitId] = (c.state.used[limitId] ?? 0) + 1;
   if (needsShard) c.state.soulShards = (c.state.soulShards ?? 0) - 1;
   // Armor spells: only one at a time; each is shown as a condition with its AC.
@@ -196,6 +202,14 @@ function specialEffects(c: Character, data: GameData, sheet: Sheet, id: string, 
   const pb = sheet.proficiencyBonus;
   const tierItem = <T extends { tier: number }>(list: T[]) => list.find((x) => x.tier === Math.min(3, rank)) ?? list[0];
   switch (id) {
+    case "judgement": {
+      const seal = findBoon(c, data, "seal", c.state.seal);
+      c.state.seal = undefined;
+      return { note: `${seal?.name ?? "Seal"}: ${seal?.judgement?.replace(/\*/g, "").replace(/\s*\((II|III)[^)]*\)/g, "") ?? ""}`.trim() };
+    }
+    case "lay-on-hands":
+      c.state.resource = 0;
+      return { note: "all Mana spent" };
     case "evocation": {
       const gain = Math.floor(sheet.resource.max / 2);
       c.state.resource = Math.min(sheet.resource.max, c.state.resource + gain);
@@ -329,6 +343,8 @@ export function endTurn(orig: Character, data: GameData, opts: { keepReaction?: 
       + sheet.talentEffects.regenDelta);
     // Spiritual Flow (Priest, Shaman) or Mage Armor: half regen after spending Mana.
     const flow = !!classRules(c.classId).spiritualFlow || c.state.conditions.includes("mage-armor") || sheet.talentEffects.flow;
+    // Blessing of Wisdom: extra regen that works even after spending Mana.
+    c.state.resource += c.state.buffs.reduce((t, b) => t + (b.effects?.regenAlways ?? 0), 0);
     if (!c.state.manaSpentThisTurn) c.state.resource += regen + sheet.talentEffects.restfulRegen;
     else if (sheet.talentEffects.meditationFull) c.state.resource += regen;
     else if (flow) c.state.resource += Math.max(1, Math.floor(regen / 2));
@@ -369,6 +385,8 @@ export function endCombat(orig: Character, data: GameData): Result {
   }
   c.state.ammoFired = 0;
   if (sheet.resource.kind === "energy") c.state.resource = sheet.resource.max;
+  c.state.totems = {}; // totems last 1 minute: the fight is over
+  c.state.seal = undefined; // Seals last 1 minute
   return done(c, `${c.name} is out of combat.`);
 }
 
@@ -547,6 +565,7 @@ export function longRest(orig: Character, data: GameData): Result {
   c.state.conditions = []; // 8 hours: Inner Fire and short effects end
   c.state.buffs = c.state.buffs.filter((b) => b.source !== "food"); // Well Fed lasts 1 hour
   c.inventory = c.inventory.filter((i) => !i.conjured); // conjured food and water vanish
+  c.state.seal = undefined; c.state.totems = {}; c.state.imbue = undefined;
   if (c.state.companion && sheet.companion) c.state.companion.hp = sheet.companion.hpMax;
   resetUses(c, data, sheet, "long");
   return done(c, `${c.name} takes a long rest.`);
