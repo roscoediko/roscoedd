@@ -68,10 +68,10 @@ You learn forms as you level: **Cat** at 2nd level, **Bear** at 3rd, **Aquatic**
 
 | Form | AC | Other effects |
 |---|---|---|
-| **Bear** (3rd) | 17, or your normal AC + 3 if higher | Your hit point maximum increases by your druid level. You gain Rage like a warrior (max 10). |
+| **Bear** (3rd) | 17, or your normal AC + 3 if higher | Your hit point maximum increases by twice your druid level. You gain Rage like a warrior (max 10). |
 | **Dire Bear** (14th) | Your normal AC + 4 | Your hit point maximum increases by twice your druid level. |
 | **Aquatic** (6th) | Normal | Swim speed 60 feet. You can breathe underwater. |
-| **Cat** (2nd) | 15, or your normal AC if higher | Your speed increases by 10 feet. You use Energy (max 10, +6 per turn) and Combo Points (max 5). You can use Prowl (as the rogue's Stealth). |
+| **Cat** (2nd) | 15, or your normal AC if higher | Your speed increases by 10 feet. When you take the Attack action, you can make one extra claw attack (no ability modifier to its damage), like the Nick mastery. You use Energy (max 10, +6 per turn) and Combo Points (max 5). You can use Prowl (as the rogue's Stealth). |
 | **Travel** (10th) | Normal | Your speed is 60 feet. You can't attack. |
 | **Moonkin** (talent) | Your normal AC + 3 | You can cast Balance spells only (Wrath, Starfire, Moonfire, Insect Swarm, Hurricane, Entangling Roots, Faerie Fire). You and allies within 30 feet score critical hits with spells on 19–20. |
 

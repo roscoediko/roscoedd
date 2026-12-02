@@ -71,7 +71,7 @@ Your bow, crossbow or gun fires ammunition, as in the SRD. Ammunition comes in q
 
 ### 1st Level: Archery
 
-You gain a +2 bonus to attack rolls with ranged weapons.
+You gain a +1 bonus to attack rolls with ranged weapons.
 
 ### 1st Level: Tracking
 

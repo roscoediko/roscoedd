@@ -24,11 +24,11 @@ Mages are pure spellcasters. They wear cloth, carry wands, and run on a deep poo
 
 | Level | Prof. Bonus | Features | Base Mana | Talent Points |
 |---|---|---|---|---|
-| 1st | +2 | Mana, Spellcasting, Wand Training | 10 | — |
+| 1st | +2 | Mana, Spellcasting, Wand Training, Empowered Spells | 10 | — |
 | 2nd | +2 | Talents, Conjured Refreshment | 12 | 1 |
 | 3rd | +2 | — | 14 | 2 |
 | 4th | +2 | Ability Score Improvement | 16 | 3 |
-| 5th | +3 | Empowered Spells, Rank II Spells | 18 | 4 |
+| 5th | +3 | Rank II Spells | 18 | 4 |
 | 6th | +3 | — | 20 | 5 |
 | 7th | +3 | Teleportation | 22 | 6 |
 | 8th | +3 | Ability Score Improvement | 24 | 7 |
@@ -74,7 +74,7 @@ Water you make with Conjure Water counts as drink for refilling Mana during a sh
 
 Increase one ability score by 2, or two ability scores by 1 each, to a maximum of 20. With your GM's permission, you can take a general feat instead.
 
-### 5th Level: Empowered Spells
+### 1st Level: Empowered Spells
 
 When you cast a mage spell that deals damage, add your Intellect modifier to one damage roll of that spell.
 

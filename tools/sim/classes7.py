@@ -486,7 +486,7 @@ class Mage(Az):
             self.hp = min(self.max_hp, self.hp + back)
 
     def emp(self):
-        return self.m("int") if self.level >= 5 else 0
+        return self.m("int")                                       # Empowered Spells from 1st level
 
     def fire_hit(self, battle, tgt, dice_n, die, crit_mult=True):
         hit, crit, _ = battle.attack_roll(self, tgt, self.spell_atk, 0, False)
@@ -660,7 +660,7 @@ class Priest(Az):
         tgt = self.focus_target(battle)
         if tgt is None:
             return
-        emp = self.m("spi") if self.level >= 5 else 0
+        emp = self.m("spi")
         if self.level >= 7 and self.mana >= 7 + 6 and self.mana >= self.max_mana * 0.6:
             self.spend(7)                                            # Holy Fire
             hit, crit, _ = battle.attack_roll(self, tgt, self.spell_atk, 0, False)
@@ -698,7 +698,7 @@ class Hunter(Az):
         super().__init__("Hunter (beast mastery)", level, {"str": 12, "agi": self.primary(level), "sta": 15, "int": 10, "spi": 13, "pre": 8}, gear)
         self.init_common(("agi", "spi"), mana_base=5 + level, mana_ability="spi")
         self.ac = 11 + self.m("agi")
-        self.atk = self.m("agi") + self.pb + self.gear + 2               # Archery
+        self.atk = self.m("agi") + self.pb + self.gear + 1               # Archery
         self.ammo = 1 if level >= 5 else 0
         self.hawk = (1 if level < 9 else 2) if level >= 4 else 0
         self.reset_fight()
@@ -865,7 +865,7 @@ class Warlock(Az):
             self.spend(cost)
             hit, crit, _ = battle.attack_roll(self, tgt, self.spell_atk, 0, False)
             if hit:
-                battle.deal(self, tgt, d.d(6, 2 * r * (2 if crit else 1)) + self.gear + (self.m("int") if self.level >= 5 else 0))
+                battle.deal(self, tgt, d.d(6, 2 * r * (2 if crit else 1)) + self.gear + self.m("int"))
             return
         hit, crit, _ = battle.attack_roll(self, tgt, self.spell_atk, 0, False)
         if hit:
@@ -941,7 +941,7 @@ class Paladin(Az):
         if self.level >= 4 and self.lr_ready("loh") and worst.down:
             self.lr_use("loh")
             self.mana = 0
-            battle.heal(self, worst, self.max_hp)
+            battle.heal(self, worst, 5 * self.level)
             return
         if self.pct(worst) < 0.3 and self.mana >= 1 + 2 * r:
             self.spend(1 + 2 * r)
@@ -1139,8 +1139,8 @@ class Druid(Az):
         self.spend(2)
         if self.form == "bear":
             self.ac = max(17, self.base_ac + 3) + getattr(self, "_buff_ac", 0) + self.tal("thick_hide")
-            self.max_hp += self.level
-            self.hp += self.level
+            self.max_hp += 2 * self.level
+            self.hp += 2 * self.level
             self.rage = 1
         else:
             self.ac = max(15, self.base_ac) + getattr(self, "_buff_ac", 0) + self.tal("thick_hide")
@@ -1276,6 +1276,11 @@ class Druid(Az):
                 if self.cp_target is not tgt:
                     self.cp, self.cp_target = 0, tgt
                 self.cp = min(5, self.cp + 1)
+        tgt = self.focus_target(battle)
+        if tgt is not None:                                          # extra claw (Nick-like), no modifier
+            hit, crit, _ = battle.attack_roll(self, tgt, self.atk, 0, True, 19 if self.tal("sharpened_claws") else 20)
+            if hit:
+                battle.deal(self, tgt, d.d(6, 2 if crit else 1) + (2 if "tf" in self.cond else 0))
         t = self.cp_target
         if t is not None and t.alive and self.energy >= 3 and (self.cp >= 3 or t.hp <= self.cp * 3.5 + 6) and self.cp:
             cp, self.cp = self.cp, 0

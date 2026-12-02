@@ -24,11 +24,11 @@ Warlocks command demons and deal in slow death. They stack **curses** and **dama
 
 | Level | Prof. Bonus | Features | Base Mana | Talent Points |
 |---|---|---|---|---|
-| 1st | +2 | Mana, Spellcasting, Wand Training, Demonic Companion (Imp), Soul Shards | 10 | — |
+| 1st | +2 | Mana, Spellcasting, Wand Training, Demonic Companion (Imp), Soul Shards, Empowered Spells | 10 | — |
 | 2nd | +2 | Talents | 12 | 1 |
 | 3rd | +2 | — | 14 | 2 |
 | 4th | +2 | Ability Score Improvement, Voidwalker | 16 | 3 |
-| 5th | +3 | Empowered Spells, Rank II Spells | 18 | 4 |
+| 5th | +3 | Rank II Spells | 18 | 4 |
 | 6th | +3 | — | 20 | 5 |
 | 7th | +3 | Succubus | 22 | 6 |
 | 8th | +3 | Ability Score Improvement | 24 | 7 |
@@ -81,7 +81,7 @@ You gain your first talent point and choose from the Affliction, Demonology and 
 
 Increase one ability score by 2, or two ability scores by 1 each, to a maximum of 20. With your GM's permission, you can take a general feat instead.
 
-### 5th Level: Empowered Spells
+### 1st Level: Empowered Spells
 
 When you cast a warlock spell that deals damage, add your Intellect modifier to one damage roll of that spell. For damage over time, add it to the first tick only.
 

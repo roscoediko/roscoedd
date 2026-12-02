@@ -24,11 +24,11 @@ Priests are the party's healers, and their Mana pool is the real health bar of e
 
 | Level | Prof. Bonus | Features | Base Mana | Talent Points |
 |---|---|---|---|---|
-| 1st | +2 | Mana, Spellcasting, Wand Training | 10 | — |
+| 1st | +2 | Mana, Spellcasting, Wand Training, Empowered Spells | 10 | — |
 | 2nd | +2 | Talents | 12 | 1 |
 | 3rd | +2 | — | 14 | 2 |
 | 4th | +2 | Ability Score Improvement, Racial Prayers | 16 | 3 |
-| 5th | +3 | Empowered Spells, Rank II Spells | 18 | 4 |
+| 5th | +3 | Rank II Spells | 18 | 4 |
 | 6th | +3 | — | 20 | 5 |
 | 7th | +3 | Shepherd of the Fallen | 22 | 6 |
 | 8th | +3 | Ability Score Improvement | 24 | 7 |
@@ -76,7 +76,7 @@ Increase one ability score by 2, or two ability scores by 1 each, to a maximum o
 
 Your people's faith teaches you a unique prayer. You learn the spells listed for your race under **Racial Prayers** (below). If your race has none (or your table ignores Classic Restrictions), choose any one racial prayer.
 
-### 5th Level: Empowered Spells
+### 1st Level: Empowered Spells
 
 When you cast a priest spell that deals damage, add your Spirit modifier to one damage roll of that spell.
 
