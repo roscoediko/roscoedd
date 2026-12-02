@@ -189,7 +189,7 @@ Format: **Name** *(Type · Energy cost)*.
 
 ### Finishers
 
-**Eviscerate** *(Finisher · 3 Energy).* Make a melee weapon attack against the creature your Combo Points are on. On a hit, it deals an extra **1d6 per Combo Point**. *Rank II: 2d6 per point. Rank III: 3d6 per point.*
+**Eviscerate** *(Finisher · 3 Energy).* Make a melee weapon attack against the creature your Combo Points are on. On a hit, it deals an extra **1d4 per Combo Point**. *Rank II: 2d6 per point. Rank III: 3d6 per point.*
 
 **Expose Armor** *(Finisher · 2 Energy).* The target's AC is reduced by 1 for every 2 Combo Points spent (minimum 1) for 1 minute. This doesn't stack with Sunder Armor; use the larger reduction.
 

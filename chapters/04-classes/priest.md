@@ -128,8 +128,8 @@ The priest's main healing spells, from cheapest to most efficient:
 
 | Spell | Time | Rank I / II / III | Mana | Best for |
 |---|---|---|---|---|
-| Lesser Heal | Action | 2d8 + Spi | 3 | Cheap top-ups at low level |
-| Renew | Bonus Action | 3 × (1d6 / 2d6 / 3d6) | 3 / 4 / 5 | Steady damage, alongside another spell |
+| Lesser Heal | Action | 3d8 + Spi | 3 | Cheap top-ups at low level |
+| Renew | Bonus Action | 4 × (1d6 / 2d6 / 3d6) | 3 / 4 / 5 | Steady damage, alongside another spell |
 | Flash Heal | Bonus Action | 2d8 / 3d8 / 4d8 + Spi | 5 / 7 / 9 | Emergencies (fast but costly) |
 | Heal | Action | 3d8 / 5d8 / 7d8 + Spi | 5 / 7 / 9 | The everyday heal |
 | Greater Heal | Slow Cast | — / 9d8 / 12d8 + Spi | 12 / 15 | Big, efficient, planned heals |
@@ -145,16 +145,16 @@ When the spell resolves, a creature you can see regains **9d8** + your Spirit mo
 A creature you can see regains **3d8** + your Spirit modifier hit points. *Rank II: 5d8. Rank III: 7d8.*
 
 **Lesser Heal** · *Holy · Action · 60 ft · Mana 3 (one rank)*
-A creature you can see regains **2d8** + your Spirit modifier hit points.
+A creature you can see regains **3d8** + your Spirit modifier hit points.
 
 **Power Word: Shield** · *Discipline · Bonus Action · 60 ft · Mana 3 / 5 / 7*
-A creature you can see gains temporary hit points equal to **2d6** + your Spirit modifier for 1 minute. While it has them, it has advantage on Concentration saves. Afterward, the creature has **Weakened Soul** for 3 rounds and can't be shielded again until that ends. *Rank II: 4d6. Rank III: 6d6.*
+A creature you can see gains temporary hit points equal to **3d6** + your Spirit modifier for 1 minute. While it has them, it has advantage on Concentration saves. Afterward, the creature has **Weakened Soul** for 3 rounds and can't be shielded again until that ends. *Rank II: 4d6. Rank III: 6d6.*
 
 **Prayer of Healing** · *Holy · Action · Self (30-ft radius) · Mana 12 / 16 (Rank II and III only)*
 You and each ally within 30 feet of you regain **3d8** + your Spirit modifier hit points. *Rank III: 5d8.*
 
 **Renew** · *Holy · Bonus Action · 60 ft · Mana 3 / 4 / 5*
-At the start of each of its next 3 turns, a creature you can see regains **1d6** hit points. A creature can have only one Renew at a time. *Rank II: 2d6. Rank III: 3d6.*
+At the start of each of its next 4 turns, a creature you can see regains **1d6** hit points. A creature can have only one Renew at a time. *Rank II: 2d6. Rank III: 3d6.*
 
 **Resurrection** · *Holy · 1 minute · Touch · Mana 8 (one rank)*
 You return a creature that died within the last hour to life, as long as its body is mostly intact. It returns with a quarter of its hit point maximum and a quarter of its maximum Mana, and without Resurrection Sickness. You can't cast this spell while in combat.

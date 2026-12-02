@@ -109,9 +109,17 @@ def healthstones(pcs):
 
 
 def fight_buffs(pcs):
+    """Blessing of Might: 1 Mana per creature, recast before each fight (keeps 3 Mana for a seal and a heal)."""
     for pal in pcs:
         if isinstance(pal, C.Paladin) and pal.level >= 2 and not pal.dead:
-            for p in pcs:
+            shout = any(isinstance(w, C.Warrior) for w in pcs)
+            if shout and not pal.tal("imp_might"):
+                continue                                             # Battle Shout already covers it
+            order = sorted((p for p in pcs if not p.dead), key=lambda p: (p.role == "healer", not p.melee))
+            for p in order:
+                if pal.mana <= 3:
+                    break
+                pal.mana -= 1
                 p.cond["might6" if pal.tal("imp_might") else "might"] = 99
 
 

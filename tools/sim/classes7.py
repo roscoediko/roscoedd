@@ -446,7 +446,9 @@ class Rogue(Az):
                 cp, self.cp = self.cp, 0
                 hit, crit, _ = battle.attack_roll(self, t, self.atk, 1 if self.vex is t else 0, True)
                 if hit:
-                    battle.deal(self, t, battle.dice.d(6, (1 + cp) * (2 if crit else 1)) + self.m("agi") + self.gear)
+                    n = 2 if crit else 1
+                    per = 4 if self.level < 9 else 6
+                    battle.deal(self, t, battle.dice.d(6, n) + battle.dice.d(per, cp * n) + self.m("agi") + self.gear)
         if self.cp_target is not None and not self.cp_target.alive:
             self.cp, self.cp_target = 0, None
 
@@ -511,7 +513,7 @@ class Mage(Az):
         # Bonus action
         if self.maybe_potion(battle):
             pass
-        elif self.level >= 7 and on_me and self.hp < self.max_hp * 0.5 and not self.shield and self.mana >= 2:
+        elif self.level >= 7 and on_me and self.hp < self.max_hp * 0.35 and not self.shield and self.mana >= 2:
             self.spend(2)
             self.shield = 20
         elif self.level >= 2 and self.fb_cd == 0 and self.mana >= 1 + r + 3:
@@ -620,7 +622,7 @@ class Priest(Az):
             st = tank if (tank and (battle.round == 1 or pct(tank) < 0.7)) else (worst if pct(worst) < 0.6 else None)
             if (self.level >= 2 and st and not st.down and "weakened_soul" not in st.cond and self.mana >= 1 + 2 * r):
                 self.spend(1 + 2 * r)
-                st.temp_hp = max(st.temp_hp, d.d(6, 2 * r) + self.m("spi") + self.tal("holy_spec"))
+                st.temp_hp = max(st.temp_hp, d.d(6, 3 if r == 1 else 2 * r) + self.m("spi") + self.tal("holy_spec"))
                 st.cond["weakened_soul"] = 4
             else:
                 hurt = [p for p in pats if not p.down and pct(p) < 0.8 and not any(h["name"] == "renew" for h in p.hots)]
@@ -628,7 +630,7 @@ class Priest(Az):
                     p = min(hurt, key=pct)
                     self.spend(2 + r)
                     bonus = self.tal("imp_renew")
-                    p.hots.append({"name": "renew", "rounds": 3, "src": self, "amt": lambda: d.d(6, r) + bonus})
+                    p.hots.append({"name": "renew", "rounds": 4, "src": self, "amt": lambda: d.d(6, r) + bonus})
                 elif self.level >= 2 and self.mana >= self.max_mana * 0.6:
                     t = next((f for f in battle.enemies_of(self) if not any(x["name"] == "swp" for x in f.dots)), None)
                     if t:
@@ -648,7 +650,7 @@ class Priest(Az):
                 return
             if self.mana >= 3:
                 self.spend(3)                                        # Lesser Heal
-                battle.heal(self, worst, d.d(8, 2) + self.heal_bonus())
+                battle.heal(self, worst, d.d(8, 3) + self.heal_bonus())
                 return
         on_me = [f for f in foes if getattr(f, "_last_target", None) is self]
         if self.level >= 5 and self.ready("scream") and self.mana >= 4 and len(on_me) >= 2:
@@ -884,7 +886,7 @@ class Paladin(Az):
 
     def __init__(self, level, gear=0):
         super().__init__("Paladin (retribution)", level, {"str": self.primary(level), "agi": 12, "sta": 13, "int": 10, "spi": 15, "pre": 8}, gear)
-        self.init_common(("spi", "pre"), mana_base=4 + level, mana_ability="spi")
+        self.init_common(("spi", "pre"), mana_base=2 + level, mana_ability="spi")
         self.ac = 16
         self.atk = self.m("str") + self.pb + self.gear
         self.dc = 8 + self.m("spi") + self.pb
