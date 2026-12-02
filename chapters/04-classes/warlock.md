@@ -265,7 +265,7 @@ Each demon is a **Demon** companion. Statistics use **your warlock level (L)** a
 |---|---|---|---|
 | 13 + PB | 8 × L + 5 | 30 ft | Darkvision 60 ft |
 
-- **Slam.** *Melee Attack,* reach 5 ft. Hit: **1d8** + PB bludgeoning damage. *(Rank II: 2d8, Rank III: 3d8.)*
+- **Slam.** *Melee Attack,* reach 5 ft. Hit: **1d8** + PB bludgeoning damage. *(Rank II: 1d12, Rank III: 2d8.)*
 - **Torment.** *Your bonus action to command.* One creature within 5 feet of the Voidwalker must succeed on a Spirit saving throw or be Taunted by it until the end of your next turn.
 - **Suffering.** *Replaces the Voidwalker's attack; once per short rest.* Each creature of your choice within 10 feet of it is Taunted by it until the end of your next turn, with no save.
 - **Consume Shadows.** *Replaces its attack.* The Voidwalker regains **2d8** + L hit points.

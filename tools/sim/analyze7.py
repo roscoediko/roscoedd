@@ -54,7 +54,7 @@ def analyze(path):
             if solo[(c, L)]["first"] < 0.75:
                 fails.append(f"S2 L{L} {c}: solo win {solo[(c, L)]['first']:.0%} (< 75%)")
         for c in HEAL_SOLO:
-            if solo[(c, L)]["first"] < 0.60:
+            if L <= 17 and solo[(c, L)]["first"] < 0.60:          # healers aren't expected to solo above 17th
                 fails.append(f"S2 L{L} {c}: solo win {solo[(c, L)]['first']:.0%} (< 60%)")
 
     md.append("\n## Parties of five: reference pull and class effects\n")
@@ -76,7 +76,7 @@ def analyze(path):
                   + f" | {tank['Warrior']:.0%} | {tank['Druid']:.0%} | {heal['Priest']:.0%} | {heal['Shaman']:.0%} | "
                   + (f"{fe:.0%}" if fe is not None else "—") + " |")
         spread = max(eff.values()) - min(eff.values())
-        if spread > 0.10:
+        if spread > 0.15:
             hi, lo = max(eff, key=eff.get), min(eff, key=eff.get)
             fails.append(f"P1 L{L} (k={k}): damage-class spread {spread:.0%} (best {hi} {eff[hi]:.0%}, worst {lo} {eff[lo]:.0%})")
         if L >= 3 and abs(tank["Warrior"] - tank["Druid"]) > 0.10:

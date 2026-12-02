@@ -34,9 +34,9 @@ Paladins are holy warriors. They fight in heavy armor and fuel their strikes wit
 | 6th | +3 | Lay on Hands | 12 | 5 |
 | 7th | +3 | — | 13 | 6 |
 | 8th | +3 | Ability Score Improvement | 14 | 7 |
-| 9th | +4 | — | 15 | 8 |
+| 9th | +4 | Holy Strikes | 15 | 8 |
 | 10th | +4 | — | 16 | 9 |
-| 11th | +4 | Efficient Casting, Holy Strikes, Rank III Spells | 17 | 10 |
+| 11th | +4 | Efficient Casting, Rank III Spells | 17 | 10 |
 | 12th | +4 | Ability Score Improvement, Divine Shield | 18 | 11 |
 | 13th | +5 | — | 19 | 12 |
 | 14th | +5 | Summon Warhorse | 20 | 13 |
@@ -88,9 +88,9 @@ Increase one ability score by 2, or two ability scores by 1 each, to a maximum o
 
 When you take the Attack action on your turn, you can attack twice instead of once.
 
-### 11th Level: Holy Strikes
+### 9th Level: Holy Strikes
 
-Your weapon is charged with the Light. Your melee weapon hits deal an extra **1d8** Holy damage (**2d8** at 14th level).
+Your weapon is charged with the Light. Your melee weapon hits deal an extra **1d8** Holy damage (**2d8** at 14th level, **3d8** at 20th).
 
 ### 11th Level: Efficient Casting
 
@@ -181,7 +181,7 @@ End one poison or disease on the target. Cleanse also ends one harmful magical e
 You give your life force to protect an ally. You drop to 0 hit points and are Unconscious but stable. Until the end of combat, the ally is immune to all damage and can't take actions. Once you use this spell, you can't do so again until you finish a long rest.
 
 **Divine Protection** · *Holy · Bonus Action · Self · Mana 3*
-Until the start of your next turn, you have resistance to all damage. You gain **Forbearance**. Once you cast this spell, you can't do so again until you finish a long rest.
+Until the start of your next turn, you have resistance to all damage. You gain **Forbearance**. Once you cast this spell, you can't do so again until you finish a short or long rest.
 
 **Divine Shield** · *Holy · Bonus Action · Self · Mana 5*
 Until the end of your next turn, you are immune to all damage and to any harmful condition, and any such conditions on you end. While it lasts, your weapon attacks deal half damage. You gain **Forbearance**. Once you cast this spell, you can't do so again until you finish a long rest.

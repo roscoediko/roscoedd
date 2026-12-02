@@ -71,7 +71,7 @@ A form's AC also adds any magic AC bonus from your armor (a Rare chest +1, an Ep
 | Form | AC | Other effects |
 |---|---|---|
 | **Bear** (3rd) | 18 (19 at 5th level, 20 at 9th), or your normal AC + 3 if higher | Your hit point maximum increases by three times your druid level. You gain Rage like a warrior (max 10). |
-| **Dire Bear** (14th) | 21, or your normal AC + 4 if higher | Your hit point maximum increases by four times your druid level. |
+| **Dire Bear** (14th) | 20, or your normal AC + 4 if higher | Your hit point maximum increases by four times your druid level. |
 | **Aquatic** (6th) | Normal | Swim speed 60 feet. You can breathe underwater. |
 | **Cat** (1st) | 16 (17 at 9th level, 18 at 14th), or your normal AC if higher | Your hit point maximum increases by twice your druid level. Your speed increases by 10 feet. When you take the Attack action, you can make one extra claw attack (no ability modifier to its damage), like the Nick mastery. You use Energy (max 10, +6 per turn) and Combo Points (max 5). You can use Prowl (as the rogue's Stealth). |
 | **Travel** (10th) | Normal | Your speed is 60 feet. You can't attack. |
@@ -141,9 +141,8 @@ These follow the rogue's rules: **Builders** and **Openers** replace one attack 
 |---|---|
 | 1st | Claw, Ferocious Bite, Prowl, Rip |
 | 4th | Tiger's Fury |
-| 6th | Rake, Shred |
+| 6th | Cower, Rake, Shred |
 | 7th | Dash |
-| 8th | Cower |
 | 9th | Ravage |
 | 10th | Pounce |
 
@@ -153,7 +152,7 @@ These follow the rogue's rules: **Builders** and **Openers** replace one attack 
 
 **Dash** *(Bonus Action · 0 Energy).* As the rogue's Sprint. Once per short rest.
 
-**Ferocious Bite** *(Finisher · 3 Energy).* As the rogue's Eviscerate: +**1d6 per Combo Point** *(II 2d6, III 3d6 per point)*.
+**Ferocious Bite** *(Finisher · 3 Energy).* As the rogue's Eviscerate: +**1d6 per Combo Point** *(II 1d8, III 1d10 per point)*.
 
 **Pounce** *(Opener · 6 Energy).* As the rogue's Cheap Shot, and the target also bleeds for **1d4** at the start of each of its next 2 turns.
 

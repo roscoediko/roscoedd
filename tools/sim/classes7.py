@@ -872,7 +872,7 @@ class Mage(Az):
         # Bonus action
         if self.maybe_potion(battle):
             pass
-        elif self.level >= 5 and on_me and self.blink_cd == 0 and self.mana >= 2 and self.hp < self.max_hp * 0.6:
+        elif self.level >= 5 and on_me and self.blink_cd == 0 and self.mana >= 2 and self.hp < self.max_hp * 0.4:
             self.spend(2)                                          # Blink: out of melee reach until your next turn
             self.blink_cd = 2
             self.cond["far"] = NEXT_TURN
@@ -933,21 +933,21 @@ class Mage(Az):
             self.spend(7 if r < 3 else 9)
             self.cone_cd = 2
             for f in active[:4]:
-                dmg = d.d(8, 4 if r < 3 else 5)
+                dmg = d.d(8, 3 if r < 3 else 4)                       # Cone of Cold 3d8 / 4d8
                 battle.deal(self, f, dmg // 2 if battle.save(f, "sta", self.dc) else dmg)
             return
         if self.tal("blast_wave") and self.wave_cd == 0 and len(active) >= 3 and self.mana >= 2 + 2 * r:
             self.spend(2 + 2 * r)
             self.wave_cd = 2
             for f in active[:4]:
-                dmg = d.d(6, 1 + 2 * r)
+                dmg = d.d(6, (3, 4, 5)[r - 1])                         # Blast Wave 3d6 / 4d6 / 5d6
                 battle.deal(self, f, dmg // 2 if battle.save(f, "agi", self.dc) else dmg)
             return
         # Flamestrike (6th) on 3+ enemies
         if self.level >= 6 and len(active) >= 3 and self.mana >= 3 + 2 * r:
             self.spend(3 + 2 * r)
             for f in active[:4]:
-                dmg = d.d(6, 1 + 2 * r) + self.emp()
+                dmg = d.d(6, (3, 4, 5)[r - 1]) + self.emp()            # Flamestrike 3d6 / 4d6 / 5d6
                 battle.deal(self, f, dmg // 2 if battle.save(f, "agi", self.dc) else dmg)
             return
         tgt = self.focus_target(battle)
@@ -956,7 +956,7 @@ class Mage(Az):
         cost = 2 * r - (1 if self.tal("imp_fireball") >= 2 else 0)
         if self.mana >= cost:
             self.spend(cost)
-            if (self.fire_hit(battle, tgt, 2, 10, cost=cost) if r == 1 else self.fire_hit(battle, tgt, (9, 15)[r - 2], 8, cost=cost)) and tgt.alive:
+            if (self.fire_hit(battle, tgt, 2, 10, cost=cost) if r == 1 else self.fire_hit(battle, tgt, (10, 16)[r - 2], 8, cost=cost)) and tgt.alive:
                 burn_n = r * (2 if self.tal("imp_fireball") else 1)
                 tgt.dots = [x for x in tgt.dots if x["name"] != "fireball"]
                 tgt.dots.append({"name": "fireball", "rounds": 1, "src": self, "dmg": lambda: d.d(4, burn_n)})
@@ -1208,7 +1208,7 @@ class Hunter(Az):
         dmg = d.d(8, n) + self.m("agi") + self.gear + self.ammo + self.hawk + buff_bonus(self, battle) + d.d(6, extra * n)
         if self.mark is tgt and (self.level >= 11 or getattr(self, "_mark_turn", None) != battle.round):
             self._mark_turn = battle.round                            # Hunter's Mark: once per turn (every hit from 11th)
-            dmg += d.d(8, 2) if self.r >= 3 else d.d(RANK_DIE[self.r])   # Hunter's Mark 1d4 / 1d6 / 2d8
+            dmg += d.d(RANK_DIE[self.r])                               # Hunter's Mark 1d4 / 1d6 / 1d8
         if self.tal("imp_hawk") and self.hawk and d.d20() >= 21 - self.tal("imp_hawk"):
             self.quick = True
         battle.deal(self, tgt, dmg)
@@ -1298,7 +1298,7 @@ class Warlock(Az):
         lod = L if L >= 20 else 0                                    # Lord of Demons: +L HP, +1d8 (approximated as +4.5)
         bonus = pb + (4 if L >= 20 else 0)
         if self.solo and L >= 4:
-            return Pet("Voidwalker", self, 8 * L + 5 + lod, 13 + pb, self.spell_atk, 8, r, bonus)
+            return Pet("Voidwalker", self, 8 * L + 5 + lod, 13 + pb, self.spell_atk, (8, 12, 8)[r - 1], (1, 1, 2)[r - 1], bonus)
         return Pet("Imp", self, 3 * L + 2 + lod, 12 + pb, self.spell_atk, 10, r, bonus, melee=False)
 
     def blood_pact(self):
@@ -1532,8 +1532,8 @@ class Paladin(Az):
             self.lr_use("bubble")                                     # Divine Shield
             self.spend(5)
             self.cond["divine_shield"] = NEXT_TURN
-        elif self.level >= 2 and self.lr_ready("dp") and self.hp < self.max_hp * 0.3 and self.mana >= 3:
-            self.lr_use("dp")                                         # Divine Protection: once per long rest
+        elif self.level >= 2 and self.ready("dp") and self.hp < self.max_hp * 0.3 and self.mana >= 3:
+            self.use("dp")                                            # Divine Protection: once per short rest
             self.spend(3)
             self.cond["resist_all"] = NEXT_TURN
         elif self.level >= 7 and self.pct(worst) < 0.4 and self.mana >= 1 + r and not self.FLASH_ACTION:
@@ -1574,8 +1574,9 @@ class Paladin(Az):
                     dmg += 2 * self.tal("vengeance")                   # Vengeance
                 if crit and self.tal("vengeance"):
                     self.veng = battle.round
-                if self.level >= 11 and not getattr(self, "NO_STRIKES", False):
-                    dmg += d.d(8, (2 if self.level >= 14 else 1) * (2 if crit else 1))   # Holy Strikes (2d8 at 14th)
+                if self.level >= 9 and not getattr(self, "NO_STRIKES", False):
+                    hs_n = 3 if self.level >= 20 else (2 if self.level >= 14 else 1)
+                    dmg += d.d(8, hs_n * (2 if crit else 1))                         # Holy Strikes 1d8 / 2d8 (14th) / 3d8 (20th)
                 if self.seal and getattr(self, "_seal_turn", None) != battle.round:
                     self._seal_turn = battle.round                     # Seal of Righteousness: once per turn
                     dmg += d.d(2 + 2 * r)
@@ -1727,7 +1728,7 @@ class Shaman(Az):
         ch_cost = (10 if r < 3 else 12) - self.tal("tidal_focus")
         if self.level >= 10 and len(hurt) >= 2 and self.mana >= ch_cost:
             self.spend(ch_cost)                                      # Chain Heal (10th): 3d8, Rank III 5d8
-            amt = d.d(8, 3 if r < 3 else 5) + self.m("spi") + 2 * self.tal("purification")
+            amt = d.d(8, 4 if r < 3 else 5) + self.m("spi") + 2 * self.tal("purification")
             for i, p in enumerate(hurt[:3]):
                 battle.heal(self, p, amt if i == 0 else amt // 2)
             if self.tal("ancestral_healing") and not hurt[0].down:
@@ -1841,7 +1842,7 @@ class Druid(Az):
         if self.form == "bear":
             dire = self.level >= 14
             q = armor_quality(self.level)                            # magic armor bonuses still apply in forms
-            bear = 21 if dire else (20 if self.level >= 9 else (19 if self.level >= 5 else 18))   # Bear 18/19/20, Dire Bear 21
+            bear = 20 if dire else (20 if self.level >= 9 else (19 if self.level >= 5 else 18))   # Bear 18/19/20, Dire Bear 20
             self.ac = max(bear, self.base_ac + (4 if dire else 3)) + q + getattr(self, "_buff_ac", 0) + self.tal("thick_hide")
             extra = (4 if dire else 3) * self.level + self.tal("heart_of_wild") * self.level + (self.level if self.level >= 20 else 0)
             self.max_hp += extra
@@ -2017,7 +2018,7 @@ class Druid(Az):
                 self.cp, self.cp_target = 2, t0
         self._prowl = False
         on_me = [f for f in foes if getattr(f, "_last_target", None) is self]
-        if self.level >= 8 and on_me and self.hp < self.max_hp * 0.55 and self.energy >= 2 + 4:
+        if self.level >= 6 and on_me and self.hp < self.max_hp * 0.55 and self.energy >= 2 + 4:
             self.energy -= 2                                         # Cower (as Feint)
             for f in on_me:
                 f.cond["slowed_attack"] = NEXT_TURN
@@ -2068,7 +2069,8 @@ class Druid(Az):
             self.energy -= 3                                         # Ferocious Bite
             hit, crit, _ = battle.attack_roll(self, t, self.atk, 0, True)
             if hit:
-                battle.deal(self, t, d.d(6, (1 + self.tr * cp) * (2 if crit else 1)) + self.m("spi") + self.gear)
+                per = (6, 8, 10)[self.tr - 1]                        # Ferocious Bite 1d6 / 1d8 / 1d10 per point
+                battle.deal(self, t, d.d(6, 2 if crit else 1) + d.d(per, cp * (2 if crit else 1)) + self.m("spi") + self.gear)
         elif self.level >= 4 and self.energy >= 3 and "tf" not in self.cond:
             self.energy -= 3
             self.cond["tf"] = NEXT_TURN
