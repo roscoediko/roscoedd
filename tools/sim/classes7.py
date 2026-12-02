@@ -295,6 +295,10 @@ class Warrior(Az):
             self.swing(battle, tgt)
 
     def bonus_action(self, battle):
+        if self.hp < self.max_hp * 0.4 and self.ready("grit"):
+            self.use("grit")                                           # Grit: once per short rest
+            battle.heal(self, self, battle.dice.d(10) + self.level)
+            return
         if self.maybe_potion(battle):
             return
         foes = battle.enemies_of(self)
@@ -403,7 +407,7 @@ class Rogue(Az):
             self.stealth = battle.dice.chance(0.5)
         used_bonus = False
         on_me = [f for f in battle.enemies_of(self) if getattr(f, "_last_target", None) is self]
-        if self.level >= 3 and self.ready("evasion") and self.hp < self.max_hp * 0.4 and on_me:
+        if self.level >= 3 and self.ready("evasion") and self.hp < self.max_hp * 0.6 and on_me:
             self.use("evasion")
             self.cond["evasion"] = NEXT_TURN
             used_bonus = True

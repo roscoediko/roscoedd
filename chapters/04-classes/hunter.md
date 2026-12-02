@@ -243,7 +243,7 @@ Pets fall into three types. The statistics use **your hunter level (L)** and **y
 | Type | AC | HP | Speed | Attack (Bite or Claw) |
 |---|---|---|---|---|
 | **Tenacious** | 14 + PB | 9 × L + 5 | 40 ft | **1d6** + ½PB *(II: 2d6, III: 3d6)* |
-| **Ferocious** | 13 + PB | 7 × L + 5 | 40 ft | **1d8** + ½PB *(II: 2d8, III: 3d8)* |
+| **Ferocious** | 13 + PB | 6 × L + 5 | 40 ft | **1d8** + ½PB *(II: 2d8, III: 3d8)* |
 | **Cunning** | 13 + PB | 6 × L + 5 | 40 ft | **1d8** + ½PB *(II: 2d8, III: 3d8)* |
 
 *½PB means half your proficiency bonus, rounded down.*
