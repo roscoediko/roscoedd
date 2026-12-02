@@ -2,6 +2,8 @@
 
 Character sheets, a combat tracker and a shared dice log for the table. It runs on the DM's laptop; players join from phones, tablets or laptops over Wi-Fi. No internet needed once it's installed.
 
+**Game night? See [START-HERE.md](START-HERE.md).**
+
 Phase 1 covers **Warrior, Rogue and Priest**. See `docs/app-plan.md` for the full plan.
 
 ## One-time setup (needs internet)

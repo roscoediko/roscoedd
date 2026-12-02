@@ -42,6 +42,15 @@ server.on("clientError", (_err, socket) => socket.destroy());
 process.on("uncaughtException", (e) => console.error("Unexpected error (server keeps running):", e));
 process.on("unhandledRejection", (e) => console.error("Unexpected error (server keeps running):", e));
 
+server.on("error", (e: NodeJS.ErrnoException) => {
+  if (e.code === "EADDRINUSE") {
+    console.error(`\nPort ${port} is already in use: the app is probably already running in another window.`);
+    console.error(`Use that window, or close it and run npm start again. (Or pick another port: npm start -- --port 3001)\n`);
+    process.exit(1);
+  }
+  throw e;
+});
+
 server.listen(port, "0.0.0.0", () => {
   // Home and hotspot networks use 192.168.x, 10.x or 172.16-31.x; 100.64-127.x is Tailscale or another VPN.
   const ips = Object.values(networkInterfaces())
