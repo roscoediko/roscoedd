@@ -10,3 +10,4 @@ export * from "./talents";
 export * from "./talentEffects";
 export * from "./support";
 export * from "./encounter";
+export * from "./inventory";

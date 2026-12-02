@@ -9,7 +9,11 @@ import { Talents, talentSummary } from "./Talents";
 import { TargetPicker } from "./Target";
 import { AttackDialog, abilityDice, dmgExpr } from "./Attack";
 import { RestTab } from "./Rest";
-import { supportOf as supportFor, wellFedEffects as wellFed } from "@azeroth/rules";
+import { InventoryTab } from "./Inventory";
+import { ShortRestDialog } from "./RestDialog";
+import { useEffect } from "react";
+import { itemInfo, supportOf as supportFor, wellFedEffects as wellFed } from "@azeroth/rules";
+const itemInfoOf = (ctx: Ctx, i: { name: string; ref?: string }) => itemInfo(ctx.data, i).detail;
 
 const fmt = (n: number) => (n >= 0 ? `+${n}` : `${n}`);
 const NAMES = { str: "Strength", agi: "Agility", sta: "Stamina", int: "Intellect", spi: "Spirit", pre: "Presence" } as const;
@@ -19,7 +23,7 @@ export function CharacterView({ ctx, c, tab }: { ctx: Ctx; c: Character; tab: st
   const cls = ctx.data.classes[c.classId];
   const race = ctx.data.races.find((r) => r.id === c.race);
   const unspent = Math.max(0, c.level - 1 - Object.values(c.talents ?? {}).reduce((a, b) => a + b, 0));
-  const tabs = [["combat", "Combat"], ["abilities", cls.id === "priest" ? "Spells" : "Techniques"], ["talents", unspent ? `Talents (${unspent})` : "Talents"], ["rest", "Rest"], ["sheet", "Sheet"], ["features", "Features"]];
+  const tabs = [["combat", "Combat"], ["abilities", cls.id === "priest" ? "Spells" : "Techniques"], ["talents", unspent ? `Talents (${unspent})` : "Talents"], ["rest", "Rest"], ["inventory", "Inventory"], ["sheet", "Sheet"], ["features", "Features"]];
   return (
     <div className="stack">
       <div className="row between wrap">
@@ -36,10 +40,21 @@ export function CharacterView({ ctx, c, tab }: { ctx: Ctx; c: Character; tab: st
       {tab === "abilities" && <AbilityList ctx={ctx} c={c} sheet={sheet} />}
       {tab === "talents" && <Talents ctx={ctx} c={c} />}
       {tab === "rest" && <RestTab ctx={ctx} c={c} sheet={sheet} />}
+      {tab === "inventory" && <InventoryTab ctx={ctx} c={c} />}
+      <PartyRestPrompt ctx={ctx} c={c} sheet={sheet} />
       {tab === "sheet" && <SheetTab ctx={ctx} c={c} sheet={sheet} />}
       {tab === "features" && <Features c={c} ctx={ctx} />}
     </div>
   );
+}
+
+/** When the DM calls a party short rest, each player gets the rest window for their own character. */
+function PartyRestPrompt({ ctx, c, sheet }: { ctx: Ctx; c: Character; sheet: Sheet }) {
+  const [seen, setSeen] = useState(ctx.restCall);
+  const mine = c.owner === ctx.account.id;
+  useEffect(() => { if (!mine) setSeen(ctx.restCall); }, [ctx.restCall, mine]);
+  if (!mine || !ctx.restCall || ctx.restCall === seen) return null;
+  return <ShortRestDialog ctx={ctx} c={c} sheet={sheet} alreadyRested onClose={() => setSeen(ctx.restCall)} />;
 }
 
 function useAct(ctx: Ctx, c: Character) {
@@ -301,7 +316,7 @@ function Bags({ ctx, c, act }: { ctx: Ctx; c: Character; act: (a: Record<string,
             <li key={i.uid} className="row between wrap">
               <button className="link name grow" onClick={() => setOpen(open === i.uid ? null : i.uid)}>{i.name} <span className="muted small">×{i.qty}</span></button>
               {usable && <button disabled={potionBlocked} onClick={() => act({ type: "useItem", uid: i.uid })}>{potionBlocked ? "1 per combat" : info!.kind === "cooked" ? "Eat" : "Use"}</button>}
-              {open === i.uid && <p className="rule small full">{describeItem(ctx, i.name, info?.detail)}</p>}
+              {open === i.uid && <p className="rule small full">{itemInfoOf(ctx, i)}</p>}
             </li>
           );
         })}
@@ -556,7 +571,7 @@ function SheetTab({ ctx, c, sheet }: { ctx: Ctx; c: Character; sheet: Sheet }) {
         <h3>Coins and items</h3>
         <p><strong>{formatMoney(c.money ?? 0)}</strong></p>
         {c.inventory.length > 0
-          ? <ul className="plain small">{c.inventory.map((i) => <li key={i.uid}>{i.name}{i.qty > 1 ? ` ×${i.qty}` : ""}</li>)}</ul>
+          ? <SheetItems ctx={ctx} c={c} />
           : <p className="muted small">No items yet.</p>}
       </section>
 
@@ -603,5 +618,22 @@ function Features({ c, ctx }: { c: Character; ctx: Ctx }) {
         </section>
       )}
     </div>
+  );
+}
+
+function SheetItems({ ctx, c }: { ctx: Ctx; c: Character }) {
+  const [open, setOpen] = useState<string | null>(null);
+  return (
+    <>
+      <ul className="bags small">
+        {c.inventory.map((i) => (
+          <li key={i.uid} className="row wrap">
+            <button className="link name grow" onClick={() => setOpen(open === i.uid ? null : i.uid)}>{i.name}{i.qty > 1 ? ` ×${i.qty}` : ""}</button>
+            {open === i.uid && <p className="rule small full">{itemInfoOf(ctx, i)}</p>}
+          </li>
+        ))}
+      </ul>
+      <a className="button ghost" href={`#/c/${c.id}/inventory`}>Manage inventory and shop</a>
+    </>
   );
 }

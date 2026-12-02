@@ -100,6 +100,18 @@ export class Store {
     return [...this.characters.values()];
   }
 
+  private settingsFile() { return join(this.dir, "settings.json"); }
+
+  /** Campaign settings the DM controls (the shop is open unless the DM closes it). */
+  getSettings(): { shopOpen: boolean } {
+    try { return { shopOpen: true, ...(existsSync(this.settingsFile()) ? JSON.parse(readFileSync(this.settingsFile(), "utf8")) : {}) }; }
+    catch { return { shopOpen: true }; }
+  }
+
+  saveSettings(s: { shopOpen: boolean }) {
+    writeJson(this.settingsFile(), s);
+  }
+
   private encounterFile() { return join(this.dir, "encounter.json"); }
 
   getEncounter(): Encounter {

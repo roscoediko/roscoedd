@@ -1,5 +1,6 @@
 // Consumables and buffs (Chapter 5 Cooking and First Aid, Chapter 6 Food and Drink and Potions).
 
+import { gearRef } from "./inventory";
 import type { BuffEffects, GameData, InventoryItem } from "./types";
 
 export type ItemKind = "food" | "drink" | "cooked" | "potion-heal" | "potion-mana" | "bandage" | "other";
@@ -82,6 +83,8 @@ export function normalizeInventory(raw: unknown, data?: GameData): InventoryItem
 function guessRef(name: string, data: GameData): string | undefined {
   const exact = catalog(data).find((c) => c.name.toLowerCase() === name.toLowerCase());
   if (exact) return exact.ref;
+  const gear = gearRef(data, name);
+  if (gear) return gear;
   if (/water/i.test(name)) return `drink:${data.items.drink.find((d) => d.tier === 1)?.id}`;
   if (/ration/i.test(name)) return `food:${data.items.food.find((f) => f.tier === 1)?.id}`;
   return undefined;

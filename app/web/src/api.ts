@@ -36,6 +36,8 @@ export type ServerMessage =
   | { type: "character"; character: Character }
   | { type: "deleted"; id: string }
   | { type: "encounter"; encounter: Encounter }
+  | { type: "settings"; settings: { shopOpen: boolean } }
+  | { type: "rest"; kind: "short" | "long" }
   | ({ type: "log" } & LogLine);
 
 /** Live connection; reconnects on its own when the Wi-Fi drops. */

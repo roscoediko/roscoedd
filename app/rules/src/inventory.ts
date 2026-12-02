@@ -1,0 +1,174 @@
+// Bags, gear and shopping (Chapter 6): buy at the listed price, sell at a quarter, equip and unequip.
+
+import { catalog, newUid } from "./items";
+import type { Character, GameData, InventoryItem } from "./types";
+
+/** "7g 50s", "25c", "2s" -> copper. Prices that aren't for sale ("Drop", "Raid drop") are null. */
+export function parsePrice(price: string | undefined): number | null {
+  if (!price) return null;
+  let total = 0;
+  let found = false;
+  for (const m of price.matchAll(/(\d+)\s*(g|s|c)\b/g)) {
+    found = true;
+    total += Number(m[1]) * (m[2] === "g" ? 10000 : m[2] === "s" ? 100 : 1);
+  }
+  return found ? total : null;
+}
+
+export interface ShopItem {
+  ref: string;
+  name: string;
+  group: string;
+  price: number; // copper
+  detail: string;
+}
+
+/** Everything a general merchant sells: gear from Chapter 6 and food, drink and potions. */
+export function shopItems(data: GameData): ShopItem[] {
+  const i = data.items;
+  const priceOf = (ref: string): number | null => {
+    const [kind, id] = ref.split(":");
+    if (kind === "food") return parsePrice(i.food.find((x) => x.id === id)?.price);
+    if (kind === "drink") return parsePrice(i.drink.find((x) => x.id === id)?.price);
+    if (kind === "potion-heal" || kind === "potion-mana") return parsePrice(i.potions.find((x) => x.id === id)?.price);
+    return null;
+  };
+  const consumables = catalog(data)
+    .map((c) => ({ ref: c.ref, name: c.name, group: c.kind === "food" || c.kind === "drink" ? "Food and drink" : c.kind.startsWith("potion") ? "Potions" : "Other", price: priceOf(c.ref), detail: c.detail }))
+    .filter((x): x is ShopItem => x.price != null);
+  const weapons = i.weapons.map((w) => ({ ref: `weapon:${w.id}`, name: w.name, group: "Weapons", price: parsePrice(w.price), detail: weaponDetail(w) }));
+  const armor = i.armor.map((a) => ({ ref: `armor:${a.id}`, name: a.name, group: "Armor", price: parsePrice(a.price), detail: armorDetail(a) }));
+  const wands = i.wands.map((w) => ({ ref: `wand:${w.id}`, name: w.name, group: "Wands", price: parsePrice(w.price), detail: `Wand (${w.quality}): ${w.damage}, range ${w.range}` }));
+  return [...consumables, ...[...weapons, ...armor, ...wands].filter((x): x is ShopItem => x.price != null)];
+}
+
+const weaponDetail = (w: GameData["items"]["weapons"][number]) =>
+  `${w.category} weapon: ${w.damage}${w.properties.length ? ` · ${w.properties.join(", ")}` : ""} · Mastery: ${w.mastery}`;
+const armorDetail = (a: GameData["items"]["armor"][number]) =>
+  a.type === "Shield" ? `Shield: +${a.acBonus} AC` : `${a.type} armor: AC ${a.baseAc}${a.addAgi ? (a.agiMax != null ? ` + Agility (max ${a.agiMax})` : " + Agility") : ""}${a.stealthDisadvantage ? " · Stealth disadvantage" : ""}`;
+
+/** What any item is: rules for consumables, stats for gear, price if it has one. */
+export function itemInfo(data: GameData, item: { name: string; ref?: string }): { detail: string; price: number | null; slot?: "weapon" | "armor" | "shield" } {
+  const ref = item.ref ?? gearRef(data, item.name);
+  const shop = ref ? shopItems(data).find((s) => s.ref === ref) : undefined;
+  const cat = ref ? catalog(data).find((c) => c.ref === ref) : undefined;
+  const slot = ref?.startsWith("weapon:") ? "weapon" : ref === "armor:shield" ? "shield" : ref?.startsWith("armor:") ? "armor" : undefined;
+  return {
+    detail: shop?.detail ?? cat?.detail ?? "Adventuring gear. No special rules: ask your DM what it can do.",
+    price: shop?.price ?? null,
+    slot,
+  };
+}
+
+/** "Daggers", "Throwing knives", "Chain mail" -> the gear they are. */
+export function gearRef(data: GameData, name: string): string | undefined {
+  const n = name.toLowerCase().trim();
+  const singular = n.replace(/ves$/, "fe").replace(/s$/, "");
+  const w = data.items.weapons.find((x) => [n, singular].includes(x.name.toLowerCase()) || [n, singular].includes(x.name.toLowerCase().replace(/ \(.*\)$/, "")));
+  if (w) return `weapon:${w.id}`;
+  const a = data.items.armor.find((x) => [n, singular].includes(x.name.toLowerCase()));
+  if (a) return `armor:${a.id}`;
+  const wand = data.items.wands.find((x) => [n, singular].includes(x.name.toLowerCase()));
+  return wand ? `wand:${wand.id}` : undefined;
+}
+
+type R = { character: Character; error?: string; message?: string };
+const clone = (c: Character) => structuredClone(c);
+const fail = (c: Character, error: string): R => ({ character: c, error });
+const done = (c: Character, message: string): R => {
+  c.state.log = [...c.state.log.slice(-49), { at: Date.now(), text: message }];
+  return { character: c, message };
+};
+const money = (cp: number) => {
+  const g = Math.floor(cp / 10000), s = Math.floor((cp % 10000) / 100), c = cp % 100;
+  return [g && `${g}g`, s && `${s}s`, (c || (!g && !s)) && `${c}c`].filter(Boolean).join(" ");
+};
+
+function addItem(c: Character, item: Omit<InventoryItem, "uid">) {
+  const same = c.inventory.find((i) => (item.ref ? i.ref === item.ref : i.name === item.name));
+  if (same) same.qty += item.qty;
+  else c.inventory.push({ uid: newUid(), ...item });
+}
+function removeQty(c: Character, uid: string, qty: number) {
+  c.inventory = c.inventory.map((i) => (i.uid === uid ? { ...i, qty: i.qty - qty } : i)).filter((i) => i.qty > 0);
+}
+
+export function buy(orig: Character, data: GameData, ref: string, qty = 1): R {
+  const item = shopItems(data).find((s) => s.ref === ref);
+  if (!item) return fail(orig, "The merchant doesn't sell that.");
+  const n = Math.max(1, Math.min(99, Math.trunc(qty)));
+  const cost = item.price * n;
+  if (orig.money < cost) return fail(orig, `That costs ${money(cost)}; you have ${money(orig.money)}.`);
+  const c = clone(orig);
+  c.money -= cost;
+  addItem(c, { name: item.name, qty: n, ref: item.ref });
+  return done(c, `${c.name} buys ${n > 1 ? `${n} × ` : ""}${item.name} for ${money(cost)}.`);
+}
+
+/** Vendors pay a quarter of the listed price. */
+export function sell(orig: Character, data: GameData, uid: string, qty = 1): R {
+  const it = orig.inventory.find((i) => i.uid === uid);
+  if (!it) return fail(orig, "That item isn't in your bags.");
+  const { price } = itemInfo(data, it);
+  if (price == null) return fail(orig, `No merchant price for ${it.name}. Ask your DM what it's worth.`);
+  const n = Math.max(1, Math.min(it.qty, Math.trunc(qty)));
+  const gain = Math.floor((price * n) / 4);
+  const c = clone(orig);
+  removeQty(c, uid, n);
+  c.money += gain;
+  return done(c, `${c.name} sells ${n > 1 ? `${n} × ` : ""}${it.name} for ${money(gain)}.`);
+}
+
+export function discard(orig: Character, uid: string, qty = 1): R {
+  const it = orig.inventory.find((i) => i.uid === uid);
+  if (!it) return fail(orig, "That item isn't in your bags.");
+  const n = Math.max(1, Math.min(it.qty, Math.trunc(qty)));
+  const c = clone(orig);
+  removeQty(c, uid, n);
+  return done(c, `${c.name} drops ${n > 1 ? `${n} × ` : ""}${it.name}.`);
+}
+
+type Slot = "mainHand" | "offHand" | "ranged" | "armor" | "shield";
+
+/** Put gear from the bags on. Whatever was in that slot goes back into the bags. */
+export function equip(orig: Character, data: GameData, uid: string, slot?: Slot): R {
+  const it = orig.inventory.find((i) => i.uid === uid);
+  if (!it) return fail(orig, "That item isn't in your bags.");
+  const ref = it.ref ?? gearRef(data, it.name);
+  const kind = itemInfo(data, { name: it.name, ref }).slot;
+  if (!kind || !ref) return fail(orig, `${it.name} isn't something you wear or wield.`);
+  const id = ref.split(":")[1];
+  const c = clone(orig);
+  let target: Slot;
+  if (kind === "armor") target = "armor";
+  else if (kind === "shield") target = "shield";
+  else {
+    const w = data.items.weapons.find((x) => x.id === id)!;
+    const ranged = /ranged/i.test(w.category);
+    target = slot ?? (ranged ? "ranged" : c.equipment.mainHand ? "offHand" : "mainHand");
+    if (target === "offHand" && c.equipment.shield) return fail(orig, "Your off hand holds a shield. Take it off first.");
+  }
+  if (target === "shield" && c.equipment.offHand) return fail(orig, "Your off hand holds a weapon. Take it off first.");
+  // Return what was there.
+  const old = target === "shield" ? (c.equipment.shield ? "shield" : undefined) : c.equipment[target];
+  if (old) {
+    const back = target === "armor" || target === "shield" ? `armor:${old}` : `weapon:${old}`;
+    addItem(c, { name: data.items.weapons.find((x) => x.id === old)?.name ?? data.items.armor.find((x) => x.id === old)?.name ?? old, qty: 1, ref: back });
+  }
+  removeQty(c, uid, 1);
+  if (target === "shield") c.equipment.shield = true;
+  else c.equipment[target] = id;
+  return done(c, `${c.name} equips ${it.name.replace(/s$/, "")}.`);
+}
+
+export function unequip(orig: Character, data: GameData, slot: Slot): R {
+  const c = clone(orig);
+  const id = slot === "shield" ? (c.equipment.shield ? "shield" : undefined) : c.equipment[slot];
+  if (!id) return fail(orig, "Nothing there.");
+  const isArmor = slot === "armor" || slot === "shield";
+  const name = isArmor ? data.items.armor.find((x) => x.id === id)?.name : data.items.weapons.find((x) => x.id === id)?.name;
+  addItem(c, { name: name ?? id, qty: 1, ref: `${isArmor ? "armor" : "weapon"}:${id}` });
+  if (slot === "shield") c.equipment.shield = false;
+  else c.equipment[slot] = undefined;
+  return done(c, `${c.name} takes off ${name ?? id}.`);
+}

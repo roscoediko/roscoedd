@@ -70,6 +70,7 @@ export function CharacterList({ ctx }: { ctx: Ctx }) {
             <span className="row wrap">
               <button onClick={() => confirm("Short rest for the whole party? Features and Mana come back (each character drinks from their bags); players spend Hit Dice and eat on their Rest tab.") && call("/party/rest", "POST", { kind: "short" })}>Short rest (everyone)</button>
               <button onClick={() => confirm("Long rest for the whole party?") && call("/party/rest", "POST", { kind: "long" })}>Long rest (everyone)</button>
+              <label className="check small"><input type="checkbox" checked={ctx.settings.shopOpen} onChange={(e) => call("/settings", "POST", { shopOpen: e.target.checked })} /> Shop open</label>
               {!mine.length && <a className="button ghost" href="#/new">New character</a>}
             </span>
             {characters.some((c) => c.state.buffs?.some((b) => b.source === "food")) && (

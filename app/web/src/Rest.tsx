@@ -4,6 +4,7 @@
 import { useState } from "react";
 import { lookup, tierFor, type Character, type Sheet } from "@azeroth/rules";
 import type { Ctx } from "./App";
+import { ShortRestDialog } from "./RestDialog";
 
 const TIER = ["", "I", "II", "III"];
 const fmt = (n: number) => (n >= 0 ? `+${n}` : `${n}`);
@@ -19,6 +20,7 @@ export function RestTab({ ctx, c, sheet }: { ctx: Ctx; c: Character; sheet: Shee
   const [drank, setDrank] = useState(false);
   const [dice, setDice] = useState(1);
   const [food, setFood] = useState(foods[0]?.item.uid ?? "");
+  const [resting, setResting] = useState(false);
   const mana = sheet.resource.kind === "mana";
   const foodInfo = foods.find((f) => f.item.uid === food);
   const foodDice = foodInfo ? ctx.data.items.food.find((f) => `food:${f.id}` === foodInfo.item.ref)?.extraHp ?? ctx.data.items.food.find((f) => f.tier === (foodInfo.info?.tier ?? 1))?.extraHp : undefined;
@@ -42,7 +44,8 @@ export function RestTab({ ctx, c, sheet }: { ctx: Ctx; c: Character; sheet: Shee
             <label className="check"><input type="checkbox" checked={drank} onChange={(e) => setDrank(e.target.checked)} /> I had a Tier {TIER[myTier]} drink (not in my bags)</label>
           )
         )}
-        <button className="primary" onClick={() => act({ type: "shortRest", drink: drink || undefined, drank })}>Take a short rest</button>
+        <button className="primary" onClick={() => (drinks.length || !mana ? setResting(true) : act({ type: "shortRest", drank }).then(() => setResting(true)))}>Take a short rest</button>
+        {resting && <ShortRestDialog ctx={ctx} c={c} sheet={sheet} alreadyRested={!drinks.length && mana} onClose={() => setResting(false)} />}
       </section>
 
       <section className="card">

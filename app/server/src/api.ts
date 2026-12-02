@@ -9,7 +9,7 @@ import {
   ABILITY_IDS, addComboPoints, changeStance, deathSave, derive, endCombat, endTurn, freshState, gainResource,
   heal, longRest, setTempHp, startingGear, useItem, removeBuff, addBuff, clearBuffs, weaponAttack, normalizeInventory, setTalents, respec, talentProblems,
   advance, current, derive as deriveSheet, emptyEncounter, receive, removeEntry, startTurn, tickBuff, toggleEconomy, upsert,
-  spendHitDice, eat, lookup, tierFor, type Encounter, shortRest, startCombat, takeDamage, toggleCondition, useAbility, useTracker,
+  spendHitDice, eat, lookup, tierFor, buy, sell, discard, equip, unequip, type Encounter, shortRest, startCombat, takeDamage, toggleCondition, useAbility, useTracker,
   type Character, type GameData, type Result,
 } from "@azeroth/rules";
 import { newId, publicAccount, type Account, type Store } from "./store";
@@ -101,7 +101,7 @@ const cleanTalents = (t: any): Record<string, number> =>
   Object.fromEntries(Object.entries(t && typeof t === "object" ? t : {}).filter(([k, v]) => typeof k === "string" && Number.isInteger(v)).slice(0, 80)) as Record<string, number>;
 
 /** Apply one table action to a character. */
-function applyAction(c: Character, data: GameData, a: any, acc: Account): Result {
+function applyAction(c: Character, data: GameData, a: any, acc: Account, shopOpen = true): Result {
   const n = (v: unknown) => Math.max(-999, Math.min(999, Math.trunc(Number(v) || 0)));
   switch (a?.type) {
     case "useAbility": return useAbility(c, data, String(a.abilityId), {
@@ -121,6 +121,15 @@ function applyAction(c: Character, data: GameData, a: any, acc: Account): Result
         source: a.source === "food" ? "food" : a.source === "spell" ? "spell" : "dm",
       });
     case "spendHitDice": return spendHitDice(c, data, Math.abs(n(a.count)), a.total == null ? undefined : Math.abs(n(a.total)));
+    case "buy":
+    case "sell":
+      if (!shopOpen && acc.role !== "dm") throw new HttpError(409, "The shop is closed: there's no merchant here. Ask your DM.");
+      return a.type === "buy" ? buy(c, data, String(a.ref), Math.abs(n(a.qty)) || 1) : sell(c, data, String(a.uid), Math.abs(n(a.qty)) || 1);
+    case "discard": return discard(c, String(a.uid), Math.abs(n(a.qty)) || 1);
+    case "equip": return equip(c, data, String(a.uid), ["mainHand", "offHand", "ranged"].includes(a.slot) ? a.slot : undefined);
+    case "unequip":
+      if (!["mainHand", "offHand", "ranged", "armor", "shield"].includes(a.slot)) throw new HttpError(400, "Unknown slot.");
+      return unequip(c, data, a.slot);
     case "eat": return eat(c, data, String(a.uid), a.total == null ? undefined : Math.abs(n(a.total)));
     case "useTracker": return useTracker(c, data, String(a.trackerId), { total: a.total == null ? undefined : Math.abs(n(a.total)) });
     case "startCombat": return startCombat(c, data, { initiative: a.initiative == null ? undefined : n(a.initiative) });
@@ -246,6 +255,16 @@ export function createApp(store: Store, data: GameData, webDir: string) {
       return json(200, { character: c });
     }
     if (path === "/api/party" && method === "GET") return json(200, { party: partyList() });
+    if (path === "/api/settings" && method === "GET") return json(200, store.getSettings());
+    if (path === "/api/settings" && method === "POST") {
+      if (acc.role !== "dm") throw new HttpError(403, "Only the DM can change that.");
+      const b = await body(req);
+      const next = { ...store.getSettings(), shopOpen: !!b.shopOpen };
+      store.saveSettings(next);
+      for (const s of sockets) send(s.ws, { type: "settings", settings: next });
+      pushLog(next.shopOpen ? "The shop is open." : "The shop is closed.", acc.name);
+      return json(200, next);
+    }
     if (path === "/api/encounter" && method === "GET") return json(200, { encounter: store.getEncounter() });
     if (path === "/api/encounter" && method === "POST") {
       if (acc.role !== "dm") throw new HttpError(403, "Only the DM runs the initiative tracker.");
@@ -363,7 +382,7 @@ export function createApp(store: Store, data: GameData, webDir: string) {
         // With the initiative tracker running, your reaction comes back when your turn starts, not at End turn.
         const enc = store.getEncounter();
         if (a?.type === "endTurn") a.keepReaction = enc.active && enc.entries.some((x) => x.characterId === c.id);
-        const r = applyAction(c, data, a, acc);
+        const r = applyAction(c, data, a, acc, store.getSettings().shopOpen);
         if (r.error) return json(409, { error: r.error, character: c });
         store.saveCharacter(r.character);
         pushCharacter(r.character);

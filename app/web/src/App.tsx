@@ -16,6 +16,9 @@ export interface Ctx {
   online: boolean;
   /** The initiative tracker (everyone sees it; the DM runs it). */
   encounter: Encounter | null;
+  settings: { shopOpen: boolean };
+  /** Set when the DM calls a party short rest: the player's sheet opens the rest window. */
+  restCall: number;
   /** Run an action on the server; returns an error message or null. */
   act(id: string, action: Record<string, unknown>): Promise<string | null>;
   say(text: string): void;
@@ -44,6 +47,8 @@ export function App() {
   const [online, setOnline] = useState(true);
   const [rollReq, setRollReq] = useState<RollRequest | null>(null);
   const [encounter, setEncounter] = useState<Encounter | null>(null);
+  const [settings, setSettings] = useState({ shopOpen: true });
+  const [restCall, setRestCall] = useState(0);
   const [toast, setToast] = useState<string>("");
   const toastTimer = useRef<number>();
   const showToast = (msg: string) => {
@@ -75,6 +80,7 @@ export function App() {
       });
     load();
     call<{ encounter: Encounter }>("/encounter").then((r) => setEncounter(r.encounter)).catch(() => {});
+    call<{ shopOpen: boolean }>("/settings").then(setSettings).catch(() => {});
     conn.current = connect(
       (m) => {
         if (m.type === "character" && !knownOwners.current.has(m.character.owner)) load(); // a new player joined
@@ -82,6 +88,8 @@ export function App() {
           setCharacters((cs) => (cs.some((c) => c.id === m.character.id) ? cs.map((c) => (c.id === m.character.id ? m.character : c)) : [...cs, m.character]));
         if (m.type === "deleted") setCharacters((cs) => cs.filter((c) => c.id !== m.id));
         if (m.type === "encounter") setEncounter(m.encounter);
+        if (m.type === "settings") setSettings(m.settings);
+        if (m.type === "rest" && m.kind === "short") setRestCall(Date.now());
         if (m.type === "log") setLog((l) => [...l.slice(-199), m]);
         if (m.type === "hello") load(); // catch up after a reconnect
       },
@@ -94,7 +102,7 @@ export function App() {
     () =>
       data && account
         ? {
-            data, account, accounts, characters, log, online, encounter,
+            data, account, accounts, characters, log, online, encounter, settings, restCall,
             async act(id, action) {
               try {
                 const r = await call<{ character: Character }>(`/characters/${id}/action`, "POST", action);
@@ -110,7 +118,7 @@ export function App() {
             go: (path) => { location.hash = path; },
           }
         : null,
-    [data, account, accounts, characters, log, online, encounter],
+    [data, account, accounts, characters, log, online, encounter, settings, restCall],
   );
 
   if (loadError) return <div className="center"><p className="error">{loadError}</p><button onClick={() => location.reload()}>Retry</button></div>;
