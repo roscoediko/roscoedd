@@ -195,8 +195,8 @@ A creature you can see must succeed on a Stamina saving throw or be Stunned unti
 **Hammer of Wrath** · *Holy · Action · 30 ft · Mana 5 / 6 (Rank II and III only) · Cooldown*
 Only against a Bloodied creature. Make a ranged spell attack. On a hit, the target takes **4d8** Holy damage. *Rank III: 6d8.*
 
-**Holy Light** · *Holy · Action · 60 ft · Mana 3 / 5 / 7*
-A creature you can see regains **2d8** + your Spirit modifier hit points. *Rank II: 3d8. Rank III: 4d8.* Paladins are hybrids, so a priest's Heal grows faster.
+**Holy Light** · *Holy · Slow Cast · 60 ft · Mana 3 / 5 / 7*
+When the spell resolves, a creature you can see regains **2d8** + your Spirit modifier hit points. *Rank II: 3d8. Rank III: 4d8.* Paladins are hybrids, so a priest's Heal grows faster; for a quick heal, use Flash of Light.
 
 **Holy Wrath** · *Holy · Action · Self (20-ft radius) · Mana 8 (Rank III)*
 Each Undead and Demon within 20 feet of you must make a Spirit saving throw. On a failure, it takes **6d8** Holy damage, or half as much on a success.

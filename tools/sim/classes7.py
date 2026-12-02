@@ -563,7 +563,7 @@ class Mage(Az):
         cost = 1 + 2 * r - (1 if self.tal("imp_fireball") >= 2 else 0)
         if self.mana >= cost:
             self.spend(cost)
-            if self.fire_hit(battle, tgt, (2, 6, 8)[r - 1], 8) and tgt.alive:
+            if (self.fire_hit(battle, tgt, 2, 10) if r == 1 else self.fire_hit(battle, tgt, (6, 8)[r - 2], 8)) and tgt.alive:
                 burn_n = r * (2 if self.tal("imp_fireball") else 1)
                 tgt.dots = [x for x in tgt.dots if x["name"] != "fireball"]
                 tgt.dots.append({"name": "fireball", "rounds": 1, "src": self, "dmg": lambda: d.d(4, burn_n)})
@@ -733,7 +733,8 @@ class Hunter(Az):
         n = 2 if crit else 1
         d = battle.dice
         dmg = d.d(8, n) + self.m("agi") + self.gear + self.ammo + self.hawk + buff_bonus(self, battle) + d.d(6, extra * n)
-        if self.mark is tgt:
+        if self.mark is tgt and getattr(self, "_mark_turn", None) != battle.round:
+            self._mark_turn = battle.round                            # Hunter's Mark: once per turn
             dmg += d.d(4)
         if self.tal("imp_hawk") and self.hawk and d.d20() >= 21 - self.tal("imp_hawk"):
             self.quick = True
@@ -900,6 +901,10 @@ class Paladin(Az):
     def start_of_turn(self, battle):
         self.regen(battle)
         self.judge_cd = max(0, self.judge_cd - 1)
+        t = getattr(self, "pending_hl", None)
+        self.pending_hl = None
+        if t is not None and not t.dead:
+            battle.heal(self, t, battle.dice.d(8, 1 + self.r) + self.m("spi"))
 
     def on_damaged(self, battle, amount, source):
         if "resist_all" in self.cond:
@@ -945,9 +950,9 @@ class Paladin(Az):
             self.mana = 0
             battle.heal(self, worst, 5 * self.level)
             return
-        if self.pct(worst) < 0.3 and self.mana >= 1 + 2 * r:
+        if self.pct(worst) < 0.3 and self.mana >= 1 + 2 * r and not getattr(self, "pending_hl", None):
             self.spend(1 + 2 * r)
-            battle.heal(self, worst, d.d(8, 1 + r) + self.m("spi"))
+            self.pending_hl = worst                                     # Holy Light: Slow Cast
             return
         for _ in range(2 if self.level >= 5 else 1):
             tgt = self.focus_target(battle)
@@ -971,7 +976,7 @@ class Paladin(Az):
 class Shaman(Az):
     hit_die = 8
     role = "healer"
-    melee = True
+    melee = False                     # healers stand back from the front line
     tree = "shaman"
 
     def __init__(self, level, gear=0):
@@ -1146,7 +1151,9 @@ class Druid(Az):
             self.hp += 3 * self.level
             self.rage = 1
         else:
-            self.ac = max(15, self.base_ac) + getattr(self, "_buff_ac", 0) + self.tal("thick_hide")
+            self.ac = max(16, self.base_ac) + getattr(self, "_buff_ac", 0) + self.tal("thick_hide")
+            self.max_hp += self.level
+            self.hp += self.level
             self.energy = 0
 
     def take_turn(self, battle):
