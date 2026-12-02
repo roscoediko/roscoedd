@@ -168,6 +168,9 @@ def cr_for_xp(xp: float) -> float:
     return keys[-1] if xp > XP_BY_CR[keys[-1]] else keys[0]
 
 
+LEVEL_SCALE: dict[int, float] = {}       # calibration override: multiplies HP and damage at a level
+
+
 def level_stats(level: int, grade: str = "normal") -> dict:
     """Azeroth monster statistics by level (see chapters/09-bestiary.md).
 
@@ -185,6 +188,10 @@ def level_stats(level: int, grade: str = "normal") -> dict:
         "save": 1 + level // 3,
         "dc": 10 + pb,
     }
+    m = LEVEL_SCALE.get(level)
+    if m:
+        st["hp"] = round(st["hp"] * m)
+        st["dpr"] *= m
     if grade in ("elite", "rare"):
         st["hp"] *= 2
         st["ac"] += 2
