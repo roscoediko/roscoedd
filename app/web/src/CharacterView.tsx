@@ -7,17 +7,11 @@ import { LogPanel } from "./LogPanel";
 import { Text } from "./Text";
 import { Talents, talentSummary } from "./Talents";
 import { TargetPicker } from "./Target";
+import { AttackDialog, abilityDice, dmgExpr } from "./Attack";
+import { RestTab } from "./Rest";
+import { supportOf as supportFor, wellFedEffects as wellFed } from "@azeroth/rules";
 
 const fmt = (n: number) => (n >= 0 ? `+${n}` : `${n}`);
-/** "1d8 + 3 slashing" -> "1d8 + 3". */
-const dmgExpr = (damage: string) => damage.replace(/[a-z]+$/i, "").trim().replace(/\s+/g, " ");
-/** An ability's dice as a roll: "1d4 per Combo Point" uses your current Combo Points. */
-function abilityDice(dice: string, combo: number): string {
-  const m = dice.match(/(\d*)d(\d+)(\s*[+-]\s*\d+)?/);
-  if (!m) return "1d20";
-  const n = Number(m[1] || 1) * (/per Combo Point/i.test(dice) ? Math.max(1, combo) : 1);
-  return `${n}d${m[2]}${m[3] ?? ""}`;
-}
 const NAMES = { str: "Strength", agi: "Agility", sta: "Stamina", int: "Intellect", spi: "Spirit", pre: "Presence" } as const;
 
 export function CharacterView({ ctx, c, tab }: { ctx: Ctx; c: Character; tab: string }) {
@@ -25,7 +19,7 @@ export function CharacterView({ ctx, c, tab }: { ctx: Ctx; c: Character; tab: st
   const cls = ctx.data.classes[c.classId];
   const race = ctx.data.races.find((r) => r.id === c.race);
   const unspent = Math.max(0, c.level - 1 - Object.values(c.talents ?? {}).reduce((a, b) => a + b, 0));
-  const tabs = [["combat", "Combat"], ["abilities", cls.id === "priest" ? "Spells" : "Techniques"], ["talents", unspent ? `Talents (${unspent})` : "Talents"], ["sheet", "Sheet"], ["features", "Features"]];
+  const tabs = [["combat", "Combat"], ["abilities", cls.id === "priest" ? "Spells" : "Techniques"], ["talents", unspent ? `Talents (${unspent})` : "Talents"], ["rest", "Rest"], ["sheet", "Sheet"], ["features", "Features"]];
   return (
     <div className="stack">
       <div className="row between wrap">
@@ -41,6 +35,7 @@ export function CharacterView({ ctx, c, tab }: { ctx: Ctx; c: Character; tab: st
       {tab === "combat" && <Combat ctx={ctx} c={c} sheet={sheet} />}
       {tab === "abilities" && <AbilityList ctx={ctx} c={c} sheet={sheet} />}
       {tab === "talents" && <Talents ctx={ctx} c={c} />}
+      {tab === "rest" && <RestTab ctx={ctx} c={c} sheet={sheet} />}
       {tab === "sheet" && <SheetTab ctx={ctx} c={c} sheet={sheet} />}
       {tab === "features" && <Features c={c} ctx={ctx} />}
     </div>
@@ -70,6 +65,7 @@ function Combat({ ctx, c, sheet }: { ctx: Ctx; c: Character; sheet: Sheet }) {
   const [target, setTarget] = useState(c.state.comboTarget || "");
   const [openTracker, setOpenTracker] = useState<string | null>(null);
   const [openEffect, setOpenEffect] = useState<string | null>(null);
+  const [attacking, setAttacking] = useState<{ weapon?: Sheet["attacks"][number]; technique?: KnownAbility } | null>(null);
   const s = c.state;
   const n = Number(amount) || 0;
   const eco = s.economy ?? { action: false, bonus: false, reaction: false };
@@ -94,8 +90,13 @@ function Combat({ ctx, c, sheet }: { ctx: Ctx; c: Character; sheet: Sheet }) {
             {myTurn ? "Your turn!" : `${now?.name}'s turn`}<span className="muted small"> · Round {enc.round}{!myTurn && nextUp ? ` · next: ${nextUp.characterId === c.id ? "you" : nextUp.name}` : ""}</span>
           </div>
         )}
-        <Bar value={s.hp} max={sheet.hpMax} kind="hp" temp={s.tempHp}
-          label={`${s.hp} / ${sheet.hpMax} HP${s.tempHp ? ` + ${s.tempHp} temp` : ""}${s.hp > 0 && s.hp <= sheet.hpMax / 2 ? " · Bloodied" : ""}`} />
+        <div className="row">
+          <div className="grow">
+            <Bar value={s.hp} max={sheet.hpMax} kind="hp" temp={s.tempHp}
+              label={`${s.hp} / ${sheet.hpMax} HP${s.tempHp ? ` + ${s.tempHp} temp` : ""}${s.hp > 0 && s.hp <= sheet.hpMax / 2 ? " · Bloodied" : ""}`} />
+          </div>
+          <span className="ac-pill" title={sheet.acParts.map((p) => `${p.label} ${p.value}`).join(", ")}>AC {sheet.ac}</span>
+        </div>
         <div className="row">
           <div className="grow">
             <Bar value={s.resource} max={sheet.resource.max} kind={`${sheet.resource.kind} slim`} label={`${s.resource} / ${sheet.resource.max} ${sheet.resource.name}`} />
@@ -116,7 +117,12 @@ function Combat({ ctx, c, sheet }: { ctx: Ctx; c: Character; sheet: Sheet }) {
           ) : <span className="muted small">Not in combat</span>}
           {!s.inCombat
             ? <button className="primary" onClick={() => rollInitiative(ctx, c, sheet, act)}>Roll initiative</button>
-            : <button className={myTurn || !inOrder ? "primary" : ""} onClick={() => act({ type: "endTurn" })}>End turn</button>}
+            : (
+              <span className="row">
+                {!inOrder && <button className="ghost small" onClick={() => act({ type: "endCombat" })}>End combat</button>}
+                <button className={myTurn || !inOrder ? "primary" : ""} onClick={() => act({ type: "endTurn" })}>End turn</button>
+              </span>
+            )}
         </div>
         {error && <p className="error">{error}</p>}
       </section>
@@ -196,19 +202,21 @@ function Combat({ ctx, c, sheet }: { ctx: Ctx; c: Character; sheet: Sheet }) {
           {sheet.attacks.map((w, i) => (
             <div key={i} className="row wrap attack">
               <span className="grow"><strong>{w.name}</strong> <span className="muted small">{fmt(w.bonus)} · {w.damage}</span></span>
-              <button className="ghost small" onClick={() => ctx.roll({ title: `${w.name} attack`, dice: `1d20 + ${w.bonus}`, who: c.name })}>To hit</button>
-              <button className="ghost small" onClick={() => ctx.roll({ title: `${w.name} damage`, dice: dmgExpr(w.damage), who: c.name })}>Damage</button>
-              <button className="good small" onClick={() => {
+              <button className="primary small" onClick={() => {
                 if (!s.inCombat && sheet.resource.kind === "rage" && confirm("You haven't rolled initiative: Rage from this hit would be lost. Roll initiative first?")) return rollInitiative(ctx, c, sheet, act);
-                act({ type: "attack", weapon: w.name, hit: true });
-              }}>Hit</button>
-              <button className="small" onClick={() => act({ type: "attack", weapon: w.name, hit: false })}>Miss</button>
+                setAttacking({ weapon: w });
+              }}>Attack</button>
             </div>
           ))}
         </section>
       )}
 
-      <AbilityList ctx={ctx} c={c} sheet={sheet} compact target={target} />
+      {attacking && (
+        <AttackDialog ctx={ctx} c={c} sheet={sheet} weapon={attacking.weapon ?? sheet.attacks[0]} technique={attacking.technique} target={target}
+          act={act} onClose={() => setAttacking(null)} />
+      )}
+
+      <AbilityList ctx={ctx} c={c} sheet={sheet} compact target={target} onAttack={(k) => setAttacking({ technique: k })} />
 
       {sheet.trackers.length > 0 && (
         <details className="card fold" open>
@@ -241,14 +249,7 @@ function Combat({ ctx, c, sheet }: { ctx: Ctx; c: Character; sheet: Sheet }) {
 
       <Bags ctx={ctx} c={c} act={act} />
 
-      <details className="card fold">
-        <summary>Rest</summary>
-        <ShortRest ctx={ctx} c={c} sheet={sheet} onRest={(o) => act({ type: "shortRest", ...o })} />
-        <div className="row wrap">
-          <button onClick={() => confirm("Take a long rest? Everything is restored.") && act({ type: "longRest" })}>Long rest (8 hours)</button>
-          {s.inCombat && <button className="ghost" onClick={() => act({ type: "endCombat" })}>End combat</button>}
-        </div>
-      </details>
+      <a className="button ghost" href={`#/c/${c.id}/rest`}>Rest: short or long, Hit Dice, food and drink</a>
 
       <details className="card fold">
         <summary>Conditions</summary>
@@ -263,7 +264,7 @@ function Combat({ ctx, c, sheet }: { ctx: Ctx; c: Character; sheet: Sheet }) {
         })}
       </details>
 
-      {ctx.account.role === "dm" && <DmBuff act={act} />}
+      {ctx.account.role === "dm" && <DmBuff ctx={ctx} c={c} act={act} />}
 
       <LogPanel ctx={ctx} who={c.name} />
     </div>
@@ -272,59 +273,21 @@ function Combat({ ctx, c, sheet }: { ctx: Ctx; c: Character; sheet: Sheet }) {
 
 const cls = (c: Character) => (c.classId === "priest" ? "Spell" : "Save");
 
-function ShortRest({ ctx, c, sheet, onRest }: {
-  ctx: Ctx; c: Character; sheet: Sheet;
-  onRest: (o: { hitDice: number; drank: boolean; food?: string; drink?: string }) => void;
-}) {
-  const left = sheet.hitDiceMax - c.state.hitDiceSpent;
-  const [dice, setDice] = useState(0);
-  const kinds = c.inventory.map((i) => ({ item: i, info: lookup(ctx.data, i.ref) }));
-  const foods = kinds.filter((k) => k.info?.kind === "food" || k.info?.kind === "cooked");
-  const drinks = kinds.filter((k) => k.info?.kind === "drink");
-  const myTier = tierFor(c.level);
-  // Don't eat by default at full HP: food is only worth it when you're hurt (or for Well Fed).
-  const [food, setFood] = useState(c.state.hp < sheet.hpMax ? foods[0]?.item.uid ?? "" : "");
-  const [drink, setDrink] = useState(
-    (drinks.find((d) => (d.info?.tier ?? 1) >= myTier) ?? drinks[0])?.item.uid ?? "",
-  );
-  const [drank, setDrank] = useState(false);
-  const TIER = ["", "I", "II", "III"];
-  return (
-    <div className="stack-sm">
-      <h4>Short rest (10 minutes)</h4>
-      <div className="fields">
-        <label>Spend Hit Dice (d{sheet.hitDie} {fmt(sheet.mods.sta)} each, {left} left)
-          <input type="number" className="num" min={0} max={left} value={dice} onChange={(e) => setDice(Math.max(0, Math.min(left, Number(e.target.value))))} />
-        </label>
-        <label>Eat
-          <select value={food} onChange={(e) => setFood(e.target.value)}>
-            <option value="">Nothing</option>
-            {foods.map((f) => <option key={f.item.uid} value={f.item.uid}>{f.item.name} ×{f.item.qty}{f.info?.kind === "cooked" ? " (Well Fed)" : ""}</option>)}
-          </select>
-        </label>
-        <label>Drink
-          <select value={drink} onChange={(e) => setDrink(e.target.value)}>
-            <option value="">Nothing</option>
-            {drinks.map((d) => <option key={d.item.uid} value={d.item.uid}>{d.item.name} ×{d.item.qty} (Tier {TIER[d.info?.tier ?? 1]})</option>)}
-          </select>
-        </label>
-      </div>
-      {food && <p className="muted small">{foods.find((f) => f.item.uid === food)?.info?.detail}</p>}
-      {sheet.resource.kind === "mana" && (
-        <p className="muted small">
-          A drink of Tier {TIER[myTier]} or higher refills your Mana; anything less (or nothing) restores half.
-          {!drinks.length && (
-            <label className="check"><input type="checkbox" checked={drank} onChange={(e) => setDrank(e.target.checked)} /> I had a drink of my tier (not in my bags)</label>
-          )}
-        </p>
-      )}
-      <button className="primary" onClick={() => onRest({ hitDice: dice, drank, food: food || undefined, drink: drink || undefined })}>Rest</button>
-    </div>
-  );
+/** What an item does: its rules for consumables, its stats for weapons and armor. */
+function describeItem(ctx: Ctx, name: string, detail?: string): string {
+  if (detail) return detail;
+  const lower = name.toLowerCase().replace(/s$/, "");
+  const w = ctx.data.items.weapons.find((x) => x.name.toLowerCase() === lower || x.name.toLowerCase().replace(/ \(.*\)$/, "") === lower);
+  if (w) return `${w.category} weapon: ${w.damage}${w.properties.length ? ` · ${w.properties.join(", ")}` : ""} · Mastery: ${w.mastery} · ${w.price}`;
+  const a = ctx.data.items.armor.find((x) => x.name.toLowerCase() === lower);
+  if (a) return a.type === "Shield" ? `Shield: +${a.acBonus} AC · ${a.price}` : `${a.type} armor: AC ${a.baseAc}${a.addAgi ? (a.agiMax != null ? ` + Agility (max ${a.agiMax})` : " + Agility") : ""}${a.stealthDisadvantage ? " · Stealth disadvantage" : ""} · ${a.price}`;
+  const wand = ctx.data.items.wands.find((x) => x.name.toLowerCase() === lower);
+  if (wand) return `Wand (${wand.quality}): ${wand.damage}, range ${wand.range} · ${wand.price}`;
+  return "Adventuring gear. No special rules: ask your DM what it can do.";
 }
 
-/** Consumables in the bags: potions, bandages and cooked food can be used here; food and drink go in the rest panel. */
 function Bags({ ctx, c, act }: { ctx: Ctx; c: Character; act: (a: Record<string, unknown>) => Promise<boolean> }) {
+  const [open, setOpen] = useState<string | null>(null);
   if (!c.inventory.length) return null;
   return (
     <details className="card fold">
@@ -335,9 +298,10 @@ function Bags({ ctx, c, act }: { ctx: Ctx; c: Character; act: (a: Record<string,
           const usable = info && ["potion-heal", "potion-mana", "bandage", "cooked"].includes(info.kind);
           const potionBlocked = info?.kind.startsWith("potion") && c.state.inCombat && c.state.potionUsed;
           return (
-            <li key={i.uid} className="row between">
-              <span className="grow">{i.name} <span className="muted small">×{i.qty}</span>{info && <span className="muted small"> · {info.detail}</span>}</span>
+            <li key={i.uid} className="row between wrap">
+              <button className="link name grow" onClick={() => setOpen(open === i.uid ? null : i.uid)}>{i.name} <span className="muted small">×{i.qty}</span></button>
               {usable && <button disabled={potionBlocked} onClick={() => act({ type: "useItem", uid: i.uid })}>{potionBlocked ? "1 per combat" : info!.kind === "cooked" ? "Eat" : "Use"}</button>}
+              {open === i.uid && <p className="rule small full">{describeItem(ctx, i.name, info?.detail)}</p>}
             </li>
           );
         })}
@@ -346,24 +310,57 @@ function Bags({ ctx, c, act }: { ctx: Ctx; c: Character; act: (a: Record<string,
   );
 }
 
-function DmBuff({ act }: { act: (a: Record<string, unknown>) => Promise<boolean> }) {
+/** Buffs the DM can hand out: class buffs (with their effects), Well Fed from cooked food, or anything custom. */
+function DmBuff({ ctx, c, act }: { ctx: Ctx; c: Character; act: (a: Record<string, unknown>) => Promise<boolean> }) {
+  const rank = c.level >= 11 ? 3 : c.level >= 5 ? 2 : 1;
+  const options = [
+    ...Object.values(ctx.data.classes).flatMap((cls) =>
+      cls.abilities
+        .filter((a) => supportFor(a)?.kind === "buff" || ["battle-shout", "inner-fire", "fear-ward", "shadow-protection"].includes(a.id))
+        .map((a) => ({ key: `a:${a.id}`, label: `${a.name} (${cls.name})`, name: a.name, text: a.text.replace(/\*/g, ""), id: a.id, source: "spell",
+          effects: supportFor(a)?.effects?.(rank, a.ranks ? a.ranks[Math.min(rank, a.ranks.length) - 1] ?? a.ranks[0] : null) }))),
+    ...ctx.data.items.cooked.filter((f) => !/^No Well Fed/i.test(f.wellFed)).map((f) => ({
+      key: `f:${f.id}`, label: `Well Fed: ${f.name}`, name: `Well Fed (${f.name})`, text: `${f.wellFed}. Lasts 1 hour.`, id: "well-fed", source: "food",
+      effects: undefined as unknown,
+    })),
+  ];
+  const [key, setKey] = useState("");
   const [name, setName] = useState("");
   const [text, setText] = useState("");
+  const pick = (k: string) => {
+    setKey(k);
+    const o = options.find((x) => x.key === k);
+    setName(o?.name ?? "");
+    setText(o?.text ?? "");
+  };
+  const add = () => {
+    const o = options.find((x) => x.key === key);
+    const cooked = key.startsWith("f:") ? ctx.data.items.cooked.find((f) => `f:${f.id}` === key) : undefined;
+    const effects = cooked ? wellFed(cooked.wellFed) : o?.effects;
+    act({ type: "addBuff", name, text, buffId: o?.id, source: o?.source, effects }).then((ok) => ok && pick(""));
+  };
   return (
     <details className="card fold">
       <summary>DM: add a buff</summary>
+      <select value={key} onChange={(e) => pick(e.target.value)}>
+        <option value="">Custom buff…</option>
+        <optgroup label="Class buffs">{options.filter((o) => o.key.startsWith("a:")).map((o) => <option key={o.key} value={o.key}>{o.label}</option>)}</optgroup>
+        <optgroup label="Well Fed (cooked food)">{options.filter((o) => o.key.startsWith("f:")).map((o) => <option key={o.key} value={o.key}>{o.label}</option>)}</optgroup>
+      </select>
       <div className="fields">
-        <label>Name<input value={name} onChange={(e) => setName(e.target.value)} placeholder="Power Word: Fortitude" /></label>
-        <label>What it does<input value={text} onChange={(e) => setText(e.target.value)} placeholder="+HP, 1 hour" /></label>
+        <label>Name<input value={name} onChange={(e) => setName(e.target.value)} placeholder="Blessing of the shrine" /></label>
+        <label>What it does<input value={text} onChange={(e) => setText(e.target.value)} placeholder="+1 to saves, 1 hour" /></label>
       </div>
-      <button disabled={!name.trim()} onClick={() => act({ type: "addBuff", name, text }).then((ok) => ok && (setName(""), setText("")))}>Add buff</button>
+      <button disabled={!name.trim()} onClick={add}>Add buff</button>
     </details>
   );
 }
 
 // ----------------------------------------------------------------- abilities
 
-function AbilityList({ ctx, c, sheet, compact, target }: { ctx: Ctx; c: Character; sheet: Sheet; compact?: boolean; target?: string }) {
+function AbilityList({ ctx, c, sheet, compact, target, onAttack }: {
+  ctx: Ctx; c: Character; sheet: Sheet; compact?: boolean; target?: string; onAttack?: (k: KnownAbility) => void;
+}) {
   const { error, act } = useAct(ctx, c);
   const [open, setOpen] = useState<string | null>(null);
   const [extra, setExtra] = useState<Record<string, number>>({});
@@ -445,7 +442,13 @@ function AbilityList({ ctx, c, sheet, compact, target }: { ctx: Ctx; c: Characte
                 {a.cost?.more && (
                   <input className="num tiny" type="number" min={0} value={extra[a.id] ?? 0} onChange={(e) => setExtra({ ...extra, [a.id]: Number(e.target.value) })} aria-label="Extra Rage" title="Extra Rage" />
                 )}
-                {k.attack && !st ? (
+                {k.attack && !st && onAttack ? (
+                  <button className="primary" onClick={() => {
+                    const rageUse = sheet.resource.kind === "rage" && !c.state.inCombat;
+                    if (rageUse && confirm("You haven't rolled initiative: Rage you gain or spend now won't count in the fight. Roll initiative first?")) return rollInitiative(ctx, c, sheet, act);
+                    onAttack(k);
+                  }}>Attack</button>
+                ) : k.attack && !st ? (
                   <span className="row">
                     <button className="good" onClick={() => use(k, true)}>Hit</button>
                     <button onClick={() => use(k, false)}>Miss</button>

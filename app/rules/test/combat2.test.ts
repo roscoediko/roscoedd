@@ -79,3 +79,24 @@ describe("initiative tracker", () => {
     expect(e.entries[e.turn].name).toBe("Gnoll");
   });
 });
+
+describe("rest in steps and riders", () => {
+  it("spend Hit Dice and eat separately", async () => {
+    const { spendHitDice, eat } = await import("../src");
+    let c = make("warrior", 4, { sta: 14 });
+    c.state.hp = 5;
+    c = spendHitDice(c, data, 2, 13).character;
+    expect([c.state.hp, c.state.hitDiceSpent]).toEqual([18, 2]);
+    c.inventory = [{ uid: "j", name: "Tough jerky", qty: 1, ref: "food:tough-jerky" }];
+    c = eat(c, data, "j", 7).character;
+    expect([c.state.hp, c.inventory.length]).toEqual([25, 0]);
+    expect(spendHitDice(startCombat(c, data).character, data, 1).error).toMatch(/combat/);
+  });
+  it("a Rider uses the action (part of the Attack action) without blocking", () => {
+    let c = startCombat(make("warrior", 3, {}), data).character;
+    c.state.resource = 3;
+    c = useAbility(c, data, "heroic-strike").character;
+    expect(c.state.economy?.action).toBe(true);
+    expect(useAbility(c, data, "heroic-strike").error).toBeUndefined();
+  });
+});

@@ -67,7 +67,11 @@ export function CharacterList({ ctx }: { ctx: Ctx }) {
         <>
           <div className="row between wrap">
             <h2>The party</h2>
-            {!mine.length && <a className="button ghost" href="#/new">New character</a>}
+            <span className="row wrap">
+              <button onClick={() => confirm("Short rest for the whole party? Features and Mana come back (each character drinks from their bags); players spend Hit Dice and eat on their Rest tab.") && call("/party/rest", "POST", { kind: "short" })}>Short rest (everyone)</button>
+              <button onClick={() => confirm("Long rest for the whole party?") && call("/party/rest", "POST", { kind: "long" })}>Long rest (everyone)</button>
+              {!mine.length && <a className="button ghost" href="#/new">New character</a>}
+            </span>
             {characters.some((c) => c.state.buffs?.some((b) => b.source === "food")) && (
               <button onClick={() => confirm("End Well Fed (food buffs) for every character?") && call("/party/clear-food", "POST")}>End Well Fed for everyone</button>
             )}

@@ -104,6 +104,8 @@ export function useAbility(orig: Character, data: GameData, abilityId: string, o
   if (limitId) c.state.used[limitId] = (c.state.used[limitId] ?? 0) + 1;
   if (a.id === "inner-fire" && !c.state.conditions.includes("inner-fire")) c.state.conditions.push("inner-fire");
   if (c.state.inCombat && slot) c.state.economy = { ...eco, [slot]: true };
+  // Strikes and Riders are part of the Attack action: they use your action too (not blocked: Extra Attack).
+  else if (c.state.inCombat && (known.attack || a.type === "Rider")) c.state.economy = { ...eco, action: true };
   if (/only once per combat/i.test(a.text)) c.state.combatUses = { ...(c.state.combatUses ?? {}), [a.id]: 1 };
   // Attacking from Stealth reveals you (Improved Sap keeps you hidden after Sap).
   if (a.type === "Opener" && !(a.id === "sap" && (c.talents?.["improved-sap"] ?? 0) > 0))
@@ -494,11 +496,12 @@ export function clearBuffs(orig: Character, source: Buff["source"]): Result {
 }
 
 /** The DM adds a buff by hand (Power Word: Fortitude, a blessing, a shrine...). */
-export function addBuff(orig: Character, name: string, text: string): Result {
+export function addBuff(orig: Character, name: string, text: string, opts: { id?: string; effects?: Buff["effects"]; source?: Buff["source"] } = {}): Result {
   const c = clone(orig);
   const n = name.trim().slice(0, 60);
   if (!n) return fail(orig, "Give the buff a name.");
-  c.state.buffs = [...c.state.buffs.filter((b) => b.name !== n), { id: `dm-${newUid()}`, name: n, text: text.trim().slice(0, 300), source: "dm" }];
+  const id = opts.id ?? `dm-${newUid()}`;
+  c.state.buffs = [...c.state.buffs.filter((b) => b.name !== n && b.id !== id), { id, name: n, text: text.trim().slice(0, 400), source: opts.source ?? "dm", effects: opts.effects }];
   return done(c, `${c.name} gains ${n}.`);
 }
 
@@ -599,4 +602,38 @@ export function tickBuff(orig: Character, data: GameData, buffId: string, amount
     ? c.state.buffs.map((x) => (x.id === buffId ? { ...x, effects: { ...x.effects, ticksLeft: left } } : x))
     : c.state.buffs.filter((x) => x.id !== buffId);
   return done(c, `${b.name} heals ${c.name} for ${c.state.hp - before}${left > 0 ? ` (${left} left)` : " (ended)"}.`);
+}
+
+// ----------------------------------------------------------------- resting in steps (the Rest tab)
+
+/** Spend Hit Dice during a short rest. `total` is what the dice showed (digital or physical), modifiers included. */
+export function spendHitDice(orig: Character, data: GameData, count: number, total?: number, opts: { rng?: () => number } = {}): Result {
+  const c = clone(orig);
+  if (c.state.inCombat) return fail(orig, "Spend Hit Dice during a rest, not in combat.");
+  const sheet = derive(c, data);
+  const n = Math.max(0, Math.min(Math.trunc(count), sheet.hitDiceMax - c.state.hitDiceSpent));
+  if (!n) return fail(orig, "No Hit Dice left. A long rest restores half of them.");
+  let healed = total ?? 0;
+  if (total == null) for (let i = 0; i < n; i++) healed += Math.max(0, roll(`1d${sheet.hitDie}`, opts.rng).total + sheet.mods.sta);
+  const before = c.state.hp;
+  c.state.hp = Math.min(sheet.hpMax, c.state.hp + Math.max(0, healed));
+  c.state.hitDiceSpent += n;
+  return done(c, `${c.name} spends ${n} Hit ${n === 1 ? "Die" : "Dice"} and regains ${c.state.hp - before} HP.`);
+}
+
+/** Eat during a rest: food adds its extra HP; cooked food also gives Well Fed. */
+export function eat(orig: Character, data: GameData, uid: string, total?: number, opts: { rng?: () => number } = {}): Result {
+  const c = clone(orig);
+  const item = c.inventory.find((i) => i.uid === uid);
+  const info = lookup(data, item?.ref);
+  if (!item || !(info?.kind === "food" || info?.kind === "cooked")) return fail(orig, "That isn't food.");
+  const tierFood = data.items.food.find((f) => f.tier === (info.tier ?? 1));
+  const dice = data.items.food.find((f) => `food:${f.id}` === item.ref)?.extraHp ?? tierFood?.extraHp ?? "0";
+  const hp = total ?? roll(dice, opts.rng).total;
+  const sheet = derive(c, data);
+  const before = c.state.hp;
+  c.state.hp = Math.min(sheet.hpMax, c.state.hp + Math.max(0, hp));
+  const fed = info.kind === "cooked" ? applyWellFed(c, data, item.ref!) : "";
+  takeOne(c, uid);
+  return done(c, `${c.name} eats ${item.name}${c.state.hp > before ? ` and regains ${c.state.hp - before} HP` : ""}${fed ? ` and ${fed}` : ""}.`);
 }

@@ -9,7 +9,7 @@ import {
   ABILITY_IDS, addComboPoints, changeStance, deathSave, derive, endCombat, endTurn, freshState, gainResource,
   heal, longRest, setTempHp, startingGear, useItem, removeBuff, addBuff, clearBuffs, weaponAttack, normalizeInventory, setTalents, respec, talentProblems,
   advance, current, derive as deriveSheet, emptyEncounter, receive, removeEntry, startTurn, tickBuff, toggleEconomy, upsert,
-  type Encounter, shortRest, startCombat, takeDamage, toggleCondition, useAbility, useTracker,
+  spendHitDice, eat, lookup, tierFor, type Encounter, shortRest, startCombat, takeDamage, toggleCondition, useAbility, useTracker,
   type Character, type GameData, type Result,
 } from "@azeroth/rules";
 import { newId, publicAccount, type Account, type Store } from "./store";
@@ -85,6 +85,18 @@ function sanitizeGear(input: any, data: GameData): Pick<Character, "equipment" |
   };
 }
 
+/** Buff effects from a request, clamped to sane values. */
+function cleanEffects(e: any) {
+  if (!e || typeof e !== "object") return undefined;
+  const int = (v: unknown, max: number) => (v == null ? undefined : Math.min(max, Math.abs(Math.trunc(Number(v) || 0))));
+  return {
+    hpMax: int(e.hpMax, 50), spiritRegen: int(e.spiritRegen, 10), tempHpOnInit: int(e.tempHpOnInit, 30), attack: int(e.attack, 5), str: int(e.str, 4),
+    hpMaxPB: e.hpMaxPB ? true : undefined,
+    tick: typeof e.tick === "string" && /^[\dd+\s-]+$/.test(e.tick) ? e.tick.slice(0, 20) : undefined,
+    ticksLeft: int(e.ticksLeft, 10),
+  };
+}
+
 const cleanTalents = (t: any): Record<string, number> =>
   Object.fromEntries(Object.entries(t && typeof t === "object" ? t : {}).filter(([k, v]) => typeof k === "string" && Number.isInteger(v)).slice(0, 80)) as Record<string, number>;
 
@@ -104,7 +116,12 @@ function applyAction(c: Character, data: GameData, a: any, acc: Account): Result
     case "removeBuff": return removeBuff(c, String(a.buffId));
     case "addBuff":
       if (acc.role !== "dm") throw new HttpError(403, "Only the DM adds buffs.");
-      return addBuff(c, String(a.name ?? ""), String(a.text ?? ""));
+      return addBuff(c, String(a.name ?? ""), String(a.text ?? ""), {
+        id: typeof a.buffId === "string" ? a.buffId.slice(0, 40) : undefined, effects: cleanEffects(a.effects),
+        source: a.source === "food" ? "food" : a.source === "spell" ? "spell" : "dm",
+      });
+    case "spendHitDice": return spendHitDice(c, data, Math.abs(n(a.count)), a.total == null ? undefined : Math.abs(n(a.total)));
+    case "eat": return eat(c, data, String(a.uid), a.total == null ? undefined : Math.abs(n(a.total)));
     case "useTracker": return useTracker(c, data, String(a.trackerId), { total: a.total == null ? undefined : Math.abs(n(a.total)) });
     case "startCombat": return startCombat(c, data, { initiative: a.initiative == null ? undefined : n(a.initiative) });
     case "endTurn": return endTurn(c, data, { keepReaction: !!a.keepReaction });
@@ -262,6 +279,28 @@ export function createApp(store: Store, data: GameData, webDir: string) {
       setEncounter(e, b.op === "next" || b.op === "prev" || b.op === "addMonster");
       return json(200, { encounter: e });
     }
+    // DM: the whole party rests. Short rest: each character drinks the best drink of their tier from their bags
+    // (if any); Hit Dice and food are then spent on each player's Rest tab. Long rest: everything back.
+    if (path === "/api/party/rest" && method === "POST") {
+      if (acc.role !== "dm") throw new HttpError(403, "Only the DM can do that.");
+      const b = await body(req);
+      for (const ch of store.characterList()) {
+        let r;
+        if (b.kind === "long") r = longRest(ch, data);
+        else {
+          const drink = ch.inventory
+            .map((i) => ({ i, info: lookup(data, i.ref) }))
+            .filter((x) => x.info?.kind === "drink" && (x.info.tier ?? 1) >= tierFor(ch.level))
+            .sort((x, y) => (x.info!.tier ?? 1) - (y.info!.tier ?? 1))[0];
+          r = shortRest(ch, data, { drink: deriveSheet(ch, data).resource.kind === "mana" ? drink?.i.uid : undefined });
+        }
+        store.saveCharacter(r.character);
+        pushCharacter(r.character);
+      }
+      pushLog(b.kind === "long" ? `${acc.name}: the party takes a long rest.` : `${acc.name}: the party takes a short rest. Spend Hit Dice and eat on your Rest tab.`, acc.name);
+      for (const s of sockets) send(s.ws, { type: "rest", kind: b.kind === "long" ? "long" : "short" });
+      return json(200, {});
+    }
     // DM: damage or heal several characters at once (area attacks).
     if (path === "/api/party/hp" && method === "POST") {
       if (acc.role !== "dm") throw new HttpError(403, "Only the DM can do that.");
@@ -285,12 +324,7 @@ export function createApp(store: Store, data: GameData, webDir: string) {
       const b = await body(req);
       const kind = b.kind === "temp" ? "temp" : b.kind === "buff" ? "buff" : "heal";
       const ids: string[] = Array.isArray(b.targets) ? b.targets.map(String).slice(0, 10) : [];
-      const effects = b.effects && typeof b.effects === "object" ? {
-        hpMax: b.effects.hpMax != null ? Math.min(50, Math.abs(Math.trunc(Number(b.effects.hpMax) || 0))) : undefined,
-        spiritRegen: b.effects.spiritRegen != null ? Math.min(10, Math.abs(Math.trunc(Number(b.effects.spiritRegen) || 0))) : undefined,
-        tick: typeof b.effects.tick === "string" && /^[\dd+\s-]+$/.test(b.effects.tick) ? b.effects.tick.slice(0, 20) : undefined,
-        ticksLeft: b.effects.ticksLeft != null ? Math.min(10, Math.abs(Math.trunc(Number(b.effects.ticksLeft) || 0))) : undefined,
-      } : undefined;
+      const effects = cleanEffects(b.effects);
       const out: Character[] = [];
       for (const id of ids) {
         const target = store.getCharacter(id);

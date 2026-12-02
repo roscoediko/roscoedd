@@ -152,3 +152,5 @@ details.card { border-top: 1px solid var(--line); }
 .order li.now .init { color: #d9f5c9; }
 .toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 60; width: min(440px, calc(100% - 32px));
   background: #5e1d16; border: 1px solid var(--danger); color: #ffe1dc; padding: 12px 14px; border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,.5); }
+.ac-pill { font-weight: 700; border: 2px solid #9aa3ad; color: #dfe4ea; border-radius: 8px 8px 14px 14px; padding: 2px 8px; font-size: .85rem; white-space: nowrap; }
+.full { flex-basis: 100%; margin: 4px 0 0; }
