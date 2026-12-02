@@ -282,8 +282,9 @@ class Warrior(Az):
 
     def ac_vs(self, attacker, melee):
         ac = self.ac + (1 if self.stance == "defensive" else 0) + (1 if melee and self.tal("deflection") else 0)
-        if melee and self.block_turn is not None:
-            ac += self.pb + (1 if self.tal("shield_spec") >= 2 else 0)  # Improved Shield Block (rank 2)
+        if melee and self.block_turn:
+            self.block_turn -= 1                                     # Improved Shield Block (rank 2): one more attack
+            ac += self.pb + (1 if self.tal("shield_spec") >= 2 else 0)
         return ac
 
     def modify_damage(self, battle, amount, source, dot):
@@ -322,7 +323,7 @@ class Warrior(Az):
             self.reaction_used = True
             self.rage -= cost
             if self.tal("imp_shield_block") >= 2:
-                self.block_turn = battle.round                        # applies to every melee attack until your next turn
+                self.block_turn = 1                                   # also covers the next melee attack before your next turn
             return self.pb + (1 if self.tal("shield_spec") >= 2 else 0)
         return 0
 
@@ -1420,6 +1421,7 @@ class Warlock(Az):
 
 class Paladin(Az):
     FLASH_ACTION = True                                               # Flash of Light takes an action
+    HL_LESS = 1                                                       # Holy Light: 1d8 / 2d8 / 3d8
     hit_die = 10
     role = "dps"
     tree = "paladin"
@@ -1455,7 +1457,7 @@ class Paladin(Az):
         t = getattr(self, "pending_hl", None)
         self.pending_hl = None
         if t is not None and not t.dead:
-            battle.heal(self, t, battle.dice.d(8, 1 + self.r) + self.m("spi"))
+            battle.heal(self, t, battle.dice.d(8, 1 + self.r - self.HL_LESS) + self.m("spi"))
 
     def on_damaged(self, battle, amount, source):
         if "resist_all" in self.cond:
@@ -1726,6 +1728,7 @@ class Shaman(Az):
 # =========================================================================== Druid
 
 class Druid(Az):
+    BEAR_SAP = True
     hit_die = 8
     tree = "druid"
 
@@ -1793,7 +1796,8 @@ class Druid(Az):
             self.ac = max(16 + armor_quality(self.level), self.base_ac) + getattr(self, "_buff_ac", 0) + self.tal("thick_hide")
             self.max_hp += 2 * self.level
             self.hp += 2 * self.level
-            self.energy = 6 if self.level >= 20 else 0
+            # Shifted before the fight: Energy is full when you roll initiative (as for rogues).
+            self.energy = 10 if battle.round <= 1 else (6 if self.level >= 20 else 0)
 
     def take_turn(self, battle):
         foes = battle.enemies_of(self)
@@ -1853,6 +1857,8 @@ class Druid(Az):
         elif crit and self.tal("primal_fury"):
             self.rage = min(10, self.rage + 2)
         dmg = battle.dice.d(die, n) + self.m("spi") + self.gear + buff_bonus(self, battle) + battle.dice.d(extra_die, extra_dice * n) + flat
+        if self.form == "bear" and self.BEAR_SAP:
+            tgt.cond["sapped"] = NEXT_TURN                            # bear claws: Sap mastery
         if "tf" in self.cond:
             dmg += battle.dice.d(RANK_DIE[self.tr])                   # Tiger's Fury
         battle.deal(self, tgt, dmg)
@@ -1861,8 +1867,8 @@ class Druid(Az):
     def bear_turn(self, battle, foes):
         d = battle.dice
         if not self.shifted:
-            self.shift(battle)
-        else:
+            self.shift(battle)                                       # shifted before the fight: no action used
+        if True:
             loose = [f for f in self.active_foes(battle) if f.taunted_by is not self]
             if loose:
                 f = loose[0]

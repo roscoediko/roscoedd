@@ -28,6 +28,7 @@ class PC(Combatant):
         self.hp = self.max_hp
         self.hit_dice = level
         self.potions = 2
+        self.mana_potions = 2
         self.potion_used = False
         self.healthstone = 0            # dice of a warlock's Healthstone (0 = none)
         self.hs_bonus = 0
@@ -43,8 +44,12 @@ class PC(Combatant):
         n = next(n for lv, n in ((17, 10), (14, 8), (10, 6), (7, 4), (4, 3), (1, 2)) if self.level >= lv)
         return dice.d(4, n) + n
 
+    def mana_potion(self, dice: Dice) -> int:
+        n = next(n for lv, n in ((17, 6), (14, 5), (10, 4), (7, 3), (4, 2), (1, 1)) if self.level >= lv)
+        return dice.d(6, n) + (n if n >= 3 else 2)
+
     def maybe_potion(self, battle: Battle) -> bool:
-        """Bonus action: crush a Healthstone, or drink a healing potion when low (one per combat)."""
+        """Bonus action: crush a Healthstone, or drink a healing or mana potion when low (one potion per combat)."""
         if self.healthstone and self.hp < self.max_hp * 0.35:
             n, self.healthstone = self.healthstone, 0
             battle.heal(self, self, battle.dice.d(6, n) + self.hs_bonus)
@@ -53,6 +58,12 @@ class PC(Combatant):
             self.potions -= 1
             self.potion_used = True
             battle.heal(self, self, self.potion_heal(battle.dice))
+            return True
+        if (getattr(self, "uses_mana", False) and self.mana_potions and not self.potion_used
+                and self.mana < self.max_mana * 0.3 and self.hp >= self.max_hp * 0.5):
+            self.mana_potions -= 1
+            self.potion_used = True
+            self.mana = min(self.max_mana, self.mana + self.mana_potion(battle.dice))
             return True
         return False
 

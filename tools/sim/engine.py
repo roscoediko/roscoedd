@@ -168,6 +168,7 @@ def cr_for_xp(xp: float) -> float:
     return keys[-1] if xp > XP_BY_CR[keys[-1]] else keys[0]
 
 
+SALVATION_PENALTY = 2                    # 0 = disadvantage; otherwise a flat penalty to the first attack each round
 LEVEL_SCALE: dict[int, float] = {}       # calibration override: multiplies HP and damage at a level
 
 
@@ -366,7 +367,10 @@ class Battle:
         if ("salvation" in target.cond and attacker.side == "monster" and attacker.taunted_by is not target
                 and target.__dict__.get("_salv_round") != self.round):
             target._salv_round = self.round                     # Blessing of Salvation: first attack each round
-            adv -= 1
+            if SALVATION_PENALTY:
+                bonus -= SALVATION_PENALTY
+            else:
+                adv -= 1
         adv = max(-1, min(1, adv))
         roll = self.dice.d20(adv)
         if roll == 1:
