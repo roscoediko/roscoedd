@@ -154,7 +154,7 @@ A creature you can see gains temporary hit points equal to **3d6** + your Spirit
 You and each ally within 30 feet of you regain **3d8** + your Spirit modifier hit points. *Rank III: 5d8.*
 
 **Renew** · *Holy · Bonus Action · 60 ft · Mana 3 / 4 / 5*
-At the start of each of its next 4 turns, a creature you can see regains **1d6** hit points. A creature can have only one Renew at a time. *Rank II: 2d6. Rank III: 3d6.*
+At the start of each of its next 4 turns, a creature you can see regains **2d6** hit points. A creature can have only one Renew at a time. *Rank II: 3d6. Rank III: 4d6.*
 
 **Resurrection** · *Holy · 1 minute · Touch · Mana 8 (one rank)*
 You return a creature that died within the last hour to life, as long as its body is mostly intact. It returns with a quarter of its hit point maximum and a quarter of its maximum Mana, and without Resurrection Sickness. You can't cast this spell while in combat.

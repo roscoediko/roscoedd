@@ -114,7 +114,7 @@ Your maximum Mana increases by your Spirit score. Your totems reach 60 feet and 
 
 | Totem | Element | Level | Mana | Effect |
 |---|---|---|---|---|
-| **Stoneskin** | Earth | 2nd | 1 / 2 / 3 | Damage affected creatures take from melee attacks is reduced by 1 *(II 2, III 3)*. |
+| **Stoneskin** | Earth | 1st | 1 / 2 / 3 | Damage affected creatures take from melee attacks is reduced by 1 *(II 2, III 3)*. |
 | **Earthbind** | Earth | 2nd | 2 | Hostile creatures within 20 ft of the totem have their speed halved. |
 | **Stoneclaw** | Earth | 3rd | 2 | The totem has 5 × your level hit points. At the start of each of your turns, each hostile creature within 10 ft of it must succeed on a Spirit save or be Taunted by the totem until the start of your next turn. |
 | **Strength of Earth** | Earth | 4th | 2 / 3 / 4 | Once per turn, add **1d4** to one weapon damage roll *(II 1d6, III 1d8)*. |
@@ -150,8 +150,8 @@ Your maximum Mana increases by your Spirit score. Your totems reach 60 feet and 
 
 | Level | Spells Learned |
 |---|---|
-| 1st | Healing Wave, Lightning Bolt, Rockbiter Weapon |
-| 2nd | Earth Shock, Earthbind Totem, Stoneskin Totem |
+| 1st | Healing Wave, Lightning Bolt, Rockbiter Weapon, Stoneskin Totem |
+| 2nd | Earth Shock, Earthbind Totem |
 | 3rd | Lightning Shield, Stoneclaw Totem |
 | 4th | Ancestral Spirit, Fire Nova Totem, Flame Shock, Flametongue Weapon, Purge, Searing Totem, Strength of Earth Totem |
 | 6th | Cure Poison, Tremor Totem |
@@ -199,7 +199,7 @@ A creature you can see regains **3d8** + your Spirit modifier hit points. The he
 End one poison (or one disease) on the target.
 
 **Healing Wave** · *Nature · Action · 60 ft · Mana 3 / 5 / 7*
-A creature you can see regains **2d8** + your Spirit modifier hit points. *Rank II: 4d8. Rank III: 6d8.*
+A creature you can see regains **3d8** + your Spirit modifier hit points. *Rank II: 4d8. Rank III: 6d8.*
 
 **Lesser Healing Wave** · *Nature · Bonus Action · 60 ft · Mana 4 / 6 / 8*
 A creature you can see regains **2d8** + your Spirit modifier hit points. *Rank II: 3d8. Rank III: 4d8.*
@@ -287,7 +287,7 @@ For 10 minutes, the target can breathe underwater, or walk on liquid surfaces.
 *The healer: Chain Heal support, Nature's Swiftness and Mana Tide Totem.*
 
 **Tier 1 (0 points)**
-- **Improved Healing Wave (2 ranks).** Healing Wave restores +2 hit points per rank.
+- **Improved Healing Wave (2 ranks).** Healing Wave restores +1 hit point per rank.
 - **Tidal Focus (1 rank).** Your healing spells cost 1 less Mana (minimum 1).
 - **Improved Reincarnation (1 rank).** Reincarnation doesn't need an Ankh, and you return with half your hit points.
 

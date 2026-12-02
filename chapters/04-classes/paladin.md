@@ -22,16 +22,16 @@ Paladins are holy warriors. They fight in heavy armor and fuel their strikes wit
 
 ## The Paladin
 
-**Maximum Mana** = Base Mana (from the table) − 4 + your Spirit modifier. Seals, Blessings and heals all draw on this small pool, so a paladin chooses what to spend it on.
+**Maximum Mana** = Base Mana (from the table) − 6 + your Spirit modifier. Seals, Blessings and heals all draw on this small pool, so a paladin chooses what to spend it on.
 
 | Level | Prof. Bonus | Features | Base Mana | Talent Points |
 |---|---|---|---|---|
 | 1st | +2 | Mana, Spellcasting, Seals and Judgement, Auras, Weapon Mastery | 7 | — |
 | 2nd | +2 | Talents, Blessings | 8 | 1 |
 | 3rd | +2 | — | 9 | 2 |
-| 4th | +2 | Ability Score Improvement, Lay on Hands | 10 | 3 |
+| 4th | +2 | Ability Score Improvement | 10 | 3 |
 | 5th | +3 | Extra Attack, Rank II Spells | 11 | 4 |
-| 6th | +3 | — | 12 | 5 |
+| 6th | +3 | Lay on Hands | 12 | 5 |
 | 7th | +3 | — | 13 | 6 |
 | 8th | +3 | Ability Score Improvement | 14 | 7 |
 | 9th | +4 | — | 15 | 8 |
@@ -154,9 +154,9 @@ Your maximum Mana increases by your Spirit score. Your Judgements deal or restor
 | 1st | Holy Light, Seal of Righteousness, Devotion Aura |
 | 2nd | Blessing of Might, Divine Protection, Judgement, Seal of the Crusader |
 | 3rd | Hammer of Justice, Purify |
-| 4th | Blessing of Protection, Lay on Hands, Redemption |
+| 4th | Blessing of Protection, Redemption |
 | 5th | Blessing of Wisdom |
-| 6th | Blessing of Freedom, Retribution Aura, Righteous Fury |
+| 6th | Blessing of Freedom, Lay on Hands, Retribution Aura, Righteous Fury |
 | 7th | Exorcism, Flash of Light, Sense Undead |
 | 8th | Concentration Aura, Seal of Justice, Turn Undead |
 | 9th | Blessing of Salvation |

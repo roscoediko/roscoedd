@@ -951,10 +951,10 @@ class Paladin(Az):
             battle.deal(self, tgt, d.d(6, 1 + r))                    # Judgement of Righteousness
         else:
             self.maybe_potion(battle)
-        if self.level >= 4 and self.lr_ready("loh") and worst.down:
+        if self.level >= 6 and self.lr_ready("loh") and worst.down:
             self.lr_use("loh")
             self.mana = 0
-            battle.heal(self, worst, 3 * self.level)
+            battle.heal(self, worst, 5 * self.level)
             return
         if self.pct(worst) < 0.3 and self.mana >= 1 + 2 * r and not getattr(self, "pending_hl", None):
             self.spend(1 + 2 * r)

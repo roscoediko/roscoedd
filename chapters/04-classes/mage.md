@@ -185,7 +185,7 @@ Make a ranged spell attack. On a hit, the target takes **1d8** Fire damage. *Ran
 **Fire Ward / Frost Ward** · *Fire or Frost · Reaction (when you take damage of that school) · Self · Mana 2 / 3 / 4*
 Reduce the triggering damage by **2d6**. *Rank II: 4d6. Rank III: 6d6.*
 
-**Fireball** · *Fire · Action · 120 ft · Mana 3 / 5 / 7*
+**Fireball** · *Fire · Action · 120 ft · Mana 2 / 4 / 6*
 Make a ranged spell attack. On a hit, the target takes **2d10** Fire damage and burns, taking another **1d4** Fire damage at the start of its next turn. *Rank II: 6d8 + 2d4. Rank III: 8d8 + 3d4.*
 *Classic note: Fireball is a single-target bolt. For area fire, use Flamestrike.*
 
