@@ -180,10 +180,12 @@ def level_stats(level: int, grade: str = "normal") -> dict:
     pb = 2 + (level - 1) // 4
     st = {
         # Levels 1-4 fitted in rounds 1-2; 5-20 calibrated so six elites give ~75-80% day success (calibrate.py).
-        "hp": 8 + 8 * level if level < 5 else (10 + 11 * level if level < 11 else 13 * level),
+        "hp": (8 + 8 * level if level < 5 else 10 + 11 * level if level < 9 else 11 + 12 * level if level < 11
+               else 14 * level if level < 16 else 15 * level),
         "ac": 12 + level // 4,
         "atk": 2 + pb,
-        "dpr": 3 + 2.5 * level if level < 5 else (3 + 3.3 * level if level < 11 else 4 * level),
+        "dpr": (3 + 2.5 * level if level < 5 else 3 + 3.3 * level if level < 9 else 3 + 3.7 * level if level < 11
+                else 4.2 * level if level < 16 else 4.6 * level),
         "attacks": 1 if level < 5 else (2 if level < 11 else 3),
         "save": 1 + level // 3,
         "dc": 10 + pb,
