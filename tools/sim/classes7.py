@@ -815,7 +815,7 @@ class Warlock(Az):
         return Pet("Imp", self, 3 * L + 2, 12 + pb, self.spell_atk, 10, r, pb, melee=False)
 
     def blood_pact(self):
-        return self.pb if (not (self.solo and self.level >= 4) and self.level < 7) else 0
+        return self.pb + 1 if (not (self.solo and self.level >= 4) and self.level < 7) else 0
 
     def reset_fight(self):
         super().reset_fight()

@@ -253,7 +253,7 @@ Each demon is a **Demon** companion. Statistics use **your warlock level (L)** a
 | 12 + PB | 3 × L + 2 | 30 ft | Darkvision 60 ft |
 
 - **Firebolt.** *Ranged Spell Attack,* 60 ft. Hit: **1d10** + PB Fire damage. *(Rank II: 2d10, Rank III: 3d10.)*
-- **Blood Pact (aura).** You and each ally within 30 feet of the Imp have your hit point maximum increased by twice your proficiency bonus.
+- **Blood Pact (aura).** You and each ally within 30 feet of the Imp have your hit point maximum increased by your proficiency bonus + 1.
 - **Phase Shift.** *Imp's bonus action.* The Imp becomes Invisible until it attacks or uses Fire Shield.
 - **Fire Shield.** *Your bonus action to command.* For 10 minutes, any creature that hits one chosen ally with a melee attack takes **1d4** Fire damage (Rank II: 2d4; Rank III: 3d4).
 
