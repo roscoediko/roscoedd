@@ -862,7 +862,7 @@ class Mage(Az):
         elif self.level >= 2 and self.fb_cd == 0 and self.mana >= 1 + r + 3:
             tgt = self.focus_target(battle)
             self.spend(1 + r)
-            self.fb_cd = 2
+            self.fb_cd = 0 if self.level >= 11 else 2                # Spellweaver (11th): no Cooldown
             self.fire_hit(battle, tgt, (1, 3, 4)[r - 1], 8, crit_range=20 - self.tal("incineration"), cost=1 + r)
         foes = battle.enemies_of(self)
         if not foes:
@@ -930,7 +930,7 @@ class Mage(Az):
         cost = 2 * r - (1 if self.tal("imp_fireball") >= 2 else 0)
         if self.mana >= cost:
             self.spend(cost)
-            if (self.fire_hit(battle, tgt, 2, 10, cost=cost) if r == 1 else self.fire_hit(battle, tgt, (7, 10)[r - 2], 8, cost=cost)) and tgt.alive:
+            if (self.fire_hit(battle, tgt, 2, 10, cost=cost) if r == 1 else self.fire_hit(battle, tgt, (7, 12)[r - 2], 8, cost=cost)) and tgt.alive:
                 burn_n = r * (2 if self.tal("imp_fireball") else 1)
                 tgt.dots = [x for x in tgt.dots if x["name"] != "fireball"]
                 tgt.dots.append({"name": "fireball", "rounds": 1, "src": self, "dmg": lambda: d.d(4, burn_n)})
@@ -1308,7 +1308,7 @@ class Warlock(Az):
 
     def bolt(self, battle, tgt, free_rank1=False):
         d, r = battle.dice, self.r
-        n = 2 if free_rank1 else 2 * r
+        n = 2 if free_rank1 else (2, 5, 8)[r - 1]                      # Shadow Bolt 2d6 / 5d6 / 8d6
         hit, crit, _ = battle.attack_roll(self, tgt, self.spell_atk, 0, False)
         if hit:
             battle.deal(self, tgt, d.d(6, n * (2 if crit else 1)) + self.gear + self.m("int") + self.tal("shadow_mastery"))

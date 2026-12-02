@@ -195,7 +195,7 @@ When you cast it, and each time you continue it, each creature in the area takes
 Make a ranged spell attack. On a hit, the target takes **2d6** Fire damage. *Rank II: 3d6. Rank III: 4d6.*
 
 **Shadow Bolt** · *Shadow · Action · 120 ft · Mana 3 / 5 / 7*
-Make a ranged spell attack. On a hit, the target takes **2d6** Shadow damage. *Rank II: 4d6. Rank III: 6d6.*
+Make a ranged spell attack. On a hit, the target takes **2d6** Shadow damage. *Rank II: 5d6. Rank III: 8d6.*
 
 **Soul Fire** · *Fire · Slow Cast · 120 ft · Mana 10 (Rank III only) · 1 Soul Shard*
 Make a ranged spell attack. On a hit, the target takes **10d10** Fire damage.

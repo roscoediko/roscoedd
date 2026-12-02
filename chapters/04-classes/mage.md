@@ -34,7 +34,7 @@ Mages are pure spellcasters. They wear cloth, carry wands, and run on a deep poo
 | 8th | +3 | Ability Score Improvement | 24 | 7 |
 | 9th | +4 | — | 26 | 8 |
 | 10th | +4 | — | 28 | 9 |
-| 11th | +4 | Efficient Casting, Rank III Spells | 30 | 10 |
+| 11th | +4 | Efficient Casting, Spellweaver, Rank III Spells | 30 | 10 |
 | 12th | +4 | Ability Score Improvement | 32 | 11 |
 | 13th | +5 | — | 34 | 12 |
 | 14th | +5 | Portals | 36 | 13 |
@@ -81,6 +81,10 @@ When you cast a mage spell that deals damage, add your Intellect modifier to one
 ### 7th Level: Teleportation
 
 You learn the **Teleport** spell (see below) for your faction's capital cities.
+
+### 11th Level: Spellweaver
+
+Fire Blast no longer has Cooldown.
 
 ### 11th Level: Efficient Casting
 
@@ -186,7 +190,7 @@ Make a ranged spell attack. On a hit, the target takes **1d8** Fire damage. *Ran
 Reduce the triggering damage by **2d6**. *Rank II: 4d6. Rank III: 6d6.*
 
 **Fireball** · *Fire · Action · 120 ft · Mana 2 / 4 / 6*
-Make a ranged spell attack. On a hit, the target takes **2d10** Fire damage and burns, taking another **1d4** Fire damage at the start of its next turn. *Rank II: 7d8 + 2d4. Rank III: 10d8 + 3d4.*
+Make a ranged spell attack. On a hit, the target takes **2d10** Fire damage and burns, taking another **1d4** Fire damage at the start of its next turn. *Rank II: 7d8 + 2d4. Rank III: 12d8 + 3d4.*
 *Classic note: Fireball is a single-target bolt. For area fire, use Flamestrike.*
 
 **Flamestrike** · *Fire · Action · 60 ft (10-ft-radius column) · Mana 5 / 7 / 9*
