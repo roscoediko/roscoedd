@@ -39,7 +39,9 @@ class PC(Combatant):
         return mod(self.scores[ability])
 
     def potion_heal(self, dice: Dice) -> int:
-        return dice.d(4, 3) + 3 if self.level >= 4 else dice.d(4, 2) + 2
+        # Minor 1st, Lesser 4th, Standard 7th, Greater 10th, Superior 14th, Major 17th (Chapter 6).
+        n = next(n for lv, n in ((17, 10), (14, 8), (10, 6), (7, 4), (4, 3), (1, 2)) if self.level >= lv)
+        return dice.d(4, n) + n
 
     def maybe_potion(self, battle: Battle) -> bool:
         """Bonus action: crush a Healthstone, or drink a healing potion when low (one per combat)."""
@@ -74,8 +76,8 @@ class PC(Combatant):
         if self.down:
             self.down = False
             self.hp = 1
-        # Eat (Tier I food: +2d6) and spend Hit Dice up to ~80%.
-        self.hp = min(self.max_hp, self.hp + dice.d(6, 2))
+        # Eat food of your tier (I: +2d6 to 8th, II: +4d6 to 14th, III: +6d6) and spend Hit Dice up to ~80%.
+        self.hp = min(self.max_hp, self.hp + dice.d(6, 2 if self.level < 9 else (4 if self.level < 15 else 6)))
         while self.hit_dice and self.hp < self.max_hp * 0.8:
             self.hit_dice -= 1
             self.hp = min(self.max_hp, self.hp + dice.d(self.hit_die) + self.m("sta"))

@@ -97,6 +97,22 @@ class Combatant:
     def on_missed_by(self, battle: "Battle", attacker: "Combatant", melee: bool) -> None:
         pass
 
+    def modify_damage(self, battle: "Battle", amount: int, source: "Combatant | None", dot: bool) -> int:
+        """Damage reduction (Shield Wall, Barkskin, Divine Shield). Return the new amount."""
+        return amount
+
+    def on_drop(self, battle: "Battle") -> bool:
+        """Called when reduced to 0 HP. Return True if a feature keeps the creature up (it sets hp)."""
+        return False
+
+    def on_death(self, battle: "Battle") -> bool:
+        """Called when a creature would die. Return True if a feature brings it back (it sets hp)."""
+        return False
+
+    def crit_bonus(self) -> int:
+        """Extra critical range from party effects (Leader of the Pack)."""
+        return 0
+
     def defend(self, battle: "Battle", attacker: "Combatant", total: int, ac: int, melee: bool) -> int:
         """Reaction when hit: return extra AC (and set reaction_used) or 0."""
         return 0
@@ -338,12 +354,17 @@ class Battle:
             adv += 1
         if "evasion" in target.cond:
             adv -= 1
+        if ("salvation" in target.cond and attacker.side == "monster" and attacker.taunted_by is not target
+                and target.__dict__.get("_salv_round") != self.round):
+            target._salv_round = self.round                     # Blessing of Salvation: first attack each round
+            adv -= 1
         adv = max(-1, min(1, adv))
         roll = self.dice.d20(adv)
         if roll == 1:
             return False, False, roll
-        crit = roll >= max(18, crit_range)
-        ac = target.ac_vs(attacker, melee)
+        crit = roll >= max(18, crit_range - attacker.crit_bonus())
+        ac = (target.ac_vs(attacker, melee) + (1 if "ancestral" in target.cond else 0)   # Ancestral Healing / Inspiration
+              + (1 if "grace_air" in target.cond else 0))                               # Grace of Air Totem
         hit = crit or roll + bonus >= ac
         if hit and not crit and not target.reaction_used and target.alive:
             # Reactions that raise AC against a hit (Shield Block, Shield, Deterrence...).
@@ -368,6 +389,7 @@ class Battle:
             return 0
         if source is not None and source.side == "monster" and not dot:
             amount -= getattr(target, "flat_reduction", 0)
+        amount = target.modify_damage(self, amount, source, dot)
         if amount <= 0:
             return 0
         if target.down:
@@ -375,6 +397,8 @@ class Battle:
             target.death_fail += 1
             if target.death_fail >= 3:
                 target.dead = True
+                if target.on_death(self):
+                    target.dead = target.down = False
             return 0
         absorbed = min(target.temp_hp, amount)
         target.temp_hp -= absorbed
@@ -393,6 +417,8 @@ class Battle:
         if target.hp <= 0:
             target.hp = 0
             if target.side == "pc" and not getattr(target, "is_pet", False):
+                if target.on_drop(self):
+                    return dealt + absorbed
                 target.down = True
                 target.death_fail = target.death_succ = 0
             else:
@@ -448,6 +474,8 @@ class Battle:
             c.death_fail += 1
         if c.death_fail >= 3:
             c.dead = True
+            if c.on_death(self):
+                c.dead = c.down = False
         elif c.death_succ >= 3:
             c.cond["stable"] = 999
 

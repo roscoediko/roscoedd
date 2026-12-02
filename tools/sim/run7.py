@@ -24,7 +24,8 @@ LEVELS = range(1, 8)
 
 
 def gear(L):
-    return 0 if L < 3 else 1
+    """Weapon/spell bonus from gear: Uncommon (+1) from 3rd, Rare (+2) from 9th, Epic (+3) from 16th."""
+    return 0 if L < 3 else (1 if L < 9 else (2 if L < 16 else 3))
 
 
 SOLO = {
@@ -84,13 +85,19 @@ def monsters(L, grade, n, boss, party_n):
 
 
 def day_buffs(pcs):
-    hp = 3 if any(isinstance(p, C.Priest) for p in pcs) else 0
+    priest = next((p for p in pcs if isinstance(p, C.Priest)), None)
+    hp = 3 * priest.r if priest else 0                               # Power Word: Fortitude +3 / +6 / +9
     hp += sum(w.blood_pact() for w in pcs if isinstance(w, C.Warlock))
-    mark = 1 if any(isinstance(p, C.Druid) for p in pcs) else 0
-    devotion = any(isinstance(p, C.Paladin) for p in pcs)
+    druid = next((p for p in pcs if isinstance(p, C.Druid)), None)
+    mark = 1 if druid else 0
+    pal = next((p for p in pcs if isinstance(p, C.Paladin)), None)
+    dev = (2 if pal.level >= 15 else 1) if pal else 0                 # Devotion Aura (+2 at 15th)
     for p in pcs:
-        # Devotion Aura reaches allies within 5 ft: the tank the paladin fights beside.
-        ac = mark + (1 if devotion and (p.role == "tank" or isinstance(p, C.Paladin)) else 0)
+        # Devotion Aura reaches allies within 5 ft (the tank the paladin fights beside); Aura Mastery (17th): everyone.
+        near = p.role == "tank" or isinstance(p, C.Paladin) or (pal is not None and pal.level >= 17)
+        ac = mark + (dev if near else 0)
+        if druid and druid.r >= 2:
+            p.saves = {k: v + 1 for k, v in p.saves.items()}         # Mark of the Wild Rank II: +1 saves
         p.max_hp += hp
         p.hp += hp
         p.ac += ac
@@ -109,18 +116,36 @@ def healthstones(pcs):
 
 
 def fight_buffs(pcs):
-    """Blessing of Might: 1 Mana per creature, recast before each fight (keeps 3 Mana for a seal and a heal)."""
+    """Blessings, recast before each fight: 1 Mana per creature (keeps 3 Mana for a seal and a heal).
+    Might for weapon users; from 9th, Salvation for the back line. Greater Blessings (18th): 4 Mana per blessing, everyone."""
     for pal in pcs:
         if isinstance(pal, C.Paladin) and pal.level >= 2 and not pal.dead:
+            die = C.RANK_DIE[pal.r] + (2 if pal.tal("imp_might") else 0)
             shout = any(isinstance(w, C.Warrior) for w in pcs)
+            alive = [p for p in pcs if not p.dead]
+            back = [p for p in alive if not p.melee and p.role != "tank"] if pal.level >= 9 else []
+            front = [p for p in alive if p not in back]
             if shout and not pal.tal("imp_might"):
-                continue                                             # Battle Shout already covers it
-            order = sorted((p for p in pcs if not p.dead), key=lambda p: (p.role == "healer", not p.melee))
+                front = []                                           # Battle Shout already covers it
+            if pal.level >= 18:
+                for group, kind in ((front, "might"), (back, "salvation")):
+                    if group and pal.mana > 3 + 4:
+                        pal.mana -= 4
+                        for p in group:
+                            if kind == "might":
+                                C.set_buff(p, "might", die, 99)
+                            else:
+                                p.cond["salvation"] = 99
+                continue
+            order = back + sorted(front, key=lambda p: (p.role == "healer", not p.melee))
             for p in order:
                 if pal.mana <= 3:
                     break
                 pal.mana -= 1
-                p.cond["might6" if pal.tal("imp_might") else "might"] = 99
+                if p in back:
+                    p.cond["salvation"] = 99
+                else:
+                    C.set_buff(p, "might", die, 99)
 
 
 def revive(pcs):
@@ -145,6 +170,9 @@ def run_day(make_party, L, grade, count, seed):
     pcs = make_party()
     day_buffs(pcs)
     healthstones(pcs)
+    for w in pcs:
+        if isinstance(w, C.Warlock):
+            w.shards = 2                                             # Soul Shards gathered with Drain Soul
     res = []
     for i in range(4):
         boss = i == 3
@@ -201,14 +229,30 @@ def party_job(a):
     return {"kind": "party", "combo": combo, "size": 2 + len(combo["dps"]), "level": L, "elites": k, **s}
 
 
+def parse_levels(text):
+    out = []
+    for part in text.split(","):
+        if "-" in part:
+            lo, hi = part.split("-")
+            out += list(range(int(lo), int(hi) + 1))
+        else:
+            out.append(int(part))
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--days", type=int, default=150)
     ap.add_argument("--solo-days", type=int, default=400)
     ap.add_argument("--tag", default="latest")
+    ap.add_argument("--levels", default="1-7", help="e.g. 1-20 or 8,11,14")
+    ap.add_argument("--kmax", type=int, default=6, help="largest elite pull")
     a = ap.parse_args()
-    solo = [(n, L, a.solo_days) for n in SOLO for L in LEVELS]
-    party = [(c, L, k, a.days) for c in party_combos() for L in LEVELS for k in range(1, 7)]
+    levels = parse_levels(a.levels)
+    # The SRD 5.2 reference characters are built only to 7th level.
+    solo = [(n, L, a.solo_days) for n in SOLO for L in levels if not (n.startswith("5e") and L > 7)]
+    party = [(c, L, k, a.days) for c in party_combos() for L in levels for k in range(1, a.kmax + 1)
+             if not (c["tank"] == "5e" and L > 7)]
     with ProcessPoolExecutor() as ex:
         rows = list(ex.map(solo_job, solo, chunksize=4)) + list(ex.map(party_job, party, chunksize=8))
     out = pathlib.Path(__file__).resolve().parents[2] / "reports" / "sim" / f"round_{a.tag}.json"
