@@ -63,8 +63,8 @@ You learn forms as you level: **Cat** at 1st level, **Bear** at 3rd, **Aquatic**
 - **Shifting** into a form is a bonus action that costs 2 Mana. You can shift from one form straight into another.
 - **Leaving** a form costs nothing: you can do it at any point on your turn. You also return to your normal form if you are Incapacitated or drop to 0 hit points.
 - **In a form,** you keep your hit points, ability scores, proficiencies and Hit Dice. Your gear merges into the form and still counts (armor, rings, weapon bonuses). You **can't cast spells**, except where a form says otherwise, and you can't use objects that need hands.
-- **Natural weapons.** In Bear and Cat Form, your claws are melee weapons that use Strength, Agility or Spirit (your choice), so a druid can rely on one ability in every form. Bear claws deal **1d8** slashing damage, and cat claws deal **1d8**.
-- **Form resources.** Bear Form uses **Rage** and Cat Form uses **Energy and Combo Points**, exactly as for warriors and rogues (Chapter 4). When you shift into Bear Form, your Rage starts at 0. When you shift into Cat Form, your Energy starts at 0 and refills at the start of your turn as usual. Rage, Energy and Combo Points are lost when you leave the form.
+- **Natural weapons.** In Bear and Cat Form, your claws are melee weapons that use Strength, Agility or Spirit (your choice), so a druid can rely on one ability in every form. Bear claws deal **1d8** slashing damage and have the **Sap** mastery property (a creature you hit has disadvantage on its next attack roll before the start of your next turn). Cat claws deal **1d8**.
+- **Form resources.** Bear Form uses **Rage** and Cat Form uses **Energy and Combo Points**, exactly as for warriors and rogues (Chapter 4). When you shift into Bear Form, your Rage starts at 0. When you shift into Cat Form, your Energy starts at 0 and refills at the start of your turn as usual. If you are already in Cat Form when you roll initiative, your Energy is full, as for a rogue. Rage, Energy and Combo Points are lost when you leave the form.
 
 A form's AC also adds any magic AC bonus from your armor (a Rare chest +1, an Epic chest +2).
 

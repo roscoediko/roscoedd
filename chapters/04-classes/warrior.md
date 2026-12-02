@@ -287,7 +287,7 @@ You spend talent points one at a time (see **Talents** in Chapter 2). A tier ope
 
 **Tier 3 (6 points)**
 - **Last Stand (1 rank).** *Bonus Action, 0 Rage.* You gain temporary hit points equal to one-third of your hit point maximum for 1 minute. Once you use this talent, you can't use it again until you finish a long rest.
-- **Improved Shield Block (2 ranks).** Rank 1: Shield Block costs 0 Rage. Rank 2: Once you use Shield Block, its AC bonus applies to every melee attack against you until the start of your next turn.
+- **Improved Shield Block (2 ranks).** Rank 1: Shield Block costs 0 Rage. Rank 2: Once you use Shield Block, its AC bonus also applies to the next melee attack made against you before the start of your next turn.
 - **Improved Revenge (2 ranks).** Revenge deals an extra 1d6 damage per rank. At rank 2, a creature hit by Revenge must also succeed on a Strength saving throw or be knocked Prone.
 - **Defiance (2 ranks).** Rank 1: The saving throw DC of your Taunts increases by 2. Rank 2: Taunt's range becomes 60 feet, and it can target two creatures.
 

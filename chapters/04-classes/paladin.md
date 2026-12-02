@@ -141,7 +141,7 @@ Your maximum Mana increases by your Spirit score. Your Judgements deal or restor
 | **Protection** | 4th | *Special:* lasts until the start of your next turn. The target is immune to Physical damage but can't make weapon attacks. It gains Forbearance (see Divine Shield). Once you give this Blessing, you can't give it again until you finish a short or long rest. |
 | **Wisdom** | 5th | The target's Spirit Regeneration restores +1 Mana *(II +2, III +3)*, even on turns after it spent Mana. |
 | **Freedom** | 6th | *Special:* lasts 1 minute. The target ignores speed reductions and is immune to the Grappled and Restrained conditions. Once you give this Blessing, you can't give it again until you finish a short or long rest. |
-| **Salvation** | 9th | The first attack roll made against the target each round has disadvantage, unless the attacker is Taunted by the target. *(Give this to the party's casters, not the tank.)* |
+| **Salvation** | 9th | The first attack roll made against the target each round takes a −2 penalty, unless the attacker is Taunted by the target. *(Give this to the party's casters, not the tank.)* |
 | **Light** | 14th | Healing spells cast on the target restore an extra **1d6** hit points *(III 2d6)*. |
 | **Sacrifice** | 16th | *Special:* lasts until the start of your next turn. Whenever the target takes damage, you take half of it instead (the target takes the rest). |
 
@@ -196,7 +196,7 @@ A creature you can see must succeed on a Stamina saving throw or be Stunned unti
 Only against a Bloodied creature. Make a ranged spell attack. On a hit, the target takes **4d8** Holy damage. *Rank III: 6d8.*
 
 **Holy Light** · *Holy · Slow Cast · 60 ft · Mana 3 / 5 / 7*
-When the spell resolves, a creature you can see regains **2d8** + your Spirit modifier hit points. *Rank II: 3d8. Rank III: 4d8.* Paladins are hybrids, so a priest's Heal grows faster; for a quick heal, use Flash of Light.
+When the spell resolves, a creature you can see regains **1d8** + your Spirit modifier hit points. *Rank II: 2d8. Rank III: 3d8.* Paladins are hybrids, so a priest's Heal grows faster; for a quick heal, use Flash of Light.
 
 **Holy Wrath** · *Holy · Action · Self (20-ft radius) · Mana 8 (Rank III)*
 Each Undead and Demon within 20 feet of you must make a Spirit saving throw. On a failure, it takes **6d8** Holy damage, or half as much on a success.
