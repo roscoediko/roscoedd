@@ -1,0 +1,825 @@
+{
+ "weapons": [
+  {
+   "id": "club",
+   "name": "Club",
+   "category": "Simple melee",
+   "damage": "1d4 bludgeoning",
+   "properties": [
+    "Light"
+   ],
+   "mastery": "Slow",
+   "price": "1c",
+   "source": "SRD 5.2"
+  },
+  {
+   "id": "dagger",
+   "name": "Dagger",
+   "category": "Simple melee",
+   "damage": "1d4 piercing",
+   "properties": [
+    "Finesse",
+    "Light",
+    "Thrown (20/60)"
+   ],
+   "mastery": "Nick",
+   "price": "2s",
+   "source": "SRD 5.2"
+  },
+  {
+   "id": "greatclub",
+   "name": "Greatclub",
+   "category": "Simple melee",
+   "damage": "1d8 bludgeoning",
+   "properties": [
+    "Two-Handed"
+   ],
+   "mastery": "Push",
+   "price": "2c",
+   "source": "SRD 5.2"
+  },
+  {
+   "id": "handaxe",
+   "name": "Handaxe",
+   "category": "Simple melee",
+   "damage": "1d6 slashing",
+   "properties": [
+    "Light",
+    "Thrown (20/60)"
+   ],
+   "mastery": "Vex",
+   "price": "5s",
+   "source": "SRD 5.2"
+  },
+  {
+   "id": "javelin",
+   "name": "Javelin",
+   "category": "Simple melee",
+   "damage": "1d6 piercing",
+   "properties": [
+    "Thrown (30/120)"
+   ],
+   "mastery": "Slow",
+   "price": "5c",
+   "source": "SRD 5.2"
+  },
+  {
+   "id": "light-hammer",
+   "name": "Light hammer",
+   "category": "Simple melee",
+   "damage": "1d4 bludgeoning",
+   "properties": [
+    "Light",
+    "Thrown (20/60)"
+   ],
+   "mastery": "Nick",
+   "price": "2s",
+   "source": "SRD 5.2"
+  },
+  {
+   "id": "mace",
+   "name": "Mace",
+   "category": "Simple melee",
+   "damage": "1d6 bludgeoning",
+   "properties": [],
+   "mastery": "Sap",
+   "price": "5s",
+   "source": "SRD 5.2"
+  },
+  {
+   "id": "quarterstaff",
+   "name": "Quarterstaff",
+   "category": "Simple melee",
+   "damage": "1d6 bludgeoning",
+   "properties": [
+    "Versatile (1d8)"
+   ],
+   "mastery": "Topple",
+   "price": "2c",
+   "source": "SRD 5.2"
+  },
+  {
+   "id": "sickle",
+   "name": "Sickle",
+   "category": "Simple melee",
+   "damage": "1d4 slashing",
+   "properties": [
+    "Light"
+   ],
+   "mastery": "Nick",
+   "price": "1s",
+   "source": "SRD 5.2"
+  },
+  {
+   "id": "spear",
+   "name": "Spear",
+   "category": "Simple melee",
+   "damage": "1d6 piercing",
+   "properties": [
+    "Thrown (20/60)",
+    "Versatile (1d8)"
+   ],
+   "mastery": "Sap",
+   "price": "1s",
+   "source": "SRD 5.2"
+  },
+  {
+   "id": "dart",
+   "name": "Dart",
+   "category": "Simple ranged",
+   "damage": "1d4 piercing",
+   "properties": [
+    "Finesse",
+    "Thrown (20/60)"
+   ],
+   "mastery": "Vex",
+   "price": "5c",
+   "source": "SRD 5.2"
+  },
+  {
+   "id": "light-crossbow",
+   "name": "Light crossbow",
+   "category": "Simple ranged",
+   "damage": "1d8 piercing",
+   "properties": [
+    "Ammunition (80/320)",
+    "Loading",
+    "Two-Handed"
+   ],
+   "mastery": "Slow",
+   "price": "25s",
+   "source": "SRD 5.2"
+  },
+  {
+   "id": "shortbow",
+   "name": "Shortbow",
+   "category": "Simple ranged",
+   "damage": "1d6 piercing",
+   "properties": [
+    "Ammunition (80/320)",
+    "Two-Handed"
+   ],
+   "mastery": "Vex",
+   "price": "25s",
+   "source": "SRD 5.2"
+  },
+  {
+   "id": "sling",
+   "name": "Sling",
+   "category": "Simple ranged",
+   "damage": "1d4 bludgeoning",
+   "properties": [
+    "Ammunition (30/120)"
+   ],
+   "mastery": "Slow",
+   "price": "1c",
+   "source": "SRD 5.2"
+  },
+  {
+   "id": "battleaxe",
+   "name": "Battleaxe",
+   "category": "Martial melee",
+   "damage": "1d8 slashing",
+   "properties": [
+    "Versatile (1d10)"
+   ],
+   "mastery": "Topple",
+   "price": "10s",
+   "source": "SRD 5.2"
+  },
+  {
+   "id": "flail",
+   "name": "Flail",
+   "category": "Martial melee",
+   "damage": "1d8 bludgeoning",
+   "properties": [],
+   "mastery": "Sap",
+   "price": "10s",
+   "source": "SRD 5.2"
+  },
+  {
+   "id": "glaive",
+   "name": "Glaive",
+   "category": "Martial melee",
+   "damage": "1d10 slashing",
+   "properties": [
+    "Heavy",
+    "Reach",
+    "Two-Handed"
+   ],
+   "mastery": "Graze",
+   "price": "20s",
+   "source": "SRD 5.2"
+  },
+  {
+   "id": "greataxe",
+   "name": "Greataxe",
+   "category": "Martial melee",
+   "damage": "1d12 slashing",
+   "properties": [
+    "Heavy",
+    "Two-Handed"
+   ],
+   "mastery": "Cleave",
+   "price": "30s",
+   "source": "SRD 5.2"
+  },
+  {
+   "id": "greatsword",
+   "name": "Greatsword",
+   "category": "Martial melee",
+   "damage": "2d6 slashing",
+   "properties": [
+    "Heavy",
+    "Two-Handed"
+   ],
+   "mastery": "Graze",
+   "price": "50s",
+   "source": "SRD 5.2"
+  },
+  {
+   "id": "halberd",
+   "name": "Halberd",
+   "category": "Martial melee",
+   "damage": "1d10 slashing",
+   "properties": [
+    "Heavy",
+    "Reach",
+    "Two-Handed"
+   ],
+   "mastery": "Cleave",
+   "price": "20s",
+   "source": "SRD 5.2"
+  },
+  {
+   "id": "lance",
+   "name": "Lance",
+   "category": "Martial melee",
+   "damage": "1d10 piercing",
+   "properties": [
+    "Heavy",
+    "Reach",
+    "Two-Handed (unless mounted)"
+   ],
+   "mastery": "Topple",
+   "price": "10s",
+   "source": "SRD 5.2"
+  },
+  {
+   "id": "longsword",
+   "name": "Longsword",
+   "category": "Martial melee",
+   "damage": "1d8 slashing",
+   "properties": [
+    "Versatile (1d10)"
+   ],
+   "mastery": "Sap",
+   "price": "15s",
+   "source": "SRD 5.2"
+  },
+  {
+   "id": "maul",
+   "name": "Maul",
+   "category": "Martial melee",
+   "damage": "2d6 bludgeoning",
+   "properties": [
+    "Heavy",
+    "Two-Handed"
+   ],
+   "mastery": "Topple",
+   "price": "10s",
+   "source": "SRD 5.2"
+  },
+  {
+   "id": "morningstar",
+   "name": "Morningstar",
+   "category": "Martial melee",
+   "damage": "1d8 piercing",
+   "properties": [],
+   "mastery": "Sap",
+   "price": "15s",
+   "source": "SRD 5.2"
+  },
+  {
+   "id": "pike",
+   "name": "Pike",
+   "category": "Martial melee",
+   "damage": "1d10 piercing",
+   "properties": [
+    "Heavy",
+    "Reach",
+    "Two-Handed"
+   ],
+   "mastery": "Push",
+   "price": "5s",
+   "source": "SRD 5.2"
+  },
+  {
+   "id": "rapier",
+   "name": "Rapier",
+   "category": "Martial melee",
+   "damage": "1d8 piercing",
+   "properties": [
+    "Finesse"
+   ],
+   "mastery": "Vex",
+   "price": "25s",
+   "source": "SRD 5.2"
+  },
+  {
+   "id": "scimitar",
+   "name": "Scimitar",
+   "category": "Martial melee",
+   "damage": "1d6 slashing",
+   "properties": [
+    "Finesse",
+    "Light"
+   ],
+   "mastery": "Nick",
+   "price": "25s",
+   "source": "SRD 5.2"
+  },
+  {
+   "id": "shortsword",
+   "name": "Shortsword",
+   "category": "Martial melee",
+   "damage": "1d6 piercing",
+   "properties": [
+    "Finesse",
+    "Light"
+   ],
+   "mastery": "Vex",
+   "price": "10s",
+   "source": "SRD 5.2"
+  },
+  {
+   "id": "trident",
+   "name": "Trident",
+   "category": "Martial melee",
+   "damage": "1d8 piercing",
+   "properties": [
+    "Thrown (20/60)",
+    "Versatile (1d10)"
+   ],
+   "mastery": "Topple",
+   "price": "5s",
+   "source": "SRD 5.2"
+  },
+  {
+   "id": "warhammer",
+   "name": "Warhammer",
+   "category": "Martial melee",
+   "damage": "1d8 bludgeoning",
+   "properties": [
+    "Versatile (1d10)"
+   ],
+   "mastery": "Push",
+   "price": "15s",
+   "source": "SRD 5.2"
+  },
+  {
+   "id": "war-pick",
+   "name": "War pick",
+   "category": "Martial melee",
+   "damage": "1d8 piercing",
+   "properties": [
+    "Versatile (1d10)"
+   ],
+   "mastery": "Sap",
+   "price": "5s",
+   "source": "SRD 5.2"
+  },
+  {
+   "id": "whip",
+   "name": "Whip",
+   "category": "Martial melee",
+   "damage": "1d4 slashing",
+   "properties": [
+    "Finesse",
+    "Reach"
+   ],
+   "mastery": "Slow",
+   "price": "2s",
+   "source": "SRD 5.2"
+  },
+  {
+   "id": "hand-crossbow",
+   "name": "Hand crossbow",
+   "category": "Martial ranged",
+   "damage": "1d6 piercing",
+   "properties": [
+    "Ammunition (30/120)",
+    "Light",
+    "Loading"
+   ],
+   "mastery": "Vex",
+   "price": "75s",
+   "source": "SRD 5.2"
+  },
+  {
+   "id": "heavy-crossbow",
+   "name": "Heavy crossbow",
+   "category": "Martial ranged",
+   "damage": "1d10 piercing",
+   "properties": [
+    "Ammunition (100/400)",
+    "Heavy",
+    "Loading",
+    "Two-Handed"
+   ],
+   "mastery": "Push",
+   "price": "50s",
+   "source": "SRD 5.2"
+  },
+  {
+   "id": "longbow",
+   "name": "Longbow",
+   "category": "Martial ranged",
+   "damage": "1d8 piercing",
+   "properties": [
+    "Ammunition (150/600)",
+    "Heavy",
+    "Two-Handed"
+   ],
+   "mastery": "Slow",
+   "price": "50s",
+   "source": "SRD 5.2"
+  },
+  {
+   "id": "fist-weapon",
+   "name": "Fist weapon (claws, knuckles)",
+   "category": "Martial melee",
+   "damage": "1d6 slashing",
+   "properties": [
+    "Finesse",
+    "Light"
+   ],
+   "mastery": "Nick",
+   "price": "5s",
+   "source": "Chapter 6"
+  },
+  {
+   "id": "throwing-knife",
+   "name": "Throwing knife",
+   "category": "Simple ranged",
+   "damage": "1d4 piercing",
+   "properties": [
+    "Finesse",
+    "Light",
+    "Thrown (20/60)"
+   ],
+   "mastery": "Vex",
+   "price": "5c",
+   "source": "Chapter 6"
+  },
+  {
+   "id": "throwing-axe",
+   "name": "Throwing axe",
+   "category": "Simple ranged",
+   "damage": "1d6 slashing",
+   "properties": [
+    "Light",
+    "Thrown (20/60)"
+   ],
+   "mastery": "Vex",
+   "price": "10c",
+   "source": "Chapter 6"
+  },
+  {
+   "id": "blunderbuss",
+   "name": "Blunderbuss",
+   "category": "Martial ranged",
+   "damage": "1d8 piercing",
+   "properties": [
+    "Ammunition (30/90; bullets)",
+    "Two-Handed"
+   ],
+   "mastery": "Push",
+   "price": "15s",
+   "source": "Chapter 6"
+  },
+  {
+   "id": "rifle",
+   "name": "Rifle",
+   "category": "Martial ranged",
+   "damage": "1d10 piercing",
+   "properties": [
+    "Ammunition (100/400; bullets)",
+    "Two-Handed"
+   ],
+   "mastery": "Slow",
+   "price": "50s",
+   "source": "Chapter 6"
+  },
+  {
+   "id": "hand-cannon",
+   "name": "Hand cannon",
+   "category": "Martial ranged",
+   "damage": "1d12 piercing",
+   "properties": [
+    "Ammunition (60/180; bullets)",
+    "Heavy",
+    "Loading",
+    "Two-Handed"
+   ],
+   "mastery": "Topple",
+   "price": "75s",
+   "source": "Chapter 6"
+  }
+ ],
+ "armor": [
+  {
+   "id": "robe-or-vestments",
+   "name": "Robe or vestments",
+   "type": "Cloth",
+   "group": "Cloth",
+   "baseAc": 10,
+   "addAgi": true,
+   "agiMax": null,
+   "strength": null,
+   "stealthDisadvantage": false,
+   "price": "1s"
+  },
+  {
+   "id": "padded-leather",
+   "name": "Padded leather",
+   "type": "Light",
+   "group": "Leather",
+   "baseAc": 11,
+   "addAgi": true,
+   "agiMax": null,
+   "strength": null,
+   "stealthDisadvantage": true,
+   "price": "5s"
+  },
+  {
+   "id": "leather-armor",
+   "name": "Leather armor",
+   "type": "Light",
+   "group": "Leather",
+   "baseAc": 11,
+   "addAgi": true,
+   "agiMax": null,
+   "strength": null,
+   "stealthDisadvantage": false,
+   "price": "10s"
+  },
+  {
+   "id": "reinforced-leather",
+   "name": "Reinforced leather",
+   "type": "Light",
+   "group": "Leather",
+   "baseAc": 12,
+   "addAgi": true,
+   "agiMax": null,
+   "strength": null,
+   "stealthDisadvantage": false,
+   "price": "45s"
+  },
+  {
+   "id": "hide",
+   "name": "Hide",
+   "type": "Medium",
+   "group": "Mail",
+   "baseAc": 12,
+   "addAgi": true,
+   "agiMax": 2,
+   "strength": null,
+   "stealthDisadvantage": false,
+   "price": "10s"
+  },
+  {
+   "id": "chain-shirt",
+   "name": "Chain shirt",
+   "type": "Medium",
+   "group": "Mail",
+   "baseAc": 13,
+   "addAgi": true,
+   "agiMax": 2,
+   "strength": null,
+   "stealthDisadvantage": false,
+   "price": "50s"
+  },
+  {
+   "id": "scale-mail",
+   "name": "Scale mail",
+   "type": "Medium",
+   "group": "Mail",
+   "baseAc": 14,
+   "addAgi": true,
+   "agiMax": 2,
+   "strength": null,
+   "stealthDisadvantage": true,
+   "price": "50s"
+  },
+  {
+   "id": "brigandine",
+   "name": "Brigandine",
+   "type": "Medium",
+   "group": "Mail",
+   "baseAc": 14,
+   "addAgi": true,
+   "agiMax": 2,
+   "strength": null,
+   "stealthDisadvantage": false,
+   "price": "4g"
+  },
+  {
+   "id": "heavy-mail",
+   "name": "Heavy mail",
+   "type": "Medium",
+   "group": "Mail",
+   "baseAc": 15,
+   "addAgi": true,
+   "agiMax": 2,
+   "strength": null,
+   "stealthDisadvantage": true,
+   "price": "7g 50s"
+  },
+  {
+   "id": "ring-mail",
+   "name": "Ring mail",
+   "type": "Heavy",
+   "group": "Plate",
+   "baseAc": 14,
+   "addAgi": false,
+   "agiMax": null,
+   "strength": null,
+   "stealthDisadvantage": true,
+   "price": "30s"
+  },
+  {
+   "id": "chain-mail",
+   "name": "Chain mail",
+   "type": "Heavy",
+   "group": "Plate",
+   "baseAc": 16,
+   "addAgi": false,
+   "agiMax": null,
+   "strength": 13,
+   "stealthDisadvantage": true,
+   "price": "75s"
+  },
+  {
+   "id": "banded-mail",
+   "name": "Banded mail",
+   "type": "Heavy",
+   "group": "Plate",
+   "baseAc": 17,
+   "addAgi": false,
+   "agiMax": null,
+   "strength": 15,
+   "stealthDisadvantage": true,
+   "price": "2g"
+  },
+  {
+   "id": "plate",
+   "name": "Plate",
+   "type": "Heavy",
+   "group": "Plate",
+   "baseAc": 18,
+   "addAgi": false,
+   "agiMax": null,
+   "strength": 15,
+   "stealthDisadvantage": true,
+   "price": "15g"
+  },
+  {
+   "id": "shield",
+   "name": "Shield",
+   "type": "Shield",
+   "acBonus": 2,
+   "price": "10s"
+  }
+ ],
+ "wands": [
+  {
+   "id": "apprentice-s-wand",
+   "name": "Apprentice's wand",
+   "quality": "Common",
+   "damage": "1d6 Arcane",
+   "range": "60 ft",
+   "price": "10s"
+  },
+  {
+   "id": "lesser-magic-wand",
+   "name": "Lesser magic wand",
+   "quality": "Uncommon",
+   "damage": "1d8 Arcane",
+   "range": "60 ft",
+   "price": "50s (or Enchanting)"
+  },
+  {
+   "id": "greater-magic-wand",
+   "name": "Greater magic wand",
+   "quality": "Uncommon",
+   "damage": "2d4 Arcane",
+   "range": "90 ft",
+   "price": "1g (or Enchanting)"
+  },
+  {
+   "id": "wand-of-school",
+   "name": "Wand of [school]",
+   "quality": "Rare",
+   "damage": "2d6 Fire, Frost, Shadow or Nature",
+   "range": "90 ft",
+   "price": "Drop"
+  },
+  {
+   "id": "epic-wand",
+   "name": "Epic wand",
+   "quality": "Epic",
+   "damage": "2d8 of a school",
+   "range": "120 ft",
+   "price": "Raid drop"
+  }
+ ],
+ "potions": [
+  {
+   "id": "minor",
+   "name": "Minor",
+   "level": 1,
+   "healing": "2d4 + 2 HP",
+   "mana": "1d6 + 2 Mana",
+   "price": "25c"
+  },
+  {
+   "id": "lesser",
+   "name": "Lesser",
+   "level": 4,
+   "healing": "3d4 + 3 HP",
+   "mana": "2d6 + 2 Mana",
+   "price": "1s"
+  },
+  {
+   "id": "standard",
+   "name": "Standard",
+   "level": 7,
+   "healing": "4d4 + 4 HP",
+   "mana": "3d6 + 3 Mana",
+   "price": "4s"
+  },
+  {
+   "id": "greater",
+   "name": "Greater",
+   "level": 10,
+   "healing": "6d4 + 6 HP",
+   "mana": "4d6 + 4 Mana",
+   "price": "10s"
+  },
+  {
+   "id": "superior",
+   "name": "Superior",
+   "level": 14,
+   "healing": "8d4 + 8 HP",
+   "mana": "5d6 + 5 Mana",
+   "price": "25s"
+  },
+  {
+   "id": "major",
+   "name": "Major",
+   "level": 17,
+   "healing": "10d4 + 10 HP",
+   "mana": "6d6 + 6 Mana",
+   "price": "50s"
+  }
+ ],
+ "quality": [
+  {
+   "name": "Poor",
+   "color": "Grey",
+   "level": "—",
+   "effect": "Broken or junk. No bonuses. Sell it."
+  },
+  {
+   "name": "Common",
+   "color": "White",
+   "level": "—",
+   "effect": "Ordinary gear from shops. No bonuses."
+  },
+  {
+   "name": "Uncommon",
+   "color": "Green",
+   "level": "3rd+",
+   "effect": "A weapon gets +1 to attack and damage, **or** any item gets 1 **gear point** (see Suffixes)."
+  },
+  {
+   "name": "Rare",
+   "color": "Blue",
+   "level": "6th+",
+   "effect": "A weapon gets +2, a Chest item or shield gets +1 AC, **or** the item gets 2 gear points. It may also have an on-hit or on-use effect."
+  },
+  {
+   "name": "Epic",
+   "color": "Purple",
+   "level": "14th+",
+   "effect": "A weapon gets +3, a Chest item or shield gets +2 AC, **or** the item gets 3 gear points. Usually has a special effect. Raid and world-boss drops."
+  },
+  {
+   "name": "Legendary",
+   "color": "Orange",
+   "level": "20th",
+   "effect": "Unique artifacts that drive a whole campaign arc."
+  }
+ ]
+}

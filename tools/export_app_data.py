@@ -148,6 +148,92 @@ def export_backgrounds():
     return {"backgrounds": out}
 
 
+# --------------------------------------------------------------------------- items
+# SRD 5.2 weapons (CC-BY 4.0): name, category, damage, properties, mastery, price in gp (Chapter 6: gp becomes silver).
+SRD_WEAPONS = [
+    ("Club", "Simple melee", "1d4 bludgeoning", "Light", "Slow", "1 sp"),
+    ("Dagger", "Simple melee", "1d4 piercing", "Finesse, Light, Thrown (20/60)", "Nick", "2 gp"),
+    ("Greatclub", "Simple melee", "1d8 bludgeoning", "Two-Handed", "Push", "2 sp"),
+    ("Handaxe", "Simple melee", "1d6 slashing", "Light, Thrown (20/60)", "Vex", "5 gp"),
+    ("Javelin", "Simple melee", "1d6 piercing", "Thrown (30/120)", "Slow", "5 sp"),
+    ("Light hammer", "Simple melee", "1d4 bludgeoning", "Light, Thrown (20/60)", "Nick", "2 gp"),
+    ("Mace", "Simple melee", "1d6 bludgeoning", "", "Sap", "5 gp"),
+    ("Quarterstaff", "Simple melee", "1d6 bludgeoning", "Versatile (1d8)", "Topple", "2 sp"),
+    ("Sickle", "Simple melee", "1d4 slashing", "Light", "Nick", "1 gp"),
+    ("Spear", "Simple melee", "1d6 piercing", "Thrown (20/60), Versatile (1d8)", "Sap", "1 gp"),
+    ("Dart", "Simple ranged", "1d4 piercing", "Finesse, Thrown (20/60)", "Vex", "5 cp"),
+    ("Light crossbow", "Simple ranged", "1d8 piercing", "Ammunition (80/320), Loading, Two-Handed", "Slow", "25 gp"),
+    ("Shortbow", "Simple ranged", "1d6 piercing", "Ammunition (80/320), Two-Handed", "Vex", "25 gp"),
+    ("Sling", "Simple ranged", "1d4 bludgeoning", "Ammunition (30/120)", "Slow", "1 sp"),
+    ("Battleaxe", "Martial melee", "1d8 slashing", "Versatile (1d10)", "Topple", "10 gp"),
+    ("Flail", "Martial melee", "1d8 bludgeoning", "", "Sap", "10 gp"),
+    ("Glaive", "Martial melee", "1d10 slashing", "Heavy, Reach, Two-Handed", "Graze", "20 gp"),
+    ("Greataxe", "Martial melee", "1d12 slashing", "Heavy, Two-Handed", "Cleave", "30 gp"),
+    ("Greatsword", "Martial melee", "2d6 slashing", "Heavy, Two-Handed", "Graze", "50 gp"),
+    ("Halberd", "Martial melee", "1d10 slashing", "Heavy, Reach, Two-Handed", "Cleave", "20 gp"),
+    ("Lance", "Martial melee", "1d10 piercing", "Heavy, Reach, Two-Handed (unless mounted)", "Topple", "10 gp"),
+    ("Longsword", "Martial melee", "1d8 slashing", "Versatile (1d10)", "Sap", "15 gp"),
+    ("Maul", "Martial melee", "2d6 bludgeoning", "Heavy, Two-Handed", "Topple", "10 gp"),
+    ("Morningstar", "Martial melee", "1d8 piercing", "", "Sap", "15 gp"),
+    ("Pike", "Martial melee", "1d10 piercing", "Heavy, Reach, Two-Handed", "Push", "5 gp"),
+    ("Rapier", "Martial melee", "1d8 piercing", "Finesse", "Vex", "25 gp"),
+    ("Scimitar", "Martial melee", "1d6 slashing", "Finesse, Light", "Nick", "25 gp"),
+    ("Shortsword", "Martial melee", "1d6 piercing", "Finesse, Light", "Vex", "10 gp"),
+    ("Trident", "Martial melee", "1d8 piercing", "Thrown (20/60), Versatile (1d10)", "Topple", "5 gp"),
+    ("Warhammer", "Martial melee", "1d8 bludgeoning", "Versatile (1d10)", "Push", "15 gp"),
+    ("War pick", "Martial melee", "1d8 piercing", "Versatile (1d10)", "Sap", "5 gp"),
+    ("Whip", "Martial melee", "1d4 slashing", "Finesse, Reach", "Slow", "2 gp"),
+    ("Hand crossbow", "Martial ranged", "1d6 piercing", "Ammunition (30/120), Light, Loading", "Vex", "75 gp"),
+    ("Heavy crossbow", "Martial ranged", "1d10 piercing", "Ammunition (100/400), Heavy, Loading, Two-Handed", "Push", "50 gp"),
+    ("Longbow", "Martial ranged", "1d8 piercing", "Ammunition (150/600), Heavy, Two-Handed", "Slow", "50 gp"),
+]
+
+
+def azeroth_price(srd):
+    n, unit = srd.split()
+    return f"{n}{ {'gp': 's', 'sp': 'c', 'cp': 'c'}[unit] }" if unit != "cp" else f"{n}c"
+
+
+def export_items():
+    text = (CH / "06-equipment.md").read_text()
+    weapons = [{"id": slug(n), "name": n, "category": c, "damage": d, "properties": [p.strip() for p in pr.split(",") if p.strip()],
+                "mastery": m, "price": azeroth_price(pc), "source": "SRD 5.2"} for n, c, d, pr, m, pc in SRD_WEAPONS]
+    new = text.split("### New Weapons", 1)[1]
+    for r in first_table(new)[1:]:
+        weapons.append({"id": slug(r[0].split(" (")[0]), "name": r[0], "category": r[1], "damage": r[2],
+                        "properties": [p.strip() for p in re.split(r",(?![^(]*\))", r[3]) if p.strip()],
+                        "mastery": r[4], "price": r[5], "source": "Chapter 6"})
+    armor = []
+    arm = text.split("| Armor | Type | AC |", 1)[1]
+    group = None
+    for r in table_rows("| Armor | Type | AC |" + arm.split("\n\n")[0])[1:]:
+        if r[0].startswith("**"):
+            group = re.sub(r"\*", "", r[0]).split(" (")[0]
+            continue
+        acm = re.match(r"(\d+)( \+ Agi)?(?: \(max (\d)\))?", r[2])
+        if r[1] == "Shield":
+            armor.append({"id": "shield", "name": r[0], "type": "Shield", "acBonus": int(r[2].strip("+")), "price": r[5]})
+            continue
+        armor.append({"id": slug(r[0]), "name": r[0], "type": r[1], "group": group, "baseAc": int(acm.group(1)),
+                      "addAgi": bool(acm.group(2)), "agiMax": int(acm.group(3)) if acm.group(3) else None,
+                      "strength": None if r[3] == "—" else int(r[3]), "stealthDisadvantage": r[4] == "Disadvantage", "price": r[5]})
+    wands = []
+    wsec = text.split("| Wand | Quality |", 1)[1]
+    for r in table_rows("| Wand | Quality |" + wsec.split("\n\n")[0])[1:]:
+        wands.append({"id": slug(r[0]), "name": r[0], "quality": r[1], "damage": r[2], "range": r[3], "price": r[4]})
+    potions = []
+    psec = text.split("| Potion | Level |", 1)[1]
+    for r in table_rows("| Potion | Level |" + psec.split("\n\n")[0])[1:]:
+        potions.append({"id": slug(r[0]), "name": r[0], "level": int(re.match(ORD, r[1]).group(1)),
+                        "healing": r[2], "mana": r[3], "price": r[4]})
+    quality = []
+    for r in first_table(text)[1:]:
+        quality.append({"name": re.sub(r"\*", "", r[0]), "color": r[1], "level": r[2], "effect": r[3]})
+    if len(armor) < 10 or len(weapons) < 30 or not potions or not wands:
+        PROBLEMS.append(f"items: armor {len(armor)}, weapons {len(weapons)}, wands {len(wands)}, potions {len(potions)}")
+    return {"weapons": weapons, "armor": armor, "wands": wands, "potions": potions, "quality": quality}
+
+
 # --------------------------------------------------------------------------- classes
 COST = re.compile(r"(\d+)\+? (Rage|Energy|Mana)\b")
 SPELL_MANA = re.compile(r"Mana (\d+(?: / \d+)*)(?: \((.+?)\))?")
@@ -359,7 +445,8 @@ def parse_class(cid):
 
 
 def main():
-    data = {"rules.json": export_rules(), "races.json": export_races(), "backgrounds.json": export_backgrounds()}
+    data = {"rules.json": export_rules(), "races.json": export_races(), "backgrounds.json": export_backgrounds(),
+            "items.json": export_items()}
     classes = {cid: parse_class(cid) for cid in CLASSES}
     data["classes/index.json"] = {"classes": [{"id": c["id"], "name": c["name"], "primaryAbility": c["primaryAbility"],
                                                "enabled": c["id"] in ("warrior", "rogue", "priest")} for c in classes.values()]}
