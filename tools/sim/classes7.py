@@ -976,7 +976,7 @@ class Mage(Az):
 
 class Priest(Az):
     flow = True
-    hit_die = 6
+    hit_die = 8
     role = "healer"
     melee = False
     weapon_user = False
@@ -1118,7 +1118,7 @@ class Priest(Az):
         tgt = self.focus_target(battle)
         if tgt is None:
             return
-        emp = self.m("spi")
+        emp = self.m("spi") + (d.d(8, 2 if self.level >= 14 else 1) if self.level >= 9 else 0)   # Blessed Strikes (9th, 2d8 at 14th)
         keep = 0.25 if len(self.patients(battle)) == 1 else 0.6      # alone: spend Mana on damage, not reserves
         if self.level >= 7 and self.mana >= 3 + 2 * r + 6 and self.mana >= self.max_mana * keep:
             self.spend(3 + 2 * r)                                          # Holy Fire

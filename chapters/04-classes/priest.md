@@ -16,7 +16,7 @@ Priests are the party's healers, and their Mana pool is the real health bar of e
 | **Armor Training** | None (priests wear cloth and rely on Inner Fire) |
 | **Starting Equipment** | Choose A or B. **(A)** An apprentice's wand, a mace, a robe, a holy symbol, a priest's pack, 4 rations of water, and 30 copper. **(B)** 1 gold |
 
-**Hit points.** At 1st level you have 6 + your Stamina modifier. Each level after that, add 1d6 (or 4) + your Stamina modifier.
+**Hit points.** At 1st level you have 8 + your Stamina modifier. Each level after that, add 1d8 (or 5) + your Stamina modifier.
 
 ## The Priest
 
@@ -32,12 +32,12 @@ Priests are the party's healers, and their Mana pool is the real health bar of e
 | 6th | +3 | — | 20 | 5 |
 | 7th | +3 | Shepherd of the Fallen | 22 | 6 |
 | 8th | +3 | Ability Score Improvement | 24 | 7 |
-| 9th | +4 | — | 26 | 8 |
+| 9th | +4 | Blessed Strikes | 26 | 8 |
 | 10th | +4 | — | 28 | 9 |
 | 11th | +4 | Efficient Casting, Rank III Spells | 30 | 10 |
 | 12th | +4 | Ability Score Improvement | 32 | 11 |
 | 13th | +5 | — | 34 | 12 |
-| 14th | +5 | Serene Mind | 36 | 13 |
+| 14th | +5 | Improved Blessed Strikes, Serene Mind | 36 | 13 |
 | 15th | +5 | — | 38 | 14 |
 | 16th | +5 | Ability Score Improvement | 40 | 15 |
 | 17th | +6 | Unshakable Faith | 42 | 16 |
@@ -91,6 +91,10 @@ When you cast Resurrection, the creature returns with half its hit points and Ma
 ### 11th Level: Efficient Casting
 
 When you cast a spell below your highest rank (downranking), it costs 1 less Mana, to a minimum of 1.
+
+### 9th Level: Blessed Strikes
+
+Once on each of your turns, when you deal damage with a Holy spell, you can add **1d8** Holy damage to it. At 14th level (**Improved Blessed Strikes**), this becomes **2d8**.
 
 ### 14th Level: Serene Mind
 
