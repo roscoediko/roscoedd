@@ -169,7 +169,7 @@ Format: **Name** *(Type · Rage cost · Stances)*. "Any" means every stance.
 
 **Hamstring** *(Rider · 1 Rage · Battle, Berserker).* The target's speed is halved until the end of your next turn.
 
-**Heroic Strike** *(Rider · 1 Rage · Any).* Only with a melee weapon. The hit deals an extra **1d8** damage of the weapon's type. *Rank II: 2d8. Rank III: 3d8.*
+**Heroic Strike** *(Rider · 1 Rage · Any).* Only with a melee weapon. The hit deals an extra **1d8** damage of the weapon's type. *Rank II: 1d12. Rank III: 2d8.*
 
 **Intercept** *(Bonus Action · 2 Rage · Berserker).* You move up to your speed toward a creature you can see without provoking opportunity attacks. If you end within 5 feet of it, its speed is 0 until the start of your next turn.
 
@@ -216,7 +216,7 @@ You spend talent points one at a time (see **Talents** in Chapter 2). A tier ope
 *The weapon master: two-handed blades, bleeding wounds and the Mortal Strike that stops healing.*
 
 **Tier 1 (0 points)**
-- **Improved Heroic Strike (2 ranks).** Heroic Strike's damage dice become d10s (rank 1), then d12s (rank 2).
+- **Improved Heroic Strike (2 ranks).** Heroic Strike deals +1 damage per rank.
 - **Deflection (1 rank).** While you are wielding a melee weapon, you gain +1 to AC against melee attacks.
 - **Improved Rend (2 ranks).** Rend's damage die grows by one size per rank (for example, d4 to d6). At rank 2, the target also takes the first bleed damage as soon as Rend is applied.
 

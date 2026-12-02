@@ -162,8 +162,8 @@ Your maximum Mana increases by your Spirit score. Your totems reach 60 feet and 
 | 7th | Frost Shock, Frostbrand Weapon, Ghost Wolf, Healing Stream Totem, Lesser Healing Wave |
 | 8th | Cure Disease, Frost Resistance Totem, Poison Cleansing Totem, Water Breathing |
 | 9th | Far Sight, Magma Totem, Mana Spring Totem |
-| 10th | Astral Recall, Fire Resistance Totem, Grounding Totem, Nature Resistance Totem, Water Walking, Windfury Weapon |
-| 11th | Chain Heal, Chain Lightning, Windfury Totem |
+| 10th | Astral Recall, Chain Heal, Fire Resistance Totem, Grounding Totem, Nature Resistance Totem, Water Walking, Windfury Weapon |
+| 11th | Chain Lightning, Windfury Totem |
 | 12th | Windwall Totem |
 | 13th | Disease Cleansing Totem |
 | 14th | Grace of Air Totem |

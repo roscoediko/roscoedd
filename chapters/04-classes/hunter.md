@@ -193,7 +193,7 @@ Format: **Name** *(Type · Mana cost)*.
 
 **Flare** *(Action · 2 Mana).* A flare lights a 20-foot-radius area within 60 feet for 1 minute. Creatures in it can't be Invisible or benefit from Stealth.
 
-**Hunter's Mark** *(Bonus Action · 1 Mana).* You mark a creature you can see within 120 feet for 1 minute. It can't become hidden from you, and once per turn, one of your ranged weapon hits against it deals an extra **1d4** damage. You can mark only one creature at a time. *Rank II: 1d6. Rank III: 1d8.*
+**Hunter's Mark** *(Bonus Action · 1 Mana).* You mark a creature you can see within 120 feet for 1 minute. It can't become hidden from you, and once per turn, one of your ranged weapon hits against it deals an extra **1d4** damage. You can mark only one creature at a time. *Rank II: 1d6. Rank III: 1d8, on every ranged hit against it instead of once per turn.*
 
 **Scare Beast** *(Action · 2 Mana).* A Beast within 60 feet must succeed on a Spirit saving throw or be Frightened of you for 1 minute. It repeats the save at the end of each of its turns, and the effect ends if it takes damage from an attack. Only one creature at a time.
 

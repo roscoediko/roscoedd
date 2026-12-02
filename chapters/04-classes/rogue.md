@@ -119,7 +119,7 @@ You learn to brew and apply poisons.
 
 | Poison | Effect (Rank I) | Rank II (15th level) |
 |---|---|---|
-| **Instant Poison** | +1d6 Nature damage | +2d6 |
+| **Instant Poison** | +1d6 Nature damage | +1d8 |
 | **Deadly Poison** | The target takes 1d4 Nature damage at the start of each of its turns for 1 minute. Each new application adds another 1d4, up to 3d4. A Stamina save at the end of each of its turns ends the effect. | d6s, up to 3d6 |
 | **Crippling Poison** | Stamina save, or the target's speed is reduced by 15 feet until the end of its next turn | Speed halved instead |
 | **Mind-Numbing Poison** | Stamina save, or the target has disadvantage on spell attack rolls and Concentration saves until the end of its next turn | Also can't cast spells that take more than one action |
@@ -173,7 +173,7 @@ Format: **Name** *(Type · Energy cost)*.
 
 ### Builders and Openers
 
-**Sinister Strike** *(Builder · 4 Energy).* Make a melee weapon attack. On a hit, you gain 1 Combo Point, and from 2nd level it deals an extra **1d4** damage. *Rank II: 2d6. Rank III: 3d6.*
+**Sinister Strike** *(Builder · 4 Energy).* Make a melee weapon attack. On a hit, you gain 1 Combo Point, and from 2nd level it deals an extra **1d4** damage. *Rank II: 2d6. Rank III: 2d6 + 2.*
 
 **Backstab** *(Builder · 6 Energy; requires a dagger).* You can use this only if you have advantage on the attack, or if an ally of yours is within 5 feet of the target and isn't Incapacitated. Make a melee weapon attack. On a hit, it deals an extra **2d6** damage, and you gain 1 Combo Point. *Rank II: 4d6. Rank III: 6d6.*
 
@@ -189,7 +189,7 @@ Format: **Name** *(Type · Energy cost)*.
 
 ### Finishers
 
-**Eviscerate** *(Finisher · 3 Energy).* Make a melee weapon attack against the creature your Combo Points are on. On a hit, it deals an extra **1d4 per Combo Point**. *Rank II: 1d8 per point. Rank III: 2d6 per point.*
+**Eviscerate** *(Finisher · 3 Energy).* Make a melee weapon attack against the creature your Combo Points are on. On a hit, it deals an extra **1d4 per Combo Point**. *Rank II: 1d8 per point. Rank III: 1d10 per point.*
 
 **Expose Armor** *(Finisher · 2 Energy).* The target's AC is reduced by 1 for every 2 Combo Points spent (minimum 1) for 1 minute. This doesn't stack with Sunder Armor; use the larger reduction.
 

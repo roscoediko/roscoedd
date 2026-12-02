@@ -181,7 +181,7 @@ End one poison or disease on the target. Cleanse also ends one harmful magical e
 You give your life force to protect an ally. You drop to 0 hit points and are Unconscious but stable. Until the end of combat, the ally is immune to all damage and can't take actions. Once you use this spell, you can't do so again until you finish a long rest.
 
 **Divine Protection** · *Holy · Bonus Action · Self · Mana 3*
-Until the start of your next turn, you have resistance to all damage. You gain **Forbearance**. Once you cast this spell, you can't do so again until you finish a short or long rest.
+Until the start of your next turn, you have resistance to all damage. You gain **Forbearance**. Once you cast this spell, you can't do so again until you finish a long rest.
 
 **Divine Shield** · *Holy · Bonus Action · Self · Mana 5*
 Until the end of your next turn, you are immune to all damage and to any harmful condition, and any such conditions on you end. While it lasts, your weapon attacks deal half damage. You gain **Forbearance**. Once you cast this spell, you can't do so again until you finish a long rest.

@@ -190,7 +190,7 @@ Make a ranged spell attack. On a hit, the target takes **1d8** Fire damage. *Ran
 Reduce the triggering damage by **2d6**. *Rank II: 4d6. Rank III: 6d6.*
 
 **Fireball** · *Fire · Action · 120 ft · Mana 2 / 4 / 6*
-Make a ranged spell attack. On a hit, the target takes **2d10** Fire damage and burns, taking another **1d4** Fire damage at the start of its next turn. *Rank II: 7d8 + 2d4. Rank III: 12d8 + 3d4.*
+Make a ranged spell attack. On a hit, the target takes **2d10** Fire damage and burns, taking another **1d4** Fire damage at the start of its next turn. *Rank II: 8d8 + 2d4. Rank III: 14d8 + 3d4.*
 *Classic note: Fireball is a single-target bolt. For area fire, use Flamestrike.*
 
 **Flamestrike** · *Fire · Action · 60 ft (10-ft-radius column) · Mana 5 / 7 / 9*
@@ -205,7 +205,7 @@ Make a ranged spell attack. On a hit, the target takes **2d6** Fire damage. *Ran
 Ice falls in the area. When you cast Blizzard, and each time you continue it on a later turn, every creature in the area takes **2d4** Frost damage, with no save. *Rank II: 4d4. Rank III: 6d4.*
 
 **Cone of Cold** · *Frost · Action · Self (30-ft cone) · Mana 7 / 9 (Rank II and III only) · Cooldown*
-Each creature in the cone must make a Stamina saving throw. On a failure, it takes **4d8** Frost damage, and its speed is reduced by 10 feet until the end of its next turn. On a success, it takes half damage only. *Rank III: 6d8.*
+Each creature in the cone must make a Stamina saving throw. On a failure, it takes **4d8** Frost damage, and its speed is reduced by 10 feet until the end of its next turn. On a success, it takes half damage only. *Rank III: 5d8.*
 
 **Frost Armor** · *Frost · Action · Self · Mana 2 (one rank) · armor spell*
 For 8 hours, while you wear no armor, your base AC is 13 + your Agility modifier. When a creature hits you with a melee attack, its speed is reduced by 10 feet until the end of its next turn.

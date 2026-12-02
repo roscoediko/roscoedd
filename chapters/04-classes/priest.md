@@ -9,14 +9,14 @@ Priests are the party's healers, and their Mana pool is the real health bar of e
 | | |
 |---|---|
 | **Primary Ability** | Spirit |
-| **Hit Point Die** | d8 per priest level |
+| **Hit Point Die** | d6 per priest level |
 | **Saving Throw Proficiencies** | Spirit, Presence |
 | **Skill Proficiencies** | Choose 2: Arcana, History, Insight, Medicine, Persuasion, Religion |
 | **Weapon Proficiencies** | Daggers, one-handed maces, quarterstaffs, wands |
 | **Armor Training** | None (priests wear cloth and rely on Inner Fire) |
 | **Starting Equipment** | Choose A or B. **(A)** An apprentice's wand, a mace, a robe, a holy symbol, a priest's pack, 4 rations of water, and 30 copper. **(B)** 1 gold |
 
-**Hit points.** At 1st level you have 8 + your Stamina modifier. Each level after that, add 1d8 (or 5) + your Stamina modifier.
+**Hit points.** At 1st level you have 6 + your Stamina modifier. Each level after that, add 1d6 (or 4) + your Stamina modifier.
 
 ## The Priest
 
@@ -94,7 +94,7 @@ When you cast a spell below your highest rank (downranking), it costs 1 less Man
 
 ### 9th Level: Blessed Strikes
 
-Once on each of your turns, when you deal damage with a Holy spell, you can add **1d8** Holy damage to it. At 14th level (**Improved Blessed Strikes**), this becomes **2d8**.
+Once on each of your turns, when you deal damage with a Holy spell, you can add **2d8** Holy damage to it. At 14th level (**Improved Blessed Strikes**), this becomes **4d8**.
 
 ### 14th Level: Serene Mind
 
