@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { blocked, canSee, inPolygon, sightPolygon, type Viewer, type Wall, defaultGrid, distanceFeet, fogged, freeSquares, leavesReach, monsterSpeed, overlaySize, raceSpeed, snap, snapOverlay, templateCells, tokenFogged, tokensInTemplate, type Template, tokensForEncounter, upsert, emptyEncounter, type Scene } from "../src";
+import { decodeExplored, encodeExplored, exploreFrom, EXPLORE_RES, type Explored, blocked, canSee, inPolygon, sightPolygon, type Viewer, type Wall, defaultGrid, distanceFeet, fogged, freeSquares, leavesReach, monsterSpeed, overlaySize, raceSpeed, snap, snapOverlay, templateCells, tokenFogged, tokensInTemplate, type Template, tokensForEncounter, upsert, emptyEncounter, type Scene } from "../src";
 
 const scene = (): Scene => ({ id: "s", name: "S", width: 700, height: 420, grid: defaultGrid(), tokens: [] });
 
@@ -137,5 +137,27 @@ describe("walls, light and sight", () => {
     const round = sightPolygon({ x: 10, y: 5 }, [], { w: 20, h: 20 }, 3);
     expect(inPolygon({ x: 12.5, y: 5 }, round)).toBe(true);
     expect(inPolygon({ x: 12.4, y: 7.4 }, round)).toBe(false);
+  });
+});
+
+describe("explored areas", () => {
+  it("remembers what the viewers saw, and keeps it after they move on", () => {
+    const s: Scene = { id: "s", name: "S", width: 700, height: 420, grid: defaultGrid(), tokens: [], vision: { enabled: false, lighting: "dark", shared: true } };
+    const torch = (x: number, y: number) => ({ id: "t", name: "T", x, y, size: 1, layer: "objects" as const, kind: "light" as const, color: "#000000", light: { bright: 5, dim: 0 } });
+    s.tokens = [torch(1, 1)];
+    const first = exploreFrom(s, undefined, [{ at: { x: 1.5, y: 1.5 }, darkvision: 0 }])!;
+    const seen = (x: Explored, px: number, py: number) => decodeExplored(x, x.w, x.h)[Math.floor(py * EXPLORE_RES) * x.w + Math.floor(px * EXPLORE_RES)] === 1;
+    expect(seen(first, 1.5, 1.5)).toBe(true);
+    expect(seen(first, 8.5, 4.5)).toBe(false);
+    // The torch moves away: the first spot is still remembered, the new one is added.
+    s.tokens = [torch(8, 4)];
+    const second = exploreFrom(s, first, [{ at: { x: 8.5, y: 4.5 }, darkvision: 0 }])!;
+    expect(seen(second, 1.5, 1.5)).toBe(true);
+    expect(seen(second, 8.5, 4.5)).toBe(true);
+    expect(exploreFrom(s, second, [{ at: { x: 8.5, y: 4.5 }, darkvision: 0 }])).toBeNull(); // nothing new
+  });
+  it("round-trips the bits", () => {
+    const cells = new Uint8Array([1, 0, 0, 1, 1, 1, 0]);
+    expect([...decodeExplored(encodeExplored(cells, 7, 1), 7, 1)]).toEqual([...cells]);
   });
 });

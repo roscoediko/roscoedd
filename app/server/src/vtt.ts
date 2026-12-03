@@ -5,7 +5,7 @@ import { createReadStream, statSync } from "node:fs";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { extname } from "node:path";
 import {
-  defaultGrid, derive, distanceFeet, LAYERS, simplify, wallBetween, LIGHTS, type Pt, type Wall, sceneFor, raceSpeed, TEMPLATE_KINDS, current, overlaySize, snap, snapOverlay, TOKEN_COLORS, tokensForEncounter, vttView, freeSquares,
+  defaultGrid, derive, distanceFeet, exploreFrom, sceneViewers, sightActive, LAYERS, simplify, wallBetween, LIGHTS, type Pt, type Wall, sceneFor, raceSpeed, TEMPLATE_KINDS, current, overlaySize, snap, snapOverlay, TOKEN_COLORS, tokensForEncounter, vttView, freeSquares,
   type Character, type Encounter, type Template, type GameData, type Layer, type Scene, type Token, type VttState,
 } from "@azeroth/rules";
 import { newId, type Account, type Store } from "./store";
@@ -57,8 +57,28 @@ export function createVtt({ data, store, broadcast, pushLog }: Deps) {
     queued = true;
     setTimeout(() => {
       queued = false;
+      explore();
       broadcast((acc) => ({ type: "vtt", vtt: viewFor(acc) }));
     }, 30);
+  }
+
+  /** Remember what each player (or the party) can see on the maps players are on. */
+  function explore() {
+    const v = store.getVtt();
+    const live = new Set([v.activeScene, ...Object.values(v.playerScenes ?? {})].filter(Boolean) as string[]);
+    let changed = false;
+    for (const s of v.scenes) {
+      if (!live.has(s.id) || !sightActive(s)) continue;
+      const owners = s.vision?.shared === false
+        ? [...new Set(s.tokens.filter((t) => t.characterId).map((t) => store.getCharacter(t.characterId!)?.owner).filter(Boolean) as string[])]
+        : ["party"];
+      for (const key of owners) {
+        const viewers = sceneViewers(s, bars, key === "party" ? null : key);
+        const next = exploreFrom(s, s.explored?.[key], viewers);
+        if (next) { s.explored = { ...(s.explored ?? {}), [key]: next }; changed = true; }
+      }
+    }
+    if (changed) store.saveVtt(v);
   }
 
   function save(v: VttState) {
@@ -513,6 +533,12 @@ export function createVtt({ data, store, broadcast, pushLog }: Deps) {
         dmOnly();
         const s = sceneOf(v, b.sceneId);
         s.lightZones = (s.lightZones ?? []).filter((z) => z.id !== b.zoneId);
+        save(v);
+        return { ok: true };
+      }
+      case "forgetExplored": {
+        dmOnly();
+        sceneOf(v, b.sceneId).explored = {};
         save(v);
         return { ok: true };
       }

@@ -84,6 +84,8 @@ Monsters you add hidden on the Battle screen go on the GM only layer, and move t
 - Tap an area to see who's caught. The DM can roll or type the damage, tick **saved (half)** for anyone who made their save, and press **Damage all** or **Heal all**. It goes straight onto character sheets and monster HP.
 - Whoever placed an area can remove it. The DM can also **Clear areas**.
 
+**Explored areas.** When sight matters (darkness, or walls with Vision on), places players have seen stay on their screen, dimmed, after they move on. Monsters there aren't shown until they're seen again. With shared vision the party shares one memory; without it, each player keeps their own. **Forget explored** in the 🌫 Fog tool wipes it, for example when the dungeon shifts or for a new visit. Your **👁 See as** preview shows the memory too.
+
 **Walls, doors and vision (DM).** Pick **🧱 Walls**:
 - **Drawing:** drag to draw a **Wall** or a **Door**, or pick **Erase** and tap one to remove it. Wall ends join up with nearby ends. **Snap** puts them on grid corners and half squares; untick it to draw freely.
 - **✨ Auto-walls** traces walls from the map picture wherever open floor meets dark rock. It's made for caves and dungeons drawn on black.

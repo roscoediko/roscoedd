@@ -93,7 +93,12 @@ export interface Scene {
   drawings?: Drawing[];
   /** Areas with their own lighting (daylight outside, darkness in the cave mouth); later zones win. */
   lightZones?: LightZone[];
+  /** What players have seen (by "party" with shared vision, or by player), on a half-square grid. */
+  explored?: Record<string, Explored>;
 }
+
+/** Seen places as a grid of bits (hex), 2 cells per square. */
+export interface Explored { w: number; h: number; bits: string }
 
 /** An area of the map with its own lighting, drawn like fog (a free rectangle, a lasso shape or a brush stroke). */
 export interface LightZone extends Omit<FogArea, "reveal"> { id: string; lighting: Lighting }
@@ -394,6 +399,8 @@ export function vttView(v: VttState, e: Encounter, bars: (characterId: string) =
           return dm ? { ...t, hp: m.hpCurrent, hpMax: m.hp, status, conditions: m.conditions, speed } : { ...t, status, conditions: m.conditions, speed };
         }),
       lights: sceneLightViews(s, e, bars, dm, viewerId),
+      // Players get their own memory of the map (the party's with shared vision); the DM gets none.
+      explored: dm ? s.explored : (() => { const x = s.explored?.[exploreKey(s, viewerId)]; return x ? { [exploreKey(s, viewerId)]: x } : undefined; })(),
     })),
   };
 }
@@ -482,3 +489,46 @@ export function tokenSeen(s: Scene, t: Token, viewers: Viewer[]): boolean {
 /** A token's move from one spot to another goes through a wall or a closed door. */
 export const wallBetween = (s: Scene, t: Token, to: { x: number; y: number }) =>
   !!s.vision?.enabled && blocked(centre(t), { x: to.x + t.size / 2, y: to.y + t.size / 2 }, s.walls ?? []);
+
+// ----------------------------------------------------------------- explored areas
+
+export const EXPLORE_RES = 2; // cells per square
+/** Whose memory a player sees: the party's with shared vision, otherwise their own. */
+export const exploreKey = (s: Scene, accountId: string) => (s.vision?.shared === false ? accountId : "party");
+export const exploreDims = (s: Scene) => { const { cols, rows } = sceneSquares(s); return { w: cols * EXPLORE_RES, h: rows * EXPLORE_RES }; };
+
+export function decodeExplored(x: Explored | undefined, w: number, h: number): Uint8Array {
+  const out = new Uint8Array(w * h);
+  if (!x || x.w !== w || x.h !== h) return out; // the grid changed: start again
+  for (let i = 0; i < out.length; i++) {
+    const nib = parseInt(x.bits[i >> 2] ?? "0", 16);
+    out[i] = (nib >> (3 - (i & 3))) & 1;
+  }
+  return out;
+}
+
+export function encodeExplored(cells: Uint8Array, w: number, h: number): Explored {
+  let bits = "";
+  for (let i = 0; i < cells.length; i += 4) bits += ((cells[i] << 3) | ((cells[i + 1] ?? 0) << 2) | ((cells[i + 2] ?? 0) << 1) | (cells[i + 3] ?? 0)).toString(16);
+  return { w, h, bits };
+}
+
+/**
+ * Add what the viewers can see right now to a memory. Only cells near them are checked (their sight in the dark,
+ * or everything when it's light enough to see far). Returns the new memory, or null when nothing changed.
+ */
+export function exploreFrom(s: Scene, prev: Explored | undefined, viewers: Viewer[]): Explored | null {
+  if (!viewers.length) return null;
+  const { w, h } = exploreDims(s);
+  const cells = decodeExplored(prev, w, h);
+  const lights = sceneLights(s);
+  const walls = sightWalls(s);
+  let changed = false; // only when a new place is seen (an empty memory is never stored)
+  for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
+    const k = j * w + i;
+    if (cells[k]) continue;
+    const p = { x: (i + 0.5) / EXPLORE_RES, y: (j + 0.5) / EXPLORE_RES };
+    if (canSee(p, viewers, lights, walls, (q) => lightingAt(s, q))) { cells[k] = 1; changed = true; }
+  }
+  return changed ? encodeExplored(cells, w, h) : null;
+}

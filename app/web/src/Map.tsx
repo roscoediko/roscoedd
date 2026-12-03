@@ -12,6 +12,7 @@ import type { Ctx } from "./App";
 import { Combat } from "./CharacterView";
 import { MonsterPanel } from "./Battle";
 import { suggestThreshold, traceWalls, type AutoWallOptions } from "./autowalls";
+import { exploredPath } from "./MapVision";
 import { DarknessLayer, LightingLayer, ZoneOutlines, WallPreview, DoorIcons, DraftStroke, DrawingsLayer, FogPieces, viewersFor, WallsLayer, type SeeAs } from "./MapVision";
 
 type Pt = { x: number; y: number };
@@ -200,6 +201,11 @@ function Board({ ctx, scene: full, run, onError, screen, aligning, onAligned }: 
   const lightViewers = ctx.account.role !== "dm" ? viewersFor(scene, { accountId: ctx.account.id })
     : screen || seeAs === "party" ? viewersFor(scene, { accountId: null })
     : seeAs !== "dm" ? viewersFor(scene, { accountId: null, characterId: seeAs }) : [];
+  // Places already seen stay visible, dimmed: the player's (or party's) memory, or the one the DM previews.
+  const memoryKey = ctx.account.role !== "dm" ? (scene.vision?.shared === false ? ctx.account.id : "party")
+    : screen || seeAs === "party" ? "party"
+    : seeAs !== "dm" ? (scene.vision?.shared === false ? scene.tokens.find((t) => t.characterId === seeAs)?.owner ?? "" : "party") : "";
+  const memory = useMemo(() => (memoryKey ? exploredPath(scene, memoryKey) : ""), [scene.explored, memoryKey, scene.grid]);
   const [alignBox, setAlignBox] = useState<{ a: Pt; b: Pt } | null>(null); // in map pixels
   const [alignN, setAlignN] = useState({ across: 1, down: 1 });
   // Whose eyes the darkness follows: the player's (or party's) characters; the DM can preview any of them.
@@ -747,6 +753,7 @@ function Board({ ctx, scene: full, run, onError, screen, aligning, onAligned }: 
             <button className="small" onClick={() => run({ op: "fog", sceneId: scene.id, action: "revealAll" })}>Reveal all</button>
             <button className="small" onClick={() => confirm("Cover the whole map in fog?") && run({ op: "fog", sceneId: scene.id, action: "hideAll" })}>Hide all</button>
             <button className="small" onClick={() => run({ op: "fog", sceneId: scene.id, action: scene.fog?.enabled ? "disable" : "enable" })}>{scene.fog?.enabled ? "Fog off" : "Fog on"}</button>
+            {Object.keys(scene.explored ?? {}).length > 0 && <button className="small ghost" title="Players forget the places they've seen on this map" onClick={() => confirm("Make the players forget what they've explored on this map?") && run({ op: "forgetExplored", sceneId: scene.id })}>Forget explored</button>}
           </span>
         )}
         {tool === "walls" && dm && (
@@ -854,8 +861,8 @@ function Board({ ctx, scene: full, run, onError, screen, aligning, onAligned }: 
 
           {(scene.templates ?? []).map((tp) => <TemplateShape key={tp.id} scene={scene} t={tp} selected={selTemplate === tp.id} />)}
           {areaDraft && <TemplateShape scene={scene} t={{ ...areaDraft, id: "draft", color: "#e67e22", by: "", byName: "" }} selected />}
-          <LightingLayer scene={scene} viewers={lightViewers} see={dm && seeAs === "dm"} />
-          {vision && <DarknessLayer scene={scene} viewers={vision} opacity={dm ? 0.78 : 1} />}
+          <LightingLayer scene={scene} viewers={lightViewers} see={dm && seeAs === "dm"} memory={memory} />
+          {vision && <DarknessLayer scene={scene} viewers={vision} opacity={dm ? 0.78 : 1} memory={memory} />}
           {scene.fog?.enabled && <FogLayer scene={scene} see={dm} />}
           {dm && (tool === "walls" || (scene.walls?.length ?? 0) > 0 && seeAs === "dm") && <WallsLayer scene={scene} editing={tool === "walls"} draft={wallDraft} />}
           {(scene.walls ?? []).some((w) => w.door) && !(dm && tool === "walls" && wallMode === "erase") && (

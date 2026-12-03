@@ -3,7 +3,7 @@
 
 import { memo, useMemo } from "react";
 import {
-  canSee, fogged, sceneLights, sceneViewers, sightPolygon,
+  canSee, decodeExplored, EXPLORE_RES, fogged, sceneLights, sceneViewers, sightPolygon,
   type Drawing, type FogArea, type Pt, type SceneView, type Viewer, type Wall,
 } from "@azeroth/rules";
 
@@ -26,7 +26,7 @@ export function viewersFor(s: SceneView, who: { accountId: string | null; charac
 }
 
 /** Black everywhere the viewers can't see: out of line of sight, or dark and out of light and darkvision. */
-export function DarknessLayer({ scene, viewers, opacity }: { scene: SceneView; viewers: Viewer[]; opacity: number }) {
+export function DarknessLayer({ scene, viewers, opacity, memory = "" }: { scene: SceneView; viewers: Viewer[]; opacity: number; memory?: string }) {
   const walls = scene.walls ?? [];
   const b = bounds(scene);
   const P = px(scene);
@@ -56,7 +56,10 @@ export function DarknessLayer({ scene, viewers, opacity }: { scene: SceneView; v
           ))}
         </mask>
       </defs>
-      <rect width={scene.width} height={scene.height} fill="#030303" mask={`url(#${id})`} />
+      <MemoryMask id={`${id}-mem`} scene={scene} path={memory} />
+      <g mask={`url(#${id}-mem)`}>
+        <rect width={scene.width} height={scene.height} fill="#030303" mask={`url(#${id})`} />
+      </g>
     </svg>
   );
 }
@@ -172,7 +175,7 @@ export function FogPieces({ scene, areas }: { scene: SceneView; areas: FogArea[]
  * (bright near the source, dim in the outer ring), and darkvision gives a grey, dim-light circle. Walls stop light.
  * `see` is how much the DM sees through the dark (0 for players).
  */
-export const LightingLayer = memo(function LightingLayer({ scene, viewers, see }: { scene: SceneView; viewers: Viewer[]; see: boolean }) {
+export const LightingLayer = memo(function LightingLayer({ scene, viewers, see, memory = "" }: { scene: SceneView; viewers: Viewer[]; see: boolean; memory?: string }) {
   const lighting = scene.vision?.lighting ?? "bright";
   const zones = scene.lightZones ?? [];
   const g = scene.grid;
@@ -234,7 +237,10 @@ export const LightingLayer = memo(function LightingLayer({ scene, viewers, see }
             ))}
           </mask>
         </defs>
-        <rect width={scene.width} height={scene.height} fill="#05040a" opacity={see ? 0.62 : 1} mask={`url(#${id}-m)`} />
+        <MemoryMask id={`${id}-mem`} scene={scene} path={memory} />
+        <g mask={`url(#${id}-mem)`}>
+          <rect width={scene.width} height={scene.height} fill="#05040a" opacity={see ? 0.62 : 1} mask={`url(#${id}-m)`} />
+        </g>
       </svg>
       {/* The colour of each light, blended over the map: warm flames that flicker, cold magic that doesn't.
           Flames share three layers, each flickering in its own rhythm; only their opacity changes, which is cheap. */}
@@ -251,7 +257,7 @@ export const LightingLayer = memo(function LightingLayer({ scene, viewers, see }
       })}
     </>
   );
-}, (a, b) => a.scene === b.scene && a.see === b.see && JSON.stringify(a.viewers) === JSON.stringify(b.viewers));
+}, (a, b) => a.scene === b.scene && a.see === b.see && a.memory === b.memory && JSON.stringify(a.viewers) === JSON.stringify(b.viewers));
 
 /** A lighting zone's shape (in a mask, or as the DM's dashed outline). */
 export function ZoneShape({ scene, z, fill, outline }: { scene: SceneView; z: Omit<FogArea, "reveal">; fill?: string; outline?: string }) {
@@ -286,5 +292,38 @@ export function WallPreview({ scene, walls }: { scene: SceneView; walls: { a: Pt
     <svg className="walls-svg preview" width={scene.width} height={scene.height}>
       <path d={walls.map((w) => `M${P(w.a)}L${P(w.b)}`).join("")} />
     </svg>
+  );
+}
+
+/** The places someone has seen, as one SVG path in map pixels (rows of cells merged into runs). */
+export function exploredPath(scene: SceneView, key: string): string {
+  const x = scene.explored?.[key];
+  if (!x) return "";
+  const cells = decodeExplored(x, x.w, x.h);
+  const g = scene.grid, c = g.size / EXPLORE_RES;
+  let d = "";
+  for (let j = 0; j < x.h; j++) {
+    let i = 0;
+    while (i < x.w) {
+      if (!cells[j * x.w + i]) { i++; continue; }
+      const start = i;
+      while (i < x.w && cells[j * x.w + i]) i++;
+      d += `M${g.offsetX + start * c},${g.offsetY + j * c}h${(i - start) * c}v${c}h${-(i - start) * c}z`;
+    }
+  }
+  return d;
+}
+
+/** A mask that softens darkness over remembered places (they stay visible, dimmed, with no tokens in them). */
+export function MemoryMask({ id, scene, path }: { id: string; scene: SceneView; path: string }) {
+  return (
+    <>
+      {/* Soft edges: half-square cells would look blocky. */}
+      <filter id={`${id}-soft`} x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation={scene.grid.size / EXPLORE_RES / 2} /></filter>
+      <mask id={id} maskUnits="userSpaceOnUse" x={0} y={0} width={scene.width} height={scene.height}>
+        <rect width={scene.width} height={scene.height} fill="#fff" />
+        {path && <path d={path} fill="rgb(140,140,140)" filter={`url(#${id}-soft)`} />}
+      </mask>
+    </>
   );
 }

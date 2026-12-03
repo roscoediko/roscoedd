@@ -399,6 +399,32 @@ describe("the tabletop", () => {
     expect((await call("/vtt", ana)).json.vtt.scenes[0].walls.find((w: any) => w.id === door.id).locked).toBeUndefined();
     await call("/vtt", dm, "POST", { op: "activate", sceneId: scene });
   });
+  it("explored areas: players keep a dim memory of where they've been; monsters there aren't re-sent", async () => {
+    const cave = (await call("/vtt", dm, "POST", { op: "createScene", name: "Crawl", cols: 20, rows: 5 })).json.scene.id;
+    await call("/vtt", dm, "POST", { op: "activate", sceneId: cave });
+    for (const t of (await call("/vtt", dm)).json.vtt.scenes.find((x: any) => x.id === cave).tokens)
+      if (t.characterId !== anaChar) await call("/vtt", dm, "POST", { op: "removeToken", sceneId: cave, tokenId: t.id });
+    const me = (await call("/vtt", dm)).json.vtt.scenes.find((x: any) => x.id === cave).tokens.find((t: any) => t.characterId === anaChar);
+    await call("/vtt", dm, "POST", { op: "move", sceneId: cave, tokenId: me.id, x: 1, y: 2 });
+    const rat = (await call("/vtt", dm, "POST", { op: "addToken", sceneId: cave, name: "Rat", x: 2, y: 2 })).json.token;
+    await call("/vtt", dm, "POST", { op: "vision", sceneId: cave, lighting: "dark" });
+    await call("/vtt", ana, "POST", { op: "setLight", sceneId: cave, tokenId: me.id, preset: "lantern" });
+    await new Promise((r) => setTimeout(r, 100));
+    let view = (await call("/vtt", ana)).json.vtt.scenes[0];
+    expect(view.explored?.party?.bits).toMatch(/[1-9a-f]/);
+    expect(view.tokens.some((t: any) => t.id === rat.id)).toBe(true);
+    await call("/vtt", ana, "POST", { op: "setLight", sceneId: cave, tokenId: me.id, preset: "none" });
+    await call("/vtt", dm, "POST", { op: "move", sceneId: cave, tokenId: me.id, x: 18, y: 2 });
+    await new Promise((r) => setTimeout(r, 100));
+    view = (await call("/vtt", ana)).json.vtt.scenes[0];
+    expect(view.explored.party.bits).toMatch(/[1-9a-f]/); // still remembered
+    expect(view.tokens.some((t: any) => t.id === rat.id)).toBe(false); // but the rat isn't sent
+    expect((await call("/vtt", ana, "POST", { op: "forgetExplored", sceneId: cave })).status).toBe(403);
+    await call("/vtt", dm, "POST", { op: "forgetExplored", sceneId: cave });
+    await new Promise((r) => setTimeout(r, 100));
+    expect((await call("/vtt", ana)).json.vtt.scenes[0].explored?.party).toBeUndefined();
+    await call("/vtt", dm, "POST", { op: "activate", sceneId: scene });
+  });
   it("drawings: players draw on the Tokens layer and rub out only their own; GM-layer drawings stay secret", async () => {
     const d = (await call("/vtt", bo, "POST", { op: "draw", sceneId: scene, points: [{ x: 1, y: 1 }, { x: 2, y: 2 }, { x: 3, y: 1 }], color: "#ff0000", width: 0.1, layer: "gm" })).json.drawing;
     expect(d.layer).toBe("objects");
