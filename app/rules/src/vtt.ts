@@ -18,13 +18,44 @@ export interface Token {
   /** Squares wide and tall: 1 Medium, 2 Large, 3 Huge, 4 Gargantuan. */
   size: number;
   layer: Layer;
-  kind: "character" | "monster" | "object";
+  /** An overlay is a picture of any size (a room, a rug, a spell effect) rather than a creature or object token. */
+  kind: "character" | "monster" | "object" | "overlay";
   characterId?: string;
   /** The initiative tracker entry a monster token belongs to. */
   entryKey?: string;
   color: string;
   /** An uploaded picture (asset file name). */
   image?: string;
+  // ----- overlays only
+  /** Width and height in squares (quarters allowed). */
+  w?: number;
+  h?: number;
+  /** 0.1 (faint) to 1 (solid). */
+  opacity?: number;
+  /** Quarter turns: 0, 90, 180 or 270 degrees. */
+  rotation?: number;
+  /** Locked overlays can't be dragged or resized until unlocked. */
+  locked?: boolean;
+  /** Stacking order within its layer: higher is on top. */
+  z?: number;
+}
+
+/** Overlays sit on quarter squares and may hang off the edge, but always keep part of themselves on the map. */
+export function snapOverlay(s: Scene, x: number, y: number, w: number, h: number): { x: number; y: number } {
+  const { cols, rows } = sceneSquares(s);
+  const q = (n: number) => Math.round(n * 4) / 4;
+  return {
+    x: Math.max(q(-(w - 0.5)), Math.min(cols - 0.5, q(x))),
+    y: Math.max(q(-(h - 0.5)), Math.min(rows - 0.5, q(y))),
+  };
+}
+
+/** A new overlay's size: the picture at the map's scale (its pixels per square), kept to the map's width. */
+export function overlaySize(s: Scene, imageWidth: number, imageHeight: number): { w: number; h: number } {
+  const { cols } = sceneSquares(s);
+  const aspect = imageHeight / Math.max(1, imageWidth);
+  const w = Math.max(1, Math.min(cols, Math.round((imageWidth / s.grid.size) * 4) / 4));
+  return { w, h: Math.max(0.25, Math.round(w * aspect * 4) / 4) };
 }
 
 export interface Grid {
@@ -49,9 +80,18 @@ export interface Scene {
 }
 
 export interface VttState {
+  /** The party's map: where every player is, unless the DM sent them somewhere else. */
   activeScene: string | null;
   scenes: Scene[];
+  /** Players the DM moved to another map (account id → scene id), for splitting the party. */
+  playerScenes?: Record<string, string>;
 }
+
+/** The map one player is looking at. */
+export const sceneFor = (v: VttState, accountId: string): string | null => {
+  const own = v.playerScenes?.[accountId];
+  return own && v.scenes.some((s) => s.id === own) ? own : v.activeScene;
+};
 
 /** What a viewer gets for each token: live bars for characters, and HP or Bloodied/Down for monsters. */
 export interface TokenView extends Token {
@@ -68,7 +108,10 @@ export interface TokenView extends Token {
 
 export interface SceneView extends Omit<Scene, "tokens"> { tokens: TokenView[] }
 export interface VttView {
+  /** For the DM: the party's map. For a player: the map they're on. */
   activeScene: string | null;
+  /** DM only: players moved off the party's map. */
+  playerScenes?: Record<string, string>;
   /** The DM gets every scene; players get only the active one. */
   scenes: SceneView[];
 }
@@ -101,7 +144,7 @@ export function distanceFeet(a: { x: number; y: number }, b: { x: number; y: num
 /** Free squares near a point, spiralling outwards (for dropping a group of tokens on the map). */
 export function freeSquares(s: Scene, near: { x: number; y: number }, count: number): { x: number; y: number }[] {
   const taken = new Set<string>();
-  for (const t of s.tokens) if (t.layer !== "map") for (let i = 0; i < t.size; i++) for (let j = 0; j < t.size; j++) taken.add(`${t.x + i},${t.y + j}`);
+  for (const t of s.tokens) if (t.layer !== "map" && t.kind !== "overlay") for (let i = 0; i < t.size; i++) for (let j = 0; j < t.size; j++) taken.add(`${t.x + i},${t.y + j}`);
   const { cols, rows } = sceneSquares(s);
   const out: { x: number; y: number }[] = [];
   const cx = Math.max(0, Math.min(cols - 1, Math.round(near.x)));
@@ -151,10 +194,12 @@ export interface CharacterBars {
  * The tabletop as one viewer sees it. The DM sees everything, with monster HP. Players see the active scene only,
  * without GM-layer tokens or hidden monsters, and monsters show as Bloodied or Down instead of their HP.
  */
-export function vttView(v: VttState, e: Encounter, bars: (characterId: string) => CharacterBars | undefined, dm: boolean): VttView {
-  const scenes = dm ? v.scenes : v.scenes.filter((s) => s.id === v.activeScene);
+export function vttView(v: VttState, e: Encounter, bars: (characterId: string) => CharacterBars | undefined, dm: boolean, viewerId = ""): VttView {
+  const mine = dm ? v.activeScene : sceneFor(v, viewerId);
+  const scenes = dm ? v.scenes : v.scenes.filter((s) => s.id === mine);
   return {
-    activeScene: v.activeScene,
+    activeScene: mine,
+    ...(dm ? { playerScenes: v.playerScenes ?? {} } : {}),
     scenes: scenes.map((s) => ({
       ...s,
       tokens: s.tokens

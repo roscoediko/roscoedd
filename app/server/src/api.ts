@@ -712,6 +712,10 @@ export function createApp(store: Store, data: GameData, webDir: string) {
       if (!m[2] && method === "DELETE") {
         store.deleteCharacter(c.id);
         pushDeleted(c);
+        pushLog(`${acc.name} deleted ${c.name}.`, acc.name);
+        const e = store.getEncounter();
+        if (e.entries.some((x) => x.characterId === c.id)) setEncounter(removeEntry(e, c.id), false);
+        vtt.forgetCharacter(c.id);
         return json(200, {});
       }
       if (!m[2] && method === "GET") return json(200, { character: c });

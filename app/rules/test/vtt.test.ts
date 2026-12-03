@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { defaultGrid, distanceFeet, freeSquares, snap, tokensForEncounter, upsert, emptyEncounter, type Scene } from "../src";
+import { defaultGrid, distanceFeet, freeSquares, overlaySize, snap, snapOverlay, tokensForEncounter, upsert, emptyEncounter, type Scene } from "../src";
 
 const scene = (): Scene => ({ id: "s", name: "S", width: 700, height: 420, grid: defaultGrid(), tokens: [] });
 
@@ -28,5 +28,16 @@ describe("tabletop helpers", () => {
     expect(add.map((t) => [t.name, t.layer, t.kind])).toEqual([["Ana", "objects", "character"], ["Wolf", "gm", "monster"]]);
     s.tokens.push(...add.map((t, i) => ({ ...t, id: String(i) })));
     expect(tokensForEncounter(s, e, { x: 2, y: 2 })).toEqual([]);
+  });
+});
+
+describe("overlays", () => {
+  it("start at the map's scale, keep the picture's shape, and are no wider than the map", () => {
+    expect(overlaySize(scene(), 280, 140)).toEqual({ w: 4, h: 2 }); // 70 px squares
+    expect(overlaySize(scene(), 7000, 3500)).toEqual({ w: 10, h: 5 });
+  });
+  it("sit on quarter squares and keep part of themselves on the map", () => {
+    expect(snapOverlay(scene(), 2.3, 1.13, 3, 2)).toEqual({ x: 2.25, y: 1.25 });
+    expect(snapOverlay(scene(), -10, 50, 3, 2)).toEqual({ x: -2.5, y: 5.5 });
   });
 });

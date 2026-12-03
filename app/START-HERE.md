@@ -48,8 +48,19 @@ Everyone has a **Map** button in the top bar. It works offline like the rest of 
 **Setting up (DM)**
 1. **New map**: give it a name and pick a picture (a dungeon, a field, any battle map), or leave the picture out for a plain grid.
 2. **Map and grid**: line the grid up with the picture. Type how many squares go across, then nudge the offsets. You can hide the lines if the picture has its own.
-3. **Show to players** puts that map on everyone's screen. You can prepare other maps while players see this one.
-4. **Add ▾** puts tokens on the map: the whole party, everyone in the turn order, or a plain token or picture (a door, a chest, a trap).
+3. **Move everyone here** puts that map on everyone's screen. You can prepare as many maps as you like while players are on another one.
+   - **Maps and players** shows every map, who's on it, and a map for each player. Pick a different map for one player to split the party; their characters get a token there. **Move everyone here** brings the whole party together again.
+4. **Add ▾** puts things on the map: the whole party, everyone in the turn order, a plain token, a picture token (a door, a chest), or an **overlay picture**.
+
+**Overlays** are JPG or PNG pictures of any size: a room, a rug, a bridge, a spell effect, even a second map piece.
+- **Placing:** pick the layer first. On the **Map** layer the grid draws over the overlay. On **Tokens** it sits above the grid, and on **GM only** only you see it.
+- **Editing:** tap the overlay to select it.
+  - Drag it to move it.
+  - Drag the gold corner handle to resize it. It keeps its shape; hold Shift to change the shape.
+  - Its panel sets an exact size in squares, how see-through it is, and turns it 90°.
+  - **Bring to front** and **Send to back** change which overlay sits on top, and **Fill the map** stretches it over the whole map.
+  - **Lock** it so it can't be moved by accident.
+- **A whole map with a grid:** to put a grid over a full map picture, use **New map** with that picture instead, then **Map and grid**.
 
 **Layers.** Pick a layer before you drag:
 - **Map:** the background, and things fixed to it.
@@ -67,6 +78,10 @@ Monsters you add hidden on the Battle screen go on the GM only layer, and move t
 - **Ruler:** drag to measure. Every square is 5 feet, diagonals too, and everyone sees your ruler.
 - **Ping:** long-press the map, or use the Ping tool, to flash a spot on everyone's screen.
 - Drag the empty map to pan. Scroll or pinch to zoom, and press **Fit** to see the whole map.
+
+## Deleting a character
+
+Open the character, tap **Edit**, and at the bottom tap **Delete…**, then type the character's name to confirm. Their tokens leave the map and they leave the turn order. Players can delete their own characters; the DM can delete anyone's. It can't be undone, except from a backup of the campaign folder.
 
 ## Generating an encounter
 

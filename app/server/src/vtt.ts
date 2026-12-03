@@ -5,7 +5,7 @@ import { createReadStream, statSync } from "node:fs";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { extname } from "node:path";
 import {
-  defaultGrid, derive, LAYERS, snap, TOKEN_COLORS, tokensForEncounter, vttView, freeSquares,
+  defaultGrid, derive, LAYERS, sceneFor, overlaySize, snap, snapOverlay, TOKEN_COLORS, tokensForEncounter, vttView, freeSquares,
   type Character, type Encounter, type GameData, type Layer, type Scene, type Token, type VttState,
 } from "@azeroth/rules";
 import { newId, type Account, type Store } from "./store";
@@ -45,7 +45,7 @@ export function createVtt({ data, store, broadcast, pushLog }: Deps) {
       conditions: c.state.conditions, owner: c.owner,
     };
   };
-  const viewFor = (acc: Account) => vttView(store.getVtt(), store.getEncounter(), bars, acc.role === "dm");
+  const viewFor = (acc: Account) => vttView(store.getVtt(), store.getEncounter(), bars, acc.role === "dm", acc.id);
 
   // Many changes can land at once (a party rest saves every character): send one update.
   let queued = false;
@@ -152,9 +152,12 @@ export function createVtt({ data, store, broadcast, pushLog }: Deps) {
         const t = tokenOf(s, b.tokenId);
         if (!dm) {
           const c = t.characterId ? store.getCharacter(t.characterId) : undefined;
-          if (!c || c.owner !== acc.id || s.id !== v.activeScene || t.layer !== "objects") throw new VttError(403, "You can only move your own token.");
+          if (!c || c.owner !== acc.id || s.id !== sceneFor(v, acc.id) || t.layer !== "objects") throw new VttError(403, "You can only move your own token.");
         }
-        Object.assign(t, snap(s, Number(b.x), Number(b.y), t.size));
+        if (t.kind === "overlay") {
+          if (t.locked) throw new VttError(409, "That overlay is locked. Unlock it first.");
+          Object.assign(t, snapOverlay(s, Number(b.x), Number(b.y), t.w ?? 1, t.h ?? 1));
+        } else Object.assign(t, snap(s, Number(b.x), Number(b.y), t.size));
         save(v);
         return { ok: true };
       }
@@ -196,21 +199,54 @@ export function createVtt({ data, store, broadcast, pushLog }: Deps) {
         sceneOf(v, b.sceneId);
         v.scenes = v.scenes.filter((x) => x.id !== b.sceneId);
         if (v.activeScene === b.sceneId) v.activeScene = v.scenes[0]?.id ?? null;
+        for (const [who, id] of Object.entries(v.playerScenes ?? {})) if (id === b.sceneId) delete v.playerScenes![who];
         save(v);
         return { ok: true };
       }
       case "activate": {
         dmOnly();
         const s = sceneOf(v, b.sceneId);
+        // Move everyone: the party's map changes and nobody stays behind.
         v.activeScene = s.id;
+        v.playerScenes = {};
+        addCharacterTokens(s, store.characterList());
         save(v);
-        pushLog(`The map changes to ${s.name}.`, acc.name);
+        pushLog(`Everyone moves to ${s.name}.`, acc.name);
+        return { ok: true };
+      }
+      case "sendPlayer": {
+        // Split the party: one player (and their characters) to another map, or back to the party's map.
+        dmOnly();
+        const who = store.listAccounts().find((a) => a.id === b.accountId && a.role === "player");
+        if (!who) throw new VttError(404, "No such player.");
+        v.playerScenes ??= {};
+        if (b.sceneId == null || b.sceneId === v.activeScene) delete v.playerScenes[who.id];
+        else v.playerScenes[who.id] = sceneOf(v, b.sceneId).id;
+        const s = sceneOf(v, sceneFor(v, who.id));
+        addCharacterTokens(s, store.characterList().filter((c) => c.owner === who.id));
+        save(v);
+        pushLog(`${who.name} moves to ${s.name}.`, acc.name);
         return { ok: true };
       }
       // ----- the DM's tokens
       case "addToken": {
         dmOnly();
         const s = sceneOf(v, b.sceneId);
+        if (b.kind === "overlay") {
+          // A picture of any size: placed at the map's scale, or where the DM dropped it.
+          if (typeof b.image !== "string" || !store.assetPath(b.image)) throw new VttError(400, "Upload the overlay's picture first.");
+          const size = overlaySize(s, int(b.imageWidth, 1, 20000, s.grid.size), int(b.imageHeight, 1, 20000, s.grid.size));
+          const { cols, rows } = { cols: s.width / s.grid.size, rows: s.height / s.grid.size };
+          const at = b.x == null ? { x: Math.max(0, (cols - size.w) / 2), y: Math.max(0, (rows - size.h) / 2) } : { x: Number(b.x), y: Number(b.y) };
+          const z = Math.max(0, ...s.tokens.map((x) => x.z ?? 0)) + 1;
+          const t: Token = {
+            id: newId(), name: name(b.name, "Overlay"), ...snapOverlay(s, at.x, at.y, size.w, size.h), size: 1, ...size,
+            layer: layer(b.layer, "map"), kind: "overlay", color: TOKEN_COLORS[7], image: b.image, opacity: 1, rotation: 0, z,
+          };
+          s.tokens.push(t);
+          save(v);
+          return { token: t };
+        }
         const c = typeof b.characterId === "string" ? store.getCharacter(b.characterId) : undefined;
         if (c && s.tokens.some((t) => t.characterId === c.id)) throw new VttError(409, `${c.name} is already on this map.`);
         const size = int(b.size, 1, 6, 1);
@@ -234,9 +270,20 @@ export function createVtt({ data, store, broadcast, pushLog }: Deps) {
         if (p.size != null) t.size = int(p.size, 1, 6, t.size);
         if (p.layer != null) t.layer = layer(p.layer, t.layer);
         if (p.color != null) t.color = color(p.color, t.color);
-        if (p.image === null) delete t.image;
+        if (p.image === null && t.kind !== "overlay") delete t.image;
         else if (typeof p.image === "string" && store.assetPath(p.image)) t.image = p.image;
-        Object.assign(t, snap(s, p.x ?? t.x, p.y ?? t.y, t.size));
+        if (t.kind === "overlay") {
+          const quarter = (n: unknown, fallback: number) => { const x = Number(n); return Number.isFinite(x) ? Math.max(0.25, Math.min(200, Math.round(x * 4) / 4)) : fallback; };
+          if (p.w != null) t.w = quarter(p.w, t.w ?? 1);
+          if (p.h != null) t.h = quarter(p.h, t.h ?? 1);
+          if (p.opacity != null) t.opacity = Math.max(0.1, Math.min(1, Math.round(Number(p.opacity) * 20) / 20 || 1));
+          if (p.rotation != null) t.rotation = ((Math.round(Number(p.rotation) / 90) * 90) % 360 + 360) % 360 || 0;
+          if (p.locked != null) t.locked = !!p.locked;
+          const zs = s.tokens.filter((x) => x.id !== t.id).map((x) => x.z ?? 0);
+          if (p.order === "front") t.z = Math.max(0, ...zs) + 1;
+          if (p.order === "back") t.z = Math.min(0, ...zs) - 1;
+          Object.assign(t, snapOverlay(s, p.x ?? t.x, p.y ?? t.y, t.w ?? 1, t.h ?? 1));
+        } else Object.assign(t, snap(s, p.x ?? t.x, p.y ?? t.y, t.size));
         save(v);
         return { ok: true };
       }
@@ -274,6 +321,16 @@ export function createVtt({ data, store, broadcast, pushLog }: Deps) {
     }
   }
 
+  /** Characters arriving on a map get a token there, next to the party if it has one. */
+  function addCharacterTokens(s: Scene, chars: Character[]) {
+    const missing = chars.filter((c) => !s.tokens.some((t) => t.characterId === c.id));
+    if (!missing.length) return;
+    const party = s.tokens.filter((t) => t.kind === "character");
+    const near = party.length ? { x: party[0].x, y: party[0].y } : { x: s.width / s.grid.size / 2, y: s.height / s.grid.size / 2 };
+    const spots = freeSquares(s, near, missing.length);
+    missing.forEach((c, i) => s.tokens.push({ id: newId(), name: c.name, ...spots[i], size: 1, layer: "objects", kind: "character", characterId: c.id, color: TOKEN_COLORS[1 + (s.tokens.length % 6)] }));
+  }
+
   /** Pings and the ruler: passed straight on to the others looking at that map. */
   function relay(acc: Account, msg: any) {
     const v = store.getVtt();
@@ -285,10 +342,22 @@ export function createVtt({ data, store, broadcast, pushLog }: Deps) {
       : { type: "ruler", sceneId, from: acc.name, a: pt(msg.a), b: pt(msg.b) };
     if (msg.type === "ping" && !out.at) return;
     // A map the players can't see (the DM preparing one) only goes to the DM.
-    broadcast((viewer) => (viewer.id === acc.id ? undefined : viewer.role === "dm" || sceneId === v.activeScene ? out : undefined));
+    broadcast((viewer) => (viewer.id === acc.id ? undefined : viewer.role === "dm" || sceneId === sceneFor(v, viewer.id) ? out : undefined));
   }
 
-  return { handle, serveAsset, push, onEncounter, placeEncounter, relay };
+  /** A deleted character's tokens leave every map. */
+  function forgetCharacter(id: string) {
+    const v = store.getVtt();
+    let changed = false;
+    for (const s of v.scenes) {
+      const before = s.tokens.length;
+      s.tokens = s.tokens.filter((t) => t.characterId !== id);
+      changed ||= s.tokens.length !== before;
+    }
+    if (changed) save(v);
+  }
+
+  return { handle, serveAsset, push, onEncounter, placeEncounter, relay, forgetCharacter };
 }
 
 export type Vtt = ReturnType<typeof createVtt>;

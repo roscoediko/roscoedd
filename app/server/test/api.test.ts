@@ -263,6 +263,52 @@ describe("the tabletop", () => {
     await call("/encounter", dm, "POST", { op: "monster", key: lurker.entryKey, hidden: false });
     expect((await call("/vtt", ana)).json.vtt.scenes[0].tokens.find((t: any) => t.id === lurker.id).layer).toBe("objects");
   });
+  it("overlays: any size, see-through, turned, locked, stacked; they don't block tokens", async () => {
+    const png = Buffer.from("89504e470d0a1a0a0000000d4948445200000001000000010806000000", "hex");
+    const file = (await (await fetch(base + "/api/vtt/asset", { method: "POST", headers: { authorization: `Bearer ${dm}`, "content-type": "image/png" }, body: png })).json()).file;
+    const r = await call("/vtt", dm, "POST", { op: "addToken", sceneId: scene, kind: "overlay", name: "Rug", image: file, imageWidth: 420, imageHeight: 210, layer: "map" });
+    const id = r.json.token.id;
+    expect(r.json.token).toMatchObject({ kind: "overlay", w: 6, h: 3, layer: "map", opacity: 1 });
+    await call("/vtt", dm, "POST", { op: "updateToken", sceneId: scene, tokenId: id, patch: { w: 4.1, opacity: 0.42, rotation: 450, locked: true, order: "back" } });
+    const t = (await call("/vtt", ana)).json.vtt.scenes[0].tokens.find((x: any) => x.id === id);
+    expect(t).toMatchObject({ w: 4, opacity: 0.4, rotation: 90, locked: true });
+    expect(t.z).toBeLessThan(0);
+    expect((await call("/vtt", dm, "POST", { op: "move", sceneId: scene, tokenId: id, x: 1, y: 1 })).status).toBe(409);
+    expect((await call("/vtt", ana, "POST", { op: "move", sceneId: scene, tokenId: id, x: 1, y: 1 })).status).toBe(403);
+  });
+  it("several maps: move everyone, or send one player to another map", async () => {
+    const other = (await call("/vtt", dm, "POST", { op: "createScene", name: "Upstairs", cols: 10, rows: 10 })).json.scene.id;
+    const anaId = (await call("/me", ana)).json.account.id;
+    expect((await call("/vtt", ana, "POST", { op: "sendPlayer", accountId: anaId, sceneId: other })).status).toBe(403);
+    await call("/vtt", dm, "POST", { op: "sendPlayer", accountId: anaId, sceneId: other });
+    const anaView = (await call("/vtt", ana)).json.vtt;
+    expect(anaView.scenes.map((s: any) => s.name)).toEqual(["Upstairs"]);
+    expect(anaView.activeScene).toBe(other);
+    expect(anaView.scenes[0].tokens.map((t: any) => t.characterId)).toContain(anaChar); // her characters came with her
+    expect(anaView.scenes[0].tokens.some((t: any) => t.characterId === boChar)).toBe(false);
+    expect((await call("/vtt", bo)).json.vtt.scenes.map((s: any) => s.name)).toEqual(["Cellar"]);
+    expect((await call("/vtt", dm)).json.vtt.playerScenes).toEqual({ [anaId]: other });
+    // She can move on her map, not on the party's.
+    const up = anaView.scenes[0].tokens.find((t: any) => t.characterId === anaChar);
+    expect((await call("/vtt", ana, "POST", { op: "move", sceneId: other, tokenId: up.id, x: 2, y: 2 })).status).toBe(200);
+    const cellarTok = (await call("/vtt", dm)).json.vtt.scenes.find((s: any) => s.id === scene).tokens.find((t: any) => t.characterId === anaChar);
+    expect((await call("/vtt", ana, "POST", { op: "move", sceneId: scene, tokenId: cellarTok.id, x: 2, y: 2 })).status).toBe(403);
+    // Move everyone back to the Cellar.
+    await call("/vtt", dm, "POST", { op: "activate", sceneId: scene });
+    expect((await call("/vtt", ana)).json.vtt.scenes.map((s: any) => s.name)).toEqual(["Cellar"]);
+    expect((await call("/vtt", dm)).json.vtt.playerScenes).toEqual({});
+  });
+  it("deleting a character removes it, its tokens and its turn-order place; only the owner or DM can", async () => {
+    const id = (await call("/characters", bo, "POST", { ...hero, name: "Doomed" })).json.character.id;
+    await call("/vtt", dm, "POST", { op: "addParty", sceneId: scene });
+    await call(`/characters/${id}/action`, bo, "POST", { type: "startCombat", initiative: 12 });
+    expect((await call(`/characters/${id}`, ana, "DELETE")).status).toBe(404);
+    expect((await call(`/characters/${id}`, bo, "DELETE")).status).toBe(200);
+    expect((await call(`/characters/${id}`, dm)).status).toBe(404);
+    const toks = (await call("/vtt", dm)).json.vtt.scenes.flatMap((s: any) => s.tokens);
+    expect(toks.some((t: any) => t.characterId === id)).toBe(false);
+    expect((await call("/encounter", dm)).json.encounter.entries.some((x: any) => x.characterId === id)).toBe(false);
+  });
   it("pictures: only the DM uploads, and they need a sign-in to load", async () => {
     const png = Buffer.from("89504e470d0a1a0a0000000d4948445200000001000000010806000000", "hex");
     const up = (token: string) => fetch(base + "/api/vtt/asset", { method: "POST", headers: { authorization: `Bearer ${token}`, "content-type": "image/png" }, body: png });

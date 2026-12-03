@@ -381,7 +381,36 @@ export function CharacterForm({ ctx, existing }: { ctx: Ctx; existing?: Characte
         <button className="primary" onClick={save} disabled={busy}>{existing ? "Save changes" : "Create character"}</button>
         <a className="button ghost" href={existing ? `#/c/${existing.id}/sheet` : "#/"}>Cancel</a>
       </div>
+      {existing && <DeleteCharacter c={existing} onDone={() => ctx.go("/")} />}
     </div>
+  );
+}
+
+/** Delete a character for good: type its name to confirm. Its map tokens and turn-order place go too. */
+function DeleteCharacter({ c, onDone }: { c: Character; onDone: () => void }) {
+  const [open, setOpen] = useState(false);
+  const [typed, setTyped] = useState("");
+  const [error, setError] = useState("");
+  const match = typed.trim().toLowerCase() === c.name.trim().toLowerCase();
+  return (
+    <section className="card danger-zone">
+      {!open ? (
+        <button className="danger" onClick={() => setOpen(true)}>Delete {c.name}…</button>
+      ) : (
+        <div className="stack">
+          <h3>Delete {c.name}?</h3>
+          <p className="small">This can't be undone. The character, their bags and coins, their map tokens and their place in the turn order are all removed. (A copy of the campaign folder is the only way back.)</p>
+          <label>Type <strong>{c.name}</strong> to confirm<input value={typed} onChange={(e) => setTyped(e.target.value)} autoFocus /></label>
+          {error && <p className="error">{error}</p>}
+          <div className="row">
+            <button className="danger" disabled={!match} onClick={async () => {
+              try { await call(`/characters/${c.id}`, "DELETE"); onDone(); } catch (e) { setError((e as Error).message); }
+            }}>Delete for good</button>
+            <button className="ghost" onClick={() => { setOpen(false); setTyped(""); }}>Keep them</button>
+          </div>
+        </div>
+      )}
+    </section>
   );
 }
 
