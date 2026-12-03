@@ -133,13 +133,16 @@ export function useAbility(orig: Character, data: GameData, abilityId: string, o
   const poolName = pool === "form" ? sheet.formResource!.name : sheet.resource.name;
   if (cost > have) return fail(orig, `Not enough ${poolName} (${a.name} costs ${cost}).`);
 
-  // Finishers need and spend all Combo Points.
+  // Finishers need and spend all Combo Points. A finisher that misses is just a missed attack: the points stay.
   let spent = 0;
   if (a.type === "Finisher") {
     if (c.state.comboPoints < 1) return fail(orig, `${a.name} needs at least 1 Combo Point.`);
-    spent = c.state.comboPoints;
-    c.state.comboPoints = 0;
-    c.state.comboTarget = "";
+    const missed = known.attack && opts.hit === false;
+    if (!missed) {
+      spent = c.state.comboPoints;
+      c.state.comboPoints = 0;
+      c.state.comboTarget = "";
+    }
   }
 
   if (pool === "form") c.state.formResource = (c.state.formResource ?? 0) - cost;

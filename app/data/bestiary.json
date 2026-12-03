@@ -1309,7 +1309,12 @@
       "ranged": false
      },
      "spells": [],
-     "features": []
+     "features": [
+      {
+       "name": "Dig Faster!",
+       "text": "Bonus action: one kobold within 30 ft moves up to its speed."
+      }
+     ]
     },
     {
      "name": "Goldtooth",
@@ -1328,7 +1333,12 @@
       "ranged": false
      },
      "spells": [],
-     "features": []
+     "features": [
+      {
+       "name": "Shiny!",
+       "text": "It has advantage on attacks against a creature carrying gold it can see. It drops a pouch of gold (2d6 × 10 copper per level) as well as its item."
+      }
+     ]
     }
    ],
    "hooks": [
@@ -1640,7 +1650,12 @@
       "ranged": false
      },
      "spells": [],
-     "features": []
+     "features": [
+      {
+       "name": "Mrglgl!",
+       "text": "When it hits, every murloc within 30 ft that hears it moves 5 ft toward the target."
+      }
+     ]
     },
     {
      "name": "Murloc Netter",
@@ -1896,11 +1911,16 @@
      "where": [],
      "attack": {
       "name": "Shortsword",
-      "type": "slashing",
+      "type": "piercing",
       "ranged": false
      },
      "spells": [],
-     "features": []
+     "features": [
+      {
+       "name": "For the Brotherhood!",
+       "text": "Once per fight, as a bonus action, each ally within 30 ft gains temporary hit points equal to its turn damage ÷ 2."
+      }
+     ]
     },
     {
      "name": "Ironjaw the Collector",
@@ -2056,7 +2076,12 @@
       "ranged": true
      },
      "spells": [],
-     "features": []
+     "features": [
+      {
+       "name": "Time Is Money!",
+       "text": "Bonus action: one ally within 30 ft makes one weapon attack."
+      }
+     ]
     },
     {
      "name": "Overseer Grizzik",
@@ -3752,7 +3777,12 @@
       "ranged": false
      },
      "spells": [],
-     "features": []
+     "features": [
+      {
+       "name": "Me Smash Too!",
+       "text": "When an ally ogre within 30 ft hits, it can use its reaction to move up to half its speed."
+      }
+     ]
     },
     {
      "name": "Mug'thol the Mouth",
@@ -6012,7 +6042,12 @@
       "ranged": false
      },
      "spells": [],
-     "features": []
+     "features": [
+      {
+       "name": "Hoist the Colors!",
+       "text": "Once per fight, as a bonus action, each ally within 30 ft can move up to half its speed."
+      }
+     ]
     },
     {
      "name": "Captain Stillwater",

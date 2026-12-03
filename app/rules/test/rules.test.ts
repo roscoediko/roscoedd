@@ -111,6 +111,11 @@ describe("combat", () => {
     expect(c.state.comboPoints).toBe(5);
     c = addComboPoints(c, 1, "gnoll").character;
     expect(c.state.comboPoints).toBe(1);
+    // A missed finisher is just a missed attack: Energy spent, Combo Points kept.
+    const energy = c.state.resource;
+    c = useAbility(c, data, "eviscerate", { hit: false }).character;
+    expect(c.state.comboPoints).toBe(1);
+    expect(c.state.resource).toBe(energy - 3);
     c = useAbility(c, data, "eviscerate").character;
     expect(c.state.comboPoints).toBe(0);
     expect(useAbility(c, data, "eviscerate").error).toMatch(/Combo Point/);

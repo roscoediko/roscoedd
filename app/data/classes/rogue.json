@@ -266,7 +266,7 @@
    "levels": [
     1
    ],
-   "text": "Builders give you **Combo Points** on a creature. Finishers spend them.\n\n- **Gaining.** Builders and openers give you Combo Points on the creature they hit, as listed in each technique.\n- **One target.** Your Combo Points are always on a single creature. If you gain Combo Points on a different creature, the old ones are lost.\n- **Maximum.** You can have at most 5 Combo Points.\n- **Spending.** A finisher spends **all** your Combo Points on its target, and its effect scales with the number spent. A finisher needs at least 1 Combo Point.\n- **Losing.** Your Combo Points are lost when combat ends, or if the creature dies or moves more than 60 feet away from you."
+   "text": "Builders give you **Combo Points** on a creature. Finishers spend them.\n\n- **Gaining.** Builders and openers give you Combo Points on the creature they hit, as listed in each technique.\n- **One target.** Your Combo Points are always on a single creature. If you gain Combo Points on a different creature, the old ones are lost.\n- **Maximum.** You can have at most 5 Combo Points.\n- **Spending.** A finisher spends **all** your Combo Points on its target, and its effect scales with the number spent. A finisher needs at least 1 Combo Point. **If a finisher's attack misses, you keep your Combo Points**: it's just a missed attack (you still spend its Energy).\n- **Losing.** Your Combo Points are lost when combat ends, or if the creature dies or moves more than 60 feet away from you."
   },
   {
    "id": "stealth",

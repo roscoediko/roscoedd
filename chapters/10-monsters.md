@@ -142,7 +142,7 @@ This is the procedure the app follows. It works just as well with dice and this 
    | **Deadly** | up to 1⅞ | About half, and one fight in six goes badly. |
    | *Beyond* | over 2 | Parties start losing. Past 2¼ per character, most do. |
 
-   For a party of **three**, use 90% of these numbers; for **four**, 95%.
+   For a party of **three**, use 90% of these numbers; for **four**, 95%. At **1st level** fights play a little gentler than their band: in the simulator a Hard fight cost a level 1 party about a sixth of its hit points, not a third.
 
    *Example.* A party of five 6th-level characters wants a Hard fight: more than 5 × 1⅓ ≈ 6.7, up to 5 × 1⅔ ≈ 8.3. Four Gnoll Brutes (4.4), a Gnoll Scavenger (1), a Gnoll Mystic (1.1) and a Gnoll Packmaster of level 7 (1¼) make 7.75: a solid Hard fight. In a dungeon, the same budget buys about five Elites, which is exactly Chapter 9's "hard pull."
 
@@ -234,7 +234,7 @@ Each family lists its **locations**, its **levels**, its creature **type**, its 
 | Defias Highwayman | archer | 3–10 | Humanoid | | *Light crossbow* (piercing, ranged). **Stand and Deliver.** Advantage on attacks against a creature that hasn't acted yet this fight. |
 | Defias Wizard | caster | 3–9 | Humanoid | | *Staff* (bludgeoning). **Fireball** (bolt, fire). **Frost Armor.** A creature that hits it in melee has its speed reduced by 10 ft until the end of its turn. |
 | Harvest Golem | brute | 3–8 | Mechanical | farmland | *Scythe arm* (slashing). **Clockwork.** Immune to poison, bleeding, Fear and charm. |
-| Defias Overseer | leader | 4–10 | Humanoid | | *Shortsword* (slashing). **For the Brotherhood!** Once per fight, as a bonus action, each ally within 30 ft gains temporary hit points equal to its turn damage ÷ 2. |
+| Defias Overseer | leader | 4–10 | Humanoid | | *Shortsword* (piercing). **For the Brotherhood!** Once per fight, as a bonus action, each ally within 30 ft gains temporary hit points equal to its turn damage ÷ 2. |
 | Ironjaw the Collector | rare | 4–10 | Humanoid | | *Spiked club* (bludgeoning). **Shakedown.** On a hit, the target drops one item it holds (its choice) unless it succeeds on a Strength save. |
 
 **Hooks:** A farmhouse has been taken over, and lanterns flash a signal from the barn. · Red-masked figures unload crates at a mine entrance. · A tollgate on the road, and the toll is everything you carry.

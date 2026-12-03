@@ -770,8 +770,9 @@ def parse_monster_abilities(cell):
         out["spells"].append({"name": sm.group(1).strip(), "kind": parts[0], "school": parts[1] if len(parts) > 1 else None,
                               "condition": parts[2] if len(parts) > 2 else None})
     cell = re.sub(r"\*\*([^*]+)\*\* \(((?:%s)[^)]*)\)\.?\s*" % "|".join(SPELL_KINDS), "", cell)
-    for fm in re.finditer(r"\*\*([^*]+?)\.\*\*\s*(.+?)(?=\s*\*\*[^*]+?\.\*\*|$)", cell.strip()):
-        out["features"].append({"name": fm.group(1).strip(), "text": fm.group(2).strip()})
+    # A feature is "**Name.** text" or "**Name!** text" (Dig Faster!, For the Brotherhood!).
+    for fm in re.finditer(r"\*\*([^*]+?)([.!])\*\*\s*(.+?)(?=\s*\*\*[^*]+?[.!]\*\*|$)", cell.strip()):
+        out["features"].append({"name": fm.group(1).strip() + ("!" if fm.group(2) == "!" else ""), "text": fm.group(3).strip()})
     return out
 
 
@@ -832,6 +833,9 @@ def export_monsters():
                 PROBLEMS.append(f"monsters: {name}/{r[0]} has no attack")
             if role in ("caster", "healer") and not ab["spells"]:
                 PROBLEMS.append(f"monsters: {name}/{r[0]} is a {role} without a spell")
+            expected = len(re.findall(r"\*\*[^*]+?[.!]\*\*", r[5]))
+            if expected != len(ab["features"]):
+                PROBLEMS.append(f"monsters: {name}/{r[0]} has {expected} features but {len(ab['features'])} were read")
             members.append({"name": r[0].strip(), "role": role, "levels": parse_levels(r[2]), "type": r[3].strip(),
                             "where": where, **ab})
         hooks = re.search(r"\*\*Hooks:\*\* (.+)", block)
