@@ -35,6 +35,8 @@ export interface Background {
   faction: string;
   feature: { name: string; text: string } | null;
   gear: string;
+  /** Racial backgrounds (Chapter 5): the race they're written for. */
+  race?: string;
 }
 
 export interface Cost {

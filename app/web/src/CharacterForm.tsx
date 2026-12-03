@@ -288,7 +288,17 @@ export function CharacterForm({ ctx, existing }: { ctx: Ctx; existing?: Characte
       <section className="card">
         <h3>Background</h3>
         <select value={d.background} onChange={(e) => pickBackground(e.target.value)}>
-          {data.backgrounds.map((b) => <option key={b.id} value={b.id}>{b.name}</option>)}
+          <optgroup label={`${race.name} backgrounds`}>
+            {data.backgrounds.filter((b) => b.race === d.race).map((b) => <option key={b.id} value={b.id}>{b.name}</option>)}
+          </optgroup>
+          <optgroup label="General backgrounds">
+            {data.backgrounds.filter((b) => !b.race).map((b) => <option key={b.id} value={b.id}>{b.name}</option>)}
+          </optgroup>
+          <optgroup label="Other races (with your GM's OK)">
+            {data.backgrounds.filter((b) => b.race && b.race !== d.race).map((b) => (
+              <option key={b.id} value={b.id}>{b.name} ({data.races.find((r) => r.id === b.race)?.name.split(" (")[0]})</option>
+            ))}
+          </optgroup>
         </select>
         <p className="muted">{bg.description}</p>
         <p className="small">Skills: {bg.skills.join(", ")} · {bg.toolOrLanguage}{bg.feature ? ` · ${bg.feature.name}: ${bg.feature.text}` : ""}</p>

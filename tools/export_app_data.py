@@ -212,7 +212,9 @@ def export_backgrounds():
     rows = {r[0]: r for r in first_table(part1.split("| Background |", 1)[1].join(["| Background |", ""]) if False else "")}
     table = [r for r in table_rows(part1) if len(r) == 4 and r[0] != "Background"]
     out = []
-    for name, body in sections(part1, 3):
+    races = {r["name"].split(" (")[0]: r["id"] for r in export_races()["races"]}
+    entries = [(n, b) for n, b in sections(part1, 3) if not n.endswith(" Backgrounds")] + sections(part1, 4)
+    for name, body in entries:
         row = next((r for r in table if r[0] == name), None)
         feat = re.search(r"\*\*Feature: (.+?)\.\*\* (.+)", body)
         gear = re.search(r"\*\*Gear:\*\* (.+)", body)
@@ -223,6 +225,8 @@ def export_backgrounds():
             "id": slug(name), "name": name, "description": desc,
             "skills": [s.strip() for s in row[1].split(",")] if row else [],
             "toolOrLanguage": row[2] if row else "", "faction": row[3] if row else "",
+            # Racial backgrounds (Chapter 5): the table's last column names the race.
+            **({"race": races[row[3]]} if row and row[3] in races else {}),
             "feature": {"name": feat.group(1), "text": feat.group(2)} if feat else None,
             "gear": gear.group(1) if gear else "",
         })

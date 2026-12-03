@@ -13,7 +13,7 @@ A background gives you:
 - **A small social feature** (a contact, a place to stay, a reputation)
 - **Starting gear** and a few coins
 
-Backgrounds **don't** give ability score increases (those come from your race) or feats. Any race can take any background, but some fit one faction better than the other. Swap a skill or tool with your GM's permission if the story calls for it.
+Backgrounds **don't** give ability score increases (those come from your race) or feats. Any race can take any of the general backgrounds below, but some fit one faction better than the other. After them, each race has **four racial backgrounds** of its own (Racial Backgrounds, below). Swap a skill or tool with your GM's permission if the story calls for it.
 
 | Background | Skills | Tool or Language | Faction feel |
 |---|---|---|---|
@@ -89,6 +89,242 @@ You worked for the goblins of Booty Bay, Gadgetzan or Ratchet. Money talks, and 
 You rebuilt Stormwind with your own hands, and you know the nobles never paid for it. Some of your old friends now wear red bandanas (the Defias Brotherhood).
 **Feature: Unpaid Debts.** Laborers and some Defias in the Elwynn and Westfall region recognize you. They might tell you what you need to know, or tell someone else about you.
 **Gear:** mason's tools, a chisel, a worn work apron, 20c.
+
+## Racial Backgrounds
+
+Each race has four backgrounds of its own, drawn from where its people come from and what they do. They work like any other background: two skills, a tool or language, a feature and gear. They're written for that race, but a player with a good story (a gnome raised in a Thunderbrew tavern, a human Deathguard who died and came back) can take one with the GM's OK.
+
+### Human Backgrounds
+
+| Background | Skills | Tool or Language | Race |
+|---|---|---|---|
+| Northshire Acolyte | Medicine, Religion | Calligrapher's supplies | Human |
+| Lordaeron Refugee | Insight, Survival | Gaming set | Human |
+| Westfall Militia | Animal Handling, Athletics | Land vehicles | Human |
+| SI:7 Informant | Insight, Stealth | Forgery kit | Human |
+
+#### Northshire Acolyte
+You were raised by the brothers of Northshire Abbey, ringing bells and copying scripture while the orcs burned Stormwind the first time.
+**Feature: Abbey Bells.** Churches of the Holy Light in human lands give you a bed and a meal. Their priests will read and copy documents for you, and keep a sealed letter safe.
+**Gear:** a holy symbol, a book of prayers, calligrapher's supplies, a plain robe, 15c.
+
+#### Lordaeron Refugee
+You fled south when the Scourge took the northern kingdom. Everything you owned is ash in the Plaguelands.
+**Feature: Ashes of the North.** You know the roads, towns and noble houses of old Lordaeron. Refugees in Southshore, Menethil Harbor and Stormwind's Old Town look after their own, and share news from the north.
+**Gear:** a traveling cloak, a family keepsake, a set of cards, a bedroll, 10c.
+
+#### Westfall Militia
+You stood watch on Sentinel Hill with Gryan Stoutmantle's People's Militia, defending farms the Stormwind army left behind.
+**Feature: Sentinel Hill.** Farmers in Westfall, Redridge and Duskwood will hide you, feed you, and tell you where the Defias and the gnolls were seen last.
+**Gear:** a militia tabard, a pitchfork, a lantern, a waterskin, 15c.
+
+#### SI:7 Informant
+You never wore the uniform. You just told Master Mathias Shaw's agents what you heard in the Trade District's taverns, and they paid you in silence and silver.
+**Feature: Shadow Contact.** Once per city visit, you can leave a message at a dead drop in Stormwind, Ironforge or Menethil Harbor, and an SI:7 contact meets you within a day. They trade rumors for rumors; they don't fight for you.
+**Gear:** a dark hooded cloak, a forgery kit, a coded notebook, 25c.
+
+### Dwarf Backgrounds
+
+| Background | Skills | Tool or Language | Race |
+|---|---|---|---|
+| Great Forge Hand | Athletics, History | Smith's tools | Dwarf |
+| Mountaineer of Loch Modan | Perception, Survival | Navigator's tools | Dwarf |
+| Thunderbrew Brewer | Performance, Persuasion | Brewer's supplies | Dwarf |
+| Wildhammer Outrider | Animal Handling, Nature | Thalassian or herbalism kit | Dwarf |
+
+#### Great Forge Hand
+You worked the bellows and the anvils of the Great Forge in Ironforge, and your arms show it.
+**Feature: Anvil Rights.** Any dwarven smithy lets you use its forge. Dwarven smiths will look over your weapons and armor and tell you honestly what they're worth and who made them.
+**Gear:** smith's tools, a leather apron, a forge-scarred hammer, 20c.
+
+#### Mountaineer of Loch Modan
+You patrolled the passes between Dun Morogh, Loch Modan and the Wetlands, watching for troggs, Dark Irons and worse.
+**Feature: Thelsamar Watch.** Mountaineers along Ironforge's borders share their patrol reports with you: trogg sightings, safe camps, washed-out roads and who passed through last.
+**Gear:** navigator's tools, a climbing rope (50 feet), a fur cloak, a flask of stout, 15c.
+
+#### Thunderbrew Brewer
+You brewed (and tested) ale for the Thunderbrew family, whose taverns sit in every dwarven town worth the name.
+**Feature: First Round's On Me.** In any tavern, you can learn the local rumors in an hour. Thunderbrew taverns give you a free room for the night.
+**Gear:** brewer's supplies, a keg tap, a tankard with your name on it, 25c.
+
+#### Wildhammer Outrider
+You come from Aerie Peak in the Hinterlands, where the Wildhammer clan live with their gryphons and their shamans, far from Ironforge's halls.
+**Feature: Gryphon Kin.** Wildhammer dwarves treat you as clan. At Aerie Peak and any Alliance gryphon master, the gryphons calm down around you, and the masters let you groom, feed and fly the young ones.
+**Gear:** a storm hammer charm, warpaint, a gryphon feather, traveler's clothes, 10c.
+
+### Night Elf Backgrounds
+
+| Background | Skills | Tool or Language | Race |
+|---|---|---|---|
+| Sentinel Recruit | Perception, Stealth | Woodcarver's tools | Night Elf |
+| Temple of the Moon Novice | Insight, Religion | Calligrapher's supplies | Night Elf |
+| Highborne Remnant | Arcana, History | Thalassian | Night Elf |
+| Barrow Den Warden | Medicine, Nature | Healer's kit | Night Elf |
+
+#### Sentinel Recruit
+You trained with Shandris Feathermoon's Sentinels, the night elf army of huntresses and archers who guard Ashenvale from the Horde.
+**Feature: Sentinel's Watch.** Sentinel outposts (Astranaar, Auberdine, Feathermoon Stronghold) give you shelter. Their scouts share what they've seen in the forest.
+**Gear:** woodcarver's tools, a bundle of arrow shafts, a moonsilver brooch, a dark green cloak, 15c.
+
+#### Temple of the Moon Novice
+You served Elune in the Temple of the Moon in Darnassus, under High Priestess Tyrande Whisperwind's priestesses.
+**Feature: Temple Hospitality.** Moon priestesses and Elune's shrines across Kalimdor give you a place to rest and simple healing. You can ask a priestess to bless a grave, a weapon or a promise.
+**Gear:** a moonstone pendant, a book of hymns, calligrapher's supplies, a silver robe, 15c.
+
+#### Highborne Remnant
+Your family were Highborne, the arcane nobility whose magic called the Burning Legion ten thousand years ago. Your people forgave them, mostly.
+**Feature: Forbidden Lore.** You know the ruins of the old Highborne (Eldre'Thalas, the coast of Azshara) and can read their writing. The Shen'dralar scholars of Dire Maul and the high elves of Quel'Thalas treat you as a cousin. Some druids and Sentinels watch you closely.
+**Gear:** an old arcane focus (cracked), a family crest, fine clothes, 30c.
+
+#### Barrow Den Warden
+You guarded the barrow dens where druids sleep in the Emerald Dream, keeping their bodies safe while their spirits wander.
+**Feature: Keeper of Sleepers.** Druids owe you a debt. You can find any barrow den in Kalimdor, and the archdruids of Moonglade and Nighthaven will hear you out.
+**Gear:** a healer's kit, a lantern of wisp-light, a cloak of woven leaves, 10c.
+
+### Gnome Backgrounds
+
+| Background | Skills | Tool or Language | Race |
+|---|---|---|---|
+| Mechanostrider Jockey | Acrobatics, Perception | Land vehicles | Gnome |
+| Operation Gnomeregan Scout | Investigation, Stealth | Thieves' tools | Gnome |
+| Tinkers' Guild Inventor | Arcana, Investigation | Alchemist's supplies | Gnome |
+| Street Illusionist | Performance, Sleight of Hand | Disguise kit | Gnome |
+
+#### Mechanostrider Jockey
+You raced mechanostriders on the frozen roads of Dun Morogh, and you crashed more of them than you'll admit.
+**Feature: Pit Crew.** Gnomish mechanics treat you like family. They'll look over any machine you bring them, and you can always catch a ride with a gnomish traveler along Alliance roads.
+**Gear:** racing goggles, a spare gear set, a padded jacket, a wrench, 15c.
+
+#### Operation Gnomeregan Scout
+You've crawled through the trogg tunnels and irradiated vents of Gnomeregan, mapping your lost city for High Tinker Mekkatorque's plan to take it back.
+**Feature: Radiation Maps.** You know the tunnels, vents and leper gnome warrens around Gnomeregan. Mekkatorque's agents in Tinker Town will hear your reports and point you to work.
+**Gear:** thieves' tools, a radiation badge (it beeps), a tunnel map, a lantern, 10c.
+
+#### Tinkers' Guild Inventor
+You had a workshop in Gnomeregan, a patent pending and three inventions that almost worked. Now you have the patent and a lot of ideas.
+**Feature: Patent Pending.** Any gnomish or goblin engineer will hear out your ideas and lend you a corner of their workshop. Mention your patent number, and the gnomes in Tinker Town will remember your name, for better or worse.
+**Gear:** alchemist's supplies, a notebook of schematics, a singed lab coat, 20c.
+
+#### Street Illusionist
+You made a living in Ironforge's Commons and Stormwind's canals with sleight of hand and harmless little conjurations.
+**Feature: Crowd Pleaser.** In any city, you can perform for a few hours and earn a room and a meal. Street performers and pickpockets know you, and they don't pick your pockets.
+**Gear:** a disguise kit, a deck of marked cards, a garish costume, a hat, 15c.
+
+### Orc Backgrounds
+
+| Background | Skills | Tool or Language | Race |
+|---|---|---|---|
+| Internment Camp Survivor | Athletics, Insight | Smith's tools | Orc |
+| Wolf Rider of Durotar | Animal Handling, Survival | Leatherworker's tools | Orc |
+| Earthen Ring Apprentice | Insight, Nature | Herbalism kit | Orc |
+| Blackrock Defector | Deception, Intimidation | Disguise kit | Orc |
+
+#### Internment Camp Survivor
+You grew up behind the walls of a human internment camp after the Second War, lethargic and broken, until Thrall freed you.
+**Feature: Never Again.** Orcs who were in the camps trust you on sight. You know how human guards think, how their keeps are built and how their patrols change shifts.
+**Gear:** smith's tools, a broken shackle, a camp-issue blanket, 10c.
+
+#### Wolf Rider of Durotar
+You raised and rode the great wolves of the Horde, from Razor Hill to the edge of the Barrens.
+**Feature: Wolf-Kin.** Horde wolf handlers and kennel masters welcome you and share news. Wild wolves are wary of you, but rarely hostile until you provoke them.
+**Gear:** leatherworker's tools, a wolf-fang necklace, a riding harness, 15c.
+
+#### Earthen Ring Apprentice
+You studied the old shamanic ways under Thrall's shamans in the Valley of Wisdom, learning to listen to the elements.
+**Feature: Spirit Talker.** Shamans of the Horde (and many of the Earthen Ring, who serve no faction) welcome you. You know the old elemental shrines of Durotar and the Barrens, and the courtesies spirits expect.
+**Gear:** an herbalism kit, a totem carving, ritual paints, a bedroll, 15c.
+
+#### Blackrock Defector
+You served the Blackrock clan, the orcs who still follow the old bloodthirsty ways in Blackrock Mountain. You walked away.
+**Feature: Black Rock Signs.** You know Blackrock signals, war-cries and camps in the Burning Steppes, Redridge and the Searing Gorge. Blackrock orcs who recognize you want you dead, and some Horde orcs don't trust you yet.
+**Gear:** a disguise kit, a scorched Blackrock banner, a jagged knife, 20c.
+
+### Undead Backgrounds
+
+| Background | Skills | Tool or Language | Race |
+|---|---|---|---|
+| Deathguard Recruit | Intimidation, Perception | Gaming set | Undead |
+| Risen Noble of Lordaeron | History, Persuasion | Calligrapher's supplies | Undead |
+| Dark Ranger Scout | Stealth, Survival | Woodcarver's tools | Undead |
+| Grave Robber | Investigation, Sleight of Hand | Thieves' tools | Undead |
+
+#### Deathguard Recruit
+You took up arms with the Deathguard, the Forsaken soldiers who hold Tirisfal and Silverpine against the Scourge and the Scarlet Crusade.
+**Feature: Deathguard Post.** Deathguard outposts (Brill, the Sepulcher, Tarren Mill) give you shelter and share what they know about the Scourge and the Scarlets.
+**Gear:** a Deathguard tabard, bone dice, a bedroll, 15c.
+
+#### Risen Noble of Lordaeron
+In life you were a lord or lady of Lordaeron. Now you're a corpse with good manners, and the city above the Undercity is still yours in your memory.
+**Feature: Echoes of a Life.** You know the halls, cellars and secret passages of Lordaeron's ruined capital and the old noble estates. Some living people in Southshore and Stormwind remember your face, and they won't like what you've become.
+**Gear:** calligrapher's supplies, a signet ring, a moth-eaten noble's coat, 30c.
+
+#### Dark Ranger Scout
+You serve in Lady Sylvanas's ranger corps, the dead elves and humans who scout for the Banshee Queen.
+**Feature: Banshee's Eyes.** Forsaken rangers and scouts share trails and sightings with you. You can leave a message for the Undercity at any Forsaken outpost and expect an answer within a few days.
+**Gear:** woodcarver's tools, a black hooded cloak, a quiver of black-fletched arrows (no arrows), 15c.
+
+#### Grave Robber
+The dead don't need their jewelry, and you're dead too, so who's going to complain?
+**Feature: Graveyard Map.** You know the burial grounds, crypts and family tombs of Lordaeron, and where the valuable ones are. Forsaken scavengers in the Undercity trade with you, and sell to you, without questions.
+**Gear:** thieves' tools, a shovel, a sack, a lantern, 10c.
+
+### Tauren Backgrounds
+
+| Background | Skills | Tool or Language | Race |
+|---|---|---|---|
+| Bloodhoof Brave | Athletics, Perception | Woodcarver's tools | Tauren |
+| Seer of Elder Rise | Insight, Religion | Painter's supplies | Tauren |
+| Grimtotem Outcast | Intimidation, Stealth | Poisoner's kit | Tauren |
+| Kodo Caravan Driver | Animal Handling, Persuasion | Land vehicles | Tauren |
+
+#### Bloodhoof Brave
+You guarded the herds of Bloodhoof Village and stood with Cairne's braves against the centaur and the quilboar.
+**Feature: Bloodhoof Kin.** Bloodhoof Village and Thunder Bluff welcome you. You can ask the Bloodhoof elders for an audience, and tauren braves anywhere will share a fire and a meal.
+**Gear:** woodcarver's tools, a carved totem, a kodo-hide cloak, 15c.
+
+#### Seer of Elder Rise
+You studied the Earth Mother's ways with the elders and seers of Thunder Bluff's Elder Rise.
+**Feature: Elders' Ear.** The seers of Thunder Bluff will hear your dreams and omens. You know the sacred places of Mulgore and the Barrens and the courtesies of every tauren tribe.
+**Gear:** painter's supplies (totem paints), a dreamcatcher, a ceremonial robe, 15c.
+
+#### Grimtotem Outcast
+You were born to the Grimtotem, the tauren who hate other races and want Cairne dead. You left, or they threw you out.
+**Feature: Grimtotem Signs.** You know Grimtotem camps, totems and war-signs in Thousand Needles, Feralas and Stonetalon. Grimtotem who recognize you want you dead, and some tauren still don't trust you.
+**Gear:** a poisoner's kit, a broken Grimtotem totem, a dark cloak, 10c.
+
+#### Kodo Caravan Driver
+You drove kodo caravans between Thunder Bluff, the Crossroads and Ratchet, carrying hides, grain and goblin goods.
+**Feature: Caravan Roads.** Caravans on Horde roads (and goblin ones) let you travel with them for free in exchange for work. Caravan masters share news of bandits and weather along the road.
+**Gear:** a kodo goad, a waterskin, a merchant's ledger, a bedroll, 20c.
+
+### Troll Backgrounds
+
+| Background | Skills | Tool or Language | Race |
+|---|---|---|---|
+| Witch Doctor's Apprentice | Arcana, Medicine | Herbalism kit | Troll |
+| Echo Isles Headhunter | Athletics, Stealth | Leatherworker's tools | Troll |
+| Raptor Rider of Sen'jin | Acrobatics, Animal Handling | Land vehicles | Troll |
+| Gurubashi Arena Brawler | Intimidation, Performance | Gaming set | Troll |
+
+#### Witch Doctor's Apprentice
+You learned voodoo, potions and curses from the witch doctors of Sen'jin Village, and you know the names of the loa.
+**Feature: Voodoo Ways.** Witch doctors and shadow hunters welcome you. You can recognize hexes, curses and loa signs, and you know which ruins the old troll empires left cursed.
+**Gear:** an herbalism kit, a shrunken head (talks, sometimes), a bag of bones, 15c.
+
+#### Echo Isles Headhunter
+You hunted with the Darkspear headhunters in the jungles of the Echo Isles and Stranglethorn, taking trophies from your enemies.
+**Feature: Trophy Hunter.** Trolls respect your trophies. You can always read trails in jungles and swamps, and you know the old Gurubashi and Skullsplitter hunting grounds.
+**Gear:** leatherworker's tools, a necklace of tusks, three throwing knives (decorative), 10c.
+
+#### Raptor Rider of Sen'jin
+You raised raptors in the pens of Sen'jin Village and rode them across Durotar's red dust.
+**Feature: Raptor Pens.** Raptor handlers in Sen'jin and across the Horde welcome you. Wild raptors are curious about you, rather than hungry, unless you give them a reason.
+**Gear:** a raptor-hide saddle blanket, a feeding whistle, riding leathers, 15c.
+
+#### Gurubashi Arena Brawler
+You fought in the Gurubashi Arena in Stranglethorn Vale, where goblins sell tickets and anyone can enter.
+**Feature: Blood in the Sand.** Pit fighters, bookmakers and goblin promoters in Booty Bay and Stranglethorn know your name. You can always earn a meal and a bed by fighting in a pit, if you'll take the bruises.
+**Gear:** a set of loaded dice, a champion's belt (tarnished), a wrap of bandages, 20c.
 
 ---
 

@@ -398,3 +398,17 @@ describe("every racial trait the app acts on (Chapter 3)", () => {
       expect(derive(as(race), data).racial.notes.length).toBeGreaterThan(0);
   });
 });
+
+describe("racial backgrounds (Chapter 5)", () => {
+  it("every race has four, each with two skills, a feature and gear", () => {
+    for (const r of data.races) {
+      const bgs = data.backgrounds.filter((b) => b.race === r.id);
+      expect(bgs, r.id).toHaveLength(4);
+      for (const b of bgs) {
+        expect(b.skills).toHaveLength(2);
+        expect(b.feature?.name).toBeTruthy();
+        expect(b.gear).toMatch(/\dc\.?$/);
+      }
+    }
+  });
+});
