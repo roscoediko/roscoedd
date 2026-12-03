@@ -117,5 +117,14 @@ export function cleanLoot(raw: unknown): LootProps {
   if (int(l.spell, 0, 5)) out.spell = int(l.spell, 0, 5);
   if (int(l.heal, 0, 5)) out.heal = int(l.heal, 0, 5);
   if (typeof l.text === "string" && l.text.trim()) out.text = l.text.trim().slice(0, 600);
+  if (int(l.level, 1, 20)) out.level = int(l.level, 1, 20);
+  if (l.enchant && typeof l.enchant === "object" && typeof l.enchant.name === "string") {
+    const e = l.enchant;
+    const es: Partial<Scores> = {};
+    for (const id of ["str", "agi", "sta", "int", "spi"] as const) if (int(e.scores?.[id], 0, 1)) es[id] = 1;
+    out.enchant = { name: e.name.slice(0, 60), text: String(e.text ?? "").slice(0, 300),
+      ...(int(e.hpMax, 0, 15) ? { hpMax: int(e.hpMax, 0, 15) } : {}), ...(int(e.damage, 0, 2) ? { damage: int(e.damage, 0, 2) } : {}),
+      ...(Object.keys(es).length ? { scores: es } : {}) };
+  }
   return out;
 }

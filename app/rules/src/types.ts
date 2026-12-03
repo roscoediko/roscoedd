@@ -180,6 +180,65 @@ export interface GameData {
   backgrounds: Background[];
   classes: Record<string, ClassData>;
   items: ItemsData;
+  /** Chapter 5, Part 2. */
+  professions: ProfessionDef[];
+}
+
+export interface RecipeDef {
+  id: string;
+  name: string;
+  /** 1 Apprentice ... 4 Artisan: also the recipe's tier. */
+  rank: number;
+  /** ★ Rare recipe: learned from a drop, a vendor or a quest. */
+  star: boolean;
+  /** ⚙ Engineering device. */
+  device: boolean;
+  /** Specialization (Armorsmith, Axesmith, Gnomish...). */
+  spec: string | null;
+  materials: string;
+  yield: number;
+  effect: string;
+  /** Gear made "by size" (Materials by Size). */
+  bySize: boolean;
+}
+
+export interface ProfessionDef {
+  id: string;
+  name: string;
+  ability: AbilityId;
+  uses: string;
+  kind: "gathering" | "crafting" | "secondary";
+  tool: string;
+  text: string;
+  perks: { rank: number; text: string }[];
+  recipes: RecipeDef[];
+}
+
+/** A profession on a character sheet. */
+export interface ProfessionState {
+  id: string;
+  rank: number;
+  /** Practice marks at this rank (5 to advance). */
+  marks: number;
+  /** A mark already earned for this profession today (resets at a long rest). */
+  marked?: boolean;
+}
+
+/** A gear project being built up over work sessions (Chapter 5, Crafting Gear). */
+export interface CraftProject {
+  id: string;
+  profession: string;
+  recipeId: string;
+  name: string;
+  tier: number;
+  star: boolean;
+  cost: number;
+  progress: number;
+  /** What it makes. */
+  output: Omit<InventoryItem, "uid">;
+  /** Committed materials, given half back if abandoned. */
+  committed: { ref: string; name: string; qty: number }[];
+  sessions: number;
 }
 
 // ----------------------------------------------------------------- characters (saved choices + live state)
@@ -220,6 +279,10 @@ export interface LootProps {
   heal?: number;
   /** Rules text or flavor (on-hit, use, notes from the DM). */
   text?: string;
+  /** The level it dropped at or was made for (sets its tier for disenchanting). */
+  level?: number;
+  /** One enchantment (Enchanting). */
+  enchant?: { name: string; text: string; hpMax?: number; damage?: number; scores?: Partial<Scores> };
 }
 
 /** Mechanical parts of a buff that the sheet applies automatically. */
@@ -327,6 +390,11 @@ export interface Character {
   /** Coins, in copper (100c = 1s, 100s = 1g). */
   money: number;
   inventory: InventoryItem[];
+  /** Chosen primary professions; Cooking, First Aid and Fishing are added automatically. */
+  professions?: ProfessionState[];
+  /** ★ recipes learned. */
+  recipes?: string[];
+  projects?: CraftProject[];
   notes: string;
   state: CombatState;
 }

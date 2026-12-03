@@ -51,6 +51,17 @@ If the laptop has internet, it updates itself first (lines starting with `[updat
 - Not after a fight? The **Loot** button on the Battle screen opens the same window: add monsters by level, grade and type.
 
 
+## Professions
+
+Each character's **Professions** tab handles Chapter 5:
+
+- **Choosing.** Players pick one primary profession at 1st level and a second at 3rd. Cooking, First Aid and Fishing come free.
+- **Gathering.** Mining, Herbalism, Skinning and Fishing roll from the tab. The app doesn't limit how often: you decide when there's a node or a skinnable kill.
+- **Crafting.** Potions, bandages and food can use Take 10 or a roll. Gear is a project worked one session per long rest, or three per downtime day. Enchantments go onto gear the character is wearing.
+- **Ranks.** A success at the character's own tier earns a practice mark, at most one a day. Five marks plus the level and the trainer's fee unlock the next rank. Artisan trainers usually need a quest first.
+- **★ recipes.** Drop the recipe item as loot (named like "Recipe: Elixir of Giants") and the player learns it from the tab. You can also teach one directly from the "★ recipes to find" list.
+- **Disenchanting.** Enchanters turn green or better gear into dust, shards and crystals.
+
 ## Leveling up
 
 1. On the **Party** page, tap **Grant a level (everyone)**. To level only some characters, tick their cards first; the button changes to **Grant a level (ticked)**.

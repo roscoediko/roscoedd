@@ -2,6 +2,7 @@
 
 import { catalog, newUid } from "./items";
 import { lootSummary } from "./gear";
+import { materialInfo } from "./professions";
 import type { Character, GameData, InventoryItem, WornSlot } from "./types";
 
 /** "7g 50s", "25c", "2s" -> copper. Prices that aren't for sale ("Drop", "Raid drop") are null. */
@@ -56,6 +57,8 @@ const armorDetail = (a: GameData["items"]["armor"][number]) =>
 export function itemInfo(data: GameData, item: { name: string; ref?: string; conjured?: boolean; loot?: InventoryItem["loot"] }): { detail: string; price: number | null; slot?: "weapon" | "armor" | "shield" | "wand" | "gear" } {
   if (item.loot) return lootInfo(data, item as InventoryItem);
   const ref = item.ref ?? gearRef(data, item.name);
+  const mat = ref ? materialInfo(ref) : null;
+  if (mat) return { detail: mat.detail, price: mat.price };
   const am = ref?.match(/^ammo:(.+)$/);
   if (am) {
     const a = (data.items.ammo ?? []).find((x) => x.id === am[1]);

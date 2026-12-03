@@ -192,5 +192,1476 @@
    },
    "gear": "mason's tools, a chisel, a worn work apron, 20c."
   }
+ ],
+ "professions": [
+  {
+   "id": "alchemy",
+   "name": "Alchemy",
+   "ability": "int",
+   "uses": "uses Herbs",
+   "kind": "crafting",
+   "tool": "Alchemist's supplies",
+   "perks": [
+    {
+     "rank": 2,
+     "text": "When you brew a batch, roll a d6. On a 6, you make one extra potion."
+    },
+    {
+     "rank": 4,
+     "text": "You can **transmute** once every two days. You turn 1 Thorium bar and 1 Arcane Crystal into an **Arcanite Bar**, or one elemental into another."
+    }
+   ],
+   "recipes": [
+    {
+     "id": "minor-healing-mana-potion",
+     "name": "Minor Healing / Mana Potion",
+     "rank": 1,
+     "star": false,
+     "device": false,
+     "spec": null,
+     "materials": "1 Herb I + 5c",
+     "yield": 2,
+     "effect": "See potions table (Chapter 6)",
+     "bySize": false
+    },
+    {
+     "id": "elixir-of-lion-s-strength-minor-agility-minor-fortitude",
+     "name": "Elixir of Lion's Strength / Minor Agility / Minor Fortitude",
+     "rank": 1,
+     "star": false,
+     "device": false,
+     "spec": null,
+     "materials": "1 Herb I + 5c",
+     "yield": 2,
+     "effect": "1 hour: +1 to that ability score (Fortitude: +PB maximum hit points)",
+     "bySize": false
+    },
+    {
+     "id": "lesser-and-standard-healing-mana-potions",
+     "name": "Lesser and Standard Healing / Mana Potions",
+     "rank": 2,
+     "star": false,
+     "device": false,
+     "spec": null,
+     "materials": "1 Herb II + 20c",
+     "yield": 2,
+     "effect": "See potions table",
+     "bySize": false
+    },
+    {
+     "id": "swiftness-potion",
+     "name": "Swiftness Potion",
+     "rank": 2,
+     "star": false,
+     "device": false,
+     "spec": null,
+     "materials": "1 Herb II + 20c",
+     "yield": 2,
+     "effect": "Bonus action: you take the Dash action and ignore difficult terrain this turn",
+     "bySize": false
+    },
+    {
+     "id": "elixir-of-water-breathing-detect-invisible",
+     "name": "Elixir of Water Breathing / Detect Invisible",
+     "rank": 2,
+     "star": false,
+     "device": false,
+     "spec": null,
+     "materials": "1 Herb II + 20c",
+     "yield": 2,
+     "effect": "1 hour",
+     "bySize": false
+    },
+    {
+     "id": "elixir-of-defense",
+     "name": "Elixir of Defense",
+     "rank": 2,
+     "star": false,
+     "device": false,
+     "spec": null,
+     "materials": "2 Herb II + 40c",
+     "yield": 2,
+     "effect": "1 hour: gain temporary hit points equal to twice your proficiency bonus when you roll initiative",
+     "bySize": false
+    },
+    {
+     "id": "greater-healing-mana-potion",
+     "name": "Greater Healing / Mana Potion",
+     "rank": 3,
+     "star": false,
+     "device": false,
+     "spec": null,
+     "materials": "1 Herb III + 1s",
+     "yield": 2,
+     "effect": "See potions table",
+     "bySize": false
+    },
+    {
+     "id": "free-action-potion",
+     "name": "Free Action Potion",
+     "rank": 3,
+     "star": false,
+     "device": false,
+     "spec": null,
+     "materials": "2 Herb III + 2s",
+     "yield": 1,
+     "effect": "1 minute: immune to Grappled, Paralyzed, Restrained and speed reductions. Counts as your potion.",
+     "bySize": false
+    },
+    {
+     "id": "fire-frost-shadow-nature-arcane-protection-potion",
+     "name": "Fire / Frost / Shadow / Nature / Arcane Protection Potion",
+     "rank": 3,
+     "star": false,
+     "device": false,
+     "spec": null,
+     "materials": "2 Herb III + 2s",
+     "yield": 1,
+     "effect": "Bonus action: the next 6d10 damage of that school you take within 1 hour is absorbed. Counts as your potion.",
+     "bySize": false
+    },
+    {
+     "id": "elixir-of-the-mongoose",
+     "name": "Elixir of the Mongoose",
+     "rank": 4,
+     "star": false,
+     "device": false,
+     "spec": null,
+     "materials": "2 Herb IV + 5s",
+     "yield": 1,
+     "effect": "1 hour: +1 Agility, and +1 critical range (the 18–20 limit applies)",
+     "bySize": false
+    },
+    {
+     "id": "elixir-of-giants",
+     "name": "Elixir of Giants",
+     "rank": 4,
+     "star": false,
+     "device": false,
+     "spec": null,
+     "materials": "2 Herb IV + 5s",
+     "yield": 1,
+     "effect": "1 hour: +2 Strength (maximum 22)",
+     "bySize": false
+    },
+    {
+     "id": "greater-arcane-elixir",
+     "name": "Greater Arcane Elixir",
+     "rank": 4,
+     "star": false,
+     "device": false,
+     "spec": null,
+     "materials": "2 Herb IV + 5s",
+     "yield": 1,
+     "effect": "1 hour: +1 to spell damage rolls",
+     "bySize": false
+    },
+    {
+     "id": "superior-and-major-healing-mana-potions",
+     "name": "Superior and Major Healing / Mana Potions",
+     "rank": 4,
+     "star": false,
+     "device": false,
+     "spec": null,
+     "materials": "1 Herb IV + 3s",
+     "yield": 2,
+     "effect": "See potions table",
+     "bySize": false
+    },
+    {
+     "id": "limited-invulnerability-potion",
+     "name": "Limited Invulnerability Potion",
+     "rank": 4,
+     "star": false,
+     "device": false,
+     "spec": null,
+     "materials": "2 Herb IV + 5s",
+     "yield": 1,
+     "effect": "Until the start of your next turn: immune to Physical damage, but you can't attack. Counts as your potion.",
+     "bySize": false
+    },
+    {
+     "id": "greater-protection-potions",
+     "name": "Greater Protection Potions",
+     "rank": 4,
+     "star": true,
+     "device": false,
+     "spec": null,
+     "materials": "2 Herb IV + 1 elemental",
+     "yield": 1,
+     "effect": "As Protection Potion, but absorbs 12d10",
+     "bySize": false
+    },
+    {
+     "id": "flask-of-the-titans",
+     "name": "Flask of the Titans",
+     "rank": 4,
+     "star": true,
+     "device": false,
+     "spec": null,
+     "materials": "6 Herb IV + 1 Black Lotus",
+     "yield": 1,
+     "effect": "Until your next long rest, even through death: maximum hit points +2 × your level",
+     "bySize": false
+    },
+    {
+     "id": "flask-of-supreme-power",
+     "name": "Flask of Supreme Power",
+     "rank": 4,
+     "star": true,
+     "device": false,
+     "spec": null,
+     "materials": "6 Herb IV + 1 Black Lotus",
+     "yield": 1,
+     "effect": "Until your next long rest: +2 to spell damage rolls",
+     "bySize": false
+    },
+    {
+     "id": "flask-of-distilled-wisdom",
+     "name": "Flask of Distilled Wisdom",
+     "rank": 4,
+     "star": true,
+     "device": false,
+     "spec": null,
+     "materials": "6 Herb IV + 1 Black Lotus",
+     "yield": 1,
+     "effect": "Until your next long rest: maximum Mana +2 × your level",
+     "bySize": false
+    }
+   ],
+   "text": "Potions, elixirs, flasks and transmutes."
+  },
+  {
+   "id": "blacksmithing",
+   "name": "Blacksmithing",
+   "ability": "str",
+   "uses": "uses Ore",
+   "kind": "crafting",
+   "tool": "Smith's tools (plus an anvil and forge)",
+   "perks": [
+    {
+     "rank": 2,
+     "text": "You can repair damaged gear (Chapter 6) for free at any anvil."
+    },
+    {
+     "rank": 4,
+     "text": "Choose a specialization. **Armorsmith:** ★ recipes for Rare plate, mail and shields. **Weaponsmith:** ★ recipes for Rare weapons, and at Artisan with raid materials, **Swordsmith**, **Hammersmith** or **Axesmith** epic recipes."
+    }
+   ],
+   "recipes": [
+    {
+     "id": "rough-sharpening-stone-weightstone-4",
+     "name": "Rough Sharpening Stone / Weightstone",
+     "rank": 1,
+     "star": false,
+     "device": false,
+     "spec": null,
+     "materials": "1 Ore I",
+     "yield": 4,
+     "effect": "1 hour: +1 damage with one slashing/piercing (stone) or bludgeoning (weightstone) weapon",
+     "bySize": false
+    },
+    {
+     "id": "copper-and-bronze-gear-common-mail-maces-axes-shields",
+     "name": "Copper and bronze gear (Common mail, maces, axes, shields)",
+     "rank": 1,
+     "star": false,
+     "device": false,
+     "spec": null,
+     "materials": "Ore I, by size",
+     "yield": 1,
+     "effect": "Common items",
+     "bySize": true
+    },
+    {
+     "id": "silver-skeleton-key-2",
+     "name": "Silver Skeleton Key",
+     "rank": 1,
+     "star": false,
+     "device": false,
+     "spec": null,
+     "materials": "1 Ore I",
+     "yield": 2,
+     "effect": "Use: advantage on one check to pick a lock",
+     "bySize": false
+    },
+    {
+     "id": "iron-gear-uncommon-fixed-suffix-of-the-bear-of-strength-of-defense",
+     "name": "Iron gear (Uncommon, fixed suffix: of the Bear, of Strength, of Defense*)",
+     "rank": 2,
+     "star": false,
+     "device": false,
+     "spec": null,
+     "materials": "Ore II, by size",
+     "yield": 1,
+     "effect": "Uncommon mail and plate pieces, shields, and +1 weapons",
+     "bySize": true
+    },
+    {
+     "id": "coarse-heavy-sharpening-stones-and-weightstones",
+     "name": "Coarse / Heavy Sharpening Stones and Weightstones",
+     "rank": 2,
+     "star": false,
+     "device": false,
+     "spec": null,
+     "materials": "1 Ore II",
+     "yield": 1,
+     "effect": "As above, +1 damage, and it also counts as a magic weapon for 1 hour",
+     "bySize": false
+    },
+    {
+     "id": "golden-skeleton-key",
+     "name": "Golden Skeleton Key",
+     "rank": 2,
+     "star": false,
+     "device": false,
+     "spec": null,
+     "materials": "1 Ore II",
+     "yield": 1,
+     "effect": "As above, with +2",
+     "bySize": false
+    },
+    {
+     "id": "mithril-and-truesilver-gear-uncommon",
+     "name": "Mithril and Truesilver gear (Uncommon)",
+     "rank": 3,
+     "star": false,
+     "device": false,
+     "spec": null,
+     "materials": "Ore III, by size",
+     "yield": 1,
+     "effect": "Uncommon gear of a higher tier",
+     "bySize": true
+    },
+    {
+     "id": "mithril-spurs",
+     "name": "Mithril Spurs",
+     "rank": 3,
+     "star": false,
+     "device": false,
+     "spec": null,
+     "materials": "2 Ore III",
+     "yield": 1,
+     "effect": "Feet item enhancement: +5 ft speed while mounted",
+     "bySize": false
+    },
+    {
+     "id": "truesilver-champion-truesilver-breastplate-and-others",
+     "name": "Truesilver Champion, Truesilver Breastplate and others",
+     "rank": 3,
+     "star": true,
+     "device": false,
+     "spec": null,
+     "materials": "12 Ore III + 2 Truesilver bars + 1 Mithril Casing (Engineering)",
+     "yield": 1,
+     "effect": "Rare items",
+     "bySize": false
+    },
+    {
+     "id": "dense-sharpening-stone-weightstone",
+     "name": "Dense Sharpening Stone / Weightstone",
+     "rank": 4,
+     "star": false,
+     "device": false,
+     "spec": null,
+     "materials": "1 Ore IV",
+     "yield": 1,
+     "effect": "1 hour: +2 damage",
+     "bySize": false
+    },
+    {
+     "id": "thorium-gear-uncommon",
+     "name": "Thorium gear (Uncommon)",
+     "rank": 4,
+     "star": false,
+     "device": false,
+     "spec": null,
+     "materials": "Ore IV, by size",
+     "yield": 1,
+     "effect": "Uncommon gear",
+     "bySize": true
+    },
+    {
+     "id": "arcanite-reaper-greataxe",
+     "name": "Arcanite Reaper (greataxe)",
+     "rank": 4,
+     "star": true,
+     "device": false,
+     "spec": "Axesmith",
+     "materials": "20 Ore IV + 10 Arcanite Bars (Alchemy) + 2 Cured Rugged Hide (Leatherworking)",
+     "yield": 1,
+     "effect": "Epic greataxe, +3",
+     "bySize": false
+    },
+    {
+     "id": "lionheart-helm",
+     "name": "Lionheart Helm",
+     "rank": 4,
+     "star": true,
+     "device": false,
+     "spec": "Armorsmith",
+     "materials": "20 Ore IV + raid materials + 2 Enchanted Thorium Bars (Enchanting)",
+     "yield": 1,
+     "effect": "Epic plate helm: +2 Strength, +1 to critical range",
+     "bySize": false
+    },
+    {
+     "id": "elemental-sharpening-stone",
+     "name": "Elemental Sharpening Stone",
+     "rank": 4,
+     "star": true,
+     "device": false,
+     "spec": null,
+     "materials": "1 Ore IV + 1 Elemental Earth",
+     "yield": 1,
+     "effect": "1 hour: +1 to critical range (the 18–20 limit applies)",
+     "bySize": false
+    }
+   ],
+   "text": "Mail and plate armor, weapons, sharpening stones and weightstones, and skeleton keys."
+  },
+  {
+   "id": "enchanting",
+   "name": "Enchanting",
+   "ability": "int",
+   "uses": "uses Dust from disenchanting",
+   "kind": "crafting",
+   "tool": "Runed enchanting rod",
+   "perks": [
+    {
+     "rank": 2,
+     "text": "You can craft **wands** (Lesser Magic Wand, Greater Magic Wand)."
+    },
+    {
+     "rank": 4,
+     "text": "You can enchant your own rings (+1 to one ability score)."
+    }
+   ],
+   "recipes": [
+    {
+     "id": "runed-copper-rod-tool",
+     "name": "Runed Copper Rod (tool)",
+     "rank": 1,
+     "star": false,
+     "device": false,
+     "spec": null,
+     "materials": "1 Ore I + 1 Dust I",
+     "yield": 1,
+     "effect": "Your enchanting tool",
+     "bySize": false
+    },
+    {
+     "id": "chest-minor-health",
+     "name": "Chest: Minor Health",
+     "rank": 1,
+     "star": false,
+     "device": false,
+     "spec": null,
+     "materials": "1 Dust I",
+     "yield": 1,
+     "effect": "Maximum hit points +3",
+     "bySize": false
+    },
+    {
+     "id": "minor-wizard-oil",
+     "name": "Minor Wizard Oil",
+     "rank": 1,
+     "star": false,
+     "device": false,
+     "spec": null,
+     "materials": "1 Dust I",
+     "yield": 1,
+     "effect": "Weapon coating, 1 hour: +1 to one spell damage roll per spell",
+     "bySize": false
+    },
+    {
+     "id": "weapon-minor-beastslayer",
+     "name": "Weapon: Minor Beastslayer",
+     "rank": 1,
+     "star": false,
+     "device": false,
+     "spec": null,
+     "materials": "2 Dust I",
+     "yield": 1,
+     "effect": "+1d4 damage against Beasts",
+     "bySize": false
+    },
+    {
+     "id": "lesser-greater-magic-wand",
+     "name": "Lesser / Greater Magic Wand",
+     "rank": 2,
+     "star": false,
+     "device": false,
+     "spec": null,
+     "materials": "2 Dust II",
+     "yield": 1,
+     "effect": "Wands (Chapter 6)",
+     "bySize": false
+    },
+    {
+     "id": "chest-health",
+     "name": "Chest: Health",
+     "rank": 2,
+     "star": false,
+     "device": false,
+     "spec": null,
+     "materials": "2 Dust II",
+     "yield": 1,
+     "effect": "Maximum hit points +6",
+     "bySize": false
+    },
+    {
+     "id": "cloak-minor-resistance",
+     "name": "Cloak: Minor Resistance",
+     "rank": 2,
+     "star": false,
+     "device": false,
+     "spec": null,
+     "materials": "2 Dust II",
+     "yield": 1,
+     "effect": "Minor resistance to one school",
+     "bySize": false
+    },
+    {
+     "id": "weapon-minor-striking",
+     "name": "Weapon: Minor Striking",
+     "rank": 2,
+     "star": false,
+     "device": false,
+     "spec": null,
+     "materials": "2 Dust II",
+     "yield": 1,
+     "effect": "+1 weapon damage",
+     "bySize": false
+    },
+    {
+     "id": "bracers-or-gloves-strength-agility-stamina-intellect-or-spirit",
+     "name": "Bracers or Gloves: Strength, Agility, Stamina, Intellect or Spirit",
+     "rank": 3,
+     "star": false,
+     "device": false,
+     "spec": null,
+     "materials": "3 Dust III",
+     "yield": 1,
+     "effect": "+1 to that ability score",
+     "bySize": false
+    },
+    {
+     "id": "boots-minor-speed",
+     "name": "Boots: Minor Speed",
+     "rank": 3,
+     "star": false,
+     "device": false,
+     "spec": null,
+     "materials": "3 Dust III + 1 Shard",
+     "yield": 1,
+     "effect": "+5 ft speed",
+     "bySize": false
+    },
+    {
+     "id": "weapon-striking",
+     "name": "Weapon: Striking",
+     "rank": 3,
+     "star": false,
+     "device": false,
+     "spec": null,
+     "materials": "3 Dust III",
+     "yield": 1,
+     "effect": "+2 weapon damage",
+     "bySize": false
+    },
+    {
+     "id": "weapon-fiery-weapon",
+     "name": "Weapon: Fiery Weapon",
+     "rank": 3,
+     "star": false,
+     "device": false,
+     "spec": null,
+     "materials": "4 Dust III + 1 Elemental Fire",
+     "yield": 1,
+     "effect": "Chance on hit (natural 19–20): +2d6 Fire damage",
+     "bySize": false
+    },
+    {
+     "id": "chest-major-health",
+     "name": "Chest: Major Health",
+     "rank": 4,
+     "star": false,
+     "device": false,
+     "spec": null,
+     "materials": "4 Dust IV",
+     "yield": 1,
+     "effect": "Maximum hit points +15",
+     "bySize": false
+    },
+    {
+     "id": "brilliant-wizard-oil-brilliant-mana-oil",
+     "name": "Brilliant Wizard Oil / Brilliant Mana Oil",
+     "rank": 4,
+     "star": false,
+     "device": false,
+     "spec": null,
+     "materials": "3 Dust IV",
+     "yield": 1,
+     "effect": "Weapon coating, 1 hour: +2 to spell damage rolls, **or** Spirit Regeneration +1 and +1 healing",
+     "bySize": false
+    },
+    {
+     "id": "weapon-crusader",
+     "name": "Weapon: Crusader",
+     "rank": 4,
+     "star": true,
+     "device": false,
+     "spec": null,
+     "materials": "6 Dust IV + 1 Large Brilliant Shard",
+     "yield": 1,
+     "effect": "Chance on hit (natural 18–20): you regain 2d6 hit points, and your weapon hits deal +1d4 Holy damage until the end of your next turn",
+     "bySize": false
+    },
+    {
+     "id": "weapon-lifestealing",
+     "name": "Weapon: Lifestealing",
+     "rank": 4,
+     "star": true,
+     "device": false,
+     "spec": null,
+     "materials": "6 Dust IV + 1 Large Brilliant Shard",
+     "yield": 1,
+     "effect": "Chance on hit (natural 19–20): +1d8 Shadow damage, and you regain that much",
+     "bySize": false
+    },
+    {
+     "id": "chest-greater-stats",
+     "name": "Chest: Greater Stats",
+     "rank": 4,
+     "star": true,
+     "device": false,
+     "spec": null,
+     "materials": "6 Dust IV + 1 Large Brilliant Shard",
+     "yield": 1,
+     "effect": "+1 to all saving throws",
+     "bySize": false
+    }
+   ],
+   "text": "Permanent enchantments on gear, wands and oils."
+  },
+  {
+   "id": "engineering",
+   "name": "Engineering",
+   "ability": "int",
+   "uses": "uses Ore",
+   "kind": "crafting",
+   "tool": "Tinker's tools",
+   "perks": [
+    {
+     "rank": 2,
+     "text": "You add your proficiency bonus to damage with your bombs."
+    },
+    {
+     "rank": 3,
+     "text": "Choose a specialization. **Gnomish Engineering:** clever and unreliable (malfunction on a 1–2; ★ Gnomish Cloaking Device, Gnomish Mind Control Cap, Gnomish Battle Chicken). **Goblin Engineering:** loud, simple and explosive (★ Goblin Sapper Charge, Goblin Rocket Helmet, Goblin Jumper Cables XL)."
+    }
+   ],
+   "recipes": [
+    {
+     "id": "rough-copper-bomb-3",
+     "name": "Rough Copper Bomb",
+     "rank": 1,
+     "star": false,
+     "device": false,
+     "spec": null,
+     "materials": "1 Ore I",
+     "yield": 3,
+     "effect": "Action, thrown 60 ft: each creature within 5 ft of the target point makes an Agility save, taking 2d4 Fire damage on a failure or half on a success",
+     "bySize": false
+    },
+    {
+     "id": "crude-scope",
+     "name": "Crude Scope",
+     "rank": 1,
+     "star": false,
+     "device": false,
+     "spec": null,
+     "materials": "1 Ore I",
+     "yield": 1,
+     "effect": "Attach to a ranged weapon: +1 ranged damage (counts toward caps)",
+     "bySize": false
+    },
+    {
+     "id": "light-shot-heavy-shot-4-stacks",
+     "name": "Light shot / Heavy shot",
+     "rank": 1,
+     "star": false,
+     "device": false,
+     "spec": null,
+     "materials": "1 Ore I / II",
+     "yield": 4,
+     "effect": "Ammunition (Chapter 6)",
+     "bySize": false
+    },
+    {
+     "id": "target-dummy",
+     "name": "Target Dummy",
+     "rank": 2,
+     "star": false,
+     "device": true,
+     "spec": null,
+     "materials": "2 Ore II",
+     "yield": 1,
+     "effect": "Action: place a dummy (AC 10, 15 HP) for 1 minute. Each hostile creature within 30 ft must succeed on a Spirit save or be Taunted by it until the end of your next turn.",
+     "bySize": false
+    },
+    {
+     "id": "iron-grenade-3",
+     "name": "Iron Grenade",
+     "rank": 2,
+     "star": false,
+     "device": false,
+     "spec": null,
+     "materials": "2 Ore II",
+     "yield": 3,
+     "effect": "As Rough Copper Bomb, but 3d6 Fire, and on a failed save the target is also Stunned until the start of your next turn",
+     "bySize": false
+    },
+    {
+     "id": "goblin-jumper-cables",
+     "name": "Goblin Jumper Cables",
+     "rank": 2,
+     "star": false,
+     "device": true,
+     "spec": null,
+     "materials": "3 Ore II + 2s",
+     "yield": 1,
+     "effect": "Action: revive a creature that died within the last minute. Roll a d20: on 11+, it returns with 1 HP. On 10 or less, the cables are destroyed.",
+     "bySize": false
+    },
+    {
+     "id": "engineer-s-goggles-uncommon-head-fixed-suffix",
+     "name": "Engineer's goggles (Uncommon head, fixed suffix)",
+     "rank": 2,
+     "star": false,
+     "device": false,
+     "spec": null,
+     "materials": "Ore II, by size (medium)",
+     "yield": 1,
+     "effect": "Uncommon head item",
+     "bySize": true
+    },
+    {
+     "id": "accurate-scope",
+     "name": "Accurate Scope",
+     "rank": 3,
+     "star": false,
+     "device": false,
+     "spec": null,
+     "materials": "2 Ore III",
+     "yield": 1,
+     "effect": "+2 ranged damage",
+     "bySize": false
+    },
+    {
+     "id": "solid-shot-hi-impact-mithril-slugs",
+     "name": "Solid shot / Hi-impact mithril slugs",
+     "rank": 3,
+     "star": false,
+     "device": false,
+     "spec": null,
+     "materials": "1 Ore III",
+     "yield": 1,
+     "effect": "Ammunition tiers III and IV",
+     "bySize": false
+    },
+    {
+     "id": "goblin-rocket-boots",
+     "name": "Goblin Rocket Boots",
+     "rank": 3,
+     "star": false,
+     "device": true,
+     "spec": null,
+     "materials": "4 Ore III + 1 Elemental Fire",
+     "yield": 1,
+     "effect": "Feet. Use (once per short rest): you take the Dash action as a bonus action.",
+     "bySize": false
+    },
+    {
+     "id": "thorium-grenade-3",
+     "name": "Thorium Grenade",
+     "rank": 4,
+     "star": false,
+     "device": false,
+     "spec": null,
+     "materials": "2 Ore IV",
+     "yield": 3,
+     "effect": "As Iron Grenade, but 4d6 Fire",
+     "bySize": false
+    },
+    {
+     "id": "sniper-scope",
+     "name": "Sniper Scope",
+     "rank": 4,
+     "star": false,
+     "device": false,
+     "spec": null,
+     "materials": "3 Ore IV",
+     "yield": 1,
+     "effect": "+3 ranged damage",
+     "bySize": false
+    },
+    {
+     "id": "thorium-shells",
+     "name": "Thorium shells",
+     "rank": 4,
+     "star": false,
+     "device": false,
+     "spec": null,
+     "materials": "1 Ore IV",
+     "yield": 1,
+     "effect": "Ammunition tier V",
+     "bySize": false
+    },
+    {
+     "id": "field-repair-bot",
+     "name": "Field Repair Bot",
+     "rank": 4,
+     "star": false,
+     "device": true,
+     "spec": null,
+     "materials": "6 Ore IV + 1 rare material + 1 Enchanted Thorium Bar (Enchanting)",
+     "yield": 1,
+     "effect": "Action: repairs all damaged gear of everyone within 10 ft. Usable once per long rest.",
+     "bySize": false
+    },
+    {
+     "id": "arcanite-dragonling",
+     "name": "Arcanite Dragonling",
+     "rank": 4,
+     "star": true,
+     "device": true,
+     "spec": null,
+     "materials": "10 Ore IV + 2 Arcanite Bars (Alchemy) + 1 Star Ruby",
+     "yield": 1,
+     "effect": "Action, once per long rest: a dragonling companion fights for you for 1 minute (use Pet stat block, Ferocious, with Fire breath at 15 ft)",
+     "bySize": false
+    },
+    {
+     "id": "goblin-sapper-charge-goblin",
+     "name": "Goblin Sapper Charge (Goblin)",
+     "rank": 4,
+     "star": true,
+     "device": false,
+     "spec": null,
+     "materials": "2 Ore IV + 1 Elemental Fire",
+     "yield": 1,
+     "effect": "Action: each creature within 10 ft of you takes 4d10 Fire damage (Agility save for half). You take 2d6 Fire damage. Explosive.",
+     "bySize": false
+    },
+    {
+     "id": "gnomish-cloaking-device-gnomish",
+     "name": "Gnomish Cloaking Device (Gnomish)",
+     "rank": 3,
+     "star": true,
+     "device": true,
+     "spec": null,
+     "materials": "4 Ore III + 1 rare material + 1 Bolt of Mageweave (Tailoring)",
+     "yield": 1,
+     "effect": "Trinket. Use (once per long rest): you become Invisible for 1 minute or until you attack or cast a spell.",
+     "bySize": false
+    }
+   ],
+   "text": "Explosives, gadgets, scopes, ammunition, goggles and the occasional disaster."
+  },
+  {
+   "id": "herbalism",
+   "name": "Herbalism",
+   "ability": "spi",
+   "uses": "gathering",
+   "kind": "gathering",
+   "tool": "Herbalism kit",
+   "perks": [
+    {
+     "rank": 1,
+     "text": "You can identify any plant, and you know whether it's poisonous."
+    },
+    {
+     "rank": 2,
+     "text": "**Herbal Remedy.** Once per long rest, during a short rest, you can chew a mix of herbs to regain one spent Hit Die."
+    },
+    {
+     "rank": 4,
+     "text": "**Keen Eye.** You can search a zone for a specific herb or rare find you name. If your gathering check succeeds, you find it (rare finds still need a success by 5, and prized finds by 10)."
+    }
+   ],
+   "recipes": [],
+   "text": "You gather herbs from fields, swamps and graveyards."
+  },
+  {
+   "id": "leatherworking",
+   "name": "Leatherworking",
+   "ability": "agi",
+   "uses": "uses Leather",
+   "kind": "crafting",
+   "tool": "Leatherworker's tools",
+   "perks": [
+    {
+     "rank": 2,
+     "text": "You can make **armor kits**."
+    },
+    {
+     "rank": 4,
+     "text": "Choose a specialization: **Dragonscale** (★ Rare mail with Fire resistance), **Elemental** (★ Rare leather with on-hit Nature, Fire or Frost effects) or **Tribal** (★ Rare leather that boosts healing and shapeshifting)."
+    }
+   ],
+   "recipes": [
+    {
+     "id": "light-leather-gear-common",
+     "name": "Light leather gear (Common)",
+     "rank": 1,
+     "star": false,
+     "device": false,
+     "spec": null,
+     "materials": "Leather I, by size",
+     "yield": 1,
+     "effect": "Common leather items",
+     "bySize": true
+    },
+    {
+     "id": "light-quiver-small-ammo-pouch",
+     "name": "Light Quiver / Small Ammo Pouch",
+     "rank": 1,
+     "star": false,
+     "device": false,
+     "spec": null,
+     "materials": "2 Leather I",
+     "yield": 1,
+     "effect": "Chapter 6",
+     "bySize": false
+    },
+    {
+     "id": "light-armor-kit",
+     "name": "Light Armor Kit",
+     "rank": 2,
+     "star": false,
+     "device": false,
+     "spec": null,
+     "materials": "1 Leather I",
+     "yield": 1,
+     "effect": "Applied to your Chest armor (one kit at a time): you gain 2 temporary hit points when you roll initiative",
+     "bySize": false
+    },
+    {
+     "id": "medium-armor-kit",
+     "name": "Medium Armor Kit",
+     "rank": 2,
+     "star": false,
+     "device": false,
+     "spec": null,
+     "materials": "1 Leather II",
+     "yield": 1,
+     "effect": "As above, 4 temporary hit points",
+     "bySize": false
+    },
+    {
+     "id": "uncommon-leather-gear-fixed-suffix-of-the-monkey-of-the-tiger-of-agility-of-the-wolf",
+     "name": "Uncommon leather gear (fixed suffix: of the Monkey, of the Tiger, of Agility, of the Wolf)",
+     "rank": 2,
+     "star": false,
+     "device": false,
+     "spec": null,
+     "materials": "Leather II, by size",
+     "yield": 1,
+     "effect": "Uncommon light armor pieces and cloaks",
+     "bySize": true
+    },
+    {
+     "id": "hunting-quiver-ammo-pouch",
+     "name": "Hunting Quiver / Ammo Pouch",
+     "rank": 2,
+     "star": false,
+     "device": false,
+     "spec": null,
+     "materials": "4 Leather II",
+     "yield": 1,
+     "effect": "Chapter 6",
+     "bySize": false
+    },
+    {
+     "id": "thick-armor-kit",
+     "name": "Thick Armor Kit",
+     "rank": 3,
+     "star": false,
+     "device": false,
+     "spec": null,
+     "materials": "1 Leather III",
+     "yield": 1,
+     "effect": "6 temporary hit points",
+     "bySize": false
+    },
+    {
+     "id": "uncommon-mail-fixed-suffix-of-the-eagle-of-the-monkey",
+     "name": "Uncommon mail (fixed suffix: of the Eagle, of the Monkey)",
+     "rank": 3,
+     "star": false,
+     "device": false,
+     "spec": null,
+     "materials": "Leather III, by size",
+     "yield": 1,
+     "effect": "Uncommon mail for hunters and shamans",
+     "bySize": true
+    },
+    {
+     "id": "rugged-armor-kit",
+     "name": "Rugged Armor Kit",
+     "rank": 4,
+     "star": false,
+     "device": false,
+     "spec": null,
+     "materials": "1 Leather IV",
+     "yield": 1,
+     "effect": "8 temporary hit points",
+     "bySize": false
+    },
+    {
+     "id": "ribbed-quiver-heavy-ammo-pouch",
+     "name": "Ribbed Quiver / Heavy Ammo Pouch",
+     "rank": 4,
+     "star": false,
+     "device": false,
+     "spec": null,
+     "materials": "4 Leather IV",
+     "yield": 1,
+     "effect": "Chapter 6",
+     "bySize": false
+    },
+    {
+     "id": "devilsaur-gauntlets-and-leggings",
+     "name": "Devilsaur Gauntlets and Leggings",
+     "rank": 4,
+     "star": true,
+     "device": false,
+     "spec": null,
+     "materials": "10 Leather IV + 2 Devilsaur Leather + 2 Bolts of Runecloth (Tailoring)",
+     "yield": 1,
+     "effect": "Rare set (2 pieces): +1 to weapon attack rolls, +1 critical range with the full set",
+     "bySize": false
+    },
+    {
+     "id": "black-dragonscale-breastplate-dragonscale",
+     "name": "Black Dragonscale Breastplate (Dragonscale)",
+     "rank": 4,
+     "star": true,
+     "device": false,
+     "spec": null,
+     "materials": "20 Leather IV + 4 black dragonscales + 2 Enchanted Leather (Enchanting)",
+     "yield": 1,
+     "effect": "Epic mail chest: +2 AC, minor resistance to Fire",
+     "bySize": false
+    }
+   ],
+   "text": "Leather and mail armor, cloaks, quivers, ammo pouches and armor kits."
+  },
+  {
+   "id": "mining",
+   "name": "Mining",
+   "ability": "str",
+   "uses": "gathering",
+   "kind": "gathering",
+   "tool": "Mining pick",
+   "perks": [
+    {
+     "rank": 1,
+     "text": "**Smelting** (below)."
+    },
+    {
+     "rank": 2,
+     "text": "**Stone Sense.** You have advantage on checks to navigate underground, to spot unstable stone or tunnel traps, and to judge the value of metal or gems."
+    },
+    {
+     "rank": 4,
+     "text": "**Deep Vein.** When you succeed on a mining check, you gather 2 extra MU."
+    }
+   ],
+   "recipes": [],
+   "text": "You mine ore from veins in caves, hills and mountains, and smelt it into bars."
+  },
+  {
+   "id": "skinning",
+   "name": "Skinning",
+   "ability": "agi",
+   "uses": "gathering",
+   "kind": "gathering",
+   "tool": "Skinning knife",
+   "perks": [
+    {
+     "rank": 1,
+     "text": "Skinning a Beast also gives 1 Meat MU of its tier for Cooking."
+    },
+    {
+     "rank": 2,
+     "text": "**Beast Anatomy.** Your critical hits against Beasts roll one extra damage die."
+    },
+    {
+     "rank": 4,
+     "text": "**Master Skinner.** You have advantage on skinning checks, and a successful check on a Beast of CR 14 or higher always gives a find: its prized material if it has one (Devilsaur Leather from devilsaurs, Core Leather from core hounds), otherwise a rare find."
+    }
+   ],
+   "recipes": [],
+   "text": "You take leather, hides and scales from beasts and dragonkin you've killed."
+  },
+  {
+   "id": "tailoring",
+   "name": "Tailoring",
+   "ability": "agi",
+   "uses": "uses Cloth",
+   "kind": "crafting",
+   "tool": "Weaver's tools",
+   "perks": [
+    {
+     "rank": 2,
+     "text": "You can make **bags**. Your party will love you."
+    },
+    {
+     "rank": 4,
+     "text": "**Mooncloth.** Once every 4 days, you can turn 2 Felcloth into 1 **Mooncloth** (a rare material) at a moonwell."
+    }
+   ],
+   "recipes": [
+    {
+     "id": "linen-gear-common-linen-bag-6-slots",
+     "name": "Linen gear (Common), Linen Bag (6 slots)",
+     "rank": 1,
+     "star": false,
+     "device": false,
+     "spec": null,
+     "materials": "Cloth I, by size (bag: 1 Cloth I + 5c)",
+     "yield": 1,
+     "effect": "Common cloth items and a 6-slot bag",
+     "bySize": true
+    },
+    {
+     "id": "woolen-gear-uncommon-fixed-suffix-of-the-owl-of-the-eagle-of-intellect-of-spirit",
+     "name": "Woolen gear (Uncommon, fixed suffix: of the Owl, of the Eagle, of Intellect, of Spirit)",
+     "rank": 2,
+     "star": false,
+     "device": false,
+     "spec": null,
+     "materials": "Cloth II, by size",
+     "yield": 1,
+     "effect": "Uncommon cloth pieces",
+     "bySize": true
+    },
+    {
+     "id": "woolen-bag-8",
+     "name": "Woolen Bag (8)",
+     "rank": 2,
+     "star": false,
+     "device": false,
+     "spec": null,
+     "materials": "1 Cloth II + 50c",
+     "yield": 1,
+     "effect": "8-slot bag",
+     "bySize": false
+    },
+    {
+     "id": "silk-bag-10",
+     "name": "Silk Bag (10)",
+     "rank": 3,
+     "star": false,
+     "device": false,
+     "spec": null,
+     "materials": "1 Cloth III + 1s",
+     "yield": 1,
+     "effect": "10-slot bag",
+     "bySize": false
+    },
+    {
+     "id": "mageweave-bag-12",
+     "name": "Mageweave Bag (12)",
+     "rank": 3,
+     "star": false,
+     "device": false,
+     "spec": null,
+     "materials": "2 Cloth III + 2s",
+     "yield": 1,
+     "effect": "12-slot bag",
+     "bySize": false
+    },
+    {
+     "id": "silk-and-mageweave-gear-uncommon-of-healing-of-sorcery-suffixes",
+     "name": "Silk and mageweave gear (Uncommon), of Healing / of Sorcery suffixes",
+     "rank": 3,
+     "star": false,
+     "device": false,
+     "spec": null,
+     "materials": "Cloth III, by size",
+     "yield": 1,
+     "effect": "Uncommon cloth pieces",
+     "bySize": true
+    },
+    {
+     "id": "runecloth-bag-14",
+     "name": "Runecloth Bag (14)",
+     "rank": 4,
+     "star": false,
+     "device": false,
+     "spec": null,
+     "materials": "1 Cloth IV + 5s",
+     "yield": 1,
+     "effect": "14-slot bag",
+     "bySize": false
+    },
+    {
+     "id": "runecloth-gear-uncommon",
+     "name": "Runecloth gear (Uncommon)",
+     "rank": 4,
+     "star": false,
+     "device": false,
+     "spec": null,
+     "materials": "Cloth IV, by size",
+     "yield": 1,
+     "effect": "Uncommon cloth pieces",
+     "bySize": true
+    },
+    {
+     "id": "felcloth-bag-soul-pouch-20",
+     "name": "Felcloth Bag (soul pouch, 20)",
+     "rank": 4,
+     "star": true,
+     "device": false,
+     "spec": null,
+     "materials": "2 Cloth IV + 2 Felcloth + 1 black dye (Alchemy)",
+     "yield": 1,
+     "effect": "Warlock soul bag",
+     "bySize": false
+    },
+    {
+     "id": "mooncloth-robe-mooncloth-bag-16",
+     "name": "Mooncloth Robe, Mooncloth Bag (16)",
+     "rank": 4,
+     "star": true,
+     "device": false,
+     "spec": null,
+     "materials": "4 Cloth IV + 4 Mooncloth + 1 purple dye (Alchemy)",
+     "yield": 1,
+     "effect": "Rare robe (2 gear points of Spirit and Intellect), or a 16-slot bag",
+     "bySize": false
+    },
+    {
+     "id": "robe-of-the-archmage",
+     "name": "Robe of the Archmage",
+     "rank": 4,
+     "star": true,
+     "device": false,
+     "spec": null,
+     "materials": "12 Cloth IV + raid materials + 2 Enchanted Leather (Enchanting)",
+     "yield": 1,
+     "effect": "Epic robe: +2 Intellect, +1 spell damage. Use (once per long rest): regain half your Mana.",
+     "bySize": false
+    },
+    {
+     "id": "truefaith-vestments",
+     "name": "Truefaith Vestments",
+     "rank": 4,
+     "star": true,
+     "device": false,
+     "spec": null,
+     "materials": "12 Cloth IV + raid materials + 2 Cured Rugged Hide (Leatherworking)",
+     "yield": 1,
+     "effect": "Epic robe: +2 Spirit, +1 healing. Use (once per long rest): your next healing spell restores the maximum.",
+     "bySize": false
+    }
+   ],
+   "text": "Cloth armor, robes, shirts and the bags everyone wants."
+  },
+  {
+   "id": "cooking",
+   "name": "Cooking",
+   "ability": "spi",
+   "uses": "uses Meat and Fish",
+   "kind": "secondary",
+   "tool": "Cook's utensils",
+   "perks": [],
+   "recipes": [
+    {
+     "id": "spiced-wolf-meat-roasted-boar-meat",
+     "name": "Spiced Wolf Meat, Roasted Boar Meat",
+     "rank": 1,
+     "star": false,
+     "device": false,
+     "spec": null,
+     "materials": "1 Meat or Fish I",
+     "yield": 1,
+     "effect": "+2 temporary hit points when you roll initiative",
+     "bySize": false
+    },
+    {
+     "id": "herb-baked-egg-brilliant-smallfish",
+     "name": "Herb Baked Egg, Brilliant Smallfish",
+     "rank": 1,
+     "star": false,
+     "device": false,
+     "spec": null,
+     "materials": "1 Meat or Fish I",
+     "yield": 1,
+     "effect": "Spirit Regeneration +1",
+     "bySize": false
+    },
+    {
+     "id": "crocolisk-steak-goretusk-liver-pie",
+     "name": "Crocolisk Steak, Goretusk Liver Pie",
+     "rank": 2,
+     "star": false,
+     "device": false,
+     "spec": null,
+     "materials": "1 Meat or Fish II",
+     "yield": 1,
+     "effect": "+4 temporary hit points when you roll initiative",
+     "bySize": false
+    },
+    {
+     "id": "savory-deviate-delight",
+     "name": "Savory Deviate Delight",
+     "rank": 2,
+     "star": true,
+     "device": false,
+     "spec": null,
+     "materials": "1 Meat II + 1 Deviate Fish",
+     "yield": 1,
+     "effect": "No Well Fed. Instead, you turn into a ninja or a pirate for 1 hour (cosmetic).",
+     "bySize": false
+    },
+    {
+     "id": "monster-omelet-grilled-squid",
+     "name": "Monster Omelet, Grilled Squid",
+     "rank": 3,
+     "star": false,
+     "device": false,
+     "spec": null,
+     "materials": "1 Meat or Fish III",
+     "yield": 1,
+     "effect": "+1 to weapon attack rolls (Grilled Squid) or +6 temporary hit points (Omelet)",
+     "bySize": false
+    },
+    {
+     "id": "nightfin-soup",
+     "name": "Nightfin Soup",
+     "rank": 3,
+     "star": false,
+     "device": false,
+     "spec": null,
+     "materials": "1 Fish III",
+     "yield": 1,
+     "effect": "Spirit Regeneration +2",
+     "bySize": false
+    },
+    {
+     "id": "runn-tum-tuber-surprise",
+     "name": "Runn Tum Tuber Surprise",
+     "rank": 4,
+     "star": true,
+     "device": false,
+     "spec": null,
+     "materials": "1 Meat IV + 1 rare material",
+     "yield": 1,
+     "effect": "+1 to spell damage rolls",
+     "bySize": false
+    },
+    {
+     "id": "smoked-desert-dumplings-dirge-s-kickin-chimaerok-chops",
+     "name": "Smoked Desert Dumplings, Dirge's Kickin' Chimaerok Chops",
+     "rank": 4,
+     "star": true,
+     "device": false,
+     "spec": null,
+     "materials": "1 Meat IV + 1 rare material",
+     "yield": 1,
+     "effect": "+1 Strength (Dumplings), or +PB maximum hit points (Chops)",
+     "bySize": false
+    }
+   ],
+   "text": "Cooked food counts as food of its tier (Chapter 6) **and** gives **Well Fed** for 1 hour, or until your next long rest if you eat it during one. You can have only one Well Fed at a time."
+  },
+  {
+   "id": "first-aid",
+   "name": "First Aid",
+   "ability": "spi",
+   "uses": "uses Cloth",
+   "kind": "secondary",
+   "tool": "Healer's kit",
+   "perks": [],
+   "recipes": [
+    {
+     "id": "linen-heavy-linen",
+     "name": "Linen / Heavy Linen",
+     "rank": 1,
+     "star": false,
+     "device": false,
+     "spec": null,
+     "materials": "1 Cloth I",
+     "yield": 2,
+     "effect": "1d8 + 2 / 2d8 + 2",
+     "bySize": false
+    },
+    {
+     "id": "wool-heavy-wool",
+     "name": "Wool / Heavy Wool",
+     "rank": 2,
+     "star": false,
+     "device": false,
+     "spec": null,
+     "materials": "1 Cloth II",
+     "yield": 2,
+     "effect": "3d8 + 3 / 4d8 + 4",
+     "bySize": false
+    },
+    {
+     "id": "silk-mageweave",
+     "name": "Silk / Mageweave",
+     "rank": 3,
+     "star": false,
+     "device": false,
+     "spec": null,
+     "materials": "1 Cloth III",
+     "yield": 2,
+     "effect": "5d8 + 5 / 6d8 + 6",
+     "bySize": false
+    },
+    {
+     "id": "runecloth-heavy-runecloth",
+     "name": "Runecloth / Heavy Runecloth",
+     "rank": 4,
+     "star": false,
+     "device": false,
+     "spec": null,
+     "materials": "1 Cloth IV",
+     "yield": 2,
+     "effect": "7d8 + 7 / 8d8 + 8",
+     "bySize": false
+    },
+    {
+     "id": "anti-venom-journeyman-powerful-anti-venom-artisan",
+     "name": "Anti-Venom (Journeyman) / Powerful Anti-Venom (Artisan)",
+     "rank": 2,
+     "star": false,
+     "device": false,
+     "spec": null,
+     "materials": "1 Cloth + 1 venom sac",
+     "yield": 2,
+     "effect": "Action: ends one poison",
+     "bySize": false
+    }
+   ],
+   "text": "Bandages heal without magic and without Mana."
+  },
+  {
+   "id": "fishing",
+   "name": "Fishing",
+   "ability": "spi",
+   "uses": "uses a fishing pole",
+   "kind": "secondary",
+   "tool": "Fishing pole",
+   "perks": [],
+   "recipes": [],
+   "text": "During a short or long rest by water, make a fishing check at the area's tier DC. **On a success**, you catch **1d4** Fish MU of that tier. **On a failure**, you catch nothing. **On a natural 20**, you catch something special: a floating crate with treasure, a rare fish for a ★ recipe, an Oily Blackmouth for alchemy, or a boot. The GM decides, and the boot is traditional."
+  }
  ]
 }

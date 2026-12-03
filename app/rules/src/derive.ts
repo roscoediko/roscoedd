@@ -207,7 +207,9 @@ export function derive(c: Character, data: GameData): Sheet {
     + (c.classId === "warlock" && c.state?.companion?.id === "imp" && !buffs.some((b) => b.id === "blood-pact") ? pb + 1 + fx.bloodPactBonus : 0)
     + druidFormHp(c)
     // Warrior 13th level, Veteran: +level hit points.
-    + (c.classId === "warrior" && c.level >= 13 ? c.level : 0);
+    + (c.classId === "warrior" && c.level >= 13 ? c.level : 0)
+    // Enchanting: Chest Health.
+    + gearBonuses(c).hpMax;
 
   // Armor Class.
   const acParts: AcPart[] = [];
@@ -282,7 +284,7 @@ export function derive(c: Character, data: GameData): Sheet {
       const talentDmg = ranged ? 0 : fx.damageAll + (twoHanded ? fx.damageTwoHanded : fx.damageOneHanded);
       const innerFire = c.state?.conditions.includes("inner-fire") && !ranged ? 1 : 0;
       const magic = weaponBonus + gear.weapon[slot];
-      const bonus = (slot === "offHand" ? (dws >= 1 ? ab : Math.min(0, ab)) + (dws >= 2 ? 1 : 0) : ab) + magic + talentDmg + innerFire;
+      const bonus = (slot === "offHand" ? (dws >= 1 ? ab : Math.min(0, ab)) + (dws >= 2 ? 1 : 0) : ab) + magic + gear.damage[slot] + talentDmg + innerFire;
       // Hunter: Archery (+1 to hit with ranged weapons), Aspect of the Hawk, and ammunition quality.
       const archery = ranged && cls.features.some((f) => f.id === "archery" && f.levels[0] <= c.level) ? 1 : 0;
       const hawk = ranged && c.state?.aspects?.includes("hawk") ? hawkBonus(c.level) : 0;

@@ -146,6 +146,66 @@ def export_races():
 
 
 # --------------------------------------------------------------------------- backgrounds
+RANKS = ["Apprentice", "Journeyman", "Expert", "Artisan"]
+
+
+def export_professions(text):
+    """Chapter 5, Part 2: each profession's ability, kind, perks and recipe table."""
+    part2 = text.split("# Part 2", 1)[1]
+    tools = {r[0]: (r[1], r[2]) for r in table_rows(part2.split("### Profession Checks", 1)[1].split("**Tier DCs**")[0]) if len(r) == 3 and r[0] != "Profession"}
+    secondary = part2.split("## The Secondary Professions", 1)[1]
+    out = []
+    for head, body in sections(part2, 3):
+        m = re.match(r"(.+?) \*\((\w+) · (.+?)\)\*", head)
+        if not m:
+            continue
+        name, ability, uses = m.group(1).strip(), m.group(2), m.group(3)
+        kind = "secondary" if body in secondary else "gathering" if "gathering" in uses else "crafting"
+        perks = []
+        pm = re.search(r"\*\*Perks\.\*\*(.+)", body)
+        if pm:
+            for rank, txt in re.findall(r"\*(Apprentice|Journeyman|Expert|Artisan):\* (.+?)(?= \*(?:Apprentice|Journeyman|Expert|Artisan):\*|$)", pm.group(1).strip()):
+                perks.append({"rank": RANKS.index(rank) + 1, "text": txt.strip()})
+        recipes = []
+        rows, header = [], []
+        rest = body
+        while "\n|" in rest:  # the recipe table is the one headed Recipe / Enchantment / Bandage
+            rest = rest[rest.find("\n|") + 1:]
+            t = first_table(rest)
+            rest = rest[sum(len(x) for x in rest.splitlines()[:len(t) + 1]):]
+            if t and t[0][0].lower() in ("recipe", "enchantment", "bandage"):
+                rows, header = t, [h.lower() for h in t[0]]
+                break
+        if header and header[0] in ("recipe", "enchantment", "bandage"):
+            ycol = next((i for i, h in enumerate(header) if h == "yield"), None)
+            mcol = next(i for i, h in enumerate(header) if h.startswith("materials"))
+            for r in rows[1:]:
+                rname = r[0].strip()
+                rank_text = r[1]
+                star = "★" in rname or "★" in rank_text
+                rk = next((RANKS.index(w) + 1 for w in re.findall(r"Apprentice|Journeyman|Expert|Artisan", rank_text + " " + rname)), 1)
+                spec = re.search(r"\(([A-Z][a-z]+)\)", rank_text)
+                mats = r[mcol]
+                yld = int(r[ycol]) if ycol is not None and r[ycol].strip().isdigit() else None
+                mult = re.search(r"\(×(\d+)", rname)
+                if yld is None:
+                    yld = int(mult.group(1)) if mult else 2 if "makes 2" in header[mcol] else 1
+                effect = r[-1].strip()
+                recipes.append({
+                    "id": slug(re.sub(r"[★⚙]", "", rname)), "name": re.sub(r"\s*\(×\d+[^)]*\)", "", rname.replace("★", "").replace("⚙", "")).strip(),
+                    "rank": rk, "star": star, "device": "⚙" in rname, "spec": spec.group(1) if spec else None,
+                    "materials": mats.strip(), "yield": yld, "effect": effect,
+                    "bySize": "by size" in mats,
+                })
+        tool = tools.get(name, ("", ""))
+        out.append({"id": slug(name), "name": name, "ability": ability.lower()[:3] if ability != "Agility" else "agi",
+                    "uses": uses, "kind": kind, "tool": tool[1], "perks": perks, "recipes": recipes,
+                    "text": body.split("**Perks.**")[0].split("| ")[0].strip().split("\n\n")[0]})
+    if len(out) != 12 or sum(len(p["recipes"]) for p in out) < 80:
+        PROBLEMS.append(f"professions: {len(out)} professions, {sum(len(p['recipes']) for p in out)} recipes")
+    return out
+
+
 def export_backgrounds():
     text = (CH / "05-backgrounds-professions.md").read_text()
     part1 = text.split("# Part 2")[0]
@@ -166,7 +226,7 @@ def export_backgrounds():
             "feature": {"name": feat.group(1), "text": feat.group(2)} if feat else None,
             "gear": gear.group(1) if gear else "",
         })
-    return {"backgrounds": out}
+    return {"backgrounds": out, "professions": export_professions(text)}
 
 
 # --------------------------------------------------------------------------- items

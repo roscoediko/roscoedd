@@ -151,6 +151,14 @@ describe("server", () => {
     const worn = await call(`/characters/${id}/action`, p1, "POST", { type: "equip", uid: belt.uid });
     expect(worn.json.character.equipment.worn.waist.name).toBe(item.name);
   });
+  it("professions: choose, gather with a rolled total, recipes from items only", async () => {
+    const act = (a: unknown, tok = p1) => call(`/characters/${id}/action`, tok, "POST", a);
+    expect((await act({ type: "chooseProfession", profession: "herbalism" })).status).toBe(200);
+    const g = await act({ type: "gather", profession: "herbalism", tier: 1, total: 15, natural: 12 });
+    expect(g.json.character.inventory.some((i: any) => i.ref === "mat:herb:1")).toBe(true);
+    expect((await act({ type: "learnRecipe", recipeId: "flask-of-the-titans" })).status).toBe(400);
+    expect((await act({ type: "teachRecipe", recipeId: "flask-of-the-titans" })).status).toBe(403);
+  });
   it("saves to disk and reloads", () => {
     const again = new Store(dir);
     expect(again.getCharacter(id)?.state.hp).toBeGreaterThan(0);

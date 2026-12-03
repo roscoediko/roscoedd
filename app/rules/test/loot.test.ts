@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { derive, equip, generateLoot, gearBonuses, makeGear, sell, unequip, addItem, type InventoryItem } from "../src";
+import { derive, equip, generateLoot, gearBonuses, makeGear, sell, unequip, addItem, type InventoryItem, type LootSource } from "../src";
 import { data, make } from "./fixtures";
 
 // A seeded random so drops are repeatable.
@@ -8,7 +8,8 @@ const seeded = (seed = 1) => () => ((seed = (seed * 16807) % 2147483647) - 1) / 
 describe("loot", () => {
   it("coins over a day match the Chapter 8 money guideline", () => {
     // A day: three fights of six elites and a boss. Five characters, 8th level: about 5s each per session.
-    const day = [...Array(18)].map(() => ({ level: 8, grade: "elite" as const, type: "humanoid" })).concat([{ level: 8, grade: "boss" as const, type: "humanoid" }]);
+    const day: LootSource[] = [...Array(18)].map(() => ({ level: 8, grade: "elite" as const, type: "humanoid" }));
+    day.push({ level: 8, grade: "boss", type: "humanoid" });
     let total = 0;
     const rng = seeded(7);
     for (let i = 0; i < 50; i++) total += generateLoot(data, day, 5, rng).coins;
@@ -27,7 +28,7 @@ describe("loot", () => {
   });
   it("humanoids drop cloth of the level's tier", () => {
     const pile = generateLoot(data, [{ level: 6, grade: "normal", type: "humanoid" }], 4, seeded(5));
-    const cloth = pile.items.find((x) => x.name === "Wool cloth")!;
+    const cloth = pile.items.find((x) => x.ref === "mat:cloth:2")!;
     expect(cloth.qty).toBeGreaterThanOrEqual(1);
     expect(cloth.qty).toBeLessThanOrEqual(4);
     expect(generateLoot(data, [{ level: 6, grade: "normal", type: "beast" }], 4, seeded(5)).items.some((x) => /cloth/i.test(x.name))).toBe(false);

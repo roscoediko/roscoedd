@@ -208,3 +208,18 @@ table.shop .price { color: var(--gold); font-variant-numeric: tabular-nums; }
 .loot { max-height: 92vh; overflow-y: auto; }
 .loot h4 { margin: 10px 0 4px; color: var(--gold); }
 .good-text { color: #6fd46f; }
+/* Professions */
+.prof h3 { margin: 0; display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.marks { display: inline-flex; gap: 4px; align-items: center; }
+.mark { width: 14px; height: 14px; border-radius: 3px; border: 1px solid var(--gold); display: inline-block; }
+.mark.on { background: var(--gold); }
+.perks { margin: 6px 0; padding-left: 18px; }
+.prof h4 { margin: 12px 0 4px; }
+.gather { margin-top: 8px; }
+.project { border-top: 1px solid var(--line); padding: 8px 0; }
+.project .bar .fill { background: var(--gold); }
+.stack.tight { gap: 6px; }
+.left { text-align: left; justify-content: flex-start; }
+.recipe { flex-direction: column; align-items: stretch; }
+ul.chips { list-style: none; padding: 0; } ul.chips .chip { display: inline-flex; align-items: center; border: 1px solid var(--line); }
+.recipe .link.name { display: flex; justify-content: space-between; gap: 8px; width: 100%; }

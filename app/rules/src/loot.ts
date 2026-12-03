@@ -4,6 +4,7 @@
 
 import { newUid } from "./items";
 import { parsePrice } from "./inventory";
+import { material, tierForLevel } from "./professions";
 import type { AbilityId, GameData, GearSlot, InventoryItem, LootProps, Quality, Scores } from "./types";
 
 export interface LootSource {
@@ -48,14 +49,6 @@ function greensPerSession(level: number): number {
   return level <= 2 ? 0 : level <= 5 ? 0.67 : level <= 9 ? 0.5 : level <= 13 ? 1.5 : 1;
 }
 
-/** Chapter 5: cloth tier by level, and its value per unit. */
-function cloth(level: number): { name: string; value: number } {
-  if (level <= 4) return { name: "Linen cloth", value: 25 };
-  if (level <= 8) return { name: "Wool cloth", value: 100 };
-  if (level <= 13) return { name: level <= 11 ? "Silk cloth" : "Mageweave cloth", value: 500 };
-  return { name: "Runecloth", value: 2000 };
-}
-
 export function generateLoot(data: GameData, sources: LootSource[], partySize: number, rng: Rng = Math.random): LootPile {
   const party = Math.max(1, Math.min(10, partySize));
   const items: LootDrop[] = [];
@@ -78,14 +71,16 @@ export function generateLoot(data: GameData, sources: LootSource[], partySize: n
     }
     // Gear.
     const quality = rollQuality(m, L, party, rng);
-    if (quality) add({ ...makeGear(data, quality, L, rng), from });
+    if (quality) {
+      const g = makeGear(data, quality, L, rng);
+      add({ ...g, ...(g.loot ? { loot: { ...g.loot, level: L } } : {}), from });
+    }
   }
   // Cloth from humanoids: 1d4 units of the tier, once per fight.
   const humanoids = sources.filter((m) => (m.type ?? "humanoid").toLowerCase() === "humanoid");
   if (humanoids.length) {
     const top = Math.max(...humanoids.map((m) => m.level));
-    const cl = cloth(top);
-    add({ name: cl.name, qty: 1 + Math.floor(rng() * 4), loot: { quality: "common", value: cl.value, text: "Crafting material (Chapter 5): 1 MU of cloth. Tailoring and First Aid use it." } });
+    add({ ...material("cloth", tierForLevel(top), 1 + Math.floor(rng() * 4)), from: undefined });
   }
   return { coins, items };
 }

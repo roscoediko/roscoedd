@@ -7,6 +7,7 @@ import { extname, join, normalize, resolve } from "node:path";
 import { WebSocketServer, type WebSocket } from "ws";
 import {
   applyLevelUp, addItem, WORN_SLOTS, formatMoney,
+  chooseProfession, advanceProfession, gather, smelt, craft, startProject, workProject, abandonProject, learnRecipe, disenchant, recipeForItem,
   ABILITY_IDS, addComboPoints, changeStance, deathSave, derive, endCombat, endTurn, freshState, gainResource,
   heal, longRest, setTempHp, startingGear, useItem, removeBuff, addBuff, clearBuffs, weaponAttack, normalizeInventory, setTalents, respec, talentProblems,
   advance, current, derive as deriveSheet, emptyEncounter, receive, removeEntry, startTurn, tickBuff, toggleEconomy, upsert,
@@ -131,6 +132,13 @@ const cleanTalents = (t: any): Record<string, number> =>
   Object.fromEntries(Object.entries(t && typeof t === "object" ? t : {}).filter(([k, v]) => typeof k === "string" && Number.isInteger(v)).slice(0, 80)) as Record<string, number>;
 
 /** Apply one table action to a character. */
+/** A profession check from a request: take 10, or a rolled total and the natural d20. */
+const check = (a: any) => ({
+  take10: !!a.take10,
+  total: a.total == null ? undefined : Math.max(-20, Math.min(60, Math.trunc(Number(a.total) || 0))),
+  natural: a.natural == null ? undefined : Math.max(1, Math.min(20, Math.trunc(Number(a.natural) || 1))),
+});
+
 function applyAction(c: Character, data: GameData, a: any, acc: Account, shopOpen = true): Result {
   const n = (v: unknown) => Math.max(-999, Math.min(999, Math.trunc(Number(v) || 0)));
   switch (a?.type) {
@@ -175,6 +183,33 @@ function applyAction(c: Character, data: GameData, a: any, acc: Account, shopOpe
       if (!["mainHand", "offHand", "ranged", "armor", "shield", ...WORN_SLOTS.map((w) => w.id)].includes(a.slot)) throw new HttpError(400, "Unknown slot.");
       return unequip(c, data, a.slot);
     case "eat": return eat(c, data, String(a.uid), a.total == null ? undefined : Math.abs(n(a.total)));
+    // Professions (Chapter 5). Check totals come from the roll window, like every other roll.
+    case "chooseProfession": return chooseProfession(c, data, String(a.profession), typeof a.replace === "string" ? a.replace : undefined);
+    case "advanceProfession": return advanceProfession(c, data, String(a.profession));
+    case "gather": return gather(c, data, String(a.profession), {
+      tier: a.tier == null ? undefined : n(a.tier), creatureLevel: a.creatureLevel == null ? undefined : n(a.creatureLevel), extra: n(a.extra), ...check(a),
+    });
+    case "smelt": return smelt(c, data, n(a.tier), n(a.qty));
+    case "craft": return craft(c, data, String(a.profession), String(a.recipeId), {
+      ...check(a), output: typeof a.output === "string" ? a.output.slice(0, 80) : undefined,
+      slot: typeof a.slot === "string" ? a.slot : undefined, ability: typeof a.ability === "string" ? a.ability : undefined,
+    });
+    case "startProject": return startProject(c, data, String(a.profession), String(a.recipeId), {
+      base: String(a.base ?? ""), name: typeof a.name === "string" ? a.name.slice(0, 60) : undefined, suffix: typeof a.suffix === "string" ? a.suffix : undefined,
+      plusWeapon: !!a.plusWeapon, bonus: ["weapon", "ac", "suffix"].includes(a.bonus) ? a.bonus : undefined,
+    });
+    case "workProject": return workProject(c, data, String(a.projectId), check(a));
+    case "abandonProject": return abandonProject(c, String(a.projectId));
+    case "learnRecipe": {
+      // Players learn a ★ recipe from a recipe item in their bags; the DM can also teach one directly.
+      const item = c.inventory.find((i) => i.uid === a.uid);
+      if (!item || recipeForItem(c, data, item)?.recipe.id !== String(a.recipeId)) throw new HttpError(400, "Learn a ★ recipe from a recipe item in your bags.");
+      return learnRecipe(c, data, String(a.recipeId), item.uid);
+    }
+    case "teachRecipe":
+      if (acc.role !== "dm") throw new HttpError(403, "Only the DM can teach a ★ recipe.");
+      return learnRecipe(c, data, String(a.recipeId));
+    case "disenchant": return disenchant(c, data, String(a.uid));
     case "useTracker": return useTracker(c, data, String(a.trackerId), { total: a.total == null ? undefined : Math.abs(n(a.total)) });
     case "startCombat": return startCombat(c, data, { initiative: a.initiative == null ? undefined : n(a.initiative) });
     case "endTurn": return endTurn(c, data, { keepReaction: !!a.keepReaction });

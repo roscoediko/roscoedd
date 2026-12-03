@@ -10,6 +10,7 @@ import { TargetPicker } from "./Target";
 import { AttackDialog, abilityDice, dmgExpr } from "./Attack";
 import { RestTab } from "./Rest";
 import { InventoryTab } from "./Inventory";
+import { ProfessionsTab } from "./Professions";
 import { ShortRestDialog } from "./RestDialog";
 import { CompanionCard } from "./Companion";
 import { ClassPanel } from "./ClassPanel";
@@ -32,7 +33,7 @@ export function CharacterView({ ctx, c, tab }: { ctx: Ctx; c: Character; tab: st
   const setLevelUp = (on: boolean) => setLevelUpFor(on ? c.id : null);
   const pending = c.pendingLevels ?? 0;
   const canLevel = c.level < 20 && (pending > 0 || ctx.account.role === "dm");
-  const tabs = [["combat", "Combat"], ["abilities", cls.id === "priest" ? "Spells" : "Techniques"], ["talents", unspent ? `Talents (${unspent})` : "Talents"], ["rest", "Rest"], ["inventory", "Inventory"], ["sheet", "Sheet"], ["features", "Features"]];
+  const tabs = [["combat", "Combat"], ["abilities", cls.id === "priest" ? "Spells" : "Techniques"], ["talents", unspent ? `Talents (${unspent})` : "Talents"], ["rest", "Rest"], ["inventory", "Inventory"], ["professions", "Professions"], ["sheet", "Sheet"], ["features", "Features"]];
   return (
     <div className="stack">
       <div className="row between wrap">
@@ -59,6 +60,7 @@ export function CharacterView({ ctx, c, tab }: { ctx: Ctx; c: Character; tab: st
       {tab === "talents" && <Talents ctx={ctx} c={c} />}
       {tab === "rest" && <RestTab ctx={ctx} c={c} sheet={sheet} />}
       {tab === "inventory" && <InventoryTab ctx={ctx} c={c} />}
+      {tab === "professions" && <ProfessionsTab ctx={ctx} c={c} />}
       <PartyRestPrompt ctx={ctx} c={c} sheet={sheet} />
       {tab === "sheet" && <SheetTab ctx={ctx} c={c} sheet={sheet} />}
       {tab === "features" && <Features c={c} ctx={ctx} />}

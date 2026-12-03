@@ -31,14 +31,19 @@ export interface GearBonuses {
   scores: Partial<Scores>;
   ac: number;
   weapon: { mainHand: number; offHand: number; ranged: number };
+  /** Damage only (Enchanting: Striking). */
+  damage: { mainHand: number; offHand: number; ranged: number };
   spell: number;
   heal: number;
+  /** Maximum hit points (Enchanting: Chest Health). */
+  hpMax: number;
 }
 
 export function gearBonuses(c: Character): GearBonuses {
   const scores: Partial<Scores> = {};
-  let ac = 0, spell = 0, heal = 0;
+  let ac = 0, spell = 0, heal = 0, hpMax = 0;
   const weapon = { mainHand: 0, offHand: 0, ranged: 0 };
+  const damage = { mainHand: 0, offHand: 0, ranged: 0 };
   for (const { slot, item } of wornGear(c)) {
     const l = item.loot!;
     for (const id of ABILITY_IDS) if (l.scores?.[id]) scores[id] = (scores[id] ?? 0) + l.scores[id]!;
@@ -46,9 +51,15 @@ export function gearBonuses(c: Character): GearBonuses {
     spell += l.spell ?? 0;
     heal += l.heal ?? 0;
     if (l.weapon && (slot === "mainHand" || slot === "offHand" || slot === "ranged")) weapon[slot] = Math.min(3, l.weapon);
+    const e = l.enchant;
+    if (e) {
+      for (const id of ABILITY_IDS) if (e.scores?.[id]) scores[id] = (scores[id] ?? 0) + e.scores[id]!;
+      hpMax += e.hpMax ?? 0;
+      if (e.damage && (slot === "mainHand" || slot === "offHand" || slot === "ranged")) damage[slot] = e.damage;
+    }
   }
   for (const id of ABILITY_IDS) if (scores[id]) scores[id] = Math.min(2, scores[id]!);
-  return { scores, ac: Math.min(3, ac), weapon, spell: Math.min(3, spell), heal: Math.min(3, heal) };
+  return { scores, ac: Math.min(3, ac), weapon, damage, spell: Math.min(3, spell), heal: Math.min(3, heal), hpMax };
 }
 
 /** "+1 Strength, +1 Stamina", "+2 to attack and damage", "+1 AC"... */
@@ -60,5 +71,6 @@ export function lootSummary(l: NonNullable<InventoryItem["loot"]>): string {
     ...Object.entries(l.scores ?? {}).filter(([, v]) => v).map(([k, v]) => `+${v} ${NAMES[k]}`),
     l.spell ? `+${l.spell} to spell damage rolls` : "",
     l.heal ? `+${l.heal} to healing rolls` : "",
+    l.enchant ? `Enchanted: ${l.enchant.name} (${l.enchant.text})` : "",
   ].filter(Boolean).join(", ");
 }

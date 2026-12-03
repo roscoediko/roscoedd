@@ -1,6 +1,7 @@
 // Combat and rest actions. Each takes a character and returns a new one (never mutates),
 // plus an error message when the action isn't allowed. The server applies them and syncs everyone.
 
+import { resetProfessionDay } from "./professions";
 import { derive, type Sheet } from "./derive";
 import { roll } from "./dice";
 import { lookup, newUid, tierFor, wellFedEffects } from "./items";
@@ -565,6 +566,7 @@ export function longRest(orig: Character, data: GameData): Result {
   c.state.conditions = []; // 8 hours: Inner Fire and short effects end
   c.state.buffs = c.state.buffs.filter((b) => b.source !== "food"); // Well Fed lasts 1 hour
   c.inventory = c.inventory.filter((i) => !i.conjured); // conjured food and water vanish
+  c = resetProfessionDay(c); // a new day for practice marks
   c.state.seal = undefined; c.state.totems = {}; c.state.imbue = undefined;
   if (c.state.companion && sheet.companion) c.state.companion.hp = sheet.companion.hpMax;
   resetUses(c, data, sheet, "long");
