@@ -355,10 +355,36 @@ def export_items():
         price = re.match(r"([\dgsc ]+)", r[5]).group(1).strip()
         for kind, nm in (("arrow", r[1]), ("bullet", r[2])):
             ammo.append({"id": slug(nm), "name": nm[0].upper() + nm[1:], "kind": kind, "tier": tier, "bonus": bonus, "level": lvl, "pricePer20": price})
+    # Bags (Chapter 6, Bags and Inventory): general bags, special bags, quivers and ammo pouches.
+    bags = []
+    bsec = text.split("## Bags and Inventory", 1)[1].split("\n## ", 1)[0]
+    for r in first_table(bsec)[1:]:
+        nm = r[0].strip()
+        note = re.search(r"\(([^)]+)\)", nm)
+        nm = re.sub(r"\s*\([^)]*\)", "", nm).strip()
+        drop = bool(note and "drop" in note.group(1).lower())
+        bags.append({"id": slug(nm), "name": nm[0].upper() + nm[1:], "slots": int(r[1]), "price": None if drop else r[2].strip(),
+                     "source": note.group(1) if note else "Shop"})
+    special = re.search(r"\*\*Special bags\*\*(.+)", bsec).group(1)
+    m = re.search(r"\*\*soul pouch\*\* \(warlock, (\d+) Soul Shards, (\w+); a felcloth bag holds (\d+)\)", special)
+    bags.append({"id": "soul-pouch", "name": "Soul pouch", "slots": int(m.group(1)), "price": m.group(2), "holds": "soul", "source": "Shop"})
+    bags.append({"id": "felcloth-bag", "name": "Felcloth bag", "slots": int(m.group(3)), "price": None, "holds": "soul", "source": "Tailoring"})
+    for kind in ("herb", "enchanting"):
+        m = re.search(rf"\*\*{kind} pouch\*\* \((?:[A-Z][a-z]+, )?(\d+) slots, (\w+)\)", special)
+        bags.append({"id": f"{kind}-pouch", "name": f"{kind.capitalize()} pouch", "slots": int(m.group(1)), "price": m.group(2), "holds": kind, "source": "Shop"})
+    qsec = text.split("**Quivers and ammo pouches**", 1)[1]
+    for r in first_table(qsec)[1:]:
+        stacks = int(re.match(r"(\d+) stacks", r[1]).group(1))
+        for nm, holds in zip([x.strip() for x in r[0].split("/")], ("arrow", "bullet")):
+            bags.append({"id": slug(nm), "name": nm[0].upper() + nm[1:], "slots": stacks, "price": r[2].strip(), "holds": holds, "source": "Shop"})
+    # Crafted bags named in Chapter 5 recipes but not in the table above.
+    bags.append({"id": "mooncloth-bag", "name": "Mooncloth bag", "slots": 16, "price": None, "source": "Tailoring (★)"})
+    if len(bags) < 14:
+        PROBLEMS.append(f"bags: {len(bags)}")
     if len(armor) < 10 or len(weapons) < 30 or not potions or not wands or len(food) < 9 or len(cooked) < 8 or len(ammo) < 10:
         PROBLEMS.append(f"items: armor {len(armor)}, weapons {len(weapons)}, wands {len(wands)}, potions {len(potions)}, food {len(food)}, cooked {len(cooked)}")
     return {"weapons": weapons, "armor": armor, "wands": wands, "potions": potions, "quality": quality,
-            "food": food, "drink": drink, "cooked": cooked, "bandages": bandages, "ammo": ammo}
+            "food": food, "drink": drink, "cooked": cooked, "bandages": bandages, "ammo": ammo, "bags": bags}
 
 
 # --------------------------------------------------------------------------- classes

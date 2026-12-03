@@ -166,6 +166,27 @@ describe("server", () => {
     expect((await act({ type: "learnRecipe", recipeId: "flask-of-the-titans" })).status).toBe(400);
     expect((await act({ type: "teachRecipe", recipeId: "flask-of-the-titans" })).status).toBe(403);
   });
+  it("bags: buy one into a bag slot, move items, take it off", async () => {
+    const act = (a: unknown, tok = p1) => call(`/characters/${id}/action`, tok, "POST", a);
+    await call("/loot/give", dm, "POST", { coins: [{ characterId: id, amount: 1000 }] });
+    const b = await act({ type: "buyBag", ref: "bag:woolen-bag" });
+    expect(b.status).toBe(200);
+    const bagged = b.json.character;
+    expect(bagged.equipment.bags.filter(Boolean)[0].name).toBe("Woolen bag");
+    const cells: (string | null)[] = bagged.bagCells;
+    expect(cells.length).toBe(24);
+    const from = cells.findIndex(Boolean);
+    const moved = await act({ type: "moveCell", from, to: 20 });
+    expect(moved.json.character.bagCells[20]).toBe(cells[from]);
+    expect(moved.json.message).toBeUndefined();
+    // the DM's edit form keeps the bag
+    const put = await call(`/characters/${id}`, dm, "PUT", moved.json.character);
+    expect(put.json.character.equipment.bags.filter(Boolean).length).toBe(1);
+    const off = await act({ type: "unequipBag", slot: bagged.equipment.bags.findIndex(Boolean) });
+    expect(off.status).toBe(200); // the backpack has room, so its contents just move back
+    expect(off.json.character.inventory.some((i: any) => i.ref === "bag:woolen-bag")).toBe(true);
+    expect(off.json.character.bagCells.length).toBe(16);
+  });
   it("saves to disk and reloads", () => {
     const again = new Store(dir);
     expect(again.getCharacter(id)?.state.hp).toBeGreaterThan(0);

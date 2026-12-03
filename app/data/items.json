@@ -1138,5 +1138,143 @@
    "level": 17,
    "pricePer20": "20s"
   }
+ ],
+ "bags": [
+  {
+   "id": "small-brown-pouch",
+   "name": "Small brown pouch",
+   "slots": 6,
+   "price": "50c",
+   "source": "Shop"
+  },
+  {
+   "id": "linen-bag",
+   "name": "Linen bag",
+   "slots": 6,
+   "price": "40c",
+   "source": "Tailoring"
+  },
+  {
+   "id": "woolen-bag",
+   "name": "Woolen bag",
+   "slots": 8,
+   "price": "2s",
+   "source": "Tailoring"
+  },
+  {
+   "id": "silk-bag",
+   "name": "Silk bag",
+   "slots": 10,
+   "price": "8s",
+   "source": "Tailoring"
+  },
+  {
+   "id": "mageweave-bag",
+   "name": "Mageweave bag",
+   "slots": 12,
+   "price": "20s",
+   "source": "Tailoring"
+  },
+  {
+   "id": "runecloth-bag",
+   "name": "Runecloth bag",
+   "slots": 14,
+   "price": "50s",
+   "source": "Tailoring"
+  },
+  {
+   "id": "traveler-s-backpack",
+   "name": "Traveler's backpack",
+   "slots": 16,
+   "price": null,
+   "source": "rare drop"
+  },
+  {
+   "id": "soul-pouch",
+   "name": "Soul pouch",
+   "slots": 10,
+   "price": "15s",
+   "holds": "soul",
+   "source": "Shop"
+  },
+  {
+   "id": "felcloth-bag",
+   "name": "Felcloth bag",
+   "slots": 20,
+   "price": null,
+   "holds": "soul",
+   "source": "Tailoring"
+  },
+  {
+   "id": "herb-pouch",
+   "name": "Herb pouch",
+   "slots": 12,
+   "price": "10s",
+   "holds": "herb",
+   "source": "Shop"
+  },
+  {
+   "id": "enchanting-pouch",
+   "name": "Enchanting pouch",
+   "slots": 12,
+   "price": "10s",
+   "holds": "enchanting",
+   "source": "Shop"
+  },
+  {
+   "id": "light-quiver",
+   "name": "Light quiver",
+   "slots": 4,
+   "price": "50c",
+   "holds": "arrow",
+   "source": "Shop"
+  },
+  {
+   "id": "small-ammo-pouch",
+   "name": "Small ammo pouch",
+   "slots": 4,
+   "price": "50c",
+   "holds": "bullet",
+   "source": "Shop"
+  },
+  {
+   "id": "hunting-quiver",
+   "name": "Hunting quiver",
+   "slots": 6,
+   "price": "5s",
+   "holds": "arrow",
+   "source": "Shop"
+  },
+  {
+   "id": "ammo-pouch",
+   "name": "Ammo pouch",
+   "slots": 6,
+   "price": "5s",
+   "holds": "bullet",
+   "source": "Shop"
+  },
+  {
+   "id": "ribbed-quiver",
+   "name": "Ribbed quiver",
+   "slots": 8,
+   "price": "30s",
+   "holds": "arrow",
+   "source": "Shop"
+  },
+  {
+   "id": "heavy-ammo-pouch",
+   "name": "Heavy ammo pouch",
+   "slots": 8,
+   "price": "30s",
+   "holds": "bullet",
+   "source": "Shop"
+  },
+  {
+   "id": "mooncloth-bag",
+   "name": "Mooncloth bag",
+   "slots": 16,
+   "price": null,
+   "source": "Tailoring (★)"
+  }
  ]
 }

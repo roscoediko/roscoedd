@@ -800,8 +800,10 @@ export function eat(orig: Character, data: GameData, uid: string, total?: number
 // ----------------------------------------------------------------- companions (Warlock demons; Hunter pets)
 
 /** Soul Shards you can carry: 5, or more with a soul pouch (10) or felcloth bag (20). */
-export const shardLimit = (c: Character) =>
-  c.inventory.some((i) => /felcloth/i.test(i.name)) ? 20 : c.inventory.some((i) => /soul pouch/i.test(i.name)) ? 10 : 5;
+export const shardLimit = (c: Character) => {
+  const carried = [...c.inventory, ...(c.equipment.bags ?? []).filter((b): b is NonNullable<typeof b> => !!b)];
+  return carried.some((i) => /felcloth/i.test(i.name)) ? 20 : carried.some((i) => /soul pouch/i.test(i.name)) ? 10 : 5;
+};
 
 export function changeShards(orig: Character, delta: number): Result {
   const c = clone(orig);

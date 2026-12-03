@@ -169,6 +169,8 @@ export interface ItemsData {
   cooked: { id: string; name: string; tier: number; wellFed: string }[];
   bandages: { id: string; name: string; heals: string }[];
   ammo: { id: string; name: string; kind: "arrow" | "bullet"; tier: number; bonus: number; level: number; pricePer20: string }[];
+  /** Bags (Chapter 6): general bags, and special ones that hold one kind of thing. */
+  bags?: BagDef[];
 }
 
 export interface GameData {
@@ -317,6 +319,18 @@ export interface Buff {
   effects?: BuffEffects;
 }
 
+export type BagHolds = "soul" | "herb" | "enchanting" | "arrow" | "bullet";
+export interface BagDef {
+  id: string;
+  name: string;
+  /** Slots, or for a soul bag, how many Soul Shards it holds. */
+  slots: number;
+  /** Shop price, or null when it only drops or is crafted. */
+  price: string | null;
+  holds?: BagHolds;
+  source: string;
+}
+
 export interface Equipment {
   armor?: string; // armor id
   shield?: boolean;
@@ -326,6 +340,8 @@ export interface Equipment {
   quality?: { chest?: number; weapon?: number }; // magic bonuses (Rare +1 chest, +2 weapon...)
   /** Dropped gear being worn: accessories, and the magic weapon or armor in a weapon or armor slot. */
   worn?: Partial<Record<WornSlot, InventoryItem>>;
+  /** The four bag slots (Chapter 6): bags being carried, which add inventory slots. */
+  bags?: (InventoryItem | null)[];
 }
 
 export interface CombatState {
@@ -399,6 +415,8 @@ export interface Character {
   /** ★ recipes learned. */
   recipes?: string[];
   projects?: CraftProject[];
+  /** Where each item sits in the bags: one entry per slot (backpack first, then each bag), holding an item uid. */
+  bagCells?: (string | null)[];
   /** Crafting work sessions available (Chapter 5): 1 from a long rest, 3 more per downtime day. Unset means 1. */
   craftSessions?: number;
   notes: string;

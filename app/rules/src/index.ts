@@ -22,3 +22,4 @@ export * from "./levelup";
 export * from "./gear";
 export * from "./loot";
 export * from "./professions";
+export * from "./bags";

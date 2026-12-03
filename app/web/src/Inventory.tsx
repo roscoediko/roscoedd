@@ -1,7 +1,11 @@
-// The Inventory tab: coins, what you're wearing, your bags (tap for details), and the shop.
+// The Inventory tab (Chapter 6): coins, the bag bar (backpack + four bag slots), the slot grid you can drag items
+// around in, what you're wearing, and the shop.
 
-import { useState } from "react";
-import { WORN_SLOTS, formatMoney, itemInfo, lookup, recipeForItem, shopItems, wornGear, type Character, type InventoryItem } from "@azeroth/rules";
+import { useEffect, useRef, useState } from "react";
+import {
+  BAG_SLOTS, HOLDS_TEXT, WORN_SLOTS, arrange, bagDef, bagSummary, formatMoney, itemInfo, lookup, recipeForItem, shardLimit, shopItems, wornGear,
+  type Character, type InventoryItem,
+} from "@azeroth/rules";
 import type { Ctx } from "./App";
 
 export function InventoryTab({ ctx, c }: { ctx: Ctx; c: Character }) {
@@ -10,7 +14,6 @@ export function InventoryTab({ ctx, c }: { ctx: Ctx; c: Character }) {
   const [group, setGroup] = useState("Food and drink");
   const [search, setSearch] = useState("");
   const [qty, setQty] = useState<Record<string, number>>({});
-  const enchanter = (c.professions ?? []).some((p) => p.id === "enchanting");
   const d = ctx.data;
   const dm = ctx.account.role === "dm";
   const shop = shopItems(d);
@@ -33,10 +36,9 @@ export function InventoryTab({ ctx, c }: { ctx: Ctx; c: Character }) {
 
   return (
     <div className="stack">
-      <section className="card row between wrap">
-        <h3>Coins: {formatMoney(c.money)}</h3>
-        {!ctx.settings.shopOpen && <span className="muted small">The shop is closed (no merchant here).</span>}
-      </section>
+      <Coins money={c.money} closed={!ctx.settings.shopOpen} />
+      <BagBar ctx={ctx} c={c} act={act} shopOpen={shopOpen} />
+      <SlotGrid ctx={ctx} c={c} act={act} shopOpen={shopOpen} />
 
       <section className="card">
         <h3>Equipped</h3>
@@ -55,42 +57,6 @@ export function InventoryTab({ ctx, c }: { ctx: Ctx; c: Character }) {
           ))}
         </ul>
         <button className="ghost small" onClick={() => setShowAll(!showAll)}>{showAll ? "Hide empty slots" : "Show all slots (head, rings, trinkets…)"}</button>
-      </section>
-
-      <section className="card">
-        <h3>Bags</h3>
-        <ul className="bags">
-          {c.inventory.map((i) => {
-            const info = itemInfo(d, i);
-            const use = lookup(d, i.ref);
-            const usable = use && ["potion-heal", "potion-mana", "bandage", "cooked"].includes(use.kind);
-            const recipe = recipeForItem(c, d, i);
-            const canDisenchant = enchanter && !!i.loot?.slot && ["uncommon", "rare", "epic"].includes(i.loot.quality);
-            return (
-              <li key={i.uid} className="row between wrap">
-                <button className={`link name grow q-${i.loot?.quality ?? "common"}`} onClick={() => setOpen(open === i.uid ? null : i.uid)}>{i.name} <span className="muted small">×{i.qty}</span></button>
-                {usable && <button className="small" onClick={() => act({ type: "useItem", uid: i.uid })}>{use!.kind === "cooked" ? "Eat" : "Use"}</button>}
-                {info.slot && <button className="small" onClick={() => act({ type: "equip", uid: i.uid })}>{info.slot === "gear" ? "Wear" : "Equip"}</button>}
-                {recipe && <button className="small" title={`Learn ★ ${recipe.recipe.name} (${recipe.prof.name})`} onClick={() => act({ type: "learnRecipe", recipeId: recipe.recipe.id, uid: i.uid })}>Learn</button>}
-                {open === i.uid && (
-                  <div className="rule small full">
-                    <p>{info.detail}</p>
-                    <div className="row wrap">
-                      {info.price != null && shopOpen && (
-                        <button className="ghost small" onClick={() => act({ type: "sell", uid: i.uid, qty: 1 })}>Sell 1 for {formatMoney(Math.floor(info.price / 4))}</button>
-                      )}
-                      {info.slot === "weapon" && <button className="ghost small" onClick={() => act({ type: "equip", uid: i.uid, slot: "offHand" })}>Equip in off hand</button>}
-                      {canDisenchant && <button className="ghost small" onClick={() => confirm(`Destroy ${i.name} for enchanting materials?`) && act({ type: "disenchant", uid: i.uid })}>Disenchant</button>}
-                      <button className="ghost small" onClick={() => confirm(`Drop one ${i.name}?`) && act({ type: "discard", uid: i.uid, qty: 1 })}>Drop 1</button>
-                    </div>
-                  </div>
-                )}
-              </li>
-            );
-          })}
-          {!c.inventory.length && <li className="muted">Your bags are empty.</li>}
-        </ul>
-        <p className="muted small">Merchants buy at a quarter of the listed price.</p>
       </section>
 
       {shopOpen ? (
@@ -127,6 +93,252 @@ export function InventoryTab({ ctx, c }: { ctx: Ctx; c: Character }) {
       ) : (
         <section className="card"><p className="muted">The shop is closed. Your DM opens it when you're near a merchant.</p></section>
       )}
+    </div>
+  );
+}
+
+/** Gold, silver and copper, WoW style. */
+function Coins({ money, closed }: { money: number; closed: boolean }) {
+  const g = Math.floor(money / 10000), s = Math.floor((money % 10000) / 100), cp = money % 100;
+  return (
+    <section className="card row between wrap coins-card">
+      <div className="coins" aria-label={`Money: ${formatMoney(money)}`}>
+        <span className="coin gold">{g}<i>g</i></span>
+        <span className="coin silver">{s}<i>s</i></span>
+        <span className="coin copper">{cp}<i>c</i></span>
+      </div>
+      {closed && <span className="muted small">The shop is closed (no merchant here).</span>}
+    </section>
+  );
+}
+
+type Act = (a: Record<string, unknown>) => Promise<boolean>;
+
+/** The backpack and the four bag slots: put bags on, take them off, buy one. */
+function BagBar({ ctx, c, act, shopOpen }: { ctx: Ctx; c: Character; act: Act; shopOpen: boolean }) {
+  const d = ctx.data;
+  const a = arrange(c, d);
+  const bags = Array.from({ length: BAG_SLOTS }, (_, i) => c.equipment.bags?.[i] ?? null);
+  const loose = c.inventory.filter((i) => bagDef(d, i));
+  const forSale = (d.items.bags ?? []).filter((b) => b.price);
+  const [pick, setPick] = useState("");
+  const priceOf = (ref: string) => shopItems(d).find((s) => s.ref === ref)?.price ?? 0;
+  const free = bags.some((b) => !b);
+  const warlock = c.classId === "warlock";
+  return (
+    <section className="card">
+      <div className="row between wrap">
+        <h3>Bags</h3>
+        <span className={`tag ${a.overflow.length ? "warn" : ""}`}>{a.used} / {a.total} slots used</span>
+      </div>
+      <div className="bagbar">
+        <div className="bagtile on" title="Your backpack: 16 slots">
+          <strong>Backpack</strong>
+          <span className="muted small">16 slots</span>
+        </div>
+        {bags.map((b, i) => {
+          const def = b ? bagDef(d, b) : undefined;
+          return b ? (
+            <div key={i} className={`bagtile on q-${b.loot?.quality ?? "common"}`}>
+              <strong>{b.name}</strong>
+              <span className="muted small">{def ? bagSummary(def) : "?"}</span>
+              <button className="ghost small" onClick={() => act({ type: "unequipBag", slot: i })}>Take off</button>
+            </div>
+          ) : (
+            <div key={i} className="bagtile empty"><span className="muted small">Empty bag slot</span></div>
+          );
+        })}
+      </div>
+      {warlock && <p className="small muted">Soul Shards: you can carry {shardLimit(c)}{shardLimit(c) === 5 ? " (a soul pouch or felcloth bag holds more)" : ""}.</p>}
+      <div className="row wrap">
+        {loose.map((b) => (
+          <button key={b.uid} className="small" disabled={!free} title={free ? "" : "All four bag slots are full: take one off first"}
+            onClick={() => act({ type: "equipBag", uid: b.uid })}>Put on {b.name}</button>
+        ))}
+        {shopOpen ? (
+          <>
+            <select value={pick} onChange={(e) => setPick(e.target.value)} aria-label="Buy a bag">
+              <option value="">Buy a bag…</option>
+              {forSale.map((b) => (
+                <option key={b.id} value={`bag:${b.id}`}>{b.name}: {bagSummary(b)} · {formatMoney(priceOf(`bag:${b.id}`))}</option>
+              ))}
+            </select>
+            <button className="primary small" disabled={!pick || c.money < priceOf(pick)} onClick={() => act({ type: "buyBag", ref: pick }).then((ok) => ok && setPick(""))}>
+              {pick && c.money < priceOf(pick) ? "Not enough money" : free ? "Buy and put on" : "Buy"}
+            </button>
+          </>
+        ) : <span className="muted small">Bags are sold when the shop is open. Tailors make them too.</span>}
+      </div>
+    </section>
+  );
+}
+
+const SHORT: Record<string, string> = { "Healing Potion": "Heal Pot", "Mana Potion": "Mana Pot" };
+const short = (name: string) => Object.entries(SHORT).reduce((n, [a, b]) => n.replace(a, b), name);
+
+/** The slot grid: tap an item for details, drag it (mouse, or press and hold on a phone) to another slot. */
+function SlotGrid({ ctx, c, act, shopOpen }: { ctx: Ctx; c: Character; act: Act; shopOpen: boolean }) {
+  const d = ctx.data;
+  // A move shows at once; the server's copy replaces it when it arrives.
+  const [local, setLocal] = useState<(string | null)[] | null>(null);
+  useEffect(() => setLocal(null), [c.bagCells, c.inventory, c.equipment.bags]);
+  const a = arrange(c, d, local ?? c.bagCells ?? []);
+  const byUid = new Map(c.inventory.map((i) => [i.uid, i]));
+  const [sel, setSel] = useState<{ cell: number | null; uid: string } | null>(null);
+  const [moving, setMoving] = useState(false);
+  const [drag, setDrag] = useState<{ from: number; x: number; y: number; over: number | null } | null>(null);
+  const pend = useRef<{ from: number; x: number; y: number; touch: boolean; timer?: number; id: number } | null>(null);
+  const dragging = useRef(false);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    // While dragging with a finger, stop the page from scrolling.
+    const stop = (e: TouchEvent) => { if (dragging.current) e.preventDefault(); };
+    document.addEventListener("touchmove", stop, { passive: false });
+    return () => document.removeEventListener("touchmove", stop);
+  }, []);
+
+  const move = async (from: number, to: number) => {
+    if (from === to) return;
+    const cells = [...a.cells];
+    [cells[from], cells[to]] = [cells[to], cells[from]];
+    setLocal(cells);
+    const err = await ctx.act(c.id, { type: "moveCell", from, to });
+    setError(err ?? "");
+    if (err) setLocal(null);
+  };
+  const cellAt = (x: number, y: number) => {
+    const el = document.elementFromPoint(x, y)?.closest("[data-cell]") as HTMLElement | null;
+    return el ? Number(el.dataset.cell) : null;
+  };
+  const startDrag = (p: NonNullable<typeof pend.current>, x: number, y: number) => {
+    dragging.current = true;
+    setDrag({ from: p.from, x, y, over: p.from });
+    navigator.vibrate?.(15);
+  };
+  const onDown = (e: React.PointerEvent, cell: number) => {
+    if (!a.cells[cell] || e.button > 0) return;
+    const touch = e.pointerType !== "mouse";
+    pend.current = { from: cell, x: e.clientX, y: e.clientY, touch, id: e.pointerId };
+    (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId);
+    if (touch) pend.current.timer = window.setTimeout(() => pend.current && startDrag(pend.current, pend.current.x, pend.current.y), 280);
+  };
+  const onMove = (e: React.PointerEvent) => {
+    const p = pend.current;
+    if (!p || e.pointerId !== p.id) return;
+    if (!dragging.current) {
+      const far = Math.hypot(e.clientX - p.x, e.clientY - p.y) > 6;
+      if (far && p.touch) { clearTimeout(p.timer); pend.current = null; return; } // a scroll, not a drag
+      if (far) startDrag(p, e.clientX, e.clientY);
+      return;
+    }
+    setDrag({ from: p.from, x: e.clientX, y: e.clientY, over: cellAt(e.clientX, e.clientY) });
+  };
+  const onUp = (e: React.PointerEvent, cell: number) => {
+    const p = pend.current;
+    pend.current = null;
+    if (p?.timer) clearTimeout(p.timer);
+    if (dragging.current) {
+      dragging.current = false;
+      const to = cellAt(e.clientX, e.clientY);
+      setDrag(null);
+      if (p && to != null) move(p.from, to);
+      return;
+    }
+    tap(cell);
+  };
+  const cancel = () => { if (pend.current?.timer) clearTimeout(pend.current.timer); pend.current = null; dragging.current = false; setDrag(null); };
+  const tap = (cell: number) => {
+    if (moving && sel?.cell != null) { setMoving(false); move(sel.cell, cell); setSel(null); return; }
+    const uid = a.cells[cell];
+    setSel(uid && !(sel?.cell === cell) ? { cell, uid } : null);
+    setMoving(false);
+  };
+
+  const selItem = sel ? byUid.get(sel.uid) : undefined;
+  const dragItem = drag ? byUid.get(a.cells[drag.from] ?? "") : undefined;
+  return (
+    <section className="card">
+      {a.containers.filter((k) => k.slots > 0).map((k) => (
+        <div key={String(k.key)} className="container">
+          <h4>{k.name} <span className="muted small">{k.slots} slots{k.holds ? ` · ${HOLDS_TEXT[k.holds]} only` : ""}</span></h4>
+          <div className="slots">
+            {Array.from({ length: k.slots }, (_, n) => {
+              const cell = k.start + n;
+              const uid = a.cells[cell];
+              const it = uid ? byUid.get(uid) : undefined;
+              const cls = ["slot", it ? `filled q-${it.loot?.quality ?? "common"}` : "", sel?.cell === cell ? "sel" : "", drag?.over === cell ? "over" : "", drag?.from === cell ? "lifted" : "", moving ? "target" : ""].join(" ");
+              return (
+                <div key={cell} data-cell={cell} className={cls} role="button" tabIndex={0} aria-label={it ? `${it.name}${a.counts[cell] > 1 ? `, ${a.counts[cell]}` : ""}` : "Empty slot"}
+                  onPointerDown={(e) => onDown(e, cell)} onPointerMove={onMove} onContextMenu={(e) => e.preventDefault()} onPointerUp={(e) => onUp(e, cell)} onPointerCancel={cancel}
+                  onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), tap(cell))}>
+                  {it && <span className="slot-name">{short(it.name)}</span>}
+                  {it && a.counts[cell] > 1 && <span className="slot-qty">{a.counts[cell]}</span>}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      ))}
+      {moving && <p className="small">Tap the slot to move {selItem?.name} to. <button className="link" onClick={() => setMoving(false)}>Cancel</button></p>}
+      {!c.inventory.length && <p className="muted small">Your bags are empty.</p>}
+      {error && <p className="error small">{error}</p>}
+      {a.overflow.length > 0 && (
+        <div className="overflow">
+          <h4>Doesn't fit</h4>
+          <p className="small">Your bags are full. These are still yours, but you need room for them: drop or sell something, or get a bag.</p>
+          <div className="row wrap">
+            {a.overflow.map((o) => (
+              <button key={o.item.uid} className={`small q-${o.item.loot?.quality ?? "common"}`} onClick={() => setSel({ cell: null, uid: o.item.uid })}>
+                {o.item.name} ({o.cells} slot{o.cells > 1 ? "s" : ""})
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+      {selItem && <ItemPanel ctx={ctx} c={c} it={selItem} act={act} shopOpen={shopOpen} onMove={sel?.cell != null ? () => setMoving(true) : undefined} onClose={() => setSel(null)} />}
+      <p className="muted small">Drag items to rearrange them (on a phone, press and hold first). Goods stack 20 to a slot; each piece of gear takes its own slot.</p>
+      {drag && dragItem && (
+        <div className={`slot drag-ghost filled q-${dragItem.loot?.quality ?? "common"}`} style={{ left: drag.x, top: drag.y }}>
+          <span className="slot-name">{short(dragItem.name)}</span>
+        </div>
+      )}
+    </section>
+  );
+}
+
+/** What the tapped item is, and what you can do with it. */
+function ItemPanel({ ctx, c, it, act, shopOpen, onMove, onClose }: { ctx: Ctx; c: Character; it: InventoryItem; act: Act; shopOpen: boolean; onMove?: () => void; onClose: () => void }) {
+  const d = ctx.data;
+  const info = itemInfo(d, it);
+  const use = lookup(d, it.ref);
+  const usable = use && ["potion-heal", "potion-mana", "bandage", "cooked"].includes(use.kind);
+  const recipe = recipeForItem(c, d, it);
+  const enchanter = (c.professions ?? []).some((p) => p.id === "enchanting");
+  const canDisenchant = enchanter && !!it.loot?.slot && ["uncommon", "rare", "epic"].includes(it.loot.quality);
+  const bag = bagDef(d, it);
+  return (
+    <div className="rule item-panel">
+      <div className="row between">
+        <strong className={`q-${it.loot?.quality ?? "common"}`}>{it.name}{it.qty > 1 ? ` ×${it.qty}` : ""}</strong>
+        <button className="ghost small" onClick={onClose} aria-label="Close">✕</button>
+      </div>
+      <p className="small">{info.detail}</p>
+      <div className="row wrap">
+        {usable && <button className="small primary" onClick={() => act({ type: "useItem", uid: it.uid })}>{use!.kind === "cooked" ? "Eat" : "Use"}</button>}
+        {info.slot && <button className="small" onClick={() => act({ type: "equip", uid: it.uid })}>{info.slot === "gear" ? "Wear" : "Equip"}</button>}
+        {info.slot === "weapon" && <button className="ghost small" onClick={() => act({ type: "equip", uid: it.uid, slot: "offHand" })}>Equip in off hand</button>}
+        {bag && <button className="small" onClick={() => act({ type: "equipBag", uid: it.uid })}>Put on (bag slot)</button>}
+        {recipe && <button className="small" title={`Learn ★ ${recipe.recipe.name} (${recipe.prof.name})`} onClick={() => act({ type: "learnRecipe", recipeId: recipe.recipe.id, uid: it.uid })}>Learn</button>}
+        {onMove && <button className="ghost small" onClick={onMove}>Move</button>}
+        {info.price != null && shopOpen && (
+          <button className="ghost small" onClick={() => act({ type: "sell", uid: it.uid, qty: 1 })}>Sell 1 for {formatMoney(Math.floor(info.price / 4))}</button>
+        )}
+        {canDisenchant && <button className="ghost small" onClick={() => confirm(`Destroy ${it.name} for enchanting materials?`) && act({ type: "disenchant", uid: it.uid })}>Disenchant</button>}
+        <button className="ghost small" onClick={() => confirm(`Drop one ${it.name}?`) && act({ type: "discard", uid: it.uid, qty: 1 })}>Drop 1</button>
+        {it.qty > 1 && <button className="ghost small" onClick={() => confirm(`Drop all ${it.qty} ${it.name}?`) && act({ type: "discard", uid: it.uid, qty: it.qty })}>Drop all</button>}
+      </div>
+      <p className="muted small">Merchants buy at a quarter of the listed price.</p>
     </div>
   );
 }

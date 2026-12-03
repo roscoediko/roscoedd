@@ -223,3 +223,36 @@ table.shop .price { color: var(--gold); font-variant-numeric: tabular-nums; }
 .recipe { flex-direction: column; align-items: stretch; }
 ul.chips { list-style: none; padding: 0; } ul.chips .chip { display: inline-flex; align-items: center; border: 1px solid var(--line); }
 .recipe .link.name { display: flex; justify-content: space-between; gap: 8px; width: 100%; }
+/* Inventory: coins, bag bar, slot grid */
+.coins { display: flex; gap: 14px; font-size: 1.5rem; font-weight: 700; }
+.coin i { font-style: normal; font-size: .9rem; margin-left: 2px; }
+.coin.gold { color: #f2c94c; } .coin.silver { color: #c9ced6; } .coin.copper { color: #d08a52; }
+.bagbar { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px; margin: 8px 0; }
+.bagtile { border: 1px solid var(--line); border-radius: 10px; padding: 8px; display: flex; flex-direction: column; gap: 4px; min-height: 84px; background: var(--panel-2); }
+.bagtile strong { font-size: .9rem; line-height: 1.2; }
+.bagtile.empty { border-style: dashed; background: none; align-items: center; justify-content: center; }
+.bagtile .ghost { margin-top: auto; }
+.container { margin-bottom: 12px; }
+.container h4 { margin: 4px 0 6px; }
+.slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(58px, 1fr)); gap: 6px; }
+.slot { position: relative; aspect-ratio: 1; border-radius: 8px; border: 1px solid var(--line); background: #120e0a; overflow: hidden; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.slot.filled { background: var(--panel-2); border-color: currentColor; cursor: grab; color: var(--text); }
+.slot.filled.q-common { border-color: #6b5c48; }
+.slot-name { position: absolute; inset: 4px 4px 14px; font-size: .68rem; line-height: 1.15; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; word-break: break-word; }
+.slot-qty { position: absolute; right: 4px; bottom: 2px; font-size: .75rem; font-weight: 700; color: #fff; text-shadow: 0 1px 2px #000; }
+.slot.sel { outline: 2px solid var(--gold); outline-offset: 1px; }
+.slot.over { outline: 2px dashed var(--gold); outline-offset: 1px; background: #3a2e1e; }
+.slot.lifted { opacity: .35; }
+.slot.target:not(.sel) { outline: 1px dashed var(--muted); }
+.drag-ghost { position: fixed; width: 58px; z-index: 50; pointer-events: none; transform: translate(-50%, -60%) scale(1.1); box-shadow: 0 6px 16px #000a; }
+.overflow { border: 1px solid var(--danger); border-radius: 10px; padding: 10px; margin: 8px 0; }
+.overflow h4 { color: #ff8a7a; margin: 0 0 4px; }
+.item-panel { margin: 10px 0; }
+@media (max-width: 520px) {
+  .bagbar { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .bagtile { min-height: 0; padding: 6px; }
+  .bagtile strong { font-size: .8rem; }
+  .bagtile .ghost { min-height: 30px; padding: 2px 6px; font-size: .75rem; }
+  .bagtile.empty { min-height: 52px; }
+  .coins { font-size: 1.3rem; }
+}

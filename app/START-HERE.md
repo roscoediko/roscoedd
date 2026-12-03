@@ -51,6 +51,15 @@ If the laptop has internet, it updates itself first (lines starting with `[updat
 - Not after a fight? The **Loot** button on the Battle screen opens the same window: add monsters by level, grade and type.
 
 
+## Bags and inventory
+
+Each character's **Inventory** tab shows their coins, their bags and a grid of slots (Chapter 6's Bags and Inventory rule).
+
+- **Slots.** The backpack holds 16 slots, and up to four bags add more. Goods (potions, food, arrows, materials) stack 20 to a slot. Each piece of gear takes its own slot. Equipped gear takes none.
+- **Bags.** Players buy bags at the top of the tab while the shop is open; a bought bag goes straight into a free bag slot. Bags from loot or Tailoring show a **Put on** button. Special bags only hold their own kind: quivers hold arrows, ammo pouches hold bullets, and herb and enchanting pouches hold those materials. A soul pouch raises a warlock's Soul Shard limit.
+- **Moving things.** Players drag items between slots. On a phone they press and hold first, or tap the item and press **Move**.
+- **When the bags are full.** Loot is never lost: anything that doesn't fit shows in a red "Doesn't fit" box until they make room. Buying from the shop is refused while the bags are full.
+
 ## Professions
 
 Each character's **Professions** tab handles Chapter 5:

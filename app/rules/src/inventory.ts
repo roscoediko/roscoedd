@@ -3,6 +3,7 @@
 import { catalog, newUid } from "./items";
 import { lootSummary } from "./gear";
 import { materialInfo } from "./professions";
+import { arrange, bagDef } from "./bags";
 import type { Character, GameData, InventoryItem, WornSlot } from "./types";
 
 /** "7g 50s", "25c", "2s" -> copper. Prices that aren't for sale ("Drop", "Raid drop") are null. */
@@ -45,9 +46,16 @@ export function shopItems(data: GameData): ShopItem[] {
   const wands = i.wands.map((w) => ({ ref: `wand:${w.id}`, name: w.name, group: "Wands", price: parsePrice(w.price), detail: `Wand (${w.quality}): ${w.damage}, range ${w.range}` }));
   const ammo = (i.ammo ?? []).map((a) => ({ ref: `ammo:${a.id}`, name: `${a.name} (20)`, group: "Ammunition", price: parsePrice(a.pricePer20), stack: 20,
     detail: `${a.kind === "arrow" ? "Arrows (bows, crossbows)" : "Bullets (guns)"}, Tier ${a.tier}: +${a.bonus} damage. Level ${a.level}+. Half your arrows come back after a fight.` }));
-  return [...consumables, ...[...weapons, ...armor, ...wands, ...ammo].filter((x): x is ShopItem => x.price != null)];
+  const bags = (i.bags ?? []).map((b) => ({ ref: `bag:${b.id}`, name: b.name, group: "Bags", price: parsePrice(b.price ?? undefined), detail: bagText(b) }));
+  return [...consumables, ...[...weapons, ...armor, ...wands, ...ammo, ...bags].filter((x): x is ShopItem => x.price != null)];
 }
 
+/** "Bag: 8 slots", "Quiver: holds 4 stacks of arrows", "Soul bag: holds 10 Soul Shards". */
+export const bagText = (b: NonNullable<GameData["items"]["bags"]>[number]) =>
+  b.holds === "soul" ? `Soul bag: carry up to ${b.slots} Soul Shards. Goes in a bag slot.`
+    : b.holds === "arrow" || b.holds === "bullet" ? `${b.holds === "arrow" ? "Quiver" : "Ammo pouch"}: ${b.slots} slots, ${b.holds}s only (20 per slot). Goes in a bag slot.`
+    : b.holds ? `${b.holds === "herb" ? "Herb" : "Enchanting"} pouch: ${b.slots} slots, ${b.holds === "herb" ? "herbs" : "enchanting materials"} only. Goes in a bag slot.`
+    : `Bag: ${b.slots} slots. Goes in one of your four bag slots.`;
 const weaponDetail = (w: GameData["items"]["weapons"][number]) =>
   `${w.category} weapon: ${w.damage}${w.properties.length ? ` · ${w.properties.join(", ")}` : ""} · Mastery: ${w.mastery}`;
 const armorDetail = (a: GameData["items"]["armor"][number]) =>
@@ -64,6 +72,8 @@ export function itemInfo(data: GameData, item: { name: string; ref?: string; con
     const a = (data.items.ammo ?? []).find((x) => x.id === am[1]);
     if (a) return { detail: `${a.kind === "arrow" ? "Arrows" : "Bullets"}, Tier ${a.tier}: +${a.bonus} damage to ranged hits. Half your arrows come back after a fight.`, price: Math.round((parsePrice(a.pricePer20) ?? 0) / 20) };
   }
+  const bag = bagDef(data, item);
+  if (bag) return { detail: bagText(bag), price: parsePrice(bag.price ?? undefined) ?? (bag.slots * 100) };
   const sp = ref?.match(/^(gem|healthstone):(.+)$/);
   if (sp) return { detail: sp[1] === "gem" ? `Bonus action: crush it to regain ${sp[2]} Mana. Once per short rest.` : `Bonus action: crush it to regain ${sp[2]} hit points. Once per short rest. Crumbles after 8 hours.`, price: null };
   if (item.conjured) return { detail: `${catalog(data).find((c) => c.ref === ref)?.detail ?? "Conjured"}. Conjured: vanishes at your next long rest.`, price: null };
@@ -142,6 +152,9 @@ export function buy(orig: Character, data: GameData, ref: string, qty = 1): R {
   const c = clone(orig);
   c.money -= cost;
   addItem(c, { name: item.stack ? item.name.replace(/ \(\d+\)$/, "") : item.name, qty: n * (item.stack ?? 1), ref: item.ref });
+  const over = (x: Character) => arrange(x, data).overflow.reduce((t, o) => t + o.cells, 0);
+  if (over(c) > over(orig)) return fail(orig, "Your bags are full. Make room, or buy a bag first.");
+  c.bagCells = arrange(c, data).cells;
   return done(c, `${c.name} buys ${n > 1 ? `${n} × ` : ""}${item.name} for ${money(cost)}.`);
 }
 

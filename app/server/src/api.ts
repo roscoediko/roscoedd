@@ -6,6 +6,7 @@ import type { IncomingMessage, ServerResponse } from "node:http";
 import { extname, join, normalize, resolve } from "node:path";
 import { WebSocketServer, type WebSocket } from "ws";
 import {
+  buyBag, equipBag, unequipBag, moveCell,
   applyLevelUp, addItem, WORN_SLOTS, formatMoney,
   chooseProfession, advanceProfession, gather, smelt, craft, startProject, workProject, abandonProject, learnRecipe, disenchant, recipeForItem, grantNode, grantDowntime, DOWNTIME_SESSIONS,
   ABILITY_IDS, addComboPoints, changeStance, deathSave, derive, endCombat, endTurn, freshState, gainResource,
@@ -89,6 +90,7 @@ function sanitizeGear(input: any, data: GameData): Pick<Character, "equipment" |
           .map((k) => [k, eq.worn?.[k] ? normalizeInventory([eq.worn[k]], data)[0] : undefined])
           .filter(([, v]) => v),
       ),
+      bags: Array.isArray(eq.bags) ? eq.bags.slice(0, 4).map((b: unknown) => (b ? normalizeInventory([b], data)[0] ?? null : null)) : undefined,
     },
     money: num(input.money ?? 0, 0, 100_000_000, "Money"),
     inventory: normalizeInventory(input.inventory, data),
@@ -177,6 +179,12 @@ function applyAction(c: Character, data: GameData, a: any, acc: Account, shopOpe
     case "sell":
       if (!shopOpen && acc.role !== "dm") throw new HttpError(409, "The shop is closed: there's no merchant here. Ask your DM.");
       return a.type === "buy" ? buy(c, data, String(a.ref), Math.abs(n(a.qty)) || 1) : sell(c, data, String(a.uid), Math.abs(n(a.qty)) || 1);
+    case "buyBag":
+      if (!shopOpen && acc.role !== "dm") throw new HttpError(409, "The shop is closed: there's no merchant here. Ask your DM.");
+      return buyBag(c, data, String(a.ref));
+    case "equipBag": return equipBag(c, data, String(a.uid), a.slot == null ? undefined : n(a.slot));
+    case "unequipBag": return unequipBag(c, data, n(a.slot));
+    case "moveCell": return moveCell(c, data, n(a.from), n(a.to));
     case "discard": return discard(c, String(a.uid), Math.abs(n(a.qty)) || 1);
     case "equip": return equip(c, data, String(a.uid), ["mainHand", "offHand", "ranged", ...WORN_SLOTS.map((w) => w.id)].includes(a.slot) ? a.slot : undefined);
     case "unequip":
