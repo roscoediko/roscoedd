@@ -281,7 +281,7 @@ Warrior tanks trail Druid tanks at 13th and 18th (by 11–13 points), and the ea
 
 **Fixed:** tank parity (Warrior vs Druid) at every level, healer parity (Priest vs Shaman) at 12th and 20th, Warlock party damage, the party spread at 14th and 19th, and the hard spikes at 13th and 19th. Those levels now come out at 74% and 76% average days, in line with their neighbours (69–83%).
 
-**Remaining failures (8), all accepted:**
+**Remaining failures (10), all accepted:**
 
 | Check | Result | Note |
 |---|---|---|
