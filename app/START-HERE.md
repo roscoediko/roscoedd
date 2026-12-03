@@ -41,6 +41,33 @@ If the laptop has internet, it updates itself first (lines starting with `[updat
 5. **Heals and buffs:** the Priest taps **Cast on…**, picks who, rolls, and it lands on that player's sheet.
 6. **End fight** takes everyone out of combat (Rage resets, Energy refills), then opens the **Loot** window.
 
+## The map (tabletop)
+
+Everyone has a **Map** button in the top bar. It works offline like the rest of the app: pictures are saved in the campaign folder.
+
+**Setting up (DM)**
+1. **New map**: give it a name and pick a picture (a dungeon, a field, any battle map), or leave the picture out for a plain grid.
+2. **Map and grid**: line the grid up with the picture. Type how many squares go across, then nudge the offsets. You can hide the lines if the picture has its own.
+3. **Show to players** puts that map on everyone's screen. You can prepare other maps while players see this one.
+4. **Add ▾** puts tokens on the map: the whole party, everyone in the turn order, or a plain token or picture (a door, a chest, a trap).
+
+**Layers.** Pick a layer before you drag:
+- **Map:** the background, and things fixed to it.
+- **Tokens:** everything players see.
+- **GM only:** hidden from players.
+
+Monsters you add hidden on the Battle screen go on the GM only layer, and move to Tokens when you reveal them. Tap a token to change its size, layer, colour or picture, or to remove it.
+
+**During a fight**
+- Monsters added on the Battle screen appear on the map by themselves. So does a player's token when they roll initiative.
+- The turn order runs along the top, and the token whose turn it is glows. Tap a name to find its token.
+- Characters show live HP and Mana, Rage or Energy bars, and condition badges. Players see monsters only as Bloodied (red ring) or Down (✕). Only you see monster HP.
+- Players drag their own token, and only their own. Tokens snap to the squares.
+- **Double-tap your token** (or press **My combat page**) to open your combat page beside the map. **Tap an enemy** to target it; its name goes into the target box. The DM can double-tap a monster for its card.
+- **Ruler:** drag to measure. Every square is 5 feet, diagonals too, and everyone sees your ruler.
+- **Ping:** long-press the map, or use the Ping tool, to flash a spot on everyone's screen.
+- Drag the empty map to pan. Scroll or pinch to zoom, and press **Fit** to see the whole map.
+
 ## Generating an encounter
 
 On the battle screen, the **Generate** tab builds a fight for you from Chapter 10's monster families:

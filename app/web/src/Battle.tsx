@@ -98,7 +98,7 @@ function OrderRow({ ctx, x, now, picked, onPick }: { ctx: Ctx; x: EncounterEntry
 
 // ----------------------------------------------------------------- a monster
 
-function MonsterPanel({ ctx, x, op }: { ctx: Ctx; x: EncounterEntry; op: (b: Record<string, unknown>) => Promise<boolean> }) {
+export function MonsterPanel({ ctx, x, op }: { ctx: Ctx; x: EncounterEntry; op: (b: Record<string, unknown>) => Promise<boolean> }) {
   const m = x.monster!;
   const [amount, setAmount] = useState("");
   const [attacking, setAttacking] = useState<MonsterAttack | null>(null);

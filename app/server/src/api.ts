@@ -19,6 +19,7 @@ import {
   type Character, type GameData, type Result,
 } from "@azeroth/rules";
 import { newId, publicAccount, type Account, type Store } from "./store";
+import { createVtt, VttError } from "./vtt";
 
 class HttpError extends Error {
   constructor(public status: number, message: string) { super(message); }
@@ -255,6 +256,7 @@ export function createApp(store: Store, data: GameData, webDir: string) {
   const canSee = (acc: Account, c: Character) => acc.role === "dm" || c.owner === acc.id;
   function pushCharacter(c: Character) {
     for (const s of sockets) if (canSee(s.account, c)) send(s.ws, { type: "character", character: c });
+    vtt.push(); // token bars follow the sheet
   }
   function pushDeleted(c: Character) {
     for (const s of sockets) if (canSee(s.account, c)) send(s.ws, { type: "deleted", id: c.id });
@@ -262,16 +264,21 @@ export function createApp(store: Store, data: GameData, webDir: string) {
   function pushLog(text: string, from: string) {
     for (const s of sockets) send(s.ws, { type: "log", at: Date.now(), from, text });
   }
+  const vtt = createVtt({
+    data, store, pushLog,
+    broadcast(build) { for (const s of sockets) { const m = build(s.account); if (m !== undefined) send(s.ws, m); } },
+  });
 
   // ----- initiative tracker
   const encounterFor = (acc: Account, e: Encounter) => (acc.role === "dm" ? e : publicEncounter(e));
   function pushEncounter(e: Encounter) {
     for (const s of sockets) send(s.ws, { type: "encounter", encounter: encounterFor(s.account, e) });
   }
-  function setEncounter(e: Encounter, announce = true) {
+  function setEncounter(e: Encounter, announce = true, placeTokens = false) {
     const before = current(store.getEncounter())?.key;
     store.saveEncounter(e);
     pushEncounter(e);
+    vtt.onEncounter(e, placeTokens);
     const now = current(e);
     if (announce && now && now.key !== before) {
       pushLog(`Round ${e.round}: ${now.name}'s turn.`, "Table");
@@ -325,7 +332,7 @@ export function createApp(store: Store, data: GameData, webDir: string) {
   function afterAction(c: Character, a: any) {
     partyEffects(c, a);
     const e = store.getEncounter();
-    if (a?.type === "startCombat" && a.initiative != null) setEncounter(upsert(e, { key: c.id, name: c.name, init: Number(a.initiative), characterId: c.id }));
+    if (a?.type === "startCombat" && a.initiative != null) setEncounter(upsert(e, { key: c.id, name: c.name, init: Number(a.initiative), characterId: c.id }), true, true);
     else if (a?.type === "endTurn" && current(e)?.characterId === c.id) setEncounter(advance(e));
     else if (a?.type === "endCombat" && e.entries.some((x) => x.key === c.id)) setEncounter(removeEntry(e, c.id), false);
   }
@@ -391,6 +398,11 @@ export function createApp(store: Store, data: GameData, webDir: string) {
       pushCharacter(c);
       pushLog(`${acc.name} created ${c.name}, level ${c.level} ${data.classes[c.classId].name}.`, acc.name);
       return json(200, { character: c });
+    }
+    // The tabletop (maps and tokens).
+    if (path.startsWith("/api/vtt")) {
+      const r = await vtt.handle(acc, req, path, method, () => body(req));
+      if (r !== undefined) return json(200, r);
     }
     if (path === "/api/party" && method === "GET") return json(200, { party: partyList() });
     if (path === "/api/settings" && method === "GET") return json(200, store.getSettings());
@@ -480,7 +492,7 @@ export function createApp(store: Store, data: GameData, webDir: string) {
         }
         default: throw new HttpError(400, "Unknown tracker action.");
       }
-      setEncounter(e, ["next", "prev", "addMonster", "addMonsters", "loadPremade"].includes(b.op));
+      setEncounter(e, ["next", "prev", "addMonster", "addMonsters", "loadPremade"].includes(b.op), ["addMonster", "addMonsters", "loadPremade"].includes(b.op));
       return json(200, { encounter: encounterFor(acc, e) });
     }
     // DM: the whole party rests. Short rest: each character drinks the best drink of their tier from their bags
@@ -727,10 +739,12 @@ export function createApp(store: Store, data: GameData, webDir: string) {
   async function handle(req: IncomingMessage, res: ServerResponse) {
     const path = new URL(req.url ?? "/", "http://x").pathname;
     try {
-      if (path.startsWith("/api/")) await api(req, res, path);
+      const asset = path.match(/^\/media\/([a-f0-9]+\.(?:png|jpe?g|webp|gif))$/);
+      if (asset) vtt.serveAsset(req, res, asset[1]);
+      else if (path.startsWith("/api/")) await api(req, res, path);
       else serveStatic(res, path);
     } catch (e) {
-      const status = e instanceof HttpError ? e.status : 500;
+      const status = e instanceof HttpError || e instanceof VttError ? e.status : 500;
       if (status === 500) console.error(e);
       if (!res.headersSent) res.writeHead(status, { "content-type": "application/json" });
       res.end(JSON.stringify({ error: status === 500 ? "Something went wrong on the server." : (e as Error).message }));
@@ -752,6 +766,7 @@ export function createApp(store: Store, data: GameData, webDir: string) {
         try {
           const msg = JSON.parse(String(raw));
           if (msg.type === "log" && typeof msg.text === "string") pushLog(msg.text.slice(0, 300), account.name);
+          if (msg.type === "ping" || msg.type === "ruler") vtt.relay(account, msg);
         } catch { /* ignore */ }
       });
       send(ws, { type: "hello", account: publicAccount(account) });

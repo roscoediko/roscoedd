@@ -1,0 +1,624 @@
+// The tabletop: a map with a grid, tokens on layers, the turn order along the top, and your combat page beside it.
+// Players drag their own token; the DM builds maps and moves anything. Works with a mouse or a finger:
+// drag to pan, pinch or scroll to zoom, double-tap your token for your combat page, long-press to ping.
+
+import { useEffect, useMemo, useRef, useState } from "react";
+import {
+  conditionInfo, derive, distanceFeet, LAYERS, sceneSquares, TOKEN_COLORS,
+  type Layer, type SceneView, type TokenView,
+} from "@azeroth/rules";
+import { call, mediaUrl, tableEvents, uploadPicture } from "./api";
+import type { Ctx } from "./App";
+import { Combat } from "./CharacterView";
+import { MonsterPanel } from "./Battle";
+
+type Pt = { x: number; y: number };
+type Tool = "move" | "ruler" | "ping";
+type View = { x: number; y: number; z: number };
+
+const op = (body: Record<string, unknown>) => call("/vtt", "POST", body);
+const initials = (name: string) => name.split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase();
+
+export function MapView({ ctx }: { ctx: Ctx }) {
+  const dm = ctx.account.role === "dm";
+  const vtt = ctx.vtt;
+  const [sceneId, setSceneId] = useState<string | null>(null);
+  const scene = vtt?.scenes.find((s) => s.id === (dm ? sceneId ?? vtt.activeScene : vtt.activeScene)) ?? (dm ? vtt?.scenes[0] : undefined);
+  const [error, setError] = useState("");
+  const [dialog, setDialog] = useState<"new" | "grid" | null>(null);
+  const run = async (body: Record<string, unknown>) => {
+    try { await op(body); setError(""); return true; } catch (e) { setError((e as Error).message); return false; }
+  };
+
+  if (!vtt) return <p className="muted">Loading the map…</p>;
+  return (
+    <div className="map-page">
+      {dm && (
+        <div className="row wrap map-scenes">
+          <select value={scene?.id ?? ""} onChange={(e) => setSceneId(e.target.value)} aria-label="Map">
+            {vtt.scenes.length === 0 && <option value="">No maps yet</option>}
+            {vtt.scenes.map((s) => <option key={s.id} value={s.id}>{s.name}{s.id === vtt.activeScene ? " (players see this)" : ""}</option>)}
+          </select>
+          <button onClick={() => setDialog("new")}>New map</button>
+          {scene && <button onClick={() => setDialog("grid")}>Map and grid</button>}
+          {scene && scene.id !== vtt.activeScene && <button className="primary" onClick={() => run({ op: "activate", sceneId: scene.id })}>Show to players</button>}
+        </div>
+      )}
+      {error && <p className="error" onClick={() => setError("")}>{error}</p>}
+      {scene
+        ? <Board key={scene.id} ctx={ctx} scene={scene} run={run} onError={setError} />
+        : <div className="card"><p className="muted">{dm ? "Make a map to start: upload a picture (a dungeon, a field, anything with or without a grid), or use a plain grid." : "The DM hasn't put up a map yet."}</p></div>}
+      {dialog === "new" && <NewMapDialog onClose={() => setDialog(null)} onDone={(id) => { setSceneId(id); setDialog(null); }} />}
+      {dialog === "grid" && scene && <GridDialog scene={scene} run={run} onClose={() => setDialog(null)} onDeleted={() => { setSceneId(null); setDialog(null); }} />}
+    </div>
+  );
+}
+
+// ----------------------------------------------------------------- the board
+
+function Board({ ctx, scene, run, onError }: { ctx: Ctx; scene: SceneView; run: (b: Record<string, unknown>) => Promise<boolean>; onError: (e: string) => void }) {
+  const dm = ctx.account.role === "dm";
+  const g = scene.grid;
+  const box = useRef<HTMLDivElement>(null);
+  const [view, setView] = useState<View>({ x: 0, y: 0, z: 1 });
+  const viewRef = useRef(view);
+  viewRef.current = view;
+  const [tool, setTool] = useState<Tool>("move");
+  const [editLayer, setEditLayer] = useState<Layer>("objects");
+  const [selected, setSelected] = useState<string | null>(null);
+  const [drawer, setDrawer] = useState<string | null>(null); // token id whose combat page (or monster card) is open
+  const [target, setTarget] = useState<string>("");
+  const [drag, setDrag] = useState<{ id: string; at: Pt } | null>(null);
+  const [ruler, setRuler] = useState<{ a: Pt; b: Pt } | null>(null);
+  const [remoteRulers, setRemoteRulers] = useState<Record<string, { a: Pt; b: Pt }>>({});
+  const [pings, setPings] = useState<{ id: number; at: Pt; from: string }[]>([]);
+  // Optimistic moves: show where you dropped it until the server's update arrives.
+  const [moved, setMoved] = useState<Record<string, Pt>>({});
+  useEffect(() => setMoved({}), [scene]);
+
+  const sq = sceneSquares(scene);
+  const toPx = (p: Pt) => ({ x: g.offsetX + p.x * g.size, y: g.offsetY + p.y * g.size });
+  /** Screen position to grid squares. */
+  const toSquares = (clientX: number, clientY: number): Pt => {
+    const r = box.current!.getBoundingClientRect();
+    const v = viewRef.current;
+    return { x: ((clientX - r.left - v.x) / v.z - g.offsetX) / g.size, y: ((clientY - r.top - v.y) / v.z - g.offsetY) / g.size };
+  };
+
+  // Fit the map to the screen when it opens.
+  const fit = () => {
+    const r = box.current?.getBoundingClientRect();
+    if (!r) return;
+    const z = Math.min(r.width / scene.width, r.height / scene.height, 2);
+    setView({ z, x: (r.width - scene.width * z) / 2, y: (r.height - scene.height * z) / 2 });
+  };
+  useEffect(fit, [scene.id]);
+
+  const zoomAt = (factor: number, cx?: number, cy?: number) => {
+    const r = box.current!.getBoundingClientRect();
+    const px = cx ?? r.left + r.width / 2, py = cy ?? r.top + r.height / 2;
+    setView((v) => {
+      const z = Math.max(0.1, Math.min(5, v.z * factor));
+      const k = z / v.z;
+      return { z, x: px - r.left - (px - r.left - v.x) * k, y: py - r.top - (py - r.top - v.y) * k };
+    });
+  };
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    const wheel = (e: WheelEvent) => { e.preventDefault(); zoomAt(e.deltaY < 0 ? 1.12 : 1 / 1.12, e.clientX, e.clientY); };
+    el.addEventListener("wheel", wheel, { passive: false });
+    return () => el.removeEventListener("wheel", wheel);
+  }, []);
+
+  // Pings and rulers from the rest of the table.
+  useEffect(() => {
+    const on = (e: Event) => {
+      const m = (e as CustomEvent).detail;
+      if (m.sceneId !== scene.id) return;
+      if (m.type === "ping") addPing(m.at, m.from);
+      if (m.type === "ruler") setRemoteRulers((r) => {
+        const next = { ...r };
+        if (m.a && m.b) next[m.from] = { a: m.a, b: m.b }; else delete next[m.from];
+        return next;
+      });
+    };
+    tableEvents.addEventListener("table", on);
+    return () => tableEvents.removeEventListener("table", on);
+  }, [scene.id]);
+  const pingId = useRef(0);
+  const addPing = (at: Pt, from: string) => {
+    const id = ++pingId.current;
+    setPings((p) => [...p, { id, at, from }]);
+    setTimeout(() => setPings((p) => p.filter((x) => x.id !== id)), 2600);
+  };
+  const ping = (at: Pt) => { addPing(at, ctx.account.name); ctx.send({ type: "ping", sceneId: scene.id, at }); };
+  const lastRulerSend = useRef(0);
+  const sendRuler = (r: { a: Pt; b: Pt } | null, force = false) => {
+    const now = Date.now();
+    if (!force && now - lastRulerSend.current < 80) return;
+    lastRulerSend.current = now;
+    ctx.send({ type: "ruler", sceneId: scene.id, a: r?.a ?? null, b: r?.b ?? null });
+  };
+
+  // ----- who can touch which token
+  const mine = (t: TokenView) => t.kind === "character" && t.owner === ctx.account.id;
+  const canDrag = (t: TokenView) => (dm ? t.layer === editLayer : mine(t) && t.layer === "objects");
+  const enc = ctx.encounter;
+  const now = enc?.active && enc.turn >= 0 ? enc.entries[enc.turn] : undefined;
+  const isTurn = (t: TokenView) => !!now && ((t.characterId && now.characterId === t.characterId) || (t.entryKey && now.key === t.entryKey));
+
+  // ----- pointer handling: pan, pinch, drag tokens, ruler, long-press ping
+  const pointers = useRef(new Map<number, Pt>());
+  const gesture = useRef<null | {
+    kind: "pan" | "token" | "ruler" | "pinch";
+    start: Pt; startView: View; id?: string; grab?: Pt; moved: boolean; pressTimer?: number; pinch?: { d: number; mid: Pt };
+  }>(null);
+  const lastTap = useRef<{ id: string; at: number } | null>(null);
+
+  const onDown = (e: React.PointerEvent, token?: TokenView) => {
+    if (e.button === 2) return;
+    (e.currentTarget as Element).setPointerCapture?.(e.pointerId);
+    pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pointers.current.size === 2) {
+      // Two fingers: pinch to zoom (and pan), whatever the first finger was doing.
+      clearTimeout(gesture.current?.pressTimer);
+      if (gesture.current?.kind === "ruler") { setRuler(null); sendRuler(null, true); }
+      setDrag(null);
+      const [a, b] = [...pointers.current.values()];
+      gesture.current = { kind: "pinch", start: { x: 0, y: 0 }, startView: viewRef.current, moved: true,
+        pinch: { d: Math.hypot(a.x - b.x, a.y - b.y), mid: { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 } } };
+      return;
+    }
+    e.stopPropagation();
+    const start = { x: e.clientX, y: e.clientY };
+    const at = toSquares(e.clientX, e.clientY);
+    if (tool === "ruler") {
+      const a = { x: Math.floor(at.x), y: Math.floor(at.y) };
+      gesture.current = { kind: "ruler", start, startView: viewRef.current, moved: false };
+      setRuler({ a, b: a });
+      return;
+    }
+    if (tool === "ping") { ping(at); gesture.current = null; return; }
+    if (token && canDrag(token)) {
+      gesture.current = { kind: "token", start, startView: viewRef.current, id: token.id, grab: { x: at.x - token.x, y: at.y - token.y }, moved: false };
+      return;
+    }
+    // Empty map (or a token you can't move): pan, and a long press pings.
+    gesture.current = { kind: "pan", start, startView: viewRef.current, id: token?.id, moved: false,
+      pressTimer: window.setTimeout(() => { if (gesture.current && !gesture.current.moved) { ping(at); gesture.current.moved = true; } }, 550) };
+  };
+
+  const onMove = (e: React.PointerEvent) => {
+    if (!pointers.current.has(e.pointerId)) return;
+    pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    const gs = gesture.current;
+    if (!gs) return;
+    if (gs.kind === "pinch" && gs.pinch && pointers.current.size >= 2) {
+      const [a, b] = [...pointers.current.values()];
+      const d = Math.hypot(a.x - b.x, a.y - b.y);
+      const mid = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+      const r = box.current!.getBoundingClientRect();
+      const v0 = gs.startView;
+      const z = Math.max(0.1, Math.min(5, v0.z * (d / gs.pinch.d)));
+      const k = z / v0.z;
+      setView({ z, x: mid.x - r.left - (gs.pinch.mid.x - r.left - v0.x) * k, y: mid.y - r.top - (gs.pinch.mid.y - r.top - v0.y) * k });
+      return;
+    }
+    const dx = e.clientX - gs.start.x, dy = e.clientY - gs.start.y;
+    if (!gs.moved && Math.hypot(dx, dy) > 6) { gs.moved = true; clearTimeout(gs.pressTimer); }
+    if (!gs.moved) return;
+    if (gs.kind === "pan") setView({ ...gs.startView, x: gs.startView.x + dx, y: gs.startView.y + dy });
+    if (gs.kind === "token" && gs.id && gs.grab) {
+      const at = toSquares(e.clientX, e.clientY);
+      setDrag({ id: gs.id, at: { x: at.x - gs.grab.x, y: at.y - gs.grab.y } });
+    }
+    if (gs.kind === "ruler") {
+      const at = toSquares(e.clientX, e.clientY);
+      setRuler((r) => {
+        const next = r ? { a: r.a, b: { x: Math.floor(at.x), y: Math.floor(at.y) } } : null;
+        if (next) sendRuler(next);
+        return next;
+      });
+    }
+  };
+
+  const onUp = (e: React.PointerEvent, token?: TokenView) => {
+    pointers.current.delete(e.pointerId);
+    const gs = gesture.current;
+    if (!gs) return;
+    if (gs.kind === "pinch") { if (pointers.current.size === 0) gesture.current = null; return; }
+    gesture.current = null;
+    clearTimeout(gs.pressTimer);
+    if (gs.kind === "ruler") { setRuler(null); sendRuler(null, true); return; }
+    if (gs.kind === "token" && gs.moved && drag) {
+      const t = scene.tokens.find((x) => x.id === drag.id);
+      if (t) {
+        const to = { x: Math.max(0, Math.min(sq.cols - t.size, Math.round(drag.at.x))), y: Math.max(0, Math.min(sq.rows - t.size, Math.round(drag.at.y))) };
+        setMoved((m) => ({ ...m, [t.id]: to }));
+        op({ op: "move", sceneId: scene.id, tokenId: t.id, ...to }).catch((err) => { onError((err as Error).message); setMoved((m) => { const n = { ...m }; delete n[t.id]; return n; }); });
+      }
+      setDrag(null);
+      return;
+    }
+    setDrag(null);
+    if (gs.moved) return;
+    // A tap.
+    const id = gs.id ?? (token?.id);
+    if (!id) { setSelected(null); return; }
+    const t = scene.tokens.find((x) => x.id === id)!;
+    const double = lastTap.current && lastTap.current.id === id && Date.now() - lastTap.current.at < 400;
+    lastTap.current = { id, at: Date.now() };
+    setSelected(id);
+    if (t.kind === "monster" || (t.kind === "character" && !mine(t))) setTarget(t.name);
+    if (double) openDrawer(t);
+  };
+
+  const openDrawer = (t: TokenView) => {
+    if (t.kind === "character" && (mine(t) || dm) && ctx.characters.some((c) => c.id === t.characterId)) setDrawer(t.id);
+    else if (t.kind === "monster" && dm) setDrawer(t.id);
+  };
+
+  // Draw order: map layer, then tokens, then GM layer; the one being dragged on top.
+  const order: Layer[] = ["map", "objects", "gm"];
+  const tokens = useMemo(() => [...scene.tokens].sort((a, b) => order.indexOf(a.layer) - order.indexOf(b.layer)), [scene.tokens]);
+  const selectedToken = scene.tokens.find((t) => t.id === selected);
+  const drawerToken = scene.tokens.find((t) => t.id === drawer);
+  const myTokens = scene.tokens.filter(mine);
+
+  return (
+    <div className={`board-wrap ${drawerToken ? "with-drawer" : ""}`}>
+      <InitiativeStrip ctx={ctx} scene={scene} onFocus={(t) => {
+        const r = box.current!.getBoundingClientRect();
+        const p = toPx({ x: t.x + t.size / 2, y: t.y + t.size / 2 });
+        setView((v) => ({ ...v, x: r.width / 2 - p.x * v.z, y: r.height / 2 - p.y * v.z }));
+      }} />
+      <div className="map-tools row wrap">
+        <span className="seg">
+          {(["move", "ruler", "ping"] as Tool[]).map((t) => (
+            <button key={t} className={tool === t ? "on" : ""} onClick={() => setTool(t)} title={t === "move" ? "Select, move and pan" : t === "ruler" ? "Drag to measure" : "Tap to ping everyone"}>
+              {t === "move" ? "✋ Move" : t === "ruler" ? "📏 Ruler" : "📍 Ping"}
+            </button>
+          ))}
+        </span>
+        <span className="seg">
+          <button onClick={() => zoomAt(1 / 1.25)} aria-label="Zoom out">−</button>
+          <button onClick={fit} title="Fit the map to the screen">Fit</button>
+          <button onClick={() => zoomAt(1.25)} aria-label="Zoom in">+</button>
+        </span>
+        {dm && (
+          <span className="seg" title="Which layer you're working on">
+            {LAYERS.map((l) => <button key={l.id} className={editLayer === l.id ? "on" : ""} onClick={() => setEditLayer(l.id)}>{l.name}</button>)}
+          </span>
+        )}
+        {dm && <DmAdd ctx={ctx} scene={scene} layer={editLayer} run={run} />}
+        {!dm && myTokens.length > 0 && (
+          <button onClick={() => openDrawer(myTokens[0])}>My combat page</button>
+        )}
+        {target && <span className="tag">🎯 {target} <button className="link" onClick={() => setTarget("")} aria-label="Clear target">✕</button></span>}
+      </div>
+
+      <div className={`board tool-${tool}`} ref={box}
+        onPointerDown={(e) => onDown(e)} onPointerMove={onMove} onPointerUp={(e) => onUp(e)} onPointerCancel={(e) => onUp(e)}
+        onContextMenu={(e) => e.preventDefault()}>
+        <div className="world" style={{ width: scene.width, height: scene.height, transform: `translate(${view.x}px, ${view.y}px) scale(${view.z})` }}>
+          {scene.image ? <img className="map-img" src={mediaUrl(scene.image)} alt="" draggable={false} /> : <div className="map-plain" />}
+          {g.show && <GridLines scene={scene} />}
+          {tokens.map((t) => {
+            const at = drag?.id === t.id ? drag.at : moved[t.id] ?? t;
+            const p = toPx(at);
+            const px = t.size * g.size;
+            const interactive = dm ? t.layer === editLayer || t.layer !== "map" : t.layer === "objects";
+            return (
+              <div key={t.id}
+                className={`token layer-${t.layer} ${t.kind} ${selected === t.id ? "sel" : ""} ${isTurn(t) ? "turn" : ""} ${t.status ?? ""} ${target === t.name ? "targeted" : ""} ${canDrag(t) ? "draggable" : ""} ${drag?.id === t.id ? "dragging" : ""}`}
+                style={{ left: p.x, top: p.y, width: px, height: px, pointerEvents: interactive ? "auto" : "none", ["--tc" as string]: t.color, fontSize: Math.max(10, g.size * 0.32) }}
+                onPointerDown={(e) => onDown(e, t)} onPointerUp={(e) => { e.stopPropagation(); onUp(e, t); }}
+                onDoubleClick={(e) => { e.stopPropagation(); openDrawer(t); }}
+                title={tokenTitle(t)}>
+                <TokenBody t={t} size={px} />
+              </div>
+            );
+          })}
+          <svg className="overlay-svg" width={scene.width} height={scene.height}>
+            {ruler && <RulerLine scene={scene} a={ruler.a} b={ruler.b} />}
+            {Object.entries(remoteRulers).map(([who, r]) => <RulerLine key={who} scene={scene} a={r.a} b={r.b} who={who} />)}
+          </svg>
+          {pings.map((p) => {
+            const at = toPx(p.at);
+            return <div key={p.id} className="ping" style={{ left: at.x, top: at.y }}><span>{p.from}</span></div>;
+          })}
+        </div>
+      </div>
+
+      {dm && selectedToken && !drawerToken && (
+        <TokenPanel ctx={ctx} scene={scene} t={selectedToken} run={run} onOpen={() => openDrawer(selectedToken)} onClose={() => setSelected(null)} />
+      )}
+      {drawerToken && <Drawer ctx={ctx} t={drawerToken} target={target} onClose={() => setDrawer(null)} />}
+      <p className="muted small map-help">
+        Drag to pan · scroll or pinch to zoom · {dm ? "drag tokens on the chosen layer" : "drag your own token"} · double-tap {dm ? "a token" : "yours"} to open {dm ? "its card" : "your combat page"} · tap an enemy to target it · long-press to ping.
+      </p>
+    </div>
+  );
+}
+
+function tokenTitle(t: TokenView) {
+  const parts = [t.name];
+  if (t.hp != null && t.hpMax != null) parts.push(`${t.hp}/${t.hpMax} HP${t.tempHp ? ` (+${t.tempHp})` : ""}`);
+  if (t.resource) parts.push(`${t.resource.value}/${t.resource.max} ${t.resource.kind}`);
+  if (t.status) parts.push(t.status === "down" ? "Down" : "Bloodied");
+  if (t.conditions?.length) parts.push(t.conditions.map((c) => conditionInfo(c)?.name ?? c).join(", "));
+  return parts.join(" · ");
+}
+
+function TokenBody({ t }: { t: TokenView; size: number }) {
+  const hpPct = t.hp != null && t.hpMax ? Math.max(0, Math.min(100, (t.hp / t.hpMax) * 100)) : null;
+  const resPct = t.resource && t.resource.max ? Math.max(0, Math.min(100, (t.resource.value / t.resource.max) * 100)) : null;
+  return (
+    <>
+      {(hpPct != null || resPct != null) && (
+        <div className="tbars">
+          {hpPct != null && <i className={`tbar hp ${hpPct <= 50 ? "low" : ""}`}><b style={{ width: `${hpPct}%` }} /></i>}
+          {resPct != null && <i className={`tbar ${t.resource!.kind}`}><b style={{ width: `${resPct}%` }} /></i>}
+        </div>
+      )}
+      <div className="tface">
+        {t.image ? <img src={mediaUrl(t.image)} alt="" draggable={false} /> : <span>{initials(t.name)}</span>}
+        {t.status === "down" && <em className="down-x">✕</em>}
+      </div>
+      {t.conditions && t.conditions.length > 0 && (
+        <div className="tconds">{t.conditions.slice(0, 4).map((c) => <i key={c} title={conditionInfo(c)?.name ?? c}>{(conditionInfo(c)?.name ?? c).slice(0, 2)}</i>)}</div>
+      )}
+      <div className="tname">{t.name}</div>
+    </>
+  );
+}
+
+function GridLines({ scene }: { scene: SceneView }) {
+  const g = scene.grid;
+  return (
+    <svg className="grid-svg" width={scene.width} height={scene.height}>
+      <defs>
+        <pattern id={`grid-${scene.id}`} x={g.offsetX} y={g.offsetY} width={g.size} height={g.size} patternUnits="userSpaceOnUse">
+          <path d={`M ${g.size} 0 L 0 0 0 ${g.size}`} fill="none" stroke="rgba(0,0,0,.45)" strokeWidth={1} />
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill={`url(#grid-${scene.id})`} />
+    </svg>
+  );
+}
+
+function RulerLine({ scene, a, b, who }: { scene: SceneView; a: Pt; b: Pt; who?: string }) {
+  const g = scene.grid;
+  const c = (p: Pt) => ({ x: g.offsetX + (p.x + 0.5) * g.size, y: g.offsetY + (p.y + 0.5) * g.size });
+  const A = c(a), B = c(b);
+  const ft = distanceFeet(a, b, g.feet);
+  const fs = Math.max(14, g.size * 0.35);
+  return (
+    <g className={`ruler ${who ? "remote" : ""}`}>
+      <line x1={A.x} y1={A.y} x2={B.x} y2={B.y} />
+      <circle cx={A.x} cy={A.y} r={g.size * 0.12} />
+      <text x={B.x + g.size * 0.3} y={B.y - g.size * 0.3} fontSize={fs}>{ft} ft{who ? ` (${who})` : ""}</text>
+    </g>
+  );
+}
+
+// ----------------------------------------------------------------- turn order on the map
+
+function InitiativeStrip({ ctx, scene, onFocus }: { ctx: Ctx; scene: SceneView; onFocus: (t: TokenView) => void }) {
+  const e = ctx.encounter;
+  if (!e?.active || !e.entries.length) return null;
+  const dm = ctx.account.role === "dm";
+  const tokenFor = (key: string, characterId?: string) => scene.tokens.find((t) => (characterId ? t.characterId === characterId : t.entryKey === key));
+  return (
+    <div className="init-strip">
+      <span className="muted small">Round {e.round}</span>
+      {e.entries.map((x, i) => {
+        const t = tokenFor(x.key, x.characterId);
+        const status = (x as { status?: string }).status ?? (x.monster ? (x.monster.hpCurrent <= 0 ? "down" : x.monster.hpCurrent <= x.monster.hp / 2 ? "bloodied" : "") : "");
+        return (
+          <button key={x.key} className={`init-chip ${i === e.turn ? "now" : ""} ${status}`} onClick={() => t && onFocus(t)} title={t ? "Show on the map" : "Not on this map"}>
+            <b>{x.init}</b> {x.name}
+          </button>
+        );
+      })}
+      {dm && <button className="small" onClick={() => call("/encounter", "POST", { op: "next" })}>Next turn ▶</button>}
+    </div>
+  );
+}
+
+// ----------------------------------------------------------------- side panels
+
+function Drawer({ ctx, t, target, onClose }: { ctx: Ctx; t: TokenView; target: string; onClose: () => void }) {
+  const c = t.characterId ? ctx.characters.find((x) => x.id === t.characterId) : undefined;
+  const entry = t.entryKey ? ctx.encounter?.entries.find((x) => x.key === t.entryKey) : undefined;
+  return (
+    <aside className="drawer card" aria-label={`${t.name}'s panel`}>
+      <div className="row between">
+        <h3>{t.name}</h3>
+        <span className="row">
+          {c && <a className="button ghost small" href={`#/c/${c.id}`}>Full sheet</a>}
+          <button className="ghost small" onClick={onClose} aria-label="Close">✕</button>
+        </span>
+      </div>
+      {c && <Combat ctx={ctx} c={c} sheet={derive(c, ctx.data)} mapTarget={target} />}
+      {!c && entry?.monster && <MonsterPanel ctx={ctx} x={entry} op={async (b) => { try { await call("/encounter", "POST", b); return true; } catch { return false; } }} />}
+      {!c && !entry?.monster && <p className="muted">This token isn't in the fight.</p>}
+    </aside>
+  );
+}
+
+function TokenPanel({ ctx, scene, t, run, onOpen, onClose }: {
+  ctx: Ctx; scene: SceneView; t: TokenView; run: (b: Record<string, unknown>) => Promise<boolean>; onOpen: () => void; onClose: () => void;
+}) {
+  const [name, setName] = useState(t.name);
+  useEffect(() => setName(t.name), [t.id, t.name]);
+  const patch = (p: Record<string, unknown>) => run({ op: "updateToken", sceneId: scene.id, tokenId: t.id, patch: p });
+  const [busy, setBusy] = useState(false);
+  return (
+    <div className="token-panel card">
+      <div className="row between">
+        <input value={name} onChange={(e) => setName(e.target.value)} onBlur={() => name !== t.name && patch({ name })} aria-label="Token name" disabled={t.kind !== "object"} />
+        <button className="ghost small" onClick={onClose} aria-label="Close">✕</button>
+      </div>
+      {t.hp != null && <p className="small">{t.hp}/{t.hpMax} HP{t.resource ? ` · ${t.resource.value}/${t.resource.max} ${t.resource.kind}` : ""}</p>}
+      <div className="row wrap">
+        <label className="small">Size
+          <select value={t.size} onChange={(e) => patch({ size: Number(e.target.value) })}>
+            {[[1, "Medium"], [2, "Large"], [3, "Huge"], [4, "Gargantuan"]].map(([n, l]) => <option key={n} value={n}>{l} ({n}×{n})</option>)}
+          </select>
+        </label>
+        <label className="small">Layer
+          <select value={t.layer} onChange={(e) => patch({ layer: e.target.value })}>
+            {LAYERS.map((l) => <option key={l.id} value={l.id}>{l.name}</option>)}
+          </select>
+        </label>
+      </div>
+      <div className="row wrap swatches">
+        {TOKEN_COLORS.map((col) => <button key={col} className={`swatch ${t.color === col ? "on" : ""}`} style={{ background: col }} onClick={() => patch({ color: col })} aria-label={`Colour ${col}`} />)}
+      </div>
+      <div className="row wrap">
+        <label className="button small">{busy ? "Uploading…" : t.image ? "Change picture" : "Add picture"}
+          <input type="file" accept="image/*" hidden onChange={async (e) => {
+            const f = e.target.files?.[0];
+            if (!f) return;
+            setBusy(true);
+            try { await patch({ image: await uploadPicture(f) }); } finally { setBusy(false); }
+          }} />
+        </label>
+        {t.image && <button className="small ghost" onClick={() => patch({ image: null })}>Remove picture</button>}
+        {(t.kind !== "object") && <button className="small" onClick={onOpen}>{t.kind === "monster" ? "Monster card" : "Combat page"}</button>}
+        <button className="small danger" onClick={() => confirm(`Remove ${t.name} from the map?`) && run({ op: "removeToken", sceneId: scene.id, tokenId: t.id }).then(onClose)}>Remove</button>
+      </div>
+      {t.kind === "character" && !ctx.characters.some((c) => c.id === t.characterId) && <p className="muted small">That character was deleted.</p>}
+    </div>
+  );
+}
+
+/** DM: put the party, the fight, or a plain token on the map. */
+function DmAdd({ ctx, scene, layer, run }: { ctx: Ctx; scene: SceneView; layer: Layer; run: (b: Record<string, unknown>) => Promise<boolean> }) {
+  const [open, setOpen] = useState(false);
+  const [name, setName] = useState("");
+  const [busy, setBusy] = useState(false);
+  const missingParty = ctx.characters.filter((c) => !scene.tokens.some((t) => t.characterId === c.id));
+  const enc = ctx.encounter;
+  const missingFight = (enc?.entries ?? []).filter((x) => !scene.tokens.some((t) => (x.characterId ? t.characterId === x.characterId : t.entryKey === x.key)));
+  const deadMonsters = scene.tokens.filter((t) => t.kind === "monster" && !(enc?.entries ?? []).some((x) => x.key === t.entryKey));
+  return (
+    <span className="dm-add">
+      <button onClick={() => setOpen(!open)}>Add ▾</button>
+      {open && (
+        <div className="card menu">
+          <button disabled={!missingParty.length} onClick={() => run({ op: "addParty", sceneId: scene.id }).then(() => setOpen(false))}>
+            The party ({missingParty.length} not on the map)
+          </button>
+          <button disabled={!missingFight.length} onClick={() => run({ op: "placeEncounter", sceneId: scene.id }).then(() => setOpen(false))}>
+            The fight ({missingFight.length} from the turn order)
+          </button>
+          {deadMonsters.length > 0 && (
+            <button onClick={() => run({ op: "clearMonsters", sceneId: scene.id }).then(() => setOpen(false))}>Clear {deadMonsters.length} monster token{deadMonsters.length > 1 ? "s" : ""} no longer in the fight</button>
+          )}
+          <form className="row" onSubmit={async (e) => {
+            e.preventDefault();
+            if (await run({ op: "addToken", sceneId: scene.id, name: name || "Token", layer })) { setName(""); setOpen(false); }
+          }}>
+            <input value={name} onChange={(e) => setName(e.target.value)} placeholder={`A token on ${LAYERS.find((l) => l.id === layer)?.name}`} className="grow" />
+            <button>Add</button>
+          </form>
+          <label className="button">{busy ? "Uploading…" : "A picture (door, chest, statue…)"}
+            <input type="file" accept="image/*" hidden onChange={async (e) => {
+              const f = e.target.files?.[0];
+              if (!f) return;
+              setBusy(true);
+              try {
+                const image = await uploadPicture(f);
+                await run({ op: "addToken", sceneId: scene.id, name: f.name.replace(/\.\w+$/, "").slice(0, 40), layer, image });
+                setOpen(false);
+              } catch (err) { alert((err as Error).message); } finally { setBusy(false); }
+            }} />
+          </label>
+        </div>
+      )}
+    </span>
+  );
+}
+
+// ----------------------------------------------------------------- map dialogs
+
+function imageSize(file: File): Promise<{ width: number; height: number }> {
+  return new Promise((ok, fail) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => { ok({ width: img.naturalWidth, height: img.naturalHeight }); URL.revokeObjectURL(url); };
+    img.onerror = () => { fail(new Error("That file isn't a picture the browser can read.")); URL.revokeObjectURL(url); };
+    img.src = url;
+  });
+}
+
+function NewMapDialog({ onClose, onDone }: { onClose: () => void; onDone: (id: string) => void }) {
+  const [name, setName] = useState("");
+  const [file, setFile] = useState<File | null>(null);
+  const [cols, setCols] = useState(30);
+  const [rows, setRows] = useState(20);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const create = async () => {
+    setBusy(true);
+    try {
+      let body: Record<string, unknown> = { op: "createScene", name: name || file?.name.replace(/\.\w+$/, "") || "New map" };
+      if (file) body = { ...body, image: await uploadPicture(file), ...(await imageSize(file)) };
+      else body = { ...body, cols, rows };
+      const r = await call<{ scene: { id: string } }>("/vtt", "POST", body);
+      onDone(r.scene.id);
+    } catch (e) { setError((e as Error).message); } finally { setBusy(false); }
+  };
+  return (
+    <div className="overlay" onClick={onClose}>
+      <div className="card dialog" role="dialog" aria-label="New map" onClick={(e) => e.stopPropagation()}>
+        <h3>New map</h3>
+        <label>Name<input value={name} onChange={(e) => setName(e.target.value)} placeholder="The Deadmines, first floor" /></label>
+        <label>Picture (optional)<input type="file" accept="image/png,image/jpeg,image/webp,image/gif" onChange={(e) => setFile(e.target.files?.[0] ?? null)} /></label>
+        {!file && (
+          <div className="row">
+            <label className="small">Squares across<input className="num" type="number" min={5} max={200} value={cols} onChange={(e) => setCols(Number(e.target.value))} /></label>
+            <label className="small">Squares down<input className="num" type="number" min={5} max={200} value={rows} onChange={(e) => setRows(Number(e.target.value))} /></label>
+          </div>
+        )}
+        <p className="muted small">{file ? "After it's made, use Map and grid to line the grid up with the picture." : "No picture: a plain grid to draw a scene on with tokens."}</p>
+        {error && <p className="error">{error}</p>}
+        <div className="row"><button className="primary grow" disabled={busy} onClick={create}>{busy ? "Uploading…" : "Make the map"}</button><button onClick={onClose}>Cancel</button></div>
+      </div>
+    </div>
+  );
+}
+
+function GridDialog({ scene, run, onClose, onDeleted }: { scene: SceneView; run: (b: Record<string, unknown>) => Promise<boolean>; onClose: () => void; onDeleted: () => void }) {
+  const [name, setName] = useState(scene.name);
+  const g = scene.grid;
+  const set = (grid: Partial<typeof g>) => run({ op: "updateScene", sceneId: scene.id, grid });
+  const across = Math.round((scene.width - g.offsetX) / g.size);
+  return (
+    <div className="overlay" onClick={onClose}>
+      <div className="card dialog" role="dialog" aria-label="Map and grid" onClick={(e) => e.stopPropagation()}>
+        <h3>Map and grid</h3>
+        <label>Name<input value={name} onChange={(e) => setName(e.target.value)} onBlur={() => name !== scene.name && run({ op: "updateScene", sceneId: scene.id, name })} /></label>
+        <p className="muted small">Line the grid up with the squares on your picture. The easiest way: count the squares across the picture and type that in, then nudge the offsets.</p>
+        <div className="row wrap">
+          <label className="small">Squares across<input className="num" type="number" min={1} max={300} defaultValue={across} key={across}
+            onBlur={(e) => { const n = Number(e.target.value); if (n > 0 && n !== across) set({ size: Math.round((scene.width - g.offsetX) / n) }); }} /></label>
+          <label className="small">Pixels per square<input className="num" type="number" min={10} max={400} value={g.size} onChange={(e) => set({ size: Number(e.target.value) })} /></label>
+        </div>
+        <div className="row wrap">
+          <label className="small">Offset right<input className="num" type="number" min={0} max={400} value={g.offsetX} onChange={(e) => set({ offsetX: Number(e.target.value) })} /></label>
+          <label className="small">Offset down<input className="num" type="number" min={0} max={400} value={g.offsetY} onChange={(e) => set({ offsetY: Number(e.target.value) })} /></label>
+          <label className="small">Feet per square<input className="num" type="number" min={1} max={100} value={g.feet} onChange={(e) => set({ feet: Number(e.target.value) })} /></label>
+        </div>
+        <label className="row small"><input type="checkbox" checked={g.show} onChange={(e) => set({ show: e.target.checked })} /> Show grid lines</label>
+        <div className="row between">
+          <button className="danger" onClick={async () => { if (confirm(`Delete ${scene.name} and its tokens?`) && await run({ op: "deleteScene", sceneId: scene.id })) onDeleted(); }}>Delete map</button>
+          <button className="primary" onClick={onClose}>Done</button>
+        </div>
+      </div>
+    </div>
+  );
+}

@@ -3,7 +3,7 @@
 import { randomBytes, scryptSync, timingSafeEqual } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { emptyEncounter, normalizeInventory, type Character, type Encounter, type PremadeEncounter } from "@azeroth/rules";
+import { emptyEncounter, emptyVtt, normalizeInventory, type Character, type Encounter, type PremadeEncounter, type VttState } from "@azeroth/rules";
 
 export interface Account {
   id: string;
@@ -132,6 +132,42 @@ export class Store {
 
   saveEncounter(e: Encounter) {
     writeJson(this.encounterFile(), e);
+  }
+
+  // ----- the tabletop: scenes and tokens in vtt.json, pictures in assets/
+  private vttFile() { return join(this.dir, "vtt.json"); }
+  private vttCache?: VttState;
+
+  getVtt(): VttState {
+    if (!this.vttCache) {
+      try { this.vttCache = existsSync(this.vttFile()) ? JSON.parse(readFileSync(this.vttFile(), "utf8")) : emptyVtt(); }
+      catch { this.vttCache = emptyVtt(); }
+    }
+    return structuredClone(this.vttCache!);
+  }
+
+  saveVtt(v: VttState) {
+    this.vttCache = structuredClone(v);
+    writeJson(this.vttFile(), v);
+  }
+
+  assetDir() {
+    const d = join(this.dir, "assets");
+    mkdirSync(d, { recursive: true });
+    return d;
+  }
+
+  /** Save an uploaded picture; returns its file name. */
+  saveAsset(bytes: Buffer, ext: string): string {
+    const name = `${newId()}.${ext}`;
+    writeFileSync(join(this.assetDir(), name), bytes);
+    return name;
+  }
+
+  assetPath(name: string): string | undefined {
+    if (!/^[a-f0-9]+\.(png|jpe?g|webp|gif)$/.test(name)) return undefined;
+    const f = join(this.assetDir(), name);
+    return existsSync(f) ? f : undefined;
   }
 
   getCharacter(id: string) {

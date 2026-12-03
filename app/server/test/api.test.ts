@@ -212,3 +212,67 @@ describe("server", () => {
     expect(again.getCharacter(id)?.state.hp).toBeGreaterThan(0);
   });
 });
+
+describe("the tabletop", () => {
+  let dm = "", ana = "", bo = "", anaChar = "", boChar = "", scene = "";
+  it("the DM makes a map; players see only the active one", async () => {
+    dm = (await call("/login", undefined, "POST", { name: "Dm", pin: "1234" })).json.token;
+    ana = (await call("/login", undefined, "POST", { name: "Ana", pin: "5678" })).json.token;
+    bo = (await call("/login", undefined, "POST", { name: "Bo", pin: "0000" })).json.token;
+    anaChar = (await call("/characters", ana, "POST", { ...hero, name: "Ana's hero" })).json.character.id;
+    boChar = (await call("/characters", bo, "POST", { ...hero, name: "Bo's hero" })).json.character.id;
+    expect((await call("/vtt", ana, "POST", { op: "createScene", name: "Nope" })).status).toBe(403);
+    const r = await call("/vtt", dm, "POST", { op: "createScene", name: "Cellar", cols: 20, rows: 10 });
+    scene = r.json.scene.id;
+    expect(r.json.scene).toMatchObject({ width: 1400, height: 700 });
+    await call("/vtt", dm, "POST", { op: "createScene", name: "Secret prep" });
+    expect((await call("/vtt", ana)).json.vtt.scenes.map((s: any) => s.name)).toEqual(["Cellar"]);
+    expect((await call("/vtt", dm)).json.vtt.scenes).toHaveLength(2);
+  });
+  it("tokens show live bars; players move only their own", async () => {
+    await call("/vtt", dm, "POST", { op: "addParty", sceneId: scene });
+    const toks = (await call("/vtt", ana)).json.vtt.scenes[0].tokens;
+    const mine = toks.find((t: any) => t.characterId === anaChar);
+    const his = toks.find((t: any) => t.characterId === boChar);
+    expect(mine).toMatchObject({ hp: 28, hpMax: 28, resource: { kind: "rage", max: 6 } });
+    expect((await call("/vtt", ana, "POST", { op: "move", sceneId: scene, tokenId: mine.id, x: 5.4, y: 99 })).status).toBe(200);
+    expect((await call("/vtt", ana, "POST", { op: "move", sceneId: scene, tokenId: his.id, x: 1, y: 1 })).status).toBe(403);
+    const moved = (await call("/vtt", bo)).json.vtt.scenes[0].tokens.find((t: any) => t.id === mine.id);
+    expect(moved).toMatchObject({ x: 5, y: 9 }); // snapped, kept on the map
+    await call(`/characters/${anaChar}/action`, ana, "POST", { type: "damage", amount: 5 });
+    expect((await call("/vtt", bo)).json.vtt.scenes[0].tokens.find((t: any) => t.id === mine.id).hp).toBe(23);
+  });
+  it("the fight goes on the map; hidden monsters and GM tokens stay secret, and players never see monster HP", async () => {
+    const def = { name: "Golem", level: 1, grade: "normal", type: "Mechanical", hp: 20, ac: 11, attacks: [], saves: 1, dc: 12, initBonus: 1, features: [] };
+    await call("/encounter", dm, "POST", { op: "addMonsters", def, count: 2, hidden: false });
+    await call("/encounter", dm, "POST", { op: "addMonsters", def: { ...def, name: "Lurker" }, count: 1, hidden: true });
+    await call("/vtt", dm, "POST", { op: "addToken", sceneId: scene, name: "Trap", layer: "gm" });
+    const dmToks = (await call("/vtt", dm)).json.vtt.scenes.find((s: any) => s.id === scene).tokens;
+    expect(dmToks.filter((t: any) => t.kind === "monster")).toHaveLength(3);
+    expect(dmToks.find((t: any) => t.name.startsWith("Lurker")).layer).toBe("gm");
+    expect(dmToks.find((t: any) => t.name.startsWith("Golem")).hp).toBe(20);
+    const pToks = (await call("/vtt", ana)).json.vtt.scenes[0].tokens;
+    expect(pToks.map((t: any) => t.name)).not.toContain("Trap");
+    expect(pToks.some((t: any) => t.name.startsWith("Lurker"))).toBe(false);
+    const golem = pToks.find((t: any) => t.name.startsWith("Golem"));
+    expect(golem.hp).toBeUndefined();
+    await call("/encounter", dm, "POST", { op: "monster", key: golem.entryKey, damage: 12 });
+    expect((await call("/vtt", ana)).json.vtt.scenes[0].tokens.find((t: any) => t.id === golem.id).status).toBe("bloodied");
+    // Reveal the lurker: its token moves to the Tokens layer.
+    const lurker = dmToks.find((t: any) => t.name.startsWith("Lurker"));
+    await call("/encounter", dm, "POST", { op: "monster", key: lurker.entryKey, hidden: false });
+    expect((await call("/vtt", ana)).json.vtt.scenes[0].tokens.find((t: any) => t.id === lurker.id).layer).toBe("objects");
+  });
+  it("pictures: only the DM uploads, and they need a sign-in to load", async () => {
+    const png = Buffer.from("89504e470d0a1a0a0000000d4948445200000001000000010806000000", "hex");
+    const up = (token: string) => fetch(base + "/api/vtt/asset", { method: "POST", headers: { authorization: `Bearer ${token}`, "content-type": "image/png" }, body: png });
+    expect((await up(ana)).status).toBe(403);
+    const file = (await (await up(dm)).json()).file;
+    expect(file).toMatch(/^[a-f0-9]+\.png$/);
+    expect((await fetch(`${base}/media/${file}`)).status).toBe(401);
+    const ok = await fetch(`${base}/media/${file}?t=${ana}`);
+    expect(ok.status).toBe(200);
+    expect(ok.headers.get("content-type")).toBe("image/png");
+    expect((await fetch(`${base}/media/../accounts.json?t=${ana}`)).status).not.toBe(200);
+  });
+});

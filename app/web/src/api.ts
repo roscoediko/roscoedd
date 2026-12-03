@@ -1,6 +1,6 @@
 // Talks to the laptop server. The token lives in localStorage so a phone stays signed in.
 
-import type { Character, Encounter } from "@azeroth/rules";
+import type { Character, Encounter, VttView } from "@azeroth/rules";
 
 export interface Account { id: string; name: string; role: "dm" | "player" }
 export interface LogLine { at: number; from: string; text: string }
@@ -38,7 +38,24 @@ export type ServerMessage =
   | { type: "encounter"; encounter: Encounter }
   | { type: "settings"; settings: { shopOpen: boolean } }
   | { type: "rest"; kind: "short" | "long" }
-  | ({ type: "log" } & LogLine);
+  | ({ type: "log" } & LogLine)
+  | { type: "vtt"; vtt: VttView }
+  | { type: "ping"; sceneId: string; from: string; at: { x: number; y: number } }
+  | { type: "ruler"; sceneId: string; from: string; a: { x: number; y: number } | null; b: { x: number; y: number } | null };
+
+/** Pings and rulers from other people at the table (the map listens for these). */
+export const tableEvents = new EventTarget();
+
+/** A picture's address (map or token). Image tags can't send the sign-in header, so it goes in the address. */
+export const mediaUrl = (file: string) => `/media/${file}?t=${getToken() ?? ""}`;
+
+/** Upload a picture (DM); returns its file name. */
+export async function uploadPicture(file: File): Promise<string> {
+  const res = await fetch("/api/vtt/asset", { method: "POST", headers: { "content-type": file.type, authorization: `Bearer ${getToken()}` }, body: file });
+  const json = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(json.error ?? `Upload failed (${res.status}).`);
+  return json.file;
+}
 
 /** Live connection; reconnects on its own when the Wi-Fi drops. */
 export function connect(onMessage: (m: ServerMessage) => void, onStatus: (online: boolean) => void) {
@@ -58,6 +75,7 @@ export function connect(onMessage: (m: ServerMessage) => void, onStatus: (online
   open();
   return {
     say(text: string) { if (ws?.readyState === WebSocket.OPEN) ws.send(JSON.stringify({ type: "log", text })); },
+    send(msg: unknown) { if (ws?.readyState === WebSocket.OPEN) ws.send(JSON.stringify(msg)); },
     close() { closed = true; ws?.close(); },
   };
 }

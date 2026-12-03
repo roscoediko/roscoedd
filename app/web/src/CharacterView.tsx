@@ -94,10 +94,12 @@ export function rollInitiative(ctx: Ctx, c: Character, sheet: Sheet, act: (a: Re
   ctx.roll({ title: "Initiative", dice: `1d20 + ${sheet.initiative}`, who: c.name, onResult: (total) => act({ type: "startCombat", initiative: total }) });
 }
 
-function Combat({ ctx, c, sheet }: { ctx: Ctx; c: Character; sheet: Sheet }) {
+/** The combat page. On the map it opens beside the board, and clicking an enemy token sets the target. */
+export function Combat({ ctx, c, sheet, mapTarget }: { ctx: Ctx; c: Character; sheet: Sheet; mapTarget?: string }) {
   const { error, act } = useAct(ctx, c);
   const [amount, setAmount] = useState("");
-  const [target, setTarget] = useState(c.state.comboTarget || "");
+  const [target, setTarget] = useState(mapTarget || c.state.comboTarget || "");
+  useEffect(() => { if (mapTarget) setTarget(mapTarget); }, [mapTarget]);
   const [openTracker, setOpenTracker] = useState<string | null>(null);
   const [openEffect, setOpenEffect] = useState<string | null>(null);
   const [attacking, setAttacking] = useState<{ weapon?: Sheet["attacks"][number]; technique?: KnownAbility } | null>(null);

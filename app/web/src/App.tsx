@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import type { Character, Encounter, GameData } from "@azeroth/rules";
-import { call, connect, getToken, setToken, type Account, type LogLine } from "./api";
+import type { Character, Encounter, GameData, VttView } from "@azeroth/rules";
+import { call, connect, getToken, setToken, tableEvents, type Account, type LogLine } from "./api";
+import { MapView } from "./Map";
 import { Login } from "./Login";
 import { CharacterList } from "./CharacterList";
 import { CharacterForm } from "./CharacterForm";
@@ -26,6 +27,10 @@ export interface Ctx {
   /** Open the roll window (digital or physical dice). */
   roll(req: RollRequest): void;
   go(path: string): void;
+  /** The tabletop: maps and tokens as this viewer may see them. */
+  vtt: VttView | null;
+  /** Send a live message (map pings and the ruler). */
+  send(msg: unknown): void;
 }
 
 function useRoute() {
@@ -50,6 +55,7 @@ export function App() {
   const [encounter, setEncounter] = useState<Encounter | null>(null);
   const [settings, setSettings] = useState({ shopOpen: true });
   const [restCall, setRestCall] = useState(0);
+  const [vtt, setVtt] = useState<VttView | null>(null);
   const [toast, setToast] = useState<string>("");
   const toastTimer = useRef<number>();
   const showToast = (msg: string) => {
@@ -82,6 +88,7 @@ export function App() {
     load();
     call<{ encounter: Encounter }>("/encounter").then((r) => setEncounter(r.encounter)).catch(() => {});
     call<{ shopOpen: boolean }>("/settings").then(setSettings).catch(() => {});
+    call<{ vtt: VttView }>("/vtt").then((r) => setVtt(r.vtt)).catch(() => {});
     conn.current = connect(
       (m) => {
         if (m.type === "character" && !knownOwners.current.has(m.character.owner)) load(); // a new player joined
@@ -92,7 +99,9 @@ export function App() {
         if (m.type === "settings") setSettings(m.settings);
         if (m.type === "rest" && m.kind === "short") setRestCall(Date.now());
         if (m.type === "log") setLog((l) => [...l.slice(-199), m]);
-        if (m.type === "hello") load(); // catch up after a reconnect
+        if (m.type === "vtt") setVtt(m.vtt);
+        if (m.type === "ping" || m.type === "ruler") tableEvents.dispatchEvent(new CustomEvent("table", { detail: m }));
+        if (m.type === "hello") { load(); call<{ vtt: VttView }>("/vtt").then((r) => setVtt(r.vtt)).catch(() => {}); } // catch up after a reconnect
       },
       setOnline,
     );
@@ -103,7 +112,8 @@ export function App() {
     () =>
       data && account
         ? {
-            data, account, accounts, characters, log, online, encounter, settings, restCall,
+            data, account, accounts, characters, log, online, encounter, settings, restCall, vtt,
+            send: (msg) => conn.current?.send(msg),
             async act(id, action) {
               try {
                 const r = await call<{ character: Character }>(`/characters/${id}/action`, "POST", action);
@@ -119,7 +129,7 @@ export function App() {
             go: (path) => { location.hash = path; },
           }
         : null,
-    [data, account, accounts, characters, log, online, encounter, settings, restCall],
+    [data, account, accounts, characters, log, online, encounter, settings, restCall, vtt],
   );
 
   if (loadError) return <div className="center"><p className="error">{loadError}</p><button onClick={() => location.reload()}>Retry</button></div>;
@@ -138,6 +148,7 @@ export function App() {
   let page: JSX.Element;
   if (parts[0] === "new") page = <CharacterForm ctx={ctx} />;
   else if (parts[0] === "battle") page = <Battle ctx={ctx} />;
+  else if (parts[0] === "map") page = <MapView ctx={ctx} />;
   else if (parts[0] === "c" && parts[1]) {
     const c = characters.find((x) => x.id === parts[1]);
     if (!c) page = <p className="muted">Character not found. <a href="#/">Back</a></p>;
@@ -146,9 +157,10 @@ export function App() {
   } else page = <CharacterList ctx={ctx} />;
 
   return (
-    <div className="app">
+    <div className={parts[0] === "map" ? "app app-map" : "app"}>
       <header className="top">
         <a href="#/" className="brand">Heroes of Azeroth</a>
+        <a href="#/map" className={`nav-link ${parts[0] === "map" ? "on" : ""}`}>Map</a>
         {account.role === "dm" && <a href="#/battle" className={`nav-link ${parts[0] === "battle" ? "on" : ""}`}>Battle</a>}
         {account.role === "dm" && <a href="#/" className={`nav-link ${!parts[0] ? "on" : ""}`}>Party</a>}
         <span className={`dot ${online ? "on" : "off"}`} title={online ? "Connected" : "Reconnecting…"} />
