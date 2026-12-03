@@ -344,10 +344,27 @@ describe("the tabletop", () => {
     expect(bot.turnStart).toMatchObject({ x: bot.x, y: bot.y });
     expect(bot.speed).toBe(30);
   });
-  it("pictures: only the DM uploads, and they need a sign-in to load", async () => {
+  it("a player's portrait goes on the sheet and on their token; their own token picture wins", async () => {
+    const png = Buffer.from("89504e470d0a1a0a0000000d4948445200000001000000010806000000", "hex");
+    const up = async () => (await (await fetch(base + "/api/vtt/asset", { method: "POST", headers: { authorization: `Bearer ${ana}`, "content-type": "image/png" }, body: png })).json()).file;
+    const face = await up(), tokenPic = await up();
+    expect((await call(`/characters/${anaChar}/pictures`, bo, "POST", { portrait: face })).status).toBe(404); // not Bo's
+    expect((await call(`/characters/${anaChar}/pictures`, ana, "POST", { portrait: "nope.png" })).status).toBe(400);
+    expect((await call(`/characters/${anaChar}/pictures`, ana, "POST", { portrait: face })).json.character.portrait).toBe(face);
+    const tokenOf = async () => (await call("/vtt", bo)).json.vtt.scenes[0].tokens.find((t: any) => t.characterId === anaChar);
+    expect((await tokenOf()).image).toBe(face);
+    await call(`/characters/${anaChar}/pictures`, ana, "POST", { tokenImage: tokenPic });
+    expect((await tokenOf()).image).toBe(tokenPic);
+    await call(`/characters/${anaChar}/pictures`, ana, "POST", { tokenImage: null });
+    expect((await tokenOf()).image).toBe(face);
+    // Saving the sheet keeps the pictures.
+    const c = (await call(`/characters/${anaChar}`, ana)).json.character;
+    expect((await call(`/characters/${anaChar}`, ana, "PUT", { ...c, notes: "hi" })).json.character.portrait).toBe(face);
+  });
+  it("pictures: anyone signed in uploads, and they need a sign-in to load", async () => {
     const png = Buffer.from("89504e470d0a1a0a0000000d4948445200000001000000010806000000", "hex");
     const up = (token: string) => fetch(base + "/api/vtt/asset", { method: "POST", headers: { authorization: `Bearer ${token}`, "content-type": "image/png" }, body: png });
-    expect((await up(ana)).status).toBe(403);
+    expect((await up(ana)).status).toBe(200); // players upload their own portraits and tokens
     const file = (await (await up(dm)).json()).file;
     expect(file).toMatch(/^[a-f0-9]+\.png$/);
     expect((await fetch(`${base}/media/${file}`)).status).toBe(401);

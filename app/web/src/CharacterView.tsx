@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { CONDITIONS, conditionInfo, derive, formatMoney, lookup, supportOf, tierFor, type Character, type KnownAbility, type Sheet } from "@azeroth/rules";
-import { call } from "./api";
+import { call, mediaUrl, uploadPicture } from "./api";
 import type { Ctx } from "./App";
 import { Bar } from "./CharacterList";
 import { LogPanel } from "./LogPanel";
@@ -37,9 +37,12 @@ export function CharacterView({ ctx, c, tab }: { ctx: Ctx; c: Character; tab: st
   return (
     <div className="stack">
       <div className="row between wrap">
-        <div>
+        <div className="row">
+          {c.portrait && <img className="portrait" src={mediaUrl(c.portrait)} alt="" />}
+          <div>
           <h2>{c.name}</h2>
           <div className="muted">Level {c.level} {race?.name} {cls.name}{talentSummary(ctx, c) ? ` · ${talentSummary(ctx, c)}` : ""}</div>
+          </div>
         </div>
         <span className="row">
           {canLevel && <button className={pending ? "primary" : "ghost"} onClick={() => setLevelUp(true)}>Level up{pending ? "!" : ""}</button>}
@@ -574,6 +577,50 @@ function AbilityList({ ctx, c, sheet, compact, target, onAttack }: {
 
 // ----------------------------------------------------------------- sheet
 
+/** The character's portrait (sheet) and token picture (map). The token uses the portrait unless it has its own. */
+function Pictures({ c }: { c: Character }) {
+  const [busy, setBusy] = useState("");
+  const [error, setError] = useState("");
+  const set = async (key: "portrait" | "tokenImage", file: File | null) => {
+    setBusy(key);
+    setError("");
+    try {
+      const value = file ? await uploadPicture(file) : null;
+      await call(`/characters/${c.id}/pictures`, "POST", { [key]: value });
+    } catch (e) { setError((e as Error).message); } finally { setBusy(""); }
+  };
+  const token = c.tokenImage ?? c.portrait;
+  const picker = (key: "portrait" | "tokenImage", label: string) => (
+    <label className="button small">{busy === key ? "Uploading…" : label}
+      <input type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ""; if (f) set(key, f); }} />
+    </label>
+  );
+  return (
+    <section className="card pictures">
+      <h3>Pictures</h3>
+      <div className="row wrap pics">
+        <div className="pic">
+          {c.portrait ? <img className="portrait big" src={mediaUrl(c.portrait)} alt="Portrait" /> : <div className="portrait big empty">No portrait</div>}
+          <div className="row wrap">
+            {picker("portrait", c.portrait ? "Change portrait" : "Add a portrait")}
+            {c.portrait && <button className="small ghost" onClick={() => set("portrait", null)}>Remove</button>}
+          </div>
+        </div>
+        <div className="pic">
+          {token ? <img className="token-preview" src={mediaUrl(token)} alt="Token" /> : <div className="token-preview empty">{c.name.split(/\s+/).map((w) => w[0]).join("").slice(0, 2)}</div>}
+          <span className="muted small">{c.tokenImage ? "Map token" : c.portrait ? "Map token (uses the portrait)" : "Map token"}</span>
+          <div className="row wrap">
+            {picker("tokenImage", c.tokenImage ? "Change token" : "Own token picture")}
+            {c.tokenImage && <button className="small ghost" onClick={() => set("tokenImage", null)}>Use the portrait</button>}
+          </div>
+        </div>
+      </div>
+      <p className="muted small">PNG or JPEG, up to 5 MB. Tokens are cut to a circle, so keep the face in the middle.</p>
+      {error && <p className="error">{error}</p>}
+    </section>
+  );
+}
+
 function SheetTab({ ctx, c, sheet }: { ctx: Ctx; c: Character; sheet: Sheet }) {
   const [notes, setNotes] = useState(c.notes);
   const [saved, setSaved] = useState(true);
@@ -584,6 +631,7 @@ function SheetTab({ ctx, c, sheet }: { ctx: Ctx; c: Character; sheet: Sheet }) {
   const bg = ctx.data.backgrounds.find((b) => b.id === c.background);
   return (
     <div className="stack">
+      <Pictures c={c} />
       <section className="card">
         <div className="scores">
           {(Object.keys(NAMES) as (keyof typeof NAMES)[]).map((id) => (

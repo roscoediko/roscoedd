@@ -582,6 +582,23 @@ export function createApp(store: Store, data: GameData, webDir: string) {
       if (names.length) pushLog(`${acc.name} granted a level: ${names.join(", ")} can level up.`, acc.name);
       return json(200, { granted: names.length });
     }
+    // A character's pictures: portrait (sheet) and token. Owner or DM; null removes one.
+    const pic = path.match(/^\/api\/characters\/([a-f0-9]+)\/pictures$/);
+    if (pic && method === "POST") {
+      const c = owned(acc, pic[1]);
+      const b = await body(req);
+      const next = { ...c };
+      for (const key of ["portrait", "tokenImage"] as const) {
+        if (b[key] === null) delete next[key];
+        else if (typeof b[key] === "string") {
+          if (!store.assetPath(b[key])) throw new HttpError(400, "Upload the picture first.");
+          next[key] = b[key];
+        }
+      }
+      store.saveCharacter(next);
+      pushCharacter(next);
+      return json(200, { character: next });
+    }
     // Take a level: the hit die roll (or the average) and any Ability Score Improvement.
     const lu = path.match(/^\/api\/characters\/([a-f0-9]+)\/levelup$/);
     if (lu && method === "POST") {

@@ -95,6 +95,14 @@ Monsters you add hidden on the Battle screen go on the GM only layer, and move t
 - **Ping:** long-press the map, or use the Ping tool, to flash a spot on everyone's screen.
 - Drag the empty map to pan. Scroll or pinch to zoom, and press **Fit** to see the whole map.
 
+## Character pictures
+
+On a character's **Sheet** tab, the **Pictures** card takes two pictures (PNG or JPEG, up to 5 MB):
+- **Portrait:** shows next to the character's name and on the party list.
+- **Token picture:** used for their token on the map. Without one, the token uses the portrait.
+
+Players set their own; the DM can set anyone's. The map token updates for everyone straight away. If the DM gives a token its own picture on the map, that one wins.
+
 ## Deleting a character
 
 Open the character, tap **Edit**, and at the bottom tap **Delete…**, then type the character's name to confirm. Their tokens leave the map and they leave the turn order. Players can delete their own characters; the DM can delete anyone's. It can't be undone, except from a backup of the campaign folder.

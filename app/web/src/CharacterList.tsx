@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { derive, type Character } from "@azeroth/rules";
-import { call } from "./api";
+import { call, mediaUrl } from "./api";
 import type { Ctx } from "./App";
 import { Tracker } from "./Tracker";
 import { LogPanel } from "./LogPanel";
@@ -31,7 +31,7 @@ export function CharacterList({ ctx }: { ctx: Ctx }) {
     return (
       <div key={c.id} className={`card char-card ${isTurn ? "their-turn" : ""} ${selected.includes(c.id) ? "selected" : ""}`}>
         <div className="row between">
-          <a href={`#/c/${c.id}/combat`} className="char-link"><strong>{c.name}</strong></a>
+          <a href={`#/c/${c.id}/combat`} className="char-link row">{c.portrait && <img className="portrait tiny" src={mediaUrl(c.portrait)} alt="" />}<strong>{c.name}</strong></a>
           <span className="row">
             {(c.pendingLevels ?? 0) > 0 && <span className="tag levelup">Level up!</span>}
             {c.state.inCombat && <span className="tag warn">{isTurn ? "Their turn" : "In combat"}</span>}

@@ -393,6 +393,10 @@ export interface Character {
   id: string;
   owner: string;
   name: string;
+  /** A picture for the sheet (asset file name), uploaded by the player. */
+  portrait?: string;
+  /** A picture for the map token; the portrait is used when there isn't one. */
+  tokenImage?: string;
   race: string;
   classId: string;
   level: number;

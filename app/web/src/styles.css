@@ -385,3 +385,10 @@ ul.chips { list-style: none; padding: 0; } ul.chips .chip { display: inline-flex
 .app-screen .init-chip { font-size: 1.05rem; min-height: 38px; }
 .screen-full { position: absolute; right: 10px; bottom: 10px; z-index: 30; opacity: .6; }
 .screen-full:hover { opacity: 1; }
+
+.portrait { width: 56px; height: 56px; border-radius: 12px; object-fit: cover; border: 2px solid var(--gold); flex: none; }
+.portrait.tiny { width: 30px; height: 30px; border-radius: 8px; border-width: 1px; }
+.portrait.big { width: 140px; height: 180px; }
+.portrait.empty, .token-preview.empty { display: grid; place-items: center; color: var(--muted); background: var(--panel-2); font-size: .85rem; }
+.token-preview { width: 90px; height: 90px; border-radius: 50%; object-fit: cover; border: 3px solid rgba(0,0,0,.6); box-shadow: 0 0 0 2px var(--gold); font-weight: 700; font-size: 1.4rem !important; color: #fff; }
+.pics { gap: 24px; align-items: flex-start; } .pic { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }

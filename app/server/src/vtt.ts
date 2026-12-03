@@ -44,6 +44,7 @@ export function createVtt({ data, store, broadcast, pushLog }: Deps) {
       resource: { value: c.state.resource, max: s.resource.max, kind: s.resource.kind },
       conditions: c.state.conditions, owner: c.owner,
       speed: raceSpeed(data.races.find((r) => r.id === c.race)?.speed),
+      image: c.tokenImage ?? c.portrait,
     };
   };
   const viewFor = (acc: Account) => vttView(store.getVtt(), store.getEncounter(), bars, acc.role === "dm", acc.id);
@@ -119,7 +120,7 @@ export function createVtt({ data, store, broadcast, pushLog }: Deps) {
     let n = 0;
     for await (const chunk of req) {
       n += chunk.length;
-      if (n > limit) throw new VttError(413, "That picture is too big (15 MB at most).");
+      if (n > limit) throw new VttError(413, `That picture is too big (${Math.round(limit / 1024 / 1024)} MB at most).`);
       chunks.push(chunk as Buffer);
     }
     return Buffer.concat(chunks);
@@ -139,10 +140,10 @@ export function createVtt({ data, store, broadcast, pushLog }: Deps) {
   async function handle(acc: Account, req: IncomingMessage, path: string, method: string, body: () => Promise<any>): Promise<unknown | undefined> {
     if (path === "/api/vtt" && method === "GET") return { vtt: viewFor(acc) };
     if (path === "/api/vtt/asset" && method === "POST") {
-      if (acc.role !== "dm") throw new VttError(403, "Only the DM uploads pictures.");
+      // Anyone can upload (players for their own portrait and token); players' pictures are kept smaller.
       const ext = IMAGE_TYPES[String(req.headers["content-type"] ?? "").split(";")[0]];
       if (!ext) throw new VttError(400, "Use a PNG, JPEG, WebP or GIF picture.");
-      const bytes = await readBody(req, MAX_UPLOAD);
+      const bytes = await readBody(req, acc.role === "dm" ? MAX_UPLOAD : 5 * 1024 * 1024);
       if (!bytes.length) throw new VttError(400, "That file is empty.");
       return { file: store.saveAsset(bytes, ext) };
     }

@@ -305,6 +305,8 @@ export interface CharacterBars {
   conditions: string[];
   owner: string;
   speed: number;
+  /** The character's own token picture (or portrait). */
+  image?: string;
 }
 
 /**
@@ -331,7 +333,8 @@ export function vttView(v: VttState, e: Encounter, bars: (characterId: string) =
         .map((t): TokenView => {
           if (t.characterId) {
             const b = bars(t.characterId);
-            return b ? { ...t, hp: b.hp, hpMax: b.hpMax, tempHp: b.tempHp, resource: b.resource, conditions: b.conditions, owner: b.owner, speed: b.speed } : t;
+            // A picture the DM set on the token wins; otherwise the player's own token picture or portrait.
+            return b ? { ...t, hp: b.hp, hpMax: b.hpMax, tempHp: b.tempHp, resource: b.resource, conditions: b.conditions, owner: b.owner, speed: b.speed, image: t.image ?? b.image } : t;
           }
           const m = t.entryKey ? e.entries.find((x) => x.key === t.entryKey)?.monster : undefined;
           if (!m) return t;
