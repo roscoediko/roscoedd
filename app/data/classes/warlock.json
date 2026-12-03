@@ -909,7 +909,7 @@
     "120 ft",
     "Mana 3 / 5 / 7"
    ],
-   "text": "Make a ranged spell attack. On a hit, the target takes **2d6** Shadow damage. *Rank II: 5d6. Rank III: 10d6.*",
+   "text": "Make a ranged spell attack. On a hit, the target takes **2d6** Shadow damage. *Rank II: 5d6. Rank III: 9d6.*",
    "action": "Action",
    "school": "Shadow",
    "range": "120 ft",
@@ -927,7 +927,7 @@
    "ranks": [
     "2d6",
     "5d6",
-    "10d6"
+    "9d6"
    ],
    "level": 1
   },

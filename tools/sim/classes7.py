@@ -1349,7 +1349,7 @@ class Warlock(Az):
 
     def bolt(self, battle, tgt, free_rank1=False):
         d, r = battle.dice, self.r
-        n = 2 if free_rank1 else (2, 5, 10)[r - 1]                     # Shadow Bolt 2d6 / 5d6 / 10d6
+        n = 2 if free_rank1 else (2, 5, 9)[r - 1]                      # Shadow Bolt 2d6 / 5d6 / 9d6
         hit, crit, _ = battle.attack_roll(self, tgt, self.spell_atk, 0, False)
         if hit:
             battle.deal(self, tgt, d.d(6, n * (2 if crit else 1)) + self.gear + self.m("int") + self.tal("shadow_mastery"))
@@ -1738,8 +1738,8 @@ class Shaman(Az):
         hurt = sorted([p for p in pats if p.down or self.pct(p) < 0.7], key=self.pct)
         ch_cost = (10 if r < 3 else 12) - self.tal("tidal_focus")
         if self.level >= 10 and len(hurt) >= 2 and self.mana >= ch_cost:
-            self.spend(ch_cost)                                      # Chain Heal (10th): 3d8, Rank III 5d8
-            amt = d.d(8, 4 if r < 3 else 5) + self.m("spi") + 2 * self.tal("purification")
+            self.spend(ch_cost)                                      # Chain Heal (10th): 5d8, Rank III 6d8
+            amt = d.d(8, 5 if r < 3 else 6) + self.m("spi") + 2 * self.tal("purification")
             for i, p in enumerate(hurt[:3]):
                 battle.heal(self, p, amt if i == 0 else amt // 2)
             if self.tal("ancestral_healing") and not hurt[0].down:

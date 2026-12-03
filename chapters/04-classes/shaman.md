@@ -197,7 +197,7 @@ Three balls of lightning circle you for 10 minutes. When a creature hits you wit
 As the priest's Resurrection: a creature that died within the last hour returns to life with a quarter of its hit points and Mana. You can't cast this spell while in combat.
 
 **Chain Heal** · *Nature · Action · 60 ft · Mana 10 / 12 (Rank II and III only)*
-A creature you can see regains **4d8** + your Spirit modifier hit points. The healing then jumps to up to two more allies, each within 30 feet of the one before. Each regains half as much. *Rank III: 5d8.*
+A creature you can see regains **5d8** + your Spirit modifier hit points. The healing then jumps to up to two more allies, each within 30 feet of the one before. Each regains half as much. *Rank III: 6d8.*
 
 **Cure Poison / Cure Disease** · *Nature · Action · Touch · Mana 2*
 End one poison (or one disease) on the target.

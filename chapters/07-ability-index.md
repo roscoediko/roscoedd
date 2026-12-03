@@ -390,7 +390,7 @@ These tables are **generated from the class chapters** by `tools/build_index.py`
 | 9 | Magma Totem | Totem · Bonus Action · Fire · 4 / 6 Mana | At the start of each of your turns, each hostile creature within 10 ft takes 2d4 Fire damage (III 3d4). |
 | 9 | Mana Spring Totem | Totem · Bonus Action · Water · 3 / 4 Mana | At the start of each of your turns, affected creatures regain 2 Mana (III 3). |
 | 10 | Astral Recall | Nature · 1 minute · Self · Mana 4 | You teleport to the inn you last rested at as your home. Once you cast this spell, you can't do so again until you finish a long rest. |
-| 10 | Chain Heal | Nature · Action · 60 ft · Mana 10 / 12 (Rank II and III only) | A creature you can see regains 4d8 + your Spirit modifier hit points. The healing then jumps to up to two more allies, each within 30 feet of the… |
+| 10 | Chain Heal | Nature · Action · 60 ft · Mana 10 / 12 (Rank II and III only) | A creature you can see regains 5d8 + your Spirit modifier hit points. The healing then jumps to up to two more allies, each within 30 feet of the… |
 | 10 | Fire Resistance Totem | Totem · Bonus Action · Water · 2 Mana | Minor resistance to Fire damage. |
 | 10 | Grounding Totem | Totem · Bonus Action · Air · 2 Mana | The next harmful spell that targets an affected creature targets the totem instead, destroying it. |
 | 10 | Nature Resistance Totem | Totem · Bonus Action · Air · 2 Mana | Minor resistance to Nature damage. |

@@ -590,7 +590,7 @@
     "60 ft",
     "Mana 10 / 12 (Rank II and III only)"
    ],
-   "text": "A creature you can see regains **4d8** + your Spirit modifier hit points. The healing then jumps to up to two more allies, each within 30 feet of the one before. Each regains half as much. *Rank III: 5d8.*",
+   "text": "A creature you can see regains **5d8** + your Spirit modifier hit points. The healing then jumps to up to two more allies, each within 30 feet of the one before. Each regains half as much. *Rank III: 6d8.*",
    "action": "Action",
    "school": "Nature",
    "range": "60 ft",
@@ -607,8 +607,8 @@
    "perRest": null,
    "ranks": [
     null,
-    "4d8",
-    "5d8"
+    "5d8",
+    "6d8"
    ],
    "level": 10
   },
