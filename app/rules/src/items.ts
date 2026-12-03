@@ -1,7 +1,7 @@
 // Consumables and buffs (Chapter 5 Cooking and First Aid, Chapter 6 Food and Drink and Potions).
 
 import { gearRef } from "./inventory";
-import type { BuffEffects, GameData, InventoryItem } from "./types";
+import type { BuffEffects, GameData, InventoryItem, LootProps, Scores } from "./types";
 
 export type ItemKind = "food" | "drink" | "cooked" | "potion-heal" | "potion-mana" | "bandage" | "other";
 
@@ -71,6 +71,8 @@ export function normalizeInventory(raw: unknown, data?: GameData): InventoryItem
           name: it.name.slice(0, 80),
           qty: Math.max(0, Math.min(999, Math.trunc(Number(it.qty) || 1))),
           ref: typeof it.ref === "string" ? it.ref.slice(0, 80) : undefined,
+          ...(it.conjured ? { conjured: true } : {}),
+          ...(it.loot ? { loot: cleanLoot(it.loot) } : {}),
         };
       }
       return null;
@@ -90,4 +92,30 @@ function guessRef(name: string, data: GameData): string | undefined {
   if (/water/i.test(name)) return `drink:${data.items.drink.find((d) => d.tier === 1)?.id}`;
   if (/ration/i.test(name)) return `food:${data.items.food.find((f) => f.tier === 1)?.id}`;
   return undefined;
+}
+
+const QUALITIES = ["poor", "common", "uncommon", "rare", "epic", "legendary"] as const;
+const GEAR_SLOTS = ["head", "shoulders", "chest", "wrists", "hands", "waist", "legs", "feet", "neck", "back", "ring", "trinket", "mainHand", "offHand", "ranged", "shield"] as const;
+
+/** Loot properties from a request or a save, kept to sane values. */
+export function cleanLoot(raw: unknown): LootProps {
+  const l = (raw && typeof raw === "object" ? raw : {}) as Record<string, any>;
+  const int = (v: unknown, lo: number, hi: number) => Math.max(lo, Math.min(hi, Math.trunc(Number(v) || 0)));
+  const scores: Partial<Scores> = {};
+  for (const id of ["str", "agi", "sta", "int", "spi", "pre"] as const) {
+    const v = int(l.scores?.[id], 0, 3);
+    if (v) scores[id] = v;
+  }
+  const out: LootProps = {
+    quality: QUALITIES.includes(l.quality) ? l.quality : "common",
+    value: int(l.value, 0, 100_000_000),
+  };
+  if (GEAR_SLOTS.includes(l.slot)) out.slot = l.slot;
+  if (int(l.weapon, 0, 5)) out.weapon = int(l.weapon, 0, 5);
+  if (int(l.ac, 0, 5)) out.ac = int(l.ac, 0, 5);
+  if (Object.keys(scores).length) out.scores = scores;
+  if (int(l.spell, 0, 5)) out.spell = int(l.spell, 0, 5);
+  if (int(l.heal, 0, 5)) out.heal = int(l.heal, 0, 5);
+  if (typeof l.text === "string" && l.text.trim()) out.text = l.text.trim().slice(0, 600);
+  return out;
 }

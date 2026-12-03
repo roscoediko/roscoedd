@@ -6,7 +6,7 @@ import type { IncomingMessage, ServerResponse } from "node:http";
 import { extname, join, normalize, resolve } from "node:path";
 import { WebSocketServer, type WebSocket } from "ws";
 import {
-  applyLevelUp,
+  applyLevelUp, addItem, WORN_SLOTS, formatMoney,
   ABILITY_IDS, addComboPoints, changeStance, deathSave, derive, endCombat, endTurn, freshState, gainResource,
   heal, longRest, setTempHp, startingGear, useItem, removeBuff, addBuff, clearBuffs, weaponAttack, normalizeInventory, setTalents, respec, talentProblems,
   advance, current, derive as deriveSheet, emptyEncounter, receive, removeEntry, startTurn, tickBuff, toggleEconomy, upsert,
@@ -83,6 +83,11 @@ function sanitizeGear(input: any, data: GameData): Pick<Character, "equipment" |
     equipment: {
       armor: str(eq.armor), shield: !!eq.shield, mainHand: str(eq.mainHand), offHand: str(eq.offHand), ranged: str(eq.ranged),
       quality: { chest: num(eq.quality?.chest ?? 0, 0, 5, "Armor bonus"), weapon: num(eq.quality?.weapon ?? 0, 0, 5, "Weapon bonus") },
+      worn: Object.fromEntries(
+        ["mainHand", "offHand", "ranged", "armor", "shield", ...WORN_SLOTS.map((w) => w.id)]
+          .map((k) => [k, eq.worn?.[k] ? normalizeInventory([eq.worn[k]], data)[0] : undefined])
+          .filter(([, v]) => v),
+      ),
     },
     money: num(input.money ?? 0, 0, 100_000_000, "Money"),
     inventory: normalizeInventory(input.inventory, data),
@@ -165,9 +170,9 @@ function applyAction(c: Character, data: GameData, a: any, acc: Account, shopOpe
       if (!shopOpen && acc.role !== "dm") throw new HttpError(409, "The shop is closed: there's no merchant here. Ask your DM.");
       return a.type === "buy" ? buy(c, data, String(a.ref), Math.abs(n(a.qty)) || 1) : sell(c, data, String(a.uid), Math.abs(n(a.qty)) || 1);
     case "discard": return discard(c, String(a.uid), Math.abs(n(a.qty)) || 1);
-    case "equip": return equip(c, data, String(a.uid), ["mainHand", "offHand", "ranged"].includes(a.slot) ? a.slot : undefined);
+    case "equip": return equip(c, data, String(a.uid), ["mainHand", "offHand", "ranged", ...WORN_SLOTS.map((w) => w.id)].includes(a.slot) ? a.slot : undefined);
     case "unequip":
-      if (!["mainHand", "offHand", "ranged", "armor", "shield"].includes(a.slot)) throw new HttpError(400, "Unknown slot.");
+      if (!["mainHand", "offHand", "ranged", "armor", "shield", ...WORN_SLOTS.map((w) => w.id)].includes(a.slot)) throw new HttpError(400, "Unknown slot.");
       return unequip(c, data, a.slot);
     case "eat": return eat(c, data, String(a.uid), a.total == null ? undefined : Math.abs(n(a.total)));
     case "useTracker": return useTracker(c, data, String(a.trackerId), { total: a.total == null ? undefined : Math.abs(n(a.total)) });
@@ -447,6 +452,37 @@ export function createApp(store: Store, data: GameData, webDir: string) {
       pushLog(b.kind === "long" ? `${acc.name}: the party takes a long rest.` : `${acc.name}: the party takes a short rest. Spend Hit Dice and eat on your Rest tab.`, acc.name);
       for (const s of sockets) send(s.ws, { type: "rest", kind: b.kind === "long" ? "long" : "short" });
       return json(200, {});
+    }
+    // DM: hand out loot. Each item goes into a character's bags; coins are added to their purse.
+    if (path === "/api/loot/give" && method === "POST") {
+      if (acc.role !== "dm") throw new HttpError(403, "Only the DM can do that.");
+      const b = await body(req);
+      const changed = new Map<string, Character>();
+      const lines = new Map<string, string[]>();
+      const get = (id: string) => changed.get(id) ?? structuredClone(store.getCharacter(id) ?? null);
+      for (const g of (Array.isArray(b.items) ? b.items : []).slice(0, 100)) {
+        const ch = get(String(g?.characterId));
+        const item = normalizeInventory([g?.item], data)[0];
+        if (!ch || !item) continue;
+        const { uid: _uid, ...rest } = item;
+        addItem(ch, rest);
+        changed.set(ch.id, ch);
+        lines.set(ch.id, [...(lines.get(ch.id) ?? []), `${item.qty > 1 ? `${item.qty} × ` : ""}${item.name}`]);
+      }
+      for (const g of (Array.isArray(b.coins) ? b.coins : []).slice(0, 20)) {
+        const ch = get(String(g?.characterId));
+        const amount = Math.max(0, Math.min(10_000_000, Math.trunc(Number(g?.amount) || 0)));
+        if (!ch || !amount) continue;
+        ch.money += amount;
+        changed.set(ch.id, ch);
+        lines.set(ch.id, [...(lines.get(ch.id) ?? []), formatMoney(amount)]);
+      }
+      for (const ch of changed.values()) {
+        store.saveCharacter(ch);
+        pushCharacter(ch);
+        pushLog(`Loot: ${ch.name} gets ${lines.get(ch.id)!.join(", ")}.`, acc.name);
+      }
+      return json(200, { characters: changed.size });
     }
     // DM: grant a level to the party (or to the ticked characters). Players then take it with Level up.
     if (path === "/api/party/levelup" && method === "POST") {

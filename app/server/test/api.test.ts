@@ -139,6 +139,18 @@ describe("server", () => {
     expect([r.json.character.level, r.json.character.pendingLevels, r.json.character.hpRolls]).toEqual([before.level + 1, 0, { [String(before.level + 1)]: 7 }]);
     expect((await call(`/characters/${id}/levelup`, p1, "POST", {})).status).toBe(403);
   });
+  it("loot: the DM hands out items and coins; players can't", async () => {
+    const before = (await call(`/characters/${id}`, dm)).json.character;
+    const item = { name: "Rough Belt of the Monkey", qty: 1, loot: { quality: "uncommon", slot: "waist", value: 200, scores: { agi: 9 } } };
+    expect((await call("/loot/give", p1, "POST", { items: [{ characterId: id, item }] })).status).toBe(403);
+    await call("/loot/give", dm, "POST", { items: [{ characterId: id, item }], coins: [{ characterId: id, amount: 150 }] });
+    const after = (await call(`/characters/${id}`, dm)).json.character;
+    expect(after.money).toBe(before.money + 150);
+    const belt = after.inventory.find((i: any) => i.name === item.name);
+    expect(belt.loot.scores).toEqual({ agi: 3 }); // cleaned to sane values
+    const worn = await call(`/characters/${id}/action`, p1, "POST", { type: "equip", uid: belt.uid });
+    expect(worn.json.character.equipment.worn.waist.name).toBe(item.name);
+  });
   it("saves to disk and reloads", () => {
     const again = new Store(dir);
     expect(again.getCharacter(id)?.state.hp).toBeGreaterThan(0);

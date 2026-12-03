@@ -1,7 +1,7 @@
 // The Inventory tab: coins, what you're wearing, your bags (tap for details), and the shop.
 
 import { useState } from "react";
-import { formatMoney, itemInfo, lookup, shopItems, type Character } from "@azeroth/rules";
+import { WORN_SLOTS, formatMoney, itemInfo, lookup, shopItems, wornGear, type Character, type InventoryItem } from "@azeroth/rules";
 import type { Ctx } from "./App";
 
 export function InventoryTab({ ctx, c }: { ctx: Ctx; c: Character }) {
@@ -17,12 +17,17 @@ export function InventoryTab({ ctx, c }: { ctx: Ctx; c: Character }) {
   const shopOpen = ctx.settings.shopOpen || dm;
   const eq = c.equipment;
   const wName = (id?: string) => d.items.weapons.find((w) => w.id === id)?.name;
-  const slots: { slot: string; label: string; name?: string; ref?: string }[] = [
-    { slot: "armor", label: "Armor", name: d.items.armor.find((a) => a.id === eq.armor)?.name, ref: eq.armor && `armor:${eq.armor}` },
-    { slot: "mainHand", label: "Main hand", name: wName(eq.mainHand), ref: eq.mainHand && `weapon:${eq.mainHand}` },
-    { slot: "offHand", label: "Off hand", name: eq.shield ? "Shield" : wName(eq.offHand), ref: eq.shield ? "armor:shield" : eq.offHand && `weapon:${eq.offHand}` },
-    { slot: "ranged", label: "Ranged", name: wName(eq.ranged), ref: eq.ranged && `weapon:${eq.ranged}` },
+  const magic = new Map(wornGear(c).map((x) => [x.slot as string, x.item]));
+  const mItem = (slot: string) => magic.get(slot);
+  const slots: { slot: string; label: string; name?: string; ref?: string; item?: InventoryItem }[] = [
+    { slot: "armor", label: "Armor", name: d.items.armor.find((a) => a.id === eq.armor)?.name, ref: eq.armor && `armor:${eq.armor}`, item: mItem("armor") },
+    { slot: "mainHand", label: "Main hand", name: wName(eq.mainHand), ref: eq.mainHand && `weapon:${eq.mainHand}`, item: mItem("mainHand") },
+    { slot: "offHand", label: "Off hand", name: eq.shield ? "Shield" : wName(eq.offHand), ref: eq.shield ? "armor:shield" : eq.offHand && `weapon:${eq.offHand}`, item: eq.shield ? mItem("shield") : mItem("offHand") },
+    { slot: "ranged", label: "Ranged", name: wName(eq.ranged) ?? d.items.wands.find((w) => w.id === eq.ranged)?.name, ref: eq.ranged && `weapon:${eq.ranged}`, item: mItem("ranged") },
+    ...WORN_SLOTS.map((w) => ({ slot: w.id as string, label: w.label, name: eq.worn?.[w.id]?.name, item: eq.worn?.[w.id] })),
   ];
+  const [showAll, setShowAll] = useState(false);
+  const shown = slots.filter((s, i) => i < 4 || s.name || showAll);
   const list = shop.filter((s) => (search ? s.name.toLowerCase().includes(search.toLowerCase()) : s.group === group));
 
   return (
@@ -35,19 +40,20 @@ export function InventoryTab({ ctx, c }: { ctx: Ctx; c: Character }) {
       <section className="card">
         <h3>Equipped</h3>
         <ul className="bags">
-          {slots.map((s) => (
+          {shown.map((s) => (
             <li key={s.slot} className="row between wrap">
               <span className="label">{s.label}</span>
               {s.name ? (
                 <>
-                  <button className="link name grow" onClick={() => setOpen(open === s.slot ? null : s.slot)}>{s.name}</button>
+                  <button className={`link name grow q-${s.item?.loot?.quality ?? "common"}`} onClick={() => setOpen(open === s.slot ? null : s.slot)}>{s.item?.name ?? s.name}</button>
                   <button className="ghost small" onClick={() => act({ type: "unequip", slot: s.slot === "offHand" && eq.shield ? "shield" : s.slot })}>Take off</button>
-                  {open === s.slot && <p className="rule small full">{itemInfo(d, { name: s.name, ref: s.ref }).detail}</p>}
+                  {open === s.slot && <p className="rule small full">{itemInfo(d, s.item ?? { name: s.name, ref: s.ref }).detail}</p>}
                 </>
               ) : <span className="muted grow">Empty</span>}
             </li>
           ))}
         </ul>
+        <button className="ghost small" onClick={() => setShowAll(!showAll)}>{showAll ? "Hide empty slots" : "Show all slots (head, rings, trinkets…)"}</button>
       </section>
 
       <section className="card">
@@ -59,9 +65,9 @@ export function InventoryTab({ ctx, c }: { ctx: Ctx; c: Character }) {
             const usable = use && ["potion-heal", "potion-mana", "bandage", "cooked"].includes(use.kind);
             return (
               <li key={i.uid} className="row between wrap">
-                <button className="link name grow" onClick={() => setOpen(open === i.uid ? null : i.uid)}>{i.name} <span className="muted small">×{i.qty}</span></button>
+                <button className={`link name grow q-${i.loot?.quality ?? "common"}`} onClick={() => setOpen(open === i.uid ? null : i.uid)}>{i.name} <span className="muted small">×{i.qty}</span></button>
                 {usable && <button className="small" onClick={() => act({ type: "useItem", uid: i.uid })}>{use!.kind === "cooked" ? "Eat" : "Use"}</button>}
-                {info.slot && <button className="small" onClick={() => act({ type: "equip", uid: i.uid })}>Equip</button>}
+                {info.slot && <button className="small" onClick={() => act({ type: "equip", uid: i.uid })}>{info.slot === "gear" ? "Wear" : "Equip"}</button>}
                 {open === i.uid && (
                   <div className="rule small full">
                     <p>{info.detail}</p>

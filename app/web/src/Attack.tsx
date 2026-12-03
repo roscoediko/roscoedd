@@ -2,7 +2,7 @@
 // add a Rider on a hit (Warrior), then roll damage (digital, your own dice, or skip).
 
 import { useState } from "react";
-import { roll, type Character, type KnownAbility, type Sheet } from "@azeroth/rules";
+import { gearBonuses, roll, type Character, type KnownAbility, type Sheet } from "@azeroth/rules";
 import type { Ctx } from "./App";
 
 type Weapon = Sheet["attacks"][number];
@@ -56,7 +56,8 @@ export function AttackDialog({ ctx, c, sheet, weapon, technique, target, act, on
   const base = [
     weapon ? dmgExpr(weapon.damage) : spell ? "" : "1",
     technique?.dice ? abilityDice(technique.dice, c.state.comboPoints) : "",
-    spell && sheet.spellDamageBonus && !/[+-]\s*\d+$/.test(technique?.dice ?? "") ? String(sheet.spellDamageBonus) : "",
+    // Empowered Spells is already in dice that end in a modifier; gear "of Sorcery" always adds.
+    spell ? String((/[+-]\s*\d+$/.test(technique?.dice ?? "") ? gearBonuses(c).spell : sheet.spellDamageBonus) || "") : "",
     riderDice,
   ].filter(Boolean).join(" + ") || "1";
   const damageExpr = crit ? doubleDice(base) : base;

@@ -462,7 +462,11 @@ function AbilityList({ ctx, c, sheet, compact, target, onAttack }: {
       }).catch(() => {});
     if (sup.kind === "buff") send();
     else if (sup.fixed) send(sup.fixed(c.level));
-    else if (k.dice && /\dd\d/.test(k.dice)) ctx.roll({ title: a.name, dice: abilityDice(k.dice, c.state.comboPoints), who: c.name, onResult: (total) => send(total) });
+    else if (k.dice && /\dd\d/.test(k.dice)) {
+      // Gear "of Healing" adds to each healing roll.
+      const dice = abilityDice(k.dice, c.state.comboPoints) + (sup.kind === "heal" && sheet.healBonus ? ` + ${sheet.healBonus}` : "");
+      ctx.roll({ title: a.name, dice, who: c.name, onResult: (total) => send(total) });
+    }
   };
   const use = (k: KnownAbility, hit?: boolean) => {
     const a = k.ability;

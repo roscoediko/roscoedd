@@ -10,6 +10,7 @@ import { call } from "./api";
 import type { Ctx } from "./App";
 import { Bar } from "./CharacterList";
 import { LogPanel } from "./LogPanel";
+import { LootDialog, lootSources } from "./Loot";
 
 const GRADES: { id: Grade; name: string }[] = [
   { id: "normal", name: "Normal" }, { id: "elite", name: "Elite" }, { id: "rare", name: "Rare elite" }, { id: "boss", name: "Boss" },
@@ -21,6 +22,7 @@ export function Battle({ ctx }: { ctx: Ctx }) {
   const e = ctx.encounter;
   const [selected, setSelected] = useState<string | null>(null);
   const [error, setError] = useState("");
+  const [loot, setLoot] = useState<{ sources: ReturnType<typeof lootSources>; party: string[] } | null>(null);
   const op = async (body: Record<string, unknown>) => {
     try { await call("/encounter", "POST", body); setError(""); return true; } catch (err) { setError((err as Error).message); return false; }
   };
@@ -45,7 +47,18 @@ export function Battle({ ctx }: { ctx: Ctx }) {
           {entries.map((x, i) => <OrderRow key={x.key} ctx={ctx} x={x} now={!!e?.active && i === e.turn} picked={sel?.key === x.key} onPick={() => setSelected(x.key)} />)}
         </ol>
         {!entries.length && <p className="muted small">Add monsters below. Players join by tapping Roll initiative.</p>}
-        {e?.active && <button className="ghost" onClick={() => confirm("End the fight? Everyone leaves combat and the monsters are cleared.") && op({ op: "end" })}>End fight</button>}
+        <div className="row wrap">
+          {e?.active && (
+            <button className="ghost" onClick={async () => {
+              if (!confirm("End the fight? Everyone leaves combat and the monsters are cleared. The loot window opens next.")) return;
+              const sources = lootSources(entries);
+              const party = entries.filter((x) => x.characterId).map((x) => x.characterId!);
+              if (await op({ op: "end" })) setLoot(sources.length ? { sources, party } : null);
+            }}>End fight</button>
+          )}
+          <button className="ghost" onClick={() => setLoot({ sources: lootSources(entries), party: entries.filter((x) => x.characterId).map((x) => x.characterId!) })}>Loot</button>
+        </div>
+        {loot && <LootDialog ctx={ctx} initial={loot.sources} partyIds={loot.party} onClose={() => setLoot(null)} />}
         {error && <p className="error">{error}</p>}
       </section>
 

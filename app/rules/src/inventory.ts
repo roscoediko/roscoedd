@@ -1,7 +1,8 @@
 // Bags, gear and shopping (Chapter 6): buy at the listed price, sell at a quarter, equip and unequip.
 
 import { catalog, newUid } from "./items";
-import type { Character, GameData, InventoryItem } from "./types";
+import { lootSummary } from "./gear";
+import type { Character, GameData, InventoryItem, WornSlot } from "./types";
 
 /** "7g 50s", "25c", "2s" -> copper. Prices that aren't for sale ("Drop", "Raid drop") are null. */
 export function parsePrice(price: string | undefined): number | null {
@@ -52,7 +53,8 @@ const armorDetail = (a: GameData["items"]["armor"][number]) =>
   a.type === "Shield" ? `Shield: +${a.acBonus} AC` : `${a.type} armor: AC ${a.baseAc}${a.addAgi ? (a.agiMax != null ? ` + Agility (max ${a.agiMax})` : " + Agility") : ""}${a.stealthDisadvantage ? " · Stealth disadvantage" : ""}`;
 
 /** What any item is: rules for consumables, stats for gear, price if it has one. */
-export function itemInfo(data: GameData, item: { name: string; ref?: string; conjured?: boolean }): { detail: string; price: number | null; slot?: "weapon" | "armor" | "shield" | "wand" } {
+export function itemInfo(data: GameData, item: { name: string; ref?: string; conjured?: boolean; loot?: InventoryItem["loot"] }): { detail: string; price: number | null; slot?: "weapon" | "armor" | "shield" | "wand" | "gear" } {
+  if (item.loot) return lootInfo(data, item as InventoryItem);
   const ref = item.ref ?? gearRef(data, item.name);
   const am = ref?.match(/^ammo:(.+)$/);
   if (am) {
@@ -70,6 +72,27 @@ export function itemInfo(data: GameData, item: { name: string; ref?: string; con
     price: shop?.price ?? null,
     slot,
   };
+}
+
+const SLOT_NAMES: Record<string, string> = {
+  head: "Head", shoulders: "Shoulders", chest: "Chest", wrists: "Wrists", hands: "Hands", waist: "Waist", legs: "Legs", feet: "Feet",
+  neck: "Neck", back: "Back", ring: "Ring", trinket: "Trinket", mainHand: "Weapon", offHand: "Off hand", ranged: "Ranged", shield: "Shield",
+};
+const QUALITY_NAMES: Record<string, string> = { poor: "Poor", common: "Common", uncommon: "Uncommon", rare: "Rare", epic: "Epic", legendary: "Legendary" };
+
+/** A dropped item: its quality, slot, base item and bonuses. */
+function lootInfo(data: GameData, item: InventoryItem): ReturnType<typeof itemInfo> {
+  const l = item.loot!;
+  const base = item.ref ? itemInfo(data, { name: item.name, ref: item.ref }) : undefined;
+  const parts = [
+    `${QUALITY_NAMES[l.quality]}${l.slot ? ` · ${SLOT_NAMES[l.slot]}` : ""}`,
+    base && base.slot ? base.detail : "",
+    lootSummary(l),
+    l.text ?? "",
+    !l.slot && l.quality === "poor" ? "Junk: sell it to a merchant." : "",
+  ].filter(Boolean);
+  const slot = base?.slot ?? (l.slot && !["mainHand", "offHand", "ranged", "chest", "shield"].includes(l.slot) ? "gear" : undefined);
+  return { detail: parts.join(". ").replace(/\.\./g, "."), price: l.value || null, slot };
 }
 
 /** "Daggers", "Throwing knives", "Chain mail" -> the gear they are. */
@@ -96,8 +119,10 @@ const money = (cp: number) => {
   return [g && `${g}g`, s && `${s}s`, (c || (!g && !s)) && `${c}c`].filter(Boolean).join(" ");
 };
 
-function addItem(c: Character, item: Omit<InventoryItem, "uid">) {
-  const same = c.inventory.find((i) => (item.ref ? i.ref === item.ref : i.name === item.name));
+export function addItem(c: Character, item: Omit<InventoryItem, "uid">) {
+  // Gear never stacks; goods stack with the same goods (plain with plain, loot with loot of the same name).
+  const same = item.loot?.slot ? undefined
+    : c.inventory.find((i) => !i.loot?.slot && !!i.loot === !!item.loot && (item.ref && !item.loot ? i.ref === item.ref : i.name === item.name));
   if (same) same.qty += item.qty;
   else c.inventory.push({ uid: newUid(), ...item });
 }
@@ -141,14 +166,48 @@ export function discard(orig: Character, uid: string, qty = 1): R {
 }
 
 type Slot = "mainHand" | "offHand" | "ranged" | "armor" | "shield";
+const ACCESSORY = new Set<string>(["head", "shoulders", "wrists", "hands", "waist", "legs", "feet", "neck", "back", "ring", "trinket"]);
+
+/** The item to give back when a slot is emptied: the dropped gear worn there, or the plain item. */
+function slotItem(c: Character, data: GameData, slot: Slot): Omit<InventoryItem, "uid"> | undefined {
+  const id = slot === "shield" ? (c.equipment.shield ? "shield" : undefined) : c.equipment[slot];
+  if (!id) return undefined;
+  const worn = c.equipment.worn?.[slot];
+  const wornId = worn?.ref?.split(":")[1];
+  if (worn && (slot === "shield" || wornId === id)) {
+    const { uid: _u, ...rest } = worn;
+    return { ...rest, qty: 1 };
+  }
+  const isArmor = slot === "armor" || slot === "shield";
+  const wand = data.items.wands.find((x) => x.id === id);
+  const name = isArmor ? data.items.armor.find((x) => x.id === id)?.name : wand?.name ?? data.items.weapons.find((x) => x.id === id)?.name;
+  return { name: name ?? id, qty: 1, ref: `${isArmor ? "armor" : wand ? "wand" : "weapon"}:${id}` };
+}
 
 /** Put gear from the bags on. Whatever was in that slot goes back into the bags. */
-export function equip(orig: Character, data: GameData, uid: string, slot?: Slot): R {
+export function equip(orig: Character, data: GameData, uid: string, slot?: Slot | WornSlot): R {
   const it = orig.inventory.find((i) => i.uid === uid);
   if (!it) return fail(orig, "That item isn't in your bags.");
+  // Accessories (rings, cloaks, boots...): one per slot, two rings and two trinkets.
+  if (it.loot?.slot && ACCESSORY.has(it.loot.slot)) {
+    const c = clone(orig);
+    const worn = { ...(c.equipment.worn ?? {}) };
+    const kind = it.loot.slot;
+    let at: WornSlot = kind as WornSlot;
+    if (kind === "ring" || kind === "trinket") {
+      const a = `${kind}1` as WornSlot, b = `${kind}2` as WornSlot;
+      at = slot === a || slot === b ? slot : !worn[a] ? a : !worn[b] ? b : a;
+    }
+    const old = worn[at];
+    if (old) addItem(c, { ...old, qty: 1 });
+    removeQty(c, uid, 1);
+    worn[at] = { ...it, qty: 1 };
+    c.equipment = { ...c.equipment, worn };
+    return done(c, `${c.name} puts on ${it.name}.`);
+  }
   const ref = it.ref ?? gearRef(data, it.name);
   const kind = itemInfo(data, { name: it.name, ref }).slot;
-  if (!kind || !ref) return fail(orig, `${it.name} isn't something you wear or wield.`);
+  if (!kind || kind === "gear" || !ref) return fail(orig, `${it.name} isn't something you wear or wield.`);
   const id = ref.split(":")[1];
   const c = clone(orig);
   let target: Slot;
@@ -158,32 +217,42 @@ export function equip(orig: Character, data: GameData, uid: string, slot?: Slot)
   else {
     const w = data.items.weapons.find((x) => x.id === id)!;
     const ranged = /ranged/i.test(w.category);
-    target = slot ?? (ranged ? "ranged" : c.equipment.mainHand ? "offHand" : "mainHand");
+    // A dropped weapon replaces the main-hand weapon (or the ranged one); plain spares go to the off hand.
+    target = slot === "mainHand" || slot === "offHand" || slot === "ranged" ? slot : ranged ? "ranged" : it.loot || !c.equipment.mainHand ? "mainHand" : "offHand";
     if (target === "offHand" && c.equipment.shield) return fail(orig, "Your off hand holds a shield. Take it off first.");
   }
   if (target === "shield" && c.equipment.offHand) return fail(orig, "Your off hand holds a weapon. Take it off first.");
   // Return what was there.
-  const old = target === "shield" ? (c.equipment.shield ? "shield" : undefined) : c.equipment[target];
-  if (old) {
-    const isWand = data.items.wands.some((x) => x.id === old);
-    const back = target === "armor" || target === "shield" ? `armor:${old}` : isWand ? `wand:${old}` : `weapon:${old}`;
-    addItem(c, { name: data.items.weapons.find((x) => x.id === old)?.name ?? data.items.armor.find((x) => x.id === old)?.name ?? data.items.wands.find((x) => x.id === old)?.name ?? old, qty: 1, ref: back });
-  }
+  const old = slotItem(c, data, target);
+  if (old) addItem(c, old);
   removeQty(c, uid, 1);
   if (target === "shield") c.equipment.shield = true;
   else c.equipment[target] = id;
-  return done(c, `${c.name} equips ${it.name.replace(/s$/, "")}.`);
+  const worn = { ...(c.equipment.worn ?? {}) };
+  if (it.loot) worn[target] = { ...it, ref, qty: 1 };
+  else delete worn[target];
+  c.equipment.worn = worn;
+  return done(c, `${c.name} equips ${it.loot ? it.name : it.name.replace(/s$/, "")}.`);
 }
 
-export function unequip(orig: Character, data: GameData, slot: Slot): R {
+export function unequip(orig: Character, data: GameData, slot: Slot | WornSlot): R {
   const c = clone(orig);
-  const id = slot === "shield" ? (c.equipment.shield ? "shield" : undefined) : c.equipment[slot];
-  if (!id) return fail(orig, "Nothing there.");
-  const isArmor = slot === "armor" || slot === "shield";
-  const wand = data.items.wands.find((x) => x.id === id);
-  const name = isArmor ? data.items.armor.find((x) => x.id === id)?.name : wand?.name ?? data.items.weapons.find((x) => x.id === id)?.name;
-  addItem(c, { name: name ?? id, qty: 1, ref: `${isArmor ? "armor" : wand ? "wand" : "weapon"}:${id}` });
-  if (slot === "shield") c.equipment.shield = false;
-  else c.equipment[slot] = undefined;
-  return done(c, `${c.name} takes off ${name ?? id}.`);
+  const worn = { ...(c.equipment.worn ?? {}) };
+  if (!["mainHand", "offHand", "ranged", "armor", "shield"].includes(slot)) {
+    const it = worn[slot];
+    if (!it) return fail(orig, "Nothing there.");
+    addItem(c, { ...it, qty: 1 });
+    delete worn[slot];
+    c.equipment.worn = worn;
+    return done(c, `${c.name} takes off ${it.name}.`);
+  }
+  const s = slot as Slot;
+  const item = slotItem(c, data, s);
+  if (!item) return fail(orig, "Nothing there.");
+  addItem(c, item);
+  if (s === "shield") c.equipment.shield = false;
+  else c.equipment[s] = undefined;
+  delete worn[s];
+  c.equipment.worn = worn;
+  return done(c, `${c.name} takes off ${item.name}.`);
 }

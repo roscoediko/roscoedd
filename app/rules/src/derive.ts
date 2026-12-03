@@ -8,6 +8,7 @@ import { formById } from "./forms";
 import { hawkBonus } from "./aspects";
 import { boonDice, findBoon, weaponExtras } from "./boons";
 import { talentEffects, type TalentEffects } from "./talentEffects";
+import { gearBonuses, wornGear } from "./gear";
 import { findTalent, talentAbility } from "./talents";
 import { ABILITY_IDS, type Ability, type AbilityId, type Character, type GameData, type Scores } from "./types";
 
@@ -72,15 +73,22 @@ export interface Sheet {
   acVsMelee: number;
   /** Empowered Spells: add your casting modifier to one damage roll of your damaging spells. */
   spellDamageBonus: number;
+  /** Gear "of Healing": added to each healing roll. */
+  healBonus: number;
 }
 
-export function abilityScores(c: Character): Scores {
+/** Ability scores. `withGear: false` gives the scores before gear (for the 20 limit on Ability Score Improvements). */
+export function abilityScores(c: Character, withGear = true): Scores {
   const s = { ...c.baseScores };
   for (const id of ABILITY_IDS) s[id] += c.racialIncreases[id] ?? 0;
   for (const asi of c.asi) {
     if (asi.level > c.level) continue;
     for (const id of ABILITY_IDS) s[id] = Math.min(20, s[id] + (asi.increases[id] ?? 0));
   }
+  if (!withGear) return s;
+  // Gear (Chapter 6): at most +2 to each score in total, and up to 22.
+  const gear = gearBonuses(c).scores;
+  for (const id of ABILITY_IDS) if (gear[id]) s[id] = Math.max(s[id], Math.min(22, s[id] + gear[id]!));
   // Buffs that raise scores (Well Fed: +1 Strength).
   for (const b of c.state?.buffs ?? []) if (b.effects?.str) s.str += b.effects.str;
   // Hunter 20th level, Master Hunter: Agility +2, to a maximum of 22. Druid talent Living Spirit: Spirit +1 per rank (max 22).
@@ -218,6 +226,8 @@ export function derive(c: Character, data: GameData): Sheet {
   }
   if (c.equipment.shield) acParts.push({ label: "Shield", value: 2 });
   if (c.equipment.quality?.chest) acParts.push({ label: "Armor quality", value: c.equipment.quality.chest });
+  const gear = gearBonuses(c);
+  if (gear.ac) acParts.push({ label: "Gear", value: gear.ac });
   const stance = rules.stances?.(c.level).find((s) => s.id === c.state.stance);
   if (stance?.ac) acParts.push({ label: stance.name, value: stance.ac });
   if (fx.ac) acParts.push({ label: "Talents", value: fx.ac });
@@ -227,11 +237,12 @@ export function derive(c: Character, data: GameData): Sheet {
   const form = c.classId === "druid" ? formById(c.state?.form) : undefined;
   if (form) {
     const quality = c.equipment.quality?.chest ?? 0;
-    const normal = acParts.reduce((t, p) => t + p.value, 0) - quality;
+    const normal = acParts.reduce((t, p) => t + p.value, 0) - quality - gear.ac;
     const base = form.ac(c.level, normal);
     acParts.length = 0;
     acParts.push({ label: form.name, value: base });
     if (quality) acParts.push({ label: "Armor quality", value: quality });
+    if (gear.ac) acParts.push({ label: "Gear", value: gear.ac });
     if (form.id !== "travel" && form.id !== "aquatic" && c.talents?.["thick-hide"]) acParts.push({ label: "Thick Hide", value: 1 });
     if ((form.id === "bear" || form.id === "dire-bear") && c.level >= 20) acParts.push({ label: "Archdruid", value: 1 });
   }
@@ -270,7 +281,8 @@ export function derive(c: Character, data: GameData): Sheet {
       const twoHanded = w.properties.some((p) => /two-handed/i.test(p));
       const talentDmg = ranged ? 0 : fx.damageAll + (twoHanded ? fx.damageTwoHanded : fx.damageOneHanded);
       const innerFire = c.state?.conditions.includes("inner-fire") && !ranged ? 1 : 0;
-      const bonus = (slot === "offHand" ? (dws >= 1 ? ab : Math.min(0, ab)) + (dws >= 2 ? 1 : 0) : ab) + weaponBonus + talentDmg + innerFire;
+      const magic = weaponBonus + gear.weapon[slot];
+      const bonus = (slot === "offHand" ? (dws >= 1 ? ab : Math.min(0, ab)) + (dws >= 2 ? 1 : 0) : ab) + magic + talentDmg + innerFire;
       // Hunter: Archery (+1 to hit with ranged weapons), Aspect of the Hawk, and ammunition quality.
       const archery = ranged && cls.features.some((f) => f.id === "archery" && f.levels[0] <= c.level) ? 1 : 0;
       const hawk = ranged && c.state?.aspects?.includes("hawk") ? hawkBonus(c.level) : 0;
@@ -280,8 +292,8 @@ export function derive(c: Character, data: GameData): Sheet {
       const crusader = c.state?.seal === "crusader" ? 1 : 0;
       return {
         slot: slot as string,
-        name: slot === "offHand" ? `${w.name} (off hand)` : w.name,
-        bonus: ab + pb + weaponBonus + attackBuff + crusader + (ranged ? archery + fx.rangedAttack : fx.meleeAttack),
+        name: (() => { const n = wornGear(c).find((g) => g.slot === slot)?.item.name ?? w.name; return slot === "offHand" ? `${n} (off hand)` : n; })(),
+        bonus: ab + pb + magic + attackBuff + crusader + (ranged ? archery + fx.rangedAttack : fx.meleeAttack),
         damage: `${dice}${total ? (total > 0 ? ` + ${total}` : ` - ${-total}`) : ""} ${type.join(" ")}${extras.map((x) => ` + ${x}`).join("")}`.trim(),
         properties: ammo ? [...w.properties, `${ammo.name} (${ammo.qty})`] : w.properties,
       };
@@ -348,7 +360,8 @@ export function derive(c: Character, data: GameData): Sheet {
     formResource: form?.resource ? { kind: form.resource, name: form.resource === "rage" ? "Rage" : "Energy", max: 10 } : null,
     form: form?.id ?? null,
     acVsMelee: fx.acVsMelee + (c.state?.aspects?.includes("monkey") ? 1 : 0),
-    spellDamageBonus: cls.features.some((f) => f.id === "empowered-spells") ? mods[rules.castingAbility] : 0,
+    spellDamageBonus: (cls.features.some((f) => f.id === "empowered-spells") ? mods[rules.castingAbility] : 0) + gear.spell,
+    healBonus: gear.heal,
     trackers: usedTrackers,
     stances: rules.stances?.(c.level) ?? [],
   };

@@ -192,6 +192,34 @@ export interface InventoryItem {
   ref?: string;
   /** Conjured food and water vanish at the next long rest. */
   conjured?: boolean;
+  /** Dropped gear and goods (Chapter 6 quality, suffixes and gear points). */
+  loot?: LootProps;
+}
+
+export type Quality = "poor" | "common" | "uncommon" | "rare" | "epic" | "legendary";
+/** Where gear goes (Chapter 6, Equipment Slots). */
+export type GearSlot = "head" | "shoulders" | "chest" | "wrists" | "hands" | "waist" | "legs" | "feet" | "neck" | "back" | "ring" | "trinket"
+  | "mainHand" | "offHand" | "ranged" | "shield";
+/** A worn position: rings and trinkets have two each. */
+export type WornSlot = Exclude<GearSlot, "ring" | "trinket" | "chest"> | "armor" | "ring1" | "ring2" | "trinket1" | "trinket2";
+
+export interface LootProps {
+  quality: Quality;
+  /** Gear: the slot it goes in. Weapons and chest armor also have a ref to their base item. */
+  slot?: GearSlot;
+  /** Listed price in copper (merchants pay a quarter). */
+  value: number;
+  /** +attack and damage (a magic weapon). */
+  weapon?: number;
+  /** +AC (Rare chest or shield, "of Defense"). */
+  ac?: number;
+  /** Ability score bonuses from the suffix. */
+  scores?: Partial<Scores>;
+  /** "of Sorcery": + spell damage rolls. "of Healing": + healing rolls. */
+  spell?: number;
+  heal?: number;
+  /** Rules text or flavor (on-hit, use, notes from the DM). */
+  text?: string;
 }
 
 /** Mechanical parts of a buff that the sheet applies automatically. */
@@ -229,6 +257,8 @@ export interface Equipment {
   offHand?: string;
   ranged?: string; // weapon or wand id
   quality?: { chest?: number; weapon?: number }; // magic bonuses (Rare +1 chest, +2 weapon...)
+  /** Dropped gear being worn: accessories, and the magic weapon or armor in a weapon or armor slot. */
+  worn?: Partial<Record<WornSlot, InventoryItem>>;
 }
 
 export interface CombatState {

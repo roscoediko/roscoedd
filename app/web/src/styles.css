@@ -195,3 +195,16 @@ table.shop .price { color: var(--gold); font-variant-numeric: tabular-nums; }
 .tag.levelup { color: var(--gold); border-color: var(--gold); }
 .gains.inner { margin-top: 6px; }
 .gains.inner li { border-left-color: var(--line); }
+
+/* Item quality colors (Chapter 6) */
+.q-poor { color: #9d9d9d !important; }
+.q-common { color: inherit; }
+.q-uncommon { color: #3ddc3d !important; }
+.q-rare { color: #4a9dff !important; }
+.q-epic { color: #c27cf7 !important; }
+.q-legendary { color: #ff9a2e !important; }
+
+/* Loot window */
+.loot { max-height: 92vh; overflow-y: auto; }
+.loot h4 { margin: 10px 0 4px; color: var(--gold); }
+.good-text { color: #6fd46f; }

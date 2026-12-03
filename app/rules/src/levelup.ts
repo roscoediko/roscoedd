@@ -75,7 +75,7 @@ export function levelUpPreview(c: Character, data: GameData): LevelUpPreview | n
     resource: { name: now.resource.name, from: now.resource.max, to: then.resource.max },
     talentPoints: talentPoints(to) - talentPoints(c.level),
     asi: !!cls.features.find((f) => f.id === "ability-score-improvement")?.levels.includes(to),
-    scores: abilityScores(c),
+    scores: abilityScores(c, false),
   };
 }
 

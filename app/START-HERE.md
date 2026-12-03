@@ -39,7 +39,17 @@ If the laptop has internet, it updates itself first (lines starting with `[updat
 3. **Whose turn it is** shows in green on your screen and as "Your turn!" on that player's phone. When a player taps **End turn**, it moves on. For monsters, tap **Next turn**.
 4. **Damage:** use the box on each player's card, or tick several cards and use **Damage all** for area attacks.
 5. **Heals and buffs:** the Priest taps **Cast on…**, picks who, rolls, and it lands on that player's sheet.
-6. **End fight** takes everyone out of combat (Rage resets, Energy refills).
+6. **End fight** takes everyone out of combat (Rage resets, Energy refills), then opens the **Loot** window.
+
+## Loot
+
+- After **End fight**, the Loot window rolls coins and items from the monsters you fought (Chapter 8 guidelines): coins, grey junk to sell, cloth from humanoids, the odd potion, and gear. Bosses always drop gear (blue from 6th level).
+- For each item, pick who gets it, or tap **🎲 Need** to have everyone roll d100 (highest wins, shown in the log). **✕** removes an item; **Reroll everything** starts over.
+- Coins split evenly between the ticked party members. You can change the total.
+- **Add an item** gives you random green, blue or purple gear for the level, or a custom item with your own text.
+- Tap **Give out**. Items land in their bags. Players **Wear** or **Equip** gear on their Inventory tab, and the bonuses show on the sheet: +attack and damage, +AC, ability scores (gear adds at most +2 to each score).
+- Not after a fight? The **Loot** button on the Battle screen opens the same window: add monsters by level, grade and type.
+
 
 ## Leveling up
 
