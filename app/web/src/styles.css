@@ -109,6 +109,7 @@ button.small { min-height: 30px; padding: 4px 10px; font-size: .85rem; }
 .wide { width: 100%; }
 .dice-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; }
 .die { width: 48px; height: 48px; border-radius: 10px; border: 2px solid var(--gold); display: grid; place-items: center; font-size: 1.3rem; font-weight: 700; }
+.die.dropped { opacity: 0.4; border-style: dashed; }
 .die.crit { background: #3a5a1f; border-color: #8fd68f; } .die.fumble { background: #5e1d16; border-color: var(--danger); }
 .mod { font-size: 1.3rem; color: var(--muted); }
 .total { font-size: 3rem; font-weight: 700; text-align: center; margin: 0; color: var(--gold); }

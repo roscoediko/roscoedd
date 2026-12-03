@@ -10,6 +10,7 @@ import { boonDice, findBoon, weaponExtras } from "./boons";
 import { talentEffects, type TalentEffects } from "./talentEffects";
 import { gearBonuses, wornGear } from "./gear";
 import { findTalent, talentAbility } from "./talents";
+import { racialAttackBonus, racialInfo, racialSpecialization, racialTrackers, weaponProficient, type RacialInfo } from "./racial";
 import { ABILITY_IDS, type Ability, type AbilityId, type Character, type GameData, type Scores } from "./types";
 
 export const modifier = (score: number) => Math.floor((score - 10) / 2);
@@ -75,6 +76,8 @@ export interface Sheet {
   spellDamageBonus: number;
   /** Gear "of Healing": added to each healing roll. */
   healBonus: number;
+  /** Racial senses, resistances and reminders (Chapter 3). */
+  racial: RacialInfo;
 }
 
 /** Ability scores. `withGear: false` gives the scores before gear (for the 20 limit on Ability Score Improvements). */
@@ -300,11 +303,17 @@ export function derive(c: Character, data: GameData): Sheet {
       return {
         slot: slot as string,
         name: (() => { const n = wornGear(c).find((g) => g.slot === slot)?.item.name ?? w.name; return slot === "offHand" ? `${n} (off hand)` : n; })(),
-        bonus: ab + pb + magic + attackBuff + crusader + (ranged ? archery + fx.rangedAttack : fx.meleeAttack)
+        // Proficiency only with weapons your class or race knows (Chapter 4 tables; Chapter 3 specializations).
+        bonus: ab + (weaponProficient(c, w) ? pb : 0) + magic + attackBuff + crusader + (ranged ? archery + fx.rangedAttack : fx.meleeAttack)
           // Dwarf Gun Specialization (Chapter 3): +1 to attack rolls with firearms.
-          + (c.race === "dwarf" && /blunderbuss|rifle|hand cannon|pistol|musket/i.test(w.name) ? 1 : 0),
+          + racialAttackBonus(c, w),
         damage: `${dice}${total ? (total > 0 ? ` + ${total}` : ` - ${-total}`) : ""} ${type.join(" ")}${extras.map((x) => ` + ${x}`).join("")}`.trim(),
-        properties: ammo ? [...w.properties, `${ammo.name} (${ammo.qty})`] : w.properties,
+        properties: [
+          ...w.properties,
+          ...(ammo ? [`${ammo.name} (${ammo.qty})`] : []),
+          ...(weaponProficient(c, w) ? [] : ["Not proficient"]),
+          ...(racialSpecialization(c.race, w) && c.race !== "dwarf" ? ["Reroll 1s on damage"] : []),
+        ],
       };
     });
   // In Bear or Cat Form your claws replace your weapons (1d8, Strength, Agility or Spirit: the best).
@@ -324,7 +333,7 @@ export function derive(c: Character, data: GameData): Sheet {
     attacks.push({ slot: "wand", name: wand.name, bonus: pb + m + (fx.wandBonus ?? 0), damage: wand.damage.replace(/^(\d+d\d+)/, `$1${extra ? ` + ${extra}` : ""}`), properties: [`Range ${wand.range}`, "Wand"] });
   }
 
-  const usedTrackers = rules.trackers(c);
+  const usedTrackers = [...rules.trackers(c), ...racialTrackers(c, pb)];
 
   // Companion (demon or pet).
   const compDef = c.state?.companion ? cls.companions?.find((d) => d.id === c.state.companion!.id) : undefined;
@@ -335,7 +344,9 @@ export function derive(c: Character, data: GameData): Sheet {
           // Lord of Demons (Warlock 20) and Pack Leader (Hunter 18): +level HP and +1d8 damage.
           hp: ((c.classId === "warlock" && c.level >= 20) || (c.classId === "hunter" && c.level >= 18) ? c.level : 0) + fx.companionHp,
           dice: (c.classId === "warlock" && c.level >= 20) || (c.classId === "hunter" && c.level >= 18) ? "1d8" : undefined,
-          flat: fx.companionDamage + (fx.companionExtraDie[`${compDef.id}-flat`] ?? 0) + (c.state?.aspects?.includes("beast") ? 1 : 0),
+          flat: fx.companionDamage + (fx.companionExtraDie[`${compDef.id}-flat`] ?? 0) + (c.state?.aspects?.includes("beast") ? 1 : 0)
+            // Orc Command (Chapter 3): +1 damage for creatures under your control.
+            + (c.race === "orc" ? 1 : 0),
           extraDie: fx.companionExtraDie[compDef.id] ?? 0,
           ac: fx.companionAc,
         }),
@@ -374,6 +385,7 @@ export function derive(c: Character, data: GameData): Sheet {
     spellDamageBonus: (cls.features.some((f) => f.id === "empowered-spells") ? mods[rules.castingAbility] : 0) + gear.spell,
     healBonus: gear.heal,
     trackers: usedTrackers,
+    racial: racialInfo(c, pb, mods),
     stances: rules.stances?.(c.level) ?? [],
   };
 }

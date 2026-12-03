@@ -70,7 +70,8 @@ function sanitizeChoices(input: any, data: GameData): Omit<Character, "id" | "ow
     asi: (Array.isArray(input.asi) ? input.asi : []).slice(0, 10).map((a: any) => ({
       level: num(a.level, 1, 20, "ASI level"), increases: scores(a.increases ?? {}, -2, 2, true),
     })),
-    skills: strList(input.skills),
+    // Background skills are always on the sheet, however the character was made.
+    skills: [...new Set([...data.backgrounds.find((b) => b.id === input.background)!.skills, ...strList(input.skills)])],
     expertise: strList(input.expertise),
     talents: cleanTalents(input.talents),
     notes: String(input.notes ?? "").slice(0, 20_000),
@@ -276,7 +277,7 @@ export function createApp(store: Store, data: GameData, webDir: string) {
       pushLog(`Round ${e.round}: ${now.name}'s turn.`, "Table");
       if (now.characterId) {
         const ch = store.getCharacter(now.characterId);
-        if (ch) { const r = startTurn(ch); store.saveCharacter(r.character); pushCharacter(r.character); }
+        if (ch) { const r = startTurn(ch, data); store.saveCharacter(r.character); pushCharacter(r.character); if (r.message) pushLog(r.message, ch.name); }
       }
     }
   }

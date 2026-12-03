@@ -1,6 +1,7 @@
 // Combat and rest actions. Each takes a character and returns a new one (never mutates),
 // plus an error message when the action isn't allowed. The server applies them and syncs everyone.
 
+import { racialUse, regeneration } from "./racial";
 import { resetProfessionDay } from "./professions";
 import { derive, type Sheet } from "./derive";
 import { roll } from "./dice";
@@ -288,6 +289,16 @@ export function useTracker(orig: Character, data: GameData, trackerId: string, o
     c.state.hp = Math.min(sheet.hpMax, c.state.hp + r.total);
     extra = ` and regains ${r.total} HP`;
   }
+  if (t.id.startsWith("racial-")) {
+    const use = racialUse(t.id, c, sheet.proficiencyBonus, sheet.mods.sta);
+    if (use.buff) {
+      const { ac, ...b } = use.buff;
+      c.state.buffs = [...c.state.buffs.filter((x) => x.id !== b.id), { ...b, source: "other", effects: ac ? { ac } : undefined }];
+    }
+    if (use.ends) c.state.conditions = c.state.conditions.filter((x) => !use.ends!.includes(x));
+    if (use.adds) c.state.conditions = [...new Set([...c.state.conditions, ...use.adds])];
+    return done(c, `${c.name} ${use.log ?? `uses ${t.name}`}.`);
+  }
   if (t.id === "unbreakable") {
     c.state.hp = Math.max(c.state.hp, 1);
     c.state.resource += 2;
@@ -452,11 +463,14 @@ export function takeDamage(orig: Character, data: GameData, amount: number): Res
   return done(c, `${c.name} takes ${amount} damage${absorbed ? ` (${absorbed} to temp HP)` : ""}${note}.`);
 }
 
+/** Blood Fury (orc, Chapter 3): healing you receive is halved while it lasts. */
+const healingTaken = (c: Character, amount: number) => (c.state.buffs.some((b) => b.id === "blood-fury") ? Math.floor(amount / 2) : amount);
+
 export function heal(orig: Character, data: GameData, amount: number): Result {
   const c = clone(orig);
   const sheet = derive(c, data);
   const before = c.state.hp;
-  c.state.hp = Math.min(sheet.hpMax, c.state.hp + Math.max(0, amount));
+  c.state.hp = Math.min(sheet.hpMax, c.state.hp + healingTaken(c, Math.max(0, amount)));
   if (c.state.hp > 0) c.state.deathSaves = { successes: 0, failures: 0 };
   return done(c, `${c.name} regains ${c.state.hp - before} HP.`);
 }
@@ -700,10 +714,15 @@ export function respec(orig: Character, opts: { free?: boolean } = {}): Result {
 
 // ----------------------------------------------------------------- turn order and support
 
-/** Your turn starts (initiative tracker): your reaction comes back. */
-export function startTurn(orig: Character): Result {
+/** Your turn starts (initiative tracker): your reaction comes back, and a Bloodied troll regenerates 1 HP. */
+export function startTurn(orig: Character, data?: GameData): Result {
   const c = clone(orig);
   c.state.economy = { ...(c.state.economy ?? freshEconomy()), reaction: false };
+  const regen = data ? regeneration(c, derive(c, data).hpMax) : 0;
+  if (regen) {
+    c.state.hp += regen;
+    return done(c, `${c.name} regenerates ${regen} HP (Troll Regeneration).`);
+  }
   return { character: c };
 }
 
@@ -730,7 +749,7 @@ export function receive(
   if (what.kind === "heal") {
     const sheet = derive(c, data);
     const before = c.state.hp;
-    c.state.hp = Math.min(sheet.hpMax, c.state.hp + amt);
+    c.state.hp = Math.min(sheet.hpMax, c.state.hp + healingTaken(c, amt));
     if (c.state.hp > 0) c.state.deathSaves = { successes: 0, failures: 0 };
     return done(c, `${from}'s ${what.name} heals ${c.name} for ${c.state.hp - before}.`);
   }

@@ -10,6 +10,8 @@ export interface RollRequest {
   dice: string;
   who: string;
   onResult?: (total: number, natural: number[]) => void;
+  /** Roll the d20 twice and keep the higher (names the reason, e.g. "Wisp Spirit"). */
+  advantage?: string;
 }
 
 /** Split "2d6 + 3 - 1" into the dice part ("2d6") and the modifier (+2). */
@@ -32,6 +34,8 @@ export function RollDialog({ req, onClose, say }: { req: RollRequest; onClose: (
   const [manual, setManual] = useState("");
   const input = useRef<HTMLInputElement>(null);
   const isD20 = /^1?d20$/i.test(dice);
+  const adv = isD20 && !!req.advantage;
+  const [dropped, setDropped] = useState<number | null>(null);
 
   useEffect(() => {
     const esc = (e: KeyboardEvent) => e.key === "Escape" && onClose();
@@ -59,10 +63,17 @@ export function RollDialog({ req, onClose, say }: { req: RollRequest; onClose: (
         <p className="expr">{dice}{sign(mod)}</p>
         {!result ? (
           <>
-            <button className="primary big wide" onClick={() => finish(roll(dice).rolls, false)}>Roll for me</button>
+            {adv && <p className="muted small center-text">Advantage ({req.advantage}): roll two d20s and keep the higher.</p>}
+            <button className="primary big wide" onClick={() => {
+              const a = roll(dice).rolls;
+              if (!adv) return finish(a, false);
+              const b = roll(dice).rolls;
+              setDropped(Math.min(a[0], b[0]));
+              finish([Math.max(a[0], b[0])], false);
+            }}>Roll for me</button>
             <form className="row" onSubmit={(e) => { e.preventDefault(); const v = Math.trunc(Number(manual)); if (manual !== "" && !Number.isNaN(v)) finish([v], true); }}>
               <input ref={input} className="grow" inputMode="numeric" value={manual} onChange={(e) => setManual(e.target.value.replace(/[^\d-]/g, ""))}
-                placeholder={`I rolled… (the ${dice} only)`} aria-label="Your roll" />
+                placeholder={adv ? "I rolled… (the higher d20)" : `I rolled… (the ${dice} only)`} aria-label="Your roll" />
               <button disabled={manual === ""}>Use my roll</button>
             </form>
           </>
@@ -72,6 +83,7 @@ export function RollDialog({ req, onClose, say }: { req: RollRequest; onClose: (
               {result.dice.map((d, i) => (
                 <span key={i} className={`die ${isD20 && d === 20 ? "crit" : isD20 && d === 1 ? "fumble" : ""}`}>{d}</span>
               ))}
+              {dropped != null && !result.manual && <span className="die dropped" title="Lower die, dropped">{dropped}</span>}
               {mod !== 0 && <span className="mod">{sign(mod).trim()}</span>}
             </div>
             <p className="total">{result.total}</p>

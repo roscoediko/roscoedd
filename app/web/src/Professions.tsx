@@ -25,7 +25,9 @@ export function ProfessionsTab({ ctx, c }: { ctx: Ctx; c: Character }) {
   const recipeItems = c.inventory.map((i) => ({ i, hit: recipeForItem(c, d, i) })).filter((x) => x.hit);
   /** Roll a profession check in the roll window (digital or your own d20), then send it. */
   const rollCheck = (p: Prof, title: string, send: (total: number, natural: number) => void) =>
-    ctx.roll({ title: `${title} (${p.def.name})`, dice: `1d20 + ${professionBonus(c, d, p.id)}`, who: c.name, onResult: (total, nat) => send(total, nat[0] ?? 0) });
+    ctx.roll({ title: `${title} (${p.def.name})`, dice: `1d20 + ${professionBonus(c, d, p.id)}`, who: c.name, onResult: (total, nat) => send(total, nat[0] ?? 0),
+      // Tauren Cultivation (Chapter 3): advantage on checks to gather herbs.
+      advantage: c.race === "tauren" && p.id === "herbalism" && title === "Gather" ? "Cultivation" : undefined });
 
   return (
     <div className="stack">

@@ -88,8 +88,13 @@ export function CharacterForm({ ctx, existing }: { ctx: Ctx; existing?: Characte
   }, [d, data, gear?.equipment, JSON.stringify(asiFilled)]);
 
   const expertiseCount = d.classId === "rogue" ? (d.level >= 6 ? 4 : 2) : 0;
-  const classSkillCount = cls.skillChoices?.count ?? 0;
+  // The Human Spirit (Chapter 3): one more skill, of any kind.
+  const humanExtra = d.race === "human" ? 1 : 0;
+  const classList = cls.skillChoices?.from ?? [];
+  const classSkillCount = (cls.skillChoices?.count ?? 0) + humanExtra;
   const chosenClassSkills = d.skills.filter((s) => !bg.skills.includes(s));
+  const offList = chosenClassSkills.filter((s) => !classList.includes(s)).length;
+  const allSkills = data.rules.abilities.flatMap((a) => a.skills);
 
   const pickClass = (id: string) => {
     setWeapon("");
@@ -112,7 +117,7 @@ export function CharacterForm({ ctx, existing }: { ctx: Ctx; existing?: Characte
   const toggleSkill = (s: string) => {
     if (bg.skills.includes(s)) return;
     if (d.skills.includes(s)) set("skills", d.skills.filter((x) => x !== s));
-    else if (chosenClassSkills.length < classSkillCount) set("skills", [...d.skills, s]);
+    else if (chosenClassSkills.length < classSkillCount && (classList.includes(s) || offList < humanExtra)) set("skills", [...d.skills, s]);
   };
   const toggleExpertise = (s: string) => {
     if (d.expertise.includes(s)) set("expertise", d.expertise.filter((x) => x !== s));
@@ -130,6 +135,7 @@ export function CharacterForm({ ctx, existing }: { ctx: Ctx; existing?: Characte
     const spent = ABILITY_IDS.reduce((t, id) => t + (data.rules.pointBuy.cost[String(d.baseScores[id])] ?? 99), 0);
     if (spent > data.rules.pointBuy.budget) missing.push(`point buy within ${data.rules.pointBuy.budget} points`);
   }
+  if (chosenClassSkills.length > classSkillCount || offList > humanExtra) missing.push("fewer skills (you have more than your class and race allow)");
   if (chosenClassSkills.length < classSkillCount) missing.push(`${classSkillCount - chosenClassSkills.length} more class skill${classSkillCount - chosenClassSkills.length > 1 ? "s" : ""}`);
   if (d.expertise.length < expertiseCount) missing.push(`${expertiseCount - d.expertise.length} more Expertise pick${expertiseCount - d.expertise.length > 1 ? "s" : ""}`);
 
@@ -290,9 +296,9 @@ export function CharacterForm({ ctx, existing }: { ctx: Ctx; existing?: Characte
 
       <section className="card">
         <h3>Skills ({chosenClassSkills.length}/{classSkillCount})</h3>
-        <p className="muted small">Choose {classSkillCount} from your class. Your background already gives you {bg.skills.join(" and ")}.</p>
+        <p className="muted small">Choose {classSkillCount - humanExtra} from your class{humanExtra ? ", plus one more of any skill (The Human Spirit)" : ""}. Your background already gives you {bg.skills.join(" and ")}.</p>
         <div className="chips">
-          {(cls.skillChoices?.from ?? []).concat(bg.skills.filter((s) => !(cls.skillChoices?.from ?? []).includes(s))).map((s) => (
+          {(humanExtra ? [...classList, ...allSkills.filter((s) => !classList.includes(s))] : classList.concat(bg.skills.filter((s) => !classList.includes(s)))).map((s) => (
             <button key={s} className={d.skills.includes(s) || bg.skills.includes(s) ? "chip on" : "chip"} onClick={() => toggleSkill(s)} disabled={bg.skills.includes(s)}>
               {s}
             </button>

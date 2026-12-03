@@ -168,7 +168,7 @@ function Combat({ ctx, c, sheet }: { ctx: Ctx; c: Character; sheet: Sheet }) {
       {s.hp === 0 && (
         <section className="card death">
           <strong>Death saves</strong> ✓ {s.deathSaves.successes} ✗ {s.deathSaves.failures}
-          <button onClick={() => ctx.roll({ title: "Death save", dice: "1d20", who: c.name, onResult: (_t, nat) => act({ type: "deathSave", d20: nat[0] }) })}>Roll death save</button>
+          <button onClick={() => ctx.roll({ title: "Death save", dice: "1d20", who: c.name, advantage: c.race === "night-elf" ? "Wisp Spirit" : undefined, onResult: (_t, nat) => act({ type: "deathSave", d20: nat[0] }) })}>Roll death save</button>
         </section>
       )}
 
@@ -286,8 +286,11 @@ function Combat({ ctx, c, sheet }: { ctx: Ctx; c: Character; sheet: Sheet }) {
           <div className="trackers">
             {sheet.trackers.map((t) => {
               const left = t.max - (s.used[t.id] ?? 0);
-              const texts = ctx.data.classes[c.classId].features
-                .filter((f) => t.featureId && (f.id === t.featureId || f.id === `improved-${t.featureId}`) && f.levels[0] <= c.level);
+              const texts = [
+                ...ctx.data.classes[c.classId].features
+                  .filter((f) => t.featureId && (f.id === t.featureId || f.id === `improved-${t.featureId}`) && f.levels[0] <= c.level),
+                ...(ctx.data.races.find((r) => r.id === c.race)?.traits ?? []).filter((r) => r.name === t.raceTrait).map((r) => ({ id: r.name, name: r.name, text: r.text })),
+              ];
               return (
                 <div key={t.id}>
                   <div className="tracker">
@@ -603,6 +606,15 @@ function SheetTab({ ctx, c, sheet }: { ctx: Ctx; c: Character; sheet: Sheet }) {
         {sheet.talentEffects.acVsMelee > 0 && <p className="small muted">+{sheet.talentEffects.acVsMelee} more against melee attacks (Deflection).</p>}
       </section>
 
+      {(sheet.racial.senses.length > 0 || sheet.racial.resistances.length > 0 || sheet.racial.notes.length > 0) && (
+        <section className="card">
+          <h3>Racial traits</h3>
+          {sheet.racial.senses.length > 0 && <p className="small"><strong>Senses:</strong> {sheet.racial.senses.join(", ")}</p>}
+          {sheet.racial.resistances.length > 0 && <p className="small"><strong>Resistance:</strong> {sheet.racial.resistances.join(", ")}</p>}
+          <ul className="small">{sheet.racial.notes.map((n) => <li key={n}>{n}</li>)}</ul>
+        </section>
+      )}
+
       {sheet.attacks.length > 0 && (
         <section className="card">
           <h3>Attacks</h3>
@@ -627,8 +639,9 @@ function SheetTab({ ctx, c, sheet }: { ctx: Ctx; c: Character; sheet: Sheet }) {
           <ul className="plain">
             {(Object.keys(NAMES) as (keyof typeof NAMES)[]).map((id) => (
               <li key={id}>
-                <button className="link" onClick={() => ctx.roll({ title: `${NAMES[id]} save`, dice: `1d20 + ${sheet.saves[id].bonus}`, who: c.name })}>
-                  {sheet.saves[id].proficient ? "●" : "○"} {NAMES[id]} {fmt(sheet.saves[id].bonus)}
+                <button className="link" onClick={() => ctx.roll({ title: `${NAMES[id]} save`, dice: `1d20 + ${sheet.saves[id].bonus}`, who: c.name,
+                  advantage: c.race === "gnome" && id === "int" ? "Expansive Mind" : undefined })}>
+                  {sheet.saves[id].proficient ? "●" : "○"} {NAMES[id]} {fmt(sheet.saves[id].bonus)}{c.race === "gnome" && id === "int" ? " (adv.)" : ""}
                 </button>
               </li>
             ))}

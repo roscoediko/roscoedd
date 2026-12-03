@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   addComboPoints, changeStance, derive, endCombat, endTurn, longRest, shortRest, startCombat,
   takeDamage, useAbility, useTracker, setTempHp, rankAt, useItem, addBuff, clearBuffs, weaponAttack,
+  heal, startTurn, professionBonus,
 } from "../src";
 import { data, make } from "./fixtures";
 
@@ -303,5 +304,97 @@ describe("racial traits on the sheet (Chapter 3)", () => {
     const dw = { ...make("hunter", 3, {}), race: "dwarf", equipment: { ranged: "rifle" } };
     const hr = { ...make("hunter", 3, {}), race: "human", equipment: { ranged: "rifle" } };
     expect(derive(dw, data).attacks.find((a) => a.name === "Rifle")!.bonus - derive(hr, data).attacks.find((a) => a.name === "Rifle")!.bonus).toBe(1);
+  });
+});
+
+describe("every racial trait the app acts on (Chapter 3)", () => {
+  const as = (race: string, cls = "warrior", lvl = 1, extra: object = {}) => ({ ...make(cls, lvl, { sta: 14 }, extra as never), race });
+  const tracker = (c: ReturnType<typeof as>, id: string) => derive(c, data).trackers.find((t) => t.id === `racial-${id}`);
+
+  it("limited racial traits appear with the right uses and rests", () => {
+    expect(tracker(as("human"), "heroic-inspiration")).toMatchObject({ max: 1, reset: "long" });
+    expect(tracker(as("human"), "perception")).toMatchObject({ max: 1, reset: "long" });
+    expect(tracker(as("dwarf"), "stoneform")).toMatchObject({ max: 1, reset: "short" });
+    expect(tracker(as("dwarf"), "treasure-finding")).toMatchObject({ max: 1, reset: "long" });
+    expect(tracker(as("night-elf", "priest", 5), "shadowmeld")).toMatchObject({ max: 3, reset: "long" });
+    expect(tracker(as("gnome", "mage", 9), "escape-artist")).toMatchObject({ max: 4, reset: "long" });
+    expect(tracker(as("orc"), "blood-fury")).toMatchObject({ max: 1, reset: "short" });
+    expect(tracker(as("undead"), "will-of-the-forsaken")).toMatchObject({ reset: "short" });
+    expect(tracker(as("undead"), "cannibalize")).toMatchObject({ reset: "short" });
+    expect(tracker(as("tauren"), "war-stomp")).toMatchObject({ reset: "short" });
+    expect(tracker(as("troll"), "berserking")).toMatchObject({ reset: "short" });
+    expect(derive(as("human"), data).trackers.filter((t) => t.id.startsWith("racial-")).every((t) => t.raceTrait)).toBe(true);
+  });
+
+  it("Stoneform gives +1 AC and ends Poisoned; it comes back on a short rest", () => {
+    const c = as("dwarf", "warrior", 1, { equipment: { armor: "chain-mail" } });
+    c.state.conditions.push("poisoned");
+    const ac = derive(c, data).ac;
+    const r = useTracker(c, data, "racial-stoneform");
+    expect(derive(r.character, data).ac).toBe(ac + 1);
+    expect(r.character.state.conditions).not.toContain("poisoned");
+    expect(useTracker(r.character, data, "racial-stoneform").error).toBeTruthy();
+    expect(shortRest(r.character, data).character.state.used["racial-stoneform"]).toBeUndefined();
+  });
+
+  it("Shadowmeld makes you Invisible; Escape Artist and Will of the Forsaken end conditions", () => {
+    expect(useTracker(as("night-elf"), data, "racial-shadowmeld").character.state.conditions).toContain("invisible");
+    const g = as("gnome"); g.state.conditions.push("grappled", "restrained");
+    expect(useTracker(g, data, "racial-escape-artist").character.state.conditions).toEqual([]);
+    const u = as("undead"); u.state.conditions.push("frightened");
+    expect(useTracker(u, data, "racial-will-of-the-forsaken").character.state.conditions).toEqual([]);
+  });
+
+  it("Blood Fury halves healing received; War Stomp names its DC", () => {
+    const o = as("orc", "warrior", 5);
+    o.state.hp = 10;
+    const r = useTracker(o, data, "racial-blood-fury");
+    expect(heal(r.character, data, 9).character.state.hp).toBe(14);
+    expect(useTracker(as("tauren", "warrior", 5), data, "racial-war-stomp").message).toMatch(/DC 13/); // 8 + Sta 2 + PB 3
+  });
+
+  it("troll Regeneration: +1 HP at the start of the turn only while Bloodied", () => {
+    const t = as("troll", "warrior", 3);
+    const max = derive(t, data).hpMax;
+    t.state.hp = Math.floor(max / 2);
+    expect(startTurn(t, data).character.state.hp).toBe(Math.floor(max / 2) + 1);
+    t.state.hp = Math.floor(max / 2) + 1;
+    expect(startTurn(t, data).character.state.hp).toBe(Math.floor(max / 2) + 1);
+    t.state.hp = 0;
+    expect(startTurn(t, data).character.state.hp).toBe(0);
+  });
+
+  it("weapon proficiency: class lists, plus racial specializations", () => {
+    const bonus = (race: string, cls: string, w: string) => derive(as(race, cls, 1, { equipment: { mainHand: w } }), data).attacks[0].bonus;
+    // A priest can't use a longsword properly, unless human (Sword and Mace Specialization).
+    expect(bonus("human", "priest", "longsword") - bonus("dwarf", "priest", "longsword")).toBe(2);
+    expect(derive(as("dwarf", "priest", 1, { equipment: { mainHand: "longsword" } }), data).attacks[0].properties).toContain("Not proficient");
+    // Orcs with axes, trolls with thrown weapons.
+    expect(bonus("orc", "mage", "battleaxe") - bonus("human", "mage", "battleaxe")).toBe(2);
+    expect(bonus("troll", "priest", "javelin") - bonus("human", "priest", "javelin")).toBe(2);
+    expect(derive(as("orc", "warrior", 1, { equipment: { mainHand: "greataxe" } }), data).attacks[0].properties).toContain("Reroll 1s on damage");
+    // Classes keep their own weapons.
+    expect(bonus("dwarf", "priest", "mace") - bonus("dwarf", "priest", "longsword")).toBe(2);
+  });
+
+  it("orc Command: +1 damage for a pet or demon", () => {
+    const base = make("warlock", 3, {});
+    base.state.companion = { id: "imp", hp: 10 };
+    const orc = { ...base, race: "orc" };
+    const hum = { ...base, race: "human" };
+    expect(derive(orc, data).companion!.attack!.damage).not.toBe(derive(hum, data).companion!.attack!.damage);
+    expect(derive(orc, data).companion!.attack!.damage).toMatch(/\+ \d/);
+  });
+
+  it("gnome Engineering doubles proficiency; senses, resistances and reminders show on the sheet", () => {
+    const g = as("gnome", "mage", 5);
+    const h = as("human", "mage", 5);
+    expect(professionBonus(g, data, "engineering") - professionBonus(h, data, "engineering")).toBe(3);
+    expect(professionBonus(g, data, "alchemy")).toBe(professionBonus(h, data, "alchemy"));
+    expect(derive(g, data).racial.senses).toContain("Darkvision 60 ft");
+    expect(derive(g, data).racial.resistances).toEqual(["Arcane (minor)"]);
+    expect(derive(h, data).racial.senses).toEqual([]);
+    for (const race of ["human", "dwarf", "night-elf", "gnome", "orc", "undead", "tauren", "troll"])
+      expect(derive(as(race), data).racial.notes.length).toBeGreaterThan(0);
   });
 });

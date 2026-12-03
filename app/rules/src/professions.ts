@@ -94,7 +94,9 @@ function putState(c: Character, s: ProfessionState) {
 export function professionBonus(c: Character, data: GameData, id: string): number {
   const def = profDef(data, id);
   if (!def) return 0;
-  return modifier(abilityScores(c)[def.ability as AbilityId]) + data.rules.proficiencyBonus[String(c.level)];
+  const pb = data.rules.proficiencyBonus[String(c.level)];
+  // Gnome Engineering Specialist (Chapter 3): double proficiency on Engineering checks.
+  return modifier(abilityScores(c)[def.ability as AbilityId]) + pb + (c.race === "gnome" && id === "engineering" ? pb : 0);
 }
 /** Primary professions allowed: one at 1st level, two from 3rd. */
 export const primarySlots = (level: number) => (level >= 3 ? 2 : 1);

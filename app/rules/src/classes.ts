@@ -17,6 +17,8 @@ export interface Tracker {
   abilities?: string[];
   /** Class feature whose text explains it (and its "improved-" upgrade, if learned). */
   featureId?: string;
+  /** Racial trait whose text explains it (Chapter 3). */
+  raceTrait?: string;
 }
 
 export interface ClassRules {
