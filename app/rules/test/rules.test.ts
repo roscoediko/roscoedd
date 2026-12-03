@@ -279,3 +279,21 @@ describe("food, drink, potions and buffs", () => {
     expect(c.state.buffs.map((b: { name: string }) => b.name)).toEqual(["Power Word: Fortitude"]);
   });
 });
+
+describe("racial traits on the sheet (Chapter 3)", () => {
+  it("night elf Quickness, gnome Expansive Mind, tauren Endurance and Cultivation, dwarf guns", () => {
+    const ne = { ...make("priest", 1, { agi: 14 }), race: "night-elf" };
+    const hu = { ...make("priest", 1, { agi: 14 }), race: "human" };
+    expect(derive(ne, data).ac - derive(hu, data).ac).toBe(1);
+    const gn = { ...make("mage", 1, {}), race: "gnome" };
+    const hm = { ...make("mage", 1, {}), race: "human" };
+    expect(derive(gn, data).resource.max - derive(hm, data).resource.max).toBe(2);
+    const ta = { ...make("warrior", 5, {}), race: "tauren" };
+    const ta2 = { ...make("warrior", 5, {}), race: "human" };
+    expect(derive(ta, data).hpMax - derive(ta2, data).hpMax).toBe(5);
+    expect(derive(ta, data).skills.find((k) => k.name === "Nature")!.proficient).toBe(true);
+    const dw = { ...make("hunter", 3, {}), race: "dwarf", equipment: { ranged: "rifle" } };
+    const hr = { ...make("hunter", 3, {}), race: "human", equipment: { ranged: "rifle" } };
+    expect(derive(dw, data).attacks.find((a) => a.name === "Rifle")!.bonus - derive(hr, data).attacks.find((a) => a.name === "Rifle")!.bonus).toBe(1);
+  });
+});

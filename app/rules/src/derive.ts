@@ -209,7 +209,9 @@ export function derive(c: Character, data: GameData): Sheet {
     // Warrior 13th level, Veteran: +level hit points.
     + (c.classId === "warrior" && c.level >= 13 ? c.level : 0)
     // Enchanting: Chest Health.
-    + gearBonuses(c).hpMax;
+    + gearBonuses(c).hpMax
+    // Tauren Endurance (Chapter 3): +1 hit point, and +1 more at every level.
+    + (c.race === "tauren" ? c.level : 0);
 
   // Armor Class.
   const acParts: AcPart[] = [];
@@ -227,6 +229,8 @@ export function derive(c: Character, data: GameData): Sheet {
     acParts.push({ label: "Agility", value: mods.agi });
   }
   if (c.equipment.shield) acParts.push({ label: "Shield", value: 2 });
+  // Night elf Quickness (Chapter 3): +1 AC while not wearing heavy armor.
+  if (c.race === "night-elf" && armor?.type !== "Heavy") acParts.push({ label: "Quickness", value: 1 });
   if (c.equipment.quality?.chest) acParts.push({ label: "Armor quality", value: c.equipment.quality.chest });
   const gear = gearBonuses(c);
   if (gear.ac) acParts.push({ label: "Gear", value: gear.ac });
@@ -259,7 +263,8 @@ export function derive(c: Character, data: GameData): Sheet {
 
   const skills = data.rules.abilities.flatMap((ab) =>
     ab.skills.map((name) => {
-      const proficient = c.skills.includes(name);
+      // Tauren Cultivation (Chapter 3): proficient in Nature.
+      const proficient = c.skills.includes(name) || (c.race === "tauren" && name === "Nature");
       const expertise = c.expertise.includes(name);
       return { name, ability: ab.id, proficient, expertise, bonus: mods[ab.id] + (expertise ? 2 * pb : proficient ? pb : 0) };
     }),
@@ -295,7 +300,9 @@ export function derive(c: Character, data: GameData): Sheet {
       return {
         slot: slot as string,
         name: (() => { const n = wornGear(c).find((g) => g.slot === slot)?.item.name ?? w.name; return slot === "offHand" ? `${n} (off hand)` : n; })(),
-        bonus: ab + pb + magic + attackBuff + crusader + (ranged ? archery + fx.rangedAttack : fx.meleeAttack),
+        bonus: ab + pb + magic + attackBuff + crusader + (ranged ? archery + fx.rangedAttack : fx.meleeAttack)
+          // Dwarf Gun Specialization (Chapter 3): +1 to attack rolls with firearms.
+          + (c.race === "dwarf" && /blunderbuss|rifle|hand cannon|pistol|musket/i.test(w.name) ? 1 : 0),
         damage: `${dice}${total ? (total > 0 ? ` + ${total}` : ` - ${-total}`) : ""} ${type.join(" ")}${extras.map((x) => ` + ${x}`).join("")}`.trim(),
         properties: ammo ? [...w.properties, `${ammo.name} (${ammo.qty})`] : w.properties,
       };
@@ -351,7 +358,9 @@ export function derive(c: Character, data: GameData): Sheet {
     resource: {
       kind: rules.resource,
       name: rules.resourceName,
-      max: rules.maxResource(c, cls, (a) => mods[a], (a) => scores[a]) + fx.maxResource,
+      max: rules.maxResource(c, cls, (a) => mods[a], (a) => scores[a]) + fx.maxResource
+        // Gnome Expansive Mind (Chapter 3): Mana maximum + proficiency bonus.
+        + (c.race === "gnome" && rules.resource === "mana" ? pb : 0),
     },
     dc: 8 + pb + mods[rules.castingAbility],
     spellAttack: pb + mods[rules.castingAbility],
