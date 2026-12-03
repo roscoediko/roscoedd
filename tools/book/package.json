@@ -2,8 +2,13 @@
   "name": "heroes-of-azeroth-book",
   "private": true,
   "type": "module",
-  "description": "Builds the Heroes of Azeroth rulebook PDF from chapters/",
-  "scripts": { "build": "node build.mjs" },
+  "description": "Builds the Heroes of Azeroth rulebook, quick reference and DM screen PDFs from chapters/ and app/data",
+  "scripts": {
+    "build": "node build.mjs && node refs.mjs",
+    "build:print": "node build.mjs --print && node refs.mjs --print",
+    "book": "node build.mjs",
+    "refs": "node refs.mjs"
+  },
   "dependencies": {
     "@fontsource/cinzel": "5.1.0",
     "@fontsource/eb-garamond": "5.1.0",

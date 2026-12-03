@@ -185,10 +185,10 @@ Most SRD monsters work with small changes:
 
 1. **Damage types** follow the schools table (Chapter 2): necrotic and psychic become Shadow, radiant becomes Holy, cold becomes Frost, lightning, poison, acid and thunder become Nature, force becomes Arcane.
 2. **Creature types:** Fiend → **Demon**, Dragon → **Dragonkin**, Construct → **Mechanical** (for gnomish and titan creations). Everything else keeps its name.
-3. **Level.** A monster's CR is roughly a fair fight for a party of four of that level, as in 5.5E.
-4. **Elites.** Classic elite monsters (marked with a gold dragon) are tougher: **double hit points, +2 AC and +2 to attack rolls and save DCs**. A **rare elite** (silver dragon) also drops a guaranteed Uncommon or Rare item.
+3. **Level and numbers.** Don't use the monster's CR directly: give it a level (about 2 × CR + 1 for CR 1/4 to 4) and use that row of the Monster Table, as Chapter 9 explains under Converting SRD Monsters.
+4. **Elites.** Classic elite monsters (marked with a gold dragon) are tougher: **double hit points, +2 AC and +2 to attack rolls, saves and save DCs**. A **rare elite** (silver dragon) also drops a guaranteed Uncommon or better item (Chapter 9).
 5. **Spellcasters need things to interrupt.** Give monster casters at least one **Slow Cast** spell (a big heal, a Fireball, a Fear) that the party can see coming and interrupt. Interrupts are worth having only if there's something to stop.
-6. **Monster Mana (optional).** A spellcaster has Mana equal to 3 × its CR + 5, and its spells cost what the matching player spell costs. Use this when Viper Sting, Drain Mana and similar abilities matter.
+6. **Monster Mana (optional).** A spellcaster has Mana equal to 3 × its level + 5, and its spells cost what the matching player spell costs. Use this when Viper Sting, Drain Mana and similar abilities matter.
 7. **Targeting.** Monsters don't need threat tables. They attack whatever makes sense: the closest enemy, the one hurting them most, or the healer. **Taunted** is how tanks change that. If a monster seems smart, it should go for the casters, which is why tanks matter.
 
 ---

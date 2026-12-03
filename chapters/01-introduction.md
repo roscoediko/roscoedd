@@ -28,4 +28,9 @@ What changes is how characters work. A warrior here doesn't feel like a D&D figh
 - **Chapter 2: Core Rules.** What we keep from 5.5E, what changes, and the new systems every class uses.
 - **Chapter 3: Races.** The four Alliance races (Human, Dwarf, Night Elf, Gnome) and the four Horde races (Orc, Undead, Tauren, Troll).
 - **Chapter 4: Classes.** Warrior, Paladin, Hunter, Rogue, Priest, Shaman, Mage, Warlock and Druid, each with three talent trees.
-- **Later chapters** cover backgrounds and professions, equipment, spells, and the world itself.
+- **Chapter 5: Backgrounds and Professions.** Where your character comes from, and the gathering and crafting professions.
+- **Chapter 6: Equipment.** Weapons, armor, gear quality, food and drink, potions, bags, mounts and services.
+- **Chapter 7: Ability Index.** Keywords, abilities by role, and every class ability in one place.
+- **Chapter 8: The World of Azeroth.** Reputation, zones and dungeons, loot, travel, and the GM's view of the world.
+- **Chapter 9: Bestiary.** How to build any monster by level, monster grades, bosses, and converting SRD monsters.
+- **Chapter 10: Monsters of Azeroth.** Thirty-three monster families by location, and a step-by-step encounter builder.

@@ -17,7 +17,7 @@ describe("monsters", () => {
   });
   it("example monsters come from the bestiary, with the table's DC when none is listed", () => {
     const ex = exampleMonsters(data.bestiary);
-    const kobold = ex.find((m) => m.name === "Kobold Tunneler")!;
+    const kobold = ex.find((m) => m.name === "Kobold Laborer")!;
     expect([kobold.hp, kobold.dc, kobold.attacks[0].damage]).toEqual([16, 12, "1d6 + 2 bludgeoning"]);
     expect(ex.find((m) => m.name === "Gnoll Brute")!.attacks[0].count).toBe(2);
   });

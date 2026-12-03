@@ -597,7 +597,7 @@ Bandages heal without magic and without Mana.
 
 ### Fishing *(Spirit · uses a fishing pole)*
 
-During a short or long rest by water, make a fishing check at the area's tier DC. **On a success**, you catch **1d4** Fish MU of that tier. **On a failure**, you catch nothing. **On a natural 20**, you catch something special: a floating crate with treasure, a rare fish for a ★ recipe, an Oily Blackmouth for alchemy, or a boot. The GM decides, and the boot is traditional.
+Once per long rest, by water, or whenever the GM places a fishing pool, make a fishing check at the area's tier DC. **On a success**, you catch **1d4** Fish MU of that tier. **On a failure**, you catch nothing. **On a natural 20**, you catch something special: a floating crate with treasure, a rare fish for a ★ recipe, an Oily Blackmouth for alchemy, or a boot. The GM decides, and the boot is traditional.
 
 ---
 

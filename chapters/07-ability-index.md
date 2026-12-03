@@ -35,7 +35,7 @@ This chapter is a quick reference. It doesn't add new rules; it points you to th
 | **Minor resistance** | Reduce damage of that school by your proficiency bonus, once per turn. | Chapter 2 |
 | **Opener** | A Builder usable only from Stealth. | Rogue, Druid (Cat) |
 | **Rage** | Builds from hitting and being hit. Drops to 0 after combat. | Warrior, Druid (Bear) |
-| **Rank I / II / III** | Ability strength by level: 1–8 / 9–14 / 15–20. You can downrank to save Mana. | Chapter 2 |
+| **Rank I / II / III** | Ability strength by level. Spells (Mana): 1–4 / 5–10 / 11–20. Techniques (Rage, Energy): 1–8 / 9–14 / 15–20. You can downrank a spell to save Mana. | Chapter 2 |
 | **Rider** | Added to a hit by spending its cost. One Rider per hit. | Warrior, Druid (Bear) |
 | **Seal / Judgement** | A paladin's weapon blessing, released onto a target with Judgement. | Paladin |
 | **Shock** | A shaman's instant attack. All Shocks share one Cooldown. | Shaman |

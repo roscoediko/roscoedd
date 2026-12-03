@@ -98,7 +98,7 @@ The steps at 5th, 9th, 11th and 16th follow the characters: Extra Attack and Ran
 
 ## Building Encounters
 
-These guidelines come from the simulations. A **day** means three fights and a boss, with a short rest and a drink between fights.
+These guidelines come from the simulations. A **day** means three fights and a boss, with a short rest and a drink between fights. This section plans a **dungeon day**; to rate a **single fight** (Easy, Medium, Hard or Deadly), use the encounter budget in Chapter 10.
 
 **Solo (quests and leveling).**
 - One Normal monster of your level is a fair fight. Melee characters win about 90–95% of the time, and casters and healers 60–85%.
@@ -112,7 +112,7 @@ These guidelines come from the simulations. A **day** means three fights and a b
 | 3–4 | 2–3 elites | 4 elites | 5 elites, or 10 Normals |
 | 5+ | 4 elites | 5 elites | 10–15 Normals |
 
-- **Normals in groups:** about one per character is easy, and two per character is hard to deadly.
+- **Normals in groups:** about one per character is easy, and about one and two-thirds per character is hard. Two per character is more than most parties survive (Chapter 10).
 - **Composition changes everything.** Groups with pets (hunters, warlocks), strong healing and crowd control (Polymorph, Fear, Sap) handle about one more elite per pull than the table says. Start from the table and add an elite if the party is clearing pulls without spending resources.
 - **Level 3–4 is the hardest point** for groups facing elites. Be gentle there.
 - **Parties of 3–4:** use one fewer elite per pull than for five.
@@ -167,7 +167,7 @@ Build a boss from the Elite row of its level:
 
 ### Examples
 
-**Kobold Tunneler** *(from the SRD Kobold; level 1 Normal Humanoid)*
+**Kobold Laborer** *(from the SRD Kobold; level 1 Normal Humanoid)*
 HP 16 · AC 12 · Speed 30 ft · Saves +1
 - *Pickaxe.* +4 to hit, 1d6 + 2 bludgeoning.
 - *Candle on the Head.* Darkvision 60 ft. When reduced to half HP, it shouts, and the nearest other kobold comes to help.

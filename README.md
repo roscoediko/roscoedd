@@ -28,7 +28,7 @@ The goal is to publish the finished guide on [The Homebrewery](https://homebrewe
 | 9 | [Bestiary](chapters/09-bestiary.md) | Draft (levels 1–5 simulated) |
 | 10 | [Monsters of Azeroth](chapters/10-monsters.md) | Draft (33 families; roles and encounter budget) |
 
-**The rulebook as a PDF:** `cd tools/book && npm install && npm run build` writes `tools/book/dist/heroes-of-azeroth.pdf` (add `-- --print` for a white-page version for home printers). It includes a cover, a table of contents with page numbers, PDF bookmarks, and every chapter in a two-column layout.
+**The rulebook as a PDF:** `cd tools/book && npm install && npm run build` writes `tools/book/dist/`: the full rulebook (`heroes-of-azeroth.pdf`, with a cover, a table of contents with page numbers, PDF bookmarks and a two-column layout), a two-page player **quick reference** (`quick-reference.pdf`) and a three-panel **DM screen** (`dm-screen.pdf`). `npm run build:print` makes white-page versions for home printers.
 
 See [ROADMAP.md](ROADMAP.md) for the build order and the open design questions.
 
