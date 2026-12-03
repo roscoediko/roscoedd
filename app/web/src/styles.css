@@ -392,3 +392,19 @@ ul.chips { list-style: none; padding: 0; } ul.chips .chip { display: inline-flex
 .portrait.empty, .token-preview.empty { display: grid; place-items: center; color: var(--muted); background: var(--panel-2); font-size: .85rem; }
 .token-preview { width: 90px; height: 90px; border-radius: 50%; object-fit: cover; border: 3px solid rgba(0,0,0,.6); box-shadow: 0 0 0 2px var(--gold); font-weight: 700; font-size: 1.4rem !important; color: #fff; }
 .pics { gap: 24px; align-items: flex-start; } .pic { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+
+/* walls, vision, drawings */
+.darkness-svg, .walls-svg, .drawings-svg { position: absolute; inset: 0; pointer-events: none; overflow: visible; }
+.walls-svg line { stroke-linecap: round; }
+.walls-svg .wall { stroke: #ff5bd6; stroke-width: 4; opacity: .75; }
+.walls-svg .door { stroke: #ffb347; stroke-width: 7; }
+.walls-svg .door.open { stroke-dasharray: 6 8; opacity: .7; }
+.walls-svg .door.locked { stroke: #e74c3c; }
+.walls-svg.editing .wall { opacity: 1; stroke-width: 5; }
+.walls-svg .wall-end { fill: #fff; stroke: #ff5bd6; stroke-width: 2; }
+.walls-svg .draft { stroke-width: 5; stroke-dasharray: 10 6; } .walls-svg .draft.wall { stroke: #ff5bd6; } .walls-svg .draft.door { stroke: #ffb347; }
+.door-icon { position: absolute; z-index: 15; min-height: 0; padding: 0; border-radius: 6px; background: rgba(30,22,14,.92); border: 2px solid #ffb347; display: grid; place-items: center; line-height: 1; }
+.door-icon.open { border-style: dashed; opacity: .85; } .door-icon.locked { border-color: #e74c3c; }
+.drawings-svg polyline.sel { filter: drop-shadow(0 0 4px #fff); }
+.fog-draft.brush { fill: none; stroke: rgba(255,255,255,.35); }
+.fog-draft.hide.brush { stroke: rgba(0,0,0,.55); }

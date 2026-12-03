@@ -4,16 +4,18 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
-  conditionInfo, derive, distanceFeet, fogged, LAYERS, leavesReach, sceneSquares, templateCells, TEMPLATE_KINDS, tokenFogged, tokensInTemplate, TOKEN_COLORS,
+  conditionInfo, derive, distanceFeet, fogged, LIGHTS, simplify, tokenSeen, distToSegment, LAYERS, leavesReach, sceneSquares, templateCells, TEMPLATE_KINDS, tokenFogged, tokensInTemplate, TOKEN_COLORS,
   type Layer, type SceneView, type Template, type TemplateKind, type TokenView,
 } from "@azeroth/rules";
 import { call, mediaUrl, tableEvents, uploadPicture } from "./api";
 import type { Ctx } from "./App";
 import { Combat } from "./CharacterView";
 import { MonsterPanel } from "./Battle";
+import { DarknessLayer, DoorIcons, DraftStroke, DrawingsLayer, FogPieces, viewersFor, WallsLayer, type SeeAs } from "./MapVision";
 
 type Pt = { x: number; y: number };
-type Tool = "move" | "ruler" | "ping" | "area" | "fog";
+type Tool = "move" | "ruler" | "ping" | "area" | "fog" | "walls" | "draw";
+type FogShape = "squares" | "rect" | "lasso" | "brush";
 type View = { x: number; y: number; z: number };
 
 const op = (body: Record<string, unknown>) => call("/vtt", "POST", body);
@@ -121,10 +123,13 @@ function MapsDialog({ ctx, run, onOpen, onNew, onClose }: {
 
 /** As the players see a scene: for the big screen on the DM's own device (no GM layer, nothing under fog, no monster HP). */
 function asPlayers(scene: SceneView): SceneView {
+  const party = viewersFor(scene, { accountId: null });
   return {
     ...scene,
+    drawings: (scene.drawings ?? []).filter((d) => d.layer !== "gm"),
     tokens: scene.tokens
       .filter((t) => t.layer !== "gm" && (t.kind === "character" || !tokenFogged(scene, t)))
+      .filter((t) => t.kind === "character" || t.kind === "overlay" || !scene.vision?.enabled || tokenSeen(scene, t, party))
       .map((t) => (t.kind === "monster" ? { ...t, hp: undefined, hpMax: undefined } : t)),
   };
 }
@@ -151,6 +156,25 @@ function Board({ ctx, scene: full, run, onError, screen }: {
   const [pings, setPings] = useState<{ id: number; at: Pt; from: string }[]>([]);
   const [fogMode, setFogMode] = useState<"reveal" | "hide">("reveal");
   const [fogRect, setFogRect] = useState<{ a: Pt; b: Pt } | null>(null);
+  const [fogShape, setFogShape] = useState<FogShape>("squares");
+  const [brushFt, setBrushFt] = useState(10);
+  const [strokePts, setStrokePts] = useState<Pt[]>([]);
+  const [wallMode, setWallMode] = useState<"wall" | "door" | "erase">("wall");
+  const [snapWalls, setSnapWalls] = useState(true);
+  const [wallDraft, setWallDraft] = useState<{ a: Pt; b: Pt; door: boolean } | null>(null);
+  const [penColor, setPenColor] = useState("#f1c40f");
+  const [penWidth, setPenWidth] = useState(0.1);
+  const [penErase, setPenErase] = useState(false);
+  const [seeAs, setSeeAs] = useState<SeeAs>("dm");
+  // Whose eyes the darkness follows: the player's (or party's) characters; the DM can preview any of them.
+  const vision = (() => {
+    if (!scene.vision?.enabled) return null;
+    if (ctx.account.role !== "dm") return viewersFor(scene, { accountId: ctx.account.id });
+    if (screen) return viewersFor(scene, { accountId: null });
+    if (seeAs === "dm") return null;
+    return seeAs === "party" ? viewersFor(scene, { accountId: null }) : viewersFor(scene, { accountId: null, characterId: seeAs });
+  })();
+
   const [areaKind, setAreaKind] = useState<TemplateKind>("circle");
   const [areaSize, setAreaSize] = useState(20);
   const [areaDraft, setAreaDraft] = useState<Omit<Template, "id" | "by" | "byName" | "color"> | null>(null);
@@ -168,6 +192,14 @@ function Board({ ctx, scene: full, run, onError, screen }: {
     const r = box.current!.getBoundingClientRect();
     const v = viewRef.current;
     return { x: ((clientX - r.left - v.x) / v.z - g.offsetX) / g.size, y: ((clientY - r.top - v.y) / v.z - g.offsetY) / g.size };
+  };
+
+  /** Wall ends join other walls' ends when close, else (with Snap on) land on grid corners and half squares. */
+  const snapWall = (p: Pt): Pt => {
+    const ends = (scene.walls ?? []).flatMap((w) => [w.a, w.b]);
+    const near = ends.map((q) => ({ q, d: Math.hypot(q.x - p.x, q.y - p.y) })).sort((a, b) => a.d - b.d)[0];
+    if (near && near.d < 0.3) return near.q;
+    return snapWalls ? { x: Math.round(p.x * 2) / 2, y: Math.round(p.y * 2) / 2 } : { x: Math.round(p.x * 100) / 100, y: Math.round(p.y * 100) / 100 };
   };
 
   // Fit the map to the screen when it opens.
@@ -241,7 +273,7 @@ function Board({ ctx, scene: full, run, onError, screen }: {
   // ----- pointer handling: pan, pinch, drag tokens, ruler, long-press ping
   const pointers = useRef(new Map<number, Pt>());
   const gesture = useRef<null | {
-    kind: "pan" | "token" | "ruler" | "pinch" | "resize" | "fog" | "area";
+    kind: "pan" | "token" | "ruler" | "pinch" | "resize" | "fog" | "area" | "wall" | "pen";
     start: Pt; startView: View; id?: string; grab?: Pt; moved: boolean; pressTimer?: number; pinch?: { d: number; mid: Pt };
     /** Resizing an overlay: its shape (height ÷ width) to keep. */ aspect?: number;
   }>(null);
@@ -272,9 +304,35 @@ function Board({ ctx, scene: full, run, onError, screen }: {
     }
     if (tool === "ping") { ping(at); gesture.current = null; return; }
     if (tool === "fog" && dm) {
-      const a = { x: Math.floor(at.x), y: Math.floor(at.y) };
       gesture.current = { kind: "fog", start, startView: viewRef.current, moved: true };
-      setFogRect({ a, b: a });
+      if (fogShape === "squares") { const a = { x: Math.floor(at.x), y: Math.floor(at.y) }; setFogRect({ a, b: a }); }
+      else if (fogShape === "rect") setFogRect({ a: at, b: at });
+      else setStrokePts([at]);
+      return;
+    }
+    if (tool === "walls" && dm) {
+      if (wallMode === "erase") {
+        const near = (scene.walls ?? []).map((w) => ({ w, d: distToSegment(at, w.a, w.b) })).sort((x, y) => x.d - y.d)[0];
+        if (near && near.d < 0.35) run({ op: "removeWall", sceneId: scene.id, wallId: near.w.id });
+        gesture.current = null;
+        return;
+      }
+      const a = snapWall(at);
+      gesture.current = { kind: "wall", start, startView: viewRef.current, moved: true };
+      setWallDraft({ a, b: a, door: wallMode === "door" });
+      return;
+    }
+    if (tool === "draw") {
+      if (penErase) {
+        const mine = (scene.drawings ?? []).filter((d) => dm || d.by === ctx.account.id);
+        const hit = mine.map((d) => ({ d, dist: Math.min(...d.points.map((p, i) => (i ? distToSegment(at, d.points[i - 1], p) : Math.hypot(at.x - p.x, at.y - p.y)))) }))
+          .sort((x, y) => x.dist - y.dist)[0];
+        if (hit && hit.dist < hit.d.width / 2 + 0.3) run({ op: "erase", sceneId: scene.id, drawingId: hit.d.id });
+        gesture.current = null;
+        return;
+      }
+      gesture.current = { kind: "pen", start, startView: viewRef.current, moved: true };
+      setStrokePts([at]);
       return;
     }
     if (tool === "area") {
@@ -338,8 +396,12 @@ function Board({ ctx, scene: full, run, onError, screen }: {
     }
     if (gs.kind === "fog") {
       const at = toSquares(e.clientX, e.clientY);
-      setFogRect((r) => (r ? { a: r.a, b: { x: Math.floor(at.x), y: Math.floor(at.y) } } : r));
+      if (fogShape === "squares") setFogRect((r) => (r ? { a: r.a, b: { x: Math.floor(at.x), y: Math.floor(at.y) } } : r));
+      else if (fogShape === "rect") setFogRect((r) => (r ? { a: r.a, b: at } : r));
+      else setStrokePts((p) => [...p, at]);
     }
+    if (gs.kind === "pen") { const at = toSquares(e.clientX, e.clientY); setStrokePts((p) => [...p, at]); }
+    if (gs.kind === "wall") { const at = toSquares(e.clientX, e.clientY); setWallDraft((d) => (d ? { ...d, b: snapWall(at) } : d)); }
     if (gs.kind === "area") {
       const at = toSquares(e.clientX, e.clientY);
       setAreaDraft((d) => {
@@ -368,11 +430,33 @@ function Board({ ctx, scene: full, run, onError, screen }: {
     clearTimeout(gs.pressTimer);
     if (gs.kind === "ruler") { setRuler(null); sendRuler(null, true); return; }
     if (gs.kind === "fog") {
-      if (fogRect) {
+      const reveal = fogMode === "reveal";
+      if (fogShape === "squares" && fogRect) {
         const x = Math.min(fogRect.a.x, fogRect.b.x), y = Math.min(fogRect.a.y, fogRect.b.y);
-        run({ op: "fog", sceneId: scene.id, action: "area", area: { x, y, w: Math.abs(fogRect.a.x - fogRect.b.x) + 1, h: Math.abs(fogRect.a.y - fogRect.b.y) + 1, reveal: fogMode === "reveal" } });
+        run({ op: "fog", sceneId: scene.id, action: "area", area: { x, y, w: Math.abs(fogRect.a.x - fogRect.b.x) + 1, h: Math.abs(fogRect.a.y - fogRect.b.y) + 1, reveal } });
+      } else if (fogShape === "rect" && fogRect) {
+        const x = Math.min(fogRect.a.x, fogRect.b.x), y = Math.min(fogRect.a.y, fogRect.b.y);
+        const w = Math.abs(fogRect.a.x - fogRect.b.x), h = Math.abs(fogRect.a.y - fogRect.b.y);
+        if (w > 0.05 && h > 0.05) run({ op: "fog", sceneId: scene.id, action: "area", area: { shape: "rect", x, y, w, h, reveal } });
+      } else if (strokePts.length) {
+        const pts = simplify(strokePts, 0.1);
+        if (fogShape === "lasso" && pts.length >= 3) run({ op: "fog", sceneId: scene.id, action: "area", area: { shape: "poly", points: pts, reveal } });
+        if (fogShape === "brush") run({ op: "fog", sceneId: scene.id, action: "area", area: { shape: "brush", points: pts, r: brushFt / g.feet / 2, reveal } });
       }
       setFogRect(null);
+      setStrokePts([]);
+      return;
+    }
+    if (gs.kind === "wall") {
+      if (wallDraft && Math.hypot(wallDraft.a.x - wallDraft.b.x, wallDraft.a.y - wallDraft.b.y) > 0.1)
+        run({ op: "addWalls", sceneId: scene.id, walls: [{ a: wallDraft.a, b: wallDraft.b, door: wallDraft.door }] });
+      setWallDraft(null);
+      return;
+    }
+    if (gs.kind === "pen") {
+      const pts = simplify(strokePts, 0.05);
+      if (pts.length) run({ op: "draw", sceneId: scene.id, points: pts.length === 1 ? [pts[0], { x: pts[0].x + 0.01, y: pts[0].y }] : pts, color: penColor, width: penWidth, layer: editLayer });
+      setStrokePts([]);
       return;
     }
     if (gs.kind === "area") {
@@ -496,10 +580,10 @@ function Board({ ctx, scene: full, run, onError, screen }: {
       }} />
       {!screen && <div className="map-tools row wrap">
         <span className="seg">
-          {(["move", "ruler", "ping", "area", ...(dm ? ["fog"] : [])] as Tool[]).map((t) => (
+          {(["move", "ruler", "ping", "area", "draw", ...(dm ? ["fog", "walls"] : [])] as Tool[]).map((t) => (
             <button key={t} className={tool === t ? "on" : ""} onClick={() => setTool(t)}
-              title={{ move: "Select, move and pan", ruler: "Drag to measure", ping: "Tap to ping everyone", area: "Drag to place a spell area", fog: "Drag to reveal or hide areas" }[t]}>
-              {{ move: "✋ Move", ruler: "📏 Ruler", ping: "📍 Ping", area: "🔥 Area", fog: "🌫 Fog" }[t]}
+              title={{ move: "Select, move and pan", ruler: "Drag to measure", ping: "Tap to ping everyone", area: "Drag to place a spell area", fog: "Reveal or hide areas", walls: "Walls, doors, light and vision", draw: "Draw on the map" }[t]}>
+              {{ move: "✋ Move", ruler: "📏 Ruler", ping: "📍 Ping", area: "🔥 Area", fog: "🌫 Fog", walls: "🧱 Walls", draw: "✏ Draw" }[t]}
             </button>
           ))}
         </span>
@@ -527,6 +611,13 @@ function Board({ ctx, scene: full, run, onError, screen }: {
         )}
         {tool === "fog" && dm && (
           <span className="row wrap">
+            <select value={fogShape} onChange={(e) => setFogShape(e.target.value as FogShape)} aria-label="Fog shape">
+              <option value="squares">Whole squares</option>
+              <option value="rect">Rectangle (free)</option>
+              <option value="lasso">Lasso (draw a shape)</option>
+              <option value="brush">Brush</option>
+            </select>
+            {fogShape === "brush" && <label className="row small">Brush <input className="num tiny" type="number" min={1} step={5} value={brushFt} onChange={(e) => setBrushFt(Math.max(1, Number(e.target.value) || 5))} /> ft</label>}
             <span className="seg">
               <button className={fogMode === "reveal" ? "on" : ""} onClick={() => setFogMode("reveal")}>Reveal</button>
               <button className={fogMode === "hide" ? "on" : ""} onClick={() => setFogMode("hide")}>Hide</button>
@@ -535,6 +626,48 @@ function Board({ ctx, scene: full, run, onError, screen }: {
             <button className="small" onClick={() => confirm("Cover the whole map in fog?") && run({ op: "fog", sceneId: scene.id, action: "hideAll" })}>Hide all</button>
             <button className="small" onClick={() => run({ op: "fog", sceneId: scene.id, action: scene.fog?.enabled ? "disable" : "enable" })}>{scene.fog?.enabled ? "Fog off" : "Fog on"}</button>
           </span>
+        )}
+        {tool === "walls" && dm && (
+          <span className="row wrap">
+            <span className="seg">
+              <button className={wallMode === "wall" ? "on" : ""} onClick={() => setWallMode("wall")} title="Drag to draw a wall">Wall</button>
+              <button className={wallMode === "door" ? "on" : ""} onClick={() => setWallMode("door")} title="Drag to draw a door">Door</button>
+              <button className={wallMode === "erase" ? "on" : ""} onClick={() => setWallMode("erase")} title="Tap a wall to remove it">Erase</button>
+            </span>
+            <label className="row small"><input type="checkbox" checked={snapWalls} onChange={(e) => setSnapWalls(e.target.checked)} /> Snap</label>
+            <label className="row small"><input type="checkbox" checked={!!scene.vision?.enabled} onChange={(e) => run({ op: "vision", sceneId: scene.id, enabled: e.target.checked })} /> Vision on</label>
+            <select value={scene.vision?.lighting ?? "bright"} onChange={(e) => run({ op: "vision", sceneId: scene.id, lighting: e.target.value })} aria-label="Lighting">
+              <option value="bright">Daylight</option><option value="dim">Dim light</option><option value="dark">Darkness</option>
+            </select>
+            <label className="row small" title="Everyone sees what any party member sees"><input type="checkbox" checked={scene.vision?.shared !== false} onChange={(e) => run({ op: "vision", sceneId: scene.id, shared: e.target.checked })} /> Shared vision</label>
+            {(scene.walls?.length ?? 0) > 0 && <button className="small ghost" onClick={() => confirm("Remove every wall and door on this map?") && run({ op: "clearWalls", sceneId: scene.id })}>Clear walls</button>}
+          </span>
+        )}
+        {dm && scene.vision?.enabled && (
+          <select value={seeAs} onChange={(e) => setSeeAs(e.target.value)} aria-label="See as" title="Preview what players see">
+            <option value="dm">👁 See everything</option>
+            <option value="party">👁 As the party</option>
+            {scene.tokens.filter((t) => t.kind === "character" && t.characterId).map((t) => <option key={t.id} value={t.characterId}>👁 As {t.name}</option>)}
+          </select>
+        )}
+        {tool === "draw" && (
+          <span className="row wrap">
+            <span className="row swatches">
+              {["#f1c40f", "#e74c3c", "#3498db", "#2ecc71", "#ffffff", "#111111"].map((c) => <button key={c} className={`swatch ${penColor === c && !penErase ? "on" : ""}`} style={{ background: c }} onClick={() => { setPenColor(c); setPenErase(false); }} aria-label={`Pen ${c}`} />)}
+            </span>
+            <select value={penWidth} onChange={(e) => setPenWidth(Number(e.target.value))} aria-label="Pen width">
+              <option value={0.05}>Thin</option><option value={0.1}>Medium</option><option value={0.25}>Thick</option><option value={0.6}>Marker</option>
+            </select>
+            <button className={`small ${penErase ? "primary" : ""}`} onClick={() => setPenErase(!penErase)} title="Tap a drawing to rub it out">🧽 Rub out</button>
+            {(scene.drawings ?? []).some((d) => dm || d.by === ctx.account.id) && <button className="small ghost" onClick={() => run({ op: "clearDrawings", sceneId: scene.id })}>{dm ? "Clear all drawings" : "Clear mine"}</button>}
+            {dm && <span className="muted small">on the {LAYERS.find((l) => l.id === editLayer)?.name} layer</span>}
+          </span>
+        )}
+        {!dm && myTokens.length > 0 && (
+          <select value={LIGHTS.find((l) => l.light && myTokens[0].light && l.light.bright === myTokens[0].light.bright && l.light.dim === myTokens[0].light.dim)?.id ?? "none"}
+            onChange={(e) => Promise.all(myTokens.map((t) => run({ op: "setLight", sceneId: scene.id, tokenId: t.id, preset: e.target.value })))} aria-label="My light" title="A light you carry">
+            {LIGHTS.map((l) => <option key={l.id} value={l.id}>💡 {l.name}</option>)}
+          </select>
         )}
         {(scene.templates?.length ?? 0) > 0 && dm && <button className="small ghost" onClick={() => run({ op: "clearTemplates", sceneId: scene.id })}>Clear areas</button>}
         {target && <span className="tag">🎯 {target} <button className="link" onClick={() => setTarget("")} aria-label="Clear target">✕</button></span>}
@@ -547,14 +680,24 @@ function Board({ ctx, scene: full, run, onError, screen }: {
           {scene.image ? <img className="map-img" src={mediaUrl(scene.image)} alt="" draggable={false} /> : <div className="map-plain" />}
           {/* The Map layer sits under the grid lines, so the grid draws over map pictures and overlays. */}
           {tokens.filter((t) => t.layer === "map").map((t) => renderToken(t))}
+          <DrawingsLayer scene={scene} drawings={(scene.drawings ?? []).filter((d) => d.layer === "map")} />
           {g.show && <GridLines scene={scene} />}
           {tokens.filter((t) => t.layer !== "map").map((t) => renderToken(t))}
+          <DrawingsLayer scene={scene} drawings={(scene.drawings ?? []).filter((d) => d.layer !== "map")} />
 
           {(scene.templates ?? []).map((tp) => <TemplateShape key={tp.id} scene={scene} t={tp} selected={selTemplate === tp.id} />)}
           {areaDraft && <TemplateShape scene={scene} t={{ ...areaDraft, id: "draft", color: "#e67e22", by: "", byName: "" }} selected />}
+          {vision && <DarknessLayer scene={scene} viewers={vision} opacity={dm ? 0.78 : 1} />}
           {scene.fog?.enabled && <FogLayer scene={scene} see={dm} />}
+          {dm && (tool === "walls" || (scene.walls?.length ?? 0) > 0 && seeAs === "dm") && <WallsLayer scene={scene} editing={tool === "walls"} draft={wallDraft} />}
+          {(scene.walls ?? []).some((w) => w.door) && !(dm && tool === "walls" && wallMode === "erase") && (
+            <DoorIcons scene={scene} viewers={dm ? null : vision} dm={dm} onToggle={(w, lock) => run(lock ? { op: "door", sceneId: scene.id, wallId: w.id, locked: !w.locked } : { op: "door", sceneId: scene.id, wallId: w.id, open: !w.open })} />
+          )}
+          {gesture.current?.kind === "fog" && fogShape === "rect" && <DraftStroke scene={scene} kind="rect" points={[]} rect={fogRect} reveal={fogMode === "reveal"} />}
+          {strokePts.length > 0 && tool === "fog" && <DraftStroke scene={scene} kind={fogShape === "lasso" ? "poly" : "brush"} points={strokePts} r={brushFt / g.feet / 2} reveal={fogMode === "reveal"} />}
+          {strokePts.length > 0 && tool === "draw" && <DrawingsLayer scene={scene} drawings={[{ id: "draft", layer: "objects", points: strokePts, color: penColor, width: penWidth, by: "" }]} />}
           <svg className="overlay-svg" width={scene.width} height={scene.height}>
-            {fogRect && (() => {
+            {fogRect && fogShape === "squares" && (() => {
               const x = Math.min(fogRect.a.x, fogRect.b.x), y = Math.min(fogRect.a.y, fogRect.b.y);
               const p = toPx({ x, y });
               return <rect className={`fog-draft ${fogMode}`} x={p.x} y={p.y} width={(Math.abs(fogRect.a.x - fogRect.b.x) + 1) * g.size} height={(Math.abs(fogRect.a.y - fogRect.b.y) + 1) * g.size} />;
@@ -650,17 +793,13 @@ function RulerLine({ scene, a, b, who }: { scene: SceneView; a: Pt; b: Pt; who?:
 
 /** Fog of war: black where the DM hasn't revealed (see-through for the DM). */
 function FogLayer({ scene, see }: { scene: SceneView; see: boolean }) {
-  const g = scene.grid;
-  const px = (n: number, off: number) => off + n * g.size;
   const id = `fog-${scene.id}`;
   return (
     <svg className={`fog-svg ${see ? "see" : ""}`} width={scene.width} height={scene.height}>
       <defs>
         <mask id={id} maskUnits="userSpaceOnUse" x={0} y={0} width={scene.width} height={scene.height}>
           <rect width={scene.width} height={scene.height} fill="#fff" />
-          {(scene.fog?.areas ?? []).map((a, i) => (
-            <rect key={i} x={px(a.x, g.offsetX)} y={px(a.y, g.offsetY)} width={a.w * g.size} height={a.h * g.size} fill={a.reveal ? "#000" : "#fff"} />
-          ))}
+          <FogPieces scene={scene} areas={scene.fog?.areas ?? []} />
         </mask>
       </defs>
       <rect width={scene.width} height={scene.height} fill="#060504" mask={`url(#${id})`} />
@@ -826,6 +965,13 @@ function TokenPanel({ ctx, scene, t, run, onOpen, onClose }: {
         <label className="small">Layer
           <select value={t.layer} onChange={(e) => patch({ layer: e.target.value })}>
             {LAYERS.map((l) => <option key={l.id} value={l.id}>{l.name}</option>)}
+          </select>
+        </label>
+        <label className="small">Light
+          <select value={LIGHTS.find((l) => l.light && t.light && l.light.bright === t.light.bright && l.light.dim === t.light.dim)?.id ?? (t.light ? "custom" : "none")}
+            onChange={(e) => run({ op: "setLight", sceneId: scene.id, tokenId: t.id, preset: e.target.value })}>
+            {LIGHTS.map((l) => <option key={l.id} value={l.id}>{l.name}</option>)}
+            {t.light && !LIGHTS.some((l) => l.light && l.light.bright === t.light!.bright && l.light.dim === t.light!.dim) && <option value="custom">{t.light.bright}/{t.light.dim} ft</option>}
           </select>
         </label>
       </div>

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { defaultGrid, distanceFeet, fogged, freeSquares, leavesReach, monsterSpeed, overlaySize, raceSpeed, snap, snapOverlay, templateCells, tokenFogged, tokensInTemplate, type Template, tokensForEncounter, upsert, emptyEncounter, type Scene } from "../src";
+import { blocked, canSee, inPolygon, sightPolygon, type Viewer, type Wall, defaultGrid, distanceFeet, fogged, freeSquares, leavesReach, monsterSpeed, overlaySize, raceSpeed, snap, snapOverlay, templateCells, tokenFogged, tokensInTemplate, type Template, tokensForEncounter, upsert, emptyEncounter, type Scene } from "../src";
 
 const scene = (): Scene => ({ id: "s", name: "S", width: 700, height: 420, grid: defaultGrid(), tokens: [] });
 
@@ -95,5 +95,47 @@ describe("fog, reach and speed", () => {
     expect(monsterSpeed({ features: [{ name: "Ambush", text: "Speed 40 ft. It starts hidden." }] })).toBe(40);
     expect(monsterSpeed({})).toBe(30);
     expect(raceSpeed("30 feet")).toBe(30);
+  });
+});
+
+describe("hand-drawn fog", () => {
+  it("lasso shapes and brush strokes reveal only what they cover; free rectangles aren't tied to squares", () => {
+    const s = scene();
+    s.fog = { enabled: true, areas: [
+      { shape: "poly", x: 0, y: 0, w: 0, h: 0, points: [{ x: 1, y: 1 }, { x: 4, y: 1 }, { x: 1, y: 4 }], reveal: true },
+      { shape: "brush", x: 0, y: 0, w: 0, h: 0, points: [{ x: 6, y: 1 }, { x: 9, y: 1 }], r: 0.5, reveal: true },
+      { shape: "rect", x: 2.25, y: 4.5, w: 1.5, h: 0.75, reveal: true },
+    ] };
+    expect([fogged(s, 1.5, 1.5), fogged(s, 3.5, 3.5)]).toEqual([false, true]); // inside / outside the triangle
+    expect([fogged(s, 7.5, 1.2), fogged(s, 7.5, 2)]).toEqual([false, true]); // on / off the stroke
+    expect([fogged(s, 3, 5), fogged(s, 2, 5)]).toEqual([false, true]);
+  });
+});
+
+describe("walls, light and sight", () => {
+  const wall = (ax: number, ay: number, bx: number, by: number, extra = {}): Wall => ({ id: `${ax}${ay}${bx}${by}`, a: { x: ax, y: ay }, b: { x: bx, y: by }, ...extra });
+  it("walls block sight; open doors don't", () => {
+    const walls = [wall(5, 0, 5, 10)];
+    expect(blocked({ x: 2, y: 5 }, { x: 8, y: 5 }, walls)).toBe(true);
+    expect(blocked({ x: 2, y: 5 }, { x: 4, y: 5 }, walls)).toBe(false);
+    expect(blocked({ x: 2, y: 5 }, { x: 8, y: 5 }, [wall(5, 0, 5, 10, { door: true, open: true })])).toBe(false);
+  });
+  it("in the dark you need light or darkvision; in daylight, a clear line is enough", () => {
+    const me: Viewer = { at: { x: 1.5, y: 1.5 }, darkvision: 0 };
+    const elf: Viewer = { at: { x: 1.5, y: 1.5 }, darkvision: 12 };
+    const far = { x: 9.5, y: 1.5 };
+    expect(canSee(far, [me], [], [], "bright")).toBe(true);
+    expect(canSee(far, [me], [], [], "dark")).toBe(false);
+    expect(canSee(far, [elf], [], [], "dark")).toBe(true);
+    expect(canSee(far, [me], [{ at: { x: 9, y: 2 }, range: 4 }], [], "dark")).toBe(true); // a torch there
+    expect(canSee(far, [me], [{ at: { x: 9, y: 2 }, range: 4 }], [wall(5, 0, 5, 10)], "dark")).toBe(false); // but a wall between
+  });
+  it("the sight polygon stops at walls and stays round in the open", () => {
+    const poly = sightPolygon({ x: 5, y: 5 }, [wall(7, 0, 7, 10)], { w: 20, h: 10 });
+    expect(inPolygon({ x: 6.5, y: 5 }, poly)).toBe(true);
+    expect(inPolygon({ x: 8, y: 5 }, poly)).toBe(false);
+    const round = sightPolygon({ x: 10, y: 5 }, [], { w: 20, h: 20 }, 3);
+    expect(inPolygon({ x: 12.5, y: 5 }, round)).toBe(true);
+    expect(inPolygon({ x: 12.4, y: 7.4 }, round)).toBe(false);
   });
 });

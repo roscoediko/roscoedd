@@ -2,6 +2,7 @@
 // Pure data and helpers; the server stores and checks it, and the web app draws it.
 
 import type { Encounter } from "./encounter";
+import { blocked, canSee, distToSegment, inPolygon, type Light, type LightSource, type Pt, type Viewer, type Vision, type Wall } from "./vision";
 
 /** Map: the background and things fixed to it. Objects: tokens everyone sees. GM: only the DM sees these. */
 export type Layer = "map" | "objects" | "gm";
@@ -40,6 +41,8 @@ export interface Token {
   z?: number;
   /** Where this creature started its turn (for "moved 20 of 30 ft"); set when its turn begins. */
   turnStart?: { x: number; y: number; round: number };
+  /** A light it carries (a torch, a lantern) or gives off (a brazier). */
+  light?: Light;
 }
 
 /** Overlays sit on quarter squares and may hang off the edge, but always keep part of themselves on the map. */
@@ -83,19 +86,55 @@ export interface Scene {
   fog?: Fog;
   /** Area templates people placed (spells, breath, traps), shared until removed. */
   templates?: Template[];
+  /** Walls and doors (DM-drawn): they block sight, light and players' movement while vision is on. */
+  walls?: Wall[];
+  vision?: Vision;
+  /** Pen drawings, on a layer like tokens. */
+  drawings?: Drawing[];
+}
+
+/** A hand-drawn line (in squares), on a layer. */
+export interface Drawing {
+  id: string;
+  layer: Layer;
+  points: Pt[];
+  color: string;
+  /** Pen width in squares. */
+  width: number;
+  by: string;
 }
 
 // ----------------------------------------------------------------- fog of war
 
-/** A rectangle of squares the DM revealed or hid again; later areas win. */
-export interface FogArea { x: number; y: number; w: number; h: number; reveal: boolean }
+/**
+ * A piece of fog the DM revealed or hid again; later pieces win. A rectangle (whole squares, or free),
+ * a hand-drawn shape (lasso), or a brush stroke `r` squares wide either side of its line.
+ */
+export interface FogArea {
+  reveal: boolean;
+  shape?: "rect" | "poly" | "brush";
+  x: number; y: number; w: number; h: number;
+  points?: Pt[];
+  r?: number;
+}
+
+const inFogArea = (a: FogArea, x: number, y: number): boolean => {
+  if (a.shape === "poly") return !!a.points && inPolygon({ x, y }, a.points);
+  if (a.shape === "brush") {
+    const pts = a.points ?? [];
+    if (pts.length === 1) return Math.hypot(x - pts[0].x, y - pts[0].y) <= (a.r ?? 0.5);
+    for (let i = 1; i < pts.length; i++) if (distToSegment({ x, y }, pts[i - 1], pts[i]) <= (a.r ?? 0.5)) return true;
+    return false;
+  }
+  return x >= a.x && x < a.x + a.w && y >= a.y && y < a.y + a.h;
+};
 export interface Fog { enabled: boolean; areas: FogArea[] }
 
 /** Is this point (in squares) under fog? */
 export function fogged(s: Scene, x: number, y: number): boolean {
   if (!s.fog?.enabled) return false;
   let hidden = true;
-  for (const a of s.fog.areas) if (x >= a.x && x < a.x + a.w && y >= a.y && y < a.y + a.h) hidden = !a.reveal;
+  for (const a of s.fog.areas) if (inFogArea(a, x, y)) hidden = !a.reveal;
   return hidden;
 }
 
@@ -220,6 +259,8 @@ export interface TokenView extends Token {
   owner?: string;
   /** Walking speed in feet. */
   speed?: number;
+  /** Darkvision in feet (0 for none). */
+  darkvision?: number;
 }
 
 export interface SceneView extends Omit<Scene, "tokens"> { tokens: TokenView[] }
@@ -305,6 +346,7 @@ export interface CharacterBars {
   conditions: string[];
   owner: string;
   speed: number;
+  darkvision: number;
   /** The character's own token picture (or portrait). */
   image?: string;
 }
@@ -321,12 +363,19 @@ export function vttView(v: VttState, e: Encounter, bars: (characterId: string) =
     ...(dm ? { playerScenes: v.playerScenes ?? {} } : {}),
     scenes: scenes.map((s) => ({
       ...s,
+      // Players get the pen drawings they can see, and walls without the DM's locks.
+      ...(dm ? {} : {
+        drawings: (s.drawings ?? []).filter((d) => d.layer !== "gm"),
+        walls: (s.walls ?? []).map(({ locked: _l, ...w }) => w),
+      }),
       tokens: s.tokens
         .filter((t) => {
           if (dm) return true;
           if (t.layer === "gm") return false;
           // Under fog: nothing but the party's own characters reaches the players.
           if (t.kind !== "character" && tokenFogged(s, t)) return false;
+          // Out of sight (walls, darkness): not sent either.
+          if (t.kind !== "character" && t.kind !== "overlay" && s.vision?.enabled && !tokenSeen(s, t, sceneViewers(s, bars, s.vision.shared ? null : viewerId))) return false;
           const m = t.entryKey ? e.entries.find((x) => x.key === t.entryKey)?.monster : undefined;
           return !m?.hidden;
         })
@@ -334,7 +383,7 @@ export function vttView(v: VttState, e: Encounter, bars: (characterId: string) =
           if (t.characterId) {
             const b = bars(t.characterId);
             // A picture the DM set on the token wins; otherwise the player's own token picture or portrait.
-            return b ? { ...t, hp: b.hp, hpMax: b.hpMax, tempHp: b.tempHp, resource: b.resource, conditions: b.conditions, owner: b.owner, speed: b.speed, image: t.image ?? b.image } : t;
+            return b ? { ...t, hp: b.hp, hpMax: b.hpMax, tempHp: b.tempHp, resource: b.resource, conditions: b.conditions, owner: b.owner, speed: b.speed, darkvision: b.darkvision, image: t.image ?? b.image } : t;
           }
           const m = t.entryKey ? e.entries.find((x) => x.key === t.entryKey)?.monster : undefined;
           if (!m) return t;
@@ -355,3 +404,33 @@ export function monsterSpeed(m: { features?: { name: string; text: string }[]; n
 
 /** A race's walking speed ("30 feet"). */
 export const raceSpeed = (speed?: string) => Number(speed?.match(/\d+/)?.[0] ?? 30);
+
+// ----------------------------------------------------------------- vision
+
+const centre = (t: Token): Pt => ({ x: t.x + t.size / 2, y: t.y + t.size / 2 });
+
+/** Who is looking: the party's character tokens (or one player's own), with their darkvision in squares. */
+export function sceneViewers(s: Scene, bars: (characterId: string) => { owner: string; darkvision: number } | undefined, onlyOwner: string | null): Viewer[] {
+  return s.tokens
+    .filter((t) => t.kind === "character" && t.characterId && t.layer !== "gm")
+    .map((t) => ({ t, b: bars(t.characterId!) }))
+    .filter((x) => x.b && (onlyOwner == null || x.b.owner === onlyOwner))
+    .map((x) => ({ at: centre(x.t), darkvision: (x.b!.darkvision ?? 0) / s.grid.feet }));
+}
+
+/** Every light on the scene (bright + dim reach, in squares). */
+export const sceneLights = (s: Scene): LightSource[] =>
+  s.tokens.filter((t) => t.light && t.light.bright + t.light.dim > 0)
+    .map((t) => ({ at: t.kind === "overlay" ? { x: t.x + (t.w ?? 1) / 2, y: t.y + (t.h ?? 1) / 2 } : centre(t), range: (t.light!.bright + t.light!.dim) / s.grid.feet }));
+
+/** Can the viewers see any part of this token (its centre or a square's centre)? */
+export function tokenSeen(s: Scene, t: Token, viewers: Viewer[]): boolean {
+  if (!s.vision?.enabled) return true;
+  const pts = [centre(t), ...cellsOf(t).map((c) => ({ x: c.x + 0.5, y: c.y + 0.5 }))];
+  const lights = sceneLights(s);
+  return pts.some((p) => canSee(p, viewers, lights, s.walls ?? [], s.vision!.lighting));
+}
+
+/** A token's move from one spot to another goes through a wall or a closed door. */
+export const wallBetween = (s: Scene, t: Token, to: { x: number; y: number }) =>
+  !!s.vision?.enabled && blocked(centre(t), { x: to.x + t.size / 2, y: to.y + t.size / 2 }, s.walls ?? []);

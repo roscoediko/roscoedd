@@ -361,6 +361,58 @@ describe("the tabletop", () => {
     const c = (await call(`/characters/${anaChar}`, ana)).json.character;
     expect((await call(`/characters/${anaChar}`, ana, "PUT", { ...c, notes: "hi" })).json.character.portrait).toBe(face);
   });
+  it("walls, doors and darkness: players only get what their characters can see, and can't walk through walls", async () => {
+    const dark = (await call("/vtt", dm, "POST", { op: "createScene", name: "Vault", cols: 12, rows: 6 })).json.scene.id;
+    await call("/vtt", dm, "POST", { op: "activate", sceneId: dark });
+    const mine = (await call("/vtt", dm)).json.vtt.scenes.find((x: any) => x.id === dark).tokens.find((t: any) => t.characterId === anaChar);
+    await call("/vtt", dm, "POST", { op: "move", sceneId: dark, tokenId: mine.id, x: 1, y: 2 });
+    // Only her hero on this map: the other characters wait elsewhere.
+    for (const t of (await call("/vtt", dm)).json.vtt.scenes.find((x: any) => x.id === dark).tokens)
+      if (t.kind === "character" && t.id !== mine.id) await call("/vtt", dm, "POST", { op: "removeToken", sceneId: dark, tokenId: t.id });
+    const guard = (await call("/vtt", dm, "POST", { op: "addToken", sceneId: dark, name: "Statue", x: 9, y: 2 })).json.token;
+    // A wall down the middle with a door in it.
+    expect((await call("/vtt", ana, "POST", { op: "addWalls", sceneId: dark, walls: [] })).status).toBe(403);
+    await call("/vtt", dm, "POST", { op: "addWalls", sceneId: dark, walls: [{ a: { x: 6, y: 0 }, b: { x: 6, y: 2 } }, { a: { x: 6, y: 2 }, b: { x: 6, y: 3 }, door: true }, { a: { x: 6, y: 3 }, b: { x: 6, y: 6 } }] });
+    const door = (await call("/vtt", dm)).json.vtt.scenes.find((x: any) => x.id === dark).walls.find((w: any) => w.door);
+    const sees = async () => (await call("/vtt", ana)).json.vtt.scenes[0].tokens.some((t: any) => t.id === guard.id);
+    expect(await sees()).toBe(true); // vision off: everything
+    expect((await call("/vtt", ana, "POST", { op: "vision", sceneId: dark, enabled: true })).status).toBe(403);
+    await call("/vtt", dm, "POST", { op: "vision", sceneId: dark, enabled: true, lighting: "bright", shared: false }); // only her own characters count
+    expect(await sees()).toBe(false); // the wall is in the way
+    expect((await call("/vtt", ana, "POST", { op: "move", sceneId: dark, tokenId: mine.id, x: 8, y: 2 })).status).toBe(409);
+    await call("/vtt", ana, "POST", { op: "door", sceneId: dark, wallId: door.id, open: true });
+    expect(await sees()).toBe(true);
+    expect((await call("/vtt", ana, "POST", { op: "move", sceneId: dark, tokenId: mine.id, x: 8, y: 2 })).status).toBe(200);
+    // In the dark, a human needs a light.
+    await call("/vtt", dm, "POST", { op: "vision", sceneId: dark, lighting: "dark" });
+    expect(await sees()).toBe(false); // an orc has no darkvision: even next to it, pitch black
+    await call("/vtt", ana, "POST", { op: "move", sceneId: dark, tokenId: mine.id, x: 1, y: 2 });
+    expect(await sees()).toBe(false);
+    expect((await call("/vtt", bo, "POST", { op: "setLight", sceneId: dark, tokenId: mine.id, preset: "lantern" })).status).toBe(403);
+    await call("/vtt", ana, "POST", { op: "setLight", sceneId: dark, tokenId: mine.id, preset: "lantern" }); // 60 ft reach
+    expect(await sees()).toBe(true);
+    // Locked doors: only the DM.
+    await call("/vtt", dm, "POST", { op: "door", sceneId: dark, wallId: door.id, locked: true });
+    expect((await call("/vtt", ana, "POST", { op: "door", sceneId: dark, wallId: door.id, open: true })).status).toBe(409);
+    expect((await call("/vtt", ana)).json.vtt.scenes[0].walls.find((w: any) => w.id === door.id).locked).toBeUndefined();
+    await call("/vtt", dm, "POST", { op: "activate", sceneId: scene });
+  });
+  it("drawings: players draw on the Tokens layer and rub out only their own; GM-layer drawings stay secret", async () => {
+    const d = (await call("/vtt", bo, "POST", { op: "draw", sceneId: scene, points: [{ x: 1, y: 1 }, { x: 2, y: 2 }, { x: 3, y: 1 }], color: "#ff0000", width: 0.1, layer: "gm" })).json.drawing;
+    expect(d.layer).toBe("objects");
+    await call("/vtt", dm, "POST", { op: "draw", sceneId: scene, points: [{ x: 4, y: 4 }, { x: 5, y: 5 }], layer: "gm" });
+    expect((await call("/vtt", ana)).json.vtt.scenes[0].drawings).toHaveLength(1);
+    expect((await call("/vtt", ana, "POST", { op: "erase", sceneId: scene, drawingId: d.id })).status).toBe(403);
+    expect((await call("/vtt", bo, "POST", { op: "erase", sceneId: scene, drawingId: d.id })).status).toBe(200);
+  });
+  it("fog can be hand-drawn: lasso and brush pieces", async () => {
+    const r = await call("/vtt", dm, "POST", { op: "fog", sceneId: scene, action: "area", area: { shape: "brush", points: [{ x: 1, y: 1 }, { x: 4, y: 1 }], r: 1, reveal: true } });
+    expect(r.status).toBe(200);
+    expect((await call("/vtt", dm, "POST", { op: "fog", sceneId: scene, action: "area", area: { shape: "poly", points: [{ x: 1, y: 1 }], reveal: true } })).status).toBe(400);
+    const fog = (await call("/vtt", dm)).json.vtt.scenes.find((x: any) => x.id === scene).fog;
+    expect(fog.areas.at(-1)).toMatchObject({ shape: "brush", r: 1 });
+    await call("/vtt", dm, "POST", { op: "fog", sceneId: scene, action: "disable" });
+  });
   it("pictures: anyone signed in uploads, and they need a sign-in to load", async () => {
     const png = Buffer.from("89504e470d0a1a0a0000000d4948445200000001000000010806000000", "hex");
     const up = (token: string) => fetch(base + "/api/vtt/asset", { method: "POST", headers: { authorization: `Bearer ${token}`, "content-type": "image/png" }, body: png });

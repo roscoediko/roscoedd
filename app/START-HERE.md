@@ -69,8 +69,11 @@ Everyone has a **Map** button in the top bar. It works offline like the rest of 
 
 Monsters you add hidden on the Battle screen go on the GM only layer, and move to Tokens when you reveal them. Tap a token to change its size, layer, colour or picture, or to remove it.
 
-**Fog of war (DM).** Pick **🌫 Fog**:
-- Drag across the map to **Reveal** squares, or switch to **Hide** to cover them again.
+**Fog of war (DM).** Pick **🌫 Fog**, choose **Reveal** or **Hide**, then pick how to draw it:
+- **Whole squares:** drag across squares.
+- **Rectangle (free):** a box that isn't tied to the grid.
+- **Lasso:** draw around any shape by hand. It closes itself when you let go.
+- **Brush:** paint along a path, with the brush width set in feet.
 - **Hide all** covers the whole map. **Reveal all** uncovers it, and **Fog off** turns fog off for that map.
 - You see through the fog, dimmed. Players see black.
 - Monsters and objects completely under fog aren't sent to players at all, so nobody can peek. Players always see their own characters.
@@ -80,6 +83,23 @@ Monsters you add hidden on the Battle screen go on the GM only layer, and move t
 - A square counts when half of it or more is inside the shape.
 - Tap an area to see who's caught. The DM can roll or type the damage, tick **saved (half)** for anyone who made their save, and press **Damage all** or **Heal all**. It goes straight onto character sheets and monster HP.
 - Whoever placed an area can remove it. The DM can also **Clear areas**.
+
+**Walls, doors and vision (DM).** Pick **🧱 Walls**:
+- **Drawing:** drag to draw a **Wall** or a **Door**, or pick **Erase** and tap one to remove it. Wall ends join up with nearby ends. **Snap** puts them on grid corners and half squares; untick it to draw freely.
+- **Vision on:** walls and closed doors now block what players see, and stop players dragging through them (you can always move anything).
+- **Lighting:**
+  - **Daylight** and **Dim light:** players see anything in line of sight.
+  - **Darkness:** they need a light or darkvision. Dwarves, night elves, gnomes and undead have darkvision 60 ft.
+- **Lights:** tap a token and set its **Light** (candle, torch, lantern, Light spell, bonfire). Players pick a light they carry from the **💡** menu on the map. A light on a GM-only token, such as a hidden brazier, still lights the room.
+- **Shared vision** (on by default): everyone sees what any party member sees. Untick it so each player sees only through their own characters.
+- **👁 See as:** preview the map as the party or as one character.
+- **What players get:** anything they can't see (behind walls, in the dark, or under fog) is never sent to their device.
+- **Doors:** anyone can tap a door's button to open or close it. Shift-click one to **lock** it, and only you can open a locked door. Players only see the doors they can see.
+
+**Drawing (everyone).** Pick **✏ Draw**, then a colour and a pen width, and draw. **🧽 Rub out** removes a line you tap.
+- Players draw on the Tokens layer and can rub out their own lines.
+- You draw on whichever layer is selected. Map layer drawings go under the grid, and GM only drawings are secret.
+- **Clear all drawings** wipes the map (players get **Clear mine**).
 
 **Movement.** The token whose turn it is shows how far it has moved this turn, such as "15 / 30 ft". It turns red past the creature's speed (fine if they Dashed). If a token is dragged out of an enemy's reach, everyone gets a warning ("opportunity attack?") in the map and the log.
 

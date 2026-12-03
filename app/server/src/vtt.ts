@@ -5,7 +5,7 @@ import { createReadStream, statSync } from "node:fs";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { extname } from "node:path";
 import {
-  defaultGrid, derive, LAYERS, sceneFor, raceSpeed, TEMPLATE_KINDS, current, overlaySize, snap, snapOverlay, TOKEN_COLORS, tokensForEncounter, vttView, freeSquares,
+  defaultGrid, derive, LAYERS, simplify, wallBetween, LIGHTS, type Pt, type Wall, sceneFor, raceSpeed, TEMPLATE_KINDS, current, overlaySize, snap, snapOverlay, TOKEN_COLORS, tokensForEncounter, vttView, freeSquares,
   type Character, type Encounter, type Template, type GameData, type Layer, type Scene, type Token, type VttState,
 } from "@azeroth/rules";
 import { newId, type Account, type Store } from "./store";
@@ -45,6 +45,7 @@ export function createVtt({ data, store, broadcast, pushLog }: Deps) {
       conditions: c.state.conditions, owner: c.owner,
       speed: raceSpeed(data.races.find((r) => r.id === c.race)?.speed),
       image: c.tokenImage ?? c.portrait,
+      darkvision: s.racial.senses.some((x) => /darkvision/i.test(x)) ? Number(s.racial.senses.find((x) => /darkvision/i.test(x))!.match(/\d+/)?.[0] ?? 60) : 0,
     };
   };
   const viewFor = (acc: Account) => vttView(store.getVtt(), store.getEncounter(), bars, acc.role === "dm", acc.id);
@@ -162,6 +163,7 @@ export function createVtt({ data, store, broadcast, pushLog }: Deps) {
         if (!dm) {
           const c = t.characterId ? store.getCharacter(t.characterId) : undefined;
           if (!c || c.owner !== acc.id || s.id !== sceneFor(v, acc.id) || t.layer !== "objects") throw new VttError(403, "You can only move your own token.");
+          if (wallBetween(s, t, { x: Number(b.x), y: Number(b.y) })) throw new VttError(409, "There's a wall or a closed door in the way.");
         }
         if (t.kind === "overlay") {
           if (t.locked) throw new VttError(409, "That overlay is locked. Unlock it first.");
@@ -339,7 +341,15 @@ export function createVtt({ data, store, broadcast, pushLog }: Deps) {
         else if (b.action === "area" && b.area) {
           const a = b.area;
           const x = int(a.x, -1, cols, 0), y = int(a.y, -1, rows, 0);
-          const area = { x, y, w: int(a.w, 1, cols + 1, 1), h: int(a.h, 1, rows + 1, 1), reveal: !!a.reveal };
+          let area: import("@azeroth/rules").FogArea = { x, y, w: int(a.w, 1, cols + 1, 1), h: int(a.h, 1, rows + 1, 1), reveal: !!a.reveal };
+          // Hand-drawn fog: a free rectangle, a lasso shape, or a brush stroke.
+          const num = (n: unknown, max: number) => Math.max(-1, Math.min(max, Math.round(Number(n) * 100) / 100 || 0));
+          if (a.shape === "rect") area = { shape: "rect", x: num(a.x, cols), y: num(a.y, rows), w: Math.max(0.05, num(a.w, cols + 1)), h: Math.max(0.05, num(a.h, rows + 1)), reveal: !!a.reveal };
+          if (a.shape === "poly" || a.shape === "brush") {
+            const pts = points(a.points, cols, rows);
+            if (!pts.length || (a.shape === "poly" && pts.length < 3)) throw new VttError(400, "Draw a bigger shape.");
+            area = { shape: a.shape, x: 0, y: 0, w: 0, h: 0, points: pts, reveal: !!a.reveal, ...(a.shape === "brush" ? { r: Math.max(0.1, Math.min(10, Number(a.r) || 0.5)) } : {}) };
+          }
           s.fog.enabled = true;
           s.fog.areas.push(area);
           // Keep the list short: an area that covers the whole map makes everything before it pointless.
@@ -380,8 +390,113 @@ export function createVtt({ data, store, broadcast, pushLog }: Deps) {
         save(v);
         return { ok: true };
       }
+      // ----- walls, doors and vision (DM; anyone may open an unlocked door on their map)
+      case "addWalls": {
+        dmOnly();
+        const s = sceneOf(v, b.sceneId);
+        const { cols, rows } = { cols: s.width / s.grid.size + 1, rows: s.height / s.grid.size + 1 };
+        const list = (Array.isArray(b.walls) ? b.walls : []).slice(0, 200);
+        s.walls ??= [];
+        for (const w of list) {
+          const [a, z] = points([w?.a, w?.b], cols, rows);
+          if (!a || !z || (a.x === z.x && a.y === z.y)) continue;
+          s.walls.push({ id: newId(), a, b: z, ...(w.door ? { door: true, open: false } : {}) });
+        }
+        if (s.walls.length > 2000) throw new VttError(409, "That's a lot of walls for one map.");
+        save(v);
+        return { ok: true };
+      }
+      case "removeWall": {
+        dmOnly();
+        const s = sceneOf(v, b.sceneId);
+        s.walls = (s.walls ?? []).filter((w) => w.id !== b.wallId);
+        save(v);
+        return { ok: true };
+      }
+      case "clearWalls": {
+        dmOnly();
+        sceneOf(v, b.sceneId).walls = [];
+        save(v);
+        return { ok: true };
+      }
+      case "door": {
+        const s = sceneOf(v, b.sceneId);
+        const w: Wall | undefined = (s.walls ?? []).find((x) => x.id === b.wallId && x.door);
+        if (!w) throw new VttError(404, "That door is gone.");
+        if (!dm) {
+          if (s.id !== sceneFor(v, acc.id)) throw new VttError(403, "You're not on that map.");
+          if (w.locked) throw new VttError(409, "It's locked.");
+          if (b.locked != null) throw new VttError(403, "Only the DM locks doors.");
+        }
+        if (b.open != null) w.open = !!b.open;
+        if (b.locked != null) { w.locked = !!b.locked; if (w.locked) w.open = false; }
+        save(v);
+        if (b.open != null) pushLog(`${acc.name} ${w.open ? "opens" : "closes"} a door.`, acc.name);
+        return { ok: true };
+      }
+      case "vision": {
+        dmOnly();
+        const s = sceneOf(v, b.sceneId);
+        s.vision = {
+          enabled: b.enabled == null ? s.vision?.enabled ?? false : !!b.enabled,
+          lighting: ["bright", "dim", "dark"].includes(b.lighting) ? b.lighting : s.vision?.lighting ?? "bright",
+          shared: b.shared == null ? s.vision?.shared ?? true : !!b.shared,
+        };
+        save(v);
+        return { ok: true };
+      }
+      case "setLight": {
+        const s = sceneOf(v, b.sceneId);
+        const t = tokenOf(s, b.tokenId);
+        if (!dm) {
+          const c = t.characterId ? store.getCharacter(t.characterId) : undefined;
+          if (!c || c.owner !== acc.id) throw new VttError(403, "You can only light your own character.");
+        }
+        const preset = LIGHTS.find((l) => l.id === b.preset);
+        const light = preset ? preset.light : b.light ? { bright: int(b.light.bright, 0, 300, 0), dim: int(b.light.dim, 0, 300, 0) } : null;
+        if (light && light.bright + light.dim > 0) t.light = light; else delete t.light;
+        save(v);
+        return { ok: true };
+      }
+      // ----- pen drawings (players on the Tokens layer of their map; the DM anywhere)
+      case "draw": {
+        const s = sceneOf(v, b.sceneId);
+        if (!dm && s.id !== sceneFor(v, acc.id)) throw new VttError(403, "You're not on that map.");
+        const pts = points(b.points, s.width / s.grid.size + 1, s.height / s.grid.size + 1);
+        if (!pts.length) throw new VttError(400, "Draw something first.");
+        s.drawings ??= [];
+        if (s.drawings.length >= 300) s.drawings.shift();
+        const d = { id: newId(), layer: dm ? layer(b.layer, "objects") : "objects" as Layer, points: pts, color: color(b.color, "#f1c40f"), width: Math.max(0.03, Math.min(2, Number(b.width) || 0.1)), by: acc.id };
+        s.drawings.push(d);
+        save(v);
+        return { drawing: d };
+      }
+      case "erase": {
+        const s = sceneOf(v, b.sceneId);
+        const d = (s.drawings ?? []).find((x) => x.id === b.drawingId);
+        if (d && !dm && d.by !== acc.id) throw new VttError(403, "You can only rub out your own drawings.");
+        s.drawings = (s.drawings ?? []).filter((x) => x.id !== b.drawingId);
+        save(v);
+        return { ok: true };
+      }
+      case "clearDrawings": {
+        const s = sceneOf(v, b.sceneId);
+        s.drawings = (s.drawings ?? []).filter((x) => (dm ? false : x.by !== acc.id));
+        save(v);
+        return { ok: true };
+      }
       default: throw new VttError(400, "Unknown map action.");
     }
+  }
+
+  /** Points from the client: numbers on (or just off) the map, hand-drawn ones thinned out, at most 600. */
+  function points(list: unknown, cols: number, rows: number): Pt[] {
+    if (!Array.isArray(list)) return [];
+    const ok = list.slice(0, 2000)
+      .map((p: any) => ({ x: Number(p?.x), y: Number(p?.y) }))
+      .filter((p) => Number.isFinite(p.x) && Number.isFinite(p.y))
+      .map((p) => ({ x: Math.max(-1, Math.min(cols + 1, p.x)), y: Math.max(-1, Math.min(rows + 1, p.y)) }));
+    return (ok.length > 2 ? simplify(ok, 0.05) : ok.map((p) => ({ x: Math.round(p.x * 100) / 100, y: Math.round(p.y * 100) / 100 }))).slice(0, 600);
   }
 
   /** Characters arriving on a map get a token there, next to the party if it has one. */
