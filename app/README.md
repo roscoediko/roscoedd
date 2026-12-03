@@ -77,3 +77,7 @@ npm run data
 ```
 
 Rules live in `rules/` (shared by server and web): `derive.ts` computes the sheet, `actions.ts` applies combat and rest actions, `classes.ts` holds the per-class rules the chapters state in prose.
+
+## Testing the map
+
+`npm test` runs the rules and server tests. `npm run build && npm run e2e` runs a full end-to-end test of the Map page in real browsers. It uses its own server and a throwaway campaign, with a DM, two players (one on a phone) and a TV, and it prints PASS or FAIL for about 140 checks.

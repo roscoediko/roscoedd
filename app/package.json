@@ -15,6 +15,7 @@
     "start": "node scripts/update.mjs && npm -w server start",
     "dev": "npm -w server run dev",
     "serve": "npm -w server start",
-    "update": "node scripts/update.mjs"
+    "update": "node scripts/update.mjs",
+    "e2e": "node e2e/vtt.e2e.mjs"
   }
 }

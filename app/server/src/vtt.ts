@@ -5,7 +5,7 @@ import { createReadStream, statSync } from "node:fs";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { extname } from "node:path";
 import {
-  defaultGrid, derive, LAYERS, simplify, wallBetween, LIGHTS, type Pt, type Wall, sceneFor, raceSpeed, TEMPLATE_KINDS, current, overlaySize, snap, snapOverlay, TOKEN_COLORS, tokensForEncounter, vttView, freeSquares,
+  defaultGrid, derive, distanceFeet, LAYERS, simplify, wallBetween, LIGHTS, type Pt, type Wall, sceneFor, raceSpeed, TEMPLATE_KINDS, current, overlaySize, snap, snapOverlay, TOKEN_COLORS, tokensForEncounter, vttView, freeSquares,
   type Character, type Encounter, type Template, type GameData, type Layer, type Scene, type Token, type VttState,
 } from "@azeroth/rules";
 import { newId, type Account, type Store } from "./store";
@@ -168,7 +168,12 @@ export function createVtt({ data, store, broadcast, pushLog }: Deps) {
         if (t.kind === "overlay") {
           if (t.locked) throw new VttError(409, "That overlay is locked. Unlock it first.");
           Object.assign(t, snapOverlay(s, Number(b.x), Number(b.y), t.w ?? 1, t.h ?? 1));
-        } else Object.assign(t, snap(s, Number(b.x), Number(b.y), t.size));
+        } else {
+          const from = { x: t.x, y: t.y };
+          Object.assign(t, snap(s, Number(b.x), Number(b.y), t.size));
+          // Movement this turn adds up every move (there and back counts twice).
+          if (t.turnStart) t.turnStart.ft = (t.turnStart.ft ?? 0) + distanceFeet(from, t, s.grid.feet);
+        }
         save(v);
         return { ok: true };
       }

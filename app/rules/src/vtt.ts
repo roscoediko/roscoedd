@@ -40,7 +40,7 @@ export interface Token {
   /** Stacking order within its layer: higher is on top. */
   z?: number;
   /** Where this creature started its turn (for "moved 20 of 30 ft"); set when its turn begins. */
-  turnStart?: { x: number; y: number; round: number };
+  turnStart?: { x: number; y: number; round: number; ft?: number };
   /** A light it carries (a torch, a lantern) or gives off (a brazier). */
   light?: Light;
 }

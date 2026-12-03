@@ -62,7 +62,7 @@ Everyone has a **Map** button in the top bar. It works offline like the rest of 
   - **Lock** it so it can't be moved by accident.
 - **A whole map with a grid:** to put a grid over a full map picture, use **New map** with that picture instead, then **Map and grid**.
 
-**Layers.** Pick a layer before you drag:
+**Layers.** Pick a layer before you drag. You can only pick up things on the layer you're on, except that Tokens and GM only work together:
 - **Map:** the background, and things fixed to it.
 - **Tokens:** everything players see.
 - **GM only:** hidden from players.
@@ -101,7 +101,7 @@ Monsters you add hidden on the Battle screen go on the GM only layer, and move t
 - You draw on whichever layer is selected. Map layer drawings go under the grid, and GM only drawings are secret.
 - **Clear all drawings** wipes the map (players get **Clear mine**).
 
-**Movement.** The token whose turn it is shows how far it has moved this turn, such as "15 / 30 ft". It turns red past the creature's speed (fine if they Dashed). If a token is dragged out of an enemy's reach, everyone gets a warning ("opportunity attack?") in the map and the log.
+**Movement.** The token whose turn it is shows how far it has moved this turn, such as "15 / 30 ft". Every move adds up, so going there and back counts both ways. It turns red past the creature's speed (fine if they Dashed). If a token is dragged out of an enemy's reach, everyone gets a warning ("opportunity attack?") in the map and the log.
 
 **Big screen.** On a TV or projector, open **📺 Big screen** (or go to `…/#/screen`) and press **Full screen**. It shows the party's map exactly as players see it: fog is solid, there's no GM layer and no monster HP, plus the turn order and any pings and areas. Nothing on it can be clicked. It's safe to use your own DM sign-in on the TV.
 

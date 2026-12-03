@@ -265,7 +265,7 @@ function Board({ ctx, scene: full, run, onError, screen }: {
 
   // ----- who can touch which token
   const mine = (t: TokenView) => t.kind === "character" && t.owner === ctx.account.id;
-  const canDrag = (t: TokenView) => (dm ? t.layer === editLayer && !(t.kind === "overlay" && t.locked) : mine(t) && t.layer === "objects");
+  const canDrag = (t: TokenView) => (dm ? (t.kind === "overlay" ? t.layer === editLayer && !t.locked : editLayer === "map" ? t.layer === "map" : t.layer !== "map") : mine(t) && t.layer === "objects");
   const enc = ctx.encounter;
   const now = enc?.active && enc.turn >= 0 ? enc.entries[enc.turn] : undefined;
   const isTurn = (t: TokenView) => !!now && ((t.characterId && now.characterId === t.characterId) || (t.entryKey && now.key === t.entryKey));
@@ -464,7 +464,7 @@ function Board({ ctx, scene: full, run, onError, screen }: {
       if (areaDraft) {
         const d = gs.moved ? areaDraft : { ...areaDraft, size: areaSize };
         call<{ template: Template }>("/vtt", "POST", { op: "addTemplate", sceneId: scene.id, ...d })
-          .then((r) => setSelTemplate(r.template.id)).catch((err) => onError((err as Error).message));
+          .then((r) => { setSelTemplate(r.template.id); setSelected(null); }).catch((err) => onError((err as Error).message));
         if (gs.moved) setAreaSize(d.size);
       }
       setAreaDraft(null);
@@ -515,6 +515,7 @@ function Board({ ctx, scene: full, run, onError, screen }: {
     const double = lastTap.current && lastTap.current.id === id && Date.now() - lastTap.current.at < 400;
     lastTap.current = { id, at: Date.now() };
     setSelected(id);
+    setSelTemplate(null);
     if (t.kind === "monster" || (t.kind === "character" && !mine(t))) setTarget(t.name);
     if (double) openDrawer(t);
   };
@@ -526,9 +527,10 @@ function Board({ ctx, scene: full, run, onError, screen }: {
 
   // Draw order: map layer, then tokens, then GM layer; the one being dragged on top.
   const order: Layer[] = ["map", "objects", "gm"];
-  // Overlays first within a layer (by their stacking order), then tokens on top of them.
+  // Within a layer: overlays (by their stacking order), then props, then creatures on top.
+  const rank = (t: TokenView) => (t.kind === "overlay" ? 0 : t.kind === "object" ? 1 : 2);
   const tokens = useMemo(() => [...scene.tokens].sort((a, b) =>
-    order.indexOf(a.layer) - order.indexOf(b.layer) || (a.kind === "overlay" ? 0 : 1) - (b.kind === "overlay" ? 0 : 1) || (a.z ?? 0) - (b.z ?? 0)), [scene.tokens]);
+    order.indexOf(a.layer) - order.indexOf(b.layer) || rank(a) - rank(b) || (a.z ?? 0) - (b.z ?? 0)), [scene.tokens]);
   const selectedToken = scene.tokens.find((t) => t.id === selected);
   const drawerToken = scene.tokens.find((t) => t.id === drawer);
   const myTokens = scene.tokens.filter(mine);
@@ -553,7 +555,9 @@ function Board({ ctx, scene: full, run, onError, screen }: {
       );
     }
     const px = t.size * g.size;
-    const interactive = dm ? t.layer === editLayer || t.layer !== "map" : t.layer === "objects";
+    // The DM picks things on the layer they're working on (Tokens and GM only go together); players only Tokens.
+    // Players only touch creatures (props never get in the way of grabbing your own token).
+    const interactive = dm ? (editLayer === "map" ? t.layer === "map" : t.layer !== "map") : t.layer === "objects" && t.kind !== "object";
     return (
       <div key={t.id}
         className={`token layer-${t.layer} ${t.kind} ${selected === t.id ? "sel" : ""} ${isTurn(t) ? "turn" : ""} ${t.status ?? ""} ${target === t.name ? "targeted" : ""} ${canDrag(t) ? "draggable" : ""} ${drag?.id === t.id ? "dragging" : ""}`}
@@ -563,7 +567,9 @@ function Board({ ctx, scene: full, run, onError, screen }: {
         title={tokenTitle(t)}>
         <TokenBody t={t} size={px} />
         {t.turnStart && (() => {
-          const ft = distanceFeet(t.turnStart, at, g.feet);
+          // Feet already moved this turn, plus the move being dragged (or just dropped) now.
+          const done = t.turnStart.ft ?? 0;
+          const ft = done + (drag?.id === t.id || moved[t.id] ? distanceFeet(t, at, g.feet) : 0);
           const speed = t.speed ?? 30;
           return <span className={`move-badge ${ft > speed ? "over" : ""}`} title={ft > speed ? "Further than their speed: Dash, or check with the DM" : "Moved this turn"}>{ft} / {speed} ft</span>;
         })()}
@@ -712,11 +718,11 @@ function Board({ ctx, scene: full, run, onError, screen }: {
         </div>
       </div>
 
-      {warning && <div className="map-warning" onClick={() => setWarning("")}>⚠ {warning}</div>}
+      {warning && <div className="map-warning" role="status">⚠ {warning}</div>}
       {!screen && selTemplate && scene.templates?.some((x) => x.id === selTemplate) && (
         <TemplatePanel ctx={ctx} scene={scene} t={scene.templates.find((x) => x.id === selTemplate)!} onClose={() => setSelTemplate(null)} />
       )}
-      {dm && selectedToken && !drawerToken && (
+      {dm && selectedToken && !drawerToken && !selTemplate && (
         <TokenPanel ctx={ctx} scene={scene} t={selectedToken} run={run} onOpen={() => openDrawer(selectedToken)} onClose={() => setSelected(null)} />
       )}
       {drawerToken && <Drawer ctx={ctx} t={drawerToken} target={target} onClose={() => setDrawer(null)} />}
