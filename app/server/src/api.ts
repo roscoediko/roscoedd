@@ -7,7 +7,7 @@ import { extname, join, normalize, resolve } from "node:path";
 import { WebSocketServer, type WebSocket } from "ws";
 import {
   applyLevelUp, addItem, WORN_SLOTS, formatMoney,
-  chooseProfession, advanceProfession, gather, smelt, craft, startProject, workProject, abandonProject, learnRecipe, disenchant, recipeForItem, grantNode,
+  chooseProfession, advanceProfession, gather, smelt, craft, startProject, workProject, abandonProject, learnRecipe, disenchant, recipeForItem, grantNode, grantDowntime, DOWNTIME_SESSIONS,
   ABILITY_IDS, addComboPoints, changeStance, deathSave, derive, endCombat, endTurn, freshState, gainResource,
   heal, longRest, setTempHp, startingGear, useItem, removeBuff, addBuff, clearBuffs, weaponAttack, normalizeInventory, setTalents, respec, talentProblems,
   advance, current, derive as deriveSheet, emptyEncounter, receive, removeEntry, startTurn, tickBuff, toggleEconomy, upsert,
@@ -209,6 +209,9 @@ function applyAction(c: Character, data: GameData, a: any, acc: Account, shopOpe
     case "teachRecipe":
       if (acc.role !== "dm") throw new HttpError(403, "Only the DM can teach a ★ recipe.");
       return learnRecipe(c, data, String(a.recipeId));
+    case "grantDowntime":
+      if (acc.role !== "dm") throw new HttpError(403, "Only the DM can grant downtime.");
+      return grantDowntime(c, a.days == null ? 1 : n(a.days));
     case "grantNode":
       if (acc.role !== "dm") throw new HttpError(403, "Only the DM can place a gathering node.");
       return grantNode(c, data, String(a.profession));
@@ -523,6 +526,23 @@ export function createApp(store: Store, data: GameData, webDir: string) {
       return json(200, { characters: changed.size });
     }
     // DM: grant a level to the party (or to the ticked characters). Players then take it with Level up.
+    if (path === "/api/party/downtime" && method === "POST") {
+      // A day of downtime: three crafting work sessions each (Chapter 5).
+      if (acc.role !== "dm") throw new HttpError(403, "Only the DM can do that.");
+      const b = await body(req);
+      const ids: string[] | null = Array.isArray(b.ids) && b.ids.length ? b.ids.map(String).slice(0, 20) : null;
+      const days = Math.max(1, Math.min(7, Math.trunc(Number(b.days) || 1)));
+      const names: string[] = [];
+      for (const ch of store.characterList()) {
+        if (ids && !ids.includes(ch.id)) continue;
+        const up = grantDowntime(ch, days).character;
+        store.saveCharacter(up);
+        pushCharacter(up);
+        names.push(ch.name);
+      }
+      if (names.length) pushLog(`${acc.name} grants ${days === 1 ? "a day" : `${days} days`} of downtime (${DOWNTIME_SESSIONS * days} crafting sessions each): ${names.join(", ")}.`, acc.name);
+      return json(200, { granted: names.length });
+    }
     if (path === "/api/party/levelup" && method === "POST") {
       if (acc.role !== "dm") throw new HttpError(403, "Only the DM can do that.");
       const b = await body(req);

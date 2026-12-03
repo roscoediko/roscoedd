@@ -399,6 +399,8 @@ export interface Character {
   /** ★ recipes learned. */
   recipes?: string[];
   projects?: CraftProject[];
+  /** Crafting work sessions available (Chapter 5): 1 from a long rest, 3 more per downtime day. Unset means 1. */
+  craftSessions?: number;
   notes: string;
   state: CombatState;
 }

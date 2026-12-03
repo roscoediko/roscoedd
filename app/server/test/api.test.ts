@@ -160,6 +160,9 @@ describe("server", () => {
     expect((await act({ type: "grantNode", profession: "herbalism" })).status).toBe(403);
     expect((await act({ type: "grantNode", profession: "herbalism" }, dm)).status).toBe(200);
     expect((await act({ type: "gather", profession: "herbalism", tier: 1, total: 15 })).status).toBe(200);
+    expect((await call("/party/downtime", p1, "POST", {})).status).toBe(403);
+    expect((await call("/party/downtime", dm, "POST", { ids: [id], days: 2 })).json.granted).toBe(1);
+    expect((await call(`/characters/${id}`, dm)).json.character.craftSessions).toBe(7); // 1 + 2 × 3
     expect((await act({ type: "learnRecipe", recipeId: "flask-of-the-titans" })).status).toBe(400);
     expect((await act({ type: "teachRecipe", recipeId: "flask-of-the-titans" })).status).toBe(403);
   });

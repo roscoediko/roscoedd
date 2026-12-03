@@ -3,7 +3,7 @@
 
 import { useState } from "react";
 import {
-  RANK_FEE, RANK_LEVEL, RANK_NAMES, ROMAN, TIER_DC, bagOf, canGather, craftBases, craftSuffixes, enchantSlot, formatMoney, isGearRecipe, knownRecipes, materialInfo,
+  RANK_FEE, RANK_LEVEL, RANK_NAMES, ROMAN, TIER_DC, bagOf, canGather, sessionsLeft, craftBases, craftSuffixes, enchantSlot, formatMoney, isGearRecipe, knownRecipes, materialInfo,
   missing, parseMaterials, primarySlots, professionBonus, professionsOf, recipeForItem, recipeOutputs, tierForLevel,
   type Character, type CraftProject, type ProfessionDef, type ProfessionState, type RecipeDef,
 } from "@azeroth/rules";
@@ -44,9 +44,13 @@ export function ProfessionsTab({ ctx, c }: { ctx: Ctx; c: Character }) {
 
       {(c.projects ?? []).length > 0 && (
         <section className="card">
-          <h3>Projects</h3>
+          <div className="row between wrap">
+            <h3>Projects</h3>
+            <span className={`tag ${sessionsLeft(c) ? "" : "warn"}`}>{sessionsLeft(c)} work session{sessionsLeft(c) === 1 ? "" : "s"} left</span>
+          </div>
           {(c.projects ?? []).map((pr) => <Project key={pr.id} ctx={ctx} c={c} pr={pr} act={act} rollCheck={rollCheck} />)}
-          <p className="muted small">One work session per long rest, or three per downtime day.</p>
+          <p className="muted small">You get one work session per long rest. A day of downtime gives three more{ctx.account.role === "dm" ? "" : ": ask your DM"}.</p>
+          {ctx.account.role === "dm" && <button className="ghost small" onClick={() => ctx.act(c.id, { type: "grantDowntime" })}>Give {c.name} a downtime day (DM)</button>}
         </section>
       )}
 
@@ -336,6 +340,7 @@ function Project({ ctx, c, pr, act, rollCheck }: {
   if (!p) return null;
   const auto = pr.tier < p.rank && !pr.star;
   const dc = TIER_DC[pr.tier] + (pr.star ? 2 : 0);
+  const none = sessionsLeft(c) < 1;
   return (
     <div className="project">
       <div className="row between wrap">
@@ -344,10 +349,10 @@ function Project({ ctx, c, pr, act, rollCheck }: {
       </div>
       <div className="bar slim"><div className="fill" style={{ width: `${(100 * pr.progress) / pr.cost}%` }} /></div>
       <div className="row wrap">
-        {auto ? <button className="primary small" onClick={() => act({ type: "workProject", projectId: pr.id, take10: true })}>Work a session (+2: easy for you)</button> : (
+        {auto ? <button className="primary small" disabled={none} onClick={() => act({ type: "workProject", projectId: pr.id, take10: true })}>Work a session (+2: easy for you)</button> : (
           <>
-            {!pr.star && <button className="primary small" onClick={() => act({ type: "workProject", projectId: pr.id, take10: true })}>Take 10 ({10 + professionBonus(c, ctx.data, p.id)} vs DC {dc})</button>}
-            <button className="small" onClick={() => rollCheck(p, `Work on ${pr.name}`, (total, natural) => act({ type: "workProject", projectId: pr.id, total, natural }))}>Roll (DC {dc})</button>
+            {!pr.star && <button className="primary small" disabled={none} onClick={() => act({ type: "workProject", projectId: pr.id, take10: true })}>Take 10 ({10 + professionBonus(c, ctx.data, p.id)} vs DC {dc})</button>}
+            <button className="small" disabled={none} onClick={() => rollCheck(p, `Work on ${pr.name}`, (total, natural) => act({ type: "workProject", projectId: pr.id, total, natural }))}>Roll (DC {dc})</button>
           </>
         )}
         <button className="ghost small" onClick={() => confirm(`Abandon ${pr.name}? Half the materials come back.`) && act({ type: "abandonProject", projectId: pr.id })}>Abandon</button>

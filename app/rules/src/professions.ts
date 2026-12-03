@@ -140,7 +140,20 @@ function mark(c: Character, data: GameData, id: string, tier: number, always = f
 }
 /** A long rest is a new day for practice marks. */
 export function resetProfessionDay(c: Character): Character {
-  return c.professions?.some((p) => p.marked || p.gathered) ? { ...c, professions: c.professions.map((p) => ({ ...p, marked: false, gathered: false })) } : c;
+  const out = c.professions?.some((p) => p.marked || p.gathered) ? { ...c, professions: c.professions.map((p) => ({ ...p, marked: false, gathered: false })) } : c;
+  // A long rest gives a work session; unused downtime sessions carry over.
+  return sessionsLeft(out) >= 1 ? out : { ...out, craftSessions: 1 };
+}
+
+/** Crafting work sessions left: one per long rest, three per downtime day. */
+export const sessionsLeft = (c: Character) => c.craftSessions ?? 1;
+export const DOWNTIME_SESSIONS = 3;
+/** DM: a day of downtime gives three work sessions (on top of any left from the last long rest). */
+export function grantDowntime(orig: Character, days = 1): R {
+  const n = Math.max(1, Math.min(7, Math.trunc(days)));
+  const c = clone(orig);
+  c.craftSessions = sessionsLeft(c) + DOWNTIME_SESSIONS * n;
+  return done(c, `${c.name} gets ${n === 1 ? "a day" : `${n} days`} of downtime: ${c.craftSessions} work session${c.craftSessions === 1 ? "" : "s"} to spend.`);
 }
 
 /** Gathering professions limited to once per long rest (skinning is once per fight instead). */
@@ -565,7 +578,8 @@ export function startProject(orig: Character, data: GameData, id: string, recipe
   if (short.length) return fail(orig, `You need ${short.join(", ")}.`);
   const c = clone(orig);
   const committed = pay(c, req);
-  const name = (ch.name?.trim() || `${defaultMaterialWord(r)} ${base.name}${suffixName}`).slice(0, 60);
+  const baseName = base.name.replace(/ or vestments$/i, "").replace(/ \(.*\)$/, ""); // "Robe or vestments" → "Robe"
+  const name = (ch.name?.trim() || `${defaultMaterialWord(r)} ${baseName}${suffixName}`).slice(0, 60);
   const output: Omit<InventoryItem, "uid"> = quality === "common" && base.ref
     ? { name, qty: 1, ref: base.ref }
     : { name, qty: 1, ...(base.ref ? { ref: base.ref } : {}), loot: { quality, value, slot: base.slot, level: RANK_LEVEL[r.rank] + 2, ...props } };
@@ -625,6 +639,7 @@ export function workProject(orig: Character, data: GameData, projectId: string, 
   if (!proj) return fail(orig, "No such project.");
   const p = stateOf(orig, data, proj.profession);
   if (!p) return fail(orig, "You no longer have that profession.");
+  if (sessionsLeft(orig) < 1) return fail(orig, "No work sessions left. You get one each long rest, or three for a day of downtime (ask your DM).");
   let gain: number, how: string;
   if (proj.tier < p.rank && !proj.star) { gain = 2; how = "an easy recipe for you"; }
   else {
@@ -638,15 +653,17 @@ export function workProject(orig: Character, data: GameData, projectId: string, 
     how = `${total} vs DC ${dc}${nat === 20 ? ", natural 20" : nat === 1 ? ", natural 1" : ""}`;
   }
   const c = clone(orig);
+  c.craftSessions = sessionsLeft(orig) - 1;
+  const left = ` (${c.craftSessions} session${c.craftSessions === 1 ? "" : "s"} left)`;
   const progress = Math.max(0, proj.progress + gain);
   const label = gain > 0 ? `+${gain}` : gain < 0 ? "setback, −1" : "+0";
   if (progress >= proj.cost) {
     c.projects = (c.projects ?? []).filter((x) => x.id !== proj.id);
     addItem(c, proj.output);
-    return done(c, `${c.name} works on ${proj.name} (${how}): ${label}. Finished! ${proj.name} is in the bags.${mark(c, data, proj.profession, proj.tier, true)}`);
+    return done(c, `${c.name} works on ${proj.name} (${how}): ${label}. Finished! ${proj.name} is in the bags.${mark(c, data, proj.profession, proj.tier, true)}${left}`);
   }
   c.projects = (c.projects ?? []).map((x) => (x.id === proj.id ? { ...x, progress, sessions: x.sessions + 1 } : x));
-  return done(c, `${c.name} works on ${proj.name} (${how}): ${label}, ${progress}/${proj.cost}.`);
+  return done(c, `${c.name} works on ${proj.name} (${how}): ${label}, ${progress}/${proj.cost}.${left}`);
 }
 
 /** Give up: half the committed materials come back. */

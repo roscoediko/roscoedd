@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-  recipeForItem, bagOf, isGearRecipe,
+  recipeForItem, bagOf, isGearRecipe, sessionsLeft, grantDowntime,
   grantNode,
   abandonProject, addItem, advanceProfession, chooseProfession, craft, craftBases, derive, disenchant, equip, gather, knownRecipes, learnRecipe,
   longRest, material, parseMaterials, professionBonus, professionsOf, recipeOutputs, smelt, startProject, workProject, type Character,
@@ -106,10 +106,17 @@ describe("crafting", () => {
     expect(c.inventory.find((i) => i.ref === "mat:bar:2")!.qty).toBe(2);
     c = workProject(c, data, proj.id, { total: 14, natural: 10 }).character;
     expect(c.projects![0].progress).toBe(1);
+    expect(sessionsLeft(c)).toBe(0); // one session per long rest
+    expect(workProject(c, data, proj.id, { total: 14 }).error).toMatch(/No work sessions left/);
+    c = grantDowntime(c).character; // a downtime day: three more
+    expect(sessionsLeft(c)).toBe(3);
     c = workProject(c, data, proj.id, { total: 9, natural: 2 }).character; // fail by 4: +0
     expect(c.projects![0].progress).toBe(1);
     c = workProject(c, data, proj.id, { take10: true }).character; // 10 + 3 + 3 = 16 vs 13: +1
     expect(c.projects ?? []).toEqual([]);
+    expect(sessionsLeft(c)).toBe(1);
+    expect(sessionsLeft(longRest(c, data).character)).toBe(1); // leftovers carry over, never below 1
+    expect(sessionsLeft(longRest({ ...c, craftSessions: 0 }, data).character)).toBe(1);
     const sword = c.inventory.find((i) => i.name === "Iron Longsword")!;
     expect(sword.loot!.weapon).toBe(1);
     c = equip(c, data, sword.uid).character;
