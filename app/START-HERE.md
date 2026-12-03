@@ -41,6 +41,14 @@ If the laptop has internet, it updates itself first (lines starting with `[updat
 5. **Heals and buffs:** the Priest taps **Cast on…**, picks who, rolls, and it lands on that player's sheet.
 6. **End fight** takes everyone out of combat (Rage resets, Energy refills).
 
+## Leveling up
+
+1. On the **Party** page, tap **Grant a level (everyone)**. To level only some characters, tick their cards first; the button changes to **Grant a level (ticked)**.
+2. Each player sees a gold **Level up!** banner on their sheet. They tap it, read what's new (features, new spells or techniques, Rank upgrades), roll their hit die (or type in their own roll, or take the average), pick an Ability Score Improvement if it's that level, and tap **Take … level**.
+3. If the new level gives a talent point, the last screen has a button straight to the Talents tab.
+
+You can also open any character and tap **Level up** yourself (the DM doesn't need a grant). Players can no longer change their level on the Edit page; they use the button.
+
 ## Stop it
 
 Press **Ctrl + C** in the terminal (on Windows, answer `Y` if it asks), or just close the window. Everything is already saved.

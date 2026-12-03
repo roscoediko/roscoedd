@@ -13,6 +13,7 @@ import { InventoryTab } from "./Inventory";
 import { ShortRestDialog } from "./RestDialog";
 import { CompanionCard } from "./Companion";
 import { ClassPanel } from "./ClassPanel";
+import { LevelUpDialog } from "./LevelUp";
 import { variantsFor, formsFor, ASPECTS } from "@azeroth/rules";
 import { useEffect } from "react";
 import { itemInfo, supportOf as supportFor, wellFedEffects as wellFed } from "@azeroth/rules";
@@ -26,6 +27,11 @@ export function CharacterView({ ctx, c, tab }: { ctx: Ctx; c: Character; tab: st
   const cls = ctx.data.classes[c.classId];
   const race = ctx.data.races.find((r) => r.id === c.race);
   const unspent = Math.max(0, c.level - 1 - Object.values(c.talents ?? {}).reduce((a, b) => a + b, 0));
+  const [levelUpFor, setLevelUpFor] = useState<string | null>(null);
+  const levelUp = levelUpFor === c.id;
+  const setLevelUp = (on: boolean) => setLevelUpFor(on ? c.id : null);
+  const pending = c.pendingLevels ?? 0;
+  const canLevel = c.level < 20 && (pending > 0 || ctx.account.role === "dm");
   const tabs = [["combat", "Combat"], ["abilities", cls.id === "priest" ? "Spells" : "Techniques"], ["talents", unspent ? `Talents (${unspent})` : "Talents"], ["rest", "Rest"], ["inventory", "Inventory"], ["sheet", "Sheet"], ["features", "Features"]];
   return (
     <div className="stack">
@@ -34,8 +40,17 @@ export function CharacterView({ ctx, c, tab }: { ctx: Ctx; c: Character; tab: st
           <h2>{c.name}</h2>
           <div className="muted">Level {c.level} {race?.name} {cls.name}{talentSummary(ctx, c) ? ` · ${talentSummary(ctx, c)}` : ""}</div>
         </div>
-        <a className="button ghost" href={`#/c/${c.id}/edit`}>Edit</a>
+        <span className="row">
+          {canLevel && <button className={pending ? "primary" : "ghost"} onClick={() => setLevelUp(true)}>Level up{pending ? "!" : ""}</button>}
+          <a className="button ghost" href={`#/c/${c.id}/edit`}>Edit</a>
+        </span>
       </div>
+      {pending > 0 && !levelUp && (
+        <button className="banner levelup-banner wide" onClick={() => setLevelUp(true)}>
+          ⭐ Level {c.level + 1} is ready! Tap to level up{pending > 1 ? ` (${pending} levels waiting)` : ""}.
+        </button>
+      )}
+      {levelUp && <LevelUpDialog ctx={ctx} c={c} onClose={() => setLevelUp(false)} />}
       <nav className="tabs">
         {tabs.map(([id, label]) => <a key={id} href={`#/c/${c.id}/${id}`} className={tab === id ? "on" : ""}>{label}</a>)}
       </nav>

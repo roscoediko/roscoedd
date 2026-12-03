@@ -188,10 +188,12 @@ export function derive(c: Character, data: GameData): Sheet {
   const pb = data.rules.proficiencyBonus[String(c.level)];
   const fx = talentEffects(c, pb);
 
-  // Hit points: full hit die + Stamina at 1st, then half the die + 1 + Stamina per level (minimum 1 per level).
-  const perLevel = Math.max(1, cls.hitDie / 2 + 1 + mods.sta);
+  // Hit points: full hit die + Stamina at 1st, then the hit die (or half the die + 1) + Stamina per level (minimum 1 per level).
+  // A level with a rolled hit die (Level up) uses the roll; the rest take the average (Chapter 4: "1d10 (or 6)").
+  let levelHp = 0;
+  for (let L = 2; L <= c.level; L++) levelHp += Math.max(1, (c.hpRolls?.[String(L)] ?? cls.hitDie / 2 + 1) + mods.sta);
   const buffs = c.state?.buffs ?? [];
-  const hpMax = Math.max(1, cls.hitDie + mods.sta) + perLevel * (c.level - 1) + (buffs.some((b) => b.effects?.hpMaxPB) ? pb : 0) + fx.hpPerLevel * c.level
+  const hpMax = Math.max(1, cls.hitDie + mods.sta) + levelHp + (buffs.some((b) => b.effects?.hpMaxPB) ? pb : 0) + fx.hpPerLevel * c.level
     + buffs.reduce((t, b) => t + (b.effects?.hpMax ?? 0), 0)
     // Imp's Blood Pact: +PB + 1 maximum HP for the warlock while the Imp is out (allies get it as a buff).
     + (c.classId === "warlock" && c.state?.companion?.id === "imp" && !buffs.some((b) => b.id === "blood-pact") ? pb + 1 + fx.bloodPactBonus : 0)

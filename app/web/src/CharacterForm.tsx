@@ -227,10 +227,14 @@ export function CharacterForm({ ctx, existing }: { ctx: Ctx; existing?: Characte
 
       <section className="card">
         <h3>Level</h3>
-        <div className="row">
-          <input type="range" min={1} max={20} value={d.level} onChange={(e) => set("level", Number(e.target.value))} className="grow" />
-          <strong className="big">{d.level}</strong>
-        </div>
+        {existing && ctx.account.role !== "dm" ? (
+          <p><strong className="big">{d.level}</strong> <span className="muted small">Gain levels with the Level up button on your sheet once your DM grants one.</span></p>
+        ) : (
+          <div className="row">
+            <input type="range" min={1} max={20} value={d.level} onChange={(e) => set("level", Number(e.target.value))} className="grow" />
+            <strong className="big">{d.level}</strong>
+          </div>
+        )}
       </section>
 
       <section className="card">
@@ -444,7 +448,7 @@ function PlusTwoOne({ value, onChange }: { value: Partial<Scores>; onChange: (v:
 }
 
 /** An ASI: +1 to two scores, or pick the same score twice for +2. */
-function PlusOneOne({ value, onChange }: { value: Partial<Scores>; onChange: (v: Partial<Scores>) => void }) {
+export function PlusOneOne({ value, onChange }: { value: Partial<Scores>; onChange: (v: Partial<Scores>) => void }) {
   const picks = ABILITY_IDS.flatMap((id) => Array(value[id] ?? 0).fill(id)) as AbilityId[];
   const a = picks[0] ?? "str";
   const b = picks[1] ?? a;

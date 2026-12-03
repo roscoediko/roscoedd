@@ -6,6 +6,7 @@ import type { IncomingMessage, ServerResponse } from "node:http";
 import { extname, join, normalize, resolve } from "node:path";
 import { WebSocketServer, type WebSocket } from "ws";
 import {
+  applyLevelUp,
   ABILITY_IDS, addComboPoints, changeStance, deathSave, derive, endCombat, endTurn, freshState, gainResource,
   heal, longRest, setTempHp, startingGear, useItem, removeBuff, addBuff, clearBuffs, weaponAttack, normalizeInventory, setTalents, respec, talentProblems,
   advance, current, derive as deriveSheet, emptyEncounter, receive, removeEntry, startTurn, tickBuff, toggleEconomy, upsert,
@@ -447,6 +448,41 @@ export function createApp(store: Store, data: GameData, webDir: string) {
       for (const s of sockets) send(s.ws, { type: "rest", kind: b.kind === "long" ? "long" : "short" });
       return json(200, {});
     }
+    // DM: grant a level to the party (or to the ticked characters). Players then take it with Level up.
+    if (path === "/api/party/levelup" && method === "POST") {
+      if (acc.role !== "dm") throw new HttpError(403, "Only the DM can do that.");
+      const b = await body(req);
+      const ids: string[] | null = Array.isArray(b.ids) && b.ids.length ? b.ids.map(String).slice(0, 20) : null;
+      const names: string[] = [];
+      for (const ch of store.characterList()) {
+        if (ids && !ids.includes(ch.id)) continue;
+        if (ch.level + (ch.pendingLevels ?? 0) >= 20) continue;
+        const up = { ...ch, pendingLevels: (ch.pendingLevels ?? 0) + 1 };
+        store.saveCharacter(up);
+        pushCharacter(up);
+        names.push(ch.name);
+      }
+      if (names.length) pushLog(`${acc.name} granted a level: ${names.join(", ")} can level up.`, acc.name);
+      return json(200, { granted: names.length });
+    }
+    // Take a level: the hit die roll (or the average) and any Ability Score Improvement.
+    const lu = path.match(/^\/api\/characters\/([a-f0-9]+)\/levelup$/);
+    if (lu && method === "POST") {
+      const c = owned(acc, lu[1]);
+      if (acc.role !== "dm" && !(c.pendingLevels ?? 0)) throw new HttpError(403, "Your DM hasn't granted a level yet.");
+      const b = await body(req);
+      let up: Character;
+      try {
+        up = applyLevelUp(c, data, { hpRoll: b.hpRoll == null || b.hpRoll === "" ? undefined : Number(b.hpRoll), asi: b.asi && typeof b.asi === "object" ? b.asi : undefined });
+      } catch (e) {
+        throw new HttpError(400, (e as Error).message);
+      }
+      store.saveCharacter(up);
+      pushCharacter(up);
+      const gain = derive(up, data).hpMax - derive(c, data).hpMax;
+      pushLog(`${c.name} reached level ${up.level}! (+${gain} HP${b.hpRoll != null && b.hpRoll !== "" ? `, rolled ${b.hpRoll}` : ", average"})`, acc.name);
+      return json(200, { character: up });
+    }
     // DM: damage or heal several characters at once (area attacks).
     if (path === "/api/party/hp" && method === "POST") {
       if (acc.role !== "dm") throw new HttpError(403, "Only the DM can do that.");
@@ -547,6 +583,7 @@ export function createApp(store: Store, data: GameData, webDir: string) {
         const b = await body(req);
         const updated = { ...c, ...sanitizeChoices(b, data), ...(acc.role === "dm" ? sanitizeGear(b, data) : {}) } as Character;
         if (acc.role !== "dm") updated.talents = c.talents; // players spend points on the Talents tab
+        if (acc.role !== "dm") updated.level = c.level; // players gain levels with Level up, once the DM grants one
         if (updated.classId !== c.classId) updated.talents = {};
         const problems = talentProblems(data.classes[updated.classId], updated.level, updated.talents);
         if (problems.length) throw new HttpError(400, `${problems[0]} Lower the talents first (Talents tab), then the level.`);

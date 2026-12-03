@@ -289,6 +289,10 @@ export interface Character {
   expertise: string[];
   talents: Record<string, number>; // talent id -> ranks
   respecs?: number; // talent resets bought, for the trainer's fee
+  /** Hit die rolled at each level from 2nd ("5": 7). Levels without a roll take the average. */
+  hpRolls?: Record<string, number>;
+  /** Levels the DM has granted that the player hasn't taken yet (the Level up button). */
+  pendingLevels?: number;
   equipment: Equipment;
   /** Coins, in copper (100c = 1s, 100s = 1g). */
   money: number;

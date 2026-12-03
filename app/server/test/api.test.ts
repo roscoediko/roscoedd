@@ -128,6 +128,17 @@ describe("server", () => {
     expect((await call("/premades", dm)).json.premades).toHaveLength(0);
     await call("/encounter", dm, "POST", { op: "end" });
   });
+  it("levels: the DM grants one, the player takes it with a roll and an ASI", async () => {
+    const before = (await call(`/characters/${id}`, p1)).json.character;
+    expect((await call(`/characters/${id}/levelup`, p1, "POST", { hpRoll: 7 })).status).toBe(403);
+    expect((await call(`/characters/${id}`, p1, "PUT", { ...before, level: 9 })).json.character.level).toBe(before.level);
+    await call("/party/levelup", dm, "POST", {});
+    expect((await call("/party/levelup", p1, "POST", {})).status).toBe(403);
+    expect((await call(`/characters/${id}/levelup`, p1, "POST", { hpRoll: 7 })).json.error).toMatch(/Ability Score/);
+    const r = await call(`/characters/${id}/levelup`, p1, "POST", { hpRoll: 7, asi: { str: 1, sta: 1 } });
+    expect([r.json.character.level, r.json.character.pendingLevels, r.json.character.hpRolls]).toEqual([before.level + 1, 0, { [String(before.level + 1)]: 7 }]);
+    expect((await call(`/characters/${id}/levelup`, p1, "POST", {})).status).toBe(403);
+  });
   it("saves to disk and reloads", () => {
     const again = new Store(dir);
     expect(again.getCharacter(id)?.state.hp).toBeGreaterThan(0);

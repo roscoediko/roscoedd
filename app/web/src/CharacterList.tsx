@@ -33,6 +33,7 @@ export function CharacterList({ ctx }: { ctx: Ctx }) {
         <div className="row between">
           <a href={`#/c/${c.id}/combat`} className="char-link"><strong>{c.name}</strong></a>
           <span className="row">
+            {(c.pendingLevels ?? 0) > 0 && <span className="tag levelup">Level up!</span>}
             {c.state.inCombat && <span className="tag warn">{isTurn ? "Their turn" : "In combat"}</span>}
             {dm && (
               <label className="check small" title="Select for group damage or healing">
@@ -70,6 +71,7 @@ export function CharacterList({ ctx }: { ctx: Ctx }) {
             <span className="row wrap">
               <button onClick={() => confirm("Short rest for the whole party? Features and Mana come back (each character drinks from their bags); players spend Hit Dice and eat on their Rest tab.") && call("/party/rest", "POST", { kind: "short" })}>Short rest (everyone)</button>
               <button onClick={() => confirm("Long rest for the whole party?") && call("/party/rest", "POST", { kind: "long" })}>Long rest (everyone)</button>
+              <button onClick={() => confirm(selected.length ? `Grant a level to the ${selected.length} ticked character(s)?` : "Grant a level to the whole party? Each player gets a Level up button to take it.") && call("/party/levelup", "POST", { ids: selected })}>{selected.length ? "Grant a level (ticked)" : "Grant a level (everyone)"}</button>
               <label className="check small"><input type="checkbox" checked={ctx.settings.shopOpen} onChange={(e) => call("/settings", "POST", { shopOpen: e.target.checked })} /> Shop open</label>
               {!mine.length && <a className="button ghost" href="#/new">New character</a>}
             </span>

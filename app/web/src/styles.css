@@ -183,3 +183,15 @@ table.shop .price { color: var(--gold); font-variant-numeric: tabular-nums; }
 .shards { color: #c58bff; }
 .class-panel { border-color: #a08a3f; }
 .boons h4 { margin: 4px 0 0; }
+
+/* Level up */
+.levelup { max-height: 90vh; overflow-y: auto; }
+.levelup h4 { margin: 12px 0 4px; color: var(--gold); }
+.gains { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+.gains li { border-left: 3px solid var(--gold); padding-left: 8px; }
+.gains summary { cursor: pointer; }
+.hp-gain { color: var(--gold); font-size: 1.2rem; margin-left: 8px; }
+.levelup-banner { display: block; width: 100%; text-align: left; background: #4a3a10; border: 1px solid var(--gold); color: var(--gold); font-weight: 600; cursor: pointer; }
+.tag.levelup { color: var(--gold); border-color: var(--gold); }
+.gains.inner { margin-top: 6px; }
+.gains.inner li { border-left-color: var(--line); }
