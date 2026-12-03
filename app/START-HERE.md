@@ -69,6 +69,22 @@ Everyone has a **Map** button in the top bar. It works offline like the rest of 
 
 Monsters you add hidden on the Battle screen go on the GM only layer, and move to Tokens when you reveal them. Tap a token to change its size, layer, colour or picture, or to remove it.
 
+**Fog of war (DM).** Pick **🌫 Fog**:
+- Drag across the map to **Reveal** squares, or switch to **Hide** to cover them again.
+- **Hide all** covers the whole map. **Reveal all** uncovers it, and **Fog off** turns fog off for that map.
+- You see through the fog, dimmed. Players see black.
+- Monsters and objects completely under fog aren't sent to players at all, so nobody can peek. Players always see their own characters.
+
+**Area templates (everyone).** Pick **🔥 Area**, choose a shape (circle, cone, line or cube), then drag from the point of origin. The distance you drag sets the size and the direction you drag sets the aim; a tap uses the size in the box.
+- Circles and cubes start on a grid corner. Cones and lines can also start from the middle of a square's edge.
+- A square counts when half of it or more is inside the shape.
+- Tap an area to see who's caught. The DM can roll or type the damage, tick **saved (half)** for anyone who made their save, and press **Damage all** or **Heal all**. It goes straight onto character sheets and monster HP.
+- Whoever placed an area can remove it. The DM can also **Clear areas**.
+
+**Movement.** The token whose turn it is shows how far it has moved this turn, such as "15 / 30 ft". It turns red past the creature's speed (fine if they Dashed). If a token is dragged out of an enemy's reach, everyone gets a warning ("opportunity attack?") in the map and the log.
+
+**Big screen.** On a TV or projector, open **📺 Big screen** (or go to `…/#/screen`) and press **Full screen**. It shows the party's map exactly as players see it: fog is solid, there's no GM layer and no monster HP, plus the turn order and any pings and areas. Nothing on it can be clicked. It's safe to use your own DM sign-in on the TV.
+
 **During a fight**
 - Monsters added on the Battle screen appear on the map by themselves. So does a player's token when they roll initiative.
 - The turn order runs along the top, and the token whose turn it is glows. Tap a name to find its token.

@@ -309,6 +309,41 @@ describe("the tabletop", () => {
     expect(toks.some((t: any) => t.characterId === id)).toBe(false);
     expect((await call("/encounter", dm)).json.encounter.entries.some((x: any) => x.characterId === id)).toBe(false);
   });
+  it("fog of war: players aren't sent what's under it; only the DM changes it", async () => {
+    const fogScene = (await call("/vtt", dm, "POST", { op: "createScene", name: "Dark", cols: 10, rows: 10 })).json.scene.id;
+    await call("/vtt", dm, "POST", { op: "activate", sceneId: fogScene });
+    const def = { name: "Shade", level: 1, grade: "normal", type: "Undead", hp: 10, ac: 11, attacks: [], saves: 1, dc: 12, initBonus: 1, features: [] };
+    await call("/encounter", dm, "POST", { op: "addMonsters", def, count: 1 });
+    const shade = (await call("/vtt", dm)).json.vtt.scenes.find((x: any) => x.id === fogScene).tokens.find((t: any) => t.name.startsWith("Shade"));
+    expect((await call("/vtt", ana, "POST", { op: "fog", sceneId: fogScene, action: "hideAll" })).status).toBe(403);
+    await call("/vtt", dm, "POST", { op: "fog", sceneId: fogScene, action: "hideAll" });
+    let seen = (await call("/vtt", ana)).json.vtt.scenes[0].tokens;
+    expect(seen.some((t: any) => t.id === shade.id)).toBe(false);
+    expect(seen.some((t: any) => t.characterId === anaChar)).toBe(true); // your own token is always there
+    await call("/vtt", dm, "POST", { op: "fog", sceneId: fogScene, action: "area", area: { x: shade.x, y: shade.y, w: 1, h: 1, reveal: true } });
+    seen = (await call("/vtt", ana)).json.vtt.scenes[0].tokens;
+    expect(seen.some((t: any) => t.id === shade.id)).toBe(true);
+    expect((await call("/vtt", dm)).json.vtt.scenes.find((x: any) => x.id === fogScene).tokens.some((t: any) => t.id === shade.id)).toBe(true);
+    await call("/vtt", dm, "POST", { op: "fog", sceneId: fogScene, action: "revealAll" });
+    expect((await call("/vtt", dm)).json.vtt.scenes.find((x: any) => x.id === fogScene).fog.areas).toHaveLength(1);
+    await call("/encounter", dm, "POST", { op: "end" });
+    await call("/vtt", dm, "POST", { op: "activate", sceneId: scene });
+  });
+  it("area templates: anyone on the map places them; only they or the DM remove them", async () => {
+    const t = (await call("/vtt", bo, "POST", { op: "addTemplate", sceneId: scene, kind: "cone", x: 3.5, y: 2.2, size: 15, angle: 90 })).json.template;
+    expect(t).toMatchObject({ kind: "cone", x: 3.5, y: 2, size: 15, byName: "Bo" });
+    expect((await call("/vtt", ana)).json.vtt.scenes[0].templates).toHaveLength(1);
+    expect((await call("/vtt", ana, "POST", { op: "removeTemplate", sceneId: scene, templateId: t.id })).status).toBe(403);
+    expect((await call("/vtt", bo, "POST", { op: "removeTemplate", sceneId: scene, templateId: t.id })).status).toBe(200);
+    expect((await call("/vtt", bo, "POST", { op: "addTemplate", sceneId: scene, kind: "hexagon" })).status).toBe(400);
+  });
+  it("whoever's turn it is remembers where they started", async () => {
+    await call(`/characters/${boChar}/action`, bo, "POST", { type: "startCombat", initiative: 30 });
+    const toks = (await call("/vtt", dm)).json.vtt.scenes.find((x: any) => x.id === scene).tokens;
+    const bot = toks.find((t: any) => t.characterId === boChar);
+    expect(bot.turnStart).toMatchObject({ x: bot.x, y: bot.y });
+    expect(bot.speed).toBe(30);
+  });
   it("pictures: only the DM uploads, and they need a sign-in to load", async () => {
     const png = Buffer.from("89504e470d0a1a0a0000000d4948445200000001000000010806000000", "hex");
     const up = (token: string) => fetch(base + "/api/vtt/asset", { method: "POST", headers: { authorization: `Bearer ${token}`, "content-type": "image/png" }, body: png });

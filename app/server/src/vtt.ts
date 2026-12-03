@@ -5,8 +5,8 @@ import { createReadStream, statSync } from "node:fs";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { extname } from "node:path";
 import {
-  defaultGrid, derive, LAYERS, sceneFor, overlaySize, snap, snapOverlay, TOKEN_COLORS, tokensForEncounter, vttView, freeSquares,
-  type Character, type Encounter, type GameData, type Layer, type Scene, type Token, type VttState,
+  defaultGrid, derive, LAYERS, sceneFor, raceSpeed, TEMPLATE_KINDS, current, overlaySize, snap, snapOverlay, TOKEN_COLORS, tokensForEncounter, vttView, freeSquares,
+  type Character, type Encounter, type Template, type GameData, type Layer, type Scene, type Token, type VttState,
 } from "@azeroth/rules";
 import { newId, type Account, type Store } from "./store";
 
@@ -43,6 +43,7 @@ export function createVtt({ data, store, broadcast, pushLog }: Deps) {
       hp: c.state.hp, hpMax: s.hpMax, tempHp: c.state.tempHp,
       resource: { value: c.state.resource, max: s.resource.max, kind: s.resource.kind },
       conditions: c.state.conditions, owner: c.owner,
+      speed: raceSpeed(data.races.find((r) => r.id === c.race)?.speed),
     };
   };
   const viewFor = (acc: Account) => vttView(store.getVtt(), store.getEncounter(), bars, acc.role === "dm", acc.id);
@@ -100,6 +101,13 @@ export function createVtt({ data, store, broadcast, pushLog }: Deps) {
       const want: Layer = m.hidden ? "gm" : t.layer === "gm" ? "objects" : t.layer;
       if (want !== t.layer) { t.layer = want; changed = true; }
       if (m.name !== t.name) { t.name = m.name; changed = true; }
+    }
+    // Movement this turn: the creature whose turn it is remembers where it started.
+    const now = current(e);
+    for (const s of v.scenes) for (const t of s.tokens) {
+      const isNow = !!now && ((t.characterId && now.characterId === t.characterId) || (t.entryKey && now.key === t.entryKey));
+      if (isNow && (!t.turnStart || t.turnStart.round !== e.round)) { t.turnStart = { x: t.x, y: t.y, round: e.round }; changed = true; }
+      if (!isNow && t.turnStart) { delete t.turnStart; changed = true; }
     }
     if (changed) save(v);
     if (placeNew) placeEncounter(e);
@@ -314,6 +322,60 @@ export function createVtt({ data, store, broadcast, pushLog }: Deps) {
         const s = sceneOf(v, b.sceneId);
         const live = new Set(store.getEncounter().entries.map((x) => x.key));
         s.tokens = s.tokens.filter((t) => t.kind !== "monster" || (t.entryKey && live.has(t.entryKey)));
+        save(v);
+        return { ok: true };
+      }
+      // ----- fog of war (DM)
+      case "fog": {
+        dmOnly();
+        const s = sceneOf(v, b.sceneId);
+        const { cols, rows } = { cols: Math.ceil(s.width / s.grid.size) + 1, rows: Math.ceil(s.height / s.grid.size) + 1 };
+        s.fog ??= { enabled: false, areas: [] };
+        if (b.action === "enable") s.fog.enabled = true;
+        else if (b.action === "disable") s.fog.enabled = false;
+        else if (b.action === "hideAll") s.fog = { enabled: true, areas: [] };
+        else if (b.action === "revealAll") s.fog = { enabled: true, areas: [{ x: 0, y: 0, w: cols, h: rows, reveal: true }] };
+        else if (b.action === "area" && b.area) {
+          const a = b.area;
+          const x = int(a.x, -1, cols, 0), y = int(a.y, -1, rows, 0);
+          const area = { x, y, w: int(a.w, 1, cols + 1, 1), h: int(a.h, 1, rows + 1, 1), reveal: !!a.reveal };
+          s.fog.enabled = true;
+          s.fog.areas.push(area);
+          // Keep the list short: an area that covers the whole map makes everything before it pointless.
+          const whole = s.fog.areas.map((r, i) => (r.x <= 0 && r.y <= 0 && r.x + r.w >= cols && r.y + r.h >= rows ? i : -1)).filter((i) => i >= 0).pop();
+          if (whole != null && whole > 0) s.fog.areas = s.fog.areas.slice(whole);
+          if (s.fog.areas.length > 600) throw new VttError(409, "That's a lot of fog pieces: use Reveal all or Hide all to start again.");
+        } else throw new VttError(400, "Unknown fog action.");
+        save(v);
+        return { ok: true };
+      }
+      // ----- area templates (anyone on that map)
+      case "addTemplate": {
+        const s = sceneOf(v, b.sceneId);
+        if (!dm && s.id !== sceneFor(v, acc.id)) throw new VttError(403, "You're not on that map.");
+        if (!TEMPLATE_KINDS.some((k) => k.id === b.kind)) throw new VttError(400, "Pick a shape.");
+        s.templates ??= [];
+        if (s.templates.length >= 30) s.templates.shift();
+        const t: Template = {
+          id: newId(), kind: b.kind, x: Math.round(Number(b.x) * 2) / 2 || 0, y: Math.round(Number(b.y) * 2) / 2 || 0,
+          size: int(b.size, 5, 500, 15), angle: Math.round(Number(b.angle) || 0) % 360, color: color(b.color, "#e67e22"), by: acc.id, byName: acc.name,
+        };
+        s.templates.push(t);
+        save(v);
+        return { template: t };
+      }
+      case "removeTemplate": {
+        const s = sceneOf(v, b.sceneId);
+        const t = (s.templates ?? []).find((x) => x.id === b.templateId);
+        if (!t) return { ok: true };
+        if (!dm && t.by !== acc.id) throw new VttError(403, "Only whoever placed it (or the DM) can remove it.");
+        s.templates = s.templates!.filter((x) => x.id !== t.id);
+        save(v);
+        return { ok: true };
+      }
+      case "clearTemplates": {
+        dmOnly();
+        sceneOf(v, b.sceneId).templates = [];
         save(v);
         return { ok: true };
       }

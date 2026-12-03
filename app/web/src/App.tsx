@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Character, Encounter, GameData, VttView } from "@azeroth/rules";
 import { call, connect, getToken, setToken, tableEvents, type Account, type LogLine } from "./api";
-import { MapView } from "./Map";
+import { MapView, ScreenView } from "./Map";
 import { Login } from "./Login";
 import { CharacterList } from "./CharacterList";
 import { CharacterForm } from "./CharacterForm";
@@ -149,6 +149,7 @@ export function App() {
   if (parts[0] === "new") page = <CharacterForm ctx={ctx} />;
   else if (parts[0] === "battle") page = <Battle ctx={ctx} />;
   else if (parts[0] === "map") page = <MapView ctx={ctx} />;
+  else if (parts[0] === "screen") page = <ScreenView ctx={ctx} />;
   else if (parts[0] === "c" && parts[1]) {
     const c = characters.find((x) => x.id === parts[1]);
     if (!c) page = <p className="muted">Character not found. <a href="#/">Back</a></p>;
@@ -157,7 +158,7 @@ export function App() {
   } else page = <CharacterList ctx={ctx} />;
 
   return (
-    <div className={parts[0] === "map" ? "app app-map" : "app"}>
+    <div className={parts[0] === "map" ? "app app-map" : parts[0] === "screen" ? "app app-map app-screen" : "app"}>
       <header className="top">
         <a href="#/" className="brand">Heroes of Azeroth</a>
         <a href="#/map" className={`nav-link ${parts[0] === "map" ? "on" : ""}`}>Map</a>

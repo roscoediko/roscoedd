@@ -4,8 +4,8 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
-  conditionInfo, derive, distanceFeet, LAYERS, sceneSquares, TOKEN_COLORS,
-  type Layer, type SceneView, type TokenView,
+  conditionInfo, derive, distanceFeet, fogged, LAYERS, leavesReach, sceneSquares, templateCells, TEMPLATE_KINDS, tokenFogged, tokensInTemplate, TOKEN_COLORS,
+  type Layer, type SceneView, type Template, type TemplateKind, type TokenView,
 } from "@azeroth/rules";
 import { call, mediaUrl, tableEvents, uploadPicture } from "./api";
 import type { Ctx } from "./App";
@@ -13,7 +13,7 @@ import { Combat } from "./CharacterView";
 import { MonsterPanel } from "./Battle";
 
 type Pt = { x: number; y: number };
-type Tool = "move" | "ruler" | "ping";
+type Tool = "move" | "ruler" | "ping" | "area" | "fog";
 type View = { x: number; y: number; z: number };
 
 const op = (body: Record<string, unknown>) => call("/vtt", "POST", body);
@@ -40,6 +40,7 @@ export function MapView({ ctx }: { ctx: Ctx }) {
             {vtt.scenes.map((s) => <option key={s.id} value={s.id}>{s.name}{s.id === vtt.activeScene ? " (the party is here)" : ""}</option>)}
           </select>
           <button onClick={() => setDialog("maps")}>Maps and players</button>
+          <a className="button ghost" href="#/screen" target="_blank" rel="noreferrer" title="Open on the TV or projector: what the players see, with no controls">📺 Big screen</a>
           <button onClick={() => setDialog("new")}>New map</button>
           {scene && <button onClick={() => setDialog("grid")}>Map and grid</button>}
           {scene && scene.id !== vtt.activeScene && <button className="primary" onClick={() => run({ op: "activate", sceneId: scene.id })}>Move everyone here</button>}
@@ -118,8 +119,22 @@ function MapsDialog({ ctx, run, onOpen, onNew, onClose }: {
 
 // ----------------------------------------------------------------- the board
 
-function Board({ ctx, scene, run, onError }: { ctx: Ctx; scene: SceneView; run: (b: Record<string, unknown>) => Promise<boolean>; onError: (e: string) => void }) {
-  const dm = ctx.account.role === "dm";
+/** As the players see a scene: for the big screen on the DM's own device (no GM layer, nothing under fog, no monster HP). */
+function asPlayers(scene: SceneView): SceneView {
+  return {
+    ...scene,
+    tokens: scene.tokens
+      .filter((t) => t.layer !== "gm" && (t.kind === "character" || !tokenFogged(scene, t)))
+      .map((t) => (t.kind === "monster" ? { ...t, hp: undefined, hpMax: undefined } : t)),
+  };
+}
+
+function Board({ ctx, scene: full, run, onError, screen }: {
+  ctx: Ctx; scene: SceneView; run: (b: Record<string, unknown>) => Promise<boolean>; onError: (e: string) => void; screen?: boolean;
+}) {
+  // The big screen shows what players see and can't change anything.
+  const dm = ctx.account.role === "dm" && !screen;
+  const scene = screen && ctx.account.role === "dm" ? asPlayers(full) : full;
   const g = scene.grid;
   const box = useRef<HTMLDivElement>(null);
   const [view, setView] = useState<View>({ x: 0, y: 0, z: 1 });
@@ -134,6 +149,13 @@ function Board({ ctx, scene, run, onError }: { ctx: Ctx; scene: SceneView; run: 
   const [ruler, setRuler] = useState<{ a: Pt; b: Pt } | null>(null);
   const [remoteRulers, setRemoteRulers] = useState<Record<string, { a: Pt; b: Pt }>>({});
   const [pings, setPings] = useState<{ id: number; at: Pt; from: string }[]>([]);
+  const [fogMode, setFogMode] = useState<"reveal" | "hide">("reveal");
+  const [fogRect, setFogRect] = useState<{ a: Pt; b: Pt } | null>(null);
+  const [areaKind, setAreaKind] = useState<TemplateKind>("circle");
+  const [areaSize, setAreaSize] = useState(20);
+  const [areaDraft, setAreaDraft] = useState<Omit<Template, "id" | "by" | "byName" | "color"> | null>(null);
+  const [selTemplate, setSelTemplate] = useState<string | null>(null);
+  const [warning, setWarning] = useState("");
   // Optimistic moves: show where you dropped it until the server's update arrives.
   const [moved, setMoved] = useState<Record<string, Pt>>({});
   const [sized, setSized] = useState<Record<string, { w: number; h: number }>>({});
@@ -156,6 +178,11 @@ function Board({ ctx, scene, run, onError }: { ctx: Ctx; scene: SceneView; run: 
     setView({ z, x: (r.width - scene.width * z) / 2, y: (r.height - scene.height * z) / 2 });
   };
   useEffect(fit, [scene.id]);
+  useEffect(() => {
+    if (!screen) return;
+    addEventListener("resize", fit);
+    return () => removeEventListener("resize", fit);
+  }, [screen, scene.id]);
 
   const zoomAt = (factor: number, cx?: number, cy?: number) => {
     const r = box.current!.getBoundingClientRect();
@@ -214,7 +241,7 @@ function Board({ ctx, scene, run, onError }: { ctx: Ctx; scene: SceneView; run: 
   // ----- pointer handling: pan, pinch, drag tokens, ruler, long-press ping
   const pointers = useRef(new Map<number, Pt>());
   const gesture = useRef<null | {
-    kind: "pan" | "token" | "ruler" | "pinch" | "resize";
+    kind: "pan" | "token" | "ruler" | "pinch" | "resize" | "fog" | "area";
     start: Pt; startView: View; id?: string; grab?: Pt; moved: boolean; pressTimer?: number; pinch?: { d: number; mid: Pt };
     /** Resizing an overlay: its shape (height ÷ width) to keep. */ aspect?: number;
   }>(null);
@@ -244,6 +271,20 @@ function Board({ ctx, scene, run, onError }: { ctx: Ctx; scene: SceneView; run: 
       return;
     }
     if (tool === "ping") { ping(at); gesture.current = null; return; }
+    if (tool === "fog" && dm) {
+      const a = { x: Math.floor(at.x), y: Math.floor(at.y) };
+      gesture.current = { kind: "fog", start, startView: viewRef.current, moved: true };
+      setFogRect({ a, b: a });
+      return;
+    }
+    if (tool === "area") {
+      // Templates start on a grid corner.
+      gesture.current = { kind: "area", start, startView: viewRef.current, moved: false };
+      // Circles and cubes start on a grid corner; cones and lines may also start mid-edge.
+      const snapTo = areaKind === "cone" || areaKind === "line" ? 2 : 1;
+      setAreaDraft({ kind: areaKind, x: Math.round(at.x * snapTo) / snapTo, y: Math.round(at.y * snapTo) / snapTo, size: areaSize, angle: 0 });
+      return;
+    }
     if (token && canDrag(token)) {
       gesture.current = { kind: "token", start, startView: viewRef.current, id: token.id, grab: { x: at.x - token.x, y: at.y - token.y }, moved: false };
       return;
@@ -295,6 +336,19 @@ function Board({ ctx, scene, run, onError }: { ctx: Ctx; scene: SceneView; run: 
       const at = toSquares(e.clientX, e.clientY);
       setDrag({ id: gs.id, at: { x: at.x - gs.grab.x, y: at.y - gs.grab.y } });
     }
+    if (gs.kind === "fog") {
+      const at = toSquares(e.clientX, e.clientY);
+      setFogRect((r) => (r ? { a: r.a, b: { x: Math.floor(at.x), y: Math.floor(at.y) } } : r));
+    }
+    if (gs.kind === "area") {
+      const at = toSquares(e.clientX, e.clientY);
+      setAreaDraft((d) => {
+        if (!d) return d;
+        const dx = at.x - d.x, dy = at.y - d.y;
+        const size = Math.max(g.feet, Math.round((Math.hypot(dx, dy) * g.feet) / g.feet) * g.feet);
+        return { ...d, size, angle: Math.round((Math.atan2(dy, dx) * 180) / Math.PI) };
+      });
+    }
     if (gs.kind === "ruler") {
       const at = toSquares(e.clientX, e.clientY);
       setRuler((r) => {
@@ -313,6 +367,25 @@ function Board({ ctx, scene, run, onError }: { ctx: Ctx; scene: SceneView; run: 
     gesture.current = null;
     clearTimeout(gs.pressTimer);
     if (gs.kind === "ruler") { setRuler(null); sendRuler(null, true); return; }
+    if (gs.kind === "fog") {
+      if (fogRect) {
+        const x = Math.min(fogRect.a.x, fogRect.b.x), y = Math.min(fogRect.a.y, fogRect.b.y);
+        run({ op: "fog", sceneId: scene.id, action: "area", area: { x, y, w: Math.abs(fogRect.a.x - fogRect.b.x) + 1, h: Math.abs(fogRect.a.y - fogRect.b.y) + 1, reveal: fogMode === "reveal" } });
+      }
+      setFogRect(null);
+      return;
+    }
+    if (gs.kind === "area") {
+      // A tap places the size from the box; a drag sets size and direction.
+      if (areaDraft) {
+        const d = gs.moved ? areaDraft : { ...areaDraft, size: areaSize };
+        call<{ template: Template }>("/vtt", "POST", { op: "addTemplate", sceneId: scene.id, ...d })
+          .then((r) => setSelTemplate(r.template.id)).catch((err) => onError((err as Error).message));
+        if (gs.moved) setAreaSize(d.size);
+      }
+      setAreaDraft(null);
+      return;
+    }
     if (gs.kind === "resize" && gs.id) {
       const size = sized[gs.id];
       if (size) op({ op: "updateToken", sceneId: scene.id, tokenId: gs.id, patch: size }).catch((err) => onError((err as Error).message));
@@ -326,6 +399,17 @@ function Board({ ctx, scene, run, onError }: { ctx: Ctx; scene: SceneView; run: 
           ? { x: q(drag.at.x), y: q(drag.at.y) }
           : { x: Math.max(0, Math.min(sq.cols - t.size, Math.round(drag.at.x))), y: Math.max(0, Math.min(sq.rows - t.size, Math.round(drag.at.y))) };
         setMoved((m) => ({ ...m, [t.id]: to }));
+        // Leaving an enemy's reach: they may make an opportunity attack.
+        if (t.kind === "character" || t.kind === "monster") {
+          const from = moved[t.id] ?? t;
+          const threats = leavesReach(t, from, to, scene.tokens);
+          if (threats.length) {
+            const text = `${t.name} moves out of ${threats.map((x) => x.name).join(" and ")}'s reach: opportunity attack?`;
+            setWarning(text);
+            setTimeout(() => setWarning((w) => (w === text ? "" : w)), 6000);
+            ctx.say(text);
+          }
+        }
         op({ op: "move", sceneId: scene.id, tokenId: t.id, ...to }).catch((err) => { onError((err as Error).message); setMoved((m) => { const n = { ...m }; delete n[t.id]; return n; }); });
       }
       setDrag(null);
@@ -335,7 +419,14 @@ function Board({ ctx, scene, run, onError }: { ctx: Ctx; scene: SceneView; run: 
     if (gs.moved) return;
     // A tap.
     const id = gs.id ?? (token?.id);
-    if (!id) { setSelected(null); return; }
+    if (!id) {
+      setSelected(null);
+      // Tapped inside an area template? Select it.
+      const at = toSquares(e.clientX, e.clientY);
+      const hit = [...(scene.templates ?? [])].reverse().find((tp) => templateCells(scene, tp).some((c) => c.x === Math.floor(at.x) && c.y === Math.floor(at.y)));
+      setSelTemplate(hit?.id ?? null);
+      return;
+    }
     const t = scene.tokens.find((x) => x.id === id)!;
     const double = lastTap.current && lastTap.current.id === id && Date.now() - lastTap.current.at < 400;
     lastTap.current = { id, at: Date.now() };
@@ -387,22 +478,28 @@ function Board({ ctx, scene, run, onError }: { ctx: Ctx; scene: SceneView; run: 
         onDoubleClick={(e) => { e.stopPropagation(); openDrawer(t); }}
         title={tokenTitle(t)}>
         <TokenBody t={t} size={px} />
+        {t.turnStart && (() => {
+          const ft = distanceFeet(t.turnStart, at, g.feet);
+          const speed = t.speed ?? 30;
+          return <span className={`move-badge ${ft > speed ? "over" : ""}`} title={ft > speed ? "Further than their speed: Dash, or check with the DM" : "Moved this turn"}>{ft} / {speed} ft</span>;
+        })()}
       </div>
     );
   };
 
   return (
     <div className={`board-wrap ${drawerToken ? "with-drawer" : ""}`}>
-      <InitiativeStrip ctx={ctx} scene={scene} onFocus={(t) => {
+      <InitiativeStrip ctx={ctx} scene={scene} controls={!screen} onFocus={(t) => {
         const r = box.current!.getBoundingClientRect();
         const p = toPx({ x: t.x + t.size / 2, y: t.y + t.size / 2 });
         setView((v) => ({ ...v, x: r.width / 2 - p.x * v.z, y: r.height / 2 - p.y * v.z }));
       }} />
-      <div className="map-tools row wrap">
+      {!screen && <div className="map-tools row wrap">
         <span className="seg">
-          {(["move", "ruler", "ping"] as Tool[]).map((t) => (
-            <button key={t} className={tool === t ? "on" : ""} onClick={() => setTool(t)} title={t === "move" ? "Select, move and pan" : t === "ruler" ? "Drag to measure" : "Tap to ping everyone"}>
-              {t === "move" ? "✋ Move" : t === "ruler" ? "📏 Ruler" : "📍 Ping"}
+          {(["move", "ruler", "ping", "area", ...(dm ? ["fog"] : [])] as Tool[]).map((t) => (
+            <button key={t} className={tool === t ? "on" : ""} onClick={() => setTool(t)}
+              title={{ move: "Select, move and pan", ruler: "Drag to measure", ping: "Tap to ping everyone", area: "Drag to place a spell area", fog: "Drag to reveal or hide areas" }[t]}>
+              {{ move: "✋ Move", ruler: "📏 Ruler", ping: "📍 Ping", area: "🔥 Area", fog: "🌫 Fog" }[t]}
             </button>
           ))}
         </span>
@@ -420,10 +517,30 @@ function Board({ ctx, scene, run, onError }: { ctx: Ctx; scene: SceneView; run: 
         {!dm && myTokens.length > 0 && (
           <button onClick={() => openDrawer(myTokens[0])}>My combat page</button>
         )}
+        {tool === "area" && (
+          <span className="row">
+            <select value={areaKind} onChange={(e) => setAreaKind(e.target.value as TemplateKind)} aria-label="Shape">
+              {TEMPLATE_KINDS.map((k) => <option key={k.id} value={k.id}>{k.name}</option>)}
+            </select>
+            <input className="num tiny" type="number" min={5} step={5} value={areaSize} onChange={(e) => setAreaSize(Math.max(5, Number(e.target.value) || 5))} aria-label="Size in feet" /> ft
+          </span>
+        )}
+        {tool === "fog" && dm && (
+          <span className="row wrap">
+            <span className="seg">
+              <button className={fogMode === "reveal" ? "on" : ""} onClick={() => setFogMode("reveal")}>Reveal</button>
+              <button className={fogMode === "hide" ? "on" : ""} onClick={() => setFogMode("hide")}>Hide</button>
+            </span>
+            <button className="small" onClick={() => run({ op: "fog", sceneId: scene.id, action: "revealAll" })}>Reveal all</button>
+            <button className="small" onClick={() => confirm("Cover the whole map in fog?") && run({ op: "fog", sceneId: scene.id, action: "hideAll" })}>Hide all</button>
+            <button className="small" onClick={() => run({ op: "fog", sceneId: scene.id, action: scene.fog?.enabled ? "disable" : "enable" })}>{scene.fog?.enabled ? "Fog off" : "Fog on"}</button>
+          </span>
+        )}
+        {(scene.templates?.length ?? 0) > 0 && dm && <button className="small ghost" onClick={() => run({ op: "clearTemplates", sceneId: scene.id })}>Clear areas</button>}
         {target && <span className="tag">🎯 {target} <button className="link" onClick={() => setTarget("")} aria-label="Clear target">✕</button></span>}
-      </div>
+      </div>}
 
-      <div className={`board tool-${tool}`} ref={box}
+      <div className={`board tool-${tool} ${screen ? "screen" : ""}`} ref={box}
         onPointerDown={(e) => onDown(e)} onPointerMove={onMove} onPointerUp={(e) => onUp(e)} onPointerCancel={(e) => onUp(e)}
         onContextMenu={(e) => e.preventDefault()}>
         <div className="world" style={{ width: scene.width, height: scene.height, transform: `translate(${view.x}px, ${view.y}px) scale(${view.z})` }}>
@@ -433,7 +550,15 @@ function Board({ ctx, scene, run, onError }: { ctx: Ctx; scene: SceneView; run: 
           {g.show && <GridLines scene={scene} />}
           {tokens.filter((t) => t.layer !== "map").map((t) => renderToken(t))}
 
+          {(scene.templates ?? []).map((tp) => <TemplateShape key={tp.id} scene={scene} t={tp} selected={selTemplate === tp.id} />)}
+          {areaDraft && <TemplateShape scene={scene} t={{ ...areaDraft, id: "draft", color: "#e67e22", by: "", byName: "" }} selected />}
+          {scene.fog?.enabled && <FogLayer scene={scene} see={dm} />}
           <svg className="overlay-svg" width={scene.width} height={scene.height}>
+            {fogRect && (() => {
+              const x = Math.min(fogRect.a.x, fogRect.b.x), y = Math.min(fogRect.a.y, fogRect.b.y);
+              const p = toPx({ x, y });
+              return <rect className={`fog-draft ${fogMode}`} x={p.x} y={p.y} width={(Math.abs(fogRect.a.x - fogRect.b.x) + 1) * g.size} height={(Math.abs(fogRect.a.y - fogRect.b.y) + 1) * g.size} />;
+            })()}
             {ruler && <RulerLine scene={scene} a={ruler.a} b={ruler.b} />}
             {Object.entries(remoteRulers).map(([who, r]) => <RulerLine key={who} scene={scene} a={r.a} b={r.b} who={who} />)}
           </svg>
@@ -444,13 +569,17 @@ function Board({ ctx, scene, run, onError }: { ctx: Ctx; scene: SceneView; run: 
         </div>
       </div>
 
+      {warning && <div className="map-warning" onClick={() => setWarning("")}>⚠ {warning}</div>}
+      {!screen && selTemplate && scene.templates?.some((x) => x.id === selTemplate) && (
+        <TemplatePanel ctx={ctx} scene={scene} t={scene.templates.find((x) => x.id === selTemplate)!} onClose={() => setSelTemplate(null)} />
+      )}
       {dm && selectedToken && !drawerToken && (
         <TokenPanel ctx={ctx} scene={scene} t={selectedToken} run={run} onOpen={() => openDrawer(selectedToken)} onClose={() => setSelected(null)} />
       )}
       {drawerToken && <Drawer ctx={ctx} t={drawerToken} target={target} onClose={() => setDrawer(null)} />}
-      <p className="muted small map-help">
+      {!screen && <p className="muted small map-help">
         Drag to pan · scroll or pinch to zoom · {dm ? "drag tokens on the chosen layer" : "drag your own token"} · double-tap {dm ? "a token" : "yours"} to open {dm ? "its card" : "your combat page"} · tap an enemy to target it · long-press to ping.
-      </p>
+      </p>}
     </div>
   );
 }
@@ -516,17 +645,129 @@ function RulerLine({ scene, a, b, who }: { scene: SceneView; a: Pt; b: Pt; who?:
   );
 }
 
+
+// ----------------------------------------------------------------- fog and area templates
+
+/** Fog of war: black where the DM hasn't revealed (see-through for the DM). */
+function FogLayer({ scene, see }: { scene: SceneView; see: boolean }) {
+  const g = scene.grid;
+  const px = (n: number, off: number) => off + n * g.size;
+  const id = `fog-${scene.id}`;
+  return (
+    <svg className={`fog-svg ${see ? "see" : ""}`} width={scene.width} height={scene.height}>
+      <defs>
+        <mask id={id} maskUnits="userSpaceOnUse" x={0} y={0} width={scene.width} height={scene.height}>
+          <rect width={scene.width} height={scene.height} fill="#fff" />
+          {(scene.fog?.areas ?? []).map((a, i) => (
+            <rect key={i} x={px(a.x, g.offsetX)} y={px(a.y, g.offsetY)} width={a.w * g.size} height={a.h * g.size} fill={a.reveal ? "#000" : "#fff"} />
+          ))}
+        </mask>
+      </defs>
+      <rect width={scene.width} height={scene.height} fill="#060504" mask={`url(#${id})`} />
+    </svg>
+  );
+}
+
+function TemplateShape({ scene, t, selected }: { scene: SceneView; t: Template; selected?: boolean }) {
+  const g = scene.grid;
+  const P = (x: number, y: number) => `${g.offsetX + x * g.size},${g.offsetY + y * g.size}`;
+  const L = t.size / g.feet;
+  const a = (t.angle * Math.PI) / 180;
+  const u = { x: Math.cos(a), y: Math.sin(a) }, n = { x: -u.y, y: u.x };
+  const cells = templateCells(scene, t);
+  let outline: JSX.Element;
+  if (t.kind === "circle") outline = <circle cx={g.offsetX + t.x * g.size} cy={g.offsetY + t.y * g.size} r={L * g.size} />;
+  else if (t.kind === "cone") outline = <polygon points={[P(t.x, t.y), P(t.x + L * u.x + (L / 2) * n.x, t.y + L * u.y + (L / 2) * n.y), P(t.x + L * u.x - (L / 2) * n.x, t.y + L * u.y - (L / 2) * n.y)].join(" ")} />;
+  else if (t.kind === "line") outline = <polygon points={[P(t.x + 0.5 * n.x, t.y + 0.5 * n.y), P(t.x + L * u.x + 0.5 * n.x, t.y + L * u.y + 0.5 * n.y), P(t.x + L * u.x - 0.5 * n.x, t.y + L * u.y - 0.5 * n.y), P(t.x - 0.5 * n.x, t.y - 0.5 * n.y)].join(" ")} />;
+  else {
+    const sx = u.x >= 0 ? 1 : -1, sy = u.y >= 0 ? 1 : -1;
+    outline = <rect x={g.offsetX + Math.min(t.x, t.x + sx * L) * g.size} y={g.offsetY + Math.min(t.y, t.y + sy * L) * g.size} width={L * g.size} height={L * g.size} />;
+  }
+  return (
+    <svg className={`template-svg ${selected ? "sel" : ""}`} width={scene.width} height={scene.height} style={{ ["--ac" as string]: t.color }}>
+      {cells.map((c) => <rect key={`${c.x},${c.y}`} className="cell" x={g.offsetX + c.x * g.size} y={g.offsetY + c.y * g.size} width={g.size} height={g.size} />)}
+      <g className="outline">{outline}</g>
+      <text x={g.offsetX + t.x * g.size + 6} y={g.offsetY + t.y * g.size - 6} fontSize={Math.max(14, g.size * 0.3)}>{t.size} ft{t.byName ? ` · ${t.byName}` : ""}</text>
+    </svg>
+  );
+}
+
+/** Who's caught in an area, and (for the DM) damage or healing for all of them, half for those who saved. */
+function TemplatePanel({ ctx, scene, t, onClose }: { ctx: Ctx; scene: SceneView; t: Template; onClose: () => void }) {
+  const dm = ctx.account.role === "dm";
+  const caught = tokensInTemplate(scene, t, scene.tokens);
+  const [saved, setSaved] = useState<string[]>([]);
+  const [amount, setAmount] = useState("");
+  const [dice, setDice] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [done, setDone] = useState("");
+  const apply = async (kind: "damage" | "heal") => {
+    const n = Math.abs(Math.trunc(Number(amount) || 0));
+    if (!n) return;
+    setBusy(true);
+    try {
+      const amt = (tk: TokenView) => (kind === "damage" && saved.includes(tk.id) ? Math.floor(n / 2) : n);
+      const chars = caught.filter((x) => x.kind === "character" && x.characterId);
+      for (const v of [...new Set(chars.map(amt))]) {
+        const ids = chars.filter((x) => amt(x) === v).map((x) => x.characterId);
+        if (v) await call("/party/hp", "POST", { ids, amount: v, kind });
+      }
+      for (const m of caught.filter((x) => x.kind === "monster" && x.entryKey)) {
+        const v = amt(m);
+        if (v) await call("/encounter", "POST", { op: "monster", key: m.entryKey, [kind === "damage" ? "damage" : "heal"]: v });
+      }
+      ctx.say(`${kind === "damage" ? "Area damage" : "Area healing"} (${t.size} ft ${t.kind}): ${caught.map((x) => `${x.name} ${amt(x)}`).join(", ")}.`);
+      setDone(`${kind === "damage" ? "Damage" : "Healing"} applied to ${caught.length}.`);
+    } catch (e) { setDone((e as Error).message); } finally { setBusy(false); }
+  };
+  return (
+    <div className="token-panel card template-panel">
+      <div className="row between">
+        <strong>{TEMPLATE_KINDS.find((k) => k.id === t.kind)?.name.split(" (")[0]} · {t.size} ft</strong>
+        <button className="ghost small" onClick={onClose} aria-label="Close">✕</button>
+      </div>
+      <p className="muted small">Placed by {t.byName}. {caught.length ? `Caught: ${caught.length}` : "Nobody inside."}</p>
+      <ul className="plain caught">
+        {caught.map((x) => (
+          <li key={x.id} className="row between">
+            <span>{x.name}{x.hp != null ? <span className="muted small"> {x.hp}/{x.hpMax}</span> : null}</span>
+            {dm && <label className="row small"><input type="checkbox" checked={saved.includes(x.id)} onChange={(e) => setSaved(e.target.checked ? [...saved, x.id] : saved.filter((y) => y !== x.id))} /> saved (half)</label>}
+          </li>
+        ))}
+      </ul>
+      {dm && caught.length > 0 && (
+        <>
+          <div className="row wrap">
+            <input className="num" inputMode="numeric" value={amount} onChange={(e) => setAmount(e.target.value.replace(/\D/g, ""))} placeholder="Amount" aria-label="Amount" />
+            <input className="num" value={dice} onChange={(e) => setDice(e.target.value)} placeholder="8d6" aria-label="Dice" />
+            <button className="small" disabled={!/\d*d\d+/.test(dice)} onClick={() => ctx.roll({ title: "Area damage", dice, who: "DM", onResult: (total) => setAmount(String(total)) })}>🎲 Roll</button>
+          </div>
+          <div className="row">
+            <button className="danger grow" disabled={busy || !amount} onClick={() => apply("damage")}>Damage all</button>
+            <button className="good" disabled={busy || !amount} onClick={() => apply("heal")}>Heal all</button>
+          </div>
+        </>
+      )}
+      {done && <p className="small">{done}</p>}
+      {(dm || t.by === ctx.account.id) && (
+        <button className="small ghost" onClick={() => call("/vtt", "POST", { op: "removeTemplate", sceneId: scene.id, templateId: t.id }).then(onClose)}>Remove area</button>
+      )}
+    </div>
+  );
+}
+
 // ----------------------------------------------------------------- turn order on the map
 
-function InitiativeStrip({ ctx, scene, onFocus }: { ctx: Ctx; scene: SceneView; onFocus: (t: TokenView) => void }) {
+function InitiativeStrip({ ctx, scene, onFocus, controls }: { ctx: Ctx; scene: SceneView; onFocus: (t: TokenView) => void; controls: boolean }) {
   const e = ctx.encounter;
   if (!e?.active || !e.entries.length) return null;
-  const dm = ctx.account.role === "dm";
+  const dm = ctx.account.role === "dm" && controls;
   const tokenFor = (key: string, characterId?: string) => scene.tokens.find((t) => (characterId ? t.characterId === characterId : t.entryKey === key));
   return (
     <div className="init-strip">
       <span className="muted small">Round {e.round}</span>
-      {e.entries.map((x, i) => {
+      {e.entries.filter((x) => controls || !x.monster?.hidden).map((x) => {
+        const i = e.entries.indexOf(x);
         const t = tokenFor(x.key, x.characterId);
         const status = (x as { status?: string }).status ?? (x.monster ? (x.monster.hpCurrent <= 0 ? "down" : x.monster.hpCurrent <= x.monster.hp / 2 ? "bloodied" : "") : "");
         return (
@@ -793,6 +1034,21 @@ function GridDialog({ scene, run, onClose, onDeleted }: { scene: SceneView; run:
           <button className="primary" onClick={onClose}>Done</button>
         </div>
       </div>
+    </div>
+  );
+}
+
+/** The big screen (a TV or projector): the party's map as players see it, with the turn order. Nothing to click. */
+export function ScreenView({ ctx }: { ctx: Ctx }) {
+  const v = ctx.vtt;
+  const scene = v?.scenes.find((s) => s.id === v.activeScene);
+  const full = () => document.documentElement.requestFullscreen?.().catch(() => {});
+  return (
+    <div className="screen-page">
+      {scene
+        ? <Board key={scene.id} ctx={ctx} scene={scene} screen run={async () => false} onError={() => {}} />
+        : <p className="muted center">Waiting for the DM to put up a map…</p>}
+      {!document.fullscreenElement && <button className="screen-full ghost small" onClick={full}>⛶ Full screen</button>}
     </div>
   );
 }

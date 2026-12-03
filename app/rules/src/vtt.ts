@@ -38,6 +38,8 @@ export interface Token {
   locked?: boolean;
   /** Stacking order within its layer: higher is on top. */
   z?: number;
+  /** Where this creature started its turn (for "moved 20 of 30 ft"); set when its turn begins. */
+  turnStart?: { x: number; y: number; round: number };
 }
 
 /** Overlays sit on quarter squares and may hang off the edge, but always keep part of themselves on the map. */
@@ -77,6 +79,118 @@ export interface Scene {
   height: number;
   grid: Grid;
   tokens: Token[];
+  /** Fog of war: hidden from players except where the DM revealed it. */
+  fog?: Fog;
+  /** Area templates people placed (spells, breath, traps), shared until removed. */
+  templates?: Template[];
+}
+
+// ----------------------------------------------------------------- fog of war
+
+/** A rectangle of squares the DM revealed or hid again; later areas win. */
+export interface FogArea { x: number; y: number; w: number; h: number; reveal: boolean }
+export interface Fog { enabled: boolean; areas: FogArea[] }
+
+/** Is this point (in squares) under fog? */
+export function fogged(s: Scene, x: number, y: number): boolean {
+  if (!s.fog?.enabled) return false;
+  let hidden = true;
+  for (const a of s.fog.areas) if (x >= a.x && x < a.x + a.w && y >= a.y && y < a.y + a.h) hidden = !a.reveal;
+  return hidden;
+}
+
+/** Points to test for a token or overlay: every square's centre for small ones, a 5 × 5 sample for big ones. */
+function samplePoints(t: Token): { x: number; y: number }[] {
+  const w = t.kind === "overlay" ? t.w ?? 1 : t.size, h = t.kind === "overlay" ? t.h ?? 1 : t.size;
+  const nx = w * h <= 36 ? Math.max(1, Math.ceil(w)) : 5, ny = w * h <= 36 ? Math.max(1, Math.ceil(h)) : 5;
+  const out = [];
+  for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) out.push({ x: t.x + ((i + 0.5) / nx) * w, y: t.y + ((j + 0.5) / ny) * h });
+  return out;
+}
+
+/** Wholly under fog: players aren't sent it at all. */
+export const tokenFogged = (s: Scene, t: Token) => !!s.fog?.enabled && samplePoints(t).every((p) => fogged(s, p.x, p.y));
+
+// ----------------------------------------------------------------- area templates
+
+export type TemplateKind = "circle" | "cone" | "line" | "square";
+export const TEMPLATE_KINDS: { id: TemplateKind; name: string }[] = [
+  { id: "circle", name: "Circle (radius)" }, { id: "cone", name: "Cone" }, { id: "line", name: "Line (5 ft wide)" }, { id: "square", name: "Cube / square" },
+];
+
+export interface Template {
+  id: string;
+  kind: TemplateKind;
+  /** Point of origin, on a grid corner (in squares). */
+  x: number;
+  y: number;
+  /** Radius, length or side, in feet. */
+  size: number;
+  /** Direction in degrees (0 = right, 90 = down). */
+  angle: number;
+  color: string;
+  /** Who placed it (account id and name). */
+  by: string;
+  byName: string;
+}
+
+/**
+ * The squares a template covers: a square counts when at least half of it is inside the shape (DMG).
+ * Cones are as wide at the end as they are long (5.5E); lines are 5 feet wide.
+ */
+export function templateCells(s: Scene, t: Template): { x: number; y: number }[] {
+  const { cols, rows } = sceneSquares(s);
+  const L = t.size / s.grid.feet;
+  const a = (t.angle * Math.PI) / 180;
+  const u = { x: Math.cos(a), y: Math.sin(a) };
+  const half = Math.atan(0.5) + 1e-6;
+  const sx = u.x >= 0 ? 1 : -1, sy = u.y >= 0 ? 1 : -1;
+  const reach = Math.ceil(L) + 1;
+  const out: { x: number; y: number }[] = [];
+  for (let i = Math.max(0, Math.floor(t.x - reach)); i < Math.min(cols, Math.ceil(t.x + reach)); i++)
+    for (let j = Math.max(0, Math.floor(t.y - reach)); j < Math.min(rows, Math.ceil(t.y + reach)); j++) {
+      // Half the square or more inside (DMG): 5 of 9 sample points.
+      let hits = 0;
+      for (const fx of [1 / 6, 0.5, 5 / 6]) for (const fy of [1 / 6, 0.5, 5 / 6]) {
+        const d = { x: i + fx - t.x, y: j + fy - t.y };
+        const dist = Math.hypot(d.x, d.y);
+        let inside = false;
+        if (t.kind === "circle") inside = dist <= L + 1e-6;
+        else if (t.kind === "cone") inside = dist > 0 && dist <= L + 1e-6 && Math.acos(Math.max(-1, Math.min(1, (d.x * u.x + d.y * u.y) / dist))) <= half;
+        else if (t.kind === "line") { const along = d.x * u.x + d.y * u.y; inside = along >= 0 && along <= L + 1e-6 && Math.abs(d.x * u.y - d.y * u.x) <= 0.5 + 1e-6; }
+        else inside = d.x * sx >= 0 && d.x * sx <= L && d.y * sy >= 0 && d.y * sy <= L;
+        if (inside) hits++;
+      }
+      if (hits >= 5) out.push({ x: i, y: j });
+    }
+  return out;
+}
+
+/** Creatures with any square inside the template. */
+export function tokensInTemplate<T extends Token>(s: Scene, t: Template, tokens: T[]): T[] {
+  const cells = new Set(templateCells(s, t).map((c) => `${c.x},${c.y}`));
+  return tokens.filter((k) => (k.kind === "character" || k.kind === "monster") && cellsOf(k).some((c) => cells.has(`${c.x},${c.y}`)));
+}
+
+/** The squares a creature stands on. */
+export function cellsOf(t: Token): { x: number; y: number }[] {
+  const out = [];
+  for (let i = 0; i < t.size; i++) for (let j = 0; j < t.size; j++) out.push({ x: Math.round(t.x) + i, y: Math.round(t.y) + j });
+  return out;
+}
+
+/** Whole squares between two creatures' nearest edges: 0 means they are next to each other (within 5 ft reach). */
+export function gapSquares(a: { x: number; y: number; size: number }, b: { x: number; y: number; size: number }): number {
+  const gx = Math.max(0, Math.max(a.x, b.x) - Math.min(a.x + a.size, b.x + b.size));
+  const gy = Math.max(0, Math.max(a.y, b.y) - Math.min(a.y + a.size, b.y + b.size));
+  return Math.max(gx, gy);
+}
+
+/** Enemies whose reach (5 ft) you leave by moving from one spot to another: they may get an opportunity attack. */
+export function leavesReach<T extends Token & { status?: string }>(mover: T, from: { x: number; y: number }, to: { x: number; y: number }, others: T[]): T[] {
+  const hostile = (o: T) => (mover.kind === "character" ? o.kind === "monster" : o.kind === "character") && o.status !== "down" && o.layer !== "gm";
+  return others.filter((o) => o.id !== mover.id && hostile(o)
+    && gapSquares({ ...from, size: mover.size }, o) === 0 && gapSquares({ ...to, size: mover.size }, o) > 0);
 }
 
 export interface VttState {
@@ -104,6 +218,8 @@ export interface TokenView extends Token {
   conditions?: string[];
   /** The player who owns the character (they may move it). */
   owner?: string;
+  /** Walking speed in feet. */
+  speed?: number;
 }
 
 export interface SceneView extends Omit<Scene, "tokens"> { tokens: TokenView[] }
@@ -188,6 +304,7 @@ export interface CharacterBars {
   resource: { value: number; max: number; kind: string };
   conditions: string[];
   owner: string;
+  speed: number;
 }
 
 /**
@@ -206,19 +323,32 @@ export function vttView(v: VttState, e: Encounter, bars: (characterId: string) =
         .filter((t) => {
           if (dm) return true;
           if (t.layer === "gm") return false;
+          // Under fog: nothing but the party's own characters reaches the players.
+          if (t.kind !== "character" && tokenFogged(s, t)) return false;
           const m = t.entryKey ? e.entries.find((x) => x.key === t.entryKey)?.monster : undefined;
           return !m?.hidden;
         })
         .map((t): TokenView => {
           if (t.characterId) {
             const b = bars(t.characterId);
-            return b ? { ...t, hp: b.hp, hpMax: b.hpMax, tempHp: b.tempHp, resource: b.resource, conditions: b.conditions, owner: b.owner } : t;
+            return b ? { ...t, hp: b.hp, hpMax: b.hpMax, tempHp: b.tempHp, resource: b.resource, conditions: b.conditions, owner: b.owner, speed: b.speed } : t;
           }
           const m = t.entryKey ? e.entries.find((x) => x.key === t.entryKey)?.monster : undefined;
           if (!m) return t;
           const status = m.hpCurrent <= 0 ? "down" as const : m.hpCurrent <= m.hp / 2 ? "bloodied" as const : undefined;
-          return dm ? { ...t, hp: m.hpCurrent, hpMax: m.hp, status, conditions: m.conditions } : { ...t, status, conditions: m.conditions };
+          const speed = monsterSpeed(m);
+          return dm ? { ...t, hp: m.hpCurrent, hpMax: m.hp, status, conditions: m.conditions, speed } : { ...t, status, conditions: m.conditions, speed };
         }),
     })),
   };
 }
+
+/** A monster's speed: 30 feet, unless its features say otherwise ("Speed 40 ft", "fly 60 ft"). */
+export function monsterSpeed(m: { features?: { name: string; text: string }[]; notes?: string }): number {
+  const text = [...(m.features ?? []).map((f) => `${f.name} ${f.text}`), m.notes ?? ""].join(" ");
+  const hit = text.match(/\bspeed (?:is )?(\d+)/i);
+  return hit ? Number(hit[1]) : 30;
+}
+
+/** A race's walking speed ("30 feet"). */
+export const raceSpeed = (speed?: string) => Number(speed?.match(/\d+/)?.[0] ?? 30);

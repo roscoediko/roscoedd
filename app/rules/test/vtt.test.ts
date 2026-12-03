@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { defaultGrid, distanceFeet, freeSquares, overlaySize, snap, snapOverlay, tokensForEncounter, upsert, emptyEncounter, type Scene } from "../src";
+import { defaultGrid, distanceFeet, fogged, freeSquares, leavesReach, monsterSpeed, overlaySize, raceSpeed, snap, snapOverlay, templateCells, tokenFogged, tokensInTemplate, type Template, tokensForEncounter, upsert, emptyEncounter, type Scene } from "../src";
 
 const scene = (): Scene => ({ id: "s", name: "S", width: 700, height: 420, grid: defaultGrid(), tokens: [] });
 
@@ -39,5 +39,61 @@ describe("overlays", () => {
   it("sit on quarter squares and keep part of themselves on the map", () => {
     expect(snapOverlay(scene(), 2.3, 1.13, 3, 2)).toEqual({ x: 2.25, y: 1.25 });
     expect(snapOverlay(scene(), -10, 50, 3, 2)).toEqual({ x: -2.5, y: 5.5 });
+  });
+});
+
+describe("area templates", () => {
+  const big = (): Scene => ({ id: "s", name: "S", width: 1400, height: 1400, grid: defaultGrid(), tokens: [] });
+  const tp = (kind: Template["kind"], size: number, angle = 0): Template => ({ id: "t", kind, x: 10, y: 10, size, angle, color: "#000000", by: "", byName: "" });
+  it("a 10 ft radius covers the 12 squares whose centres are within 2 squares", () => {
+    expect(templateCells(big(), tp("circle", 10))).toHaveLength(12);
+    expect(templateCells(big(), tp("circle", 20))).toHaveLength(52);
+  });
+  it("a 15 ft cone points the way it's aimed and widens to its length", () => {
+    // From the middle of a square's edge: 3 squares out, 3 wide at the end (half a square or more counts).
+    const right = templateCells(big(), { ...tp("cone", 15), y: 10.5 });
+    expect(right).toEqual(expect.arrayContaining([{ x: 10, y: 10 }, { x: 11, y: 10 }, { x: 12, y: 9 }, { x: 12, y: 10 }, { x: 12, y: 11 }]));
+    expect(right.every((c) => c.x >= 10 && c.x <= 12)).toBe(true);
+    const down = templateCells(big(), { ...tp("cone", 15, 90), x: 10.5 });
+    expect(down.every((c) => c.y >= 10)).toBe(true);
+    expect(templateCells(big(), tp("cone", 15, 45))).toHaveLength(6); // diagonal from a corner
+  });
+  it("a 30 ft line is 6 squares long and 1 wide; a 10 ft cube is 2 × 2", () => {
+    expect(templateCells(big(), { ...tp("line", 30), y: 10.5 })).toHaveLength(6);
+    expect(templateCells(big(), tp("square", 10, 135))).toEqual(expect.arrayContaining([{ x: 8, y: 10 }, { x: 9, y: 11 }]));
+    expect(templateCells(big(), tp("square", 10, 135))).toHaveLength(4);
+  });
+  it("finds the creatures inside, counting every square of a big one", () => {
+    const s = big();
+    s.tokens = [
+      { id: "a", name: "A", x: 11, y: 10, size: 1, layer: "objects", kind: "monster", color: "#000000" },
+      { id: "b", name: "B", x: 13, y: 8, size: 2, layer: "objects", kind: "character", color: "#000000" },
+      { id: "c", name: "C", x: 1, y: 1, size: 1, layer: "objects", kind: "monster", color: "#000000" },
+      { id: "d", name: "Rug", x: 9, y: 9, size: 1, layer: "map", kind: "object", color: "#000000" },
+    ];
+    expect(tokensInTemplate(s, tp("circle", 20), s.tokens).map((t) => t.name)).toEqual(["A", "B"]);
+  });
+});
+
+describe("fog, reach and speed", () => {
+  it("fog hides everything until revealed; later areas win", () => {
+    const s = scene();
+    expect(fogged(s, 1, 1)).toBe(false);
+    s.fog = { enabled: true, areas: [{ x: 0, y: 0, w: 4, h: 4, reveal: true }, { x: 2, y: 2, w: 1, h: 1, reveal: false }] };
+    expect([fogged(s, 1.5, 1.5), fogged(s, 2.5, 2.5), fogged(s, 6.5, 1.5)]).toEqual([false, true, true]);
+    expect(tokenFogged(s, { id: "t", name: "T", x: 3, y: 3, size: 2, layer: "objects", kind: "monster", color: "#000000" })).toBe(false); // one square shows
+    expect(tokenFogged(s, { id: "t", name: "T", x: 6, y: 1, size: 1, layer: "objects", kind: "monster", color: "#000000" })).toBe(true);
+  });
+  it("warns when you leave an enemy's reach, not when you stay next to it", () => {
+    const me = { id: "me", name: "Me", x: 5, y: 5, size: 1, layer: "objects" as const, kind: "character" as const, color: "#000000" };
+    const wolf = { id: "w", name: "Wolf", x: 6, y: 5, size: 1, layer: "objects" as const, kind: "monster" as const, color: "#000000" };
+    const dead = { ...wolf, id: "d", name: "Dead", x: 4, y: 5, status: "down" };
+    expect(leavesReach(me, me, { x: 2, y: 5 }, [me, wolf, dead]).map((t) => t.name)).toEqual(["Wolf"]);
+    expect(leavesReach(me, me, { x: 6, y: 6 }, [me, wolf])).toEqual([]);
+  });
+  it("reads speeds", () => {
+    expect(monsterSpeed({ features: [{ name: "Ambush", text: "Speed 40 ft. It starts hidden." }] })).toBe(40);
+    expect(monsterSpeed({})).toBe(30);
+    expect(raceSpeed("30 feet")).toBe(30);
   });
 });
