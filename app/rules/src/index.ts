@@ -23,3 +23,4 @@ export * from "./gear";
 export * from "./loot";
 export * from "./professions";
 export * from "./bags";
+export * from "./encounters";

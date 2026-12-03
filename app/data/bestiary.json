@@ -414,5 +414,5856 @@
     }
    ]
   }
+ ],
+ "locations": [
+  {
+   "id": "cave",
+   "name": "Cave & mine",
+   "text": "Caves, mines, tunnels, underground lairs"
+  },
+  {
+   "id": "grassland",
+   "name": "Grassland & plains",
+   "text": "Open fields, savanna, steppe, highland meadows"
+  },
+  {
+   "id": "farmland",
+   "name": "Farmland & villages",
+   "text": "Farms, mills, roads, villages and the land around them"
+  },
+  {
+   "id": "forest",
+   "name": "Forest",
+   "text": "Woods of every kind"
+  },
+  {
+   "id": "mountains",
+   "name": "Mountains & hills",
+   "text": "Peaks, passes, foothills, mesas"
+  },
+  {
+   "id": "swamp",
+   "name": "Swamp & marsh",
+   "text": "Bogs, marshes, wetlands"
+  },
+  {
+   "id": "desert",
+   "name": "Desert",
+   "text": "Sand, badlands, dry canyons"
+  },
+  {
+   "id": "coast",
+   "name": "Coast & shore",
+   "text": "Beaches, cliffs, lakeshores, rivers, docks"
+  },
+  {
+   "id": "jungle",
+   "name": "Jungle",
+   "text": "Steaming rainforest"
+  },
+  {
+   "id": "snow",
+   "name": "Snow & tundra",
+   "text": "Snowfields, glaciers, frozen peaks"
+  },
+  {
+   "id": "undead",
+   "name": "Undead lands",
+   "text": "Graveyards, crypts, plagued land"
+  },
+  {
+   "id": "ruins",
+   "name": "Ruins",
+   "text": "Fallen cities, old temples, sunken ruins"
+  },
+  {
+   "id": "volcanic",
+   "name": "Volcanic",
+   "text": "Lava fields, Blackrock Mountain, smoking craters"
+  },
+  {
+   "id": "corrupted",
+   "name": "Corrupted lands",
+   "text": "Fel-tainted forests, demon camps, blasted wastes"
+  }
+ ],
+ "zones": [
+  {
+   "name": "Elwynn Forest",
+   "levels": [
+    1,
+    3
+   ],
+   "locations": [
+    "forest",
+    "farmland",
+    "cave"
+   ]
+  },
+  {
+   "name": "Dun Morogh",
+   "levels": [
+    1,
+    3
+   ],
+   "locations": [
+    "snow",
+    "mountains",
+    "cave"
+   ]
+  },
+  {
+   "name": "Teldrassil",
+   "levels": [
+    1,
+    3
+   ],
+   "locations": [
+    "forest",
+    "cave"
+   ]
+  },
+  {
+   "name": "Durotar",
+   "levels": [
+    1,
+    3
+   ],
+   "locations": [
+    "desert",
+    "coast",
+    "cave"
+   ]
+  },
+  {
+   "name": "Tirisfal Glades",
+   "levels": [
+    1,
+    3
+   ],
+   "locations": [
+    "undead",
+    "farmland",
+    "forest"
+   ]
+  },
+  {
+   "name": "Mulgore",
+   "levels": [
+    1,
+    3
+   ],
+   "locations": [
+    "grassland",
+    "mountains"
+   ]
+  },
+  {
+   "name": "Westfall",
+   "levels": [
+    4,
+    7
+   ],
+   "locations": [
+    "farmland",
+    "coast",
+    "cave"
+   ]
+  },
+  {
+   "name": "Loch Modan",
+   "levels": [
+    4,
+    7
+   ],
+   "locations": [
+    "mountains",
+    "cave",
+    "coast"
+   ]
+  },
+  {
+   "name": "Darkshore",
+   "levels": [
+    4,
+    7
+   ],
+   "locations": [
+    "coast",
+    "forest",
+    "ruins"
+   ]
+  },
+  {
+   "name": "The Barrens",
+   "levels": [
+    4,
+    7
+   ],
+   "locations": [
+    "grassland",
+    "desert"
+   ]
+  },
+  {
+   "name": "Silverpine Forest",
+   "levels": [
+    4,
+    7
+   ],
+   "locations": [
+    "forest",
+    "coast",
+    "undead"
+   ]
+  },
+  {
+   "name": "Redridge Mountains",
+   "levels": [
+    5,
+    9
+   ],
+   "locations": [
+    "mountains",
+    "forest",
+    "farmland"
+   ]
+  },
+  {
+   "name": "Stonetalon Mountains",
+   "levels": [
+    5,
+    9
+   ],
+   "locations": [
+    "mountains",
+    "forest"
+   ]
+  },
+  {
+   "name": "Ashenvale",
+   "levels": [
+    5,
+    9
+   ],
+   "locations": [
+    "forest",
+    "corrupted",
+    "ruins"
+   ]
+  },
+  {
+   "name": "Duskwood",
+   "levels": [
+    5,
+    9
+   ],
+   "locations": [
+    "forest",
+    "undead",
+    "farmland"
+   ]
+  },
+  {
+   "name": "Wetlands",
+   "levels": [
+    7,
+    10
+   ],
+   "locations": [
+    "swamp",
+    "coast",
+    "cave"
+   ]
+  },
+  {
+   "name": "Hillsbrad Foothills",
+   "levels": [
+    7,
+    10
+   ],
+   "locations": [
+    "farmland",
+    "forest",
+    "coast"
+   ]
+  },
+  {
+   "name": "Thousand Needles",
+   "levels": [
+    9,
+    12
+   ],
+   "locations": [
+    "desert",
+    "mountains"
+   ]
+  },
+  {
+   "name": "Alterac Mountains",
+   "levels": [
+    9,
+    12
+   ],
+   "locations": [
+    "mountains",
+    "snow",
+    "ruins"
+   ]
+  },
+  {
+   "name": "Arathi Highlands",
+   "levels": [
+    9,
+    12
+   ],
+   "locations": [
+    "grassland",
+    "ruins",
+    "mountains"
+   ]
+  },
+  {
+   "name": "Desolace",
+   "levels": [
+    9,
+    12
+   ],
+   "locations": [
+    "desert",
+    "ruins",
+    "corrupted"
+   ]
+  },
+  {
+   "name": "Stranglethorn Vale",
+   "levels": [
+    10,
+    15
+   ],
+   "locations": [
+    "jungle",
+    "coast",
+    "ruins"
+   ]
+  },
+  {
+   "name": "Dustwallow Marsh",
+   "levels": [
+    12,
+    15
+   ],
+   "locations": [
+    "swamp",
+    "coast"
+   ]
+  },
+  {
+   "name": "Badlands",
+   "levels": [
+    12,
+    15
+   ],
+   "locations": [
+    "desert",
+    "mountains"
+   ]
+  },
+  {
+   "name": "Swamp of Sorrows",
+   "levels": [
+    12,
+    15
+   ],
+   "locations": [
+    "swamp",
+    "ruins"
+   ]
+  },
+  {
+   "name": "Feralas",
+   "levels": [
+    14,
+    17
+   ],
+   "locations": [
+    "forest",
+    "ruins",
+    "coast"
+   ]
+  },
+  {
+   "name": "Tanaris",
+   "levels": [
+    14,
+    17
+   ],
+   "locations": [
+    "desert",
+    "coast"
+   ]
+  },
+  {
+   "name": "The Hinterlands",
+   "levels": [
+    14,
+    17
+   ],
+   "locations": [
+    "forest",
+    "mountains",
+    "ruins"
+   ]
+  },
+  {
+   "name": "Searing Gorge",
+   "levels": [
+    14,
+    17
+   ],
+   "locations": [
+    "volcanic",
+    "cave"
+   ]
+  },
+  {
+   "name": "Azshara",
+   "levels": [
+    15,
+    19
+   ],
+   "locations": [
+    "coast",
+    "ruins"
+   ]
+  },
+  {
+   "name": "Blasted Lands",
+   "levels": [
+    15,
+    19
+   ],
+   "locations": [
+    "corrupted",
+    "desert"
+   ]
+  },
+  {
+   "name": "Un'Goro Crater",
+   "levels": [
+    15,
+    19
+   ],
+   "locations": [
+    "jungle",
+    "volcanic"
+   ]
+  },
+  {
+   "name": "Felwood",
+   "levels": [
+    15,
+    19
+   ],
+   "locations": [
+    "corrupted",
+    "forest"
+   ]
+  },
+  {
+   "name": "Burning Steppes",
+   "levels": [
+    17,
+    20
+   ],
+   "locations": [
+    "volcanic",
+    "mountains"
+   ]
+  },
+  {
+   "name": "Western Plaguelands",
+   "levels": [
+    17,
+    20
+   ],
+   "locations": [
+    "undead",
+    "farmland"
+   ]
+  },
+  {
+   "name": "Eastern Plaguelands",
+   "levels": [
+    17,
+    20
+   ],
+   "locations": [
+    "undead",
+    "ruins"
+   ]
+  },
+  {
+   "name": "Winterspring",
+   "levels": [
+    17,
+    20
+   ],
+   "locations": [
+    "snow",
+    "mountains"
+   ]
+  },
+  {
+   "name": "Silithus",
+   "levels": [
+    17,
+    20
+   ],
+   "locations": [
+    "desert"
+   ]
+  }
+ ],
+ "families": [
+  {
+   "id": "kobolds",
+   "name": "Kobolds",
+   "flavor": "Candle-headed tunnel-diggers who swarm anyone who walks into their mine. \"You no take candle!\"",
+   "locations": [
+    "cave",
+    "mountains",
+    "forest"
+   ],
+   "levels": [
+    1,
+    6
+   ],
+   "allies": [],
+   "variants": [],
+   "members": [
+    {
+     "name": "Kobold Vermin",
+     "role": "minion",
+     "levels": [
+      1,
+      4
+     ],
+     "type": "Humanoid",
+     "where": [],
+     "attack": {
+      "name": "Rusty dagger",
+      "type": "piercing",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Scurry",
+       "text": "Moving away from a creature doesn't provoke its opportunity attacks."
+      }
+     ]
+    },
+    {
+     "name": "Kobold Laborer",
+     "role": "brute",
+     "levels": [
+      1,
+      5
+     ],
+     "type": "Humanoid",
+     "where": [],
+     "attack": {
+      "name": "Pickaxe",
+      "type": "bludgeoning",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Candle on the Head",
+       "text": "Darkvision 60 ft. When it becomes Bloodied, it shouts, and the nearest kobold not yet fighting joins next round."
+      }
+     ]
+    },
+    {
+     "name": "Kobold Tunneler",
+     "role": "skirmisher",
+     "levels": [
+      2,
+      6
+     ],
+     "type": "Humanoid",
+     "where": [
+      "cave",
+      "mountains"
+     ],
+     "attack": {
+      "name": "Pick",
+      "type": "piercing",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Side Tunnel",
+       "text": "Once per fight, it ducks into a tunnel and reappears next to any creature within 30 ft at the start of its next turn."
+      }
+     ]
+    },
+    {
+     "name": "Kobold Geomancer",
+     "role": "caster",
+     "levels": [
+      2,
+      6
+     ],
+     "type": "Humanoid",
+     "where": [],
+     "attack": {
+      "name": "Staff",
+      "type": "bludgeoning",
+      "ranged": false
+     },
+     "spells": [
+      {
+       "name": "Fire Bolt",
+       "kind": "bolt",
+       "school": "fire",
+       "condition": null
+      }
+     ],
+     "features": []
+    },
+    {
+     "name": "Kobold Taskmaster",
+     "role": "leader",
+     "levels": [
+      3,
+      6
+     ],
+     "type": "Humanoid",
+     "where": [],
+     "attack": {
+      "name": "Whip",
+      "type": "slashing",
+      "ranged": false
+     },
+     "spells": [],
+     "features": []
+    },
+    {
+     "name": "Goldtooth",
+     "role": "rare",
+     "levels": [
+      3,
+      6
+     ],
+     "type": "Humanoid",
+     "where": [
+      "cave"
+     ],
+     "attack": {
+      "name": "Big pick",
+      "type": "piercing",
+      "ranged": false
+     },
+     "spells": [],
+     "features": []
+    }
+   ],
+   "hooks": [
+    "A dig site lit by candle stubs, and the miners want it back.",
+    "Kobolds have tunneled into a farm's root cellar.",
+    "A kobold drags a wax-sealed crate into a side passage."
+   ]
+  },
+  {
+   "id": "gnolls",
+   "name": "Gnolls",
+   "flavor": "Hyena-faced raiders who loot farms and caravans in packs. They yip to each other in battle.",
+   "locations": [
+    "grassland",
+    "farmland",
+    "forest",
+    "mountains"
+   ],
+   "levels": [
+    2,
+    9
+   ],
+   "allies": [
+    "hyenas",
+    "defias-brotherhood"
+   ],
+   "variants": [],
+   "members": [
+    {
+     "name": "Gnoll Scavenger",
+     "role": "skirmisher",
+     "levels": [
+      2,
+      7
+     ],
+     "type": "Humanoid",
+     "where": [],
+     "attack": {
+      "name": "Spear",
+      "type": "piercing",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Pack Tactics",
+       "text": "Advantage on attack rolls against a creature that has another gnoll within 5 ft of it."
+      }
+     ]
+    },
+    {
+     "name": "Gnoll Brute",
+     "role": "brute",
+     "levels": [
+      3,
+      9
+     ],
+     "type": "Humanoid",
+     "where": [],
+     "attack": {
+      "name": "Flail",
+      "type": "bludgeoning",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Rampage",
+       "text": "Once per fight, when it drops a creature to 0 hit points, it moves up to half its speed and attacks again."
+      }
+     ]
+    },
+    {
+     "name": "Gnoll Poacher",
+     "role": "archer",
+     "levels": [
+      2,
+      8
+     ],
+     "type": "Humanoid",
+     "where": [],
+     "attack": {
+      "name": "Shortbow",
+      "type": "piercing",
+      "ranged": true
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Hamstring Shot",
+       "text": "Once per fight, a hit also reduces the target's speed by 10 ft until the end of its next turn."
+      }
+     ]
+    },
+    {
+     "name": "Gnoll Mystic",
+     "role": "caster",
+     "levels": [
+      3,
+      9
+     ],
+     "type": "Humanoid",
+     "where": [],
+     "attack": {
+      "name": "Bone staff",
+      "type": "bludgeoning",
+      "ranged": false
+     },
+     "spells": [
+      {
+       "name": "Shadow Bolt",
+       "kind": "bolt",
+       "school": "shadow",
+       "condition": null
+      }
+     ],
+     "features": []
+    },
+    {
+     "name": "Gnoll Packmaster",
+     "role": "leader",
+     "levels": [
+      4,
+      9
+     ],
+     "type": "Humanoid",
+     "where": [],
+     "attack": {
+      "name": "Axe",
+      "type": "slashing",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Blood Frenzy",
+       "text": "When an ally within 30 ft drops, it can use its reaction to move up to half its speed and attack."
+      }
+     ]
+    },
+    {
+     "name": "Ragemaw the Gutter",
+     "role": "rare",
+     "levels": [
+      4,
+      9
+     ],
+     "type": "Humanoid",
+     "where": [],
+     "attack": {
+      "name": "Cleaver",
+      "type": "slashing",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Gorge",
+       "text": "Bonus action, once per fight: it regains hit points equal to its turn damage."
+      }
+     ]
+    }
+   ],
+   "hooks": [
+    "Gnolls have raided a farmstead and are squabbling over the spoils.",
+    "A war band camps by a stolen cart, with a captive tied to the wheel.",
+    "Bones and banners mark the edge of their hunting ground."
+   ]
+  },
+  {
+   "id": "hyenas",
+   "name": "Hyenas",
+   "flavor": "Laughing scavengers that follow the gnolls and the hungry places of the world.",
+   "locations": [
+    "grassland",
+    "desert",
+    "mountains"
+   ],
+   "levels": [
+    2,
+    20
+   ],
+   "allies": [
+    "gnolls"
+   ],
+   "variants": [],
+   "members": [
+    {
+     "name": "Hyena Whelp",
+     "role": "minion",
+     "levels": [
+      2,
+      15
+     ],
+     "type": "Beast",
+     "where": [],
+     "attack": {
+      "name": "Bite",
+      "type": "piercing",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Pack Tactics",
+       "text": "Advantage on attack rolls against a creature that has another hyena within 5 ft of it."
+      }
+     ]
+    },
+    {
+     "name": "Hyena",
+     "role": "skirmisher",
+     "levels": [
+      2,
+      20
+     ],
+     "type": "Beast",
+     "where": [],
+     "attack": {
+      "name": "Bite",
+      "type": "piercing",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Rending Laugh",
+       "text": "Its first hit each fight makes the target's next attack roll have disadvantage."
+      }
+     ]
+    },
+    {
+     "name": "Bonepaw Matriarch",
+     "role": "leader",
+     "levels": [
+      4,
+      20
+     ],
+     "type": "Beast",
+     "where": [],
+     "attack": {
+      "name": "Bite",
+      "type": "piercing",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Call the Pack",
+       "text": "Once per fight, as an action, one Hyena Whelp per two characters joins the fight next round."
+      }
+     ]
+    }
+   ],
+   "hooks": [
+    "Hyenas circle a broken-down caravan.",
+    "Laughter echoes from a gully full of bones."
+   ]
+  },
+  {
+   "id": "murlocs",
+   "name": "Murlocs",
+   "flavor": "Fish-men of every shore, who attack in screaming waves. \"Mrrglglglgl!\"",
+   "locations": [
+    "coast",
+    "swamp"
+   ],
+   "levels": [
+    1,
+    12
+   ],
+   "allies": [],
+   "variants": [],
+   "members": [
+    {
+     "name": "Murloc Minnow",
+     "role": "minion",
+     "levels": [
+      1,
+      7
+     ],
+     "type": "Humanoid",
+     "where": [],
+     "attack": {
+      "name": "Claws",
+      "type": "slashing",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Amphibious",
+       "text": "Breathes air and water; swim speed 40 ft."
+      }
+     ]
+    },
+    {
+     "name": "Murloc Tidehunter",
+     "role": "skirmisher",
+     "levels": [
+      1,
+      10
+     ],
+     "type": "Humanoid",
+     "where": [],
+     "attack": {
+      "name": "Spear",
+      "type": "piercing",
+      "ranged": false
+     },
+     "spells": [],
+     "features": []
+    },
+    {
+     "name": "Murloc Netter",
+     "role": "soldier",
+     "levels": [
+      2,
+      10
+     ],
+     "type": "Humanoid",
+     "where": [],
+     "attack": {
+      "name": "Club",
+      "type": "bludgeoning",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Net",
+       "text": "Once per fight, instead of an attack: one creature within 15 ft makes an Agility save or is Restrained (escape DC equals its save DC)."
+      }
+     ]
+    },
+    {
+     "name": "Murloc Spearthrower",
+     "role": "archer",
+     "levels": [
+      2,
+      11
+     ],
+     "type": "Humanoid",
+     "where": [],
+     "attack": {
+      "name": "Thrown spear",
+      "type": "piercing",
+      "ranged": true
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Amphibious",
+       "text": "Breathes air and water; swim speed 40 ft."
+      }
+     ]
+    },
+    {
+     "name": "Murloc Oracle",
+     "role": "healer",
+     "levels": [
+      2,
+      12
+     ],
+     "type": "Humanoid",
+     "where": [],
+     "attack": {
+      "name": "Coral staff",
+      "type": "bludgeoning",
+      "ranged": false
+     },
+     "spells": [
+      {
+       "name": "Healing Wave",
+       "kind": "heal",
+       "school": null,
+       "condition": null
+      }
+     ],
+     "features": [
+      {
+       "name": "Lightning Shield",
+       "text": "The first creature to hit it in melee each round takes nature damage equal to a quarter of its turn damage."
+      }
+     ]
+    },
+    {
+     "name": "Old Murk-Eye",
+     "role": "rare",
+     "levels": [
+      3,
+      8
+     ],
+     "type": "Humanoid",
+     "where": [
+      "coast"
+     ],
+     "attack": {
+      "name": "Rusty trident",
+      "type": "piercing",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Call of the Deep",
+       "text": "Once per fight, two Murloc Minnows burst out of the water next to him."
+      }
+     ]
+    }
+   ],
+   "hooks": [
+    "A row of mud huts on the shore, and the fishermen's nets are missing.",
+    "Something has been eating the village's lobster traps.",
+    "The tide comes in, and so do the murlocs."
+   ]
+  },
+  {
+   "id": "defias-brotherhood",
+   "name": "Defias Brotherhood",
+   "flavor": "Unpaid stonemasons turned bandits, in red masks, with a grudge against Stormwind.",
+   "locations": [
+    "farmland",
+    "cave",
+    "coast",
+    "ruins",
+    "forest"
+   ],
+   "levels": [
+    2,
+    10
+   ],
+   "allies": [
+    "gnolls"
+   ],
+   "variants": [],
+   "members": [
+    {
+     "name": "Defias Thug",
+     "role": "brute",
+     "levels": [
+      2,
+      7
+     ],
+     "type": "Humanoid",
+     "where": [],
+     "attack": {
+      "name": "Club",
+      "type": "bludgeoning",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Dirty Fighting",
+       "text": "Advantage on attacks against a creature that is Prone or Restrained."
+      }
+     ]
+    },
+    {
+     "name": "Defias Footpad",
+     "role": "skirmisher",
+     "levels": [
+      2,
+      9
+     ],
+     "type": "Humanoid",
+     "where": [],
+     "attack": {
+      "name": "Dagger",
+      "type": "piercing",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Ambush",
+       "text": "It starts the fight hidden if it can, and its first attack has advantage and deals extra damage equal to half its turn damage."
+      }
+     ]
+    },
+    {
+     "name": "Defias Highwayman",
+     "role": "archer",
+     "levels": [
+      3,
+      10
+     ],
+     "type": "Humanoid",
+     "where": [],
+     "attack": {
+      "name": "Light crossbow",
+      "type": "piercing",
+      "ranged": true
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Stand and Deliver",
+       "text": "Advantage on attacks against a creature that hasn't acted yet this fight."
+      }
+     ]
+    },
+    {
+     "name": "Defias Wizard",
+     "role": "caster",
+     "levels": [
+      3,
+      9
+     ],
+     "type": "Humanoid",
+     "where": [],
+     "attack": {
+      "name": "Staff",
+      "type": "bludgeoning",
+      "ranged": false
+     },
+     "spells": [
+      {
+       "name": "Fireball",
+       "kind": "bolt",
+       "school": "fire",
+       "condition": null
+      }
+     ],
+     "features": [
+      {
+       "name": "Frost Armor",
+       "text": "A creature that hits it in melee has its speed reduced by 10 ft until the end of its turn."
+      }
+     ]
+    },
+    {
+     "name": "Harvest Golem",
+     "role": "brute",
+     "levels": [
+      3,
+      8
+     ],
+     "type": "Mechanical",
+     "where": [
+      "farmland"
+     ],
+     "attack": {
+      "name": "Scythe arm",
+      "type": "slashing",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Clockwork",
+       "text": "Immune to poison, bleeding, Fear and charm."
+      }
+     ]
+    },
+    {
+     "name": "Defias Overseer",
+     "role": "leader",
+     "levels": [
+      4,
+      10
+     ],
+     "type": "Humanoid",
+     "where": [],
+     "attack": {
+      "name": "Shortsword",
+      "type": "slashing",
+      "ranged": false
+     },
+     "spells": [],
+     "features": []
+    },
+    {
+     "name": "Ironjaw the Collector",
+     "role": "rare",
+     "levels": [
+      4,
+      10
+     ],
+     "type": "Humanoid",
+     "where": [],
+     "attack": {
+      "name": "Spiked club",
+      "type": "bludgeoning",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Shakedown",
+       "text": "On a hit, the target drops one item it holds (its choice) unless it succeeds on a Strength save."
+      }
+     ]
+    }
+   ],
+   "hooks": [
+    "A farmhouse has been taken over, and lanterns flash a signal from the barn.",
+    "Red-masked figures unload crates at a mine entrance.",
+    "A tollgate on the road, and the toll is everything you carry."
+   ]
+  },
+  {
+   "id": "venture-company",
+   "name": "Venture Company",
+   "flavor": "Goblin profiteers who strip-mine and clear-cut anything that's worth money. Time is money, friend!",
+   "locations": [
+    "forest",
+    "mountains",
+    "cave",
+    "desert"
+   ],
+   "levels": [
+    5,
+    14
+   ],
+   "allies": [],
+   "variants": [],
+   "members": [
+    {
+     "name": "Venture Co. Laborer",
+     "role": "minion",
+     "levels": [
+      5,
+      12
+     ],
+     "type": "Humanoid",
+     "where": [],
+     "attack": {
+      "name": "Wrench",
+      "type": "bludgeoning",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Union Rules",
+       "text": "When another laborer drops, it flees unless a leader is in sight."
+      }
+     ]
+    },
+    {
+     "name": "Venture Co. Enforcer",
+     "role": "soldier",
+     "levels": [
+      5,
+      14
+     ],
+     "type": "Humanoid",
+     "where": [],
+     "attack": {
+      "name": "Axe",
+      "type": "slashing",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Bodyguard",
+       "text": "Reaction: when a creature within 5 ft is hit, it takes the hit instead."
+      }
+     ]
+    },
+    {
+     "name": "Venture Co. Geologist",
+     "role": "caster",
+     "levels": [
+      6,
+      14
+     ],
+     "type": "Humanoid",
+     "where": [],
+     "attack": {
+      "name": "Hammer",
+      "type": "bludgeoning",
+      "ranged": false
+     },
+     "spells": [
+      {
+       "name": "Dynamite",
+       "kind": "blast",
+       "school": "fire",
+       "condition": null
+      }
+     ],
+     "features": []
+    },
+    {
+     "name": "Venture Co. Shredder",
+     "role": "brute",
+     "levels": [
+      8,
+      14
+     ],
+     "type": "Mechanical",
+     "where": [
+      "forest",
+      "mountains"
+     ],
+     "attack": {
+      "name": "Saw blades",
+      "type": "slashing",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Clockwork",
+       "text": "Immune to poison, bleeding, Fear and charm. When it drops, its pilot (a Laborer) climbs out."
+      }
+     ]
+    },
+    {
+     "name": "Venture Co. Foreman",
+     "role": "leader",
+     "levels": [
+      6,
+      14
+     ],
+     "type": "Humanoid",
+     "where": [],
+     "attack": {
+      "name": "Pistol",
+      "type": "piercing",
+      "ranged": true
+     },
+     "spells": [],
+     "features": []
+    },
+    {
+     "name": "Overseer Grizzik",
+     "role": "rare",
+     "levels": [
+      8,
+      14
+     ],
+     "type": "Humanoid",
+     "where": [],
+     "attack": {
+      "name": "Gold-plated wrench",
+      "type": "bludgeoning",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Hire Muscle",
+       "text": "Once per fight, he tosses gold on the ground; two Venture Co. Laborers join the fight next round."
+      }
+     ]
+    }
+   ],
+   "hooks": [
+    "A logging camp is chewing through an ancient grove.",
+    "A goblin dig site, with a big sign: NO TRESPASSING (THIS MEANS YOU).",
+    "A Shredder is stuck in the mud, and its pilot is very angry."
+   ]
+  },
+  {
+   "id": "wolves",
+   "name": "Wolves",
+   "flavor": "Packs that hunt every wild place, from the timber of Elwynn to the snows of Winterspring.",
+   "locations": [
+    "forest",
+    "grassland",
+    "farmland",
+    "mountains",
+    "snow"
+   ],
+   "levels": [
+    1,
+    20
+   ],
+   "allies": [],
+   "variants": [],
+   "members": [
+    {
+     "name": "Young Wolf",
+     "role": "minion",
+     "levels": [
+      1,
+      5
+     ],
+     "type": "Beast",
+     "where": [
+      "forest",
+      "grassland",
+      "farmland"
+     ],
+     "attack": {
+      "name": "Bite",
+      "type": "piercing",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Pack Tactics",
+       "text": "Advantage on attack rolls against a creature that has another wolf within 5 ft of it."
+      }
+     ]
+    },
+    {
+     "name": "Timber Wolf",
+     "role": "skirmisher",
+     "levels": [
+      1,
+      9
+     ],
+     "type": "Beast",
+     "where": [
+      "forest",
+      "farmland",
+      "mountains"
+     ],
+     "attack": {
+      "name": "Bite",
+      "type": "piercing",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Trip",
+       "text": "Once per turn, when it hits, the target makes a Strength save or falls Prone."
+      }
+     ]
+    },
+    {
+     "name": "Prairie Wolf",
+     "role": "skirmisher",
+     "levels": [
+      1,
+      8
+     ],
+     "type": "Beast",
+     "where": [
+      "grassland"
+     ],
+     "attack": {
+      "name": "Bite",
+      "type": "piercing",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Pack Tactics",
+       "text": "Advantage on attack rolls against a creature that has another wolf within 5 ft of it."
+      }
+     ]
+    },
+    {
+     "name": "Winter Wolf",
+     "role": "skirmisher",
+     "levels": [
+      1,
+      20
+     ],
+     "type": "Beast",
+     "where": [
+      "snow"
+     ],
+     "attack": {
+      "name": "Bite",
+      "type": "frost",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Trip",
+       "text": "Once per turn, when it hits, the target makes a Strength save or falls Prone."
+      }
+     ]
+    },
+    {
+     "name": "Worg",
+     "role": "brute",
+     "levels": [
+      6,
+      16
+     ],
+     "type": "Beast",
+     "where": [
+      "forest",
+      "mountains"
+     ],
+     "attack": {
+      "name": "Bite",
+      "type": "piercing",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Savage Bite",
+       "text": "When it hits a Prone creature, the hit deals extra damage equal to half its turn damage."
+      }
+     ]
+    },
+    {
+     "name": "Pack Alpha",
+     "role": "leader",
+     "levels": [
+      3,
+      20
+     ],
+     "type": "Beast",
+     "where": [],
+     "attack": {
+      "name": "Bite",
+      "type": "piercing",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Howl",
+       "text": "Once per fight, as a bonus action, each other wolf within 60 ft moves up to its speed."
+      }
+     ]
+    },
+    {
+     "name": "Gruff Swiftbite",
+     "role": "rare",
+     "levels": [
+      2,
+      5
+     ],
+     "type": "Beast",
+     "where": [
+      "forest",
+      "farmland"
+     ],
+     "attack": {
+      "name": "Bite",
+      "type": "piercing",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Swift",
+       "text": "Speed 50 ft, and it can take the Dash action as a bonus action."
+      }
+     ]
+    }
+   ],
+   "hooks": [
+    "Howling at dusk, and the sheep are gone.",
+    "Wolves gather around something dead in the snow.",
+    "A trapper's camp, abandoned in a hurry."
+   ]
+  },
+  {
+   "id": "spiders",
+   "name": "Spiders",
+   "flavor": "Venomous weavers of the dark woods and deep caves, from spiderlings to brood mothers.",
+   "locations": [
+    "forest",
+    "cave",
+    "undead",
+    "jungle",
+    "swamp"
+   ],
+   "levels": [
+    1,
+    20
+   ],
+   "allies": [],
+   "variants": [],
+   "members": [
+    {
+     "name": "Spiderling",
+     "role": "minion",
+     "levels": [
+      1,
+      12
+     ],
+     "type": "Beast",
+     "where": [],
+     "attack": {
+      "name": "Bite",
+      "type": "nature",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Spider Climb",
+       "text": "Climbs walls and ceilings."
+      }
+     ]
+    },
+    {
+     "name": "Webwood Lurker",
+     "role": "skirmisher",
+     "levels": [
+      1,
+      10
+     ],
+     "type": "Beast",
+     "where": [
+      "forest",
+      "jungle"
+     ],
+     "attack": {
+      "name": "Bite",
+      "type": "piercing",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Web Drop",
+       "text": "It starts the fight on the ceiling or in the canopy; its first attack has advantage."
+      }
+     ]
+    },
+    {
+     "name": "Mine Spider",
+     "role": "brute",
+     "levels": [
+      2,
+      10
+     ],
+     "type": "Beast",
+     "where": [
+      "cave"
+     ],
+     "attack": {
+      "name": "Bite",
+      "type": "piercing",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Venom",
+       "text": "On a hit, the target makes a Stamina save or is Poisoned until the end of its next turn."
+      }
+     ]
+    },
+    {
+     "name": "Venom Spitter",
+     "role": "archer",
+     "levels": [
+      3,
+      20
+     ],
+     "type": "Beast",
+     "where": [],
+     "attack": {
+      "name": "Spit venom",
+      "type": "nature",
+      "ranged": true
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Corrosive",
+       "text": "A creature hit by it has −1 AC until the end of its next turn (doesn't stack)."
+      }
+     ]
+    },
+    {
+     "name": "Carrion Weaver",
+     "role": "caster",
+     "levels": [
+      6,
+      20
+     ],
+     "type": "Beast",
+     "where": [
+      "undead",
+      "swamp",
+      "cave"
+     ],
+     "attack": {
+      "name": "Bite",
+      "type": "piercing",
+      "ranged": false
+     },
+     "spells": [
+      {
+       "name": "Web Spray",
+       "kind": "hex",
+       "school": "nature",
+       "condition": "Restrained"
+      }
+     ],
+     "features": []
+    },
+    {
+     "name": "Brood Mother",
+     "role": "leader",
+     "levels": [
+      4,
+      20
+     ],
+     "type": "Beast",
+     "where": [],
+     "attack": {
+      "name": "Bite",
+      "type": "nature",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Brood",
+       "text": "When it becomes Bloodied, two Spiderlings hatch next to it."
+      }
+     ]
+    },
+    {
+     "name": "Mother Fang",
+     "role": "rare",
+     "levels": [
+      3,
+      6
+     ],
+     "type": "Beast",
+     "where": [
+      "forest",
+      "cave"
+     ],
+     "attack": {
+      "name": "Bite",
+      "type": "nature",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Web",
+       "text": "Once per fight, as an action: each creature in a 15-ft cone makes an Agility save or is Restrained (escape DC equals her save DC)."
+      }
+     ]
+    }
+   ],
+   "hooks": [
+    "Webs stretch across the road, with a cocoon in them that still moves.",
+    "The mine went quiet a week ago.",
+    "Tiny spiders pour out of a crack in the wall."
+   ]
+  },
+  {
+   "id": "boars",
+   "name": "Boars",
+   "flavor": "Bristling, short-tempered and tasty. Hunters, cooks and quilboar all love them.",
+   "locations": [
+    "grassland",
+    "farmland",
+    "forest",
+    "mountains",
+    "desert"
+   ],
+   "levels": [
+    1,
+    10
+   ],
+   "allies": [
+    "quilboar"
+   ],
+   "variants": [],
+   "members": [
+    {
+     "name": "Young Boar",
+     "role": "minion",
+     "levels": [
+      1,
+      5
+     ],
+     "type": "Beast",
+     "where": [],
+     "attack": {
+      "name": "Tusks",
+      "type": "piercing",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Skittish",
+       "text": "It flees when Bloodied unless cornered."
+      }
+     ]
+    },
+    {
+     "name": "Bristleback Boar",
+     "role": "brute",
+     "levels": [
+      1,
+      8
+     ],
+     "type": "Beast",
+     "where": [],
+     "attack": {
+      "name": "Tusks",
+      "type": "piercing",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Charge",
+       "text": "If it moves at least 20 ft straight toward a target and hits, the target makes a Strength save or falls Prone."
+      }
+     ]
+    },
+    {
+     "name": "Goretusk",
+     "role": "brute",
+     "levels": [
+      4,
+      10
+     ],
+     "type": "Beast",
+     "where": [
+      "farmland",
+      "grassland"
+     ],
+     "attack": {
+      "name": "Tusks",
+      "type": "piercing",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Relentless",
+       "text": "Once per fight, when it drops to 0 hit points, it drops to 1 instead."
+      }
+     ]
+    },
+    {
+     "name": "Mountain Boar",
+     "role": "soldier",
+     "levels": [
+      5,
+      10
+     ],
+     "type": "Beast",
+     "where": [
+      "mountains"
+     ],
+     "attack": {
+      "name": "Tusks",
+      "type": "piercing",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Thick Hide",
+       "text": "Minor resistance to physical damage."
+      }
+     ]
+    }
+   ],
+   "hooks": [
+    "A farmer offers silver for every goretusk snout.",
+    "Boars have trampled a field flat, and they're still there."
+   ]
+  },
+  {
+   "id": "quilboar",
+   "name": "Quilboar",
+   "flavor": "Thorny boar-folk of the Barrens, led by their geomancers and the strange magic of the razorfen vines.",
+   "locations": [
+    "grassland",
+    "desert",
+    "cave"
+   ],
+   "levels": [
+    2,
+    11
+   ],
+   "allies": [
+    "boars"
+   ],
+   "variants": [],
+   "members": [
+    {
+     "name": "Razormane Quilboar",
+     "role": "brute",
+     "levels": [
+      2,
+      9
+     ],
+     "type": "Humanoid",
+     "where": [],
+     "attack": {
+      "name": "Spiked club",
+      "type": "bludgeoning",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Thorny Hide",
+       "text": "A creature that grapples it, or hits it with an unarmed strike, takes piercing damage equal to a quarter of its turn damage."
+      }
+     ]
+    },
+    {
+     "name": "Razormane Defender",
+     "role": "soldier",
+     "levels": [
+      2,
+      11
+     ],
+     "type": "Humanoid",
+     "where": [],
+     "attack": {
+      "name": "Spear",
+      "type": "piercing",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Shield Wall",
+       "text": "Reaction: +2 AC against one attack."
+      }
+     ]
+    },
+    {
+     "name": "Razormane Hunter",
+     "role": "archer",
+     "levels": [
+      2,
+      10
+     ],
+     "type": "Humanoid",
+     "where": [],
+     "attack": {
+      "name": "Javelins",
+      "type": "piercing",
+      "ranged": true
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Boar Companion",
+       "text": "Once per fight, a Young Boar joins it."
+      }
+     ]
+    },
+    {
+     "name": "Razormane Thornweaver",
+     "role": "caster",
+     "levels": [
+      3,
+      11
+     ],
+     "type": "Humanoid",
+     "where": [],
+     "attack": {
+      "name": "Staff",
+      "type": "bludgeoning",
+      "ranged": false
+     },
+     "spells": [
+      {
+       "name": "Thorns",
+       "kind": "bolt",
+       "school": "nature",
+       "condition": null
+      }
+     ],
+     "features": []
+    },
+    {
+     "name": "Razormane Mystic",
+     "role": "healer",
+     "levels": [
+      3,
+      11
+     ],
+     "type": "Humanoid",
+     "where": [],
+     "attack": {
+      "name": "Staff",
+      "type": "bludgeoning",
+      "ranged": false
+     },
+     "spells": [
+      {
+       "name": "Healing Wave",
+       "kind": "heal",
+       "school": null,
+       "condition": null
+      }
+     ],
+     "features": []
+    },
+    {
+     "name": "Razormane Battleguard",
+     "role": "leader",
+     "levels": [
+      4,
+      11
+     ],
+     "type": "Humanoid",
+     "where": [],
+     "attack": {
+      "name": "Great axe",
+      "type": "slashing",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Warcry",
+       "text": "Once per fight, as a bonus action, allies within 30 ft gain advantage on their next attack."
+      }
+     ]
+    },
+    {
+     "name": "Snort the Heckler",
+     "role": "rare",
+     "levels": [
+      4,
+      8
+     ],
+     "type": "Humanoid",
+     "where": [
+      "grassland"
+     ],
+     "attack": {
+      "name": "Club",
+      "type": "bludgeoning",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Heckle",
+       "text": "Bonus action: one creature within 30 ft makes a Spirit save or is Taunted by him until the end of its next turn."
+      }
+     ]
+    }
+   ],
+   "hooks": [
+    "A kraal of thorny brambles in the middle of the savanna.",
+    "Quilboar raiders have hit a caravan and are dragging it home.",
+    "A geomancer chants to the earth, and the ground shakes."
+   ]
+  },
+  {
+   "id": "bears",
+   "name": "Bears",
+   "flavor": "Big, solitary and protective. A bear with cubs is the most dangerous animal in the forest.",
+   "locations": [
+    "forest",
+    "mountains",
+    "snow"
+   ],
+   "levels": [
+    2,
+    19
+   ],
+   "allies": [
+    "furbolgs"
+   ],
+   "variants": [],
+   "members": [
+    {
+     "name": "Bear Cub",
+     "role": "minion",
+     "levels": [
+      2,
+      10
+     ],
+     "type": "Beast",
+     "where": [],
+     "attack": {
+      "name": "Bite",
+      "type": "piercing",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Mother's Call",
+       "text": "While a cub is in danger, its mother has advantage on attack rolls."
+      }
+     ]
+    },
+    {
+     "name": "Black Bear",
+     "role": "brute",
+     "levels": [
+      2,
+      10
+     ],
+     "type": "Beast",
+     "where": [
+      "forest"
+     ],
+     "attack": {
+      "name": "Claws",
+      "type": "slashing",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Maul",
+       "text": "When both its attacks hit one creature in a turn (or its only attack, at levels 1–4), the target is grappled."
+      }
+     ]
+    },
+    {
+     "name": "Grizzly Bear",
+     "role": "brute",
+     "levels": [
+      6,
+      15
+     ],
+     "type": "Beast",
+     "where": [
+      "forest",
+      "mountains"
+     ],
+     "attack": {
+      "name": "Claws",
+      "type": "slashing",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Maul",
+       "text": "When both its attacks hit one creature in a turn, the target is grappled."
+      }
+     ]
+    },
+    {
+     "name": "Ice Claw Bear",
+     "role": "brute",
+     "levels": [
+      12,
+      19
+     ],
+     "type": "Beast",
+     "where": [
+      "snow"
+     ],
+     "attack": {
+      "name": "Claws",
+      "type": "frost",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Thick Fur",
+       "text": "Minor resistance to frost and physical damage."
+      }
+     ]
+    },
+    {
+     "name": "Elder Bear",
+     "role": "leader",
+     "levels": [
+      6,
+      19
+     ],
+     "type": "Beast",
+     "where": [],
+     "attack": {
+      "name": "Claws",
+      "type": "slashing",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Roar",
+       "text": "Once per fight, as an action: each creature within 30 ft makes a Spirit save or is Frightened until the end of its next turn."
+      }
+     ]
+    }
+   ],
+   "hooks": [
+    "A bear has moved into the woodcutters' hut.",
+    "Fresh claw marks on a tree, higher than a tall man can reach."
+   ]
+  },
+  {
+   "id": "raptors",
+   "name": "Raptors",
+   "flavor": "Fast, clever pack hunters with sickle claws, from the Barrens to Un'Goro.",
+   "locations": [
+    "grassland",
+    "jungle",
+    "swamp"
+   ],
+   "levels": [
+    3,
+    20
+   ],
+   "allies": [
+    "trolls"
+   ],
+   "variants": [],
+   "members": [
+    {
+     "name": "Raptor Hatchling",
+     "role": "minion",
+     "levels": [
+      3,
+      20
+     ],
+     "type": "Beast",
+     "where": [],
+     "attack": {
+      "name": "Bite",
+      "type": "piercing",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Pack Tactics",
+       "text": "Advantage on attack rolls against a creature that has another raptor within 5 ft of it."
+      }
+     ]
+    },
+    {
+     "name": "Sunscale Scytheclaw",
+     "role": "skirmisher",
+     "levels": [
+      3,
+      12
+     ],
+     "type": "Beast",
+     "where": [
+      "grassland",
+      "swamp"
+     ],
+     "attack": {
+      "name": "Sickle claw",
+      "type": "slashing",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Pounce",
+       "text": "If it moves at least 20 ft straight toward a creature and hits, the target makes a Strength save or falls Prone."
+      }
+     ]
+    },
+    {
+     "name": "Lashtail Raptor",
+     "role": "skirmisher",
+     "levels": [
+      9,
+      17
+     ],
+     "type": "Beast",
+     "where": [
+      "jungle"
+     ],
+     "attack": {
+      "name": "Sickle claw",
+      "type": "slashing",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Pounce",
+       "text": "If it moves at least 20 ft straight toward a creature and hits, the target makes a Strength save or falls Prone."
+      }
+     ]
+    },
+    {
+     "name": "Ravasaur",
+     "role": "brute",
+     "levels": [
+      14,
+      20
+     ],
+     "type": "Beast",
+     "where": [
+      "jungle"
+     ],
+     "attack": {
+      "name": "Venomous bite",
+      "type": "nature",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Venom",
+       "text": "On a hit, the target makes a Stamina save or is Poisoned until the end of its next turn."
+      }
+     ]
+    },
+    {
+     "name": "Raptor Packleader",
+     "role": "leader",
+     "levels": [
+      5,
+      20
+     ],
+     "type": "Beast",
+     "where": [],
+     "attack": {
+      "name": "Sickle claw",
+      "type": "slashing",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Cunning",
+       "text": "It and every raptor within 30 ft can take the Disengage action as a bonus action."
+      }
+     ]
+    }
+   ],
+   "hooks": [
+    "Shrieks in the tall grass, coming from both sides.",
+    "A nest of eggs, and the parents are close."
+   ]
+  },
+  {
+   "id": "crocolisks",
+   "name": "Crocolisks",
+   "flavor": "Armored ambushers that wait in the shallows.",
+   "locations": [
+    "swamp",
+    "coast",
+    "jungle"
+   ],
+   "levels": [
+    4,
+    17
+   ],
+   "allies": [],
+   "variants": [],
+   "members": [
+    {
+     "name": "Young Crocolisk",
+     "role": "minion",
+     "levels": [
+      4,
+      12
+     ],
+     "type": "Beast",
+     "where": [],
+     "attack": {
+      "name": "Bite",
+      "type": "piercing",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Hold Breath",
+       "text": "It can stay underwater for an hour; it starts the fight hidden in the water."
+      }
+     ]
+    },
+    {
+     "name": "Crocolisk",
+     "role": "soldier",
+     "levels": [
+      4,
+      17
+     ],
+     "type": "Beast",
+     "where": [],
+     "attack": {
+      "name": "Bite",
+      "type": "piercing",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Death Roll",
+       "text": "On a hit, the target is grappled; while it holds a creature, it can only bite that one."
+      }
+     ]
+    },
+    {
+     "name": "Mottled Snapjaw",
+     "role": "brute",
+     "levels": [
+      8,
+      17
+     ],
+     "type": "Beast",
+     "where": [],
+     "attack": {
+      "name": "Bite",
+      "type": "piercing",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Ambush",
+       "text": "Its first attack each fight has advantage."
+      }
+     ]
+    }
+   ],
+   "hooks": [
+    "The ford looks shallow. It isn't.",
+    "Logs in the river, and one of them blinks."
+   ]
+  },
+  {
+   "id": "harpies",
+   "name": "Harpies",
+   "flavor": "Shrieking bird-women who nest on high rocks and dive on travelers below.",
+   "locations": [
+    "mountains",
+    "desert",
+    "grassland"
+   ],
+   "levels": [
+    3,
+    12
+   ],
+   "allies": [],
+   "variants": [],
+   "members": [
+    {
+     "name": "Harpy Ambusher",
+     "role": "skirmisher",
+     "levels": [
+      3,
+      12
+     ],
+     "type": "Humanoid",
+     "where": [],
+     "attack": {
+      "name": "Talons",
+      "type": "slashing",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Flyby",
+       "text": "Fly speed 50 ft; it doesn't provoke opportunity attacks when it flies out of reach."
+      }
+     ]
+    },
+    {
+     "name": "Harpy Slayer",
+     "role": "brute",
+     "levels": [
+      4,
+      12
+     ],
+     "type": "Humanoid",
+     "where": [],
+     "attack": {
+      "name": "Talons",
+      "type": "slashing",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Dive",
+       "text": "If it flies at least 20 ft down toward a creature and hits, the hit deals extra damage equal to half its turn damage."
+      }
+     ]
+    },
+    {
+     "name": "Harpy Windwitch",
+     "role": "caster",
+     "levels": [
+      4,
+      12
+     ],
+     "type": "Humanoid",
+     "where": [],
+     "attack": {
+      "name": "Talons",
+      "type": "slashing",
+      "ranged": false
+     },
+     "spells": [
+      {
+       "name": "Lightning Bolt",
+       "kind": "bolt",
+       "school": "nature",
+       "condition": null
+      }
+     ],
+     "features": []
+    },
+    {
+     "name": "Harpy Matriarch",
+     "role": "leader",
+     "levels": [
+      5,
+      12
+     ],
+     "type": "Humanoid",
+     "where": [],
+     "attack": {
+      "name": "Talons",
+      "type": "slashing",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Piercing Shriek",
+       "text": "Once per fight, as an action: each creature within 30 ft makes a Stamina save or is Deafened and can't concentrate until the end of its next turn."
+      }
+     ]
+    },
+    {
+     "name": "Serena Bloodfeather",
+     "role": "rare",
+     "levels": [
+      6,
+      10
+     ],
+     "type": "Humanoid",
+     "where": [],
+     "attack": {
+      "name": "Talons",
+      "type": "slashing",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Feather Storm",
+       "text": "Once per fight, as an action, she flies up to her speed, attacking every creature she passes once."
+      }
+     ]
+    }
+   ],
+   "hooks": [
+    "Feathers and bones under a rocky spire.",
+    "A shriek, and the pack mule bolts."
+   ]
+  },
+  {
+   "id": "centaurs",
+   "name": "Centaurs",
+   "flavor": "Fast, proud and hostile to everyone, they hunt across the Barrens and Desolace.",
+   "locations": [
+    "grassland",
+    "desert"
+   ],
+   "levels": [
+    5,
+    13
+   ],
+   "allies": [],
+   "variants": [],
+   "members": [
+    {
+     "name": "Centaur Outrunner",
+     "role": "archer",
+     "levels": [
+      5,
+      13
+     ],
+     "type": "Humanoid",
+     "where": [],
+     "attack": {
+      "name": "Longbow",
+      "type": "piercing",
+      "ranged": true
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Gallop",
+       "text": "Speed 50 ft."
+      }
+     ]
+    },
+    {
+     "name": "Centaur Marauder",
+     "role": "brute",
+     "levels": [
+      5,
+      13
+     ],
+     "type": "Humanoid",
+     "where": [],
+     "attack": {
+      "name": "Spear",
+      "type": "piercing",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Trample",
+       "text": "If it moves at least 20 ft straight toward a creature and hits, the target makes a Strength save or falls Prone, and it can make one hoof attack against it as a bonus action."
+      }
+     ]
+    },
+    {
+     "name": "Centaur Windchaser",
+     "role": "skirmisher",
+     "levels": [
+      5,
+      13
+     ],
+     "type": "Humanoid",
+     "where": [],
+     "attack": {
+      "name": "Saber",
+      "type": "slashing",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Gallop",
+       "text": "Speed 50 ft."
+      }
+     ]
+    },
+    {
+     "name": "Centaur Stormseer",
+     "role": "caster",
+     "levels": [
+      6,
+      13
+     ],
+     "type": "Humanoid",
+     "where": [],
+     "attack": {
+      "name": "Staff",
+      "type": "bludgeoning",
+      "ranged": false
+     },
+     "spells": [
+      {
+       "name": "Lightning Bolt",
+       "kind": "bolt",
+       "school": "nature",
+       "condition": null
+      }
+     ],
+     "features": []
+    },
+    {
+     "name": "Centaur Khan",
+     "role": "leader",
+     "levels": [
+      7,
+      13
+     ],
+     "type": "Humanoid",
+     "where": [],
+     "attack": {
+      "name": "Great axe",
+      "type": "slashing",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Charge Order",
+       "text": "Once per fight, as a bonus action, each ally within 60 ft moves up to its speed."
+      }
+     ]
+    },
+    {
+     "name": "Warlord Kolkanis",
+     "role": "rare",
+     "levels": [
+      7,
+      13
+     ],
+     "type": "Humanoid",
+     "where": [],
+     "attack": {
+      "name": "War axe",
+      "type": "slashing",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Thundering Hooves",
+       "text": "Once per fight, as an action: each creature within 10 ft makes a Strength save or falls Prone and takes his turn damage."
+      }
+     ]
+    }
+   ],
+   "hooks": [
+    "Hoofbeats, then arrows from the ridge.",
+    "A centaur camp with stolen kodos penned behind it."
+   ]
+  },
+  {
+   "id": "trolls",
+   "name": "Trolls",
+   "flavor": "Tribes of the old Gurubashi and Amani empires, cunning and cruel, with voodoo witch doctors and axe throwers.",
+   "locations": [
+    "snow",
+    "forest",
+    "mountains",
+    "jungle"
+   ],
+   "levels": [
+    1,
+    17
+   ],
+   "allies": [
+    "raptors"
+   ],
+   "variants": [
+    {
+     "name": "Frostmane",
+     "locations": [
+      "snow"
+     ],
+     "levels": [
+      1,
+      8
+     ],
+     "school": null
+    },
+    {
+     "name": "Witherbark",
+     "locations": [
+      "forest",
+      "mountains"
+     ],
+     "levels": [
+      8,
+      15
+     ],
+     "school": null
+    },
+    {
+     "name": "Skullsplitter",
+     "locations": [
+      "jungle"
+     ],
+     "levels": [
+      10,
+      17
+     ],
+     "school": null
+    }
+   ],
+   "members": [
+    {
+     "name": "{V} Headhunter",
+     "role": "skirmisher",
+     "levels": [
+      1,
+      17
+     ],
+     "type": "Humanoid",
+     "where": [],
+     "attack": {
+      "name": "Glaive",
+      "type": "slashing",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Troll Regeneration",
+       "text": "At the start of its turn it regains hit points equal to a quarter of its turn damage, unless it took fire damage since its last turn."
+      }
+     ]
+    },
+    {
+     "name": "{V} Axe Thrower",
+     "role": "archer",
+     "levels": [
+      1,
+      17
+     ],
+     "type": "Humanoid",
+     "where": [],
+     "attack": {
+      "name": "Throwing axes",
+      "type": "slashing",
+      "ranged": true
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Troll Regeneration",
+       "text": "At the start of its turn it regains hit points equal to a quarter of its turn damage, unless it took fire damage since its last turn."
+      }
+     ]
+    },
+    {
+     "name": "{V} Berserker",
+     "role": "brute",
+     "levels": [
+      2,
+      17
+     ],
+     "type": "Humanoid",
+     "where": [],
+     "attack": {
+      "name": "Great axe",
+      "type": "slashing",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Berserk",
+       "text": "While Bloodied, it has advantage on attack rolls and attacks against it have advantage."
+      }
+     ]
+    },
+    {
+     "name": "{V} Witch Doctor",
+     "role": "healer",
+     "levels": [
+      2,
+      17
+     ],
+     "type": "Humanoid",
+     "where": [],
+     "attack": {
+      "name": "Shrunken-head staff",
+      "type": "bludgeoning",
+      "ranged": false
+     },
+     "spells": [
+      {
+       "name": "Healing Ward",
+       "kind": "heal",
+       "school": null,
+       "condition": null
+      },
+      {
+       "name": "Hex of Weakness",
+       "kind": "hex",
+       "school": "shadow",
+       "condition": "Poisoned"
+      }
+     ],
+     "features": []
+    },
+    {
+     "name": "{V} Shadow Hunter",
+     "role": "caster",
+     "levels": [
+      4,
+      17
+     ],
+     "type": "Humanoid",
+     "where": [],
+     "attack": {
+      "name": "Spear",
+      "type": "piercing",
+      "ranged": false
+     },
+     "spells": [
+      {
+       "name": "Shadow Bolt",
+       "kind": "bolt",
+       "school": "shadow",
+       "condition": null
+      }
+     ],
+     "features": []
+    },
+    {
+     "name": "{V} Warlord",
+     "role": "leader",
+     "levels": [
+      4,
+      17
+     ],
+     "type": "Humanoid",
+     "where": [],
+     "attack": {
+      "name": "Axe",
+      "type": "slashing",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Blood Fury",
+       "text": "Once per fight, as a bonus action, it and each troll within 30 ft adds half its turn damage to its next hit."
+      }
+     ]
+    }
+   ],
+   "hooks": [
+    "Skulls on spikes mark the edge of the tribe's land.",
+    "Drums at night, and a fire on the hill.",
+    "A ritual is underway at a ruined altar."
+   ]
+  },
+  {
+   "id": "ogres",
+   "name": "Ogres",
+   "flavor": "Huge, hungry and not very bright, except for the mages. Some have two heads, and the heads argue.",
+   "locations": [
+    "mountains",
+    "swamp",
+    "desert",
+    "grassland",
+    "forest"
+   ],
+   "levels": [
+    7,
+    18
+   ],
+   "allies": [],
+   "variants": [],
+   "members": [
+    {
+     "name": "Ogre Brute",
+     "role": "brute",
+     "levels": [
+      7,
+      18
+     ],
+     "type": "Giant",
+     "where": [],
+     "attack": {
+      "name": "Great club",
+      "type": "bludgeoning",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Smash",
+       "text": "When it hits, the target makes a Strength save or is pushed 10 ft and falls Prone."
+      }
+     ]
+    },
+    {
+     "name": "Ogre Mauler",
+     "role": "soldier",
+     "levels": [
+      8,
+      18
+     ],
+     "type": "Giant",
+     "where": [],
+     "attack": {
+      "name": "Mace and shield",
+      "type": "bludgeoning",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Big",
+       "text": "It can make an opportunity attack against each creature that leaves its reach, without using its reaction."
+      }
+     ]
+    },
+    {
+     "name": "Ogre Mage",
+     "role": "caster",
+     "levels": [
+      8,
+      18
+     ],
+     "type": "Giant",
+     "where": [],
+     "attack": {
+      "name": "Staff",
+      "type": "bludgeoning",
+      "ranged": false
+     },
+     "spells": [
+      {
+       "name": "Fireball",
+       "kind": "blast",
+       "school": "fire",
+       "condition": null
+      }
+     ],
+     "features": [
+      {
+       "name": "Two Heads",
+       "text": "It can't be surprised, and has advantage on saves against being Frightened or Charmed."
+      }
+     ]
+    },
+    {
+     "name": "Ogre Lord",
+     "role": "leader",
+     "levels": [
+      9,
+      18
+     ],
+     "type": "Giant",
+     "where": [],
+     "attack": {
+      "name": "Huge axe",
+      "type": "slashing",
+      "ranged": false
+     },
+     "spells": [],
+     "features": []
+    },
+    {
+     "name": "Mug'thol the Mouth",
+     "role": "rare",
+     "levels": [
+      10,
+      18
+     ],
+     "type": "Giant",
+     "where": [],
+     "attack": {
+      "name": "Tree trunk",
+      "type": "bludgeoning",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Hungry",
+       "text": "Once per fight, as an action, he grapples a Medium or smaller creature and bites it for his turn damage."
+      }
+     ]
+    }
+   ],
+   "hooks": [
+    "A cave mouth stinks of roasting meat.",
+    "Two ogre heads loudly disagree about whether you're food.",
+    "A broken bridge, with a toll-ogre under it."
+   ]
+  },
+  {
+   "id": "troggs",
+   "name": "Troggs",
+   "flavor": "Stone-skinned cave brutes who burst out of the deep places, smashing everything with bones and rocks.",
+   "locations": [
+    "cave",
+    "mountains",
+    "ruins"
+   ],
+   "levels": [
+    2,
+    13
+   ],
+   "allies": [],
+   "variants": [
+    {
+     "name": "Rockjaw",
+     "locations": [
+      "cave",
+      "mountains"
+     ],
+     "levels": [
+      2,
+      7
+     ],
+     "school": null
+    },
+    {
+     "name": "Stonesplinter",
+     "locations": [
+      "cave",
+      "mountains"
+     ],
+     "levels": [
+      4,
+      10
+     ],
+     "school": null
+    },
+    {
+     "name": "Shadowforge",
+     "locations": [
+      "ruins",
+      "cave"
+     ],
+     "levels": [
+      9,
+      13
+     ],
+     "school": null
+    }
+   ],
+   "members": [
+    {
+     "name": "{V} Trogg",
+     "role": "minion",
+     "levels": [
+      2,
+      13
+     ],
+     "type": "Humanoid",
+     "where": [],
+     "attack": {
+      "name": "Club",
+      "type": "bludgeoning",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Stone Skin",
+       "text": "Minor resistance to physical damage."
+      }
+     ]
+    },
+    {
+     "name": "{V} Bonesnapper",
+     "role": "brute",
+     "levels": [
+      2,
+      13
+     ],
+     "type": "Humanoid",
+     "where": [],
+     "attack": {
+      "name": "Bone club",
+      "type": "bludgeoning",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Shatter",
+       "text": "On a hit against a creature wearing medium or heavy armor, the target's AC drops by 1 until it finishes a short rest (once per creature)."
+      }
+     ]
+    },
+    {
+     "name": "{V} Skullthumper",
+     "role": "soldier",
+     "levels": [
+      3,
+      13
+     ],
+     "type": "Humanoid",
+     "where": [],
+     "attack": {
+      "name": "Stone mace",
+      "type": "bludgeoning",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Stone Skin",
+       "text": "Minor resistance to physical damage."
+      }
+     ]
+    },
+    {
+     "name": "{V} Geomancer",
+     "role": "caster",
+     "levels": [
+      3,
+      13
+     ],
+     "type": "Humanoid",
+     "where": [],
+     "attack": {
+      "name": "Rock staff",
+      "type": "bludgeoning",
+      "ranged": false
+     },
+     "spells": [
+      {
+       "name": "Rock Shards",
+       "kind": "blast",
+       "school": "physical",
+       "condition": null
+      }
+     ],
+     "features": []
+    },
+    {
+     "name": "{V} Chieftain",
+     "role": "leader",
+     "levels": [
+      4,
+      13
+     ],
+     "type": "Humanoid",
+     "where": [],
+     "attack": {
+      "name": "Great maul",
+      "type": "bludgeoning",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Ground Pound",
+       "text": "Once per fight, as an action: each creature within 10 ft makes a Strength save or falls Prone."
+      }
+     ]
+    }
+   ],
+   "hooks": [
+    "The tunnel walls are freshly broken, from the inside.",
+    "A dwarven dig site has gone silent."
+   ]
+  },
+  {
+   "id": "the-scourge",
+   "name": "The Scourge",
+   "flavor": "The Lich King's undead armies: rotting ghouls, skeletons, banshees and the cultists who serve them.",
+   "locations": [
+    "undead",
+    "farmland",
+    "ruins",
+    "snow",
+    "forest"
+   ],
+   "levels": [
+    1,
+    20
+   ],
+   "allies": [
+    "spiders"
+   ],
+   "variants": [],
+   "members": [
+    {
+     "name": "Rotting Dead",
+     "role": "minion",
+     "levels": [
+      1,
+      12
+     ],
+     "type": "Undead",
+     "where": [],
+     "attack": {
+      "name": "Claws",
+      "type": "slashing",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Undead",
+       "text": "Immune to bleeding and poison."
+      }
+     ]
+    },
+    {
+     "name": "Skeletal Warrior",
+     "role": "soldier",
+     "levels": [
+      1,
+      20
+     ],
+     "type": "Undead",
+     "where": [],
+     "attack": {
+      "name": "Rusty sword",
+      "type": "slashing",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Brittle",
+       "text": "Vulnerable to bludgeoning damage. Immune to bleeding and poison."
+      }
+     ]
+    },
+    {
+     "name": "Ghoul",
+     "role": "brute",
+     "levels": [
+      3,
+      20
+     ],
+     "type": "Undead",
+     "where": [],
+     "attack": {
+      "name": "Claws",
+      "type": "slashing",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Paralyzing Touch",
+       "text": "Once per turn, when it hits, the target makes a Stamina save or is Paralyzed until the end of its next turn. Elves are immune."
+      }
+     ]
+    },
+    {
+     "name": "Skeletal Archer",
+     "role": "archer",
+     "levels": [
+      3,
+      20
+     ],
+     "type": "Undead",
+     "where": [],
+     "attack": {
+      "name": "Shortbow",
+      "type": "piercing",
+      "ranged": true
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Undead",
+       "text": "Immune to bleeding and poison."
+      }
+     ]
+    },
+    {
+     "name": "Cult of the Damned Necromancer",
+     "role": "caster",
+     "levels": [
+      4,
+      20
+     ],
+     "type": "Humanoid",
+     "where": [],
+     "attack": {
+      "name": "Bone staff",
+      "type": "bludgeoning",
+      "ranged": false
+     },
+     "spells": [
+      {
+       "name": "Shadow Bolt",
+       "kind": "bolt",
+       "school": "shadow",
+       "condition": null
+      }
+     ],
+     "features": [
+      {
+       "name": "Raise Dead",
+       "text": "When a creature within 30 ft dies, it can use its reaction to raise it as a Rotting Dead under its control."
+      }
+     ]
+    },
+    {
+     "name": "Wailing Banshee",
+     "role": "caster",
+     "levels": [
+      8,
+      20
+     ],
+     "type": "Undead",
+     "where": [
+      "undead",
+      "ruins",
+      "forest"
+     ],
+     "attack": {
+      "name": "Chilling touch",
+      "type": "shadow",
+      "ranged": false
+     },
+     "spells": [
+      {
+       "name": "Wail",
+       "kind": "hex",
+       "school": "shadow",
+       "condition": "Frightened"
+      }
+     ],
+     "features": [
+      {
+       "name": "Incorporeal",
+       "text": "It can move through creatures and objects."
+      }
+     ]
+    },
+    {
+     "name": "Abomination",
+     "role": "brute",
+     "levels": [
+      12,
+      20
+     ],
+     "type": "Undead",
+     "where": [],
+     "attack": {
+      "name": "Hook and cleaver",
+      "type": "slashing",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Poison Cloud",
+       "text": "Each creature that starts its turn within 5 ft of it takes nature damage equal to a quarter of its turn damage."
+      }
+     ]
+    },
+    {
+     "name": "Scourge Commander",
+     "role": "leader",
+     "levels": [
+      6,
+      20
+     ],
+     "type": "Undead",
+     "where": [],
+     "attack": {
+      "name": "Runeblade",
+      "type": "frost",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Unholy Command",
+       "text": "Once per fight, as a bonus action, each undead ally within 30 ft makes one attack."
+      }
+     ]
+    },
+    {
+     "name": "Baron Sorrowfang",
+     "role": "rare",
+     "levels": [
+      8,
+      20
+     ],
+     "type": "Undead",
+     "where": [],
+     "attack": {
+      "name": "Runeblade",
+      "type": "shadow",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Life Drain",
+       "text": "When he hits, he regains hit points equal to half the damage dealt."
+      }
+     ]
+    }
+   ],
+   "hooks": [
+    "A farm where nothing grows, and the farmer is still walking.",
+    "A cult meets in a crypt by candlelight.",
+    "A plague cauldron bubbles in the middle of the village."
+   ]
+  },
+  {
+   "id": "scarlet-crusade",
+   "name": "Scarlet Crusade",
+   "flavor": "Zealots who see the plague in everyone. They burn first and ask questions never.",
+   "locations": [
+    "undead",
+    "farmland",
+    "ruins",
+    "forest"
+   ],
+   "levels": [
+    4,
+    20
+   ],
+   "allies": [],
+   "variants": [],
+   "members": [
+    {
+     "name": "Scarlet Footman",
+     "role": "soldier",
+     "levels": [
+      4,
+      20
+     ],
+     "type": "Humanoid",
+     "where": [],
+     "attack": {
+      "name": "Longsword",
+      "type": "slashing",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Shield Block",
+       "text": "Reaction: reduce the damage of one hit by its turn damage ÷ 2."
+      }
+     ]
+    },
+    {
+     "name": "Scarlet Zealot",
+     "role": "brute",
+     "levels": [
+      4,
+      20
+     ],
+     "type": "Humanoid",
+     "where": [],
+     "attack": {
+      "name": "Mace",
+      "type": "bludgeoning",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Fanatic",
+       "text": "It has advantage on saves against being Frightened or Charmed."
+      }
+     ]
+    },
+    {
+     "name": "Scarlet Tracker",
+     "role": "archer",
+     "levels": [
+      4,
+      20
+     ],
+     "type": "Humanoid",
+     "where": [],
+     "attack": {
+      "name": "Longbow",
+      "type": "piercing",
+      "ranged": true
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Mark of the Faithless",
+       "text": "Its first hit each fight marks the target: the next ally's attack against it has advantage."
+      }
+     ]
+    },
+    {
+     "name": "Scarlet Sorcerer",
+     "role": "caster",
+     "levels": [
+      5,
+      20
+     ],
+     "type": "Humanoid",
+     "where": [],
+     "attack": {
+      "name": "Staff",
+      "type": "bludgeoning",
+      "ranged": false
+     },
+     "spells": [
+      {
+       "name": "Fireball",
+       "kind": "bolt",
+       "school": "fire",
+       "condition": null
+      }
+     ],
+     "features": []
+    },
+    {
+     "name": "Scarlet Chaplain",
+     "role": "healer",
+     "levels": [
+      5,
+      20
+     ],
+     "type": "Humanoid",
+     "where": [],
+     "attack": {
+      "name": "Mace",
+      "type": "bludgeoning",
+      "ranged": false
+     },
+     "spells": [
+      {
+       "name": "Holy Light",
+       "kind": "heal",
+       "school": null,
+       "condition": null
+      },
+      {
+       "name": "Power Word: Shield",
+       "kind": "ward",
+       "school": null,
+       "condition": null
+      }
+     ],
+     "features": []
+    },
+    {
+     "name": "Scarlet Commander",
+     "role": "leader",
+     "levels": [
+      6,
+      20
+     ],
+     "type": "Humanoid",
+     "where": [],
+     "attack": {
+      "name": "Longsword",
+      "type": "holy",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Crusader Strike",
+       "text": "Once per turn, a hit against undead deals extra holy damage equal to half its turn damage."
+      }
+     ]
+    },
+    {
+     "name": "High Inquisitor Valdric",
+     "role": "rare",
+     "levels": [
+      8,
+      20
+     ],
+     "type": "Humanoid",
+     "where": [],
+     "attack": {
+      "name": "Mace",
+      "type": "holy",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Purge the Unclean",
+       "text": "Once per fight, as an action: each creature within 15 ft makes a Spirit save, taking his turn damage in holy damage on a failure, or half on a success."
+      }
+     ]
+    }
+   ],
+   "hooks": [
+    "A checkpoint where the Crusade questions everyone.",
+    "A village burns, and the Crusade calls it mercy.",
+    "A Scarlet patrol has cornered an innocent traveler."
+   ]
+  },
+  {
+   "id": "elementals",
+   "name": "Elementals",
+   "flavor": "Fire, earth, water and air, torn loose from the Elemental Plane, or bound by someone who shouldn't have.",
+   "locations": [
+    "volcanic",
+    "desert",
+    "mountains",
+    "cave",
+    "coast",
+    "swamp"
+   ],
+   "levels": [
+    5,
+    20
+   ],
+   "allies": [
+    "dark-iron-dwarves"
+   ],
+   "variants": [
+    {
+     "name": "Fire",
+     "locations": [
+      "volcanic",
+      "desert"
+     ],
+     "levels": null,
+     "school": "fire"
+    },
+    {
+     "name": "Earth",
+     "locations": [
+      "mountains",
+      "cave"
+     ],
+     "levels": null,
+     "school": "bludgeoning"
+    },
+    {
+     "name": "Water",
+     "locations": [
+      "coast",
+      "swamp"
+     ],
+     "levels": null,
+     "school": "frost"
+    },
+    {
+     "name": "Air",
+     "locations": [
+      "desert",
+      "mountains"
+     ],
+     "levels": null,
+     "school": "nature"
+    }
+   ],
+   "members": [
+    {
+     "name": "Lesser {V} Elemental",
+     "role": "minion",
+     "levels": [
+      5,
+      18
+     ],
+     "type": "Elemental",
+     "where": [],
+     "attack": {
+      "name": "Slam",
+      "type": "{school}",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Elemental",
+       "text": "Immune to bleeding and poison, and can't be Frightened or Charmed."
+      }
+     ]
+    },
+    {
+     "name": "{V} Elemental",
+     "role": "brute",
+     "levels": [
+      5,
+      20
+     ],
+     "type": "Elemental",
+     "where": [],
+     "attack": {
+      "name": "Slam",
+      "type": "{school}",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Elemental Body",
+       "text": "Minor resistance to its own school; immune to bleeding and poison."
+      }
+     ]
+    },
+    {
+     "name": "{V} Spirit",
+     "role": "skirmisher",
+     "levels": [
+      7,
+      20
+     ],
+     "type": "Elemental",
+     "where": [],
+     "attack": {
+      "name": "Lash",
+      "type": "{school}",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Elemental",
+       "text": "Immune to bleeding and poison, and can't be Frightened or Charmed."
+      }
+     ]
+    },
+    {
+     "name": "{V} Elemental Caller",
+     "role": "caster",
+     "levels": [
+      8,
+      20
+     ],
+     "type": "Elemental",
+     "where": [],
+     "attack": {
+      "name": "Slam",
+      "type": "{school}",
+      "ranged": false
+     },
+     "spells": [
+      {
+       "name": "Elemental Burst",
+       "kind": "blast",
+       "school": "{school}",
+       "condition": null
+      }
+     ],
+     "features": []
+    },
+    {
+     "name": "Greater {V} Elemental",
+     "role": "leader",
+     "levels": [
+      9,
+      20
+     ],
+     "type": "Elemental",
+     "where": [],
+     "attack": {
+      "name": "Slam",
+      "type": "{school}",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Surge",
+       "text": "When it becomes Bloodied, each creature within 10 ft takes damage of its school equal to its turn damage ÷ 2."
+      }
+     ]
+    }
+   ],
+   "hooks": [
+    "The air shimmers, and the rocks get up.",
+    "An altar of the Twilight's Hammer, still warm.",
+    "A storm that moves against the wind."
+   ]
+  },
+  {
+   "id": "dark-iron-dwarves",
+   "name": "Dark Iron Dwarves",
+   "flavor": "The Shadowforge clan of Blackrock Mountain: fire-worshipers, rifle-masters and servants of Ragnaros.",
+   "locations": [
+    "volcanic",
+    "mountains",
+    "cave"
+   ],
+   "levels": [
+    9,
+    19
+   ],
+   "allies": [
+    "elementals",
+    "black-dragonflight"
+   ],
+   "variants": [],
+   "members": [
+    {
+     "name": "Dark Iron Watchman",
+     "role": "soldier",
+     "levels": [
+      9,
+      19
+     ],
+     "type": "Humanoid",
+     "where": [],
+     "attack": {
+      "name": "Hammer and shield",
+      "type": "bludgeoning",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Stoneform",
+       "text": "Once per fight, as a bonus action: minor resistance to all damage and immunity to Poisoned until the end of its next turn."
+      }
+     ]
+    },
+    {
+     "name": "Dark Iron Rifleman",
+     "role": "archer",
+     "levels": [
+      9,
+      19
+     ],
+     "type": "Humanoid",
+     "where": [],
+     "attack": {
+      "name": "Rifle",
+      "type": "piercing",
+      "ranged": true
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Aimed Shot",
+       "text": "Once per fight, its attack has advantage and deals extra damage equal to half its turn damage."
+      }
+     ]
+    },
+    {
+     "name": "Dark Iron Sapper",
+     "role": "skirmisher",
+     "levels": [
+      9,
+      19
+     ],
+     "type": "Humanoid",
+     "where": [],
+     "attack": {
+      "name": "Pick",
+      "type": "piercing",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Bomb",
+       "text": "Once per fight, as an action: each creature in a 10-ft radius within 30 ft makes an Agility save, taking fire damage equal to its turn damage on a failure, or half on a success."
+      }
+     ]
+    },
+    {
+     "name": "Dark Iron Fireguard",
+     "role": "brute",
+     "levels": [
+      10,
+      19
+     ],
+     "type": "Humanoid",
+     "where": [
+      "volcanic"
+     ],
+     "attack": {
+      "name": "Burning hammer",
+      "type": "fire",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Fire-Touched",
+       "text": "Minor resistance to fire."
+      }
+     ]
+    },
+    {
+     "name": "Dark Iron Sorcerer",
+     "role": "caster",
+     "levels": [
+      10,
+      19
+     ],
+     "type": "Humanoid",
+     "where": [],
+     "attack": {
+      "name": "Staff",
+      "type": "bludgeoning",
+      "ranged": false
+     },
+     "spells": [
+      {
+       "name": "Fire Blast",
+       "kind": "bolt",
+       "school": "fire",
+       "condition": null
+      }
+     ],
+     "features": []
+    },
+    {
+     "name": "Dark Iron Taskmaster",
+     "role": "leader",
+     "levels": [
+      11,
+      19
+     ],
+     "type": "Humanoid",
+     "where": [],
+     "attack": {
+      "name": "Whip",
+      "type": "fire",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Crack the Whip",
+       "text": "Bonus action: one ally within 30 ft makes one weapon attack."
+      }
+     ]
+    },
+    {
+     "name": "Gorosh the Searing",
+     "role": "rare",
+     "levels": [
+      12,
+      19
+     ],
+     "type": "Humanoid",
+     "where": [],
+     "attack": {
+      "name": "Molten hammer",
+      "type": "fire",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Magma Splash",
+       "text": "When he hits, each other creature within 5 ft of the target takes fire damage equal to a quarter of his turn damage."
+      }
+     ]
+    }
+   ],
+   "hooks": [
+    "A forge glows in the dark, guarded by rifles.",
+    "Dwarves in iron masks chant to a pool of lava.",
+    "A mine cart rumbles past, loaded with something that ticks."
+   ]
+  },
+  {
+   "id": "naga",
+   "name": "Naga",
+   "flavor": "Serpentine descendants of the Highborne, risen from the sea to reclaim the coasts and the sunken cities.",
+   "locations": [
+    "coast",
+    "ruins",
+    "swamp"
+   ],
+   "levels": [
+    9,
+    19
+   ],
+   "allies": [
+    "highborne-spirits"
+   ],
+   "variants": [],
+   "members": [
+    {
+     "name": "Naga Myrmidon",
+     "role": "brute",
+     "levels": [
+      9,
+      19
+     ],
+     "type": "Humanoid",
+     "where": [],
+     "attack": {
+      "name": "Trident",
+      "type": "piercing",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Tail Lash",
+       "text": "Bonus action, Cooldown: one creature within 10 ft makes a Strength save or falls Prone."
+      }
+     ]
+    },
+    {
+     "name": "Naga Razortail",
+     "role": "skirmisher",
+     "levels": [
+      9,
+      19
+     ],
+     "type": "Humanoid",
+     "where": [],
+     "attack": {
+      "name": "Twin blades",
+      "type": "slashing",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Amphibious",
+       "text": "Breathes air and water; swim speed 40 ft."
+      }
+     ]
+    },
+    {
+     "name": "Naga Explorer",
+     "role": "archer",
+     "levels": [
+      9,
+      19
+     ],
+     "type": "Humanoid",
+     "where": [],
+     "attack": {
+      "name": "Coral bow",
+      "type": "piercing",
+      "ranged": true
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Amphibious",
+       "text": "Breathes air and water; swim speed 40 ft."
+      }
+     ]
+    },
+    {
+     "name": "Naga Siren",
+     "role": "caster",
+     "levels": [
+      10,
+      19
+     ],
+     "type": "Humanoid",
+     "where": [],
+     "attack": {
+      "name": "Dagger",
+      "type": "piercing",
+      "ranged": false
+     },
+     "spells": [
+      {
+       "name": "Frost Bolt",
+       "kind": "bolt",
+       "school": "frost",
+       "condition": null
+      },
+      {
+       "name": "Siren Song",
+       "kind": "hex",
+       "school": "arcane",
+       "condition": "Charmed"
+      }
+     ],
+     "features": []
+    },
+    {
+     "name": "Naga Sea Witch",
+     "role": "healer",
+     "levels": [
+      10,
+      19
+     ],
+     "type": "Humanoid",
+     "where": [],
+     "attack": {
+      "name": "Staff",
+      "type": "bludgeoning",
+      "ranged": false
+     },
+     "spells": [
+      {
+       "name": "Tidal Mend",
+       "kind": "heal",
+       "school": null,
+       "condition": null
+      }
+     ],
+     "features": []
+    },
+    {
+     "name": "Naga Tide Lord",
+     "role": "leader",
+     "levels": [
+      11,
+      19
+     ],
+     "type": "Humanoid",
+     "where": [],
+     "attack": {
+      "name": "Glaive",
+      "type": "slashing",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Riptide",
+       "text": "Once per fight, as an action: each creature in a 30-ft line makes a Strength save or is pulled 15 ft toward it."
+      }
+     ]
+    },
+    {
+     "name": "Lady Szallah",
+     "role": "rare",
+     "levels": [
+      12,
+      19
+     ],
+     "type": "Humanoid",
+     "where": [],
+     "attack": {
+      "name": "Coral glaive",
+      "type": "frost",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Mirror Image",
+       "text": "Once per fight, when she becomes Bloodied, two images appear; the next two attacks against her hit an image and miss."
+      }
+     ]
+    }
+   ],
+   "hooks": [
+    "Statues of serpent-women rise out of the surf at low tide.",
+    "A lighthouse has gone dark.",
+    "Old elven ruins, freshly dug up."
+   ]
+  },
+  {
+   "id": "the-burning-legion",
+   "name": "The Burning Legion",
+   "flavor": "Satyrs, imps, felhounds and demons, wherever the fel has soaked into the land.",
+   "locations": [
+    "corrupted",
+    "forest",
+    "ruins",
+    "desert"
+   ],
+   "levels": [
+    5,
+    20
+   ],
+   "allies": [],
+   "variants": [],
+   "members": [
+    {
+     "name": "Imp",
+     "role": "minion",
+     "levels": [
+      5,
+      20
+     ],
+     "type": "Demon",
+     "where": [],
+     "attack": {
+      "name": "Firebolt",
+      "type": "fire",
+      "ranged": true
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Blink",
+       "text": "Bonus action, once per fight: it teleports up to 30 ft."
+      }
+     ]
+    },
+    {
+     "name": "Satyr Trickster",
+     "role": "skirmisher",
+     "levels": [
+      5,
+      19
+     ],
+     "type": "Demon",
+     "where": [
+      "corrupted",
+      "forest",
+      "ruins"
+     ],
+     "attack": {
+      "name": "Twin daggers",
+      "type": "slashing",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Mischief",
+       "text": "Once per fight, it turns invisible until it attacks or until the end of its next turn."
+      }
+     ]
+    },
+    {
+     "name": "Satyr Shadowstalker",
+     "role": "skirmisher",
+     "levels": [
+      7,
+      20
+     ],
+     "type": "Demon",
+     "where": [
+      "corrupted",
+      "forest"
+     ],
+     "attack": {
+      "name": "Dagger",
+      "type": "shadow",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Ambush",
+       "text": "It starts the fight hidden if it can, and its first attack has advantage and deals extra damage equal to half its turn damage."
+      }
+     ]
+    },
+    {
+     "name": "Satyr Hellcaller",
+     "role": "caster",
+     "levels": [
+      6,
+      20
+     ],
+     "type": "Demon",
+     "where": [],
+     "attack": {
+      "name": "Staff",
+      "type": "bludgeoning",
+      "ranged": false
+     },
+     "spells": [
+      {
+       "name": "Rain of Fire",
+       "kind": "blast",
+       "school": "fire",
+       "condition": null
+      }
+     ],
+     "features": []
+    },
+    {
+     "name": "Felhound",
+     "role": "skirmisher",
+     "levels": [
+      9,
+      20
+     ],
+     "type": "Demon",
+     "where": [],
+     "attack": {
+      "name": "Bite",
+      "type": "piercing",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Mana Burn",
+       "text": "On a hit, the target loses Mana equal to its level (if it has any) and takes that much shadow damage."
+      }
+     ]
+    },
+    {
+     "name": "Felguard",
+     "role": "brute",
+     "levels": [
+      13,
+      20
+     ],
+     "type": "Demon",
+     "where": [],
+     "attack": {
+      "name": "Fel axe",
+      "type": "fire",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Cleave",
+       "text": "When it drops a creature, it can attack another creature within its reach."
+      }
+     ]
+    },
+    {
+     "name": "Satyr Felsworn",
+     "role": "leader",
+     "levels": [
+      8,
+      20
+     ],
+     "type": "Demon",
+     "where": [],
+     "attack": {
+      "name": "Fel staff",
+      "type": "shadow",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Fel Pact",
+       "text": "Once per fight, as a bonus action, each demon ally within 30 ft gains temporary hit points equal to its turn damage ÷ 2."
+      }
+     ]
+    },
+    {
+     "name": "Prince Raze",
+     "role": "rare",
+     "levels": [
+      10,
+      20
+     ],
+     "type": "Demon",
+     "where": [],
+     "attack": {
+      "name": "Whip of fel",
+      "type": "fire",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Corruption",
+       "text": "When he hits, the target makes a Spirit save or can't regain hit points until the end of its next turn."
+      }
+     ]
+    }
+   ],
+   "hooks": [
+    "Trees with green-black sap, and a smell of sulfur.",
+    "A summoning circle, half drawn.",
+    "Satyrs dance around a corrupted moonwell."
+   ]
+  },
+  {
+   "id": "furbolgs",
+   "name": "Furbolgs",
+   "flavor": "Bear-folk who were once wise and peaceful. Many tribes have been corrupted by fel or driven mad.",
+   "locations": [
+    "forest",
+    "corrupted",
+    "snow"
+   ],
+   "levels": [
+    1,
+    19
+   ],
+   "allies": [
+    "bears"
+   ],
+   "variants": [
+    {
+     "name": "Gnarlpine",
+     "locations": [
+      "forest"
+     ],
+     "levels": [
+      1,
+      6
+     ],
+     "school": null
+    },
+    {
+     "name": "Foulweald",
+     "locations": [
+      "forest",
+      "corrupted"
+     ],
+     "levels": [
+      5,
+      10
+     ],
+     "school": null
+    },
+    {
+     "name": "Deadwood",
+     "locations": [
+      "corrupted"
+     ],
+     "levels": [
+      14,
+      19
+     ],
+     "school": null
+    },
+    {
+     "name": "Winterfall",
+     "locations": [
+      "snow"
+     ],
+     "levels": [
+      15,
+      19
+     ],
+     "school": null
+    }
+   ],
+   "members": [
+    {
+     "name": "{V} Ursa",
+     "role": "brute",
+     "levels": [
+      1,
+      19
+     ],
+     "type": "Humanoid",
+     "where": [],
+     "attack": {
+      "name": "Claws",
+      "type": "slashing",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Bear Hug",
+       "text": "When both its attacks hit one creature in a turn (or its only attack, at levels 1–4), the target is grappled."
+      }
+     ]
+    },
+    {
+     "name": "{V} Pathfinder",
+     "role": "archer",
+     "levels": [
+      1,
+      19
+     ],
+     "type": "Humanoid",
+     "where": [],
+     "attack": {
+      "name": "Bow",
+      "type": "piercing",
+      "ranged": true
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Woodland Stride",
+       "text": "Difficult terrain doesn't slow it."
+      }
+     ]
+    },
+    {
+     "name": "{V} Warrior",
+     "role": "soldier",
+     "levels": [
+      2,
+      19
+     ],
+     "type": "Humanoid",
+     "where": [],
+     "attack": {
+      "name": "Club",
+      "type": "bludgeoning",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Thick Fur",
+       "text": "Minor resistance to frost."
+      }
+     ]
+    },
+    {
+     "name": "{V} Shaman",
+     "role": "healer",
+     "levels": [
+      3,
+      19
+     ],
+     "type": "Humanoid",
+     "where": [],
+     "attack": {
+      "name": "Totem staff",
+      "type": "bludgeoning",
+      "ranged": false
+     },
+     "spells": [
+      {
+       "name": "Healing Wave",
+       "kind": "heal",
+       "school": null,
+       "condition": null
+      },
+      {
+       "name": "Corrupted Totem",
+       "kind": "hex",
+       "school": "nature",
+       "condition": "Poisoned"
+      }
+     ],
+     "features": []
+    },
+    {
+     "name": "{V} Den Watcher",
+     "role": "leader",
+     "levels": [
+      4,
+      19
+     ],
+     "type": "Humanoid",
+     "where": [],
+     "attack": {
+      "name": "Great club",
+      "type": "bludgeoning",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Rallying Roar",
+       "text": "Once per fight, as a bonus action, each ally within 30 ft gains advantage on its next attack."
+      }
+     ]
+    }
+   ],
+   "hooks": [
+    "A furbolg village, half of it twisted by fel.",
+    "Peace offerings left at the edge of their woods have been torn apart.",
+    "A corrupted totem pulses with green light."
+   ]
+  },
+  {
+   "id": "silithid",
+   "name": "Silithid",
+   "flavor": "The insect hordes of Silithus: swarming, burrowing and serving something under the desert.",
+   "locations": [
+    "desert"
+   ],
+   "levels": [
+    13,
+    20
+   ],
+   "allies": [],
+   "variants": [],
+   "members": [
+    {
+     "name": "Silithid Swarmer",
+     "role": "minion",
+     "levels": [
+      13,
+      20
+     ],
+     "type": "Beast",
+     "where": [],
+     "attack": {
+      "name": "Mandibles",
+      "type": "piercing",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Swarm",
+       "text": "Advantage on attack rolls against a creature that has two or more other silithid within 5 ft of it."
+      }
+     ]
+    },
+    {
+     "name": "Silithid Stinger",
+     "role": "skirmisher",
+     "levels": [
+      13,
+      20
+     ],
+     "type": "Beast",
+     "where": [],
+     "attack": {
+      "name": "Stinger",
+      "type": "nature",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Venom",
+       "text": "On a hit, the target makes a Stamina save or is Poisoned until the end of its next turn."
+      }
+     ]
+    },
+    {
+     "name": "Silithid Reaver",
+     "role": "brute",
+     "levels": [
+      14,
+      20
+     ],
+     "type": "Beast",
+     "where": [],
+     "attack": {
+      "name": "Scythe arms",
+      "type": "slashing",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Burrow",
+       "text": "Burrow speed 20 ft; it can start the fight underground and attack with advantage as it emerges."
+      }
+     ]
+    },
+    {
+     "name": "Silithid Hive Tender",
+     "role": "healer",
+     "levels": [
+      14,
+      20
+     ],
+     "type": "Beast",
+     "where": [],
+     "attack": {
+      "name": "Mandibles",
+      "type": "piercing",
+      "ranged": false
+     },
+     "spells": [
+      {
+       "name": "Regurgitate",
+       "kind": "heal",
+       "school": null,
+       "condition": null
+      }
+     ],
+     "features": []
+    },
+    {
+     "name": "Silithid Hive Warden",
+     "role": "leader",
+     "levels": [
+      15,
+      20
+     ],
+     "type": "Beast",
+     "where": [],
+     "attack": {
+      "name": "Scythe arms",
+      "type": "slashing",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Hive Mind",
+       "text": "Each silithid within 60 ft knows where every enemy it can sense is, and can't be surprised."
+      }
+     ]
+    }
+   ],
+   "hooks": [
+    "The sand moves under your feet.",
+    "A hive spire, humming.",
+    "A buzzing cloud on the horizon, getting closer."
+   ]
+  },
+  {
+   "id": "black-dragonflight",
+   "name": "Black Dragonflight",
+   "flavor": "Deathwing's children and their servants: whelps, dragonspawn and wyrmkin.",
+   "locations": [
+    "volcanic",
+    "mountains"
+   ],
+   "levels": [
+    12,
+    20
+   ],
+   "allies": [
+    "dark-iron-dwarves"
+   ],
+   "variants": [],
+   "members": [
+    {
+     "name": "Black Whelp",
+     "role": "minion",
+     "levels": [
+      12,
+      20
+     ],
+     "type": "Dragonkin",
+     "where": [],
+     "attack": {
+      "name": "Bite",
+      "type": "piercing",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Flame Breath",
+       "text": "Once per fight, instead of attacking: each creature in a 15-ft cone takes fire damage equal to its turn damage (Agility save for half)."
+      }
+     ]
+    },
+    {
+     "name": "Black Dragonspawn",
+     "role": "brute",
+     "levels": [
+      13,
+      20
+     ],
+     "type": "Dragonkin",
+     "where": [],
+     "attack": {
+      "name": "Halberd",
+      "type": "slashing",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Flame Buffet",
+       "text": "On a hit, the target takes extra fire damage equal to a quarter of its turn damage."
+      }
+     ]
+    },
+    {
+     "name": "Black Drakonid",
+     "role": "soldier",
+     "levels": [
+      14,
+      20
+     ],
+     "type": "Dragonkin",
+     "where": [],
+     "attack": {
+      "name": "Claws",
+      "type": "slashing",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Scaled",
+       "text": "Minor resistance to fire and physical damage."
+      }
+     ]
+    },
+    {
+     "name": "Black Wyrmkin",
+     "role": "caster",
+     "levels": [
+      13,
+      20
+     ],
+     "type": "Dragonkin",
+     "where": [],
+     "attack": {
+      "name": "Staff",
+      "type": "bludgeoning",
+      "ranged": false
+     },
+     "spells": [
+      {
+       "name": "Shadowflame",
+       "kind": "bolt",
+       "school": "shadow",
+       "condition": null
+      }
+     ],
+     "features": []
+    },
+    {
+     "name": "Black Drake",
+     "role": "leader",
+     "levels": [
+      15,
+      20
+     ],
+     "type": "Dragonkin",
+     "where": [],
+     "attack": {
+      "name": "Bite",
+      "type": "fire",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Flight",
+       "text": "Fly speed 60 ft."
+      },
+      {
+       "name": "Frightful Presence",
+       "text": "Once per fight, as a bonus action: each creature within 60 ft that can see it makes a Spirit save or is Frightened until the end of its next turn."
+      }
+     ]
+    },
+    {
+     "name": "Scald the Molten",
+     "role": "rare",
+     "levels": [
+      16,
+      20
+     ],
+     "type": "Dragonkin",
+     "where": [],
+     "attack": {
+      "name": "Bite",
+      "type": "fire",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Fire Breath",
+       "text": "Once per fight, as an action: each creature in a 30-ft cone makes an Agility save, taking 1½ × his turn damage in fire damage on a failure, or half on a success."
+      }
+     ]
+    }
+   ],
+   "hooks": [
+    "Eggs in a nest of obsidian.",
+    "A dragonspawn patrol guards a pass.",
+    "Something big circles overhead."
+   ]
+  },
+  {
+   "id": "scorpids",
+   "name": "Scorpids",
+   "flavor": "Armored desert hunters with a venomous tail. The biggest ones can crack a kodo's shell.",
+   "locations": [
+    "desert",
+    "grassland",
+    "volcanic"
+   ],
+   "levels": [
+    1,
+    19
+   ],
+   "allies": [],
+   "variants": [],
+   "members": [
+    {
+     "name": "Scorpid Hatchling",
+     "role": "minion",
+     "levels": [
+      1,
+      12
+     ],
+     "type": "Beast",
+     "where": [],
+     "attack": {
+      "name": "Pincer",
+      "type": "slashing",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Scuttle",
+       "text": "Moving away from a creature doesn't provoke its opportunity attacks."
+      }
+     ]
+    },
+    {
+     "name": "Scorpid Worker",
+     "role": "soldier",
+     "levels": [
+      1,
+      14
+     ],
+     "type": "Beast",
+     "where": [],
+     "attack": {
+      "name": "Pincer",
+      "type": "slashing",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Armored Shell",
+       "text": "Minor resistance to physical damage."
+      }
+     ]
+    },
+    {
+     "name": "Scorpid Stinger",
+     "role": "skirmisher",
+     "levels": [
+      3,
+      19
+     ],
+     "type": "Beast",
+     "where": [],
+     "attack": {
+      "name": "Stinger",
+      "type": "nature",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Venom",
+       "text": "On a hit, the target makes a Stamina save or is Poisoned until the end of its next turn."
+      }
+     ]
+    },
+    {
+     "name": "Scorpid Reaver",
+     "role": "brute",
+     "levels": [
+      8,
+      19
+     ],
+     "type": "Beast",
+     "where": [],
+     "attack": {
+      "name": "Pincers",
+      "type": "slashing",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Grab",
+       "text": "When it hits, the target is grappled. While it holds a creature, its stinger attacks it with advantage."
+      }
+     ]
+    }
+   ],
+   "hooks": [
+    "Burrows in the sand, all around the camp.",
+    "A dead kodo, picked clean, and its shell is cracked open."
+   ]
+  },
+  {
+   "id": "yetis-and-wendigos",
+   "name": "Yetis and Wendigos",
+   "flavor": "Shaggy, cave-dwelling beasts of the snowy peaks.",
+   "locations": [
+    "snow",
+    "cave",
+    "mountains"
+   ],
+   "levels": [
+    3,
+    17
+   ],
+   "allies": [],
+   "variants": [],
+   "members": [
+    {
+     "name": "Young Wendigo",
+     "role": "minion",
+     "levels": [
+      3,
+      8
+     ],
+     "type": "Beast",
+     "where": [],
+     "attack": {
+      "name": "Claws",
+      "type": "slashing",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Snow Blind",
+       "text": "It starts the fight hidden in snow or in a cave mouth if it can."
+      }
+     ]
+    },
+    {
+     "name": "Wendigo",
+     "role": "brute",
+     "levels": [
+      3,
+      9
+     ],
+     "type": "Beast",
+     "where": [],
+     "attack": {
+      "name": "Claws",
+      "type": "frost",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Chilling Roar",
+       "text": "Once per fight, as a bonus action: each creature within 15 ft makes a Stamina save or its speed is halved until the end of its next turn."
+      }
+     ]
+    },
+    {
+     "name": "Yeti",
+     "role": "brute",
+     "levels": [
+      8,
+      17
+     ],
+     "type": "Beast",
+     "where": [],
+     "attack": {
+      "name": "Fists",
+      "type": "bludgeoning",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Hurl",
+       "text": "When both its attacks hit one creature in a turn, it throws the creature 10 ft; the creature falls Prone."
+      }
+     ]
+    },
+    {
+     "name": "Ferocious Yeti",
+     "role": "skirmisher",
+     "levels": [
+      9,
+      17
+     ],
+     "type": "Beast",
+     "where": [],
+     "attack": {
+      "name": "Claws",
+      "type": "slashing",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Leap",
+       "text": "Its long jump and high jump are both 20 ft."
+      }
+     ]
+    },
+    {
+     "name": "Yeti Patriarch",
+     "role": "leader",
+     "levels": [
+      10,
+      17
+     ],
+     "type": "Beast",
+     "where": [],
+     "attack": {
+      "name": "Fists",
+      "type": "frost",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Avalanche Roar",
+       "text": "Once per fight, as an action: each creature within 30 ft makes a Strength save or falls Prone."
+      }
+     ]
+    }
+   ],
+   "hooks": [
+    "Huge footprints lead into a cave.",
+    "A broken sled and a lot of fur."
+   ]
+  },
+  {
+   "id": "bloodsail-buccaneers",
+   "name": "Bloodsail Buccaneers",
+   "flavor": "Pirates of the South Seas, raiding coasts and fighting the goblins of Booty Bay.",
+   "locations": [
+    "coast",
+    "jungle"
+   ],
+   "levels": [
+    9,
+    17
+   ],
+   "allies": [],
+   "variants": [],
+   "members": [
+    {
+     "name": "Bloodsail Deckhand",
+     "role": "minion",
+     "levels": [
+      9,
+      17
+     ],
+     "type": "Humanoid",
+     "where": [],
+     "attack": {
+      "name": "Belaying pin",
+      "type": "bludgeoning",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Sea Legs",
+       "text": "It never falls Prone on a ship or in water."
+      }
+     ]
+    },
+    {
+     "name": "Bloodsail Swashbuckler",
+     "role": "skirmisher",
+     "levels": [
+      9,
+      17
+     ],
+     "type": "Humanoid",
+     "where": [],
+     "attack": {
+      "name": "Cutlass",
+      "type": "slashing",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Riposte",
+       "text": "Reaction: when a creature misses it in melee, it attacks that creature."
+      }
+     ]
+    },
+    {
+     "name": "Bloodsail Raider",
+     "role": "brute",
+     "levels": [
+      9,
+      17
+     ],
+     "type": "Humanoid",
+     "where": [],
+     "attack": {
+      "name": "Boarding axe",
+      "type": "slashing",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Boarding Party",
+       "text": "Its first attack each fight has advantage."
+      }
+     ]
+    },
+    {
+     "name": "Bloodsail Sea Dog",
+     "role": "archer",
+     "levels": [
+      9,
+      17
+     ],
+     "type": "Humanoid",
+     "where": [],
+     "attack": {
+      "name": "Flintlock pistol",
+      "type": "piercing",
+      "ranged": true
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Point Blank",
+       "text": "Being within 5 ft of an enemy doesn't give its ranged attacks disadvantage."
+      }
+     ]
+    },
+    {
+     "name": "Bloodsail Mage",
+     "role": "caster",
+     "levels": [
+      10,
+      17
+     ],
+     "type": "Humanoid",
+     "where": [],
+     "attack": {
+      "name": "Staff",
+      "type": "bludgeoning",
+      "ranged": false
+     },
+     "spells": [
+      {
+       "name": "Frost Bolt",
+       "kind": "bolt",
+       "school": "frost",
+       "condition": null
+      }
+     ],
+     "features": []
+    },
+    {
+     "name": "Bloodsail Warlord",
+     "role": "leader",
+     "levels": [
+      10,
+      17
+     ],
+     "type": "Humanoid",
+     "where": [],
+     "attack": {
+      "name": "Cutlass",
+      "type": "slashing",
+      "ranged": false
+     },
+     "spells": [],
+     "features": []
+    },
+    {
+     "name": "Captain Stillwater",
+     "role": "rare",
+     "levels": [
+      11,
+      17
+     ],
+     "type": "Humanoid",
+     "where": [],
+     "attack": {
+      "name": "Cutlass and pistol",
+      "type": "piercing",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Dirty Trick",
+       "text": "Once per fight, as a bonus action: one creature within 5 ft makes an Agility save or is Blinded until the end of its next turn."
+      }
+     ]
+    }
+   ],
+   "hooks": [
+    "A longboat pulls up on the beach at dusk.",
+    "A pirate camp with a cage of prisoners.",
+    "The tavern brawl spills onto the docks."
+   ]
+  },
+  {
+   "id": "the-syndicate",
+   "name": "The Syndicate",
+   "flavor": "Alterac's disgraced nobles and their hired thugs, running smuggling and extortion in the hills.",
+   "locations": [
+    "farmland",
+    "mountains",
+    "forest",
+    "grassland",
+    "ruins"
+   ],
+   "levels": [
+    6,
+    13
+   ],
+   "allies": [],
+   "variants": [],
+   "members": [
+    {
+     "name": "Syndicate Footpad",
+     "role": "skirmisher",
+     "levels": [
+      6,
+      13
+     ],
+     "type": "Humanoid",
+     "where": [],
+     "attack": {
+      "name": "Dagger",
+      "type": "piercing",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Ambush",
+       "text": "It starts the fight hidden if it can, and its first attack has advantage and deals extra damage equal to half its turn damage."
+      }
+     ]
+    },
+    {
+     "name": "Syndicate Mercenary",
+     "role": "brute",
+     "levels": [
+      6,
+      13
+     ],
+     "type": "Humanoid",
+     "where": [],
+     "attack": {
+      "name": "Greatsword",
+      "type": "slashing",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Paid in Full",
+       "text": "It won't flee or surrender while its employer stands."
+      }
+     ]
+    },
+    {
+     "name": "Syndicate Watchman",
+     "role": "soldier",
+     "levels": [
+      6,
+      13
+     ],
+     "type": "Humanoid",
+     "where": [],
+     "attack": {
+      "name": "Halberd",
+      "type": "slashing",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Reach",
+       "text": "Its melee attacks reach 10 ft."
+      }
+     ]
+    },
+    {
+     "name": "Syndicate Marksman",
+     "role": "archer",
+     "levels": [
+      6,
+      13
+     ],
+     "type": "Humanoid",
+     "where": [],
+     "attack": {
+      "name": "Crossbow",
+      "type": "piercing",
+      "ranged": true
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Aimed Shot",
+       "text": "Once per fight, its attack has advantage and deals extra damage equal to half its turn damage."
+      }
+     ]
+    },
+    {
+     "name": "Syndicate Shadow Mage",
+     "role": "caster",
+     "levels": [
+      7,
+      13
+     ],
+     "type": "Humanoid",
+     "where": [],
+     "attack": {
+      "name": "Staff",
+      "type": "bludgeoning",
+      "ranged": false
+     },
+     "spells": [
+      {
+       "name": "Shadow Bolt",
+       "kind": "bolt",
+       "school": "shadow",
+       "condition": null
+      }
+     ],
+     "features": []
+    },
+    {
+     "name": "Syndicate Enforcer",
+     "role": "leader",
+     "levels": [
+      7,
+      13
+     ],
+     "type": "Humanoid",
+     "where": [],
+     "attack": {
+      "name": "Rapier",
+      "type": "piercing",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Make an Example",
+       "text": "When it drops a creature, each enemy within 30 ft makes a Spirit save or is Frightened until the end of its next turn."
+      }
+     ]
+    },
+    {
+     "name": "Lord Falconcrest",
+     "role": "rare",
+     "levels": [
+      8,
+      13
+     ],
+     "type": "Humanoid",
+     "where": [],
+     "attack": {
+      "name": "Rapier",
+      "type": "piercing",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Duelist",
+       "text": "Reaction: +2 AC against one melee attack; if it misses, he attacks back."
+      }
+     ]
+    }
+   ],
+   "hooks": [
+    "A ruined manor with new locks on the doors.",
+    "Smugglers move crates by moonlight.",
+    "A villager pays \"protection\" money to men in black cloaks."
+   ]
+  },
+  {
+   "id": "highborne-spirits",
+   "name": "Highborne Spirits",
+   "flavor": "The restless ghosts of night elf nobles, haunting the ruins of their cities ten thousand years after the Sundering.",
+   "locations": [
+    "ruins",
+    "coast",
+    "forest"
+   ],
+   "levels": [
+    4,
+    19
+   ],
+   "allies": [
+    "naga"
+   ],
+   "variants": [],
+   "members": [
+    {
+     "name": "Lingering Highborne",
+     "role": "minion",
+     "levels": [
+      4,
+      19
+     ],
+     "type": "Undead",
+     "where": [],
+     "attack": {
+      "name": "Ghostly touch",
+      "type": "arcane",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Incorporeal",
+       "text": "It can move through creatures and objects."
+      }
+     ]
+    },
+    {
+     "name": "Highborne Apparition",
+     "role": "caster",
+     "levels": [
+      4,
+      19
+     ],
+     "type": "Undead",
+     "where": [],
+     "attack": {
+      "name": "Ghostly touch",
+      "type": "arcane",
+      "ranged": false
+     },
+     "spells": [
+      {
+       "name": "Arcane Bolt",
+       "kind": "bolt",
+       "school": "arcane",
+       "condition": null
+      }
+     ],
+     "features": []
+    },
+    {
+     "name": "Wailing Highborne",
+     "role": "caster",
+     "levels": [
+      6,
+      19
+     ],
+     "type": "Undead",
+     "where": [],
+     "attack": {
+      "name": "Ghostly touch",
+      "type": "shadow",
+      "ranged": false
+     },
+     "spells": [
+      {
+       "name": "Lament",
+       "kind": "hex",
+       "school": "shadow",
+       "condition": "Frightened"
+      }
+     ],
+     "features": []
+    },
+    {
+     "name": "Arcane Horror",
+     "role": "brute",
+     "levels": [
+      8,
+      19
+     ],
+     "type": "Undead",
+     "where": [],
+     "attack": {
+      "name": "Lash",
+      "type": "arcane",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Mana Hunger",
+       "text": "When it hits a creature with Mana, the creature loses Mana equal to the horror's level."
+      }
+     ]
+    },
+    {
+     "name": "Highborne Lichling",
+     "role": "leader",
+     "levels": [
+      10,
+      19
+     ],
+     "type": "Undead",
+     "where": [],
+     "attack": {
+      "name": "Staff",
+      "type": "frost",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Arcane Ward",
+       "text": "Once per fight, as a bonus action, each ally within 30 ft gains temporary hit points equal to its turn damage ÷ 2."
+      }
+     ]
+    }
+   ],
+   "hooks": [
+    "Moonlit columns in the sea, and voices in an old language.",
+    "A ghostly court holds a feast for guests long dead."
+   ]
+  },
+  {
+   "id": "big-cats",
+   "name": "Big Cats",
+   "flavor": "Lions, tigers, panthers and frostsabers: lone hunters that strike from cover.",
+   "locations": [
+    "grassland",
+    "jungle",
+    "forest",
+    "snow"
+   ],
+   "levels": [
+    1,
+    20
+   ],
+   "allies": [],
+   "variants": [],
+   "members": [
+    {
+     "name": "Savannah Prowler",
+     "role": "skirmisher",
+     "levels": [
+      1,
+      12
+     ],
+     "type": "Beast",
+     "where": [
+      "grassland"
+     ],
+     "attack": {
+      "name": "Claws",
+      "type": "slashing",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Pounce",
+       "text": "If it moves at least 20 ft straight toward a creature and hits, the target makes a Strength save or falls Prone."
+      }
+     ]
+    },
+    {
+     "name": "Nightsaber",
+     "role": "skirmisher",
+     "levels": [
+      1,
+      10
+     ],
+     "type": "Beast",
+     "where": [
+      "forest"
+     ],
+     "attack": {
+      "name": "Claws",
+      "type": "slashing",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Prowl",
+       "text": "It starts the fight hidden if it can, and its first attack has advantage."
+      }
+     ]
+    },
+    {
+     "name": "Stranglethorn Tiger",
+     "role": "skirmisher",
+     "levels": [
+      9,
+      16
+     ],
+     "type": "Beast",
+     "where": [
+      "jungle"
+     ],
+     "attack": {
+      "name": "Claws",
+      "type": "slashing",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Pounce",
+       "text": "If it moves at least 20 ft straight toward a creature and hits, the target makes a Strength save or falls Prone."
+      }
+     ]
+    },
+    {
+     "name": "Shadowmaw Panther",
+     "role": "brute",
+     "levels": [
+      10,
+      20
+     ],
+     "type": "Beast",
+     "where": [
+      "jungle"
+     ],
+     "attack": {
+      "name": "Claws",
+      "type": "slashing",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Prowl",
+       "text": "It starts the fight hidden if it can, and its first attack has advantage."
+      }
+     ]
+    },
+    {
+     "name": "Frostsaber",
+     "role": "brute",
+     "levels": [
+      14,
+      19
+     ],
+     "type": "Beast",
+     "where": [
+      "snow"
+     ],
+     "attack": {
+      "name": "Claws",
+      "type": "frost",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Prowl",
+       "text": "It starts the fight hidden if it can, and its first attack has advantage."
+      }
+     ]
+    },
+    {
+     "name": "Pride Matriarch",
+     "role": "leader",
+     "levels": [
+      5,
+      20
+     ],
+     "type": "Beast",
+     "where": [],
+     "attack": {
+      "name": "Claws",
+      "type": "slashing",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Rake",
+       "text": "When it hits a Prone creature, it makes one more claw attack against it."
+      }
+     ]
+    }
+   ],
+   "hooks": [
+    "The birds have gone quiet.",
+    "Tracks circle the camp, then vanish."
+   ]
+  }
  ]
 }

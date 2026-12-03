@@ -748,9 +748,113 @@ def export_bestiary():
     return {"levels": levels, "examples": examples}
 
 
+ROLES = ["brute", "soldier", "skirmisher", "archer", "caster", "healer", "minion", "leader", "rare"]
+SPELL_KINDS = ["bolt", "blast", "hex", "heal", "ward"]
+
+
+def parse_levels(t):
+    m = re.match(r"(\d+)\s*[–-]\s*(\d+)", t.strip())
+    return [int(m.group(1)), int(m.group(2))] if m else [int(t.strip()), int(t.strip())]
+
+
+def parse_monster_abilities(cell):
+    """'*Pick* (piercing). **Fire Bolt** (bolt, fire). **Side Tunnel.** Once per fight...' -> attack, spells, features."""
+    out = {"attack": None, "spells": [], "features": []}
+    m = re.match(r"\*([^*]+)\* \(([^)]+)\)\.?\s*", cell)
+    if m:
+        parts = [p.strip() for p in m.group(2).split(",")]
+        out["attack"] = {"name": m.group(1).strip(), "type": parts[0], "ranged": "ranged" in parts[1:]}
+        cell = cell[m.end():]
+    for sm in re.finditer(r"\*\*([^*]+)\*\* \(((?:%s)[^)]*)\)\.?" % "|".join(SPELL_KINDS), cell):
+        parts = [p.strip() for p in sm.group(2).split(",")]
+        out["spells"].append({"name": sm.group(1).strip(), "kind": parts[0], "school": parts[1] if len(parts) > 1 else None,
+                              "condition": parts[2] if len(parts) > 2 else None})
+    cell = re.sub(r"\*\*([^*]+)\*\* \(((?:%s)[^)]*)\)\.?\s*" % "|".join(SPELL_KINDS), "", cell)
+    for fm in re.finditer(r"\*\*([^*]+?)\.\*\*\s*(.+?)(?=\s*\*\*[^*]+?\.\*\*|$)", cell.strip()):
+        out["features"].append({"name": fm.group(1).strip(), "text": fm.group(2).strip()})
+    return out
+
+
+def export_monsters():
+    """Chapter 10: locations, zones and monster families, for the encounter generator."""
+    text = (CH / "10-monsters.md").read_text()
+    loc_names = {"Cave & mine": "cave", "Grassland & plains": "grassland", "Farmland & villages": "farmland", "Forest": "forest",
+                 "Mountains & hills": "mountains", "Swamp & marsh": "swamp", "Desert": "desert", "Coast & shore": "coast",
+                 "Jungle": "jungle", "Snow & tundra": "snow", "Undead lands": "undead", "Ruins": "ruins", "Volcanic": "volcanic",
+                 "Corrupted lands": "corrupted"}
+    locations = []
+    for r in first_table(text.split("## Locations", 1)[1])[1:]:
+        nm = re.sub(r"\*", "", r[0]).strip()
+        if nm not in loc_names:
+            PROBLEMS.append(f"monsters: unknown location {nm}")
+            continue
+        locations.append({"id": loc_names[nm], "name": nm, "text": r[1].strip()})
+    ids = {l["id"] for l in locations}
+    zones = []
+    for r in first_table(text.split("### Zones and Their Terrain", 1)[1])[1:]:
+        locs = [x.strip() for x in r[2].split(",")]
+        bad = [x for x in locs if x not in ids]
+        if bad:
+            PROBLEMS.append(f"monsters: zone {r[0]} has unknown locations {bad}")
+        zones.append({"name": r[0].strip(), "levels": parse_levels(r[1]), "locations": [x for x in locs if x in ids]})
+    families = []
+    fam_text = text.split("## The Families", 1)[1]
+    for block in re.split(r"\n### ", fam_text)[1:]:
+        name = block.split("\n", 1)[0].strip()
+        flavor = re.search(r"^\*([^*].+?)\*\s*$", block, re.M)
+        head = re.search(r"\*\*Locations:\*\* (.+?) · \*\*Levels:\*\* (\S+) · \*\*Allies:\*\* (.+)", block)
+        if not head:
+            PROBLEMS.append(f"monsters: {name} has no Locations line")
+            continue
+        locs = [x.strip() for x in head.group(1).split(",")]
+        allies = [] if head.group(3).strip().lower() == "none" else [x.strip() for x in head.group(3).split(",")]
+        variants = []
+        vm = re.search(r"\*\*Variants:\*\* (.+)", block)
+        if vm:
+            for v in re.finditer(r"([A-Z][\w' ]+?) \(([^)]+)\)", vm.group(1)):
+                fields = [x.strip() for x in re.split(r"[;,]", v.group(2))]
+                vl = [x for x in fields if x in ids]
+                lv = next((parse_levels(x) for x in fields if re.match(r"\d", x)), None)
+                school = next((x for x in fields if x not in ids and not re.match(r"\d", x)), None)
+                variants.append({"name": v.group(1).strip(), "locations": vl, "levels": lv, "school": school})
+        members = []
+        for r in first_table(block)[1:]:
+            role = r[1].strip().lower()
+            if role not in ROLES:
+                PROBLEMS.append(f"monsters: {name}/{r[0]} has unknown role {role}")
+            where = [x.strip() for x in r[4].split(",") if x.strip()]
+            bad = [x for x in where + locs if x not in ids]
+            if bad:
+                PROBLEMS.append(f"monsters: {name}/{r[0]} unknown locations {bad}")
+            ab = parse_monster_abilities(r[5].strip())
+            if not ab["attack"]:
+                PROBLEMS.append(f"monsters: {name}/{r[0]} has no attack")
+            if role in ("caster", "healer") and not ab["spells"]:
+                PROBLEMS.append(f"monsters: {name}/{r[0]} is a {role} without a spell")
+            members.append({"name": r[0].strip(), "role": role, "levels": parse_levels(r[2]), "type": r[3].strip(),
+                            "where": where, **ab})
+        hooks = re.search(r"\*\*Hooks:\*\* (.+)", block)
+        families.append({"id": slug(name), "name": name, "flavor": flavor.group(1).strip() if flavor else "",
+                         "locations": locs, "levels": parse_levels(head.group(2)), "allies": allies, "variants": variants,
+                         "members": members, "hooks": [h.strip() for h in hooks.group(1).split(" · ")] if hooks else []})
+    names = {f["name"] for f in families}
+    for f in families:
+        for a in f["allies"]:
+            if a not in names:
+                PROBLEMS.append(f"monsters: {f['name']} ally {a} is not a family")
+    f_ids = {f["name"]: f["id"] for f in families}
+    for f in families:
+        f["allies"] = [f_ids[a] for a in f["allies"] if a in f_ids]
+    if len(families) < 20 or len(locations) < 14:
+        PROBLEMS.append(f"monsters: {len(families)} families, {len(locations)} locations")
+    return {"locations": locations, "zones": zones, "families": families}
+
+
 def main():
+    bestiary = export_bestiary()
+    bestiary.update(export_monsters())
     data = {"rules.json": export_rules(), "races.json": export_races(), "backgrounds.json": export_backgrounds(),
-            "items.json": export_items(), "bestiary.json": export_bestiary()}
+            "items.json": export_items(), "bestiary.json": bestiary}
     classes = {cid: parse_class(cid) for cid in CLASSES}
     data["classes/index.json"] = {"classes": [{"id": c["id"], "name": c["name"], "primaryAbility": c["primaryAbility"],
                                                "enabled": True} for c in classes.values()]}

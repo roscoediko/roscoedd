@@ -3,6 +3,7 @@
 
 import { roll } from "./dice";
 import { newUid } from "./items";
+import type { RosterData } from "./encounters";
 
 export type Grade = "normal" | "elite" | "rare" | "boss";
 
@@ -35,7 +36,7 @@ export interface LevelRow {
   eliteHp: number; eliteAc: number; eliteAttack: number; eliteSaves: number; eliteDc: number;
 }
 
-export interface BestiaryData {
+export interface BestiaryData extends RosterData {
   levels: LevelRow[];
   examples: (Omit<MonsterDef, "initBonus" | "dc"> & { meta: string; dc: number | null })[];
 }
