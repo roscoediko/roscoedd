@@ -1794,6 +1794,8 @@ class Shaman(Az):
 
 class Druid(Az):
     BEAR_SAP = True
+    DIRE_AC = 20   # Dire Bear Form (Chapter 4, Druid): AC
+    DIRE_HP = 4    # Dire Bear Form: extra hit points per druid level (raised from 3: tools/sim/dire_check.py)
     hit_die = 8
     tree = "druid"
 
@@ -1853,10 +1855,11 @@ class Druid(Az):
         if self.form == "bear":
             dire = self.level >= 14
             q = armor_quality(self.level)                            # magic armor bonuses still apply in forms
-            bear = 20 if dire else (20 if self.level >= 9 else (19 if self.level >= 5 else 18))   # Bear 18/19/20, Dire Bear 20
+            bear = Druid.DIRE_AC if dire else (20 if self.level >= 9 else (19 if self.level >= 5 else 18))   # Bear 18/19/20, Dire Bear (chapter value)
             self.ac = (max(bear, self.base_ac + (4 if dire else 3)) + q + getattr(self, "_buff_ac", 0) + self.tal("thick_hide")
                        + (1 if self.level >= 20 else 0))             # Archdruid: +1 AC in Bear Form
-            extra = 3 * self.level + self.tal("heart_of_wild") * self.level + (self.level if self.level >= 20 else 0)   # Bear and Dire Bear: +3 x level
+            extra = ((Druid.DIRE_HP if dire else 3) * self.level + self.tal("heart_of_wild") * self.level
+                     + (self.level if self.level >= 20 else 0))       # Bear +3 x level; Dire Bear (chapter value)
             self.max_hp += extra
             self.hp += extra
             self.rage = 4 if self.level >= 20 else 1

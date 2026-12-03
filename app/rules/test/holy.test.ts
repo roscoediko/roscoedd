@@ -75,10 +75,10 @@ describe("balance pass", () => {
     expect(s.hpMax - w12).toBeGreaterThan(13 + 5);
     expect(s.attacks[0].damage).toBe("1d8 + 3 slashing + 5 veteran");
   });
-  it("Dire Bear adds 3 x level", () => {
+  it("Dire Bear adds 4 x level", () => {
     let d = make("druid", 14, {});
     const base = derive(d, data).hpMax;
     d = shift(d, data, "dire-bear").character;
-    expect(derive(d, data).hpMax - base).toBe(42);
+    expect(derive(d, data).hpMax - base).toBe(56);
   });
 });

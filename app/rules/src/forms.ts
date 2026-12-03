@@ -20,7 +20,7 @@ export const FORMS: FormDef[] = [
     text: "Rage like a warrior (max 10). Claws have the Sap mastery." },
   { id: "aquatic", name: "Aquatic Form", level: 6, ac: (_l, n) => n, hpPerLevel: 0, spells: "none", text: "Swim speed 60 feet; you breathe underwater." },
   { id: "travel", name: "Travel Form", level: 10, ac: (_l, n) => n, hpPerLevel: 0, spells: "none", text: "Speed 60 feet. You can't attack." },
-  { id: "dire-bear", name: "Dire Bear Form", level: 14, ac: (_l, n) => Math.max(20, n + 4), hpPerLevel: 3, resource: "rage", spells: "none",
+  { id: "dire-bear", name: "Dire Bear Form", level: 14, ac: (_l, n) => Math.max(20, n + 4), hpPerLevel: 4, resource: "rage", spells: "none",
     text: "Replaces Bear Form. Rage (max 10)." },
   { id: "moonkin", name: "Moonkin Form", level: 1, ac: (_l, n) => n + 3, hpPerLevel: 0,
     spells: ["wrath", "starfire", "moonfire", "insect-swarm", "hurricane", "entangling-roots", "faerie-fire"],

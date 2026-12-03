@@ -71,7 +71,7 @@ A form's AC also adds any magic AC bonus from your armor (a Rare chest +1, an Ep
 | Form | AC | Other effects |
 |---|---|---|
 | **Bear** (3rd) | 18 (19 at 5th level, 20 at 9th), or your normal AC + 3 if higher | Your hit point maximum increases by three times your druid level. You gain Rage like a warrior (max 10). |
-| **Dire Bear** (14th) | 20, or your normal AC + 4 if higher | Your hit point maximum increases by three times your druid level. |
+| **Dire Bear** (14th) | 20, or your normal AC + 4 if higher | Your hit point maximum increases by **four** times your druid level. |
 | **Aquatic** (6th) | Normal | Swim speed 60 feet. You can breathe underwater. |
 | **Cat** (1st) | 16 (17 at 9th level, 18 at 14th), or your normal AC if higher | Your hit point maximum increases by twice your druid level. Your speed increases by 10 feet. When you take the Attack action, you can make one extra claw attack (no ability modifier to its damage), like the Nick mastery. You use Energy (max 10, +6 per turn) and Combo Points (max 5). You can use Prowl (as the rogue's Stealth). |
 | **Travel** (10th) | Normal | Your speed is 60 feet. You can't attack. |
