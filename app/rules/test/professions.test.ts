@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
+  recipeForItem, bagOf, isGearRecipe,
+  grantNode,
   abandonProject, addItem, advanceProfession, chooseProfession, craft, craftBases, derive, disenchant, equip, gather, knownRecipes, learnRecipe,
   longRest, material, parseMaterials, professionBonus, professionsOf, recipeOutputs, smelt, startProject, workProject, type Character,
 } from "../src";
@@ -41,7 +43,10 @@ describe("gathering and smelting", () => {
     const ore = c.inventory.find((i) => i.ref === "mat:ore:1")!;
     expect(ore.qty).toBeGreaterThanOrEqual(3);
     expect(c.professions![0].marks).toBe(1);
+    expect(gather(c, data, "mining", { tier: 1, total: 16 }).error).toMatch(/already gathered/); // once per long rest
+    c = grantNode(c, data, "mining").character; // ...unless the DM places a node
     c = gather(c, data, "mining", { tier: 1, total: 16, natural: 14 }, seeded(4)).character;
+    expect(c.professions![0].nodes ?? 0).toBe(0);
     expect(c.professions![0].marks).toBe(1); // one mark per day
     expect(c.inventory.some((i) => i.loot?.text?.startsWith("Rare find"))).toBe(true);
     c = longRest(c, data).character;
@@ -56,6 +61,9 @@ describe("gathering and smelting", () => {
     const c = gather(withProf(make("rogue", 1, {}), "skinning"), data, "skinning", { creatureLevel: 3, total: 15, extra: 2 }, seeded(2)).character;
     expect(c.inventory.find((i) => i.ref === "mat:leather:1")!.qty).toBeGreaterThanOrEqual(5);
     expect(c.inventory.find((i) => i.ref === "mat:meat:1")!.qty).toBe(1);
+    // skinning is once per fight, not once per long rest
+    expect(gather(c, data, "skinning", { creatureLevel: 3, total: 15 }).error).toBeUndefined();
+    expect(grantNode(c, data, "skinning").error).toMatch(/herbalism, mining and fishing/);
   });
 });
 
@@ -157,5 +165,46 @@ describe("craftBases", () => {
     expect(names).not.toContain("Hide");
     const r2 = bs.recipes.find((r) => r.bySize && r.rank === 2)!;
     expect(craftBases(d, "blacksmithing", r2).map((b) => b.name)).toContain("Plate");
+  });
+});
+
+describe("recipe items", () => {
+  it("match ★ recipes by their classic names too", () => {
+    const c = { ...make("mage", 15, {}), professions: [{ id: "enchanting", rank: 4, marks: 0 }, { id: "tailoring", rank: 4, marks: 0 }] };
+    expect(recipeForItem(c, data, { name: "Formula: Enchant Weapon - Crusader" })?.recipe.id).toBe("weapon-crusader");
+    expect(recipeForItem(c, data, { name: "Formula: Enchant Chest - Greater Stats" })?.recipe.id).toBe("chest-greater-stats");
+    expect(recipeForItem(c, data, { name: "Pattern: Mooncloth Robe" })?.recipe.id).toBe("mooncloth-robe-mooncloth-bag-16");
+    expect(recipeForItem(c, data, { name: "Recipe: Something Else" })).toBeNull();
+  });
+});
+
+describe("gear recipes that also make a bag", () => {
+  const tailor = (rank: number, star?: string) => ({ ...make("mage", 15, {}), money: 100000, professions: [{ id: "tailoring", rank, marks: 0 }], recipes: star ? [star] : [] }) as Character;
+  const mooncloth = "mooncloth-robe-mooncloth-bag-16";
+  it("the robe is a ★ project with its fixed gear points; the bag is crafted at once", () => {
+    const r = data.professions.find((p) => p.id === "tailoring")!.recipes.find((x) => x.id === mooncloth)!;
+    expect(isGearRecipe(r)).toBe(true);
+    expect(bagOf(r)?.name).toBe("Mooncloth Bag (16 slots)");
+    const c = tailor(4, mooncloth);
+    for (const [name, qty] of [["Mooncloth", 8], ["Purple Dye", 2]] as const) addItem(c, { name, qty });
+    addItem(c, material("cloth", 4, 8));
+    const p = startProject(c, data, "tailoring", mooncloth, { base: "armor:robe-or-vestments", name: "Mooncloth Robe" });
+    expect(p.error).toBeUndefined();
+    expect(p.character.projects![0]).toMatchObject({ cost: 5, star: true });
+    expect(p.character.projects![0].output.loot).toMatchObject({ quality: "rare", scores: { spi: 1, int: 1 } });
+    expect(p.character.projects![0].output.loot?.text).not.toMatch(/bag/);
+    expect(craft(c, data, "tailoring", mooncloth, { total: 25, natural: 15 }).error).toMatch(/project/);
+    const bag = craft(c, data, "tailoring", mooncloth, { total: 25, natural: 15, output: "Mooncloth Bag (16 slots)" });
+    expect(bag.error).toBeUndefined();
+    expect(bag.character.inventory.find((i) => i.name === "Mooncloth Bag (16 slots)")).toBeTruthy();
+    expect(bag.character.inventory.find((i) => i.name === "Mooncloth")!.qty).toBe(4);
+  });
+  it("the Linen Bag uses its own listed materials", () => {
+    const r = data.professions.find((p) => p.id === "tailoring")!.recipes.find((x) => x.rank === 1 && x.bySize)!;
+    expect(bagOf(r)).toEqual({ name: "Linen Bag (6 slots)", materials: "1 Cloth I + 5c" });
+    const c = give(tailor(1), material("cloth", 1, 2));
+    const out = craft(c, data, "tailoring", r.id, { take10: true, output: "Linen Bag (6 slots)" }).character;
+    expect(out.inventory.find((i) => i.ref === "mat:cloth:1")!.qty).toBe(1);
+    expect(out.inventory.some((i) => i.name === "Linen Bag (6 slots)")).toBe(true);
   });
 });

@@ -7,7 +7,7 @@ import { extname, join, normalize, resolve } from "node:path";
 import { WebSocketServer, type WebSocket } from "ws";
 import {
   applyLevelUp, addItem, WORN_SLOTS, formatMoney,
-  chooseProfession, advanceProfession, gather, smelt, craft, startProject, workProject, abandonProject, learnRecipe, disenchant, recipeForItem,
+  chooseProfession, advanceProfession, gather, smelt, craft, startProject, workProject, abandonProject, learnRecipe, disenchant, recipeForItem, grantNode,
   ABILITY_IDS, addComboPoints, changeStance, deathSave, derive, endCombat, endTurn, freshState, gainResource,
   heal, longRest, setTempHp, startingGear, useItem, removeBuff, addBuff, clearBuffs, weaponAttack, normalizeInventory, setTalents, respec, talentProblems,
   advance, current, derive as deriveSheet, emptyEncounter, receive, removeEntry, startTurn, tickBuff, toggleEconomy, upsert,
@@ -209,6 +209,9 @@ function applyAction(c: Character, data: GameData, a: any, acc: Account, shopOpe
     case "teachRecipe":
       if (acc.role !== "dm") throw new HttpError(403, "Only the DM can teach a ★ recipe.");
       return learnRecipe(c, data, String(a.recipeId));
+    case "grantNode":
+      if (acc.role !== "dm") throw new HttpError(403, "Only the DM can place a gathering node.");
+      return grantNode(c, data, String(a.profession));
     case "disenchant": return disenchant(c, data, String(a.uid));
     case "useTracker": return useTracker(c, data, String(a.trackerId), { total: a.total == null ? undefined : Math.abs(n(a.total)) });
     case "startCombat": return startCombat(c, data, { initiative: a.initiative == null ? undefined : n(a.initiative) });

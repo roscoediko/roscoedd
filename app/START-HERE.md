@@ -56,11 +56,11 @@ If the laptop has internet, it updates itself first (lines starting with `[updat
 Each character's **Professions** tab handles Chapter 5:
 
 - **Choosing.** Players pick one primary profession at 1st level and a second at 3rd. Cooking, First Aid and Fishing come free.
-- **Gathering.** Mining, Herbalism, Skinning and Fishing roll from the tab. The app doesn't limit how often: you decide when there's a node or a skinnable kill.
+- **Gathering.** Mining, Herbalism and Fishing can each be used once per long rest. To give a player another try (an ore vein, a herb patch, a fishing pool), open their Professions tab and press **Place a node (DM)**. Skinning is once per fight instead, so it isn't limited.
 - **Crafting.** Potions, bandages and food can use Take 10 or a roll. Gear is a project worked one session per long rest, or three per downtime day. Enchantments go onto gear the character is wearing.
 - **Ranks.** A success at the character's own tier earns a practice mark, at most one a day. Five marks plus the level and the trainer's fee unlock the next rank. Artisan trainers usually need a quest first.
-- **★ recipes.** Drop the recipe item as loot (named like "Recipe: Elixir of Giants") and the player learns it from the tab. You can also teach one directly from the "★ recipes to find" list.
-- **Disenchanting.** Enchanters turn green or better gear into dust, shards and crystals.
+- **★ recipes.** Drop the recipe item as loot (named like "Formula: Enchant Weapon - Crusader" or "Pattern: Mooncloth Robe") and the player presses **Learn** on it in their bags. You can also teach one directly from the "★ recipes to find" list.
+- **Disenchanting.** Enchanters turn green or better gear into dust, shards and crystals, from the item in their bags.
 
 ## Leveling up
 

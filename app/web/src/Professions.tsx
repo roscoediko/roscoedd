@@ -3,7 +3,7 @@
 
 import { useState } from "react";
 import {
-  RANK_FEE, RANK_LEVEL, RANK_NAMES, ROMAN, TIER_DC, craftBases, craftSuffixes, enchantSlot, formatMoney, isGearRecipe, knownRecipes, materialInfo,
+  RANK_FEE, RANK_LEVEL, RANK_NAMES, ROMAN, TIER_DC, bagOf, canGather, craftBases, craftSuffixes, enchantSlot, formatMoney, isGearRecipe, knownRecipes, materialInfo,
   missing, parseMaterials, primarySlots, professionBonus, professionsOf, recipeForItem, recipeOutputs, tierForLevel,
   type Character, type CraftProject, type ProfessionDef, type ProfessionState, type RecipeDef,
 } from "@azeroth/rules";
@@ -125,7 +125,7 @@ function ProfessionCard({ ctx, c, p, act, rollCheck }: {
               {p.def.perks.map((k) => <li key={k.rank} className={k.rank <= p.rank ? "" : "muted"}><strong>{RANK_NAMES[k.rank]}:</strong> <Text text={k.text} inlineOnly /></li>)}
             </ul>
           )}
-          {gathering && <Gather c={c} p={p} act={act} rollCheck={rollCheck} />}
+          {gathering && <Gather c={c} p={p} act={act} rollCheck={rollCheck} dm={ctx.account.role === "dm"} />}
           {p.id === "mining" && <Smelt c={c} p={p} act={act} />}
           {p.def.recipes.length > 0 && <Recipes ctx={ctx} c={c} p={p} act={act} rollCheck={rollCheck} />}
           {p.id === "enchanting" && <Disenchant c={c} act={act} />}
@@ -135,12 +135,15 @@ function ProfessionCard({ ctx, c, p, act, rollCheck }: {
   );
 }
 
-function Gather({ c, p, act, rollCheck }: { c: Character; p: Prof; act: (a: Record<string, unknown>) => Promise<boolean>; rollCheck: (p: Prof, t: string, s: (total: number, nat: number) => void) => void }) {
+function Gather({ c, p, act, rollCheck, dm }: { c: Character; p: Prof; act: (a: Record<string, unknown>) => Promise<boolean>; rollCheck: (p: Prof, t: string, s: (total: number, nat: number) => void) => void; dm: boolean }) {
   const [tier, setTier] = useState(Math.min(p.rank, tierForLevel(c.level)));
   const [lvl, setLvl] = useState(c.level);
   const [extra, setExtra] = useState(0);
   const skin = p.id === "skinning";
   const t = skin ? tierForLevel(lvl) : tier;
+  const may = canGather(c, p.id);
+  const limited = p.id !== "skinning";
+  const nodes = p.nodes ?? 0;
   const verb = p.id === "fishing" ? "Fish" : skin ? "Skin" : p.id === "mining" ? "Mine" : "Gather herbs";
   return (
     <div className="row wrap gather">
@@ -152,11 +155,13 @@ function Gather({ c, p, act, rollCheck }: { c: Character; p: Prof; act: (a: Reco
       ) : (
         <label className="small">Zone tier <select value={tier} onChange={(e) => setTier(Number(e.target.value))}>{[1, 2, 3, 4].filter((x) => x <= p.rank).map((x) => <option key={x} value={x}>Tier {ROMAN[x]} (DC {TIER_DC[x]})</option>)}</select></label>
       )}
-      <button className="primary small" disabled={t > p.rank} title={t > p.rank ? `Needs ${RANK_NAMES[t]}` : ""}
+      <button className="primary small" disabled={t > p.rank || !may.ok} title={t > p.rank ? `Needs ${RANK_NAMES[t]}` : may.why ?? ""}
         onClick={() => rollCheck(p, verb, (total, natural) => act({ type: "gather", profession: p.id, tier, creatureLevel: lvl, extra, total, natural }))}>
-        {verb} (DC {TIER_DC[t]})
+        {verb} (DC {TIER_DC[t]}){may.node ? " at the DM's node" : ""}
       </button>
-      <span className="muted small">{p.id === "fishing" ? "During a rest by water. Success: 1d4 fish." : "Once per long rest in the wild, or at a node the DM places. Fail: 1 unit; success: 1d4 + proficiency; beat the DC by 5: a rare find."}</span>
+      {limited && <span className={`tag ${may.ok ? "" : "warn"}`}>{!p.gathered ? "Ready" : nodes ? `${nodes} node${nodes > 1 ? "s" : ""} placed` : "Used: wait for a long rest"}</span>}
+      {limited && dm && <button className="ghost small" onClick={() => act({ type: "grantNode", profession: p.id })}>Place a node (DM)</button>}
+      <span className="muted small">{p.id === "fishing" ? "Once per long rest, by water, or at a pool the DM places. Success: 1d4 fish." : skin ? "Once per fight, for the toughest skinnable creature. Each other skinnable creature adds 1 unit." : "Once per long rest in the wild, or at each node the DM places. Fail: 1 unit; success: 1d4 + proficiency; beat the DC by 5: a rare find."}</span>
     </div>
   );
 }
@@ -220,6 +225,8 @@ function RecipeDetail({ ctx, c, p, r, act, rollCheck }: {
   const gear = isGearRecipe(r);
   const req = parseMaterials(r.materials, p.id);
   const short = gear && r.bySize ? [] : missing(c, req);
+  const bag = bagOf(r);
+  const bagShort = bag ? missing(c, parseMaterials(bag.materials, p.id)) : [];
   const outs = recipeOutputs(d, r);
   const [output, setOutput] = useState(outs[0]?.name ?? "");
   const ench = enchantSlot(r);
@@ -228,6 +235,7 @@ function RecipeDetail({ ctx, c, p, r, act, rollCheck }: {
   const auto = r.rank < p.rank && !r.star;
   const dc = TIER_DC[r.rank] + (r.star ? 2 : 0);
   const send = (extra: Record<string, unknown>) => act({ type: "craft", profession: p.id, recipeId: r.id, output, slot: slot || undefined, ability, ...extra });
+  // (a bag's output name comes in `extra` and overrides the select)
   const enchSlots: Record<string, [string, string][]> = {
     Chest: [["armor", "Chest armor"]], Weapon: [["mainHand", "Main hand"], ["offHand", "Off hand"], ["ranged", "Ranged"]],
     Cloak: [["back", "Cloak"]], Boots: [["feet", "Boots"]], "Bracers or Gloves": [["wrists", "Bracers"], ["hands", "Gloves"]],
@@ -237,6 +245,17 @@ function RecipeDetail({ ctx, c, p, r, act, rollCheck }: {
       <p><strong>Materials:</strong> {r.bySize ? "by size (below)" : r.materials}{r.yield > 1 && !gear ? ` · makes ${r.yield}` : ""}</p>
       <p><Text text={r.effect} inlineOnly /></p>
       {short.length > 0 && <p className="error">You need {short.join(", ")}.</p>}
+      {gear && bag && (
+        <div className="row wrap">
+          <span>Or make a <strong>{bag.name}</strong> now ({bag.materials}){bagShort.length ? <span className="error"> · you need {bagShort.join(", ")}</span> : ""}:</span>
+          {auto ? <button className="small" disabled={bagShort.length > 0} onClick={() => send({ take10: true, output: bag.name })}>Craft the bag</button> : (
+            <>
+              {!r.star && <button className="small" disabled={bagShort.length > 0} onClick={() => send({ take10: true, output: bag.name })}>Take 10 for the bag</button>}
+              <button className="small" disabled={bagShort.length > 0} onClick={() => rollCheck(p, bag.name, (total, natural) => send({ total, natural, output: bag.name }))}>Roll for the bag (DC {dc})</button>
+            </>
+          )}
+        </div>
+      )}
       {gear ? <StartProject ctx={ctx} c={c} p={p} r={r} act={act} /> : (
         <div className="row wrap">
           {outs.length > 1 && <select value={output} onChange={(e) => setOutput(e.target.value)} aria-label="Make which">{outs.map((o) => <option key={o.name}>{o.name}</option>)}</select>}

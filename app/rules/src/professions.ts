@@ -67,7 +67,8 @@ function takeRef(c: Character, ref: string, qty: number) {
 /** A named item in the bags ("Black Lotus", "Shard", "Arcanite Bar"). */
 const findNamed = (c: Character, name: string) => {
   const n = name.toLowerCase().replace(/s$/, "");
-  return c.inventory.filter((i) => !i.ref?.startsWith("mat:") && i.name.toLowerCase().includes(n));
+  // Never gear: a finished Mooncloth Robe isn't Mooncloth.
+  return c.inventory.filter((i) => !i.ref?.startsWith("mat:") && !i.loot?.slot && !/^(weapon|armor):/.test(i.ref ?? "") && i.name.toLowerCase().includes(n));
 };
 
 // ----------------------------------------------------------------- the professions a character has
@@ -85,8 +86,9 @@ export function professionsOf(c: Character, data: GameData): (ProfessionState & 
 const stateOf = (c: Character, data: GameData, id: string) => professionsOf(c, data).find((p) => p.id === id);
 function putState(c: Character, s: ProfessionState) {
   const own = c.professions ?? [];
-  c.professions = own.some((p) => p.id === s.id) ? own.map((p) => (p.id === s.id ? { id: s.id, rank: s.rank, marks: s.marks, marked: s.marked } : p))
-    : [...own, { id: s.id, rank: s.rank, marks: s.marks, marked: s.marked }];
+  const keep: ProfessionState = { id: s.id, rank: s.rank, marks: s.marks, marked: s.marked, gathered: s.gathered, nodes: s.nodes };
+  for (const k of Object.keys(keep) as (keyof ProfessionState)[]) if (keep[k] === undefined || keep[k] === false || (k === "nodes" && !keep[k])) delete keep[k];
+  c.professions = own.some((p) => p.id === s.id) ? own.map((p) => (p.id === s.id ? keep : p)) : [...own, keep];
 }
 /** Profession check bonus: ability modifier + proficiency bonus (it counts as a tool proficiency). */
 export function professionBonus(c: Character, data: GameData, id: string): number {
@@ -138,7 +140,29 @@ function mark(c: Character, data: GameData, id: string, tier: number, always = f
 }
 /** A long rest is a new day for practice marks. */
 export function resetProfessionDay(c: Character): Character {
-  return c.professions?.some((p) => p.marked) ? { ...c, professions: c.professions.map((p) => ({ ...p, marked: false })) } : c;
+  return c.professions?.some((p) => p.marked || p.gathered) ? { ...c, professions: c.professions.map((p) => ({ ...p, marked: false, gathered: false })) } : c;
+}
+
+/** Gathering professions limited to once per long rest (skinning is once per fight instead). */
+export const LIMITED_GATHER = ["herbalism", "mining", "fishing"];
+/** Can this character gather now? Says why not. */
+export function canGather(c: Character, id: string): { ok: boolean; node: boolean; why?: string } {
+  if (!LIMITED_GATHER.includes(id)) return { ok: true, node: false };
+  const p = c.professions?.find((x) => x.id === id) ?? { id, rank: 1, marks: 0 } as ProfessionState;
+  if (!p.gathered) return { ok: true, node: false };
+  if ((p.nodes ?? 0) > 0) return { ok: true, node: true };
+  return { ok: false, node: false, why: "You've already gathered since your last long rest. The DM can place a node for another try." };
+}
+/** DM: place a node (ore vein, herb patch, fishing pool) for one extra gather. */
+export function grantNode(orig: Character, data: GameData, id: string): R {
+  if (!LIMITED_GATHER.includes(id)) return fail(orig, "Nodes are for herbalism, mining and fishing.");
+  const p = stateOf(orig, data, id);
+  if (!p) return fail(orig, `${orig.name} doesn't know ${profDef(data, id)?.name ?? id}.`);
+  const c = clone(orig);
+  const { def: _def, ...st } = p;
+  putState(c, { ...st, nodes: (st.nodes ?? 0) + 1 });
+  const what = id === "mining" ? "an ore vein" : id === "herbalism" ? "a herb patch" : "a fishing pool";
+  return done(c, `The DM places ${what} for ${c.name}.`);
 }
 
 // ----------------------------------------------------------------- gathering
@@ -169,11 +193,17 @@ export function gather(orig: Character, data: GameData, id: string, opts: CheckR
   if (!p || !type) return fail(orig, "That isn't a gathering profession you have.");
   const tier = id === "skinning" ? tierForLevel(opts.creatureLevel ?? orig.level) : Math.max(1, Math.min(4, Math.trunc(opts.tier ?? tierForLevel(orig.level))));
   if (tier > p.rank) return fail(orig, `Tier ${ROMAN[tier]} needs ${RANK_NAMES[tier]} ${p.def.name}.`);
+  const may = canGather(orig, id);
+  if (!may.ok) return fail(orig, may.why!);
   if (opts.total == null) return fail(orig, "Roll the check first.");
   const total = Math.trunc(opts.total);
   const nat = opts.natural ?? 0;
   const dc = TIER_DC[tier];
   const c = clone(orig);
+  if (LIMITED_GATHER.includes(id)) {
+    const { def: _def, ...st } = p;
+    putState(c, may.node ? { ...st, nodes: (st.nodes ?? 1) - 1 } : { ...st, gathered: true });
+  }
   const got: string[] = [];
   const pb = data.rules.proficiencyBonus[String(c.level)];
   let success = total >= dc;
@@ -300,7 +330,17 @@ export function knownRecipes(c: Character, data: GameData, id: string): RecipeDe
   return p.def.recipes.filter((r) => r.rank <= p.rank && ((!r.star && !r.spec) || (c.recipes ?? []).includes(r.id)));
 }
 /** Is it gear (a project) rather than a consumable? */
-export const isGearRecipe = (r: RecipeDef) => r.bySize || (r.star && /\b(Rare|Epic) (items?|set|robe|greataxe|plate|mail|leather)|\bRare items\b|\bEpic\b|helm|breastplate|robe|gauntlets|leggings|vestments/i.test(`${r.name} ${r.effect}`) && !/bag|potion|flask|stone|charge|dragonling|device|cloaking/i.test(r.name));
+export const isGearRecipe = (r: RecipeDef) => r.bySize || (r.star && /\b(Rare|Epic) (items?|set|robe|greataxe|plate|mail|leather)|\bRare items\b|\bEpic\b|helm|breastplate|robe|gauntlets|leggings|vestments/i.test(`${r.name} ${r.effect}`)
+  && !/potion|flask|stone|charge|dragonling|device|cloaking/i.test(r.name) && !(/bag/i.test(r.name) && !/robe|gear/i.test(r.name)));
+/**
+ * A gear recipe that also makes a bag ("Linen gear (Common), Linen Bag (6 slots)", "Mooncloth Robe, Mooncloth Bag (16)"):
+ * the bag is crafted at once like a consumable, with its own materials when the recipe lists them.
+ */
+export function bagOf(r: RecipeDef): { name: string; materials: string } | null {
+  const m = r.name.match(/\b([A-Z][a-z]+ Bag)\s*\((\d+)(?: slots)?\)/);
+  if (!m || !isGearRecipe(r)) return null;
+  return { name: `${m[1]} (${m[2]} slots)`, materials: r.materials.match(/\(bag: ([^)]+)\)/)?.[1] ?? r.materials };
+}
 /** Enchantments are put on a piece of gear. */
 export const enchantSlot = (r: RecipeDef): string | null => r.name.match(/^(Chest|Weapon|Cloak|Boots|Bracers or Gloves):/)?.[1] ?? null;
 
@@ -348,8 +388,9 @@ export function craft(orig: Character, data: GameData, id: string, recipeId: str
   const p = stateOf(orig, data, id);
   const r = knownRecipes(orig, data, id).find((x) => x.id === recipeId);
   if (!p || !r) return fail(orig, "You don't know that recipe.");
-  if (isGearRecipe(r)) return fail(orig, "That's gear: start it as a project.");
-  const req = parseMaterials(r.materials, id);
+  const bag = bagOf(r);
+  if (isGearRecipe(r) && !(bag && opts.output === bag.name)) return fail(orig, "That's gear: start it as a project.");
+  const req = parseMaterials(bag ? bag.materials : r.materials, id);
   const short = missing(orig, req);
   if (short.length) return fail(orig, `You need ${short.join(", ")}.`);
   const ench = enchantSlot(r);
@@ -374,12 +415,12 @@ export function craft(orig: Character, data: GameData, id: string, recipeId: str
   if (ench && target) {
     note = applyEnchant(c, data, target, r, opts.ability);
   } else {
-    const outs = recipeOutputs(data, r);
+    const outs = bag ? [{ name: bag.name } as { name: string; ref?: string; per?: number }] : recipeOutputs(data, r);
     const out = outs.find((o) => o.name === opts.output) ?? outs[0];
     let n = r.yield * (chk.nat === 20 ? 2 : 1);
     if (id === "alchemy" && p.rank >= 2 && d(6, rng) === 6) { n += 1; note = " (Journeyman perk: one extra)"; }
     const item: Omit<InventoryItem, "uid"> = out.ref ? { name: out.name, qty: n * (out.per ?? 1), ref: out.ref }
-      : { name: out.name, qty: n, loot: { quality: "common", value: 0, text: r.effect } };
+      : { name: out.name, qty: n, loot: { quality: bag && r.star ? "rare" : "common", value: 0, text: bag ? `A ${bag.name.match(/\d+/)![0]}-slot bag.` : r.effect } };
     addItem(c, item);
     note = `: ${item.qty} × ${out.name}${chk.nat === 20 ? " (natural 20: double batch!)" : ""}${note}`;
   }
@@ -518,6 +559,7 @@ export function startProject(orig: Character, data: GameData, id: string, recipe
       suffixName = ` ${sfx}`;
     }
     if (/set|\+1 to weapon attack/i.test(r.effect) && !props.text) props.text = r.effect;
+    if (props.text) props.text = props.text.replace(/,? or an? \d+-slot bag/i, ""); // the bag is its own craft
   }
   const short = missing(orig, req);
   if (short.length) return fail(orig, `You need ${short.join(", ")}.`);
@@ -550,6 +592,13 @@ function starBonuses(effect: string): Partial<LootProps> {
   const names: Record<string, AbilityId> = { strength: "str", agility: "agi", stamina: "sta", intellect: "int", spirit: "spi" };
   const scores: Partial<Scores> = {};
   for (const m of effect.matchAll(/\+(\d) (Strength|Agility|Stamina|Intellect|Spirit)\b/gi)) scores[names[m[2].toLowerCase()]] = Number(m[1]);
+  // "2 gear points of Spirit and Intellect": spend the points like a suffix, first ability first.
+  const gp = effect.match(/(\d) gear points? of (Strength|Agility|Stamina|Intellect|Spirit)(?: and (Strength|Agility|Stamina|Intellect|Spirit))?/i);
+  if (gp && !Object.keys(scores).length) {
+    const [pts, a, b] = [Number(gp[1]), names[gp[2].toLowerCase()], gp[3] ? names[gp[3].toLowerCase()] : undefined];
+    if (!b) scores[a] = Math.min(2, pts);
+    else { scores[a] = pts >= 3 ? 2 : 1; if (pts >= 2) scores[b] = 1; }
+  }
   if (Object.keys(scores).length) out.scores = scores;
   const ac = effect.match(/\+(\d) AC/);
   if (ac) out.ac = Number(ac[1]);
@@ -617,10 +666,15 @@ const RECIPE_ITEM = /^(Recipe|Pattern|Plans|Formula|Schematic|Manual):\s*(.+)$/i
 export function recipeForItem(c: Character, data: GameData, item: { name: string }): { prof: ProfessionDef; recipe: RecipeDef } | null {
   const m = item.name.match(RECIPE_ITEM);
   if (!m) return null;
-  const want = m[2].toLowerCase().trim();
+  // "Formula: Enchant Weapon - Crusader" and "Formula: Weapon: Crusader" both name ★ Weapon: Crusader.
+  const norm = (t: string) => t.toLowerCase().replace(/\benchant\b/g, " ").replace(/[^a-z0-9]+/g, " ").trim();
+  const want = norm(m[2]);
+  if (!want) return null;
   for (const p of professionsOf(c, data))
-    for (const r of p.def.recipes)
-      if ((r.star || r.spec) && (r.name.toLowerCase().includes(want) || want.includes(r.name.toLowerCase().split(" (")[0]))) return { prof: p.def, recipe: r };
+    for (const r of p.def.recipes) {
+      const full = norm(r.name), head = norm(r.name.split(" (")[0]);
+      if ((r.star || r.spec) && (full.includes(want) || want.includes(head))) return { prof: p.def, recipe: r };
+    }
   return null;
 }
 export function learnRecipe(orig: Character, data: GameData, recipeId: string, fromUid?: string): R {

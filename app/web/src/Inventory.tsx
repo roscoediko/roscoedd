@@ -1,7 +1,7 @@
 // The Inventory tab: coins, what you're wearing, your bags (tap for details), and the shop.
 
 import { useState } from "react";
-import { WORN_SLOTS, formatMoney, itemInfo, lookup, shopItems, wornGear, type Character, type InventoryItem } from "@azeroth/rules";
+import { WORN_SLOTS, formatMoney, itemInfo, lookup, recipeForItem, shopItems, wornGear, type Character, type InventoryItem } from "@azeroth/rules";
 import type { Ctx } from "./App";
 
 export function InventoryTab({ ctx, c }: { ctx: Ctx; c: Character }) {
@@ -10,6 +10,7 @@ export function InventoryTab({ ctx, c }: { ctx: Ctx; c: Character }) {
   const [group, setGroup] = useState("Food and drink");
   const [search, setSearch] = useState("");
   const [qty, setQty] = useState<Record<string, number>>({});
+  const enchanter = (c.professions ?? []).some((p) => p.id === "enchanting");
   const d = ctx.data;
   const dm = ctx.account.role === "dm";
   const shop = shopItems(d);
@@ -63,11 +64,14 @@ export function InventoryTab({ ctx, c }: { ctx: Ctx; c: Character }) {
             const info = itemInfo(d, i);
             const use = lookup(d, i.ref);
             const usable = use && ["potion-heal", "potion-mana", "bandage", "cooked"].includes(use.kind);
+            const recipe = recipeForItem(c, d, i);
+            const canDisenchant = enchanter && !!i.loot?.slot && ["uncommon", "rare", "epic"].includes(i.loot.quality);
             return (
               <li key={i.uid} className="row between wrap">
                 <button className={`link name grow q-${i.loot?.quality ?? "common"}`} onClick={() => setOpen(open === i.uid ? null : i.uid)}>{i.name} <span className="muted small">×{i.qty}</span></button>
                 {usable && <button className="small" onClick={() => act({ type: "useItem", uid: i.uid })}>{use!.kind === "cooked" ? "Eat" : "Use"}</button>}
                 {info.slot && <button className="small" onClick={() => act({ type: "equip", uid: i.uid })}>{info.slot === "gear" ? "Wear" : "Equip"}</button>}
+                {recipe && <button className="small" title={`Learn ★ ${recipe.recipe.name} (${recipe.prof.name})`} onClick={() => act({ type: "learnRecipe", recipeId: recipe.recipe.id, uid: i.uid })}>Learn</button>}
                 {open === i.uid && (
                   <div className="rule small full">
                     <p>{info.detail}</p>
@@ -76,6 +80,7 @@ export function InventoryTab({ ctx, c }: { ctx: Ctx; c: Character }) {
                         <button className="ghost small" onClick={() => act({ type: "sell", uid: i.uid, qty: 1 })}>Sell 1 for {formatMoney(Math.floor(info.price / 4))}</button>
                       )}
                       {info.slot === "weapon" && <button className="ghost small" onClick={() => act({ type: "equip", uid: i.uid, slot: "offHand" })}>Equip in off hand</button>}
+                      {canDisenchant && <button className="ghost small" onClick={() => confirm(`Destroy ${i.name} for enchanting materials?`) && act({ type: "disenchant", uid: i.uid })}>Disenchant</button>}
                       <button className="ghost small" onClick={() => confirm(`Drop one ${i.name}?`) && act({ type: "discard", uid: i.uid, qty: 1 })}>Drop 1</button>
                     </div>
                   </div>

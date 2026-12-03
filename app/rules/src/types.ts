@@ -222,6 +222,10 @@ export interface ProfessionState {
   marks: number;
   /** A mark already earned for this profession today (resets at a long rest). */
   marked?: boolean;
+  /** Herbalism, mining, fishing: the once-per-long-rest gather is used. */
+  gathered?: boolean;
+  /** Extra nodes the DM has placed (a vein, a herb patch, a fishing pool): each allows one more gather. */
+  nodes?: number;
 }
 
 /** A gear project being built up over work sessions (Chapter 5, Crafting Gear). */
