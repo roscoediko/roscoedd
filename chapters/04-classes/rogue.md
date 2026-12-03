@@ -58,7 +58,7 @@ You fuel your techniques with **Energy**.
 
 Builders give you **Combo Points** on a creature. Finishers spend them.
 
-- **Gaining.** Builders and openers give you Combo Points on the creature they hit, as listed in each technique.
+- **Gaining.** Builders and openers give you Combo Points on the creature they hit, as listed in each technique. **A missed attack never gives Combo Points.**
 - **One target.** Your Combo Points are always on a single creature. If you gain Combo Points on a different creature, the old ones are lost.
 - **Maximum.** You can have at most 5 Combo Points.
 - **Spending.** A finisher spends **all** your Combo Points on its target, and its effect scales with the number spent. A finisher needs at least 1 Combo Point. **If a finisher's attack misses, you keep your Combo Points**: it's just a missed attack (you still spend its Energy).
@@ -177,11 +177,11 @@ Format: **Name** *(Type · Energy cost)*.
 
 **Backstab** *(Builder · 6 Energy; requires a dagger).* You can use this only if you have advantage on the attack, or if an ally of yours is within 5 feet of the target and isn't Incapacitated. Make a melee weapon attack. On a hit, it deals an extra **2d6** damage, and you gain 1 Combo Point. *Rank II: 4d6. Rank III: 6d6.*
 
-**Gouge** *(Builder · 4 Energy).* Make a melee weapon attack that deals no damage on a hit. Instead, the target must succeed on a Stamina saving throw or be Incapacitated until the start of your next turn. The effect also ends if the target takes damage. Either way, you gain 1 Combo Point. *Classic trick: Gouge, step behind, then Backstab next turn.*
+**Gouge** *(Builder · 4 Energy).* Make a melee weapon attack that deals no damage on a hit. Instead, the target must succeed on a Stamina saving throw or be Incapacitated until the start of your next turn. The effect also ends if the target takes damage. On a hit, you gain 1 Combo Point. *Classic trick: Gouge, step behind, then Backstab next turn.*
 
 **Ambush** *(Opener · 8 Energy; requires a dagger).* Make a melee weapon attack with advantage. On a hit, it deals an extra **3d6** damage, and you gain 1 Combo Point. *Rank II: 6d6. Rank III: 9d6.*
 
-**Cheap Shot** *(Opener · 6 Energy).* Make a melee weapon attack that deals no damage on a hit. Instead, the target must succeed on a Stamina saving throw or be Stunned until the end of your next turn. Hit or miss, you gain 2 Combo Points on the target.
+**Cheap Shot** *(Opener · 6 Energy).* Make a melee weapon attack that deals no damage on a hit. Instead, the target must succeed on a Stamina saving throw or be Stunned until the end of your next turn. On a hit, you gain 2 Combo Points on the target.
 
 **Garrote** *(Opener · 5 Energy).* Make a melee weapon attack. On a hit, the target bleeds: it takes **1d6** slashing damage at the start of each of its turns for 3 rounds, and it can't speak until the end of its next turn. You gain 1 Combo Point. Creatures without blood are immune to the bleed. *Rank II: 2d6. Rank III: 3d6.*
 

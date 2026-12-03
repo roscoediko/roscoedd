@@ -266,7 +266,7 @@
    "levels": [
     1
    ],
-   "text": "Builders give you **Combo Points** on a creature. Finishers spend them.\n\n- **Gaining.** Builders and openers give you Combo Points on the creature they hit, as listed in each technique.\n- **One target.** Your Combo Points are always on a single creature. If you gain Combo Points on a different creature, the old ones are lost.\n- **Maximum.** You can have at most 5 Combo Points.\n- **Spending.** A finisher spends **all** your Combo Points on its target, and its effect scales with the number spent. A finisher needs at least 1 Combo Point. **If a finisher's attack misses, you keep your Combo Points**: it's just a missed attack (you still spend its Energy).\n- **Losing.** Your Combo Points are lost when combat ends, or if the creature dies or moves more than 60 feet away from you."
+   "text": "Builders give you **Combo Points** on a creature. Finishers spend them.\n\n- **Gaining.** Builders and openers give you Combo Points on the creature they hit, as listed in each technique. **A missed attack never gives Combo Points.**\n- **One target.** Your Combo Points are always on a single creature. If you gain Combo Points on a different creature, the old ones are lost.\n- **Maximum.** You can have at most 5 Combo Points.\n- **Spending.** A finisher spends **all** your Combo Points on its target, and its effect scales with the number spent. A finisher needs at least 1 Combo Point. **If a finisher's attack misses, you keep your Combo Points**: it's just a missed attack (you still spend its Energy).\n- **Losing.** Your Combo Points are lost when combat ends, or if the creature dies or moves more than 60 feet away from you."
   },
   {
    "id": "stealth",
@@ -449,7 +449,7 @@
     "Builder",
     "4 Energy"
    ],
-   "text": "Make a melee weapon attack that deals no damage on a hit. Instead, the target must succeed on a Stamina saving throw or be Incapacitated until the start of your next turn. The effect also ends if the target takes damage. Either way, you gain 1 Combo Point. *Classic trick: Gouge, step behind, then Backstab next turn.*",
+   "text": "Make a melee weapon attack that deals no damage on a hit. Instead, the target must succeed on a Stamina saving throw or be Incapacitated until the start of your next turn. The effect also ends if the target takes damage. On a hit, you gain 1 Combo Point. *Classic trick: Gouge, step behind, then Backstab next turn.*",
    "action": null,
    "type": "Builder",
    "cost": {
@@ -498,7 +498,7 @@
     "Opener",
     "6 Energy"
    ],
-   "text": "Make a melee weapon attack that deals no damage on a hit. Instead, the target must succeed on a Stamina saving throw or be Stunned until the end of your next turn. Hit or miss, you gain 2 Combo Points on the target.",
+   "text": "Make a melee weapon attack that deals no damage on a hit. Instead, the target must succeed on a Stamina saving throw or be Stunned until the end of your next turn. On a hit, you gain 2 Combo Points on the target.",
    "action": null,
    "type": "Opener",
    "cost": {

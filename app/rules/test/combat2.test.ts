@@ -34,7 +34,7 @@ describe("limits", () => {
     let c = startCombat(make("rogue", lvl, {}), data).character;
     expect(useAbility(c, data, "cheap-shot", { hit: true }).error).toMatch(/Stealth/);
     c.state.conditions.push("stealthed");
-    c = useAbility(c, data, "cheap-shot", { hit: false, target: "orc" }).character;
+    c = useAbility(c, data, "cheap-shot", { hit: true, target: "orc" }).character;
     expect(c.state.comboPoints).toBe(2);
     expect(c.state.conditions).not.toContain("stealthed");
   });

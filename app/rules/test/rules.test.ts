@@ -210,9 +210,12 @@ describe("hits, misses and Combo Points", () => {
     c = useAbility(c, data, "sinister-strike", { hit: false }).character;
     expect(c.state.comboPoints).toBe(1);
   });
-  it("Gouge gives its Combo Point either way", () => {
+  it("a missed Gouge gives no Combo Point; a hit does", () => {
     let c = startCombat(make("rogue", 2, {}), data).character;
     c = useAbility(c, data, "gouge", { hit: false }).character;
+    expect(c.state.comboPoints).toBe(0);
+    c = endTurn(c, data).character;
+    c = useAbility(c, data, "gouge", { hit: true }).character;
     expect(c.state.comboPoints).toBe(1);
   });
   it("Warriors gain 1 Rage on a weapon hit and when damaged in combat", () => {
