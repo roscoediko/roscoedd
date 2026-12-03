@@ -244,6 +244,16 @@ function Board({ ctx, scene: full, run, onError, screen, aligning, onAligned }: 
     return () => removeEventListener("resize", fit);
   }, [screen, scene.id]);
 
+  // While the view moves (pan, zoom, pinch), flames hold still: it keeps moving smooth on any laptop.
+  const stillTimer = useRef<number>();
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    el.classList.add("moving");
+    clearTimeout(stillTimer.current);
+    stillTimer.current = window.setTimeout(() => el.classList.remove("moving"), 350);
+  }, [view]);
+
   const zoomAt = (factor: number, cx?: number, cy?: number) => {
     const r = box.current!.getBoundingClientRect();
     const px = cx ?? r.left + r.width / 2, py = cy ?? r.top + r.height / 2;

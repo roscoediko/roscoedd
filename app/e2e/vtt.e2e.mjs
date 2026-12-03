@@ -622,7 +622,7 @@ await part("Lighting", async () => {
   check("tapping places a wall torch (20/20 ft, flickering)", torch && torch.light.bright === 20 && torch.light.flicker && torch.name === "Wall torch");
   check("…which lights the statue for players", await until(() => seesStatue(aTok)));
   check("players get its light but not its marker", (await sceneNamed("Cave", aTok)).lights.some((l) => l.id === torch.id) && !(await sceneNamed("Cave", aTok)).tokens.some((t) => t.id === torch.id));
-  check("its glow flickers on their screen", await until(async () => (await ana.locator(".glow-svg circle.flicker").count()) >= 1));
+  check("its glow flickers on their screen", await until(async () => (await ana.locator(".glow-svg.flicker circle").count()) >= 1));
   await tool(dm, "Move");
   const m = await dm.locator(".light-marker").boundingBox();
   await dm.mouse.click(m.x + m.width / 2, m.y + m.height / 2);

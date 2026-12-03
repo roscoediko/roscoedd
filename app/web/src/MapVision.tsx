@@ -1,7 +1,7 @@
 // What the map draws for Phase 3: darkness from walls and light, the DM's walls, doors anyone can open,
 // pen drawings, and hand-drawn fog. All positions are in squares; `px` turns them into map pixels.
 
-import { useMemo } from "react";
+import { memo, useMemo } from "react";
 import {
   canSee, fogged, sceneLights, sceneViewers, sightPolygon,
   type Drawing, type FogArea, type Pt, type SceneView, type Viewer, type Wall,
@@ -172,7 +172,7 @@ export function FogPieces({ scene, areas }: { scene: SceneView; areas: FogArea[]
  * (bright near the source, dim in the outer ring), and darkvision gives a grey, dim-light circle. Walls stop light.
  * `see` is how much the DM sees through the dark (0 for players).
  */
-export function LightingLayer({ scene, viewers, see }: { scene: SceneView; viewers: Viewer[]; see: boolean }) {
+export const LightingLayer = memo(function LightingLayer({ scene, viewers, see }: { scene: SceneView; viewers: Viewer[]; see: boolean }) {
   const lighting = scene.vision?.lighting ?? "bright";
   const g = scene.grid;
   const b = bounds(scene);
@@ -230,13 +230,19 @@ export function LightingLayer({ scene, viewers, see }: { scene: SceneView; viewe
         </defs>
         <rect width={scene.width} height={scene.height} fill="#05040a" opacity={base} mask={`url(#${id}-m)`} />
       </svg>
-      {/* The colour of each light, blended over the map: warm flames that flicker, cold magic that doesn't. */}
-      <svg className="glow-svg" width={scene.width} height={scene.height}>
-        {shapes.lights.map(({ l }, i) => (
-          <circle key={l.id} className={l.flicker ? "flicker" : ""} style={{ animationDelay: `${(i * 0.37) % 2}s` }}
-            cx={cx(l.at)} cy={cy(l.at)} r={(l.bright + l.dim) * g.size} fill={`url(#${id}-glow-${l.id})`} clipPath={`url(#${id}-c-${l.id})`} />
-        ))}
-      </svg>
+      {/* The colour of each light, blended over the map: warm flames that flicker, cold magic that doesn't.
+          Flames share three layers, each flickering in its own rhythm; only their opacity changes, which is cheap. */}
+      {[null, 0, 1, 2].map((group) => {
+        const mine = shapes.lights.filter(({ l }, i) => (group == null ? !l.flicker : l.flicker && i % 3 === group));
+        if (!mine.length) return null;
+        return (
+          <svg key={String(group)} className={`glow-svg ${group == null ? "" : `flicker f${group}`}`} width={scene.width} height={scene.height}>
+            {mine.map(({ l }) => (
+              <circle key={l.id} cx={cx(l.at)} cy={cy(l.at)} r={(l.bright + l.dim) * g.size} fill={`url(#${id}-glow-${l.id})`} clipPath={`url(#${id}-c-${l.id})`} />
+            ))}
+          </svg>
+        );
+      })}
     </>
   );
-}
+}, (a, b) => a.scene === b.scene && a.see === b.see && JSON.stringify(a.viewers) === JSON.stringify(b.viewers));
