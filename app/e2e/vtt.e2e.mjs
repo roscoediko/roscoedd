@@ -689,6 +689,33 @@ await part("Drawing", async () => {
   await tool(dm, "Move");
 });
 
+await part("Handouts", async () => {
+  const poster = await makePng(dm, "poster.png", 300, 400, "g.fillStyle='#e8d3a0';g.fillRect(0,0,w,h);g.fillStyle='#3a2a14';g.font='bold 40px serif';g.fillText('WANTED',50,80)");
+  await dm.click(".top .handouts-btn");
+  await dm.click("text=+ New handout");
+  await dm.fill('.handout-editor input', "Wanted: Garrick Rusk");
+  await dm.fill('.handout-editor textarea', "Fifty copper, dead or alive.\n— Marshal Dughan");
+  await dm.setInputFiles('.handout-editor label:has-text("Add a picture") input', poster);
+  await until(async () => (await dm.locator(".handout-thumb").count()) === 1);
+  await dm.locator(".handout-editor label", { hasText: "Everyone" }).locator("input").uncheck();
+  await dm.locator(".handout-editor label", { hasText: "Ana" }).locator("input").check();
+  await dm.click(".handout-editor >> text=Save and show");
+  check("the handout pops up for the player it's for", await until(async () => (await ana.locator(".handout h3", { hasText: "Wanted" }).count()) === 1));
+  check("…with its picture and text", (await ana.locator(".handout img.handout-img").count()) === 1 && (await ana.locator(".handout-text").textContent()).includes("dead or alive"));
+  check("…and not for anyone else", (await bo.locator(".handout").count()) === 0);
+  await ana.locator(".handout button[aria-label=Close]").click();
+  await ana.click(".top .handouts-btn");
+  await ana.locator(".handout-list button", { hasText: "Wanted" }).click();
+  check("players reopen it from the 📜 list", await until(async () => (await ana.locator(".handout h3", { hasText: "Wanted" }).count()) === 1));
+  await ana.locator(".handout button[aria-label=Close]").click();
+  await ana.locator(".wide-dialog button[aria-label=Close]").click();
+  await dm.locator(".overlay").first().click({ position: { x: 5, y: 5 } }).catch(() => {});
+  await dm.keyboard.press("Escape");
+  await wait(300);
+  if (await dm.locator(".handout").count()) await dm.locator(".handout button[aria-label=Close]").click();
+  if (await dm.locator(".wide-dialog").count()) await dm.locator(".wide-dialog button[aria-label=Close]").click();
+});
+
 await part("Several maps: split the party", async () => {
   await dm.click("text=Maps and players");
   await dm.locator(".wide-dialog .row", { hasText: "Bo" }).locator("select").selectOption({ label: "Cellar" });

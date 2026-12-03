@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import type { Character, Encounter, GameData, VttView } from "@azeroth/rules";
 import { call, connect, getToken, setToken, tableEvents, type Account, type LogLine } from "./api";
 import { MapView, ScreenView } from "./Map";
+import { HandoutView, HandoutsDialog, type Handout } from "./Handouts";
 import { Login } from "./Login";
 import { CharacterList } from "./CharacterList";
 import { CharacterForm } from "./CharacterForm";
@@ -56,6 +57,9 @@ export function App() {
   const [settings, setSettings] = useState({ shopOpen: true });
   const [restCall, setRestCall] = useState(0);
   const [vtt, setVtt] = useState<VttView | null>(null);
+  const [handouts, setHandouts] = useState<Handout[]>([]);
+  const [showing, setShowing] = useState<Handout | null>(null);
+  const [handoutList, setHandoutList] = useState(false);
   const [toast, setToast] = useState<string>("");
   const toastTimer = useRef<number>();
   const showToast = (msg: string) => {
@@ -89,6 +93,7 @@ export function App() {
     call<{ encounter: Encounter }>("/encounter").then((r) => setEncounter(r.encounter)).catch(() => {});
     call<{ shopOpen: boolean }>("/settings").then(setSettings).catch(() => {});
     call<{ vtt: VttView }>("/vtt").then((r) => setVtt(r.vtt)).catch(() => {});
+    call<{ handouts: Handout[] }>("/handouts").then((r) => setHandouts(r.handouts)).catch(() => {});
     conn.current = connect(
       (m) => {
         if (m.type === "character" && !knownOwners.current.has(m.character.owner)) load(); // a new player joined
@@ -100,6 +105,11 @@ export function App() {
         if (m.type === "rest" && m.kind === "short") setRestCall(Date.now());
         if (m.type === "log") setLog((l) => [...l.slice(-199), m]);
         if (m.type === "vtt") setVtt(m.vtt);
+        if (m.type === "handout") {
+          setHandouts((l) => [...l.filter((h) => h.id !== m.handout.id), m.handout]);
+          setShowing(m.handout); // pops up for whoever it's for (the TV too)
+        }
+        if (m.type === "handoutGone") { setHandouts((l) => l.filter((h) => h.id !== m.id)); setShowing((s) => (s?.id === m.id ? null : s)); }
         if (m.type === "ping" || m.type === "ruler") tableEvents.dispatchEvent(new CustomEvent("table", { detail: m }));
         if (m.type === "hello") { load(); call<{ vtt: VttView }>("/vtt").then((r) => setVtt(r.vtt)).catch(() => {}); } // catch up after a reconnect
       },
@@ -164,6 +174,10 @@ export function App() {
         <a href="#/map" className={`nav-link ${parts[0] === "map" ? "on" : ""}`}>Map</a>
         {account.role === "dm" && <a href="#/battle" className={`nav-link ${parts[0] === "battle" ? "on" : ""}`}>Battle</a>}
         {account.role === "dm" && <a href="#/" className={`nav-link ${!parts[0] ? "on" : ""}`}>Party</a>}
+        <button className="link handouts-btn" onClick={() => {
+          setHandoutList(true);
+          if (account.role === "dm") call<{ handouts: Handout[] }>("/handouts").then((r) => setHandouts(r.handouts)).catch(() => {});
+        }} title="Handouts" aria-label="Handouts">📜{handouts.filter((h) => h.shownAt || account.role === "dm").length ? <sup>{handouts.filter((h) => h.shownAt || account.role === "dm").length}</sup> : null}</button>
         <span className={`dot ${online ? "on" : "off"}`} title={online ? "Connected" : "Reconnecting…"} />
         <span className="who">{account.name}{account.role === "dm" ? " (DM)" : ""}</span>
         <button className="link" onClick={logout}>Sign out</button>
@@ -171,6 +185,8 @@ export function App() {
       {!online && <div className="banner">Lost the connection to the laptop. Reconnecting…</div>}
       <main>{page}</main>
       {toast && <div className="toast" role="alert" onClick={() => setToast("")}>{toast}</div>}
+      {handoutList && <HandoutsDialog ctx={ctx} handouts={handouts} onOpen={(h) => setShowing(h)} onClose={() => setHandoutList(false)} />}
+      {showing && <HandoutView h={showing} onClose={() => setShowing(null)} />}
       {rollReq && <RollDialog req={rollReq} onClose={() => setRollReq(null)} say={(t) => conn.current?.say(t)} />}
     </div>
   );

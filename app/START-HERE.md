@@ -128,6 +128,13 @@ Monsters you add hidden on the Battle screen go on the GM only layer, and move t
 - **Ping:** long-press the map, or use the Ping tool, to flash a spot on everyone's screen.
 - Drag the empty map to pan. Scroll or pinch to zoom, and press **Fit** to see the whole map.
 
+## Handouts
+
+The **📜** button in the top bar holds handouts: letters, wanted posters, maps, riddles.
+- **You** press **+ New handout**, give it a title, the text and (optionally) a picture, and choose **Everyone** or particular players. **Save and show** pops it up on their screens straight away. **Save for later** keeps it ready to show when the moment comes.
+- **Players** get it as a pop-up. Tap the picture to enlarge it. They can reopen anything they've been shown from their own 📜 list.
+- You can **Show again**, **Edit** or **Delete** any handout. Shown to everyone, it also pops up on the big screen.
+
 ## Character pictures
 
 On a character's **Sheet** tab, the **Pictures** card takes two pictures (PNG or JPEG, up to 5 MB):

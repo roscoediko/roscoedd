@@ -14,6 +14,18 @@ export interface Account {
   tokens: string[];
 }
 
+/** A handout the DM shows to everyone or to chosen players. */
+export interface Handout {
+  id: string;
+  title: string;
+  text: string;
+  image?: string;
+  /** "all", or the account ids who get it. */
+  to: "all" | string[];
+  /** When it was last shown (players only see shown handouts). */
+  shownAt?: number;
+}
+
 export type PublicAccount = Pick<Account, "id" | "name" | "role">;
 export const publicAccount = (a: Account): PublicAccount => ({ id: a.id, name: a.name, role: a.role });
 
@@ -133,6 +145,13 @@ export class Store {
   saveEncounter(e: Encounter) {
     writeJson(this.encounterFile(), e);
   }
+
+  // ----- handouts (letters, wanted posters, riddles) in handouts.json
+  getHandouts(): Handout[] {
+    const f = join(this.dir, "handouts.json");
+    try { return existsSync(f) ? JSON.parse(readFileSync(f, "utf8")) : []; } catch { return []; }
+  }
+  saveHandouts(list: Handout[]) { writeJson(join(this.dir, "handouts.json"), list); }
 
   // ----- the tabletop: scenes and tokens in vtt.json, pictures in assets/
   private vttFile() { return join(this.dir, "vtt.json"); }

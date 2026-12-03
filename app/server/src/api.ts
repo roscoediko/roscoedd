@@ -18,7 +18,7 @@ import {
   type Encounter, type MonsterDef, type PremadeEncounter, shortRest, startCombat, takeDamage, toggleCondition, useAbility, useTracker,
   type Character, type GameData, type Result,
 } from "@azeroth/rules";
-import { newId, publicAccount, type Account, type Store } from "./store";
+import { newId, publicAccount, type Account, type Handout, type Store } from "./store";
 import { createVtt, VttError } from "./vtt";
 
 class HttpError extends Error {
@@ -398,6 +398,47 @@ export function createApp(store: Store, data: GameData, webDir: string) {
       pushCharacter(c);
       pushLog(`${acc.name} created ${c.name}, level ${c.level} ${data.classes[c.classId].name}.`, acc.name);
       return json(200, { character: c });
+    }
+    // Handouts: the DM writes them and shows them; players see the ones shown to them.
+    const forMe = (h: Handout) => acc.role === "dm" || (h.shownAt && (h.to === "all" || h.to.includes(acc.id)));
+    if (path === "/api/handouts" && method === "GET") return json(200, { handouts: store.getHandouts().filter(forMe) });
+    if (path === "/api/handouts" && method === "POST") {
+      if (acc.role !== "dm") throw new HttpError(403, "Only the DM writes handouts.");
+      const b = await body(req);
+      const list = store.getHandouts();
+      const old = list.find((h) => h.id === b.id);
+      const players = new Set(store.listAccounts().filter((a) => a.role === "player").map((a) => a.id));
+      const h: Handout = {
+        id: old?.id ?? newId(),
+        title: String(b.title ?? "").trim().slice(0, 80) || "Handout",
+        text: String(b.text ?? "").slice(0, 5000),
+        ...(typeof b.image === "string" && store.assetPath(b.image) ? { image: b.image } : {}),
+        to: Array.isArray(b.to) ? b.to.map(String).filter((id: string) => players.has(id)) : "all",
+        ...(old?.shownAt ? { shownAt: old.shownAt } : {}),
+      };
+      if (Array.isArray(h.to) && !h.to.length) throw new HttpError(400, "Pick who gets it (or everyone).");
+      store.saveHandouts([...list.filter((x) => x.id !== h.id), h]);
+      return json(200, { handout: h });
+    }
+    const ho = path.match(/^\/api\/handouts\/([a-f0-9]+)(\/show)?$/);
+    if (ho) {
+      if (acc.role !== "dm") throw new HttpError(403, "Only the DM can do that.");
+      const list = store.getHandouts();
+      const h = list.find((x) => x.id === ho[1]);
+      if (!h) throw new HttpError(404, "That handout is gone.");
+      if (ho[2] && method === "POST") {
+        h.shownAt = Date.now();
+        store.saveHandouts(list);
+        for (const s of sockets) if (s.account.role === "dm" || h.to === "all" || h.to.includes(s.account.id)) send(s.ws, { type: "handout", handout: h });
+        const names = h.to === "all" ? "everyone" : h.to.map((id) => store.accountName(id)).join(", ");
+        pushLog(`${acc.name} shows a handout to ${names}: ${h.title}.`, acc.name);
+        return json(200, { handout: h });
+      }
+      if (!ho[2] && method === "DELETE") {
+        store.saveHandouts(list.filter((x) => x.id !== h.id));
+        for (const s of sockets) send(s.ws, { type: "handoutGone", id: h.id });
+        return json(200, {});
+      }
     }
     // The tabletop (maps and tokens).
     if (path.startsWith("/api/vtt")) {

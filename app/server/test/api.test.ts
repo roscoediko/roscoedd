@@ -425,6 +425,19 @@ describe("the tabletop", () => {
     expect((await call("/vtt", ana)).json.vtt.scenes[0].explored?.party).toBeUndefined();
     await call("/vtt", dm, "POST", { op: "activate", sceneId: scene });
   });
+  it("handouts: written by the DM, seen only once shown, and only by who they're for", async () => {
+    const boId = (await call("/me", bo)).json.account.id;
+    expect((await call("/handouts", ana, "POST", { title: "Forged letter" })).status).toBe(403);
+    const h = (await call("/handouts", dm, "POST", { title: "Wanted: Garrick Rusk", text: "50 copper, dead or alive", to: [boId] })).json.handout;
+    expect((await call("/handouts", bo)).json.handouts).toEqual([]); // not shown yet
+    expect((await call(`/handouts/${h.id}/show`, bo, "POST")).status).toBe(403);
+    await call(`/handouts/${h.id}/show`, dm, "POST");
+    expect((await call("/handouts", bo)).json.handouts.map((x: any) => x.title)).toEqual(["Wanted: Garrick Rusk"]);
+    expect((await call("/handouts", ana)).json.handouts).toEqual([]);
+    expect((await call("/handouts", dm, "POST", { title: "Nobody", to: [] })).status).toBe(400);
+    await call(`/handouts/${h.id}`, dm, "DELETE");
+    expect((await call("/handouts", bo)).json.handouts).toEqual([]);
+  });
   it("drawings: players draw on the Tokens layer and rub out only their own; GM-layer drawings stay secret", async () => {
     const d = (await call("/vtt", bo, "POST", { op: "draw", sceneId: scene, points: [{ x: 1, y: 1 }, { x: 2, y: 2 }, { x: 3, y: 1 }], color: "#ff0000", width: 0.1, layer: "gm" })).json.drawing;
     expect(d.layer).toBe("objects");
