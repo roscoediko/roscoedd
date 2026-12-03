@@ -123,9 +123,9 @@ function cleanMonster(m: any): MonsterDef {
     hp: int(m.hp, 1, 9999, 10), ac: int(m.ac, 1, 40, 12), saves: int(m.saves, -5, 20, 0), dc: int(m.dc, 1, 40, 12),
     initBonus: int(m.initBonus, -5, 20, 0),
     attacks: (Array.isArray(m.attacks) ? m.attacks : []).slice(0, 6).map((a: any) => ({
-      name: str(a?.name, 30) || "Attack", bonus: int(a?.bonus, -5, 30, 0), damage: dice(a?.damage), count: int(a?.count, 1, 10, 1),
+      name: str(a?.name, 60) || "Attack", bonus: int(a?.bonus, -5, 30, 0), damage: dice(a?.damage), count: int(a?.count, 1, 10, 1),
     })),
-    features: (Array.isArray(m.features) ? m.features : []).slice(0, 12).map((f: any) => ({ name: str(f?.name, 60), text: str(f?.text, 600) })),
+    features: (Array.isArray(m.features) ? m.features : []).slice(0, 16).map((f: any) => ({ name: str(f?.name, 60), text: str(f?.text, 600) })),
     notes: str(m.notes, 1000),
   };
 }

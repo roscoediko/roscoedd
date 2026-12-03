@@ -11,6 +11,7 @@ import type { Ctx } from "./App";
 import { Bar } from "./CharacterList";
 import { LogPanel } from "./LogPanel";
 import { LootDialog, lootSources } from "./Loot";
+import { EncounterGenerator, RosterBrowser } from "./EncounterGen";
 
 const GRADES: { id: Grade; name: string }[] = [
   { id: "normal", name: "Normal" }, { id: "elite", name: "Elite" }, { id: "rare", name: "Rare elite" }, { id: "boss", name: "Boss" },
@@ -272,7 +273,7 @@ function PlayerPanel({ ctx, c }: { ctx: Ctx; c: Character }) {
 // ----------------------------------------------------------------- adding monsters
 
 function AddMonsters({ ctx, op }: { ctx: Ctx; op: (b: Record<string, unknown>) => Promise<boolean> }) {
-  const [tab, setTab] = useState<"bestiary" | "build" | "premade">("build");
+  const [tab, setTab] = useState<"generate" | "bestiary" | "build" | "premade">("generate");
   const [hidden, setHidden] = useState(false);
   const examples = useMemo(() => exampleMonsters(ctx.data.bestiary), [ctx.data]);
   const partySize = Math.max(1, ctx.characters.length);
@@ -285,7 +286,7 @@ function AddMonsters({ ctx, op }: { ctx: Ctx; op: (b: Record<string, unknown>) =
   const [dtype, setDtype] = useState("slashing");
   const [n, setN] = useState(3);
   const built = buildMonster(ctx.data.bestiary, { name, level, grade, type, partySize, damageType: dtype });
-  const add = (def: MonsterDef, k: number) => op({ op: "addMonsters", def, count: k, hidden });
+  const add = (def: MonsterDef, k: number, hiddenOverride?: boolean) => op({ op: "addMonsters", def, count: k, hidden: hiddenOverride ?? hidden });
 
   return (
     <section className="card">
@@ -294,7 +295,7 @@ function AddMonsters({ ctx, op }: { ctx: Ctx; op: (b: Record<string, unknown>) =
         <label className="check small"><input type="checkbox" checked={hidden} onChange={(ev) => setHidden(ev.target.checked)} /> Add hidden</label>
       </div>
       <nav className="tabs">
-        {([["build", "Build from the table"], ["bestiary", "Bestiary"], ["premade", "Premade encounters"]] as const).map(([id, label]) => (
+        {([["generate", "Generate"], ["bestiary", "Bestiary"], ["build", "Build from the table"], ["premade", "Premade encounters"]] as const).map(([id, label]) => (
           <a key={id} href="#/battle" className={tab === id ? "on" : ""} onClick={(ev) => { ev.preventDefault(); setTab(id); }}>{label}</a>
         ))}
       </nav>
@@ -315,7 +316,11 @@ function AddMonsters({ ctx, op }: { ctx: Ctx; op: (b: Record<string, unknown>) =
         </div>
       )}
 
+      {tab === "generate" && <EncounterGenerator ctx={ctx} add={add} />}
+
+      {tab === "bestiary" && <RosterBrowser ctx={ctx} add={add} />}
       {tab === "bestiary" && (
+        <details className="small"><summary className="muted">Chapter 9's example monsters</summary>
         <ul className="bags">
           {examples.map((m) => (
             <li key={m.name} className="row between wrap">
@@ -325,6 +330,7 @@ function AddMonsters({ ctx, op }: { ctx: Ctx; op: (b: Record<string, unknown>) =
             </li>
           ))}
         </ul>
+        </details>
       )}
 
       {tab === "premade" && <Premades ctx={ctx} op={op} hidden={hidden} />}

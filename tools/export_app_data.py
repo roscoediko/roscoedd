@@ -796,7 +796,8 @@ def export_monsters():
         bad = [x for x in locs if x not in ids]
         if bad:
             PROBLEMS.append(f"monsters: zone {r[0]} has unknown locations {bad}")
-        zones.append({"name": r[0].strip(), "levels": parse_levels(r[1]), "locations": [x for x in locs if x in ids]})
+        zones.append({"name": r[0].strip(), "levels": parse_levels(r[1]), "locations": [x for x in locs if x in ids],
+                      "families": [x.strip() for x in r[3].split(",")] if len(r) > 3 else []})
     families = []
     fam_text = text.split("## The Families", 1)[1]
     for block in re.split(r"\n### ", fam_text)[1:]:
@@ -845,6 +846,14 @@ def export_monsters():
     f_ids = {f["name"]: f["id"] for f in families}
     for f in families:
         f["allies"] = [f_ids[a] for a in f["allies"] if a in f_ids]
+    for z in zones:
+        bad = [x for x in z["families"] if x not in f_ids]
+        if bad:
+            PROBLEMS.append(f"monsters: zone {z['name']} lists unknown families {bad}")
+        z["families"] = [f_ids[x] for x in z["families"] if x in f_ids]
+        for loc in z["locations"]:
+            if not any(loc in next(f for f in families if f["id"] == fid)["locations"] for fid in z["families"]):
+                PROBLEMS.append(f"monsters: zone {z['name']}: no listed family lives in {loc}")
     if len(families) < 20 or len(locations) < 14:
         PROBLEMS.append(f"monsters: {len(families)} families, {len(locations)} locations")
     return {"locations": locations, "zones": zones, "families": families}

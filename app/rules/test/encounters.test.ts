@@ -83,6 +83,21 @@ describe("the encounter generator", () => {
   it("is repeatable with the same seed, and different with another", () => {
     expect(JSON.stringify(gen({}, 5).slots.map((s) => s.name))).toBe(JSON.stringify(gen({}, 5).slots.map((s) => s.name)));
   });
+  it("a zone uses its own monsters: Westfall is Defias, gnolls, murlocs, boars and kobolds", () => {
+    const westfall = b.zones!.find((z) => z.name === "Westfall")!;
+    for (let seed = 1; seed <= 40; seed++) {
+      const e = gen({ location: westfall.locations[seed % 3], level: 4 + (seed % 4), zone: "Westfall" }, seed);
+      expect(westfall.families).toContain(e.familyId);
+    }
+  });
+  it("swapping a monster keeps to its level range when it can", () => {
+    for (let seed = 1; seed <= 20; seed++) {
+      const e = gen({ location: "farmland", level: 6, difficulty: "hard", familyId: "the-scourge" }, seed);
+      const r = rerollSlot(b, e, 0, seeded(seed));
+      const m = fam("the-scourge").members.find((x) => x.name === r.slots[0].member)!;
+      expect(m.levels[0]).toBeLessThanOrEqual(6);
+    }
+  });
   it("scales the nearest family when nothing lives there at that level", () => {
     const e = gen({ location: "corrupted", level: 2 }, 1);
     expect(e.note).toMatch(/brought to level 2/);

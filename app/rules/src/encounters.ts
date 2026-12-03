@@ -33,7 +33,7 @@ export interface MonsterFamily {
 }
 export interface RosterData {
   locations?: { id: string; name: string; text: string }[];
-  zones?: { name: string; levels: [number, number]; locations: string[] }[];
+  zones?: { name: string; levels: [number, number]; locations: string[]; families: string[] }[];
   families?: MonsterFamily[];
 }
 
@@ -210,6 +210,8 @@ export interface EncounterOptions {
   dungeon?: boolean;
   /** Force a family (by id). */
   familyId?: string;
+  /** A Chapter 8 zone: only its monster families are used (if any of them live in the location). */
+  zone?: string;
   /** Chance that a Rare wanders in (0–1). */
   rareChance?: number;
   /** Part of the budget arrives as a second wave on round 3. */
@@ -236,8 +238,10 @@ export function familyFits(f: MonsterFamily, loc: string, L: number, slack = 0):
   return membersFor(f, loc, L, slack).filter((m) => m.role !== "rare").length >= 2;
 }
 /** The families that can fill a fight here, nearest levels first if none fit exactly. */
-export function familiesFor(r: RosterData, loc: string, L: number): { families: MonsterFamily[]; slack: number } {
-  const all = r.families ?? [];
+export function familiesFor(r: RosterData, loc: string, L: number, only?: string[]): { families: MonsterFamily[]; slack: number } {
+  const everyone = r.families ?? [];
+  const local = only?.length ? everyone.filter((f) => only.includes(f.id) && f.locations.includes(loc)) : [];
+  const all = local.length ? local : everyone;
   for (let slack = 0; slack <= 20; slack++) {
     const fs = all.filter((f) => familyFits(f, loc, L, slack));
     if (fs.length) return { families: fs, slack };
@@ -257,7 +261,8 @@ function makeSlot(b: BestiaryData, c: Candidate, L: number, elite: boolean, part
 export function generateEncounter(b: BestiaryData & RosterData, opts: EncounterOptions, rng: Rng = Math.random): GeneratedEncounter | { error: string } {
   const L = Math.max(1, Math.min(20, Math.trunc(opts.level)));
   const loc = opts.location;
-  const { families, slack } = familiesFor(b, loc, L);
+  const zoneDef = opts.zone ? (b.zones ?? []).find((z) => z.name === opts.zone) : undefined;
+  const { families, slack } = familiesFor(b, loc, L, zoneDef?.families);
   const forced = opts.familyId ? (b.families ?? []).find((f) => f.id === opts.familyId && f.locations.includes(loc)) : undefined;
   const fam = forced ?? (families.length ? pick(families, rng) : undefined);
   if (!fam) return { error: "No monster family lives there." };
@@ -364,7 +369,11 @@ export function rerollSlot(b: BestiaryData & RosterData, enc: GeneratedEncounter
   if (!s) return enc;
   const fam = (b.families ?? []).find((f) => f.id === s.familyId)!;
   const variant = fam.id === enc.familyId ? enc.variant : variantsFor(fam, enc.location, enc.level, 20)[0] ?? null;
-  const pool = membersFor(fam, enc.location, enc.level, 20).filter((m) => m.name !== s.member && (m.role === "rare") === (s.role === "rare"));
+  let pool: RosterMember[] = [];
+  for (const slack of [0, 2, 5, 20]) {
+    pool = membersFor(fam, enc.location, enc.level, slack).filter((m) => m.name !== s.member && (m.role === "rare") === (s.role === "rare"));
+    if (pool.length) break;
+  }
   const sameRole = pool.filter((m) => m.role === s.role);
   const similar = pool.filter((m) => Math.abs(ROLE_WEIGHT[m.role] - ROLE_WEIGHT[s.role]) <= 0.25);
   const choices = sameRole.length ? sameRole : similar.length ? similar : pool;

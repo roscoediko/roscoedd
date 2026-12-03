@@ -41,6 +41,23 @@ If the laptop has internet, it updates itself first (lines starting with `[updat
 5. **Heals and buffs:** the Priest taps **Cast on…**, picks who, rolls, and it lands on that player's sheet.
 6. **End fight** takes everyone out of combat (Rage resets, Energy refills), then opens the **Loot** window.
 
+## Generating an encounter
+
+On the battle screen, the **Generate** tab builds a fight for you from Chapter 10's monster families:
+
+1. Pick a **zone** (optional), which sets the location and only uses that zone's monsters, or just a **location**. Then set the **party level**, **party size** and **difficulty**. Level and size start from your characters.
+2. Press **Generate encounter**. You get one family that lives there (kobolds never show up with goblins), a mix of brutes, casters, healers and a leader, and a scene hook to read out.
+3. Adjust it if you like:
+   - **Lock** the monsters you like, then **Reroll** for the rest.
+   - **Swap** replaces a single monster with another from the same family.
+   - **−/+** changes how many there are.
+   - The badge shows how hard the fight is now.
+4. Press **Add to initiative**. With **Second wave on round 3**, the second wave is added hidden: reveal it when it arrives.
+
+Options: **Dungeon (Elites)** for group content, a chance of a **Rare** wandering in, and a **Monster family** list if you want, say, murlocs specifically. The **Bestiary** tab lists every family, so you can add any monster at any level by hand.
+
+The difficulty bands were measured in the simulator. For a party of five, Easy fights cost about a tenth of their hit points, Medium a fifth, Hard a third, and Deadly about half, with the occasional loss.
+
 ## Loot
 
 - After **End fight**, the Loot window rolls coins and items from the monsters you fought (Chapter 8 guidelines): coins, grey junk to sell, cloth from humanoids, the odd potion, and gear. Bosses always drop gear (blue from 6th level).

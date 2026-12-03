@@ -74,48 +74,48 @@ Save DCs are the monster's DC from the table.
 
 ### Zones and Their Terrain
 
-The zones from Chapter 8, with the locations you'll find there. The app uses this table for its zone presets.
+The zones from Chapter 8, with their locations and the monster families that belong there. When you pick a zone, the app's generator only uses that zone's families.
 
-| Zone | Levels | Locations |
-|---|---|---|
-| Elwynn Forest | 1–3 | forest, farmland, cave |
-| Dun Morogh | 1–3 | snow, mountains, cave |
-| Teldrassil | 1–3 | forest, cave |
-| Durotar | 1–3 | desert, coast, cave |
-| Tirisfal Glades | 1–3 | undead, farmland, forest |
-| Mulgore | 1–3 | grassland, mountains |
-| Westfall | 4–7 | farmland, coast, cave |
-| Loch Modan | 4–7 | mountains, cave, coast |
-| Darkshore | 4–7 | coast, forest, ruins |
-| The Barrens | 4–7 | grassland, desert |
-| Silverpine Forest | 4–7 | forest, coast, undead |
-| Redridge Mountains | 5–9 | mountains, forest, farmland |
-| Stonetalon Mountains | 5–9 | mountains, forest |
-| Ashenvale | 5–9 | forest, corrupted, ruins |
-| Duskwood | 5–9 | forest, undead, farmland |
-| Wetlands | 7–10 | swamp, coast, cave |
-| Hillsbrad Foothills | 7–10 | farmland, forest, coast |
-| Thousand Needles | 9–12 | desert, mountains |
-| Alterac Mountains | 9–12 | mountains, snow, ruins |
-| Arathi Highlands | 9–12 | grassland, ruins, mountains |
-| Desolace | 9–12 | desert, ruins, corrupted |
-| Stranglethorn Vale | 10–15 | jungle, coast, ruins |
-| Dustwallow Marsh | 12–15 | swamp, coast |
-| Badlands | 12–15 | desert, mountains |
-| Swamp of Sorrows | 12–15 | swamp, ruins |
-| Feralas | 14–17 | forest, ruins, coast |
-| Tanaris | 14–17 | desert, coast |
-| The Hinterlands | 14–17 | forest, mountains, ruins |
-| Searing Gorge | 14–17 | volcanic, cave |
-| Azshara | 15–19 | coast, ruins |
-| Blasted Lands | 15–19 | corrupted, desert |
-| Un'Goro Crater | 15–19 | jungle, volcanic |
-| Felwood | 15–19 | corrupted, forest |
-| Burning Steppes | 17–20 | volcanic, mountains |
-| Western Plaguelands | 17–20 | undead, farmland |
-| Eastern Plaguelands | 17–20 | undead, ruins |
-| Winterspring | 17–20 | snow, mountains |
-| Silithus | 17–20 | desert |
+| Zone | Levels | Locations | Monsters |
+|---|---|---|---|
+| Elwynn Forest | 1–3 | forest, farmland, cave | Kobolds, Wolves, Defias Brotherhood, Gnolls, Murlocs, Boars, Bears, Spiders |
+| Dun Morogh | 1–3 | snow, mountains, cave | Troggs, Trolls, Wolves, Bears, Kobolds, Yetis and Wendigos |
+| Teldrassil | 1–3 | forest, cave | Furbolgs, Spiders, Big Cats, Wolves |
+| Durotar | 1–3 | desert, coast, cave | Scorpids, Boars, Quilboar, Harpies, Murlocs |
+| Tirisfal Glades | 1–3 | undead, farmland, forest | The Scourge, Scarlet Crusade, Spiders, Wolves, Murlocs |
+| Mulgore | 1–3 | grassland, mountains | Wolves, Quilboar, Gnolls, Harpies, Boars, Big Cats |
+| Westfall | 4–7 | farmland, coast, cave | Defias Brotherhood, Gnolls, Murlocs, Boars, Kobolds |
+| Loch Modan | 4–7 | mountains, cave, coast | Troggs, Kobolds, Bears, Boars, Murlocs |
+| Darkshore | 4–7 | coast, forest, ruins | Furbolgs, Highborne Spirits, Murlocs, Bears, Spiders |
+| The Barrens | 4–7 | grassland, desert | Quilboar, Centaurs, Harpies, Raptors, Hyenas, Boars, Scorpids, Big Cats |
+| Silverpine Forest | 4–7 | forest, coast, undead | Wolves, Gnolls, Murlocs, The Scourge, Spiders |
+| Redridge Mountains | 5–9 | mountains, forest, farmland | Gnolls, Murlocs, Kobolds, Spiders, Boars, Bears |
+| Stonetalon Mountains | 5–9 | mountains, forest | Venture Company, Harpies, Spiders, Elementals |
+| Ashenvale | 5–9 | forest, corrupted, ruins | Furbolgs, The Burning Legion, Naga, Highborne Spirits, Bears, Wolves, Spiders |
+| Duskwood | 5–9 | forest, undead, farmland | The Scourge, Wolves, Spiders, Gnolls |
+| Wetlands | 7–10 | swamp, coast, cave | Raptors, Crocolisks, Murlocs, Troggs, Dark Iron Dwarves |
+| Hillsbrad Foothills | 7–10 | farmland, forest, coast | The Syndicate, Murlocs, Bears, Yetis and Wendigos, Ogres |
+| Thousand Needles | 9–12 | desert, mountains | Centaurs, Harpies, Scorpids, Hyenas |
+| Alterac Mountains | 9–12 | mountains, snow, ruins | The Syndicate, Ogres, Yetis and Wendigos, Wolves, Bears |
+| Arathi Highlands | 9–12 | grassland, ruins, mountains | The Syndicate, Ogres, Trolls, Raptors |
+| Desolace | 9–12 | desert, ruins, corrupted | Centaurs, Ogres, The Burning Legion, Naga, Scorpids |
+| Stranglethorn Vale | 10–15 | jungle, coast, ruins | Trolls, Raptors, Big Cats, Bloodsail Buccaneers, Naga, Crocolisks, Spiders, Venture Company |
+| Dustwallow Marsh | 12–15 | swamp, coast | Crocolisks, Ogres, Black Dragonflight, Spiders, Raptors |
+| Badlands | 12–15 | desert, mountains | Troggs, Ogres, Dark Iron Dwarves, Black Dragonflight, Scorpids, Elementals |
+| Swamp of Sorrows | 12–15 | swamp, ruins | Crocolisks, Trolls, Naga, Spiders |
+| Feralas | 14–17 | forest, ruins, coast | Ogres, Yetis and Wendigos, Naga, Harpies, Highborne Spirits |
+| Tanaris | 14–17 | desert, coast | Scorpids, Hyenas, Silithid, Bloodsail Buccaneers, Trolls |
+| The Hinterlands | 14–17 | forest, mountains, ruins | Trolls, Wolves, Bears, Spiders |
+| Searing Gorge | 14–17 | volcanic, cave | Dark Iron Dwarves, Elementals, Black Dragonflight |
+| Azshara | 15–19 | coast, ruins | Naga, Highborne Spirits, The Burning Legion |
+| Blasted Lands | 15–19 | corrupted, desert | The Burning Legion, Scorpids, Hyenas |
+| Un'Goro Crater | 15–19 | jungle, volcanic | Raptors, Elementals, Silithid, Spiders |
+| Felwood | 15–19 | corrupted, forest | Furbolgs, The Burning Legion, The Scourge |
+| Burning Steppes | 17–20 | volcanic, mountains | Dark Iron Dwarves, Black Dragonflight, Elementals |
+| Western Plaguelands | 17–20 | undead, farmland | The Scourge, Scarlet Crusade, Spiders, Bears |
+| Eastern Plaguelands | 17–20 | undead, ruins | The Scourge, Scarlet Crusade, Spiders, Wolves |
+| Winterspring | 17–20 | snow, mountains | Furbolgs, Yetis and Wendigos, Big Cats, Wolves, Bears |
+| Silithus | 17–20 | desert | Silithid, Scorpids, Elementals |
 
 ---
 
@@ -408,8 +408,8 @@ Each family lists its **locations**, its **levels**, its creature **type**, its 
 
 *Tribes of the old Gurubashi and Amani empires, cunning and cruel, with voodoo witch doctors and axe throwers.*
 
-**Locations:** snow, forest, mountains, jungle · **Levels:** 1–17 · **Allies:** Raptors
-**Variants:** Frostmane (snow; 1–8), Witherbark (forest, mountains; 8–15), Skullsplitter (jungle; 10–17)
+**Locations:** snow, forest, mountains, jungle, ruins · **Levels:** 1–17 · **Allies:** Raptors
+**Variants:** Frostmane (snow; 1–8), Witherbark (forest, mountains, ruins; 8–15), Skullsplitter (jungle, ruins; 10–17)
 
 | Monster | Role | Levels | Type | Where | Abilities |
 |---|---|---|---|---|---|

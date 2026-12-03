@@ -498,6 +498,16 @@
     "forest",
     "farmland",
     "cave"
+   ],
+   "families": [
+    "kobolds",
+    "wolves",
+    "defias-brotherhood",
+    "gnolls",
+    "murlocs",
+    "boars",
+    "bears",
+    "spiders"
    ]
   },
   {
@@ -510,6 +520,14 @@
     "snow",
     "mountains",
     "cave"
+   ],
+   "families": [
+    "troggs",
+    "trolls",
+    "wolves",
+    "bears",
+    "kobolds",
+    "yetis-and-wendigos"
    ]
   },
   {
@@ -521,6 +539,12 @@
    "locations": [
     "forest",
     "cave"
+   ],
+   "families": [
+    "furbolgs",
+    "spiders",
+    "big-cats",
+    "wolves"
    ]
   },
   {
@@ -533,6 +557,13 @@
     "desert",
     "coast",
     "cave"
+   ],
+   "families": [
+    "scorpids",
+    "boars",
+    "quilboar",
+    "harpies",
+    "murlocs"
    ]
   },
   {
@@ -545,6 +576,13 @@
     "undead",
     "farmland",
     "forest"
+   ],
+   "families": [
+    "the-scourge",
+    "scarlet-crusade",
+    "spiders",
+    "wolves",
+    "murlocs"
    ]
   },
   {
@@ -556,6 +594,14 @@
    "locations": [
     "grassland",
     "mountains"
+   ],
+   "families": [
+    "wolves",
+    "quilboar",
+    "gnolls",
+    "harpies",
+    "boars",
+    "big-cats"
    ]
   },
   {
@@ -568,6 +614,13 @@
     "farmland",
     "coast",
     "cave"
+   ],
+   "families": [
+    "defias-brotherhood",
+    "gnolls",
+    "murlocs",
+    "boars",
+    "kobolds"
    ]
   },
   {
@@ -580,6 +633,13 @@
     "mountains",
     "cave",
     "coast"
+   ],
+   "families": [
+    "troggs",
+    "kobolds",
+    "bears",
+    "boars",
+    "murlocs"
    ]
   },
   {
@@ -592,6 +652,13 @@
     "coast",
     "forest",
     "ruins"
+   ],
+   "families": [
+    "furbolgs",
+    "highborne-spirits",
+    "murlocs",
+    "bears",
+    "spiders"
    ]
   },
   {
@@ -603,6 +670,16 @@
    "locations": [
     "grassland",
     "desert"
+   ],
+   "families": [
+    "quilboar",
+    "centaurs",
+    "harpies",
+    "raptors",
+    "hyenas",
+    "boars",
+    "scorpids",
+    "big-cats"
    ]
   },
   {
@@ -615,6 +692,13 @@
     "forest",
     "coast",
     "undead"
+   ],
+   "families": [
+    "wolves",
+    "gnolls",
+    "murlocs",
+    "the-scourge",
+    "spiders"
    ]
   },
   {
@@ -627,6 +711,14 @@
     "mountains",
     "forest",
     "farmland"
+   ],
+   "families": [
+    "gnolls",
+    "murlocs",
+    "kobolds",
+    "spiders",
+    "boars",
+    "bears"
    ]
   },
   {
@@ -638,6 +730,12 @@
    "locations": [
     "mountains",
     "forest"
+   ],
+   "families": [
+    "venture-company",
+    "harpies",
+    "spiders",
+    "elementals"
    ]
   },
   {
@@ -650,6 +748,15 @@
     "forest",
     "corrupted",
     "ruins"
+   ],
+   "families": [
+    "furbolgs",
+    "the-burning-legion",
+    "naga",
+    "highborne-spirits",
+    "bears",
+    "wolves",
+    "spiders"
    ]
   },
   {
@@ -662,6 +769,12 @@
     "forest",
     "undead",
     "farmland"
+   ],
+   "families": [
+    "the-scourge",
+    "wolves",
+    "spiders",
+    "gnolls"
    ]
   },
   {
@@ -674,6 +787,13 @@
     "swamp",
     "coast",
     "cave"
+   ],
+   "families": [
+    "raptors",
+    "crocolisks",
+    "murlocs",
+    "troggs",
+    "dark-iron-dwarves"
    ]
   },
   {
@@ -686,6 +806,13 @@
     "farmland",
     "forest",
     "coast"
+   ],
+   "families": [
+    "the-syndicate",
+    "murlocs",
+    "bears",
+    "yetis-and-wendigos",
+    "ogres"
    ]
   },
   {
@@ -697,6 +824,12 @@
    "locations": [
     "desert",
     "mountains"
+   ],
+   "families": [
+    "centaurs",
+    "harpies",
+    "scorpids",
+    "hyenas"
    ]
   },
   {
@@ -709,6 +842,13 @@
     "mountains",
     "snow",
     "ruins"
+   ],
+   "families": [
+    "the-syndicate",
+    "ogres",
+    "yetis-and-wendigos",
+    "wolves",
+    "bears"
    ]
   },
   {
@@ -721,6 +861,12 @@
     "grassland",
     "ruins",
     "mountains"
+   ],
+   "families": [
+    "the-syndicate",
+    "ogres",
+    "trolls",
+    "raptors"
    ]
   },
   {
@@ -733,6 +879,13 @@
     "desert",
     "ruins",
     "corrupted"
+   ],
+   "families": [
+    "centaurs",
+    "ogres",
+    "the-burning-legion",
+    "naga",
+    "scorpids"
    ]
   },
   {
@@ -745,6 +898,16 @@
     "jungle",
     "coast",
     "ruins"
+   ],
+   "families": [
+    "trolls",
+    "raptors",
+    "big-cats",
+    "bloodsail-buccaneers",
+    "naga",
+    "crocolisks",
+    "spiders",
+    "venture-company"
    ]
   },
   {
@@ -756,6 +919,13 @@
    "locations": [
     "swamp",
     "coast"
+   ],
+   "families": [
+    "crocolisks",
+    "ogres",
+    "black-dragonflight",
+    "spiders",
+    "raptors"
    ]
   },
   {
@@ -767,6 +937,14 @@
    "locations": [
     "desert",
     "mountains"
+   ],
+   "families": [
+    "troggs",
+    "ogres",
+    "dark-iron-dwarves",
+    "black-dragonflight",
+    "scorpids",
+    "elementals"
    ]
   },
   {
@@ -778,6 +956,12 @@
    "locations": [
     "swamp",
     "ruins"
+   ],
+   "families": [
+    "crocolisks",
+    "trolls",
+    "naga",
+    "spiders"
    ]
   },
   {
@@ -790,6 +974,13 @@
     "forest",
     "ruins",
     "coast"
+   ],
+   "families": [
+    "ogres",
+    "yetis-and-wendigos",
+    "naga",
+    "harpies",
+    "highborne-spirits"
    ]
   },
   {
@@ -801,6 +992,13 @@
    "locations": [
     "desert",
     "coast"
+   ],
+   "families": [
+    "scorpids",
+    "hyenas",
+    "silithid",
+    "bloodsail-buccaneers",
+    "trolls"
    ]
   },
   {
@@ -813,6 +1011,12 @@
     "forest",
     "mountains",
     "ruins"
+   ],
+   "families": [
+    "trolls",
+    "wolves",
+    "bears",
+    "spiders"
    ]
   },
   {
@@ -824,6 +1028,11 @@
    "locations": [
     "volcanic",
     "cave"
+   ],
+   "families": [
+    "dark-iron-dwarves",
+    "elementals",
+    "black-dragonflight"
    ]
   },
   {
@@ -835,6 +1044,11 @@
    "locations": [
     "coast",
     "ruins"
+   ],
+   "families": [
+    "naga",
+    "highborne-spirits",
+    "the-burning-legion"
    ]
   },
   {
@@ -846,6 +1060,11 @@
    "locations": [
     "corrupted",
     "desert"
+   ],
+   "families": [
+    "the-burning-legion",
+    "scorpids",
+    "hyenas"
    ]
   },
   {
@@ -857,6 +1076,12 @@
    "locations": [
     "jungle",
     "volcanic"
+   ],
+   "families": [
+    "raptors",
+    "elementals",
+    "silithid",
+    "spiders"
    ]
   },
   {
@@ -868,6 +1093,11 @@
    "locations": [
     "corrupted",
     "forest"
+   ],
+   "families": [
+    "furbolgs",
+    "the-burning-legion",
+    "the-scourge"
    ]
   },
   {
@@ -879,6 +1109,11 @@
    "locations": [
     "volcanic",
     "mountains"
+   ],
+   "families": [
+    "dark-iron-dwarves",
+    "black-dragonflight",
+    "elementals"
    ]
   },
   {
@@ -890,6 +1125,12 @@
    "locations": [
     "undead",
     "farmland"
+   ],
+   "families": [
+    "the-scourge",
+    "scarlet-crusade",
+    "spiders",
+    "bears"
    ]
   },
   {
@@ -901,6 +1142,12 @@
    "locations": [
     "undead",
     "ruins"
+   ],
+   "families": [
+    "the-scourge",
+    "scarlet-crusade",
+    "spiders",
+    "wolves"
    ]
   },
   {
@@ -912,6 +1159,13 @@
    "locations": [
     "snow",
     "mountains"
+   ],
+   "families": [
+    "furbolgs",
+    "yetis-and-wendigos",
+    "big-cats",
+    "wolves",
+    "bears"
    ]
   },
   {
@@ -922,6 +1176,11 @@
    ],
    "locations": [
     "desert"
+   ],
+   "families": [
+    "silithid",
+    "scorpids",
+    "elementals"
    ]
   }
  ],
@@ -3189,7 +3448,8 @@
     "snow",
     "forest",
     "mountains",
-    "jungle"
+    "jungle",
+    "ruins"
    ],
    "levels": [
     1,
@@ -3214,7 +3474,8 @@
      "name": "Witherbark",
      "locations": [
       "forest",
-      "mountains"
+      "mountains",
+      "ruins"
      ],
      "levels": [
       8,
@@ -3225,7 +3486,8 @@
     {
      "name": "Skullsplitter",
      "locations": [
-      "jungle"
+      "jungle",
+      "ruins"
      ],
      "levels": [
       10,
