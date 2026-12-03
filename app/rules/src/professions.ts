@@ -148,11 +148,11 @@ export function resetProfessionDay(c: Character): Character {
 /** Crafting work sessions left: one per long rest, three per downtime day. */
 export const sessionsLeft = (c: Character) => c.craftSessions ?? 1;
 export const DOWNTIME_SESSIONS = 3;
-/** DM: a day of downtime gives three work sessions (on top of any left from the last long rest). */
+/** DM: a day of downtime sets work sessions to exactly three per day (leftovers don't add on). */
 export function grantDowntime(orig: Character, days = 1): R {
   const n = Math.max(1, Math.min(7, Math.trunc(days)));
   const c = clone(orig);
-  c.craftSessions = sessionsLeft(c) + DOWNTIME_SESSIONS * n;
+  c.craftSessions = DOWNTIME_SESSIONS * n;
   return done(c, `${c.name} gets ${n === 1 ? "a day" : `${n} days`} of downtime: ${c.craftSessions} work session${c.craftSessions === 1 ? "" : "s"} to spend.`);
 }
 
@@ -366,8 +366,9 @@ export function recipeOutputs(data: GameData, r: RecipeDef): { name: string; ref
       .flatMap((p) => kinds.map((k) => ({ name: `${p.name} ${k === "heal" ? "Healing" : "Mana"} Potion`, ref: `potion-${k}:${p.id}` })));
   }
   if (i.bandages.length && /^(Linen|Wool|Silk|Runecloth)/.test(r.name)) {
-    return r.name.split("/").map((n) => n.trim()).map((n) => i.bandages.find((b) => b.name.toLowerCase() === `${n.toLowerCase()} bandage`))
+    const found = r.name.split("/").map((n) => n.trim()).map((n) => i.bandages.find((b) => b.name.toLowerCase() === `${n.toLowerCase()} bandage`))
       .filter(Boolean).map((b) => ({ name: b!.name, ref: `bandage:${b!.id}` }));
+    if (found.length) return found; // "Woolen Bag (8)" also starts with Wool: not a bandage
   }
   const cooked = r.name.split(",").map((n) => i.cooked.find((f) => f.name.toLowerCase() === n.trim().toLowerCase())).filter(Boolean);
   if (cooked.length) return cooked.map((f) => ({ name: f!.name, ref: `cooked:${f!.id}` }));

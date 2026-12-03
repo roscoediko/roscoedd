@@ -57,9 +57,10 @@ Each character's **Professions** tab handles Chapter 5:
 
 - **Choosing.** Players pick one primary profession at 1st level and a second at 3rd. Cooking, First Aid and Fishing come free.
 - **Gathering.** Mining, Herbalism and Fishing can each be used once per long rest. To give a player another try (an ore vein, a herb patch, a fishing pool), open their Professions tab and press **Place a node (DM)**. Skinning is once per fight instead, so it isn't limited.
-- **Crafting.** Potions, bandages and food can use Take 10 or a roll. Gear is a project, and each work session moves it along. Everyone gets one work session per long rest. When the party has a day off in town, press **Downtime day** on the party list (for everyone, or only the ticked characters). Each character gets three more sessions. You can also give one character a day from their Projects card. Enchantments go onto gear the character is wearing.
+- **Crafting.** Potions, bandages and food can use Take 10 or a roll. Gear is a project, and each work session moves it along. Everyone gets one work session per long rest. When the party has a day off in town, press **Downtime day** on the party list (for everyone, or only the ticked characters). Each character gets exactly three sessions (leftovers don't add on). You can also give one character a day from their Projects card. Enchantments go onto gear the character is wearing.
 - **Ranks.** A success at the character's own tier earns a practice mark, at most one a day. Five marks plus the level and the trainer's fee unlock the next rank. Artisan trainers usually need a quest first.
 - **★ recipes.** Drop the recipe item as loot (named like "Formula: Enchant Weapon - Crusader" or "Pattern: Mooncloth Robe") and the player presses **Learn** on it in their bags. You can also teach one directly from the "★ recipes to find" list.
+- **What each item does.** `CRAFTING-LIST.md` lists all 103 recipes and whether the app applies the finished item on its own or it is text you apply at the table.
 - **Disenchanting.** Enchanters turn green or better gear into dust, shards and crystals, from the item in their bags.
 
 ## Leveling up

@@ -108,8 +108,9 @@ describe("crafting", () => {
     expect(c.projects![0].progress).toBe(1);
     expect(sessionsLeft(c)).toBe(0); // one session per long rest
     expect(workProject(c, data, proj.id, { total: 14 }).error).toMatch(/No work sessions left/);
-    c = grantDowntime(c).character; // a downtime day: three more
+    c = grantDowntime(c).character; // a downtime day: three
     expect(sessionsLeft(c)).toBe(3);
+    expect(sessionsLeft(grantDowntime({ ...c, craftSessions: 1 }).character)).toBe(3); // exactly three, not 1 + 3
     c = workProject(c, data, proj.id, { total: 9, natural: 2 }).character; // fail by 4: +0
     expect(c.projects![0].progress).toBe(1);
     c = workProject(c, data, proj.id, { take10: true }).character; // 10 + 3 + 3 = 16 vs 13: +1
@@ -213,5 +214,23 @@ describe("gear recipes that also make a bag", () => {
     const out = craft(c, data, "tailoring", r.id, { take10: true, output: "Linen Bag (6 slots)" }).character;
     expect(out.inventory.find((i) => i.ref === "mat:cloth:1")!.qty).toBe(1);
     expect(out.inventory.some((i) => i.name === "Linen Bag (6 slots)")).toBe(true);
+  });
+});
+
+describe("every recipe", () => {
+  it("makes something: no consumable recipe comes out empty", () => {
+    for (const p of data.professions) for (const r of p.recipes) {
+      if (isGearRecipe(r) || /^(Chest|Weapon|Cloak|Boots|Bracers or Gloves):/.test(r.name)) continue;
+      const outs = recipeOutputs(data, r);
+      expect(outs.length, `${p.name}: ${r.name}`).toBeGreaterThan(0);
+      expect(outs.every((o) => o.name), `${p.name}: ${r.name}`).toBe(true);
+    }
+  });
+  it("crafts a Woolen Bag", () => {
+    const c = give({ ...make("mage", 6, {}), money: 1000, professions: [{ id: "tailoring", rank: 2, marks: 0 }] } as Character, material("cloth", 2, 1));
+    const r = data.professions.find((p) => p.id === "tailoring")!.recipes.find((x) => x.name.startsWith("Woolen Bag"))!;
+    const out = craft(c, data, "tailoring", r.id, { take10: true });
+    expect(out.error).toBeUndefined();
+    expect(out.character.inventory.some((i) => i.name === "Woolen Bag")).toBe(true);
   });
 });

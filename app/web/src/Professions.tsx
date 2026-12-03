@@ -49,7 +49,7 @@ export function ProfessionsTab({ ctx, c }: { ctx: Ctx; c: Character }) {
             <span className={`tag ${sessionsLeft(c) ? "" : "warn"}`}>{sessionsLeft(c)} work session{sessionsLeft(c) === 1 ? "" : "s"} left</span>
           </div>
           {(c.projects ?? []).map((pr) => <Project key={pr.id} ctx={ctx} c={c} pr={pr} act={act} rollCheck={rollCheck} />)}
-          <p className="muted small">You get one work session per long rest. A day of downtime gives three more{ctx.account.role === "dm" ? "" : ": ask your DM"}.</p>
+          <p className="muted small">You get one work session per long rest. A day of downtime gives you three{ctx.account.role === "dm" ? "" : ": ask your DM"}.</p>
           {ctx.account.role === "dm" && <button className="ghost small" onClick={() => ctx.act(c.id, { type: "grantDowntime" })}>Give {c.name} a downtime day (DM)</button>}
         </section>
       )}
