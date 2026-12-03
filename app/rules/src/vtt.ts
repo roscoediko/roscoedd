@@ -20,7 +20,7 @@ export interface Token {
   size: number;
   layer: Layer;
   /** An overlay is a picture of any size (a room, a rug, a spell effect) rather than a creature or object token. */
-  kind: "character" | "monster" | "object" | "overlay";
+  kind: "character" | "monster" | "object" | "overlay" | "light";
   characterId?: string;
   /** The initiative tracker entry a monster token belongs to. */
   entryKey?: string;
@@ -263,7 +263,14 @@ export interface TokenView extends Token {
   darkvision?: number;
 }
 
-export interface SceneView extends Omit<Scene, "tokens"> { tokens: TokenView[] }
+export interface SceneView extends Omit<Scene, "tokens"> {
+  tokens: TokenView[];
+  /** Every light this viewer's screen should draw (placed lights and carried ones), in squares. */
+  lights?: LightView[];
+}
+
+/** A light to draw: where it is, its bright and dim reach (squares), colour and flicker. */
+export interface LightView { id: string; at: Pt; bright: number; dim: number; color: string; flicker: boolean }
 export interface VttView {
   /** For the DM: the party's map. For a player: the map they're on. */
   activeScene: string | null;
@@ -301,7 +308,7 @@ export function distanceFeet(a: { x: number; y: number }, b: { x: number; y: num
 /** Free squares near a point, spiralling outwards (for dropping a group of tokens on the map). */
 export function freeSquares(s: Scene, near: { x: number; y: number }, count: number): { x: number; y: number }[] {
   const taken = new Set<string>();
-  for (const t of s.tokens) if (t.layer !== "map" && t.kind !== "overlay") for (let i = 0; i < t.size; i++) for (let j = 0; j < t.size; j++) taken.add(`${t.x + i},${t.y + j}`);
+  for (const t of s.tokens) if (t.layer !== "map" && t.kind !== "overlay" && t.kind !== "light") for (let i = 0; i < t.size; i++) for (let j = 0; j < t.size; j++) taken.add(`${t.x + i},${t.y + j}`);
   const { cols, rows } = sceneSquares(s);
   const out: { x: number; y: number }[] = [];
   const cx = Math.max(0, Math.min(cols - 1, Math.round(near.x)));
@@ -368,17 +375,7 @@ export function vttView(v: VttState, e: Encounter, bars: (characterId: string) =
         drawings: (s.drawings ?? []).filter((d) => d.layer !== "gm"),
         walls: (s.walls ?? []).map(({ locked: _l, ...w }) => w),
       }),
-      tokens: s.tokens
-        .filter((t) => {
-          if (dm) return true;
-          if (t.layer === "gm") return false;
-          // Under fog: nothing but the party's own characters reaches the players.
-          if (t.kind !== "character" && tokenFogged(s, t)) return false;
-          // Out of sight (walls, darkness): not sent either.
-          if (t.kind !== "character" && t.kind !== "overlay" && s.vision?.enabled && !tokenSeen(s, t, sceneViewers(s, bars, s.vision.shared ? null : viewerId))) return false;
-          const m = t.entryKey ? e.entries.find((x) => x.key === t.entryKey)?.monster : undefined;
-          return !m?.hidden;
-        })
+      tokens: visibleTokens(s, e, bars, dm, viewerId).filter((t) => dm || t.kind !== "light")
         .map((t): TokenView => {
           if (t.characterId) {
             const b = bars(t.characterId);
@@ -391,8 +388,41 @@ export function vttView(v: VttState, e: Encounter, bars: (characterId: string) =
           const speed = monsterSpeed(m);
           return dm ? { ...t, hp: m.hpCurrent, hpMax: m.hp, status, conditions: m.conditions, speed } : { ...t, status, conditions: m.conditions, speed };
         }),
+      lights: sceneLightViews(s, e, bars, dm, viewerId),
     })),
   };
+}
+
+/** The tokens a viewer is sent (players: not on the GM layer, not under fog, not out of sight, not hidden monsters). */
+function visibleTokens(s: Scene, e: Encounter, bars: (id: string) => CharacterBars | undefined, dm: boolean, viewerId: string): Token[] {
+  if (dm) return s.tokens;
+  const viewers = sightActive(s) ? sceneViewers(s, bars, s.vision?.shared === false ? viewerId : null) : [];
+  return s.tokens.filter((t) => {
+    // Placed lights: players get their light (below), never the marker, unless it's under fog.
+    if (t.kind === "light") return !tokenFogged(s, t);
+    if (t.layer === "gm") return false;
+    // Under fog: nothing but the party's own characters reaches the players.
+    if (t.kind !== "character" && tokenFogged(s, t)) return false;
+    // Out of sight (walls, darkness): not sent either.
+    if (t.kind !== "character" && t.kind !== "overlay" && sightActive(s) && !tokenSeen(s, t, viewers)) return false;
+    const m = t.entryKey ? e.entries.find((x) => x.key === t.entryKey)?.monster : undefined;
+    return !m?.hidden;
+  });
+}
+
+/** Lights to draw: every placed light the viewer may know about, and lights carried by tokens they're sent. */
+function sceneLightViews(s: Scene, e: Encounter, bars: (id: string) => CharacterBars | undefined, dm: boolean, viewerId: string): LightView[] {
+  const sent = new Set(visibleTokens(s, e, bars, dm, viewerId).map((t) => t.id));
+  return s.tokens
+    .filter((t) => t.light && t.light.bright + t.light.dim > 0 && (dm || sent.has(t.id) || (t.kind === "light" && !tokenFogged(s, t))))
+    .map((t) => ({
+      id: t.id,
+      at: lightCentre(t),
+      bright: t.light!.bright / s.grid.feet,
+      dim: t.light!.dim / s.grid.feet,
+      color: t.light!.color ?? "#ffcf8a",
+      flicker: !!t.light!.flicker,
+    }));
 }
 
 /** A monster's speed: 30 feet, unless its features say otherwise ("Speed 40 ft", "fly 60 ft"). */
@@ -408,6 +438,12 @@ export const raceSpeed = (speed?: string) => Number(speed?.match(/\d+/)?.[0] ?? 
 // ----------------------------------------------------------------- vision
 
 const centre = (t: Token): Pt => ({ x: t.x + t.size / 2, y: t.y + t.size / 2 });
+const lightCentre = (t: Token): Pt => (t.kind === "overlay" ? { x: t.x + (t.w ?? 1) / 2, y: t.y + (t.h ?? 1) / 2 } : centre(t));
+
+/** Do sight rules apply? With walls on, always; without walls, only in darkness (light and darkvision still matter). */
+export const sightActive = (s: Scene) => !!s.vision && (s.vision.enabled || s.vision.lighting === "dark");
+/** Walls only count while vision (walls) is on. */
+export const sightWalls = (s: Scene): Wall[] => (s.vision?.enabled ? s.walls ?? [] : []);
 
 /** Who is looking: the party's character tokens (or one player's own), with their darkvision in squares. */
 export function sceneViewers(s: Scene, bars: (characterId: string) => { owner: string; darkvision: number } | undefined, onlyOwner: string | null): Viewer[] {
@@ -421,14 +457,14 @@ export function sceneViewers(s: Scene, bars: (characterId: string) => { owner: s
 /** Every light on the scene (bright + dim reach, in squares). */
 export const sceneLights = (s: Scene): LightSource[] =>
   s.tokens.filter((t) => t.light && t.light.bright + t.light.dim > 0)
-    .map((t) => ({ at: t.kind === "overlay" ? { x: t.x + (t.w ?? 1) / 2, y: t.y + (t.h ?? 1) / 2 } : centre(t), range: (t.light!.bright + t.light!.dim) / s.grid.feet }));
+    .map((t) => ({ at: lightCentre(t), range: (t.light!.bright + t.light!.dim) / s.grid.feet }));
 
 /** Can the viewers see any part of this token (its centre or a square's centre)? */
 export function tokenSeen(s: Scene, t: Token, viewers: Viewer[]): boolean {
-  if (!s.vision?.enabled) return true;
+  if (!sightActive(s)) return true;
   const pts = [centre(t), ...cellsOf(t).map((c) => ({ x: c.x + 0.5, y: c.y + 0.5 }))];
   const lights = sceneLights(s);
-  return pts.some((p) => canSee(p, viewers, lights, s.walls ?? [], s.vision!.lighting));
+  return pts.some((p) => canSee(p, viewers, lights, sightWalls(s), s.vision!.lighting));
 }
 
 /** A token's move from one spot to another goes through a wall or a closed door. */

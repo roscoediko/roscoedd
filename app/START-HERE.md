@@ -87,14 +87,19 @@ Monsters you add hidden on the Battle screen go on the GM only layer, and move t
 **Walls, doors and vision (DM).** Pick **🧱 Walls**:
 - **Drawing:** drag to draw a **Wall** or a **Door**, or pick **Erase** and tap one to remove it. Wall ends join up with nearby ends. **Snap** puts them on grid corners and half squares; untick it to draw freely.
 - **Vision on:** walls and closed doors now block what players see, and stop players dragging through them (you can always move anything).
-- **Lighting:**
-  - **Daylight** and **Dim light:** players see anything in line of sight.
-  - **Darkness:** they need a light or darkvision. Dwarves, night elves, gnomes and undead have darkvision 60 ft.
-- **Lights:** tap a token and set its **Light** (candle, torch, lantern, Light spell, bonfire). Players pick a light they carry from the **💡** menu on the map. A light on a GM-only token, such as a hidden brazier, still lights the room.
+- **Lighting** is set with the 💡 Light tool (below). In darkness players need a light or darkvision (dwarves, night elves, gnomes and undead: 60 ft). Any token can carry a light too (tap it, then **Light**).
 - **Shared vision** (on by default): everyone sees what any party member sees. Untick it so each player sees only through their own characters.
 - **👁 See as:** preview the map as the party or as one character.
 - **What players get:** anything they can't see (behind walls, in the dark, or under fog) is never sent to their device.
 - **Doors:** anyone can tap a door's button to open or close it. Shift-click one to **lock** it, and only you can open a locked door. Players only see the doors they can see.
+
+**💡 Lighting (DM).** Pick **💡 Light**:
+- **How the map is lit:** ☀ **Daylight** (no shading), 🌗 **Dim light** (shaded, everything visible) or 🌑 **Darkness**. In darkness, players see only what's lit or within their darkvision; everything else is black, and monsters out of the light aren't sent to them. Lighting works with or without walls; with **Vision on**, walls also stop light.
+- **Placing lights:** pick one from the list and tap the map. The list has wall torches, braziers, campfires, bonfires, arcane glows, glowing crystals, glowing fungus, fel fire, lava and moonbeams. Each has its own colour, bright and dim reach, and flicker.
+- **Changing a light:** on the Tokens layer with ✋ **Move**, tap its marker to change the kind, reach, colour or flicker, or remove it. Players never see the markers, only the light.
+- **Glowing maps:** for lava or crystals painted on a map, drop a few matching lights on them so they really light the scene.
+
+**Players' lights.** Players light what they carry, from the 💡 menu on the map: a candle (5/5 ft), a torch (20/20 ft), or a lantern (30/30 ft, or hooded to dim 5 ft). The menu only offers what's in their bags. Torches are 1c, lanterns 50c and oil 1c in the shop (Chapter 6, Light Sources); the rules for bright light, dim light and darkness are in Chapter 2. Burn time isn't tracked: you call it when a torch gutters out.
 
 **Drawing (everyone).** Pick **✏ Draw**, then a colour and a pen width, and draw. **🧽 Rub out** removes a line you tap.
 - Players draw on the Tokens layer and can rub out their own lines.

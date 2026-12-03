@@ -287,6 +287,7 @@ export function createVtt({ data, store, broadcast, pushLog }: Deps) {
         if (p.name != null) t.name = name(p.name, t.name);
         if (p.size != null) t.size = int(p.size, 1, 6, t.size);
         if (p.layer != null) t.layer = layer(p.layer, t.layer);
+        if (p.light && typeof p.light === "object") t.light = { ...(t.light ?? { bright: 0, dim: 0 }), ...cleanLight({ ...t.light, ...p.light }) };
         if (p.color != null) t.color = color(p.color, t.color);
         if (p.image === null && t.kind !== "overlay") delete t.image;
         else if (typeof p.image === "string" && store.assetPath(p.image)) t.image = p.image;
@@ -455,15 +456,35 @@ export function createVtt({ data, store, broadcast, pushLog }: Deps) {
       case "setLight": {
         const s = sceneOf(v, b.sceneId);
         const t = tokenOf(s, b.tokenId);
+        const preset = LIGHTS.find((l) => l.id === b.preset);
         if (!dm) {
+          // Players light what they carry (Chapter 6): a candle, a torch, or a lantern (hood up or down).
           const c = t.characterId ? store.getCharacter(t.characterId) : undefined;
           if (!c || c.owner !== acc.id) throw new VttError(403, "You can only light your own character.");
+          if (preset && preset.id !== "none") {
+            const item = preset.id === "hooded-lantern" ? "lantern" : preset.id;
+            if (!preset.carried) throw new VttError(403, "Pick a light you carry.");
+            if (!c.inventory.some((i) => i.ref === `light:${item}` && i.qty > 0)) throw new VttError(409, `You don't have a ${item} in your bags. Buy one first (1c for a torch).`);
+          } else if (!preset) throw new VttError(400, "Pick a light you carry.");
         }
-        const preset = LIGHTS.find((l) => l.id === b.preset);
-        const light = preset ? preset.light : b.light ? { bright: int(b.light.bright, 0, 300, 0), dim: int(b.light.dim, 0, 300, 0) } : null;
+        const light = preset ? (preset.light ? { ...preset.light, source: preset.id } : null) : b.light ? cleanLight(b.light) : null;
         if (light && light.bright + light.dim > 0) t.light = light; else delete t.light;
         save(v);
+        if (!dm) pushLog(light ? `${t.name} lights a ${preset?.name.split(" (")[0].toLowerCase()}.` : `${t.name} puts out their light.`, acc.name);
         return { ok: true };
+      }
+      case "addLight": {
+        // A light source on the map (DM): a wall torch, a brazier, glowing crystals...
+        dmOnly();
+        const s = sceneOf(v, b.sceneId);
+        const preset = LIGHTS.find((l) => l.id === b.preset && l.light);
+        const light = preset ? { ...preset.light!, source: preset.id } : cleanLight(b.light ?? {});
+        if (light.bright + light.dim <= 0) throw new VttError(400, "Give the light some reach.");
+        const at = { x: Math.round(Number(b.x) * 4) / 4 || 0, y: Math.round(Number(b.y) * 4) / 4 || 0 };
+        const t: Token = { id: newId(), name: name(b.name, preset?.name.split(" (")[0] ?? "Light"), x: at.x - 0.5, y: at.y - 0.5, size: 1, layer: "objects", kind: "light", color: light.color ?? "#ffcf8a", light };
+        s.tokens.push(t);
+        save(v);
+        return { token: t };
       }
       // ----- pen drawings (players on the Tokens layer of their map; the DM anywhere)
       case "draw": {
@@ -494,6 +515,11 @@ export function createVtt({ data, store, broadcast, pushLog }: Deps) {
       }
       default: throw new VttError(400, "Unknown map action.");
     }
+  }
+
+  /** A light from the client: radii in feet (0–300), a colour, flicker on or off. */
+  function cleanLight(l: any) {
+    return { bright: int(l?.bright, 0, 300, 0), dim: int(l?.dim, 0, 300, 0), color: color(l?.color, "#ffcf8a"), flicker: !!l?.flicker, ...(typeof l?.source === "string" ? { source: l.source.slice(0, 30) } : {}) };
   }
 
   /** Points from the client: numbers on (or just off) the map, hand-drawn ones thinned out, at most 600. */

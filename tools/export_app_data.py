@@ -381,6 +381,14 @@ def export_items():
         stacks = int(re.match(r"(\d+) stacks", r[1]).group(1))
         for nm, holds in zip([x.strip() for x in r[0].split("/")], ("arrow", "bullet")):
             bags.append({"id": slug(nm), "name": nm[0].upper() + nm[1:], "slots": stacks, "price": r[2].strip(), "holds": holds, "source": "Shop"})
+    # Light sources (Chapter 6): bright and dim radius in feet.
+    lights = []
+    lsec = text.split("## Light Sources", 1)[1].split("\n## ", 1)[0]
+    for r in first_table(lsec)[1:]:
+        ft = lambda v: int(re.match(r"(\d+)", v).group(1)) if re.match(r"\d", v.strip()) else 0
+        lights.append({"id": slug(r[0]), "name": r[0].strip(), "bright": ft(r[1]), "dim": ft(r[2]), "burns": r[3].strip(), "price": r[4].strip()})
+    if len(lights) < 3 or not any(l["id"] == "torch" and l["bright"] == 20 and l["dim"] == 20 for l in lights):
+        PROBLEMS.append(f"lights: {lights}")
     # Crafted bags named in Chapter 5 recipes but not in the table above.
     bags.append({"id": "mooncloth-bag", "name": "Mooncloth bag", "slots": 16, "price": None, "source": "Tailoring (★)"})
     if len(bags) < 14:
@@ -388,7 +396,7 @@ def export_items():
     if len(armor) < 10 or len(weapons) < 30 or not potions or not wands or len(food) < 9 or len(cooked) < 8 or len(ammo) < 10:
         PROBLEMS.append(f"items: armor {len(armor)}, weapons {len(weapons)}, wands {len(wands)}, potions {len(potions)}, food {len(food)}, cooked {len(cooked)}")
     return {"weapons": weapons, "armor": armor, "wands": wands, "potions": potions, "quality": quality,
-            "food": food, "drink": drink, "cooked": cooked, "bandages": bandages, "ammo": ammo, "bags": bags}
+            "food": food, "drink": drink, "cooked": cooked, "bandages": bandages, "ammo": ammo, "bags": bags, "lights": lights}
 
 
 # --------------------------------------------------------------------------- classes

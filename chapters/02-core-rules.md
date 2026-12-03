@@ -232,6 +232,18 @@ Use 5.5E experience points or milestone leveling. Your **Classic level** is your
 | 16–18 | 48–54 | +5 / +6 | Un'Goro, Sunken Temple, Blackrock Depths |
 | 19–20 | 57–60 | +6 | Molten Core, Onyxia, the raids |
 
+## Light and Vision
+
+These are 5.5E's rules, written out here because dungeons in Azeroth are dark and the companion app's map uses them.
+
+- **Bright light** lets most creatures see normally: daylight, and within a torch's or lantern's bright radius.
+- **Dim light** (shadows, twilight, the outer ring of a light source) is **lightly obscured**: creatures have disadvantage on Spirit (Perception) checks that rely on sight.
+- **Darkness** (night without a moon, an unlit dungeon or cave) is **heavily obscured**: a creature in it effectively has the Blinded condition when it tries to see something there.
+- **Light sources** shed bright light out to one radius and dim light for the same distance again beyond it (Chapter 6 lists them). Walls and closed doors block light.
+- **Darkvision** (dwarves, night elves, gnomes, undead and many monsters) sees dim light within its range as bright light and darkness as dim light, in shades of gray.
+
+Holding a torch or a lantern takes a hand. Dropping it is free, and it keeps burning on the ground.
+
 ## Money
 
 Azeroth uses **copper, silver and gold at 100:1**. 100 copper = 1 silver, and 100 silver = 1 gold. Money is tight: a new adventurer's first gold coin is a real milestone.

@@ -30,8 +30,8 @@ export function DarknessLayer({ scene, viewers, opacity }: { scene: SceneView; v
   const walls = scene.walls ?? [];
   const b = bounds(scene);
   const P = px(scene);
-  const dark = scene.vision?.lighting === "dark";
-  const key = JSON.stringify([viewers, walls, scene.vision, scene.tokens.filter((t) => t.light).map((t) => [t.x, t.y, t.light])]);
+  const dark = false; // light and darkvision are drawn by LightingLayer; this layer only hides what's out of sight
+  const key = JSON.stringify([viewers, walls, scene.vision?.enabled]);
   const shapes = useMemo(() => {
     const lights = dark ? sceneLights(scene as never).map((l) => sightPolygon(l.at, walls, b, l.range)) : [];
     return viewers.map((v) => ({
@@ -161,6 +161,82 @@ export function FogPieces({ scene, areas }: { scene: SceneView; areas: FogArea[]
         }
         return <rect key={i} x={g.offsetX + a.x * g.size} y={g.offsetY + a.y * g.size} width={a.w * g.size} height={a.h * g.size} fill={fill} />;
       })}
+    </>
+  );
+}
+
+// ----------------------------------------------------------------- lighting
+
+/**
+ * Light and darkness: the map darkens with the scene's lighting (dim or dark), each light pushes it back softly
+ * (bright near the source, dim in the outer ring), and darkvision gives a grey, dim-light circle. Walls stop light.
+ * `see` is how much the DM sees through the dark (0 for players).
+ */
+export function LightingLayer({ scene, viewers, see }: { scene: SceneView; viewers: Viewer[]; see: boolean }) {
+  const lighting = scene.vision?.lighting ?? "bright";
+  const g = scene.grid;
+  const b = bounds(scene);
+  const P = px(scene);
+  const walls = scene.vision?.enabled ? scene.walls ?? [] : [];
+  const lights = scene.lights ?? [];
+  const key = JSON.stringify([lights, walls, viewers, lighting]);
+  const shapes = useMemo(() => ({
+    lights: lights.map((l) => ({ l, poly: sightPolygon(l.at, walls, b, l.bright + l.dim) })),
+    dv: viewers.filter((v) => v.darkvision > 0).map((v) => ({ v, poly: sightPolygon(v.at, walls, b, v.darkvision) })),
+  }), [key]);
+  if (lighting === "bright") return null;
+  const base = lighting === "dark" ? (see ? 0.62 : 1) : see ? 0.3 : 0.5;
+  const id = `light-${scene.id}`;
+  const cx = (p: Pt) => g.offsetX + p.x * g.size, cy = (p: Pt) => g.offsetY + p.y * g.size;
+  return (
+    <>
+      <svg className="lighting-svg" width={scene.width} height={scene.height}>
+        <defs>
+          {shapes.lights.map(({ l, poly }) => {
+            const r = l.bright + l.dim, k = r ? l.bright / r : 0;
+            return (
+              <g key={l.id}>
+                <clipPath id={`${id}-c-${l.id}`}><polygon points={poly.map(P).join(" ")} /></clipPath>
+                {/* How much each light lifts the dark: all the way in bright light, about half in dim, fading out. */}
+                <radialGradient id={`${id}-g-${l.id}`}>
+                  <stop offset="0" stopColor="#000" stopOpacity={l.bright ? 1 : 0.6} />
+                  {l.bright > 0 && <stop offset={Math.max(0.01, k - 0.04)} stopColor="#000" stopOpacity="1" />}
+                  <stop offset={Math.min(0.99, k + 0.04)} stopColor="#000" stopOpacity="0.6" />
+                  <stop offset="1" stopColor="#000" stopOpacity="0" />
+                </radialGradient>
+                <radialGradient id={`${id}-glow-${l.id}`}>
+                  <stop offset="0" stopColor={l.color} stopOpacity="0.55" />
+                  <stop offset={Math.max(0.15, k)} stopColor={l.color} stopOpacity="0.22" />
+                  <stop offset="1" stopColor={l.color} stopOpacity="0" />
+                </radialGradient>
+              </g>
+            );
+          })}
+          {shapes.dv.map(({ poly }, i) => <clipPath key={i} id={`${id}-dv-${i}`}><polygon points={poly.map(P).join(" ")} /></clipPath>)}
+          <radialGradient id={`${id}-dvg`}>
+            <stop offset="0" stopColor="#000" stopOpacity="0.55" />
+            <stop offset="0.85" stopColor="#000" stopOpacity="0.5" />
+            <stop offset="1" stopColor="#000" stopOpacity="0" />
+          </radialGradient>
+          <mask id={`${id}-m`} maskUnits="userSpaceOnUse" x={0} y={0} width={scene.width} height={scene.height}>
+            <rect width={scene.width} height={scene.height} fill="#fff" />
+            {shapes.lights.map(({ l }) => (
+              <circle key={l.id} cx={cx(l.at)} cy={cy(l.at)} r={(l.bright + l.dim) * g.size} fill={`url(#${id}-g-${l.id})`} clipPath={`url(#${id}-c-${l.id})`} />
+            ))}
+            {lighting === "dark" && shapes.dv.map(({ v }, i) => (
+              <circle key={i} cx={cx(v.at)} cy={cy(v.at)} r={v.darkvision * g.size} fill={`url(#${id}-dvg)`} clipPath={`url(#${id}-dv-${i})`} />
+            ))}
+          </mask>
+        </defs>
+        <rect width={scene.width} height={scene.height} fill="#05040a" opacity={base} mask={`url(#${id}-m)`} />
+      </svg>
+      {/* The colour of each light, blended over the map: warm flames that flicker, cold magic that doesn't. */}
+      <svg className="glow-svg" width={scene.width} height={scene.height}>
+        {shapes.lights.map(({ l }, i) => (
+          <circle key={l.id} className={l.flicker ? "flicker" : ""} style={{ animationDelay: `${(i * 0.37) % 2}s` }}
+            cx={cx(l.at)} cy={cy(l.at)} r={(l.bright + l.dim) * g.size} fill={`url(#${id}-glow-${l.id})`} clipPath={`url(#${id}-c-${l.id})`} />
+        ))}
+      </svg>
     </>
   );
 }

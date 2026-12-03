@@ -1276,5 +1276,39 @@
    "price": null,
    "source": "Tailoring (★)"
   }
+ ],
+ "lights": [
+  {
+   "id": "candle",
+   "name": "Candle",
+   "bright": 5,
+   "dim": 5,
+   "burns": "1 hour",
+   "price": "1c"
+  },
+  {
+   "id": "torch",
+   "name": "Torch",
+   "bright": 20,
+   "dim": 20,
+   "burns": "1 hour",
+   "price": "1c"
+  },
+  {
+   "id": "lantern",
+   "name": "Lantern",
+   "bright": 30,
+   "dim": 30,
+   "burns": "6 hours per flask of oil",
+   "price": "50c"
+  },
+  {
+   "id": "flask-of-oil",
+   "name": "Flask of oil",
+   "bright": 0,
+   "dim": 0,
+   "burns": "6 hours in a lantern",
+   "price": "1c"
+  }
  ]
 }

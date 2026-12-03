@@ -173,6 +173,8 @@ export interface ItemsData {
   ammo: { id: string; name: string; kind: "arrow" | "bullet"; tier: number; bonus: number; level: number; pricePer20: string }[];
   /** Bags (Chapter 6): general bags, and special ones that hold one kind of thing. */
   bags?: BagDef[];
+  /** Light sources (Chapter 6): bright and dim radius in feet. */
+  lights?: { id: string; name: string; bright: number; dim: number; burns: string; price: string }[];
 }
 
 export interface GameData {

@@ -389,7 +389,9 @@ describe("the tabletop", () => {
     await call("/vtt", ana, "POST", { op: "move", sceneId: dark, tokenId: mine.id, x: 1, y: 2 });
     expect(await sees()).toBe(false);
     expect((await call("/vtt", bo, "POST", { op: "setLight", sceneId: dark, tokenId: mine.id, preset: "lantern" })).status).toBe(403);
-    await call("/vtt", ana, "POST", { op: "setLight", sceneId: dark, tokenId: mine.id, preset: "lantern" }); // 60 ft reach
+    expect((await call("/vtt", ana, "POST", { op: "setLight", sceneId: dark, tokenId: mine.id, preset: "lantern" })).status).toBe(409); // no lantern in her bags
+    await call("/loot/give", dm, "POST", { items: [{ characterId: anaChar, item: { name: "Lantern", qty: 1, ref: "light:lantern" } }] });
+    expect((await call("/vtt", ana, "POST", { op: "setLight", sceneId: dark, tokenId: mine.id, preset: "lantern" })).status).toBe(200); // 60 ft reach
     expect(await sees()).toBe(true);
     // Locked doors: only the DM.
     await call("/vtt", dm, "POST", { op: "door", sceneId: dark, wallId: door.id, locked: true });

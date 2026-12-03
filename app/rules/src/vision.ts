@@ -14,21 +14,36 @@ export interface Wall {
   locked?: boolean;
 }
 
-/** A token's light, in feet (a torch: 20 bright, 20 dim). */
-export interface Light { bright: number; dim: number }
-export const LIGHTS: { id: string; name: string; light: Light | null }[] = [
+/** A light, in feet (a torch: 20 bright, then 20 dim), with its colour and whether it flickers like a flame. */
+export interface Light { bright: number; dim: number; color?: string; flicker?: boolean; source?: string }
+
+/**
+ * Lights the DM can place or give to a token. Carried ones (candle, torch, lantern) follow Chapter 6;
+ * the rest are scenery: give them any reach and colour.
+ */
+export const LIGHTS: { id: string; name: string; light: Light | null; carried?: boolean }[] = [
   { id: "none", name: "No light", light: null },
-  { id: "candle", name: "Candle (5/5 ft)", light: { bright: 5, dim: 5 } },
-  { id: "torch", name: "Torch (20/20 ft)", light: { bright: 20, dim: 20 } },
-  { id: "lantern", name: "Lantern (30/30 ft)", light: { bright: 30, dim: 30 } },
-  { id: "light-spell", name: "Light spell (20/20 ft)", light: { bright: 20, dim: 20 } },
-  { id: "bonfire", name: "Bonfire (40/40 ft)", light: { bright: 40, dim: 40 } },
+  { id: "candle", name: "Candle (5/5 ft)", carried: true, light: { bright: 5, dim: 5, color: "#ffc46b", flicker: true } },
+  { id: "torch", name: "Torch (20/20 ft)", carried: true, light: { bright: 20, dim: 20, color: "#ff9a3c", flicker: true } },
+  { id: "lantern", name: "Lantern (30/30 ft)", carried: true, light: { bright: 30, dim: 30, color: "#ffd27a" } },
+  { id: "hooded-lantern", name: "Hooded lantern (dim 5 ft)", carried: true, light: { bright: 0, dim: 5, color: "#ffd27a" } },
+  { id: "wall-torch", name: "Wall torch (20/20 ft)", light: { bright: 20, dim: 20, color: "#ff9a3c", flicker: true } },
+  { id: "brazier", name: "Brazier (15/15 ft)", light: { bright: 15, dim: 15, color: "#ff8030", flicker: true } },
+  { id: "campfire", name: "Campfire (20/20 ft)", light: { bright: 20, dim: 20, color: "#ff7a2a", flicker: true } },
+  { id: "bonfire", name: "Bonfire (40/40 ft)", light: { bright: 40, dim: 40, color: "#ff6a20", flicker: true } },
+  { id: "arcane", name: "Arcane glow (15/15 ft)", light: { bright: 15, dim: 15, color: "#7ab8ff" } },
+  { id: "crystal", name: "Glowing crystals (5/10 ft)", light: { bright: 5, dim: 10, color: "#b07cff" } },
+  { id: "fungus", name: "Glowing fungus (0/10 ft)", light: { bright: 0, dim: 10, color: "#6bffb0" } },
+  { id: "fel", name: "Fel fire (15/15 ft)", light: { bright: 15, dim: 15, color: "#7cff4a", flicker: true } },
+  { id: "lava", name: "Lava (10/20 ft)", light: { bright: 10, dim: 20, color: "#ff4a10", flicker: true } },
+  { id: "moonlight", name: "Moonbeam (10/10 ft)", light: { bright: 10, dim: 10, color: "#c8d6ff" } },
 ];
+export const lightPreset = (id?: string) => LIGHTS.find((l) => l.id === id);
 
 /** How a scene is lit: daylight and dim light let you see anything in line of sight; in the dark you need light or darkvision. */
 export type Lighting = "bright" | "dim" | "dark";
 export interface Vision {
-  /** Walls block what players see (and where they can walk). */
+  /** Walls block what players see (and where they can walk). Lighting works with or without this. */
   enabled: boolean;
   lighting: Lighting;
   /** Everyone sees what any party member sees (otherwise each player sees through their own characters). */

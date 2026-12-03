@@ -47,8 +47,13 @@ export function shopItems(data: GameData): ShopItem[] {
   const ammo = (i.ammo ?? []).map((a) => ({ ref: `ammo:${a.id}`, name: `${a.name} (20)`, group: "Ammunition", price: parsePrice(a.pricePer20), stack: 20,
     detail: `${a.kind === "arrow" ? "Arrows (bows, crossbows)" : "Bullets (guns)"}, Tier ${a.tier}: +${a.bonus} damage. Level ${a.level}+. Half your arrows come back after a fight.` }));
   const bags = (i.bags ?? []).map((b) => ({ ref: `bag:${b.id}`, name: b.name, group: "Bags", price: parsePrice(b.price ?? undefined), detail: bagText(b) }));
-  return [...consumables, ...[...weapons, ...armor, ...wands, ...ammo, ...bags].filter((x): x is ShopItem => x.price != null)];
+  const lights = (i.lights ?? []).map((l) => ({ ref: `light:${l.id}`, name: l.name, group: "Light", price: parsePrice(l.price), detail: lightText(l) }));
+  return [...consumables, ...[...weapons, ...armor, ...wands, ...ammo, ...bags, ...lights].filter((x): x is ShopItem => x.price != null)];
 }
+
+/** "Torch: bright light 20 ft, dim light 20 ft more. Burns 1 hour." */
+export const lightText = (l: NonNullable<GameData["items"]["lights"]>[number]) =>
+  l.bright || l.dim ? `Light: bright light ${l.bright} ft, dim light ${l.dim} ft more. Burns ${l.burns}. Light it from the map (💡).` : `Fuel: ${l.burns}.`;
 
 /** "Bag: 8 slots", "Quiver: holds 4 stacks of arrows", "Soul bag: holds 10 Soul Shards". */
 export const bagText = (b: NonNullable<GameData["items"]["bags"]>[number]) =>

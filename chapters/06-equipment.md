@@ -211,6 +211,23 @@ You recover half your fired arrows after a fight. Crossbow bolts count as arrows
 
 ---
 
+## Light Sources
+
+A light source sheds **bright light** out to its first radius and **dim light** for the second distance beyond that (Chapter 2, Light and Vision). Lighting a torch, candle or lantern takes an action (a bonus action with a tinderbox, which every adventurer has).
+
+| Light source | Bright light | Dim light | Burns for | Price |
+|---|---|---|---|---|
+| Candle | 5 ft | 5 ft | 1 hour | 1c |
+| Torch | 20 ft | 20 ft | 1 hour | 1c |
+| Lantern | 30 ft | 30 ft | 6 hours per flask of oil | 50c |
+| Flask of oil | – | – | 6 hours in a lantern | 1c |
+
+- **Hooded lantern.** You can lower a lantern's hood as an action: it then sheds only dim light out to 5 feet.
+- **A torch as a weapon.** It's an improvised weapon that deals 1 fire damage on a hit.
+- **Magical light.** Spells, glowing crystals, lava and fel fires light an area as the GM describes. The companion app lets the GM place them on the map with any color and reach.
+
+---
+
 ## Food and Drink
 
 Food and drink come in **three tiers**: Tier I for levels 1–8, Tier II for 9–14, Tier III for 15–20. Mage-conjured food and water count as the tier matching the spell's Rank (Rank II water is Tier II).

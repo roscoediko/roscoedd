@@ -91,6 +91,8 @@ function guessRef(name: string, data: GameData): string | undefined {
   if (ammo) return `ammo:${ammo.id}`;
   if (/water/i.test(name)) return `drink:${data.items.drink.find((d) => d.tier === 1)?.id}`;
   if (/ration/i.test(name)) return `food:${data.items.food.find((f) => f.tier === 1)?.id}`;
+  const light = (data.items.lights ?? []).find((l) => new RegExp(`^${l.name.split(" ")[0]}`, "i").test(name.replace(/^(a|an|\d+)\s+/i, "")));
+  if (light) return `light:${light.id}`;
   return undefined;
 }
 

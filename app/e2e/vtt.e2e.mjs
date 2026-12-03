@@ -555,10 +555,16 @@ await part("Walls, doors, light and darkvision", async () => {
   await ana.locator(".door-icon").click();
   check("a player opens the door", await until(async () => (await sceneNamed("Cave")).walls.find((w) => w.door).open === true));
   check("…and now sees the statue", await until(async () => await seesStatue(aTok)));
+  await tool(dm, "Light");
   await dm.selectOption(".map-tools select[aria-label=Lighting]", "dark");
+  await tool(dm, "Walls");
   await wait(500);
   check("darkness: the human sees nothing without light", !(await seesStatue(aTok)));
   check("…the dwarf's darkvision (60 ft) reaches it", await seesStatue(bTok));
+  check("nothing to light without a torch in your bags", (await ana.locator('select[aria-label="My light"] option:not([disabled])').count()) === 1);
+  check("…and the server agrees", (await api("/vtt", aTok, "POST", { op: "setLight", sceneId: cave.id, tokenId: tokA.id, preset: "torch" })).status === 409);
+  await api("/loot/give", dmTok, "POST", { items: [{ characterId: anaChar.id, item: { name: "Torch", qty: 3, ref: "light:torch" } }, { characterId: anaChar.id, item: { name: "Lantern", qty: 1, ref: "light:lantern" } }] });
+  await until(async () => (await ana.locator('select[aria-label="My light"] option[value=torch]').count()) === 1);
   await ana.selectOption('select[aria-label="My light"]', "torch");
   await wait(400);
   check("a torch (20/20 ft) isn't enough from 40 ft away", !(await seesStatue(aTok)));
@@ -570,7 +576,9 @@ await part("Walls, doors, light and darkvision", async () => {
   await api("/vtt", dmTok, "POST", { op: "setLight", sceneId: cave.id, tokenId: statue.id, preset: "none" });
   await dm.click(".map-tools label:has-text('Shared vision') input");
   check("shared vision: the human sees what the dwarf sees", await until(() => seesStatue(aTok)));
+  await tool(dm, "Light");
   await dm.selectOption(".map-tools select[aria-label=Lighting]", "dim");
+  await tool(dm, "Walls");
   check("dim light: line of sight is enough", await until(() => seesStatue(aTok)));
   // Doors: lock.
   const door = (await sceneNamed("Cave")).walls.find((w) => w.door);
@@ -591,6 +599,44 @@ await part("Walls, doors, light and darkvision", async () => {
   await dm.click(".map-tools >> text=Clear walls");
   check("Clear walls", await until(async () => (await sceneNamed("Cave")).walls.length === 0));
   await dm.click(".map-tools label:has-text('Vision on') input");
+  await tool(dm, "Move");
+});
+
+await part("Lighting", async () => {
+  // The Cave again, walls cleared and vision (walls) off: lighting works on its own.
+  cave = await sceneNamed("Cave");
+  const statue = cave.tokens.find((t) => t.name === "Statue");
+  const seesStatue = async (tok) => (await sceneNamed("Cave", tok)).tokens.some((t) => t.id === statue.id);
+  await tool(dm, "Walls");
+  if (await dm.locator(".map-tools label:has-text('Shared vision') input").isChecked()) await dm.click(".map-tools label:has-text('Shared vision') input");
+  await tool(dm, "Light");
+  await dm.selectOption(".map-tools select[aria-label=Lighting]", "dark");
+  await wait(500);
+  check("darkness with no walls: a human without light sees no statue", !(await seesStatue(aTok)));
+  check("players see the darkness drawn", await until(async () => (await ana.locator(".lighting-svg").count()) === 1));
+  // Place a wall torch next to the statue by tapping the map.
+  await dm.selectOption('select[aria-label="Light to place"]', "wall-torch");
+  const p = await at(dm, cave, statue.x + 1.5, statue.y + 0.5);
+  await dm.mouse.click(p.x, p.y);
+  const torch = await until(async () => (await sceneNamed("Cave")).tokens.find((t) => t.kind === "light"));
+  check("tapping places a wall torch (20/20 ft, flickering)", torch && torch.light.bright === 20 && torch.light.flicker && torch.name === "Wall torch");
+  check("…which lights the statue for players", await until(() => seesStatue(aTok)));
+  check("players get its light but not its marker", (await sceneNamed("Cave", aTok)).lights.some((l) => l.id === torch.id) && !(await sceneNamed("Cave", aTok)).tokens.some((t) => t.id === torch.id));
+  check("its glow flickers on their screen", await until(async () => (await ana.locator(".glow-svg circle.flicker").count()) >= 1));
+  await tool(dm, "Move");
+  const m = await dm.locator(".light-marker").boundingBox();
+  await dm.mouse.click(m.x + m.width / 2, m.y + m.height / 2);
+  await dm.waitForSelector(".token-panel select");
+  await dm.locator(".token-panel label", { hasText: "Kind" }).locator("select").selectOption("arcane");
+  check("its panel changes it to an arcane glow (blue, steady)", await until(async () => { const l = (await sceneNamed("Cave")).tokens.find((t) => t.id === torch.id).light; return l.color === "#7ab8ff" && !l.flicker; }));
+  await dm.locator(".token-panel label", { hasText: "Dim" }).locator("input").fill("40");
+  check("…and its reach", await until(async () => (await sceneNamed("Cave")).tokens.find((t) => t.id === torch.id).light.dim === 40));
+  await dm.locator(".token-panel button", { hasText: "Remove light" }).click();
+  check("removing it brings the dark back", await until(async () => !(await seesStatue(aTok))));
+  await tool(dm, "Light");
+  await dm.selectOption(".map-tools select[aria-label=Lighting]", "bright");
+  check("daylight: everything shows again", await until(() => seesStatue(aTok)));
+  check("…and no darkness is drawn", await until(async () => (await ana.locator(".lighting-svg").count()) === 0));
   await tool(dm, "Move");
 });
 

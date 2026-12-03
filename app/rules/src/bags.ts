@@ -36,7 +36,7 @@ export function bagDef(data: GameData, item: { name: string; ref?: string }): Ba
 /** Gear takes a slot per piece; everything else stacks 20 per slot. */
 export function stacks(data: GameData, item: InventoryItem): boolean {
   if (item.loot?.slot) return false;
-  if (/^(weapon|armor|wand):/.test(item.ref ?? "")) return false;
+  if (/^(weapon|armor|wand):/.test(item.ref ?? "") || item.ref === "light:lantern") return false;
   return !bagDef(data, item);
 }
 export const cellsFor = (data: GameData, item: InventoryItem) => (stacks(data, item) ? Math.ceil(item.qty / STACK) : item.qty);

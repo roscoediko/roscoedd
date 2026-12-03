@@ -4,17 +4,17 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
-  conditionInfo, derive, distanceFeet, fogged, LIGHTS, simplify, tokenSeen, distToSegment, LAYERS, leavesReach, sceneSquares, templateCells, TEMPLATE_KINDS, tokenFogged, tokensInTemplate, TOKEN_COLORS,
+  conditionInfo, derive, distanceFeet, fogged, LIGHTS, lightPreset, simplify, tokenSeen, distToSegment, LAYERS, leavesReach, sceneSquares, templateCells, TEMPLATE_KINDS, tokenFogged, tokensInTemplate, TOKEN_COLORS,
   type Layer, type SceneView, type Template, type TemplateKind, type TokenView,
 } from "@azeroth/rules";
 import { call, mediaUrl, tableEvents, uploadPicture } from "./api";
 import type { Ctx } from "./App";
 import { Combat } from "./CharacterView";
 import { MonsterPanel } from "./Battle";
-import { DarknessLayer, DoorIcons, DraftStroke, DrawingsLayer, FogPieces, viewersFor, WallsLayer, type SeeAs } from "./MapVision";
+import { DarknessLayer, LightingLayer, DoorIcons, DraftStroke, DrawingsLayer, FogPieces, viewersFor, WallsLayer, type SeeAs } from "./MapVision";
 
 type Pt = { x: number; y: number };
-type Tool = "move" | "ruler" | "ping" | "area" | "fog" | "walls" | "draw";
+type Tool = "move" | "ruler" | "ping" | "area" | "fog" | "walls" | "draw" | "light";
 type FogShape = "squares" | "rect" | "lasso" | "brush";
 type View = { x: number; y: number; z: number };
 
@@ -129,6 +129,7 @@ function asPlayers(scene: SceneView): SceneView {
     ...scene,
     drawings: (scene.drawings ?? []).filter((d) => d.layer !== "gm"),
     tokens: scene.tokens
+      .filter((t) => t.kind !== "light")
       .filter((t) => t.layer !== "gm" && (t.kind === "character" || !tokenFogged(scene, t)))
       .filter((t) => t.kind === "character" || t.kind === "overlay" || !scene.vision?.enabled || tokenSeen(scene, t, party))
       .map((t) => (t.kind === "monster" ? { ...t, hp: undefined, hpMax: undefined } : t)),
@@ -169,6 +170,11 @@ function Board({ ctx, scene: full, run, onError, screen, aligning, onAligned }: 
   const [penWidth, setPenWidth] = useState(0.1);
   const [penErase, setPenErase] = useState(false);
   const [seeAs, setSeeAs] = useState<SeeAs>("dm");
+  const [lightPick, setLightPick] = useState("wall-torch");
+  // Whose eyes the lighting follows (darkvision): the player's characters, the party on the big screen, or the DM's preview.
+  const lightViewers = ctx.account.role !== "dm" ? viewersFor(scene, { accountId: ctx.account.id })
+    : screen || seeAs === "party" ? viewersFor(scene, { accountId: null })
+    : seeAs !== "dm" ? viewersFor(scene, { accountId: null, characterId: seeAs }) : [];
   const [alignBox, setAlignBox] = useState<{ a: Pt; b: Pt } | null>(null); // in map pixels
   const [alignN, setAlignN] = useState({ across: 1, down: 1 });
   // Whose eyes the darkness follows: the player's (or party's) characters; the DM can preview any of them.
@@ -336,6 +342,11 @@ function Board({ ctx, scene: full, run, onError, screen, aligning, onAligned }: 
       if (fogShape === "squares") { const a = { x: Math.floor(at.x), y: Math.floor(at.y) }; setFogRect({ a, b: a }); }
       else if (fogShape === "rect") setFogRect({ a: at, b: at });
       else setStrokePts([at]);
+      return;
+    }
+    if (tool === "light" && dm) {
+      run({ op: "addLight", sceneId: scene.id, preset: lightPick, x: at.x, y: at.y });
+      gesture.current = null;
       return;
     }
     if (tool === "walls" && dm) {
@@ -568,6 +579,19 @@ function Board({ ctx, scene: full, run, onError, screen, aligning, onAligned }: 
   const renderToken = (t: TokenView) => {
     const at = drag?.id === t.id ? drag.at : moved[t.id] ?? t;
     const p = toPx(at);
+    if (t.kind === "light") {
+      // A placed light (only the DM sees the marker; everyone sees its light).
+      const s = g.size * 0.45;
+      const c = toPx({ x: at.x + 0.5, y: at.y + 0.5 });
+      return (
+        <div key={t.id} className={`light-marker ${selected === t.id ? "sel" : ""} ${canDrag(t) ? "draggable" : ""}`}
+          style={{ left: c.x - s / 2, top: c.y - s / 2, width: s, height: s, fontSize: s * 0.6, ["--lc" as string]: t.light?.color ?? "#ffcf8a",
+            pointerEvents: dm && editLayer !== "map" ? "auto" : "none" }}
+          onPointerDown={(e) => onDown(e, t)} onPointerUp={(e) => { e.stopPropagation(); onUp(e, t); }} title={`${t.name}: ${t.light?.bright ?? 0}/${t.light?.dim ?? 0} ft`}>
+          {t.light?.flicker ? "🔥" : "✦"}
+        </div>
+      );
+    }
     if (t.kind === "overlay") {
       const size = sized[t.id] ?? { w: t.w ?? 1, h: t.h ?? 1 };
       const interactive = dm && t.layer === editLayer;
@@ -616,10 +640,10 @@ function Board({ ctx, scene: full, run, onError, screen, aligning, onAligned }: 
       }} />
       {!screen && <div className="map-tools row wrap">
         <span className="seg">
-          {(["move", "ruler", "ping", "area", "draw", ...(dm ? ["fog", "walls"] : [])] as Tool[]).map((t) => (
+          {(["move", "ruler", "ping", "area", "draw", ...(dm ? ["fog", "walls", "light"] : [])] as Tool[]).map((t) => (
             <button key={t} className={tool === t ? "on" : ""} onClick={() => setTool(t)}
-              title={{ move: "Select, move and pan", ruler: "Drag to measure", ping: "Tap to ping everyone", area: "Drag to place a spell area", fog: "Reveal or hide areas", walls: "Walls, doors, light and vision", draw: "Draw on the map" }[t]}>
-              {{ move: "✋ Move", ruler: "📏 Ruler", ping: "📍 Ping", area: "🔥 Area", fog: "🌫 Fog", walls: "🧱 Walls", draw: "✏ Draw" }[t]}
+              title={{ move: "Select, move and pan", ruler: "Drag to measure", ping: "Tap to ping everyone", area: "Drag to place a spell area", fog: "Reveal or hide areas", walls: "Walls, doors and line of sight", draw: "Draw on the map", light: "Lighting, and light sources to place" }[t]}>
+              {{ move: "✋ Move", ruler: "📏 Ruler", ping: "📍 Ping", area: "🔥 Area", fog: "🌫 Fog", walls: "🧱 Walls", draw: "✏ Draw", light: "💡 Light" }[t]}
             </button>
           ))}
         </span>
@@ -672,9 +696,6 @@ function Board({ ctx, scene: full, run, onError, screen, aligning, onAligned }: 
             </span>
             <label className="row small"><input type="checkbox" checked={snapWalls} onChange={(e) => setSnapWalls(e.target.checked)} /> Snap</label>
             <label className="row small"><input type="checkbox" checked={!!scene.vision?.enabled} onChange={(e) => run({ op: "vision", sceneId: scene.id, enabled: e.target.checked })} /> Vision on</label>
-            <select value={scene.vision?.lighting ?? "bright"} onChange={(e) => run({ op: "vision", sceneId: scene.id, lighting: e.target.value })} aria-label="Lighting">
-              <option value="bright">Daylight</option><option value="dim">Dim light</option><option value="dark">Darkness</option>
-            </select>
             <label className="row small" title="Everyone sees what any party member sees"><input type="checkbox" checked={scene.vision?.shared !== false} onChange={(e) => run({ op: "vision", sceneId: scene.id, shared: e.target.checked })} /> Shared vision</label>
             {(scene.walls?.length ?? 0) > 0 && <button className="small ghost" onClick={() => confirm("Remove every wall and door on this map?") && run({ op: "clearWalls", sceneId: scene.id })}>Clear walls</button>}
           </span>
@@ -685,6 +706,17 @@ function Board({ ctx, scene: full, run, onError, screen, aligning, onAligned }: 
             <option value="party">👁 As the party</option>
             {scene.tokens.filter((t) => t.kind === "character" && t.characterId).map((t) => <option key={t.id} value={t.characterId}>👁 As {t.name}</option>)}
           </select>
+        )}
+        {tool === "light" && dm && (
+          <span className="row wrap">
+            <select value={scene.vision?.lighting ?? "bright"} onChange={(e) => run({ op: "vision", sceneId: scene.id, lighting: e.target.value })} aria-label="Lighting" title="How the whole map is lit">
+              <option value="bright">☀ Daylight</option><option value="dim">🌗 Dim light</option><option value="dark">🌑 Darkness</option>
+            </select>
+            <select value={lightPick} onChange={(e) => setLightPick(e.target.value)} aria-label="Light to place">
+              {LIGHTS.filter((l) => l.light).map((l) => <option key={l.id} value={l.id}>{l.name}</option>)}
+            </select>
+            <span className="muted small">Tap the map to place it. Tap a light (Tokens layer, ✋ Move) to change it.</span>
+          </span>
         )}
         {tool === "draw" && (
           <span className="row wrap">
@@ -699,12 +731,22 @@ function Board({ ctx, scene: full, run, onError, screen, aligning, onAligned }: 
             {dm && <span className="muted small">on the {LAYERS.find((l) => l.id === editLayer)?.name} layer</span>}
           </span>
         )}
-        {!dm && myTokens.length > 0 && (
-          <select value={LIGHTS.find((l) => l.light && myTokens[0].light && l.light.bright === myTokens[0].light.bright && l.light.dim === myTokens[0].light.dim)?.id ?? "none"}
-            onChange={(e) => Promise.all(myTokens.map((t) => run({ op: "setLight", sceneId: scene.id, tokenId: t.id, preset: e.target.value })))} aria-label="My light" title="A light you carry">
-            {LIGHTS.map((l) => <option key={l.id} value={l.id}>💡 {l.name}</option>)}
-          </select>
-        )}
+        {!dm && myTokens.length > 0 && (() => {
+          // Only what this character carries (Chapter 6): candles, torches, a lantern (hood up or down).
+          const t = myTokens[0];
+          const c = ctx.characters.find((x) => x.id === t.characterId);
+          const has = (id: string) => !!c?.inventory.some((i) => i.ref === `light:${id}` && i.qty > 0);
+          const options = LIGHTS.filter((l) => l.carried && has(l.id === "hooded-lantern" ? "lantern" : l.id));
+          const current = t.light?.source ?? "none";
+          return (
+            <select value={current} onChange={(e) => run({ op: "setLight", sceneId: scene.id, tokenId: t.id, preset: e.target.value })} aria-label="My light"
+              title={options.length ? "A light you carry" : "Buy a torch (1c) or a lantern in the shop to light your way"}>
+              <option value="none">💡 No light</option>
+              {options.map((l) => <option key={l.id} value={l.id}>🔥 {l.name}</option>)}
+              {!options.length && <option disabled>(nothing to light: buy a torch)</option>}
+            </select>
+          );
+        })()}
         {(scene.templates?.length ?? 0) > 0 && dm && <button className="small ghost" onClick={() => run({ op: "clearTemplates", sceneId: scene.id })}>Clear areas</button>}
         {target && <span className="tag">🎯 {target} <button className="link" onClick={() => setTarget("")} aria-label="Clear target">✕</button></span>}
       </div>}
@@ -723,6 +765,7 @@ function Board({ ctx, scene: full, run, onError, screen, aligning, onAligned }: 
 
           {(scene.templates ?? []).map((tp) => <TemplateShape key={tp.id} scene={scene} t={tp} selected={selTemplate === tp.id} />)}
           {areaDraft && <TemplateShape scene={scene} t={{ ...areaDraft, id: "draft", color: "#e67e22", by: "", byName: "" }} selected />}
+          <LightingLayer scene={scene} viewers={lightViewers} see={dm && seeAs === "dm"} />
           {vision && <DarknessLayer scene={scene} viewers={vision} opacity={dm ? 0.78 : 1} />}
           {scene.fog?.enabled && <FogLayer scene={scene} see={dm} />}
           {dm && (tool === "walls" || (scene.walls?.length ?? 0) > 0 && seeAs === "dm") && <WallsLayer scene={scene} editing={tool === "walls"} draft={wallDraft} />}
@@ -1001,6 +1044,7 @@ function TokenPanel({ ctx, scene, t, run, onOpen, onClose }: {
   useEffect(() => setName(t.name), [t.id, t.name]);
   const patch = (p: Record<string, unknown>) => run({ op: "updateToken", sceneId: scene.id, tokenId: t.id, patch: p });
   const [busy, setBusy] = useState(false);
+  if (t.kind === "light") return <LightPanel scene={scene} t={t} name={name} setName={setName} patch={patch} run={run} onClose={onClose} />;
   if (t.kind === "overlay") return <OverlayPanel scene={scene} t={t} name={name} setName={setName} patch={patch} run={run} onClose={onClose} />;
   return (
     <div className="token-panel card">
@@ -1045,6 +1089,35 @@ function TokenPanel({ ctx, scene, t, run, onOpen, onClose }: {
         <button className="small danger" onClick={() => confirm(`Remove ${t.name} from the map?`) && run({ op: "removeToken", sceneId: scene.id, tokenId: t.id }).then(onClose)}>Remove</button>
       </div>
       {t.kind === "character" && !ctx.characters.some((c) => c.id === t.characterId) && <p className="muted small">That character was deleted.</p>}
+    </div>
+  );
+}
+
+/** A placed light: its kind, reach, colour, flicker. */
+function LightPanel({ scene, t, name, setName, patch, run, onClose }: {
+  scene: SceneView; t: TokenView; name: string; setName: (s: string) => void;
+  patch: (p: Record<string, unknown>) => Promise<boolean>; run: (b: Record<string, unknown>) => Promise<boolean>; onClose: () => void;
+}) {
+  const l = t.light ?? { bright: 0, dim: 0 };
+  return (
+    <div className="token-panel card">
+      <div className="row between">
+        <input value={name} onChange={(e) => setName(e.target.value)} onBlur={() => name !== t.name && patch({ name })} aria-label="Light name" />
+        <button className="ghost small" onClick={onClose} aria-label="Close">✕</button>
+      </div>
+      <label className="small">Kind
+        <select value={l.source ?? ""} onChange={(e) => { const p = lightPreset(e.target.value); if (p?.light) patch({ light: { bright: p.light.bright, dim: p.light.dim, color: p.light.color, flicker: !!p.light.flicker, source: p.id } }); }}>
+          {!lightPreset(l.source) && <option value="">Custom</option>}
+          {LIGHTS.filter((x) => x.light).map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}
+        </select>
+      </label>
+      <div className="row wrap">
+        <label className="small">Bright (ft)<input className="num tiny" type="number" min={0} step={5} value={l.bright} onChange={(e) => patch({ light: { bright: Number(e.target.value), source: "custom" } })} /></label>
+        <label className="small">Dim (ft)<input className="num tiny" type="number" min={0} step={5} value={l.dim} onChange={(e) => patch({ light: { dim: Number(e.target.value), source: "custom" } })} /></label>
+        <label className="small">Colour<input type="color" value={l.color ?? "#ffcf8a"} onChange={(e) => patch({ light: { color: e.target.value } })} /></label>
+        <label className="row small"><input type="checkbox" checked={!!l.flicker} onChange={(e) => patch({ light: { flicker: e.target.checked } })} /> Flickers</label>
+      </div>
+      <button className="small danger" onClick={() => run({ op: "removeToken", sceneId: scene.id, tokenId: t.id }).then(onClose)}>Remove light</button>
     </div>
   );
 }
