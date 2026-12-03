@@ -21,7 +21,7 @@ if (!maps.length) { console.log("No maps in e2e/maps: add some battle map pictur
 mkdirSync(outDir, { recursive: true });
 const campaign = mkdtempSync(join(tmpdir(), "maps-e2e-"));
 const PORT = 3990 + Math.floor(Math.random() * 9), B = `http://localhost:${PORT}`;
-const server = spawn("npx", ["tsx", "src/main.ts"], { cwd: join(here, "../server"), env: { ...process.env, PORT: String(PORT), CAMPAIGN: campaign }, stdio: "ignore" });
+const server = spawn("npx", ["tsx", "src/main.ts"], { cwd: join(here, "../server"), env: { ...process.env, PORT: String(PORT), CAMPAIGN: campaign }, stdio: "ignore", detached: true });
 for (let k = 0; k < 100; k++) { try { if ((await fetch(B)).ok) break; } catch { /* starting */ } await new Promise((r) => setTimeout(r, 200)); }
 
 let failed = 0;
@@ -136,7 +136,7 @@ for (const file of maps) {
 }
 ok("no script errors", errors.length === 0, errors.slice(0, 2).join(" | "));
 await browser.close();
-server.kill();
+try { process.kill(-server.pid); } catch { server.kill(); } // the whole group: no stray server left behind
 rmSync(campaign, { recursive: true, force: true });
 console.log(`\n${failed ? `${failed} failed` : "All passed"}. Screenshots: e2e/maps/out/`);
 process.exit(failed ? 1 : 0);

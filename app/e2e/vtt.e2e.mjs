@@ -42,11 +42,12 @@ async function until(fn, ms = 3000) {
 // ----------------------------------------------------------------- server
 let server;
 async function startServer() {
-  server = spawn("npx", ["tsx", "src/main.ts"], { cwd: join(appDir, "server"), env: { ...process.env, PORT: String(PORT), CAMPAIGN: campaign }, stdio: "ignore" });
+  // Its own process group, so stopping it stops tsx's child too (no stray servers left on the port).
+  server = spawn("npx", ["tsx", "src/main.ts"], { cwd: join(appDir, "server"), env: { ...process.env, PORT: String(PORT), CAMPAIGN: campaign }, stdio: "ignore", detached: true });
   if (!(await until(async () => (await fetch(B)).ok, 20000))) throw new Error("server didn't start");
 }
 async function stopServer() {
-  server.kill();
+  try { process.kill(-server.pid); } catch { server.kill(); }
   await until(async () => { try { await fetch(B); return false; } catch { return true; } }, 5000);
 }
 const api = async (path, tok, method = "GET", body) => {
