@@ -187,6 +187,26 @@ describe("server", () => {
     expect(off.json.character.inventory.some((i: any) => i.ref === "bag:woolen-bag")).toBe(true);
     expect(off.json.character.bagCells.length).toBe(16);
   });
+  it("loot lands in a bag slot at once and stays put", async () => {
+    const give = (item: unknown) => call("/loot/give", dm, "POST", { items: [{ characterId: id, item }] });
+    await give({ name: "Moonstone Idol", qty: 1 });
+    let ch = (await call(`/characters/${id}`, dm)).json.character;
+    const idol = ch.inventory.find((i: any) => i.name === "Moonstone Idol").uid;
+    const at = ch.bagCells.indexOf(idol);
+    expect(at).toBeGreaterThanOrEqual(0); // saved, not just shown
+    // free an earlier slot: the idol doesn't jump into it
+    const earlier = ch.bagCells.findIndex((u: string | null, i: number) => u && u !== idol && i < at);
+    if (earlier >= 0) {
+      const victim = ch.inventory.find((i: any) => i.uid === ch.bagCells[earlier]);
+      await call(`/characters/${id}/action`, p1, "POST", { type: "discard", uid: victim.uid, qty: victim.qty });
+      ch = (await call(`/characters/${id}`, dm)).json.character;
+      expect(ch.bagCells.indexOf(idol)).toBe(at);
+    }
+    // the same goods stack with what's already there
+    const before = ch.inventory.length;
+    await give({ name: "Moonstone Idol", qty: 1 });
+    expect((await call(`/characters/${id}`, dm)).json.character.inventory.length).toBe(before);
+  });
   it("saves to disk and reloads", () => {
     const again = new Store(dir);
     expect(again.getCharacter(id)?.state.hp).toBeGreaterThan(0);

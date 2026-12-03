@@ -138,8 +138,12 @@ export class Store {
     return this.characters.get(id);
   }
 
+  /** Runs on every save (the app uses it to pin each item's bag slot). */
+  beforeSave?: (c: Character) => void;
+
   saveCharacter(c: Character) {
     if (!/^[a-f0-9]+$/.test(c.id)) throw new Error("Bad character id");
+    this.beforeSave?.(c);
     this.characters.set(c.id, c);
     writeJson(join(this.charDir, `${c.id}.json`), c);
   }

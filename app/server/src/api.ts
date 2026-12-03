@@ -6,7 +6,7 @@ import type { IncomingMessage, ServerResponse } from "node:http";
 import { extname, join, normalize, resolve } from "node:path";
 import { WebSocketServer, type WebSocket } from "ws";
 import {
-  buyBag, equipBag, unequipBag, moveCell,
+  arrange, buyBag, equipBag, unequipBag, moveCell,
   applyLevelUp, addItem, WORN_SLOTS, formatMoney,
   chooseProfession, advanceProfession, gather, smelt, craft, startProject, workProject, abandonProject, learnRecipe, disenchant, recipeForItem, grantNode, grantDowntime, DOWNTIME_SESSIONS,
   ABILITY_IDS, addComboPoints, changeStance, deathSave, derive, endCombat, endTurn, freshState, gainResource,
@@ -246,6 +246,8 @@ function applyAction(c: Character, data: GameData, a: any, acc: Account, shopOpe
 }
 
 export function createApp(store: Store, data: GameData, webDir: string) {
+  // New items (loot, crafting, buying) get a bag slot the moment they arrive, so nothing shifts around later.
+  store.beforeSave = (c) => { c.bagCells = arrange(c, data).cells; };
   const sockets = new Set<{ ws: WebSocket; account: Account }>();
 
   const send = (ws: WebSocket, msg: unknown) => ws.readyState === ws.OPEN && ws.send(JSON.stringify(msg));
