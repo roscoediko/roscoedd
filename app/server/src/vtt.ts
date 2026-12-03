@@ -403,14 +403,16 @@ export function createVtt({ data, store, broadcast, pushLog }: Deps) {
         dmOnly();
         const s = sceneOf(v, b.sceneId);
         const { cols, rows } = { cols: s.width / s.grid.size + 1, rows: s.height / s.grid.size + 1 };
-        const list = (Array.isArray(b.walls) ? b.walls : []).slice(0, 200);
+        // Up to 1500 at once (auto-walls traced from the picture), 6000 on a map.
+        const list = (Array.isArray(b.walls) ? b.walls : []).slice(0, 1500);
+        if (b.replace) s.walls = [];
         s.walls ??= [];
         for (const w of list) {
           const [a, z] = points([w?.a, w?.b], cols, rows);
           if (!a || !z || (a.x === z.x && a.y === z.y)) continue;
           s.walls.push({ id: newId(), a, b: z, ...(w.door ? { door: true, open: false } : {}) });
         }
-        if (s.walls.length > 2000) throw new VttError(409, "That's a lot of walls for one map.");
+        if (s.walls.length > 6000) throw new VttError(409, "That's a lot of walls for one map.");
         save(v);
         return { ok: true };
       }
@@ -485,6 +487,40 @@ export function createVtt({ data, store, broadcast, pushLog }: Deps) {
         s.tokens.push(t);
         save(v);
         return { token: t };
+      }
+      // ----- lighting zones (DM): an area with its own lighting
+      case "addZone": {
+        dmOnly();
+        const s = sceneOf(v, b.sceneId);
+        const z = b.zone ?? {};
+        const lighting = ["bright", "dim", "dark"].includes(z.lighting) ? z.lighting : null;
+        if (!lighting) throw new VttError(400, "Pick daylight, dim light or darkness for the zone.");
+        const cols = s.width / s.grid.size + 1, rows = s.height / s.grid.size + 1;
+        const num = (n: unknown, max: number) => Math.max(-1, Math.min(max, Math.round(Number(n) * 100) / 100 || 0));
+        let zone: import("@azeroth/rules").LightZone;
+        if (z.shape === "rect") zone = { id: newId(), shape: "rect", x: num(z.x, cols), y: num(z.y, rows), w: Math.max(0.05, num(z.w, cols + 1)), h: Math.max(0.05, num(z.h, rows + 1)), lighting };
+        else if (z.shape === "poly" || z.shape === "brush") {
+          const pts = points(z.points, cols, rows);
+          if (pts.length < (z.shape === "poly" ? 3 : 1)) throw new VttError(400, "Draw a bigger shape.");
+          zone = { id: newId(), shape: z.shape, x: 0, y: 0, w: 0, h: 0, points: pts, lighting, ...(z.shape === "brush" ? { r: Math.max(0.1, Math.min(10, Number(z.r) || 0.5)) } : {}) };
+        } else throw new VttError(400, "Unknown zone shape.");
+        s.lightZones = [...(s.lightZones ?? []), zone].slice(-200);
+        s.vision ??= { enabled: false, lighting: "bright", shared: true };
+        save(v);
+        return { zone };
+      }
+      case "removeZone": {
+        dmOnly();
+        const s = sceneOf(v, b.sceneId);
+        s.lightZones = (s.lightZones ?? []).filter((z) => z.id !== b.zoneId);
+        save(v);
+        return { ok: true };
+      }
+      case "clearZones": {
+        dmOnly();
+        sceneOf(v, b.sceneId).lightZones = [];
+        save(v);
+        return { ok: true };
       }
       // ----- pen drawings (players on the Tokens layer of their map; the DM anywhere)
       case "draw": {

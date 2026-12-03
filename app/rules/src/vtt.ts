@@ -2,7 +2,7 @@
 // Pure data and helpers; the server stores and checks it, and the web app draws it.
 
 import type { Encounter } from "./encounter";
-import { blocked, canSee, distToSegment, inPolygon, type Light, type LightSource, type Pt, type Viewer, type Vision, type Wall } from "./vision";
+import { blocked, canSee, distToSegment, inPolygon, type Light, type Lighting, type LightSource, type Pt, type Viewer, type Vision, type Wall } from "./vision";
 
 /** Map: the background and things fixed to it. Objects: tokens everyone sees. GM: only the DM sees these. */
 export type Layer = "map" | "objects" | "gm";
@@ -91,7 +91,12 @@ export interface Scene {
   vision?: Vision;
   /** Pen drawings, on a layer like tokens. */
   drawings?: Drawing[];
+  /** Areas with their own lighting (daylight outside, darkness in the cave mouth); later zones win. */
+  lightZones?: LightZone[];
 }
+
+/** An area of the map with its own lighting, drawn like fog (a free rectangle, a lasso shape or a brush stroke). */
+export interface LightZone extends Omit<FogArea, "reveal"> { id: string; lighting: Lighting }
 
 /** A hand-drawn line (in squares), on a layer. */
 export interface Drawing {
@@ -118,7 +123,7 @@ export interface FogArea {
   r?: number;
 }
 
-const inFogArea = (a: FogArea, x: number, y: number): boolean => {
+export const inArea = (a: Omit<FogArea, "reveal">, x: number, y: number): boolean => {
   if (a.shape === "poly") return !!a.points && inPolygon({ x, y }, a.points);
   if (a.shape === "brush") {
     const pts = a.points ?? [];
@@ -134,7 +139,7 @@ export interface Fog { enabled: boolean; areas: FogArea[] }
 export function fogged(s: Scene, x: number, y: number): boolean {
   if (!s.fog?.enabled) return false;
   let hidden = true;
-  for (const a of s.fog.areas) if (inFogArea(a, x, y)) hidden = !a.reveal;
+  for (const a of s.fog.areas) if (inArea(a, x, y)) hidden = !a.reveal;
   return hidden;
 }
 
@@ -441,7 +446,14 @@ const centre = (t: Token): Pt => ({ x: t.x + t.size / 2, y: t.y + t.size / 2 });
 const lightCentre = (t: Token): Pt => (t.kind === "overlay" ? { x: t.x + (t.w ?? 1) / 2, y: t.y + (t.h ?? 1) / 2 } : centre(t));
 
 /** Do sight rules apply? With walls on, always; without walls, only in darkness (light and darkvision still matter). */
-export const sightActive = (s: Scene) => !!s.vision && (s.vision.enabled || s.vision.lighting === "dark");
+export const sightActive = (s: Scene) => !!s.vision?.enabled || (s.vision?.lighting ?? "bright") === "dark" || (s.lightZones ?? []).some((z) => z.lighting === "dark");
+
+/** The lighting at a point: the last zone it's in, or the map's own. */
+export function lightingAt(s: Scene, p: Pt): Lighting {
+  const zones = s.lightZones ?? [];
+  for (let i = zones.length - 1; i >= 0; i--) if (inArea(zones[i], p.x, p.y)) return zones[i].lighting;
+  return s.vision?.lighting ?? "bright";
+}
 /** Walls only count while vision (walls) is on. */
 export const sightWalls = (s: Scene): Wall[] => (s.vision?.enabled ? s.walls ?? [] : []);
 
@@ -464,7 +476,7 @@ export function tokenSeen(s: Scene, t: Token, viewers: Viewer[]): boolean {
   if (!sightActive(s)) return true;
   const pts = [centre(t), ...cellsOf(t).map((c) => ({ x: c.x + 0.5, y: c.y + 0.5 }))];
   const lights = sceneLights(s);
-  return pts.some((p) => canSee(p, viewers, lights, sightWalls(s), s.vision!.lighting));
+  return pts.some((p) => canSee(p, viewers, lights, sightWalls(s), (q) => lightingAt(s, q)));
 }
 
 /** A token's move from one spot to another goes through a wall or a closed door. */

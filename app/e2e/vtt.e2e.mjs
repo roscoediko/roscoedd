@@ -636,6 +636,29 @@ await part("Lighting", async () => {
   await tool(dm, "Light");
   await dm.selectOption(".map-tools select[aria-label=Lighting]", "bright");
   check("daylight: everything shows again", await until(() => seesStatue(aTok)));
+  // A darkness zone over the statue's corner of a daylit map (a rectangle, then a lasso), erased by tapping.
+  await toolSeg(dm, "Zones");
+  await dm.selectOption('select[aria-label="Zone lighting"]', "dark");
+  await dm.selectOption('select[aria-label="Zone shape"]', "rect");
+  cave = await sceneNamed("Cave");
+  await drag(dm, await at(dm, cave, statue.x - 1.2, statue.y - 1.3), await at(dm, cave, statue.x + 2.1, statue.y + 2.2));
+  check("a darkness zone on a daylit map hides what's in it", await until(async () => (await sceneNamed("Cave")).lightZones?.length === 1 && !(await seesStatue(aTok))));
+  check("…while the rest of the map stays in daylight (no darkness drawn outside it)", (await sceneNamed("Cave")).vision.lighting === "bright");
+  check("the DM sees the zone's outline", (await dm.locator(".zones-svg rect").count()) === 1);
+  await dm.selectOption('select[aria-label="Zone lighting"]', "bright");
+  await dm.selectOption('select[aria-label="Zone shape"]', "lasso");
+  const z0 = await at(dm, cave, statue.x - 0.5, statue.y - 0.5);
+  await dm.mouse.move(z0.x, z0.y); await dm.mouse.down();
+  for (const [dx, dy] of [[1.5, -0.5], [1.5, 1.5], [-0.5, 1.5], [-0.5, -0.5]]) { const q = await at(dm, cave, statue.x + dx, statue.y + dy); await dm.mouse.move(q.x, q.y, { steps: 6 }); }
+  await dm.mouse.up();
+  check("a daylight zone drawn on top (lasso) wins: the statue shows again", await until(async () => (await sceneNamed("Cave")).lightZones?.length === 2 && await seesStatue(aTok)));
+  await toolSeg(dm, "Erase zone");
+  const z1 = await at(dm, cave, statue.x + 0.5, statue.y + 0.5);
+  await dm.mouse.click(z1.x, z1.y);
+  check("tapping erases the top zone: dark again", await until(async () => (await sceneNamed("Cave")).lightZones.length === 1 && !(await seesStatue(aTok))));
+  await dm.click(".map-tools >> text=Clear zones");
+  check("Clear zones", await until(async () => (await sceneNamed("Cave")).lightZones.length === 0 && await seesStatue(aTok)));
+  await toolSeg(dm, "Lights");
   check("…and no darkness is drawn", await until(async () => (await ana.locator(".lighting-svg").count()) === 0));
   await tool(dm, "Move");
 });

@@ -4,14 +4,15 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
-  conditionInfo, derive, distanceFeet, fogged, LIGHTS, lightPreset, simplify, tokenSeen, distToSegment, LAYERS, leavesReach, sceneSquares, templateCells, TEMPLATE_KINDS, tokenFogged, tokensInTemplate, TOKEN_COLORS,
+  conditionInfo, derive, distanceFeet, fogged, inArea, LIGHTS, lightPreset, simplify, tokenSeen, distToSegment, LAYERS, leavesReach, sceneSquares, templateCells, TEMPLATE_KINDS, tokenFogged, tokensInTemplate, TOKEN_COLORS,
   type Layer, type SceneView, type Template, type TemplateKind, type TokenView,
 } from "@azeroth/rules";
 import { call, mediaUrl, tableEvents, uploadPicture } from "./api";
 import type { Ctx } from "./App";
 import { Combat } from "./CharacterView";
 import { MonsterPanel } from "./Battle";
-import { DarknessLayer, LightingLayer, DoorIcons, DraftStroke, DrawingsLayer, FogPieces, viewersFor, WallsLayer, type SeeAs } from "./MapVision";
+import { suggestThreshold, traceWalls, type AutoWallOptions } from "./autowalls";
+import { DarknessLayer, LightingLayer, ZoneOutlines, WallPreview, DoorIcons, DraftStroke, DrawingsLayer, FogPieces, viewersFor, WallsLayer, type SeeAs } from "./MapVision";
 
 type Pt = { x: number; y: number };
 type Tool = "move" | "ruler" | "ping" | "area" | "fog" | "walls" | "draw" | "light";
@@ -171,6 +172,30 @@ function Board({ ctx, scene: full, run, onError, screen, aligning, onAligned }: 
   const [penErase, setPenErase] = useState(false);
   const [seeAs, setSeeAs] = useState<SeeAs>("dm");
   const [lightPick, setLightPick] = useState("wall-torch");
+  const [lightMode, setLightMode] = useState<"place" | "zone" | "erase">("place");
+  const [zoneLighting, setZoneLighting] = useState<"bright" | "dim" | "dark">("dark");
+  const [zoneShape, setZoneShape] = useState<"rect" | "lasso" | "brush">("lasso");
+  const [auto, setAuto] = useState<{ opts: AutoWallOptions; replace: boolean; preview: { a: Pt; b: Pt }[] | null; busy: boolean; error?: string } | null>(null);
+  // Auto-walls: re-trace the preview a moment after the settings change.
+  useEffect(() => {
+    if (!auto) return;
+    let stale = false;
+    const t = window.setTimeout(() => {
+      traceWalls(scene, auto.opts)
+        .then((preview) => { if (!stale) setAuto((a) => (a ? { ...a, preview, error: undefined } : a)); })
+        .catch((e) => { if (!stale) setAuto((a) => (a ? { ...a, error: (e as Error).message } : a)); });
+    }, 150);
+    return () => { stale = true; clearTimeout(t); };
+  }, [auto?.opts.threshold, auto?.opts.detail, auto?.opts.minLength, !!auto, scene.image, scene.grid.size]);
+  const applyAuto = async () => {
+    if (!auto?.preview?.length) return;
+    setAuto({ ...auto, busy: true });
+    const all = auto.preview;
+    for (let i = 0; i < all.length; i += 1500)
+      if (!(await run({ op: "addWalls", sceneId: scene.id, walls: all.slice(i, i + 1500), replace: auto.replace && i === 0 }))) { setAuto({ ...auto, busy: false }); return; }
+    if (!scene.vision?.enabled) await run({ op: "vision", sceneId: scene.id, enabled: true });
+    setAuto(null);
+  };
   // Whose eyes the lighting follows (darkvision): the player's characters, the party on the big screen, or the DM's preview.
   const lightViewers = ctx.account.role !== "dm" ? viewersFor(scene, { accountId: ctx.account.id })
     : screen || seeAs === "party" ? viewersFor(scene, { accountId: null })
@@ -311,7 +336,7 @@ function Board({ ctx, scene: full, run, onError, screen, aligning, onAligned }: 
   // ----- pointer handling: pan, pinch, drag tokens, ruler, long-press ping
   const pointers = useRef(new Map<number, Pt>());
   const gesture = useRef<null | {
-    kind: "pan" | "token" | "ruler" | "pinch" | "resize" | "fog" | "area" | "wall" | "pen" | "align";
+    kind: "pan" | "token" | "ruler" | "pinch" | "resize" | "fog" | "area" | "wall" | "pen" | "align" | "zone";
     start: Pt; startView: View; id?: string; grab?: Pt; moved: boolean; pressTimer?: number; pinch?: { d: number; mid: Pt };
     /** Resizing an overlay: its shape (height ÷ width) to keep. */ aspect?: number;
   }>(null);
@@ -355,7 +380,17 @@ function Board({ ctx, scene: full, run, onError, screen, aligning, onAligned }: 
       return;
     }
     if (tool === "light" && dm) {
-      run({ op: "addLight", sceneId: scene.id, preset: lightPick, x: at.x, y: at.y });
+      if (lightMode === "place") run({ op: "addLight", sceneId: scene.id, preset: lightPick, x: at.x, y: at.y });
+      if (lightMode === "erase") {
+        const zones = scene.lightZones ?? [];
+        const hit = [...zones].reverse().find((z) => inArea(z, at.x, at.y));
+        if (hit) run({ op: "removeZone", sceneId: scene.id, zoneId: hit.id });
+      }
+      if (lightMode === "zone") {
+        gesture.current = { kind: "zone", start, startView: viewRef.current, moved: true };
+        if (zoneShape === "rect") setFogRect({ a: at, b: at }); else setStrokePts([at]);
+        return;
+      }
       gesture.current = null;
       return;
     }
@@ -450,6 +485,10 @@ function Board({ ctx, scene: full, run, onError, screen, aligning, onAligned }: 
       else setStrokePts((p) => [...p, at]);
     }
     if (gs.kind === "pen") { const at = toSquares(e.clientX, e.clientY); setStrokePts((p) => [...p, at]); }
+    if (gs.kind === "zone") {
+      const at = toSquares(e.clientX, e.clientY);
+      if (zoneShape === "rect") setFogRect((r) => (r ? { a: r.a, b: at } : r)); else setStrokePts((p) => [...p, at]);
+    }
     if (gs.kind === "align") { const p = toMapPx(e.clientX, e.clientY); setAlignBox((b) => (b ? { a: b.a, b: p } : b)); }
     if (gs.kind === "wall") { const at = toSquares(e.clientX, e.clientY); setWallDraft((d) => (d ? { ...d, b: snapWall(at) } : d)); }
     if (gs.kind === "area") {
@@ -493,6 +532,19 @@ function Board({ ctx, scene: full, run, onError, screen, aligning, onAligned }: 
         const pts = simplify(strokePts, 0.1);
         if (fogShape === "lasso" && pts.length >= 3) run({ op: "fog", sceneId: scene.id, action: "area", area: { shape: "poly", points: pts, reveal } });
         if (fogShape === "brush") run({ op: "fog", sceneId: scene.id, action: "area", area: { shape: "brush", points: pts, r: brushFt / g.feet / 2, reveal } });
+      }
+      setFogRect(null);
+      setStrokePts([]);
+      return;
+    }
+    if (gs.kind === "zone") {
+      if (zoneShape === "rect" && fogRect) {
+        const x = Math.min(fogRect.a.x, fogRect.b.x), y = Math.min(fogRect.a.y, fogRect.b.y), w = Math.abs(fogRect.a.x - fogRect.b.x), h = Math.abs(fogRect.a.y - fogRect.b.y);
+        if (w > 0.05 && h > 0.05) run({ op: "addZone", sceneId: scene.id, zone: { shape: "rect", x, y, w, h, lighting: zoneLighting } });
+      } else if (strokePts.length) {
+        const pts = simplify(strokePts, 0.1);
+        if (zoneShape === "lasso" && pts.length >= 3) run({ op: "addZone", sceneId: scene.id, zone: { shape: "poly", points: pts, lighting: zoneLighting } });
+        if (zoneShape === "brush") run({ op: "addZone", sceneId: scene.id, zone: { shape: "brush", points: pts, r: brushFt / g.feet / 2, lighting: zoneLighting } });
       }
       setFogRect(null);
       setStrokePts([]);
@@ -707,6 +759,12 @@ function Board({ ctx, scene: full, run, onError, screen, aligning, onAligned }: 
             <label className="row small"><input type="checkbox" checked={snapWalls} onChange={(e) => setSnapWalls(e.target.checked)} /> Snap</label>
             <label className="row small"><input type="checkbox" checked={!!scene.vision?.enabled} onChange={(e) => run({ op: "vision", sceneId: scene.id, enabled: e.target.checked })} /> Vision on</label>
             <label className="row small" title="Everyone sees what any party member sees"><input type="checkbox" checked={scene.vision?.shared !== false} onChange={(e) => run({ op: "vision", sceneId: scene.id, shared: e.target.checked })} /> Shared vision</label>
+            {scene.image && <button className="small" onClick={() => {
+              if (auto) return setAuto(null);
+              setAuto({ opts: { threshold: 0.05, detail: 0.2, minLength: 1.5 }, replace: (scene.walls?.length ?? 0) === 0, preview: null, busy: false });
+              // Start from a setting that suits this picture.
+              suggestThreshold(scene).then((threshold) => setAuto((a) => (a ? { ...a, opts: { ...a.opts, threshold } } : a))).catch(() => {});
+            }}>✨ Auto-walls</button>}
             {(scene.walls?.length ?? 0) > 0 && <button className="small ghost" onClick={() => confirm("Remove every wall and door on this map?") && run({ op: "clearWalls", sceneId: scene.id })}>Clear walls</button>}
           </span>
         )}
@@ -722,10 +780,31 @@ function Board({ ctx, scene: full, run, onError, screen, aligning, onAligned }: 
             <select value={scene.vision?.lighting ?? "bright"} onChange={(e) => run({ op: "vision", sceneId: scene.id, lighting: e.target.value })} aria-label="Lighting" title="How the whole map is lit">
               <option value="bright">☀ Daylight</option><option value="dim">🌗 Dim light</option><option value="dark">🌑 Darkness</option>
             </select>
-            <select value={lightPick} onChange={(e) => setLightPick(e.target.value)} aria-label="Light to place">
-              {LIGHTS.filter((l) => l.light).map((l) => <option key={l.id} value={l.id}>{l.name}</option>)}
-            </select>
-            <span className="muted small">Tap the map to place it. Tap a light (Tokens layer, ✋ Move) to change it.</span>
+            <span className="seg">
+              <button className={lightMode === "place" ? "on" : ""} onClick={() => setLightMode("place")} title="Tap to place a light source">Lights</button>
+              <button className={lightMode === "zone" ? "on" : ""} onClick={() => setLightMode("zone")} title="Draw an area with its own lighting">Zones</button>
+              <button className={lightMode === "erase" ? "on" : ""} onClick={() => setLightMode("erase")} title="Tap inside a zone to remove it">Erase zone</button>
+            </span>
+            {lightMode === "place" && (
+              <>
+                <select value={lightPick} onChange={(e) => setLightPick(e.target.value)} aria-label="Light to place">
+                  {LIGHTS.filter((l) => l.light).map((l) => <option key={l.id} value={l.id}>{l.name}</option>)}
+                </select>
+                <span className="muted small">Tap the map to place it. Tap a light (Tokens layer, ✋ Move) to change it.</span>
+              </>
+            )}
+            {lightMode === "zone" && (
+              <>
+                <select value={zoneLighting} onChange={(e) => setZoneLighting(e.target.value as typeof zoneLighting)} aria-label="Zone lighting">
+                  <option value="bright">☀ Daylight zone</option><option value="dim">🌗 Dim zone</option><option value="dark">🌑 Darkness zone</option>
+                </select>
+                <select value={zoneShape} onChange={(e) => setZoneShape(e.target.value as typeof zoneShape)} aria-label="Zone shape">
+                  <option value="lasso">Lasso (draw a shape)</option><option value="rect">Rectangle</option><option value="brush">Brush</option>
+                </select>
+                {zoneShape === "brush" && <label className="row small">Brush <input className="num tiny" type="number" min={1} step={5} value={brushFt} onChange={(e) => setBrushFt(Math.max(1, Number(e.target.value) || 5))} /> ft</label>}
+              </>
+            )}
+            {(scene.lightZones?.length ?? 0) > 0 && <button className="small ghost" onClick={() => confirm("Remove every lighting zone on this map?") && run({ op: "clearZones", sceneId: scene.id })}>Clear zones</button>}
           </span>
         )}
         {tool === "draw" && (
@@ -782,6 +861,10 @@ function Board({ ctx, scene: full, run, onError, screen, aligning, onAligned }: 
           {(scene.walls ?? []).some((w) => w.door) && !(dm && tool === "walls" && wallMode === "erase") && (
             <DoorIcons scene={scene} viewers={dm ? null : vision} dm={dm} onToggle={(w, lock) => run(lock ? { op: "door", sceneId: scene.id, wallId: w.id, locked: !w.locked } : { op: "door", sceneId: scene.id, wallId: w.id, open: !w.open })} />
           )}
+          {dm && tool === "light" && <ZoneOutlines scene={scene} />}
+          {auto?.preview && <WallPreview scene={scene} walls={auto.preview} />}
+          {gesture.current?.kind === "zone" && zoneShape === "rect" && <DraftStroke scene={scene} kind="rect" points={[]} rect={fogRect} reveal={zoneLighting !== "dark"} />}
+          {strokePts.length > 0 && tool === "light" && <DraftStroke scene={scene} kind={zoneShape === "lasso" ? "poly" : "brush"} points={strokePts} r={brushFt / g.feet / 2} reveal={zoneLighting !== "dark"} />}
           {gesture.current?.kind === "fog" && fogShape === "rect" && <DraftStroke scene={scene} kind="rect" points={[]} rect={fogRect} reveal={fogMode === "reveal"} />}
           {strokePts.length > 0 && tool === "fog" && <DraftStroke scene={scene} kind={fogShape === "lasso" ? "poly" : "brush"} points={strokePts} r={brushFt / g.feet / 2} reveal={fogMode === "reveal"} />}
           {strokePts.length > 0 && tool === "draw" && <DrawingsLayer scene={scene} drawings={[{ id: "draft", layer: "objects", points: strokePts, color: penColor, width: penWidth, by: "" }]} />}
@@ -805,6 +888,29 @@ function Board({ ctx, scene: full, run, onError, screen, aligning, onAligned }: 
       </div>
 
       {warning && <div className="map-warning" role="status">⚠ {warning}</div>}
+      {auto && dm && (
+        <div className="align-panel card auto-walls">
+          <strong>✨ Auto-walls from the picture</strong>
+          <p className="small">Walls go where open floor meets dark rock. The cyan lines are a preview: adjust until they follow the cave walls, then add them.</p>
+          <label className="small">Rock is darker than <strong>{Math.round(auto.opts.threshold * 100)}%</strong>
+            <input type="range" min={0.02} max={0.6} step={0.01} value={auto.opts.threshold} onChange={(e) => setAuto({ ...auto, opts: { ...auto.opts, threshold: Number(e.target.value) } })} aria-label="Rock threshold" />
+          </label>
+          <div className="row wrap">
+            <label className="small">Detail
+              <select value={auto.opts.detail} onChange={(e) => setAuto({ ...auto, opts: { ...auto.opts, detail: Number(e.target.value) } })} aria-label="Wall detail">
+                <option value={0.1}>Fine (more walls)</option><option value={0.2}>Normal</option><option value={0.4}>Smooth (fewer walls)</option>
+              </select>
+            </label>
+            <label className="small">Ignore bits under<input className="num" type="number" min={0} step={0.5} value={auto.opts.minLength} onChange={(e) => setAuto({ ...auto, opts: { ...auto.opts, minLength: Math.max(0, Number(e.target.value) || 0) } })} aria-label="Ignore bits under" /> squares</label>
+          </div>
+          <label className="check small"><input type="checkbox" checked={auto.replace} onChange={(e) => setAuto({ ...auto, replace: e.target.checked })} /> Replace the walls already on this map</label>
+          <p className="small muted">{auto.error ?? (auto.preview ? `${auto.preview.length} walls` : "Tracing…")}</p>
+          <div className="row">
+            <button className="primary" disabled={!auto.preview?.length || auto.busy} onClick={applyAuto}>{auto.busy ? "Adding…" : "Add these walls"}</button>
+            <button className="ghost" onClick={() => setAuto(null)}>Cancel</button>
+          </div>
+        </div>
+      )}
       {aligning && dm && (
         <div className="align-panel card">
           <strong>Mark the map's own grid</strong>

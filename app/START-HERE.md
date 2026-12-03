@@ -86,6 +86,11 @@ Monsters you add hidden on the Battle screen go on the GM only layer, and move t
 
 **Walls, doors and vision (DM).** Pick **🧱 Walls**:
 - **Drawing:** drag to draw a **Wall** or a **Door**, or pick **Erase** and tap one to remove it. Wall ends join up with nearby ends. **Snap** puts them on grid corners and half squares; untick it to draw freely.
+- **✨ Auto-walls** traces walls from the map picture wherever open floor meets dark rock. It's made for caves and dungeons drawn on black.
+  - Cyan lines preview the walls. Move **Rock is darker than** until they hug the cave edges; it starts at a value suited to the picture.
+  - Choose **Detail** (fine, normal or smooth), and how small a bit of rubble to ignore.
+  - **Add these walls** puts them on the map (replacing the old ones if ticked) and turns **Vision on**.
+  - Add doors by hand afterwards, and erase any stray wall with **Erase**.
 - **Vision on:** walls and closed doors now block what players see, and stop players dragging through them (you can always move anything).
 - **Lighting** is set with the 💡 Light tool (below). In darkness players need a light or darkvision (dwarves, night elves, gnomes and undead: 60 ft). Any token can carry a light too (tap it, then **Light**).
 - **Shared vision** (on by default): everyone sees what any party member sees. Untick it so each player sees only through their own characters.
@@ -98,6 +103,7 @@ Monsters you add hidden on the Battle screen go on the GM only layer, and move t
 - **Placing lights:** pick one from the list and tap the map. The list has wall torches, braziers, campfires, bonfires, arcane glows, glowing crystals, glowing fungus, fel fire, lava and moonbeams. Each has its own colour, bright and dim reach, and flicker.
 - **Changing a light:** on the Tokens layer with ✋ **Move**, tap its marker to change the kind, reach, colour or flicker, or remove it. Players never see the markers, only the light.
 - **Glowing maps:** for lava or crystals painted on a map, drop a few matching lights on them so they really light the scene.
+- **Lighting zones:** switch to **Zones** to give part of the map its own lighting. Pick ☀ daylight, 🌗 dim or 🌑 darkness, then draw the area as a lasso, rectangle or brush, for example a daylit forest with a pitch-dark cave mouth. You see dashed outlines while the Light tool is open. Later zones win where they overlap. **Erase zone** removes the top zone where you tap, and **Clear zones** removes them all.
 
 **Players' lights.** Players light what they carry, from the 💡 menu on the map: a candle (5/5 ft), a torch (20/20 ft), or a lantern (30/30 ft, or hooded to dim 5 ft). The menu only offers what's in their bags. Torches are 1c, lanterns 50c and oil 1c in the shop (Chapter 6, Light Sources); the rules for bright light, dim light and darkness are in Chapter 2. Burn time isn't tracked: you call it when a torch gutters out.
 

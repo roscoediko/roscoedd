@@ -98,6 +98,18 @@ for (const file of maps) {
   for (let k = 1; k <= 36; k++) { const a = (k / 36) * Math.PI * 2, r = 6 + Math.sin(k * 1.7) * 0.4; p = P(fx + r * Math.cos(a), fy + r * Math.sin(a)); await dm.mouse.move(p.x, p.y); }
   await dm.mouse.up(); await dm.waitForTimeout(500);
   await dm.locator(".map-tools .seg button", { hasText: "Move" }).click();
+  // Auto-walls from the picture, through the Walls tool's panel with its suggested setting.
+  await dm.locator(".map-tools .seg button", { hasText: "Walls" }).click();
+  await dm.click("text=✨ Auto-walls");
+  await dm.waitForFunction(() => /\d+ walls/.test(document.querySelector(".auto-walls")?.textContent ?? ""), null, { timeout: 20000 });
+  await dm.waitForTimeout(800); // the suggested setting arrives, then a fresh preview
+  await dm.waitForFunction(() => /\d+ walls/.test(document.querySelector(".auto-walls")?.textContent ?? ""), null, { timeout: 20000 });
+  await dm.screenshot({ path: join(outDir, `${name}-walls.png`) });
+  await dm.click("text=Add these walls");
+  await dm.waitForFunction(() => !document.querySelector(".auto-walls"), null, { timeout: 20000 });
+  await dm.locator(".map-tools .seg button", { hasText: "Move" }).click();
+  const walled = (await api("/vtt", dmTok)).vtt.scenes.find((s) => s.id === sc.id);
+  ok("auto-walls traced the cave and turned vision on", walled.walls.length > 20 && walled.vision.enabled, `${walled.walls.length} walls`);
   const seen = async () => (await api("/vtt", aTok)).vtt.scenes[0];
   ok("fog drawn by hand (lasso)", (await api("/vtt", dmTok)).vtt.scenes.find((s) => s.id === sc.id).fog.areas.at(-1).shape === "poly");
   ok("in the dark with no torch, the lurker isn't sent", !(await seen()).tokens.some((t) => t.id === lurker.id));

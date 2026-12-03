@@ -422,3 +422,11 @@ ul.chips { list-style: none; padding: 0; } ul.chips .chip { display: inline-flex
 .light-marker { position: absolute; z-index: 6; display: grid; place-items: center; border-radius: 50%; background: rgba(20,14,8,.75); border: 2px solid var(--lc); box-shadow: 0 0 10px var(--lc); line-height: 1; }
 .light-marker.sel { outline: 2px dashed var(--gold); outline-offset: 2px; }
 .light-marker.draggable { cursor: grab; }
+
+.zones-svg { position: absolute; inset: 0; pointer-events: none; overflow: visible; }
+.walls-svg.preview path { stroke: #38e0ff; stroke-width: 4; fill: none; stroke-linecap: round; filter: drop-shadow(0 0 2px #000); }
+.auto-walls { top: 110px; }
+
+.auto-walls label { display: flex; flex-direction: column; gap: 4px; }
+.auto-walls label.check { flex-direction: row; align-items: center; gap: 8px; }
+.auto-walls input[type=range] { width: 100%; }

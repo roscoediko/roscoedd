@@ -135,8 +135,9 @@ export interface LightSource { at: Pt; range: number }
  * Can any of the viewers see point p? They need a clear line to it, and unless the scene is in daylight or dim
  * light, p must be lit (a light with a clear line to it) or within a viewer's darkvision.
  */
-export function canSee(p: Pt, viewers: Viewer[], lights: LightSource[], walls: Wall[], lighting: Lighting): boolean {
-  const lit = lighting !== "dark" || lights.some((l) => Math.hypot(p.x - l.at.x, p.y - l.at.y) <= l.range + EPS && !blocked(l.at, p, walls));
+export function canSee(p: Pt, viewers: Viewer[], lights: LightSource[], walls: Wall[], lighting: Lighting | ((p: Pt) => Lighting)): boolean {
+  const here = typeof lighting === "function" ? lighting(p) : lighting;
+  const lit = here !== "dark" || lights.some((l) => Math.hypot(p.x - l.at.x, p.y - l.at.y) <= l.range + EPS && !blocked(l.at, p, walls));
   return viewers.some((v) => {
     if (blocked(v.at, p, walls)) return false;
     return lit || Math.hypot(p.x - v.at.x, p.y - v.at.y) <= v.darkvision + EPS;

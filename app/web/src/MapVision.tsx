@@ -174,18 +174,22 @@ export function FogPieces({ scene, areas }: { scene: SceneView; areas: FogArea[]
  */
 export const LightingLayer = memo(function LightingLayer({ scene, viewers, see }: { scene: SceneView; viewers: Viewer[]; see: boolean }) {
   const lighting = scene.vision?.lighting ?? "bright";
+  const zones = scene.lightZones ?? [];
   const g = scene.grid;
   const b = bounds(scene);
   const P = px(scene);
   const walls = scene.vision?.enabled ? scene.walls ?? [] : [];
   const lights = scene.lights ?? [];
-  const key = JSON.stringify([lights, walls, viewers, lighting]);
+  const key = JSON.stringify([lights, walls, viewers, lighting, zones.length]);
   const shapes = useMemo(() => ({
     lights: lights.map((l) => ({ l, poly: sightPolygon(l.at, walls, b, l.bright + l.dim) })),
     dv: viewers.filter((v) => v.darkvision > 0).map((v) => ({ v, poly: sightPolygon(v.at, walls, b, v.darkvision) })),
   }), [key]);
-  if (lighting === "bright") return null;
-  const base = lighting === "dark" ? (see ? 0.62 : 1) : see ? 0.3 : 0.5;
+  const anyDark = lighting !== "bright" || zones.some((z) => z.lighting !== "bright");
+  if (!anyDark) return null;
+  // How dark each lighting is (as a mask brightness: white = fully dark). The DM sees through it.
+  const darkness = (l: string) => (l === "dark" ? 1 : l === "dim" ? 0.5 : 0);
+  const grey = (l: string) => { const v = Math.round(darkness(l) * 255); return `rgb(${v},${v},${v})`; };
   const id = `light-${scene.id}`;
   const cx = (p: Pt) => g.offsetX + p.x * g.size, cy = (p: Pt) => g.offsetY + p.y * g.size;
   return (
@@ -219,16 +223,18 @@ export const LightingLayer = memo(function LightingLayer({ scene, viewers, see }
             <stop offset="1" stopColor="#000" stopOpacity="0" />
           </radialGradient>
           <mask id={`${id}-m`} maskUnits="userSpaceOnUse" x={0} y={0} width={scene.width} height={scene.height}>
-            <rect width={scene.width} height={scene.height} fill="#fff" />
+            {/* The map's lighting, then each zone painted over it (later zones win). */}
+            <rect width={scene.width} height={scene.height} fill={grey(lighting)} />
+            {zones.map((z) => <ZoneShape key={z.id} scene={scene} z={z} fill={grey(z.lighting)} />)}
             {shapes.lights.map(({ l }) => (
               <circle key={l.id} cx={cx(l.at)} cy={cy(l.at)} r={(l.bright + l.dim) * g.size} fill={`url(#${id}-g-${l.id})`} clipPath={`url(#${id}-c-${l.id})`} />
             ))}
-            {lighting === "dark" && shapes.dv.map(({ v }, i) => (
+            {shapes.dv.map(({ v }, i) => (
               <circle key={i} cx={cx(v.at)} cy={cy(v.at)} r={v.darkvision * g.size} fill={`url(#${id}-dvg)`} clipPath={`url(#${id}-dv-${i})`} />
             ))}
           </mask>
         </defs>
-        <rect width={scene.width} height={scene.height} fill="#05040a" opacity={base} mask={`url(#${id}-m)`} />
+        <rect width={scene.width} height={scene.height} fill="#05040a" opacity={see ? 0.62 : 1} mask={`url(#${id}-m)`} />
       </svg>
       {/* The colour of each light, blended over the map: warm flames that flicker, cold magic that doesn't.
           Flames share three layers, each flickering in its own rhythm; only their opacity changes, which is cheap. */}
@@ -246,3 +252,39 @@ export const LightingLayer = memo(function LightingLayer({ scene, viewers, see }
     </>
   );
 }, (a, b) => a.scene === b.scene && a.see === b.see && JSON.stringify(a.viewers) === JSON.stringify(b.viewers));
+
+/** A lighting zone's shape (in a mask, or as the DM's dashed outline). */
+export function ZoneShape({ scene, z, fill, outline }: { scene: SceneView; z: Omit<FogArea, "reveal">; fill?: string; outline?: string }) {
+  const g = scene.grid;
+  const P = px(scene);
+  const paint = outline ? { fill: "none", stroke: outline, strokeWidth: 3, strokeDasharray: "10 6" } : { fill };
+  if (z.shape === "poly") return <polygon points={(z.points ?? []).map(P).join(" ")} {...paint} />;
+  if (z.shape === "brush") {
+    const pts = z.points ?? [];
+    const w = (z.r ?? 0.5) * 2 * g.size;
+    if (outline) return <polyline points={pts.map(P).join(" ")} fill="none" stroke={outline} strokeOpacity={0.35} strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" />;
+    if (pts.length === 1) { const [cx, cy] = P(pts[0]).split(",").map(Number); return <circle cx={cx} cy={cy} r={w / 2} fill={fill} />; }
+    return <polyline points={pts.map(P).join(" ")} fill="none" stroke={fill} strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" />;
+  }
+  return <rect x={g.offsetX + z.x * g.size} y={g.offsetY + z.y * g.size} width={z.w * g.size} height={z.h * g.size} {...paint} />;
+}
+
+/** The DM's view of the lighting zones while the Light tool is open: dashed outlines, coloured by lighting. */
+export function ZoneOutlines({ scene }: { scene: SceneView }) {
+  const colour = { bright: "#ffe27a", dim: "#9aa7ff", dark: "#b06bff" } as const;
+  return (
+    <svg className="zones-svg" width={scene.width} height={scene.height}>
+      {(scene.lightZones ?? []).map((z) => <ZoneShape key={z.id} scene={scene} z={z} outline={colour[z.lighting]} />)}
+    </svg>
+  );
+}
+
+/** Walls traced from the picture, before they're added (the DM's preview). */
+export function WallPreview({ scene, walls }: { scene: SceneView; walls: { a: Pt; b: Pt }[] }) {
+  const P = px(scene);
+  return (
+    <svg className="walls-svg preview" width={scene.width} height={scene.height}>
+      <path d={walls.map((w) => `M${P(w.a)}L${P(w.b)}`).join("")} />
+    </svg>
+  );
+}
