@@ -11,7 +11,7 @@ The goal is to publish the finished guide on [The Homebrewery](https://homebrewe
 | 1 | [Introduction](chapters/01-introduction.md) | Draft |
 | 2 | [Core Rules](chapters/02-core-rules.md) | Draft |
 | 3 | [Races](chapters/03-races.md) | Draft: all 8 races |
-| 4 | Classes | |
+| 4 | [Classes](chapters/04-classes/00-overview.md) | Draft (overview of the nine classes) |
 |   | ↳ [Warrior](chapters/04-classes/warrior.md) | Draft (template class) |
 |   | ↳ [Rogue](chapters/04-classes/rogue.md) | Draft |
 |   | ↳ [Mage](chapters/04-classes/mage.md) | Draft (caster template) |
@@ -27,6 +27,8 @@ The goal is to publish the finished guide on [The Homebrewery](https://homebrewe
 | 8 | [The World of Azeroth](chapters/08-the-world.md) | Draft |
 | 9 | [Bestiary](chapters/09-bestiary.md) | Draft (levels 1–5 simulated) |
 | 10 | [Monsters of Azeroth](chapters/10-monsters.md) | Draft (33 families; roles and encounter budget) |
+
+**The rulebook as a PDF:** `cd tools/book && npm install && npm run build` writes `tools/book/dist/heroes-of-azeroth.pdf` (add `-- --print` for a white-page version for home printers). It includes a cover, a table of contents with page numbers, PDF bookmarks, and every chapter in a two-column layout.
 
 See [ROADMAP.md](ROADMAP.md) for the build order and the open design questions.
 

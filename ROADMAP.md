@@ -3,7 +3,7 @@
 ## Build Order
 
 1. ✅ Core rules, all 8 races, Warrior (template class)
-2. ◐ **Review pass**: simulated playtests (plan: [docs/simulation-plan.md](docs/simulation-plan.md)). Rounds 1–2 done for all nine classes at levels 1/3/5: [reports/sim/report.md](reports/sim/report.md). Next: decide issues 7–10, simulate levels 7–20 to confirm the Bestiary table
+2. ✅ **Review pass**: simulated playtests (plan: [docs/simulation-plan.md](docs/simulation-plan.md)). All nine classes simulated at levels 1–20 and the Bestiary table calibrated: [reports/sim/report.md](reports/sim/report.md)
 3. ✅ Rogue (Energy and Combo Points: the second resource system)
 4. ✅ Mage (Mana, spell Ranks, wands: sets the template for casters)
 5. ✅ Priest · ✅ Companion rules · ✅ Warlock (demons) · ✅ Hunter (beasts, ammunition)
@@ -13,8 +13,9 @@
 9. ✅ Chapter 7: Ability index (keywords, abilities by role, generated per-class tables)
 10. ✅ Chapter 9: Bestiary (level-based monster table, grades, encounter building, boss template, SRD conversion)
 10b. ✅ Chapter 8: The World (reputation marks, zones, dungeons, raids, tier sets, loot guidelines, monster conversion, travel, optional PvP)
-11. ⬜ Structured class data (JSON/YAML) and prototype interactive character sheets
-12. ⬜ Convert to Homebrewery format (`\page`, `{{note}}` and `{{monster}}` blocks, class tables), then publish
+11. ✅ Structured class data and the companion app (`app/`): character sheets, combat tracker, level-up, loot, professions, bags, encounter generator
+11b. ✅ Chapter 10: Monsters of Azeroth (33 families, roles, simulator-calibrated encounter budget)
+12. ◐ Publish: ✅ rulebook PDF (`tools/book/`); ⬜ Homebrewery version
 
 ## Open Design Questions
 

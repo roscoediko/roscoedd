@@ -2,7 +2,9 @@
 
 Azeroth's monsters are built **by level**, not by challenge rating. A monster's level works like a character's: a level 5 gnoll is a fair fight for one level 5 character, and an **elite** level 5 gnoll is a job for a group. This chapter gives the GM a single table for building any monster, the grades that make a monster tougher, guidance on how many monsters to put in a fight, a boss template, and a method for converting SRD monsters.
 
-> **Where these numbers come from.** The table was fitted with the balance simulator (`tools/sim/`, report in `reports/sim/report.md`) at levels 1, 3 and 5, against all nine classes and the 5.5E reference classes. Rows marked **\*** are extrapolated from the same formulas and will be checked as higher levels are simulated.
+> **Where these numbers come from.** The table was fitted with a balance simulator that plays out thousands of fights between monsters and parties of all nine classes (and the 5.5E reference classes) at every level from 1 to 20.
+
+<!-- Simulator: tools/sim/, report in reports/sim/report.md. -->
 
 ---
 

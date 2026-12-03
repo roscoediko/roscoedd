@@ -35,7 +35,7 @@ Every monster in this chapter is a row of Chapter 9's Monster Table, shaped by i
 | **Leader** | As the table | +1 | As the table | 1¼ | One level above the others (already counted). **Rally:** each ally within 30 ft that can see it adds 1 to its attack rolls. |
 | **Rare** | Rare elite (Chapter 9) | | | 2½ | A named wanderer. Drops an Uncommon or better item. |
 
-The brute's and soldier's trades are Chapter 9's "Shaping a monster" rules. **Counts as** is what the monster is worth in the encounter budget (below), measured in the simulator against plain Chapter 9 monsters (`tools/sim/roles_check.py`). A caster counts for a little more than its hit points suggest because its spells go around the tank.
+The brute's and soldier's trades are Chapter 9's "Shaping a monster" rules. **Counts as** is what the monster is worth in the encounter budget (below), measured in the simulator against plain Chapter 9 monsters. <!-- tools/sim/roles_check.py --> A caster counts for a little more than its hit points suggest because its spells go around the tank.
 
 ### Monster Spells
 
@@ -146,7 +146,7 @@ This is the procedure the app follows. It works just as well with dice and this 
 
    *Example.* A party of five 6th-level characters wants a Hard fight: more than 5 × 1⅓ ≈ 6.7, up to 5 × 1⅔ ≈ 8.3. Four Gnoll Brutes (4.4), a Gnoll Scavenger (1), a Gnoll Mystic (1.1) and a Gnoll Packmaster of level 7 (1¼) make 7.75: a solid Hard fight. In a dungeon, the same budget buys about five Elites, which is exactly Chapter 9's "hard pull."
 
-   **Why it isn't simply "two monsters per character."** A fight's danger grows faster than its monster count: twice the monsters deal twice the damage for twice as long. The simulator (`tools/sim/encounter_calib.py`) shows the cost climbing steeply past about 1¾ per character, whatever the party's level or size, so the bands above are close together on purpose. Encounters made this way were checked end to end: easy fights cost parties about 12% of their hit points, medium 18%, hard 28% and deadly 45% (`reports/sim/generated_check.md`).
+   **Why it isn't simply "two monsters per character."** A fight's danger grows faster than its monster count: twice the monsters deal twice the damage for twice as long. The simulator <!-- tools/sim/encounter_calib.py --> shows the cost climbing steeply past about 1¾ per character, whatever the party's level or size, so the bands above are close together on purpose. Encounters made this way were checked end to end: easy fights cost parties about 12% of their hit points, medium 18%, hard 28% and deadly 45%. <!-- reports/sim/generated_check.md -->
 3. **Mix the roles.** Start with the front line (brutes, soldiers, skirmishers). Add a **caster** once there are three or more monsters, and a **healer** or **leader** in bigger fights. Fill the last half point with a minion.
 4. **Add a twist** if you like: a Rare wandering in, or a second wave that arrives on round 3.
 

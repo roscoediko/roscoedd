@@ -180,7 +180,9 @@ This chapter is a quick reference. It doesn't add new rules; it points you to th
 
 ## Part 3: Abilities by Class
 
-These tables are **generated from the class chapters** by `tools/build_index.py`, so they always match the full rules. Run `python3 tools/build_index.py --write` after changing a class to refresh them. Talent abilities aren't listed here; see each class's talent trees.
+These tables are **generated from the class chapters**, so they always match the full rules. Talent abilities aren't listed here; see each class's talent trees.
+
+<!-- Maintainers: run `python3 tools/build_index.py --write` after changing a class to refresh these tables. -->
 
 <!-- BEGIN GENERATED INDEX -->
 ### Warrior
