@@ -14,6 +14,21 @@ export interface Account {
   tokens: string[];
 }
 
+/** A map exactly as the DM prepared it: walls, lighting, fog, props, lights, monsters and where the party starts. */
+export interface SceneSetup {
+  id: string;
+  name: string;
+  savedAt: number;
+  /** The scene without its tokens, explored memory or area templates. */
+  scene: Omit<import("@azeroth/rules").Scene, "id" | "tokens" | "explored" | "templates">;
+  /** Props, overlays and lights, as placed. */
+  tokens: import("@azeroth/rules").Token[];
+  /** Monsters: their stat block and where they stand (hidden ones on the GM layer). */
+  monsters: { def: import("@azeroth/rules").MonsterDef; x: number; y: number; size: number; color: string; image?: string; hidden: boolean; light?: import("@azeroth/rules").Light }[];
+  /** Where the party's tokens go when it starts (the middle of where they stood). */
+  partyAt?: { x: number; y: number };
+}
+
 /** A handout the DM shows to everyone or to chosen players. */
 export interface Handout {
   id: string;
@@ -145,6 +160,13 @@ export class Store {
   saveEncounter(e: Encounter) {
     writeJson(this.encounterFile(), e);
   }
+
+  // ----- saved scene setups (setups.json): a prepared map to start again in one click
+  getSetups(): SceneSetup[] {
+    const f = join(this.dir, "setups.json");
+    try { return existsSync(f) ? JSON.parse(readFileSync(f, "utf8")) : []; } catch { return []; }
+  }
+  saveSetups(list: SceneSetup[]) { writeJson(join(this.dir, "setups.json"), list); }
 
   // ----- handouts (letters, wanted posters, riddles) in handouts.json
   getHandouts(): Handout[] {

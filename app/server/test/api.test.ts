@@ -425,6 +425,47 @@ describe("the tabletop", () => {
     expect((await call("/vtt", ana)).json.vtt.scenes[0].explored?.party).toBeUndefined();
     await call("/vtt", dm, "POST", { op: "activate", sceneId: scene });
   });
+  it("saved setups: a prepared map starts as a fresh copy, monsters in the turn order", async () => {
+    const prep = (await call("/vtt", dm, "POST", { op: "createScene", name: "Deadmines gate", cols: 12, rows: 8 })).json.scene.id;
+    await call("/vtt", dm, "POST", { op: "addWalls", sceneId: prep, walls: [{ a: { x: 6, y: 0 }, b: { x: 6, y: 3 } }, { a: { x: 6, y: 3 }, b: { x: 6, y: 4 }, door: true }] });
+    await call("/vtt", dm, "POST", { op: "addLight", sceneId: prep, preset: "brazier", x: 8, y: 2 });
+    await call("/vtt", dm, "POST", { op: "vision", sceneId: prep, enabled: true, lighting: "dark" });
+    await call("/vtt", dm, "POST", { op: "addZone", sceneId: prep, zone: { shape: "rect", x: 0, y: 0, w: 3, h: 3, lighting: "bright" } });
+    await call("/encounter", dm, "POST", { op: "end" });
+    const def = { name: "Defias Guard", level: 2, grade: "normal", type: "Humanoid", hp: 22, ac: 13, attacks: [], saves: 1, dc: 12, initBonus: 1, features: [] };
+    await call("/vtt", dm, "POST", { op: "activate", sceneId: prep });
+    await call("/encounter", dm, "POST", { op: "addMonsters", def, count: 2 });
+    await call("/encounter", dm, "POST", { op: "addMonsters", def: { ...def, name: "Ambusher" }, count: 1, hidden: true });
+    const placed = (await call("/vtt", dm)).json.vtt.scenes.find((x: any) => x.id === prep).tokens.filter((t: any) => t.kind === "monster");
+    await call("/vtt", dm, "POST", { op: "move", sceneId: prep, tokenId: placed[0].id, x: 9, y: 5 });
+    expect((await call("/vtt", ana, "POST", { op: "saveSetup", sceneId: prep, name: "Gate" })).status).toBe(403);
+    const saved = (await call("/vtt", dm, "POST", { op: "saveSetup", sceneId: prep, name: "Gate" })).json.setup;
+    const list = (await call("/vtt/setups", dm)).json.setups;
+    expect(list.find((x: any) => x.id === saved.id)).toMatchObject({ name: "Gate", monsters: 3, lights: 1, walls: 2 });
+    await call("/encounter", dm, "POST", { op: "end" });
+    // Start it: a new map with everything, the monsters back in the turn order, everyone moved there.
+    const started = (await call("/vtt", dm, "POST", { op: "startSetup", setupId: saved.id, activate: true })).json.scene;
+    const s2 = (await call("/vtt", dm)).json.vtt.scenes.find((x: any) => x.id === started.id);
+    expect(s2.id).not.toBe(prep);
+    expect(s2.walls).toHaveLength(2);
+    expect(s2.walls.find((w: any) => w.door).open).toBe(false);
+    expect(s2.lightZones).toHaveLength(1);
+    expect(s2.vision).toMatchObject({ enabled: true, lighting: "dark" });
+    expect(s2.tokens.filter((t: any) => t.kind === "light")).toHaveLength(1);
+    const ms = s2.tokens.filter((t: any) => t.kind === "monster");
+    expect(ms).toHaveLength(3);
+    expect(ms.some((t: any) => t.x === 9 && t.y === 5)).toBe(true);
+    expect(ms.find((t: any) => t.name.startsWith("Ambusher")).layer).toBe("gm");
+    const enc = (await call("/encounter", dm)).json.encounter;
+    expect(enc.entries.filter((x: any) => x.monster).map((x: any) => x.monster.hpCurrent)).toEqual([22, 22, 22]);
+    expect(s2.tokens.some((t: any) => t.characterId === anaChar)).toBe(true); // the party arrived
+    expect((await call("/vtt", ana)).json.vtt.activeScene).toBe(started.id);
+    // The original map is untouched, and starting again makes another copy.
+    const again = (await call("/vtt", dm, "POST", { op: "startSetup", setupId: saved.id })).json.scene;
+    expect(again.id).not.toBe(started.id);
+    await call("/encounter", dm, "POST", { op: "end" });
+    await call("/vtt", dm, "POST", { op: "activate", sceneId: scene });
+  });
   it("handouts: written by the DM, seen only once shown, and only by who they're for", async () => {
     const boId = (await call("/me", bo)).json.account.id;
     expect((await call("/handouts", ana, "POST", { title: "Forged letter" })).status).toBe(403);

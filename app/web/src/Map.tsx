@@ -49,6 +49,10 @@ export function MapView({ ctx }: { ctx: Ctx }) {
           <button onClick={() => setDialog("new")}>New map</button>
           {scene && <button onClick={() => setDialog("grid")}>Map and grid</button>}
           {scene && scene.id !== vtt.activeScene && <button className="primary" onClick={() => run({ op: "activate", sceneId: scene.id })}>Move everyone here</button>}
+          {scene && <button className="ghost" title="Save this map as prepared (walls, lights, fog, monsters) to start again later" onClick={async () => {
+            const n = prompt("Save this setup as:", scene.name);
+            if (n) { await run({ op: "saveSetup", sceneId: scene.id, name: n }); setError(""); }
+          }}>💾 Save setup</button>}
           {scene && <PlayersHere ctx={ctx} sceneId={scene.id} />}
         </div>
       )}
@@ -72,6 +76,42 @@ function whoIsOn(ctx: Ctx, sceneId: string) {
 function PlayersHere({ ctx, sceneId }: { ctx: Ctx; sceneId: string }) {
   const here = whoIsOn(ctx, sceneId);
   return <span className="muted small">{here.length ? `Here: ${here.map((a) => a.name).join(", ")}` : "No players here"}</span>;
+}
+
+interface SetupSummary { id: string; name: string; savedAt: number; image?: string; monsters: number; lights: number; walls: number }
+
+/** Saved setups: a prepared map (walls, lighting, fog, props, lights, monsters) to start a fresh copy of in one tap. */
+function SavedSetups({ run, onStarted }: { run: (b: Record<string, unknown>) => Promise<boolean>; onStarted: (id: string) => void }) {
+  const [list, setList] = useState<SetupSummary[] | null>(null);
+  const load = () => call<{ setups: SetupSummary[] }>("/vtt/setups").then((r) => setList(r.setups)).catch(() => setList([]));
+  useEffect(() => { load(); }, []);
+  const start = async (s: SetupSummary, activate: boolean) => {
+    try {
+      const r = await call<{ scene: { id: string } }>("/vtt", "POST", { op: "startSetup", setupId: s.id, activate });
+      onStarted(r.scene.id);
+    } catch (e) { alert((e as Error).message); }
+  };
+  if (!list) return null;
+  return (
+    <>
+      <h4>Saved setups</h4>
+      {!list.length && <p className="muted small">Prepare a map (walls, lights, fog, monsters where you want them), then press <strong>💾 Save setup</strong>. Starting it later makes a fresh copy with the monsters in the turn order.</p>}
+      <div className="map-cards">
+        {list.map((s) => (
+          <div key={s.id} className="map-card">
+            <div className="thumb">{s.image ? <img src={mediaUrl(s.image)} alt="" /> : <div className="map-plain" />}</div>
+            <strong>{s.name}</strong>
+            <span className="muted small">{s.monsters} monster{s.monsters === 1 ? "" : "s"} · {s.lights} light{s.lights === 1 ? "" : "s"} · {s.walls} walls</span>
+            <div className="row wrap">
+              <button className="small primary" onClick={() => start(s, true)} title="A fresh copy, and everyone moves there">▶ Start</button>
+              <button className="small" onClick={() => start(s, false)} title="A fresh copy to look over first">Set up</button>
+              <button className="small ghost" onClick={() => confirm(`Delete the saved setup "${s.name}"?`) && run({ op: "deleteSetup", setupId: s.id }).then(load)}>Delete</button>
+            </div>
+          </div>
+        ))}
+      </div>
+    </>
+  );
 }
 
 /** Every map, who's on it, and each player's map (Roll20's player ribbon). */
@@ -104,6 +144,7 @@ function MapsDialog({ ctx, run, onOpen, onNew, onClose }: {
           })}
           <button className="map-card new" onClick={onNew}>+ New map</button>
         </div>
+        <SavedSetups run={run} onStarted={onOpen} />
         {players.length > 0 && v.scenes.length > 1 && (
           <>
             <h4>Each player</h4>

@@ -729,6 +729,17 @@ await part("Several maps: split the party", async () => {
   await tool(ana, "Move");
   await dm.locator(".map-card", { hasText: "Cellar" }).locator("button", { hasText: "Move everyone here" }).click();
   check("Move everyone brings them together", await until(async () => (await vtt(aTok)).scenes[0].name === "Cellar" && (await vtt(bTok)).scenes[0].name === "Cellar"));
+  // Saved setups: save the Cave as prepared, then start a fresh copy from the panel.
+  await dm.locator(".wide-dialog button[aria-label=Close]").click();
+  await api("/vtt", dmTok, "POST", { op: "saveSetup", sceneId: (await sceneNamed("Cave")).id, name: "Cave, ready" });
+  await dm.click("text=Maps and players");
+  await dm.waitForSelector(".map-card:has-text('Cave, ready')");
+  await dm.locator(".map-card", { hasText: "Cave, ready" }).locator("button", { hasText: "Start" }).click();
+  check("a saved setup starts as a fresh map, and everyone moves there", await until(async () => (await vtt(aTok)).scenes[0].name === "Cave, ready" && (await vtt()).scenes.filter((x) => x.name === "Cave, ready").length === 1));
+  check("…with the prepared statue in it", (await sceneNamed("Cave, ready")).tokens.some((t) => t.name === "Statue"));
+  await api("/vtt", dmTok, "POST", { op: "activate", sceneId: (await sceneNamed("Cellar")).id });
+  await dm.selectOption('select[aria-label="Map you\'re working on"]', (await sceneNamed("Cellar")).id);
+  await dm.click("text=Maps and players");
   await dm.locator(".wide-dialog button[aria-label=Close]").click();
 });
 

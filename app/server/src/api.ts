@@ -266,6 +266,7 @@ export function createApp(store: Store, data: GameData, webDir: string) {
   }
   const vtt = createVtt({
     data, store, pushLog,
+    setEncounter: (e) => setEncounter(e, true, false),
     broadcast(build) { for (const s of sockets) { const m = build(s.account); if (m !== undefined) send(s.ws, m); } },
   });
 

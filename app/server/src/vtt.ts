@@ -5,7 +5,7 @@ import { createReadStream, statSync } from "node:fs";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { extname } from "node:path";
 import {
-  defaultGrid, derive, distanceFeet, exploreFrom, sceneViewers, sightActive, LAYERS, simplify, wallBetween, LIGHTS, type Pt, type Wall, sceneFor, raceSpeed, TEMPLATE_KINDS, current, overlaySize, snap, snapOverlay, TOKEN_COLORS, tokensForEncounter, vttView, freeSquares,
+  defaultGrid, derive, distanceFeet, spawn, upsert, exploreFrom, sceneViewers, sightActive, LAYERS, simplify, wallBetween, LIGHTS, type Pt, type Wall, sceneFor, raceSpeed, TEMPLATE_KINDS, current, overlaySize, snap, snapOverlay, TOKEN_COLORS, tokensForEncounter, vttView, freeSquares,
   type Character, type Encounter, type Template, type GameData, type Layer, type Scene, type Token, type VttState,
 } from "@azeroth/rules";
 import { newId, type Account, type Store } from "./store";
@@ -32,9 +32,11 @@ interface Deps {
   /** Send to every connected viewer: (account) => message, or undefined to skip them. */
   broadcast(build: (acc: Account) => unknown): void;
   pushLog(text: string, from: string): void;
+  /** Save the turn order and tell everyone (monsters from a saved setup join it). */
+  setEncounter(e: Encounter): void;
 }
 
-export function createVtt({ data, store, broadcast, pushLog }: Deps) {
+export function createVtt({ data, store, broadcast, pushLog, setEncounter }: Deps) {
   const bars = (id: string) => {
     const c = store.getCharacter(id);
     if (!c) return undefined;
@@ -160,6 +162,10 @@ export function createVtt({ data, store, broadcast, pushLog }: Deps) {
 
   async function handle(acc: Account, req: IncomingMessage, path: string, method: string, body: () => Promise<any>): Promise<unknown | undefined> {
     if (path === "/api/vtt" && method === "GET") return { vtt: viewFor(acc) };
+    if (path === "/api/vtt/setups" && method === "GET") {
+      if (acc.role !== "dm") throw new VttError(403, "Only the DM sees saved setups.");
+      return { setups: store.getSetups().map(({ id, name, savedAt, scene, monsters, tokens }) => ({ id, name, savedAt, image: scene.image, monsters: monsters.length, lights: tokens.filter((t) => t.kind === "light").length, walls: scene.walls?.length ?? 0 })) };
+    }
     if (path === "/api/vtt/asset" && method === "POST") {
       // Anyone can upload (players for their own portrait and token); players' pictures are kept smaller.
       const ext = IMAGE_TYPES[String(req.headers["content-type"] ?? "").split(";")[0]];
@@ -536,6 +542,64 @@ export function createVtt({ data, store, broadcast, pushLog }: Deps) {
         save(v);
         return { ok: true };
       }
+      // ----- saved setups (DM): keep a prepared map, start a fresh copy of it later
+      case "saveSetup": {
+        dmOnly();
+        const s = sceneOf(v, b.sceneId);
+        const e = store.getEncounter();
+        const { id: _id, tokens, explored: _x, templates: _t, ...rest } = structuredClone(s);
+        const party = tokens.filter((t) => t.kind === "character");
+        const monsters = tokens.filter((t) => t.kind === "monster" && t.entryKey).map((t) => {
+          const m = e.entries.find((x) => x.key === t.entryKey)?.monster;
+          if (!m) return null;
+          const { hpCurrent: _h, conditions: _c, hidden, ...def } = m;
+          return { def: def as import("@azeroth/rules").MonsterDef, x: t.x, y: t.y, size: t.size, color: t.color, ...(t.image ? { image: t.image } : {}), hidden: !!hidden || t.layer === "gm", ...(t.light ? { light: t.light } : {}) };
+        }).filter((x): x is NonNullable<typeof x> => !!x);
+        const setup = {
+          id: newId(), name: name(b.name, s.name), savedAt: Date.now(),
+          scene: rest, tokens: tokens.filter((t) => t.kind === "object" || t.kind === "overlay" || t.kind === "light"), monsters,
+          ...(party.length ? { partyAt: { x: party.reduce((a, t) => a + t.x, 0) / party.length, y: party.reduce((a, t) => a + t.y, 0) / party.length } } : {}),
+        };
+        store.saveSetups([...store.getSetups().filter((x) => x.name !== setup.name), setup]);
+        pushLog(`${acc.name} saved the setup "${setup.name}".`, acc.name);
+        return { setup: { id: setup.id, name: setup.name } };
+      }
+      case "startSetup": {
+        dmOnly();
+        const setup = store.getSetups().find((x) => x.id === b.setupId);
+        if (!setup) throw new VttError(404, "That setup is gone.");
+        const copy = structuredClone(setup);
+        const s: Scene = {
+          ...copy.scene, id: newId(), name: name(b.name, setup.name),
+          walls: (copy.scene.walls ?? []).map((w) => ({ ...w, id: newId(), open: w.door ? false : w.open })),
+          lightZones: (copy.scene.lightZones ?? []).map((z) => ({ ...z, id: newId() })),
+          drawings: (copy.scene.drawings ?? []).map((d) => ({ ...d, id: newId() })),
+          tokens: copy.tokens.map((t) => ({ ...t, id: newId() })),
+        };
+        // Its monsters join the turn order (rolling initiative), each at its spot.
+        let enc = store.getEncounter();
+        for (const m of copy.monsters) {
+          const [entry] = spawn(m.def, 1, { hidden: m.hidden });
+          enc = upsert(enc, entry);
+          s.tokens.push({ id: newId(), name: entry.name, x: m.x, y: m.y, size: m.size, layer: m.hidden ? "gm" : "objects", kind: "monster", entryKey: entry.key, color: m.color, ...(m.image ? { image: m.image } : {}), ...(m.light ? { light: m.light } : {}) });
+        }
+        v.scenes.push(s);
+        if (b.activate) {
+          v.activeScene = s.id;
+          v.playerScenes = {};
+          addCharacterTokens(s, store.characterList(), copy.partyAt);
+        }
+        store.saveVtt(v);
+        if (copy.monsters.length) setEncounter(enc);
+        push();
+        pushLog(b.activate ? `Everyone moves to ${s.name}.` : `${acc.name} set up ${s.name}.`, acc.name);
+        return { scene: { id: s.id, name: s.name } };
+      }
+      case "deleteSetup": {
+        dmOnly();
+        store.saveSetups(store.getSetups().filter((x) => x.id !== b.setupId));
+        return { ok: true };
+      }
       case "forgetExplored": {
         dmOnly();
         sceneOf(v, b.sceneId).explored = {};
@@ -595,11 +659,11 @@ export function createVtt({ data, store, broadcast, pushLog }: Deps) {
   }
 
   /** Characters arriving on a map get a token there, next to the party if it has one. */
-  function addCharacterTokens(s: Scene, chars: Character[]) {
+  function addCharacterTokens(s: Scene, chars: Character[], at?: { x: number; y: number }) {
     const missing = chars.filter((c) => !s.tokens.some((t) => t.characterId === c.id));
     if (!missing.length) return;
     const party = s.tokens.filter((t) => t.kind === "character");
-    const near = party.length ? { x: party[0].x, y: party[0].y } : { x: s.width / s.grid.size / 2, y: s.height / s.grid.size / 2 };
+    const near = at ?? (party.length ? { x: party[0].x, y: party[0].y } : { x: s.width / s.grid.size / 2, y: s.height / s.grid.size / 2 });
     const spots = freeSquares(s, near, missing.length);
     missing.forEach((c, i) => s.tokens.push({ id: newId(), name: c.name, ...spots[i], size: 1, layer: "objects", kind: "character", characterId: c.id, color: TOKEN_COLORS[1 + (s.tokens.length % 6)] }));
   }

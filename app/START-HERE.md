@@ -62,6 +62,8 @@ Everyone has a **Map** button in the top bar. It works offline like the rest of 
   - **Lock** it so it can't be moved by accident.
 - **A whole map with a grid:** to put a grid over a full map picture, use **New map** with that picture instead, then **Map and grid**.
 
+**Saved setups.** Prepare a map once (walls, doors, lighting and zones, lights, fog, props, monsters where you want them, the party's starting spot), then press **💾 Save setup**. In **Maps and players**, **▶ Start** makes a fresh copy, puts its monsters in the turn order (rolling initiative, at full health, hidden ones on the GM layer) and moves everyone there. **Set up** prepares the copy without moving anyone. The saved setup never changes, so you can run it again.
+
 **Layers.** Pick a layer before you drag. You can only pick up things on the layer you're on, except that Tokens and GM only work together:
 - **Map:** the background, and things fixed to it.
 - **Tokens:** everything players see.
