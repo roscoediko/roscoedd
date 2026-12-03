@@ -8,7 +8,7 @@ This chapter covers what stays from 5.5E, what changes, and the systems every cl
 - **Advantage and disadvantage.**
 - **Proficiency bonus**, from +2 at 1st level to +6 at 17th.
 - **The action economy:** action, bonus action, reaction, movement, one free object interaction.
-- **Conditions** (Blinded, Charmed, Frightened, Grappled, Incapacitated, Invisible, Paralyzed, Poisoned, Prone, Restrained, Stunned, Unconscious, Exhaustion), plus two new ones below.
+- **Conditions** (Blinded, Charmed, Deafened, Frightened, Grappled, Incapacitated, Invisible, Paralyzed, Poisoned, Prone, Restrained, Stunned, Unconscious, Exhaustion), plus two new ones below.
 - **Hit points, Hit Dice and death saving throws.**
 - **Ability Score Improvements** at the levels each class lists. General feats from the SRD can be taken in place of an ASI with the GM's approval.
 
@@ -236,7 +236,7 @@ Use 5.5E experience points or milestone leveling. Your **Classic level** is your
 
 Azeroth uses **copper, silver and gold at 100:1**. 100 copper = 1 silver, and 100 silver = 1 gold. Money is tight: a new adventurer's first gold coin is a real milestone.
 
-**Converting SRD prices:** treat an SRD price in gp as that number of **silver**, and an SRD price in sp as that number of copper (×10). A longsword (15 gp in the SRD) costs 15 silver.
+**Converting SRD prices:** an SRD price in gp becomes that number of **silver**, and a price in sp becomes ten times that number of **copper**. A longsword (15 gp in the SRD) costs 15 silver; a 5 sp item costs 50 copper.
 
 ## Bags and Inventory (optional)
 

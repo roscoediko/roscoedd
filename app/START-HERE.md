@@ -32,7 +32,7 @@ If the laptop has internet, it updates itself first (lines starting with `[updat
 ## Running a fight
 
 1. **Players tap Roll initiative** on their combat page (digital dice or their own roll). They appear in the turn order on your screen.
-2. **Open the Battle screen** (top bar). Add monsters: **Build from the table** (name, level, grade, how many: the app fills in HP, AC, attacks from Chapter 9), the **Bestiary** examples, or a **Premade encounter** you saved earlier. Tick **Add hidden** for ambushes; untick "Hidden from players" to reveal them.
+2. **Open the Battle screen** (top bar). Add monsters: **Generate** a whole fight (see Generating an encounter below), pick from the **Bestiary** (every Chapter 10 monster family at any level, plus Chapter 9's examples), **Build from the table** (name, level, grade, how many: the app fills in HP, AC and attacks from Chapter 9), or load a **Premade encounter** you saved earlier. Tick **Add hidden** for ambushes; untick "Hidden from players" to reveal them.
    - Tap a monster to damage it, toggle conditions, or **Attack**: pick the player, roll (or enter your d20), and the app compares it to their AC and puts the damage on their sheet.
    - Players see monster names and "Bloodied" or "Down", never their HP.
    - Save the monsters in a fight as an encounter (Premade tab) to reuse it later.

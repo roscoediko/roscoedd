@@ -213,7 +213,7 @@ You recover half your fired arrows after a fight. Crossbow bolts count as arrows
 
 ## Food and Drink
 
-Food and drink come in **three tiers that match spell Ranks**: Tier I for levels 1–8, Tier II for 9–14, Tier III for 15–20. Mage-conjured food and water match the mage's Rank.
+Food and drink come in **three tiers**: Tier I for levels 1–8, Tier II for 9–14, Tier III for 15–20. Mage-conjured food and water count as the tier matching the spell's Rank (Rank II water is Tier II).
 
 | Tier | Food (examples) | Extra HP when eaten during a short rest | Drink (examples) | Price (food / drink) |
 |---|---|---|---|---|

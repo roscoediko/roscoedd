@@ -201,9 +201,9 @@ A **rare find** is a named rare material worth **5 MU of its tier**. It can be u
 
 #### Skinning
 
-Skinning uses the **creature's level or CR** rather than the zone's tier:
+Skinning uses the **creature's level** rather than the zone's tier (convert an SRD monster's CR to a level first, Chapter 9):
 
-| Creature CR (or level) | 0–4 | 5–8 | 9–13 | 14+ |
+| Creature level | 1–4 | 5–8 | 9–13 | 14+ |
 |---|---|---|---|---|
 | Leather tier and DC | I (DC 10) | II (DC 13) | III (DC 16) | IV (DC 19) |
 
@@ -537,13 +537,13 @@ You take leather, hides and scales from beasts and dragonkin you've killed.
 
 See **Skinning** under Gathering for how skinning checks work and which creatures need a higher rank.
 
-**Perks.** *Apprentice:* Skinning a Beast also gives 1 Meat MU of its tier for Cooking. *Journeyman:* **Beast Anatomy.** Your critical hits against Beasts roll one extra damage die. *Artisan:* **Master Skinner.** You have advantage on skinning checks, and a successful check on a Beast of CR 14 or higher always gives a find: its prized material if it has one (Devilsaur Leather from devilsaurs, Core Leather from core hounds), otherwise a rare find.
+**Perks.** *Apprentice:* Skinning a Beast also gives 1 Meat MU of its tier for Cooking. *Journeyman:* **Beast Anatomy.** Your critical hits against Beasts roll one extra damage die. *Artisan:* **Master Skinner.** You have advantage on skinning checks, and a successful check on a Beast of level 14 or higher always gives a find: its prized material if it has one (Devilsaur Leather from devilsaurs, Core Leather from core hounds), otherwise a rare find.
 
 ### Tailoring *(Agility · uses Cloth)*
 
 Cloth armor, robes, shirts and the bags everyone wants.
 
-**Perks.** *Journeyman:* You can make **bags**. Your party will love you. *Artisan:* **Mooncloth.** Once every 4 days, you can turn 2 Felcloth into 1 **Mooncloth** (a rare material) at a moonwell.
+**Perks.** *Journeyman:* You can make the bigger **bags**, from the Woolen Bag up. Your party will love you. *Artisan:* **Mooncloth.** Once every 4 days, you can turn 2 Felcloth into 1 **Mooncloth** (a rare material) at a moonwell.
 
 | Recipe | Rank | Materials | Effect |
 |---|---|---|---|

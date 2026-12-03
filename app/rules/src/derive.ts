@@ -369,7 +369,7 @@ export function derive(c: Character, data: GameData): Sheet {
   };
 }
 
-/** Extra hit points in a druid form: Cat 2 × level, Bear 3 × level, Dire Bear 4 × level (Archdruid and Heart of the Wild add more). */
+/** Extra hit points in a druid form: Cat 2 × level, Bear and Dire Bear 3 × level (Archdruid and Heart of the Wild add more). */
 function druidFormHp(c: Character): number {
   if (c.classId !== "druid") return 0;
   const form = formById(c.state?.form);

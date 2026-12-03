@@ -14,7 +14,7 @@ Warriors don't cast spells. They fight. Each blow they land and each wound they 
 | **Skill Proficiencies** | Choose 2: Acrobatics, Animal Handling, Athletics, History, Insight, Intimidation, Perception, Survival |
 | **Weapon Proficiencies** | Simple and martial weapons |
 | **Armor Training** | Light, medium and heavy armor; shields |
-| **Starting Equipment** | Choose A or B. **(A)** Chain mail, a longsword or a battleaxe, a shield, 4 throwing knives, an explorer's pack, and 40 copper. **(B)** 1 gold, 50 silver |
+| **Starting Equipment** | Choose A or B. **(A)** Chain mail, a longsword or a battleaxe, a shield, 4 throwing knives, an explorer's pack, and 40 copper. **(B)** 1 gold 50 silver |
 
 **Hit points.** At 1st level you have 10 + your Stamina modifier. Each level after that, add 1d10 (or 6) + your Stamina modifier.
 

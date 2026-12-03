@@ -1301,7 +1301,7 @@
     },
     {
      "rank": 4,
-     "text": "**Master Skinner.** You have advantage on skinning checks, and a successful check on a Beast of CR 14 or higher always gives a find: its prized material if it has one (Devilsaur Leather from devilsaurs, Core Leather from core hounds), otherwise a rare find."
+     "text": "**Master Skinner.** You have advantage on skinning checks, and a successful check on a Beast of level 14 or higher always gives a find: its prized material if it has one (Devilsaur Leather from devilsaurs, Core Leather from core hounds), otherwise a rare find."
     }
    ],
    "recipes": [],
@@ -1317,7 +1317,7 @@
    "perks": [
     {
      "rank": 2,
-     "text": "You can make **bags**. Your party will love you."
+     "text": "You can make the bigger **bags**, from the Woolen Bag up. Your party will love you."
     },
     {
      "rank": 4,

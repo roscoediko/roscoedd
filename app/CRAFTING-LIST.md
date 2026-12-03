@@ -2,9 +2,9 @@
 
 Every recipe in Chapter 5 (103 in all), and what happens in the companion app when a character makes it. Generated from the app's own data and rules engine, so it matches what the app actually does.
 
-- ✅ **Works in the app** (39): the sheet changes on its own (a Use or Eat button, real gear stats, an enchantment that raises HP or damage).
+- ✅ **Works in the app** (47): the sheet changes on its own (a Use or Eat button, real gear stats, an enchantment that raises HP or damage).
 - 🟡 **Partly** (7): the main part works, but one effect (an on-use power, a chance on hit, some Well Fed bonuses) is text you apply at the table.
-- 📝 **Text only** (57): the item goes in the bags with its effect written on it; you and the player apply it by hand.
+- 📝 **Text only** (49): the item goes in the bags with its effect written on it; you and the player apply it by hand.
 
 Every recipe can be crafted in the app, whatever its status: materials are checked and spent, the check is rolled, practice marks are earned and the item ends up in the bags. The status is only about what the finished item does on its own.
 
@@ -105,15 +105,15 @@ Every recipe can be crafted in the app, whatever its status: materials are check
 | Rank | Recipe | Effect (Chapter 5) | In the app |
 |---|---|---|---|
 | Apprentice | Light leather gear (Common) | Common leather items | ✅ Gear project. Makes a real weapon, armor or accessory with its AC/damage, plus suffix stats on Uncommon gear. |
-| Apprentice | Light Quiver / Small Ammo Pouch | Chapter 6 | 📝 A named item in the bags (the app doesn't track bag slots). |
+| Apprentice | Light Quiver / Small Ammo Pouch | Chapter 6 | ✅ A bag: **Put on** in the Inventory tab adds its slots (quivers and pouches hold only their kind; a soul bag raises the Soul Shard limit). |
 | Journeyman | Light Armor Kit | Applied to your Chest armor (one kit at a time): you gain 2 temporary hit points when you roll initiative | 📝 A named item in the bags with its effect as text. Apply it at the table. |
 | Journeyman | Medium Armor Kit | As above, 4 temporary hit points | 📝 A named item in the bags with its effect as text. Apply it at the table. |
 | Journeyman | Uncommon leather gear (fixed suffix: of the Monkey, of the Tiger, of Agility, of the Wolf) | Uncommon light armor pieces and cloaks | ✅ Gear project. Makes a real weapon, armor or accessory with its AC/damage, plus suffix stats on Uncommon gear. |
-| Journeyman | Hunting Quiver / Ammo Pouch | Chapter 6 | 📝 A named item in the bags (the app doesn't track bag slots). |
+| Journeyman | Hunting Quiver / Ammo Pouch | Chapter 6 | ✅ A bag: **Put on** in the Inventory tab adds its slots (quivers and pouches hold only their kind; a soul bag raises the Soul Shard limit). |
 | Expert | Thick Armor Kit | 6 temporary hit points | 📝 A named item in the bags with its effect as text. Apply it at the table. |
 | Expert | Uncommon mail (fixed suffix: of the Eagle, of the Monkey) | Uncommon mail for hunters and shamans | ✅ Gear project. Makes a real weapon, armor or accessory with its AC/damage, plus suffix stats on Uncommon gear. |
 | Artisan | Rugged Armor Kit | 8 temporary hit points | 📝 A named item in the bags with its effect as text. Apply it at the table. |
-| Artisan | Ribbed Quiver / Heavy Ammo Pouch | Chapter 6 | 📝 A named item in the bags (the app doesn't track bag slots). |
+| Artisan | Ribbed Quiver / Heavy Ammo Pouch | Chapter 6 | ✅ A bag: **Put on** in the Inventory tab adds its slots (quivers and pouches hold only their kind; a soul bag raises the Soul Shard limit). |
 | Artisan | ★ Devilsaur Gauntlets and Leggings | Rare set (2 pieces): +1 to weapon attack rolls, +1 critical range with the full set | 🟡 ★ gear project. Makes Rare/Epic gear with its bonuses on the sheet. Its extra effect (on-use, chance on hit, set bonus, crit range or resistance) is text. |
 | Artisan | ★ Black Dragonscale Breastplate (Dragonscale) | Epic mail chest: +2 AC, minor resistance to Fire | 🟡 ★ gear project. Makes Rare/Epic gear with its bonuses on the sheet. Its extra effect (on-use, chance on hit, set bonus, crit range or resistance) is text. |
 
@@ -133,16 +133,16 @@ Every recipe can be crafted in the app, whatever its status: materials are check
 
 | Rank | Recipe | Effect (Chapter 5) | In the app |
 |---|---|---|---|
-| Apprentice | Linen gear (Common), Linen Bag (6 slots) | Common cloth items and a 6-slot bag | ✅ Gear project. Makes a real weapon, armor or accessory with its AC/damage, plus suffix stats on Uncommon gear. The Linen Bag (6 slots) is a separate craft: a named item. |
+| Apprentice | Linen gear (Common), Linen Bag (6 slots) | Common cloth items and a 6-slot bag | ✅ Gear project. Makes a real weapon, armor or accessory with its AC/damage, plus suffix stats on Uncommon gear. The Linen Bag (6 slots) is a separate craft: a real bag you can put on. |
 | Journeyman | Woolen gear (Uncommon, fixed suffix: of the Owl, of the Eagle, of Intellect, of Spirit) | Uncommon cloth pieces | ✅ Gear project. Makes a real weapon, armor or accessory with its AC/damage, plus suffix stats on Uncommon gear. |
-| Journeyman | Woolen Bag (8) | 8-slot bag | 📝 A named item in the bags (the app doesn't track bag slots). |
-| Expert | Silk Bag (10) | 10-slot bag | 📝 A named item in the bags (the app doesn't track bag slots). |
-| Expert | Mageweave Bag (12) | 12-slot bag | 📝 A named item in the bags (the app doesn't track bag slots). |
+| Journeyman | Woolen Bag (8) | 8-slot bag | ✅ A bag: **Put on** in the Inventory tab adds its slots (quivers and pouches hold only their kind; a soul bag raises the Soul Shard limit). |
+| Expert | Silk Bag (10) | 10-slot bag | ✅ A bag: **Put on** in the Inventory tab adds its slots (quivers and pouches hold only their kind; a soul bag raises the Soul Shard limit). |
+| Expert | Mageweave Bag (12) | 12-slot bag | ✅ A bag: **Put on** in the Inventory tab adds its slots (quivers and pouches hold only their kind; a soul bag raises the Soul Shard limit). |
 | Expert | Silk and mageweave gear (Uncommon), of Healing / of Sorcery suffixes | Uncommon cloth pieces | ✅ Gear project. Makes a real weapon, armor or accessory with its AC/damage, plus suffix stats on Uncommon gear. |
-| Artisan | Runecloth Bag (14) | 14-slot bag | 📝 A named item in the bags (the app doesn't track bag slots). |
+| Artisan | Runecloth Bag (14) | 14-slot bag | ✅ A bag: **Put on** in the Inventory tab adds its slots (quivers and pouches hold only their kind; a soul bag raises the Soul Shard limit). |
 | Artisan | Runecloth gear (Uncommon) | Uncommon cloth pieces | ✅ Gear project. Makes a real weapon, armor or accessory with its AC/damage, plus suffix stats on Uncommon gear. |
-| Artisan | ★ Felcloth Bag (soul pouch, 20) | Warlock soul bag | 📝 A named item in the bags (the app doesn't track bag slots). |
-| Artisan | ★ Mooncloth Robe, Mooncloth Bag (16) | Rare robe (2 gear points of Spirit and Intellect), or a 16-slot bag | ✅ ★ gear project. Makes Rare/Epic gear with its bonuses on the sheet. The Mooncloth Bag (16 slots) is a separate craft: a named item. |
+| Artisan | ★ Felcloth Bag (soul pouch, 20) | Warlock soul bag | ✅ A bag: **Put on** in the Inventory tab adds its slots (quivers and pouches hold only their kind; a soul bag raises the Soul Shard limit). |
+| Artisan | ★ Mooncloth Robe, Mooncloth Bag (16) | Rare robe (2 gear points of Spirit and Intellect), or a 16-slot bag | ✅ ★ gear project. Makes Rare/Epic gear with its bonuses on the sheet. The Mooncloth Bag (16 slots) is a separate craft: a real bag you can put on. |
 | Artisan | ★ Robe of the Archmage | Epic robe: +2 Intellect, +1 spell damage. Use (once per long rest): regain half your Mana. | 🟡 ★ gear project. Makes Rare/Epic gear with its bonuses on the sheet. Its extra effect (on-use, chance on hit, set bonus, crit range or resistance) is text. |
 | Artisan | ★ Truefaith Vestments | Epic robe: +2 Spirit, +1 healing. Use (once per long rest): your next healing spell restores the maximum. | 🟡 ★ gear project. Makes Rare/Epic gear with its bonuses on the sheet. Its extra effect (on-use, chance on hit, set bonus, crit range or resistance) is text. |
 

@@ -16,7 +16,7 @@ Paladins are holy warriors. They fight in heavy armor and fuel their strikes wit
 | **Skill Proficiencies** | Choose 2: Athletics, Insight, Intimidation, Medicine, Persuasion, Religion |
 | **Weapon Proficiencies** | Simple and martial weapons |
 | **Armor Training** | Light, medium and heavy armor; shields |
-| **Starting Equipment** | Choose A or B. **(A)** Chain mail, a longsword or warhammer, a shield, a holy symbol, a priest's pack, and 20 copper. **(B)** 1 gold, 50 silver |
+| **Starting Equipment** | Choose A or B. **(A)** Chain mail, a longsword or warhammer, a shield, a holy symbol, a priest's pack, and 20 copper. **(B)** 1 gold 50 silver |
 
 **Hit points.** At 1st level you have 10 + your Stamina modifier. Each level after that, add 1d10 (or 6) + your Stamina modifier.
 

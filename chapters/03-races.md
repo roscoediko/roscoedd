@@ -207,7 +207,7 @@ The Darkspear trolls were nearly wiped out by sea witches and murlocs before Thr
 
 **Regeneration.** At the start of each of your turns, if you are Bloodied but have at least 1 hit point, you regain 1 hit point. Lost body parts regrow in 1d10 days.
 
-**Berserking.** As a bonus action, you can push yourself into a frenzy until the end of your current turn. You gain an additional action that you can use only to take the Attack action (one attack only), Dash, Disengage, Hide or Utilize action, or to cast the Rank 1 version of a spell you know. Once you use this trait, you can't use it again until you finish a short or long rest.
+**Berserking.** As a bonus action, you can push yourself into a frenzy until the end of your current turn. You gain an additional action that you can use only to take the Attack action (one attack only), Dash, Disengage, Hide or Utilize action, or to cast the Rank I version of a spell you know. Once you use this trait, you can't use it again until you finish a short or long rest.
 
 **Beast Slaying.** You have advantage on Spirit (Survival) checks to track Beasts. Once on each of your turns, when you hit a Beast with an attack, you deal an extra 1d4 damage.
 

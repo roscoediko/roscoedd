@@ -9,7 +9,7 @@
   "Skill Proficiencies": "Choose 2: Athletics, Insight, Intimidation, Medicine, Persuasion, Religion",
   "Weapon Proficiencies": "Simple and martial weapons",
   "Armor Training": "Light, medium and heavy armor; shields",
-  "Starting Equipment": "Choose A or B. **(A)** Chain mail, a longsword or warhammer, a shield, a holy symbol, a priest's pack, and 20 copper. **(B)** 1 gold, 50 silver"
+  "Starting Equipment": "Choose A or B. **(A)** Chain mail, a longsword or warhammer, a shield, a holy symbol, a priest's pack, and 20 copper. **(B)** 1 gold 50 silver"
  },
  "primaryAbility": "str",
  "hitDie": 10,
@@ -1235,7 +1235,7 @@
    "money": 20
   },
   "b": {
-   "text": "1 gold, 50 silver",
+   "text": "1 gold 50 silver",
    "money": 15000
   }
  },

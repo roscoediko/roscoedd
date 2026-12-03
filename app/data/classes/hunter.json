@@ -1137,7 +1137,7 @@
        "id": "trueshot-aura",
        "name": "Trueshot Aura",
        "ranks": 1,
-       "text": "You and each ally within 30 feet of you can add **1d4** to one weapon damage roll on each of your turns. This stacks with Battle Shout."
+       "text": "You and each ally within 30 feet of you can add **1d4** to one weapon damage roll on each of your turns. Like other weapon damage buffs, it doesn't stack with Battle Shout or Blessing of Might: each creature uses only the largest (Chapter 2)."
       }
      ]
     }

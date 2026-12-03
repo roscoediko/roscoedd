@@ -331,7 +331,7 @@ Pets fall into three types. The statistics use **your hunter level (L)** and **y
 - **Ranged Weapon Specialization (2 ranks).** +1 damage per rank with ranged weapons.
 
 **Tier 5 (12 points)**
-- **Trueshot Aura (1 rank).** You and each ally within 30 feet of you can add **1d4** to one weapon damage roll on each of your turns. This stacks with Battle Shout.
+- **Trueshot Aura (1 rank).** You and each ally within 30 feet of you can add **1d4** to one weapon damage roll on each of your turns. Like other weapon damage buffs, it doesn't stack with Battle Shout or Blessing of Might: each creature uses only the largest (Chapter 2).
 
 ### Survival
 
