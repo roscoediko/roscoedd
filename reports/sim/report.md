@@ -269,3 +269,26 @@ Levels 1–4 pass nearly everything (two marginal Mage solo results). From 5th l
 
 Combined with r4n's levels 1–8, the current state has **12 failing checks** (v1.0 had 9). Mage party damage is back in band. Still open:
 Warrior tanks trail Druid tanks at 13th and 18th (by 11–13 points), and the earlier Mage/Warlock solo flags remain. These are for the next balance pass.
+
+
+## Balance pass 6: tanks, casters, difficulty curve (r5a–r5c)
+
+| Round | Change | Failing checks |
+|---|---|---|
+| r5a | Warrior **Veteran** at 13th (+level HP, +PB on the first weapon hit each turn); Warlock **Fel Potency** at 9th (DoT ticks add Int); Shadow Bolt Rank II 5d6 / Rank III 9d6 | 15 |
+| r5b | Dire Bear +3 × level HP; Chain Heal 5d8 (Rank III 6d8); monsters at 13th and 19th × 0.94 | 10 |
+| r5c (13th and 19th only) | monsters at 13th and 19th × 0.97 instead (0.94 overshot to 85–86%) | 0 at 13th and 19th |
+
+**Fixed:** tank parity (Warrior vs Druid) at every level, healer parity (Priest vs Shaman) at 12th and 20th, Warlock party damage, the party spread at 14th and 19th, and the hard spikes at 13th and 19th. Those levels now come out at 74% and 76% average days, in line with their neighbours (69–83%).
+
+**Remaining failures (8), all accepted:**
+
+| Check | Result | Note |
+|---|---|---|
+| S1 L2 Mage | solo damage +21% | unchanged since round 3 |
+| S2 L3 Mage | solo win 75% | at the line |
+| S2 L5 Paladin | solo win 72% | |
+| S1 L9 / L10 / L16 / L18 / L20 Mage | solo damage −20% to −26% | single-target only; the Mage is top or mid-pack in parties (area damage, Polymorph) |
+| S1 L11 / L12 Warlock | solo damage +21% / +20% | at the line (Shadow Bolt Rank III plus the demon); party damage is mid-pack |
+
+Every party check (P1–P3) now passes at every level. **Playtest next:** the high levels (13th–20th) are still the least tested at the table.

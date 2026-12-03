@@ -51,13 +51,13 @@ A monster of a different level simply uses its own row of the table: a red monst
 | 10 | 158 | 14 | +6 | 2 × 24 | +4 | 14 | 316 | 16 | +8 | +6 | 16 |
 | 11 | 183 | 14 | +6 | 3 × 18 | +4 | 14 | 366 | 16 | +8 | +6 | 16 |
 | 12 | 200 | 15 | +6 | 3 × 20 | +5 | 14 | 400 | 17 | +8 | +7 | 16 |
-| 13 | 203 | 15 | +7 | 3 × 20 | +5 | 15 | 406 | 17 | +9 | +7 | 17 |
+| 13 | 210 | 15 | +7 | 3 × 21 | +5 | 15 | 420 | 17 | +9 | +7 | 17 |
 | 14 | 233 | 15 | +7 | 3 × 23 | +5 | 15 | 466 | 17 | +9 | +7 | 17 |
 | 15 | 250 | 15 | +7 | 3 × 25 | +6 | 15 | 500 | 17 | +9 | +8 | 17 |
 | 16 | 271 | 16 | +7 | 3 × 28 | +6 | 15 | 542 | 18 | +9 | +8 | 17 |
 | 17 | 277 | 16 | +8 | 3 × 28 | +6 | 16 | 554 | 18 | +10 | +8 | 18 |
 | 18 | 294 | 16 | +8 | 3 × 30 | +7 | 16 | 588 | 18 | +10 | +9 | 18 |
-| 19 | 291 | 16 | +8 | 3 × 30 | +7 | 16 | 582 | 18 | +10 | +9 | 18 |
+| 19 | 301 | 16 | +8 | 3 × 31 | +7 | 16 | 602 | 18 | +10 | +9 | 18 |
 | 20 | 326 | 17 | +8 | 3 × 33 | +7 | 16 | 652 | 19 | +10 | +9 | 18 |
 
 Every level was simulated with five-person parties of all class combinations (Chapter 4 rules, levels 1–20). The table is tuned so that a day of three fights against **six elites** plus a boss succeeds about three times in four at every level from 2nd up (1st level is gentler).
@@ -71,7 +71,7 @@ Every level was simulated with five-person parties of all class combinations (Ch
 | Attack bonus | 2 + proficiency bonus |
 | Attacks per turn | 1 (levels 1–4), 2 (5–10), 3 (11+) |
 | Damage per round | 3 + 2.5 × level (1–4); 3 + 3.5 × level (5–8); 3 + 4 × level (9–10); 4.5 × level (11–15); 4.9 × level (16–20); then the tuning factor, split across the attacks |
-| Tuning factor | × 1.07 (levels 2–4), × 1.11 (5–15), × 1.06 (16), × 1.02 (17–20), applied to hit points and damage; levels 13 and 19 are a further × 0.94 |
+| Tuning factor | × 1.07 (levels 2–4), × 1.11 (5–15), × 1.06 (16), × 1.02 (17–20), applied to hit points and damage; levels 13 and 19 are a further × 0.97 |
 | Saving throws | +1 + level ÷ 3 (all six) |
 | Save DC for its abilities | 10 + proficiency bonus |
 
