@@ -28,6 +28,7 @@ export function MapView({ ctx }: { ctx: Ctx }) {
   const scene = vtt?.scenes.find((s) => s.id === (dm ? sceneId ?? vtt.activeScene : vtt.activeScene)) ?? (dm ? vtt?.scenes[0] : undefined);
   const [error, setError] = useState("");
   const [dialog, setDialog] = useState<"new" | "grid" | "maps" | null>(null);
+  const [aligning, setAligning] = useState(false);
   const run = async (body: Record<string, unknown>) => {
     try { await op(body); setError(""); return true; } catch (e) { setError((e as Error).message); return false; }
   };
@@ -51,11 +52,11 @@ export function MapView({ ctx }: { ctx: Ctx }) {
       )}
       {error && <p className="error" onClick={() => setError("")}>{error}</p>}
       {scene
-        ? <Board key={scene.id} ctx={ctx} scene={scene} run={run} onError={setError} />
+        ? <Board key={scene.id} ctx={ctx} scene={scene} run={run} onError={setError} aligning={aligning} onAligned={() => { setAligning(false); setDialog("grid"); }} />
         : <div className="card"><p className="muted">{dm ? "Make a map to start: upload a picture (a dungeon, a field, anything with or without a grid), or use a plain grid." : "The DM hasn't put up a map yet."}</p></div>}
       {dialog === "new" && <NewMapDialog onClose={() => setDialog(null)} onDone={(id) => { setSceneId(id); setDialog(null); }} />}
       {dialog === "maps" && <MapsDialog ctx={ctx} run={run} onOpen={(id) => { setSceneId(id); setDialog(null); }} onNew={() => setDialog("new")} onClose={() => setDialog(null)} />}
-      {dialog === "grid" && scene && <GridDialog scene={scene} run={run} onClose={() => setDialog(null)} onDeleted={() => { setSceneId(null); setDialog(null); }} />}
+      {dialog === "grid" && scene && <GridDialog scene={scene} run={run} onMark={() => { setDialog(null); setAligning(true); }} onClose={() => setDialog(null)} onDeleted={() => { setSceneId(null); setDialog(null); }} />}
     </div>
   );
 }
@@ -134,8 +135,10 @@ function asPlayers(scene: SceneView): SceneView {
   };
 }
 
-function Board({ ctx, scene: full, run, onError, screen }: {
+function Board({ ctx, scene: full, run, onError, screen, aligning, onAligned }: {
   ctx: Ctx; scene: SceneView; run: (b: Record<string, unknown>) => Promise<boolean>; onError: (e: string) => void; screen?: boolean;
+  /** Lining up the grid: the DM drags a box over squares of the map's own grid. */
+  aligning?: boolean; onAligned?: () => void;
 }) {
   // The big screen shows what players see and can't change anything.
   const dm = ctx.account.role === "dm" && !screen;
@@ -166,6 +169,8 @@ function Board({ ctx, scene: full, run, onError, screen }: {
   const [penWidth, setPenWidth] = useState(0.1);
   const [penErase, setPenErase] = useState(false);
   const [seeAs, setSeeAs] = useState<SeeAs>("dm");
+  const [alignBox, setAlignBox] = useState<{ a: Pt; b: Pt } | null>(null); // in map pixels
+  const [alignN, setAlignN] = useState({ across: 1, down: 1 });
   // Whose eyes the darkness follows: the player's (or party's) characters; the DM can preview any of them.
   const vision = (() => {
     if (!scene.vision?.enabled) return null;
@@ -192,6 +197,23 @@ function Board({ ctx, scene: full, run, onError, screen }: {
     const r = box.current!.getBoundingClientRect();
     const v = viewRef.current;
     return { x: ((clientX - r.left - v.x) / v.z - g.offsetX) / g.size, y: ((clientY - r.top - v.y) / v.z - g.offsetY) / g.size };
+  };
+
+  /** Screen position to map-picture pixels (for lining up the grid). */
+  const toMapPx = (clientX: number, clientY: number): Pt => {
+    const r = box.current!.getBoundingClientRect();
+    const v = viewRef.current;
+    return { x: (clientX - r.left - v.x) / v.z, y: (clientY - r.top - v.y) / v.z };
+  };
+  /** Set the grid from the marked box: its size over the squares it covers, and where it starts. */
+  const applyAlign = async () => {
+    if (!alignBox) return;
+    const x0 = Math.min(alignBox.a.x, alignBox.b.x), y0 = Math.min(alignBox.a.y, alignBox.b.y);
+    const w = Math.abs(alignBox.a.x - alignBox.b.x) / Math.max(1, alignN.across), h = Math.abs(alignBox.a.y - alignBox.b.y) / Math.max(1, alignN.down);
+    const size = (w + h) / 2;
+    if (size < 10) return onError("Draw the box over a whole square (zoom in if it's small).");
+    const mod = (n: number) => ((n % size) + size) % size;
+    if (await run({ op: "updateScene", sceneId: scene.id, grid: { size, offsetX: mod(x0), offsetY: mod(y0), show: true } })) { setAlignBox(null); onAligned?.(); }
   };
 
   /** Wall ends join other walls' ends when close, else (with Snap on) land on grid corners and half squares. */
@@ -273,7 +295,7 @@ function Board({ ctx, scene: full, run, onError, screen }: {
   // ----- pointer handling: pan, pinch, drag tokens, ruler, long-press ping
   const pointers = useRef(new Map<number, Pt>());
   const gesture = useRef<null | {
-    kind: "pan" | "token" | "ruler" | "pinch" | "resize" | "fog" | "area" | "wall" | "pen";
+    kind: "pan" | "token" | "ruler" | "pinch" | "resize" | "fog" | "area" | "wall" | "pen" | "align";
     start: Pt; startView: View; id?: string; grab?: Pt; moved: boolean; pressTimer?: number; pinch?: { d: number; mid: Pt };
     /** Resizing an overlay: its shape (height ÷ width) to keep. */ aspect?: number;
   }>(null);
@@ -296,6 +318,12 @@ function Board({ ctx, scene: full, run, onError, screen }: {
     e.stopPropagation();
     const start = { x: e.clientX, y: e.clientY };
     const at = toSquares(e.clientX, e.clientY);
+    if (aligning && dm) {
+      const p = toMapPx(e.clientX, e.clientY);
+      gesture.current = { kind: "align", start, startView: viewRef.current, moved: true };
+      setAlignBox({ a: p, b: p });
+      return;
+    }
     if (tool === "ruler") {
       const a = { x: Math.floor(at.x), y: Math.floor(at.y) };
       gesture.current = { kind: "ruler", start, startView: viewRef.current, moved: false };
@@ -401,6 +429,7 @@ function Board({ ctx, scene: full, run, onError, screen }: {
       else setStrokePts((p) => [...p, at]);
     }
     if (gs.kind === "pen") { const at = toSquares(e.clientX, e.clientY); setStrokePts((p) => [...p, at]); }
+    if (gs.kind === "align") { const p = toMapPx(e.clientX, e.clientY); setAlignBox((b) => (b ? { a: b.a, b: p } : b)); }
     if (gs.kind === "wall") { const at = toSquares(e.clientX, e.clientY); setWallDraft((d) => (d ? { ...d, b: snapWall(at) } : d)); }
     if (gs.kind === "area") {
       const at = toSquares(e.clientX, e.clientY);
@@ -429,6 +458,7 @@ function Board({ ctx, scene: full, run, onError, screen }: {
     gesture.current = null;
     clearTimeout(gs.pressTimer);
     if (gs.kind === "ruler") { setRuler(null); sendRuler(null, true); return; }
+    if (gs.kind === "align") return; // the box stays until Apply
     if (gs.kind === "fog") {
       const reveal = fogMode === "reveal";
       if (fogShape === "squares" && fogRect) {
@@ -711,6 +741,9 @@ function Board({ ctx, scene: full, run, onError, screen }: {
             {ruler && <RulerLine scene={scene} a={ruler.a} b={ruler.b} />}
             {Object.entries(remoteRulers).map(([who, r]) => <RulerLine key={who} scene={scene} a={r.a} b={r.b} who={who} />)}
           </svg>
+          {aligning && alignBox && (
+            <div className="align-box" style={{ left: Math.min(alignBox.a.x, alignBox.b.x), top: Math.min(alignBox.a.y, alignBox.b.y), width: Math.abs(alignBox.a.x - alignBox.b.x), height: Math.abs(alignBox.a.y - alignBox.b.y), borderWidth: 2 / view.z }} />
+          )}
           {pings.map((p) => {
             const at = toPx(p.at);
             return <div key={p.id} className="ping" style={{ left: at.x, top: at.y }}><span>{p.from}</span></div>;
@@ -719,6 +752,20 @@ function Board({ ctx, scene: full, run, onError, screen }: {
       </div>
 
       {warning && <div className="map-warning" role="status">⚠ {warning}</div>}
+      {aligning && dm && (
+        <div className="align-panel card">
+          <strong>Mark the map's own grid</strong>
+          <p className="small">Zoom in, then drag a box from one corner of a square to the opposite corner. For more accuracy, cover several squares and say how many.</p>
+          <div className="row wrap">
+            <label className="small">Squares across in your box<input className="num tiny" type="number" min={1} value={alignN.across} onChange={(e) => setAlignN({ ...alignN, across: Math.max(1, Number(e.target.value) || 1) })} /></label>
+            <label className="small">down<input className="num tiny" type="number" min={1} value={alignN.down} onChange={(e) => setAlignN({ ...alignN, down: Math.max(1, Number(e.target.value) || 1) })} /></label>
+          </div>
+          <div className="row">
+            <button className="primary" disabled={!alignBox} onClick={applyAlign}>Apply</button>
+            <button className="ghost" onClick={() => { setAlignBox(null); onAligned?.(); }}>Cancel</button>
+          </div>
+        </div>
+      )}
       {!screen && selTemplate && scene.templates?.some((x) => x.id === selTemplate) && (
         <TemplatePanel ctx={ctx} scene={scene} t={scene.templates.find((x) => x.id === selTemplate)!} onClose={() => setSelTemplate(null)} />
       )}
@@ -1159,7 +1206,7 @@ function NewMapDialog({ onClose, onDone }: { onClose: () => void; onDone: (id: s
   );
 }
 
-function GridDialog({ scene, run, onClose, onDeleted }: { scene: SceneView; run: (b: Record<string, unknown>) => Promise<boolean>; onClose: () => void; onDeleted: () => void }) {
+function GridDialog({ scene, run, onClose, onDeleted, onMark }: { scene: SceneView; run: (b: Record<string, unknown>) => Promise<boolean>; onClose: () => void; onDeleted: () => void; onMark: () => void }) {
   const [name, setName] = useState(scene.name);
   const g = scene.grid;
   const set = (grid: Partial<typeof g>) => run({ op: "updateScene", sceneId: scene.id, grid });
@@ -1169,15 +1216,16 @@ function GridDialog({ scene, run, onClose, onDeleted }: { scene: SceneView; run:
       <div className="card dialog" role="dialog" aria-label="Map and grid" onClick={(e) => e.stopPropagation()}>
         <h3>Map and grid</h3>
         <label>Name<input value={name} onChange={(e) => setName(e.target.value)} onBlur={() => name !== scene.name && run({ op: "updateScene", sceneId: scene.id, name })} /></label>
-        <p className="muted small">Line the grid up with the squares on your picture. The easiest way: count the squares across the picture and type that in, then nudge the offsets.</p>
+        <p className="muted small">Line the grid up with the squares on your picture. The surest way is to mark a square on the map. Or count the squares across, type that in, and nudge the offsets.</p>
+        <button className="primary" onClick={onMark}>📐 Mark a square on the map</button>
         <div className="row wrap">
           <label className="small">Squares across<input className="num" type="number" min={1} max={300} defaultValue={across} key={across}
             onBlur={(e) => { const n = Number(e.target.value); if (n > 0 && n !== across) set({ size: Math.round((scene.width - g.offsetX) / n) }); }} /></label>
-          <label className="small">Pixels per square<input className="num" type="number" min={10} max={400} value={g.size} onChange={(e) => set({ size: Number(e.target.value) })} /></label>
+          <label className="small">Pixels per square<input className="num" type="number" min={10} max={400} step={0.1} value={g.size} onChange={(e) => set({ size: Number(e.target.value) })} /></label>
         </div>
         <div className="row wrap">
-          <label className="small">Offset right<input className="num" type="number" min={0} max={400} value={g.offsetX} onChange={(e) => set({ offsetX: Number(e.target.value) })} /></label>
-          <label className="small">Offset down<input className="num" type="number" min={0} max={400} value={g.offsetY} onChange={(e) => set({ offsetY: Number(e.target.value) })} /></label>
+          <label className="small">Offset right<input className="num" type="number" min={0} max={400} step={0.5} value={g.offsetX} onChange={(e) => set({ offsetX: Number(e.target.value) })} /></label>
+          <label className="small">Offset down<input className="num" type="number" min={0} max={400} step={0.5} value={g.offsetY} onChange={(e) => set({ offsetY: Number(e.target.value) })} /></label>
           <label className="small">Feet per square<input className="num" type="number" min={1} max={100} value={g.feet} onChange={(e) => set({ feet: Number(e.target.value) })} /></label>
         </div>
         <label className="row small"><input type="checkbox" checked={g.show} onChange={(e) => set({ show: e.target.checked })} /> Show grid lines</label>

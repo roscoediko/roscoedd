@@ -4,7 +4,7 @@
 // Prints PASS/FAIL per check and exits non-zero if anything failed.
 
 import { spawn } from "node:child_process";
-import { mkdtempSync, writeFileSync } from "node:fs";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
@@ -691,4 +691,5 @@ await stopServer();
 const failed = results.filter((r) => !r.ok);
 console.log(`\n${results.length - failed.length} passed, ${failed.length} failed.`);
 for (const f of failed) console.log(`  FAIL ${f.section} › ${f.name}${f.detail ? ` (${f.detail})` : ""}`);
+rmSync(campaign, { recursive: true, force: true }); // the throwaway campaign
 process.exit(failed.length ? 1 : 0);

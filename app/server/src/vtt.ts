@@ -197,15 +197,17 @@ export function createVtt({ data, store, broadcast, pushLog }: Deps) {
         if (b.name != null) s.name = name(b.name, s.name);
         if (b.grid && typeof b.grid === "object") {
           const g = b.grid;
+          // Sizes and offsets can be fractions of a pixel: scaled maps rarely come out whole.
+          const dec = (v: unknown, min: number, max: number, fallback: number) => { const n = Number(v); return Number.isFinite(n) ? Math.max(min, Math.min(max, Math.round(n * 100) / 100)) : fallback; };
           s.grid = {
-            size: int(g.size ?? s.grid.size, 10, 400, s.grid.size),
-            offsetX: int(g.offsetX ?? s.grid.offsetX, 0, 400, 0),
-            offsetY: int(g.offsetY ?? s.grid.offsetY, 0, 400, 0),
+            size: dec(g.size ?? s.grid.size, 10, 400, s.grid.size),
+            offsetX: dec(g.offsetX ?? s.grid.offsetX, 0, 400, 0),
+            offsetY: dec(g.offsetY ?? s.grid.offsetY, 0, 400, 0),
             feet: int(g.feet ?? s.grid.feet, 1, 100, 5),
             show: g.show == null ? s.grid.show : !!g.show,
           };
-          s.grid.offsetX %= s.grid.size;
-          s.grid.offsetY %= s.grid.size;
+          s.grid.offsetX = Math.round((s.grid.offsetX % s.grid.size) * 100) / 100;
+          s.grid.offsetY = Math.round((s.grid.offsetY % s.grid.size) * 100) / 100;
         }
         save(v);
         return { ok: true };

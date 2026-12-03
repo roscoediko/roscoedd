@@ -47,7 +47,7 @@ Everyone has a **Map** button in the top bar. It works offline like the rest of 
 
 **Setting up (DM)**
 1. **New map**: give it a name and pick a picture (a dungeon, a field, any battle map), or leave the picture out for a plain grid.
-2. **Map and grid**: line the grid up with the picture. Type how many squares go across, then nudge the offsets. You can hide the lines if the picture has its own.
+2. **Map and grid**: line the grid up with the picture. The surest way is **📐 Mark a square on the map**: zoom in and drag a box from one corner of a square on the picture to the opposite corner, then press **Apply**. For even better accuracy, box several squares and say how many. You can also type the squares across and nudge the offsets (sizes can be fractions, such as 70.4 px). Hide the lines if the picture has its own.
 3. **Move everyone here** puts that map on everyone's screen. You can prepare as many maps as you like while players are on another one.
    - **Maps and players** shows every map, who's on it, and a map for each player. Pick a different map for one player to split the party; their characters get a token there. **Move everyone here** brings the whole party together again.
 4. **Add ▾** puts things on the map: the whole party, everyone in the turn order, a plain token, a picture token (a door, a chest), or an **overlay picture**.
