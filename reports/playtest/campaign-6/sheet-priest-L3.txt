@@ -103,7 +103,8 @@ Censer
 Vestments
 Waterskin
 Refreshing spring water ×4
-Sturdy Longsword
+Torn hide scrap
+Worn Whip of the Wolf
 Torch
 Apprentice's wand
 Manage inventory and shop

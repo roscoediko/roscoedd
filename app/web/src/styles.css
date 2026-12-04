@@ -549,7 +549,7 @@ table.renown td { padding: 6px 4px; border-bottom: 1px solid var(--line); vertic
 .item-card .item-card-detail { margin: 0; line-height: 1.45; }
 .item-info-btn { min-width: 30px; padding: 2px 6px; }
 .mat-links > span:not(:last-child)::after { content: " + "; }
-.kit-items > span:not(:last-of-type)::after { content: ", "; }
+.kit-items > span:not(.muted):not(:last-of-type)::after { content: ", "; }
 
 /* Quests: a classic quest log (list on the left, parchment on the right) */
 .quest-log { display: grid; grid-template-columns: minmax(200px, 1fr) 2fr; gap: 16px; align-items: start; }

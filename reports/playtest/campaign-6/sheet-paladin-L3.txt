@@ -31,7 +31,7 @@ Strength
 17
 Agility
 +0
-10
+11
 Stamina
 +2
 15
@@ -52,7 +52,7 @@ Armor Class 19
 
 Banded mail 17 · Shield +2
 
-Wearing: Banded mailShieldLongsword
+Wearing: Banded mailShieldLongswordBandit's Cap of Agility
 
 Racial traits
 Advantage on Presence checks to influence Alliance factions (Diplomacy)
@@ -98,8 +98,7 @@ Incense ×2
 Censer
 Vestments
 Waterskin
-Broken fang
-Ridge Handaxe
+Matted fur
 Torch
 Chain mail
 Manage inventory and shop

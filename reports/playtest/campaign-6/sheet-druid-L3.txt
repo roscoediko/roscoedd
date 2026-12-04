@@ -30,8 +30,8 @@ Strength
 +0
 10
 Agility
-+2
-15
++3
+16
 Stamina
 +2
 14
@@ -48,11 +48,11 @@ Proficiency +2
 HP 24
 Mana 17
 Technique +5, DC 13
-Armor Class 15
+Armor Class 16
 
-Reinforced leather 12 · Agility +2 · Quickness +1
+Reinforced leather 12 · Agility +3 · Quickness +1
 
-Wearing: Reinforced leatherQuarterstaff
+Wearing: Reinforced leatherQuarterstaffRough Shoulderpads of the Tiger
 
 Racial traits
 
@@ -65,16 +65,16 @@ Attacks
 Quarterstaff	+2	1d6 bludgeoning	Versatile (1d8)
 Saving throws
 ○ Strength +0
-○ Agility +2
+○ Agility +3
 ○ Stamina +2
 ● Intellect +3
 ● Spirit +5
 ○ Presence -1
 Skills
 ○ Athletics +0
-○ Acrobatics +2
-○ Sleight of Hand +2
-○ Stealth +2
+○ Acrobatics +3
+○ Sleight of Hand +3
+○ Stealth +3
 ○ Arcana +1
 ○ History +1
 ○ Investigation +1
@@ -101,10 +101,9 @@ Tinderbox
 Waterskin
 Hempen rope (50 ft)
 Refreshing spring water ×4
-Broken fang
-Leather armor
+Matted fur
 Torch
-Ridge Hide of Intellect
+Leather armor
 Manage inventory and shop
 Barrow Den Warden
 
