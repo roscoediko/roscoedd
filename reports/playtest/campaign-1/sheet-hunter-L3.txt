@@ -56,7 +56,7 @@ Armor Class 15
 
 Chain shirt 13 · Agility +2
 
-Wearing: Chain shirtHandaxeShortbow
+Wearing: Chain shirtHandaxeShortbowFine Charm of Healing
 
 Racial traits
 Regeneration: +1 HP at the start of your turn while Bloodied
@@ -93,7 +93,7 @@ Skills
 ○ Persuasion +0
 Coins and items
 
-2g 20c
+2g 21c
 
 Shortbow
 Rough arrow ×58
@@ -102,8 +102,7 @@ Mess kit
 Tinderbox
 Waterskin
 Hempen rope (50 ft)
-Torn hide scrap
-Scout's Throwing axe of Intellect
+Minor Healing Potion
 Torch
 Leather armor
 Manage inventory and shop

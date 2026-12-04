@@ -34,7 +34,7 @@ Strength
 14
 Agility
 +1
-13
+12
 Stamina
 +3
 16
@@ -55,7 +55,7 @@ Armor Class 16
 
 Chain shirt 13 · Agility +1 · Shield +2
 
-Wearing: Chain shirtShieldMaceFine Cloak of the Tiger
+Wearing: Chain shirtShieldMace
 
 Racial traits
 
@@ -94,7 +94,7 @@ Skills
 ○ Persuasion +0
 Coins and items
 
-2g 20c
+2g 21c
 
 Totem pouch (Earth Totem)
 Bedroll
@@ -103,9 +103,10 @@ Tinderbox
 Waterskin
 Hempen rope (50 ft)
 Refreshing spring water ×4
-Minor Healing Potion
-Torch
+Splintered tusk
 Leather armor
+Torch
+Scout's Brigandine of the Monkey
 Manage inventory and shop
 Seer of Elder Rise
 

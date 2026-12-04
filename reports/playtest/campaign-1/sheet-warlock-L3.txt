@@ -52,11 +52,11 @@ Proficiency +2
 HP 23
 Mana 17
 Technique +5, DC 13
-Armor Class 11
+Armor Class 13
 
-Robe or vestments 10 · Agility +1
+Hide 12 · Agility +1
 
-Wearing: Robe or vestmentsDaggerLesser magic wandPolished Talisman of the Owl
+Wearing: DaggerLesser magic wandBandit's Hide of the Whale
 
 Racial traits
 
@@ -97,7 +97,7 @@ Skills
 ● Persuasion +2
 Coins and items
 
-2g 30c
+2g 31c
 
 Book of lore
 Ink
@@ -106,7 +106,8 @@ Parchment ×10
 Little bag of sand
 Small knife
 Small soul pouch
-Linen Cloth ×6
+Linen Cloth ×8
+Robe or vestments
 Torch
 Apprentice's wand
 Manage inventory and shop

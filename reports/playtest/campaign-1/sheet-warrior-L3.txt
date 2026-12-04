@@ -44,7 +44,7 @@ Intellect
 8
 Spirit
 +1
-13
+12
 Presence
 +0
 10
@@ -56,7 +56,7 @@ Armor Class 19
 
 Banded mail 17 · Shield +2
 
-Wearing: Banded mailShieldLongswordThrowing knifeWorn Pants of the Wolf
+Wearing: Banded mailShieldLongswordThrowing knife
 
 Racial traits
 Advantage on saves to avoid or end Stunned (Hardiness)
@@ -101,7 +101,8 @@ Mess kit
 Tinderbox
 Waterskin
 Hempen rope (50 ft)
-Splintered tusk
+Broken fang
+Scout's Padded leather of the Gorilla
 Torch
 Chain mail
 Manage inventory and shop
