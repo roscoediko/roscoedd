@@ -449,7 +449,7 @@ function QuestLibrary({ ctx, quests, onEdit }: { ctx: Ctx; quests: Quest[]; onEd
                       <input type="checkbox" disabled={added.has(s.id)} checked={picked.includes(s.id)} onChange={(e) => setPicked(e.target.checked ? [...picked, s.id] : picked.filter((x) => x !== s.id))} aria-label={`Pick ${s.title}`} />
                       <span className={`qc-${questColor(s.level, Math.round((lo + hi) / 2))}`}>[{s.level}] {s.title}</span>
                     </label>
-                    <span className="row small">
+                    <span className="row wrap small">
                       <span className="tag">{TYPE_NAMES[s.type]}</span>
                       {s.chain && <span className="tag" title="Part of a story">{s.chain}</span>}
                       {s.group && <span className="tag">Group</span>}
