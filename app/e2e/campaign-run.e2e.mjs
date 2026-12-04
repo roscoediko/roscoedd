@@ -39,6 +39,11 @@ const api = async (path, tok, method = "GET", body) => {
 
 // ----------------------------------------------------------------- server
 const server = spawn("npx", ["tsx", "src/main.ts"], { cwd: join(appDir, "server"), env: { ...process.env, PORT: String(PORT), CAMPAIGN: campaign }, stdio: "ignore", detached: true });
+// However the run ends (even a crash), its server goes with it.
+const stop = () => { try { process.kill(-server.pid); } catch { /* already gone */ } };
+process.on("exit", stop);
+process.on("uncaughtException", (e) => { console.error(e); stop(); process.exit(1); });
+process.on("unhandledRejection", (e) => { console.error(e); stop(); process.exit(1); });
 if (!(await until(async () => (await fetch(B)).ok, 25000))) throw new Error("server didn't start");
 
 // ----------------------------------------------------------------- the party
@@ -160,8 +165,16 @@ for (const ch of DEFIAS.chapters) {
   if (ch.id === "goldshire") {
     // A player opens the handouts: Marshal Dughan's card, with his portrait.
     await anaPage.goto(`${B}/#/`); await wait(600);
+    // The handouts the DM just showed pop up on her screen: she reads and closes them first.
+    for (let i = 0; i < 12 && (await anaPage.locator(".overlay").count()); i++) {
+      const close = anaPage.locator(".overlay button[aria-label=Close], .overlay button:has-text('Close'), .overlay button:has-text('✕')").first();
+      if (await close.count()) await close.click().catch(() => {}); else await anaPage.keyboard.press("Escape");
+      await wait(200);
+    }
     await anaPage.locator(".handouts-btn").first().click();
-    await anaPage.locator("button, li, a", { hasText: "Marshal Dughan" }).first().click();
+    const dlg = anaPage.locator("[role=dialog][aria-label=Handouts]");
+    await dlg.locator("button", { hasText: "People" }).click(); // the People-we've-met tab
+    await dlg.locator("button", { hasText: "Marshal Dughan" }).first().click();
     const pic = anaPage.locator("img.npc-portrait");
     check("a player sees Marshal Dughan's card with his portrait", await until(async () => (await pic.count()) > 0 && (await pic.first().evaluate((i) => i.naturalWidth)) > 100));
     await anaPage.screenshot({ path: join(out, "img", "02-npc-card.png") });

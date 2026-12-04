@@ -2,26 +2,26 @@
 
 A party of four Alliance heroes played the whole campaign in the app, from 1st to 10th level: every quest each chapter posts, every planned fight, the loot window's own rolls shared round the table, shopping, upgrades and level ups. Fights here are won outright (the app's systems are what's being tested); how hard each one is comes from the balance simulator, below.
 
-**42 of 42 checks passed.**
+**44 of 44 checks passed.**
 
 ## The party
 
 | Hero | Race and class | Role | Quests done | Coins earned | Items gained (green / blue) | Upgrades worn |
 |---|---|---|---|---|---|---|
-| Bram Ironsworn | human warrior | tank | 64 | 99s 27c | 137 (52 / 5) | 42 |
-| Hilda Stonebrew | dwarf priest | healer | 64 | 99s 27c | 123 (46 / 4) | 23 |
-| Pip Cogspark | gnome mage | damage | 64 | 99s 27c | 102 (48 / 2) | 12 |
-| Lyra Shadowleaf | night-elf rogue | damage | 64 | 99s 27c | 87 (47 / 1) | 10 |
+| Bram Ironsworn | human warrior | tank | 64 | 98s 87c | 139 (53 / 5) | 44 |
+| Hilda Stonebrew | dwarf priest | healer | 64 | 98s 87c | 121 (51 / 4) | 26 |
+| Pip Cogspark | gnome mage | damage | 64 | 98s 87c | 107 (48 / 1) | 13 |
+| Lyra Shadowleaf | night-elf rogue | damage | 64 | 98s 87c | 93 (45 / 1) | 14 |
 
 ## Chapter by chapter
 
 | Chapter | Quests | Planned fights | Level after | Coins (each) | Greens held (each) | Blues held (each) | Stormwind renown |
 |---|---|---|---|---|---|---|---|
-| Chapter 1: Northshire | 7 | 3 | 2 | 1s / 1s / 1s / 1s | 0 / 0 / 0 / 0 | 0 / 0 / 0 / 0 | 15 |
-| Chapter 2: Goldshire and the Forest | 21 | 6 | 4 | 5s 95c / 5s 95c / 5s 95c / 5s 95c | 17 / 16 / 14 / 16 | 0 / 0 / 0 / 0 | 38 |
-| Interlude: The City That Doesn't Answer | 10 | 0 | 4 | 94c / 94c / 94c / 94c | 21 / 20 / 18 / 20 | 0 / 0 / 0 / 0 | 45 |
-| Chapter 3: Westfall | 25 | 6 | 7 | 36s 14c / 36s 14c / 36s 14c / 36s 14c | 48 / 42 / 43 / 44 | 2 / 1 / 0 / 0 | 71 |
-| Chapter 4: The Deadmines | 4 | 5 | 10 | 53s 74c / 53s 74c / 53s 74c / 53s 74c | 52 / 46 / 48 / 47 | 5 / 4 / 2 / 1 | 79 |
+| Chapter 1: Northshire | 7 | 3 | 2 | 1s 8c / 1s 8c / 1s 8c / 1s 8c | 1 / 1 / 1 / 1 | 0 / 0 / 0 / 0 | 16 |
+| Chapter 2: Goldshire and the Forest | 21 | 6 | 4 | 5s 95c / 5s 95c / 5s 95c / 5s 95c | 18 / 19 / 16 / 13 | 0 / 0 / 0 / 0 | 39 |
+| Interlude: The City That Doesn't Answer | 10 | 0 | 4 | 94c / 94c / 94c / 94c | 22 / 23 / 20 / 17 | 0 / 0 / 0 / 0 | 46 |
+| Chapter 3: Westfall | 25 | 6 | 7 | 35s 87c / 35s 87c / 35s 87c / 35s 87c | 49 / 47 / 44 / 42 | 0 / 2 / 0 / 0 | 72 |
+| Chapter 4: The Deadmines | 4 | 5 | 10 | 53s 53c / 53s 53c / 53s 53c / 53s 53c | 53 / 51 / 48 / 45 | 5 / 4 / 1 / 1 | 80 |
 
 ## Named treasure found
 
@@ -32,10 +32,10 @@ A party of four Alliance heroes played the whole campaign in the app, from 1st t
 
 ## What each hero wore at the end
 
-- **Bram Ironsworn:** Fang-Silk Gloves (uncommon), Sturdy Belt of the Monkey (uncommon), Bandit's Shield of the Owl (uncommon), Ragemaw's Hide Cloak (uncommon), VanCleef's Blade (rare), Bandit's Leggings of Stamina (uncommon), Fine Talisman of the Bear (uncommon), Ridge Talisman of Stamina (uncommon), Ridge Ring mail of Strength (uncommon), Polished Band of the Eagle (uncommon), Brigade Pendant of the Whale (rare), The Collector's Signet (uncommon), Thick Pauldrons of the Whale (uncommon), Foreman's Mining Helm (uncommon)
-- **Hilda Stonebrew:** Cape of the Brotherhood (rare), Polished Charm of the Falcon (uncommon), Polished Gloves of the Owl (uncommon), Mercenary's Amulet of the Whale (rare), Rough Sabatons of the Boar (uncommon), Rough Girdle of the Eagle (uncommon), Brigade Cap of the Boar (rare), Rough Legguards of the Whale (uncommon), Scout's Band of Intellect (uncommon), Sentry's Charm of Intellect (uncommon), Brigade Wristguards of the Owl (uncommon), Worn Band of the Gorilla (uncommon), Polished Spaulders of Spirit (uncommon), Durable Quarterstaff (rare)
-- **Pip Cogspark:** Rough Mantle of the Tiger (uncommon), Rough Quarterstaff of Sorcery (uncommon), Bandit's Gloves of Command (uncommon), Mercenary's Legguards of Agility (uncommon), Rough Cloak of the Monkey (uncommon), Sprocketgrind Goggles (rare), Bandit's Ring of Agility (uncommon), Brigade Choker of Strength (uncommon), Mason's Signet (uncommon)
-- **Lyra Shadowleaf:** Rough Helm of the Wolf (uncommon), Rough Mantle of the Tiger (uncommon), Rough Dagger of Healing (uncommon), Mercenary's Legguards of Agility (uncommon), Rough Cloak of the Monkey (uncommon), Polished Sabatons of the Owl (uncommon), Bandit's Ring of Agility (uncommon), Rough Gauntlets of the Monkey (uncommon), Brigade Choker of Strength (uncommon)
+- **Bram Ironsworn:** Ridge Ring mail of Strength (uncommon), Fang-Silk Gloves (uncommon), Battleworn Girdle of Stamina (rare), Bandit's Shield of the Owl (uncommon), Ragemaw's Hide Cloak (uncommon), Bandit's Leggings of Stamina (uncommon), Goldtooth's Candle-Lantern (uncommon), Ridge Talisman of Stamina (uncommon), VanCleef's Blade (rare), Polished Band of the Eagle (uncommon), Murk-Eye's Pearl (uncommon), The Collector's Signet (uncommon), Thick Pauldrons of the Whale (uncommon), Sprocketgrind Goggles (rare)
+- **Hilda Stonebrew:** Sentry's Charm of Intellect (uncommon), Cape of the Brotherhood (rare), Polished Charm of the Falcon (uncommon), Sentry's Handwraps of the Boar (uncommon), Rough Girdle of the Eagle (uncommon), Mercenary's Amulet of the Whale (rare), Durable Hood of the Bear (rare), Sentry's Leggings of Intellect (uncommon), Bandit's Wristguards of Spirit (uncommon), Sturdy Spaulders of Healing (uncommon), Scout's Band of Intellect (uncommon), Worn Band of the Gorilla (uncommon), Rough Sabatons of the Bear (uncommon)
+- **Pip Cogspark:** Sturdy Gauntlets of Healing (uncommon), Rough Mantle of the Tiger (uncommon), Rough Quarterstaff of Sorcery (uncommon), Sturdy Idol of the Tiger (uncommon), Hedge-Mage's Wand (uncommon), Mercenary's Legguards of Agility (uncommon), Rough Cloak of the Monkey (uncommon), Raider's Hood of the Tiger (uncommon), Bandit's Ring of Agility (uncommon), Brigade Choker of Strength (uncommon), Mason's Signet (uncommon)
+- **Lyra Shadowleaf:** Rough Reinforced leather of Agility (uncommon), Rough Mantle of the Tiger (uncommon), Sentry's Greatsword of Sorcery (uncommon), Mercenary's Legguards of Agility (uncommon), Rough Cloak of the Monkey (uncommon), Fine Bracers of the Whale (uncommon), Raider's Hood of the Tiger (uncommon), Bandit's Ring of Agility (uncommon), Rough Gauntlets of the Monkey (uncommon), Raider's Choker of Intellect (uncommon)
 
 ## Checks
 
@@ -45,13 +45,15 @@ A party of four Alliance heroes played the whole campaign in the app, from 1st t
 - ✅ Loading the campaign › Pip Cogspark (gnome mage) is made
 - ✅ Loading the campaign › Lyra Shadowleaf (night-elf rogue) is made
 - ✅ Loading the campaign › every NPC is ready, hidden, most with a painted portrait
-- ✅ Chapter 1: Northshire › the chapter starts (7 quests posted, 1 shops open)
+- ✅ Chapter 1: Northshire › the DM starts chapter 1 from the Campaign page
+- ✅ Chapter 1: Northshire › its quests reach the players' boards
 - ✅ Chapter 1: Northshire › its handouts and NPCs are shown to the players
 - ✅ Chapter 1: Northshire › every quest the chapter posted for this party was completed (7 of 7)
 - ✅ Chapter 1: Northshire › every boss dropped its named treasure (1)
 - ✅ Chapter 1: Northshire › everyone reaches level 2
 - ✅ Chapter 2: Goldshire and the Forest › the chapter starts (21 quests posted, 3 shops open)
 - ✅ Chapter 2: Goldshire and the Forest › its handouts and NPCs are shown to the players
+- ✅ Chapter 2: Goldshire and the Forest › a player sees Marshal Dughan's card with his portrait
 - ✅ Chapter 2: Goldshire and the Forest › every quest the chapter posted for this party was completed (21 of 21)
 - ✅ Chapter 2: Goldshire and the Forest › every boss dropped its named treasure (5)
 - ✅ Chapter 2: Goldshire and the Forest › everyone reaches level 4
@@ -85,5 +87,6 @@ A party of four Alliance heroes played the whole campaign in the app, from 1st t
 ## Screenshots
 
 ![Campaign page](img/01-campaign-page.png)
-![Quest log in Westfall](img/02-quest-log-westfall.png)
-![Inventory at the end](img/03-bram-inventory-end.png)
+![An NPC card](img/02-npc-card.png)
+![Quest log in Westfall](img/03-quest-log-westfall.png)
+![Inventory at the end](img/04-bram-inventory-end.png)
