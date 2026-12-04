@@ -23,6 +23,8 @@ describe("painted art", () => {
     const missing = list.filter((j: any) => !existsSync(join(ROOT, j.out)) && !REFUSED.has(j.id)).map((j: any) => j.id);
     expect(missing, "paint them: python3 tools/art/paint.py art/jobs/items.json").toEqual([]);
   });
+  // Only the Defias Brotherhood is painted so far: The Burning Blade's maps and handouts are painted by the main session
+  // (its prompts are checked in campaign.test.ts). Loop over PLANS here once every plan's art is on disk.
   it("every Defias fight has a battle map, and every handout a picture", () => {
     for (const ch of DEFIAS.chapters) {
       for (const e of ch.encounters) {
