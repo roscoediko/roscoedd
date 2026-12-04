@@ -13,7 +13,27 @@ export type IconKind =
   | "torch" | "lantern" | "candle" | "oil" | "arrows" | "bullets"
   | "bag" | "quiver" | "pouch" | "soulbag" | "herbbag"
   | "herb" | "ore" | "bar" | "hide" | "cloth" | "dust"
-  | "pack" | "tools" | "scroll" | "rune" | "key" | "symbol" | "totem" | "mistletoe" | "sack";
+  | "pack" | "tools" | "scroll" | "rune" | "key" | "symbol" | "totem" | "mistletoe" | "sack"
+  | "apple" | "pie" | "fruit" | "egg" | "soup" | "milk" | "juice";
+
+/** Kinds painted later: until their picture exists they borrow the nearest drawing. */
+const DRAWN_AS: Partial<Record<IconKind, IconKind>> = { apple: "bread", pie: "bread", fruit: "bread", egg: "bread", soup: "bread", milk: "water", juice: "water" };
+
+/** Food and drink by what they are ("Shiny red apple", "Mutton chop", "Ice cold milk"), not just "food". */
+function mealKind(n: string): IconKind | null {
+  if (/milk/.test(n)) return "milk";
+  if (/juice|nectar|dew/.test(n)) return "juice";
+  if (/water/.test(n)) return "water";
+  if (/apple/.test(n)) return "apple";
+  if (/pie\b/.test(n)) return "pie";
+  if (/egg|omelet/.test(n)) return "egg";
+  if (/soup|stew|dumpling|surprise|delight|chowder/.test(n)) return "soup";
+  if (/plantain|melon|berry|banana|fruit|tuber/.test(n)) return "fruit";
+  if (/fish|squid|smallfish|trout|snapper|eel|fillet/.test(n)) return "fish";
+  if (/jerky|chop|quail|meat|steak|liver|haunch|ribs|sausage/.test(n)) return "meat";
+  if (/bread|cornbread|loaf|biscuit|muffin|roll\b/.test(n)) return "bread";
+  return null;
+}
 
 const W: Record<string, IconKind> = {
   longsword: "sword", shortsword: "sword", rapier: "sword", scimitar: "sword", greatsword: "greatsword",
@@ -48,9 +68,9 @@ export function iconKind(item: Pick<InventoryItem, "name" | "ref" | "loot">): Ic
   if (kind === "light") return id === "torch" ? "torch" : id === "lantern" ? "lantern" : id === "candle" ? "candle" : "oil";
   if (kind === "potion-heal") return "potion-heal";
   if (kind === "potion-mana") return "potion-mana";
-  if (kind === "food") return "bread";
-  if (kind === "drink") return "water";
-  if (kind === "cooked") return /fish|fillet|snapper|trout|eel/.test(n) ? "fish" : "meat";
+  if (kind === "food") return mealKind(n) ?? "bread";
+  if (kind === "drink") return mealKind(n) ?? "water";
+  if (kind === "cooked") return mealKind(n) ?? "meat";
   if (kind === "bandage") return "bandage";
   if (kind === "healthstone") return "healthstone";
   if (kind === "gem") return "gem";
@@ -75,7 +95,8 @@ export function iconKind(item: Pick<InventoryItem, "name" | "ref" | "loot">): Ic
   if (/oil/.test(n)) return "oil";
   if (/arrow/.test(n)) return "arrows";
   if (/shot|bullet/.test(n)) return "bullets";
-  if (/water|milk|juice|ale|wine|drink/.test(n)) return "water";
+  if (mealKind(n)) return mealKind(n)!;
+  if (/ale|wine|drink/.test(n)) return "water";
   if (/bread|ration|biscuit|cheese|food|muffin/.test(n)) return "bread";
   if (/meat|steak|jerky|haunch|chop/.test(n)) return "meat";
   if (/fish/.test(n)) return "fish";
@@ -224,7 +245,7 @@ export function ItemIcon({ item, size = 48, kind }: { item: Pick<InventoryItem, 
     <svg className={`item-icon q-${q}`} width={size} height={size} viewBox="0 0 64 64" role="img" aria-label={item.name}>
       <rect x="1" y="1" width="62" height="62" rx="7" fill={BG[k] ?? "#2a2016"} />
       <rect x="1" y="1" width="62" height="62" rx="7" fill="url(#ig-bg)" />
-      {(() => { const pic = picFor(`items/${slugOf(item.name)}`) ?? picFor(k); return pic ? <image href={pic} x="3" y="3" width="58" height="58" preserveAspectRatio="xMidYMid slice" /> : art(k); })()}
+      {(() => { const pic = picFor(`items/${slugOf(item.name)}`) ?? picFor(k); return pic ? <image href={pic} x="3" y="3" width="58" height="58" preserveAspectRatio="xMidYMid slice" /> : art(picFor(k) ? k : DRAWN_AS[k] ?? k); })()}
       <rect x="1.5" y="1.5" width="61" height="61" rx="7" fill="none" stroke={QUALITY[q] ?? QUALITY.common} strokeWidth={q === "common" ? 1.5 : 2.5} />
     </svg>
   );

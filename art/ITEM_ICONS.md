@@ -108,6 +108,13 @@ If you get 3 × 3 sheets, I can cut them into single files for you; just tell me
 | `meat` | A roasted haunch of meat on the bone |
 | `fish` | A cooked fish on a leaf |
 | `bandage` | A rolled linen bandage |
+| `apple` | A shiny red apple with a leaf |
+| `pie` | A golden-crusted fruit pie with a cut slice |
+| `fruit` | A bunch of tropical fruit (plantains) |
+| `egg` | A baked egg dish in a small iron pan |
+| `soup` | A steaming bowl of hearty soup with a wooden spoon |
+| `milk` | A glass bottle of milk with a cork |
+| `juice` | A clay cup of bright fruit juice with a slice of fruit |
 | `healthstone` | A glowing green crystal stone |
 | `gem` | A cut purple-blue mana gem |
 | `torch` | A burning wooden torch |
