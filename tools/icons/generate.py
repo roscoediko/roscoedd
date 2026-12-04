@@ -69,6 +69,10 @@ def ssl_context():
     return ssl.create_default_context(cafile=ca) if ca else ssl.create_default_context()
 
 
+class Blocked(Exception):
+    """OpenAI's safety filter turned the image down (it happens now and then with weapons; a retry often passes)."""
+
+
 def generate(desc: str, model: str, quality: str) -> bytes:
     body = json.dumps({"model": model, "prompt": STYLE + "The item: " + desc + ".", "size": "1024x1024", "quality": quality, "n": 1}).encode()
     # In a cloud session the proxy puts the real key in; the placeholder only gets the request out the door.
@@ -86,6 +90,8 @@ def generate(desc: str, model: str, quality: str) -> bytes:
                 return r.read()
         except urllib.error.HTTPError as e:
             msg = e.read().decode(errors="replace")[:400]
+            if "moderation_blocked" in msg:
+                raise Blocked(msg)
             if e.code in (429, 500, 502, 503) and attempt < 3:
                 time.sleep(5 * (attempt + 1))
                 continue
@@ -115,9 +121,19 @@ def main():
         for n, d in todo:
             print(f"  {n}: {d}")
         return
+    skipped = []
     for i, (n, d) in enumerate(todo, 1):
-        path = save_icon(generate(d, a.model, a.quality), n)
-        print(f"[{i}/{len(todo)}] {n} -> {path.relative_to(ROOT)}", flush=True)
+        for tries in range(3):
+            try:
+                path = save_icon(generate(d, a.model, a.quality), n)
+                print(f"[{i}/{len(todo)}] {n} -> {path.relative_to(ROOT)}", flush=True)
+                break
+            except Blocked:
+                print(f"[{i}/{len(todo)}] {n}: blocked by OpenAI's safety filter (try {tries + 1} of 3)", flush=True)
+        else:
+            skipped.append(n)
+    if skipped:
+        print(f"Skipped (blocked 3 times; reword them in {BRIEF.relative_to(ROOT)} and run again): {', '.join(skipped)}")
 
 
 if __name__ == "__main__":
