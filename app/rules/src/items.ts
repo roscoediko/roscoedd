@@ -92,12 +92,16 @@ export function guessRef(name: string, data: GameData): string | undefined {
   // Crafting materials by name ("Herbs I", "Ore II").
   const m = name.trim().match(/^(Herbs|Ore|Bars|Leather|Cloth|Dust|Meat|Fish) (IV|III|II|I)$/i);
   if (m) return `mat:${({ herbs: "herb", ore: "ore", bars: "bar", leather: "leather", cloth: "cloth", dust: "dust", meat: "meat", fish: "fish" } as Record<string, string>)[m[1].toLowerCase()]}:${["", "I", "II", "III", "IV"].indexOf(m[2].toUpperCase())}`;
-  if (/water/i.test(name) && !/waterskin/i.test(name)) return `drink:${data.items.drink.find((d) => d.tier === 1)?.id}`;
-  if (/ration/i.test(name)) return `food:${data.items.food.find((f) => f.tier === 1)?.id}`;
+  // Kit food and drink by the whole phrase only: "Holy water", "Watermelon" or "Declaration of the Regent" are not rations.
+  const bare = name.trim().replace(/^(a|an|\d+)\s+/i, "");
+  if (/^(rations? of |flasks? of |skins? of )?(fresh |clean |spring )?water$/i.test(bare)) return `drink:${data.items.drink.find((d) => d.tier === 1)?.id}`;
+  if (/^((trail|iron|travel) )?rations?( of food)?$/i.test(bare)) return `food:${data.items.food.find((f) => f.tier === 1)?.id}`;
   // Bags by name ("Small soul pouch" in the warlock's kit is the Soul pouch).
   const bag = (data.items.bags ?? []).find((b) => [name.toLowerCase(), name.toLowerCase().replace(/^small /, "")].includes(b.name.toLowerCase()));
   if (bag) return `bag:${bag.id}`;
-  const light = (data.items.lights ?? []).find((l) => new RegExp(`^${l.name.split(" ")[0]}`, "i").test(name.replace(/^(a|an|\d+)\s+/i, "")));
+  // Lights by their whole name, singular or plural ("Torches", "Flasks of oil"); not "Flask of the Titans".
+  const plurals = (n: string) => { const [w, ...rest] = n.toLowerCase().split(" "); return [w, `${w}s`, `${w}es`].map((x) => [x, ...rest].join(" ")); };
+  const light = (data.items.lights ?? []).find((l) => plurals(l.name).includes(bare.toLowerCase()));
   if (light) return `light:${light.id}`;
   return undefined;
 }

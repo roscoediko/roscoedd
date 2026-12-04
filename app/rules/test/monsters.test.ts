@@ -33,4 +33,10 @@ describe("monsters", () => {
     expect(pub.entries[0]).not.toHaveProperty("monster");
     expect((pub.entries[0] as any).status).toBe("bloodied");
   });
+  it("a group's named drops come once, on the first copy, not once per monster", () => {
+    const def = { ...buildMonster(data.bestiary, { name: "Defias Footpad", level: 3, grade: "normal" }), drops: [{ name: "Payroll Chest", qty: 1 }] };
+    const xs = spawn(def, 3);
+    expect(xs.map((x) => x.monster.drops?.length ?? 0)).toEqual([1, 0, 0]);
+    expect(def.drops).toHaveLength(1); // the saved encounter keeps its drops for next time
+  });
 });

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { catalog, itemInfo, matName, matRef, parseMaterials, recipeOutputs, shopItems, startingGear, STARTING_EQUIPMENT } from "../src";
+import { guessRef, catalog, itemInfo, matName, matRef, parseMaterials, recipeOutputs, shopItems, startingGear, STARTING_EQUIPMENT } from "../src";
 import { data } from "./fixtures";
 
 // Every item the app can show has a real description: clicking it tells you what it is.
@@ -43,5 +43,13 @@ describe("every item says what it is", () => {
     expect(itemInfo(data, { name: "Frost Protection Potion" }).detail).toMatch(/Alchemy.*absorbed/);
     const av = data.professions.find((p) => p.id === "first-aid")!.recipes.find((x) => /^Anti-Venom/.test(x.name))!;
     expect(recipeOutputs(data, av).map((o) => o.name)).toEqual(["Anti-Venom", "Powerful Anti-Venom"]);
+  });
+  it("named items aren't mistaken for kit lamp oil, water or rations; the kit phrases still are", () => {
+    const g = (n: string) => guessRef(n, data);
+    for (const n of ["Flask of the Titans", "Flask of Supreme Power", "Holy water", "Elixir of Water Breathing", "Watermelon",
+      "Declaration of the Regent", "Decoration", "Torch of the Fallen King", "Candle stubs"]) expect(g(n), n).toBeUndefined();
+    expect([g("rations of water"), g("Water"), g("Rations"), g("Trail ration"), g("Torches"), g("Flasks of oil"), g("Flask of oil"), g("5 Candles")]).toEqual([
+      "drink:refreshing-spring-water", "drink:refreshing-spring-water", "food:tough-jerky", "food:tough-jerky",
+      "light:torch", "light:flask-of-oil", "light:flask-of-oil", "light:candle"]);
   });
 });

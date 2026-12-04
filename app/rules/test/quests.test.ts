@@ -80,4 +80,19 @@ describe("quests", () => {
     const q = cleanQuest({ title: "", level: 99, rewards: { renown: [{ faction: "nope", marks: 1 }], money: -5 }, objectives: [{ kind: "explode", need: -3 }] }, "x");
     expect(q).toMatchObject({ title: "Untitled quest", level: 20, status: "draft", rewards: { money: 0, renown: [] }, objectives: [{ kind: "other", need: 1 }] });
   });
+  it("collect objectives want that exact item: not a higher tier or a better bandage, and turn-in leaves those alone", () => {
+    const q = quest({ objectives: [
+      { id: "h", text: "Herbs I", kind: "collect", target: "Herbs I", need: 6 },
+      { id: "b", text: "Linen bandage", kind: "collect", target: "Linen bandage", need: 4 },
+    ], rewards: { money: 10, items: [], choice: [], renown: [] } });
+    let c = acceptQuest(make("warrior", 2, {}), q).character;
+    const inv = (...xs: [string, number, string?][]) => xs.map(([name, qty, ref], i) => ({ uid: `u${i}`, name, qty, ...(ref ? { ref } : {}) }));
+    c = { ...c, inventory: inv(["Herbs II", 6, "mat:herb:2"], ["Heavy Linen bandage", 4]) };
+    expect(questCounts(c, q)).toEqual({ h: 0, b: 0 });
+    c = { ...c, inventory: inv(["Herbs III", 6, "mat:herb:3"], ["Heavy Linen bandage", 4], ["Herbs I", 6, "mat:herb:1"], ["Linen bandages", 4]) };
+    expect(questComplete(c, q)).toBe(true);
+    const r = completeQuest(c, data, q);
+    expect(r.error).toBeUndefined();
+    expect(r.character.inventory.map((i) => `${i.qty} ${i.name}`)).toEqual(["6 Herbs III", "4 Heavy Linen bandage"]);
+  });
 });

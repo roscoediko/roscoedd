@@ -148,8 +148,10 @@ const money = (cp: number) => {
 
 export function addItem(c: Character, item: Omit<InventoryItem, "uid">) {
   // Gear never stacks; goods stack with the same goods (plain with plain, loot with loot of the same name).
+  // Conjured food and water share the real drink's ref but vanish at a long rest: bought or looted goods stay apart.
   const same = item.loot?.slot ? undefined
-    : c.inventory.find((i) => !i.loot?.slot && !!i.loot === !!item.loot && (item.ref && !item.loot ? i.ref === item.ref : i.name === item.name));
+    : c.inventory.find((i) => !i.loot?.slot && !!i.loot === !!item.loot && !!i.conjured === !!item.conjured
+      && (item.ref && !item.loot ? i.ref === item.ref : i.name === item.name));
   if (same) same.qty += item.qty;
   else c.inventory.push({ uid: newUid(), ...item });
 }
