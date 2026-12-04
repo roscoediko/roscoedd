@@ -39,7 +39,7 @@ Intellect
 8
 Spirit
 +1
-12
+13
 Presence
 +0
 10
@@ -51,7 +51,7 @@ Armor Class 19
 
 Banded mail 17 · Shield +2
 
-Wearing: Banded mailShieldLongswordThrowing knife
+Wearing: Banded mailShieldLongswordThrowing knifeScout's Hood of Spirit
 
 Racial traits
 Advantage on saves to avoid or end Stunned (Hardiness)
@@ -88,7 +88,7 @@ Skills
 ○ Persuasion +0
 Coins and items
 
-50s 41c
+50s 40c
 
 Throwing knives ×4
 Bedroll
@@ -96,9 +96,7 @@ Mess kit
 Tinderbox
 Waterskin
 Hempen rope (50 ft)
-Gnawed bone
-Cracked claw
-Worn Fist weapon (claws, knuckles) of the Gorilla
+Torn hide scrap
 Torch
 Chain mail
 Manage inventory and shop

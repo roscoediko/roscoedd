@@ -39,7 +39,7 @@ Intellect
 17
 Spirit
 +2
-14
+15
 Presence
 +0
 10
@@ -51,7 +51,7 @@ Armor Class 11
 
 Robe or vestments 10 · Agility +1
 
-Wearing: Robe or vestmentsDaggerLesser magic wand
+Wearing: Robe or vestmentsDaggerLesser magic wandWorn Ring of Spirit
 
 Racial traits
 
@@ -101,8 +101,7 @@ Parchment ×10
 Little bag of sand
 Small knife
 Small soul pouch
-Gnawed bone
-Sentry's Glaive
+Torn hide scrap
 Torch
 Apprentice's wand
 Manage inventory and shop

@@ -26,11 +26,11 @@ Own token picture
 PNG or JPEG, up to 5 MB. Tokens are cut to a circle, so keep the face in the middle.
 
 Strength
-+4
-18
++3
+17
 Agility
-+1
-13
++2
+14
 Stamina
 +2
 15
@@ -46,32 +46,32 @@ Presence
 Proficiency +2
 HP 28
 Rage 6
-Technique +6, DC 14
+Technique +5, DC 13
 Armor Class 19
 
 Banded mail 17 · Shield +2
 
-Wearing: Banded mailShieldLongswordThrowing knifeFine Leggings of the Gorilla
+Wearing: Banded mailShieldLongswordThrowing knifeScout's Amulet of the Tiger
 
 Racial traits
 Advantage on saves to avoid or end Stunned (Hardiness)
 Reroll 1s on axe damage dice
 Your pet or demon gets +1 damage (Command)
 Attacks
-Longsword	+6	1d8 + 4 slashing	Versatile (1d10)
-Throwing knife	+6	1d4 + 4 piercing	Finesse, Light, Thrown (20/60)
+Longsword	+5	1d8 + 3 slashing	Versatile (1d10)
+Throwing knife	+5	1d4 + 3 piercing	Finesse, Light, Thrown (20/60)
 Saving throws
-● Strength +6
-○ Agility +1
+● Strength +5
+○ Agility +2
 ● Stamina +4
 ○ Intellect -1
 ○ Spirit +1
 ○ Presence +0
 Skills
-● Athletics +6
-○ Acrobatics +1
-○ Sleight of Hand +1
-○ Stealth +1
+● Athletics +5
+○ Acrobatics +2
+○ Sleight of Hand +2
+○ Stealth +2
 ○ Arcana -1
 ○ History -1
 ○ Investigation -1
@@ -96,7 +96,7 @@ Mess kit
 Tinderbox
 Waterskin
 Hempen rope (50 ft)
-Gnawed bone
+Minor Healing Potion
 Torch
 Chain mail
 Manage inventory and shop

@@ -35,7 +35,7 @@ Stamina
 16
 Intellect
 -1
-8
+9
 Spirit
 +2
 15
@@ -50,7 +50,7 @@ Armor Class 16
 
 Chain shirt 13 · Agility +1 · Shield +2
 
-Wearing: Chain shirtShieldMace
+Wearing: Chain shirtShieldMaceRidge Sash of the Owl
 
 Racial traits
 
@@ -98,8 +98,7 @@ Tinderbox
 Waterskin
 Hempen rope (50 ft)
 Refreshing spring water ×4
-Torn hide scrap
-Fine Dart of the Monkey
+Cracked claw
 Torch
 Leather armor
 Manage inventory and shop

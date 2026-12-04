@@ -33,7 +33,7 @@ Agility
 12
 Stamina
 +2
-15
+14
 Intellect
 +3
 17
@@ -51,7 +51,7 @@ Armor Class 11
 
 Robe or vestments 10 · Agility +1
 
-Wearing: Robe or vestmentsDaggerLesser magic wandWorn Pants of the Eagle
+Wearing: Robe or vestmentsDaggerLesser magic wand
 
 Racial traits
 
@@ -101,7 +101,7 @@ Parchment ×10
 Little bag of sand
 Small knife
 Small soul pouch
-Cracked claw
+Ridge Pike of Healing
 Torch
 Apprentice's wand
 Manage inventory and shop
