@@ -98,10 +98,38 @@ describe("server", () => {
     expect((await call("/party", p2)).json.party.map((x: any) => x.name).sort()).toEqual(["Garr", "Mira"]);
     await call(`/characters/${id}/action`, dm, "POST", { type: "damage", amount: 10 });
     const before = (await call(`/characters/${id}`, p1)).json.character.state.hp;
-    await call(`/characters/${healer.id}/support`, p2, "POST", { targets: [id], kind: "heal", name: "Lesser Heal", amount: 6 });
+    // A heal lands only after it's cast (and paid for), once per cast.
+    expect((await call(`/characters/${healer.id}/support`, p2, "POST", { targets: [id], kind: "heal", buffId: "lesser-heal", amount: 6 })).status).toBe(409);
+    expect((await call(`/characters/${healer.id}/action`, p2, "POST", { type: "useAbility", abilityId: "lesser-heal" })).status).toBe(200);
+    await call(`/characters/${healer.id}/support`, p2, "POST", { targets: [id], kind: "heal", name: "Lesser Heal", buffId: "lesser-heal", amount: 6 });
     expect((await call(`/characters/${id}`, p1)).json.character.state.hp).toBe(before + 6);
+    expect((await call(`/characters/${healer.id}/support`, p2, "POST", { targets: [id], kind: "heal", buffId: "lesser-heal", amount: 6 })).status).toBe(409);
     // You can only cast from your own character.
     expect((await call(`/characters/${healer.id}/support`, p1, "POST", { targets: [id], kind: "heal", amount: 99 })).status).toBe(404);
+  });
+  it("support spells can't be used to hand out made-up buffs, huge temp HP or heals the caster doesn't know", async () => {
+    const healer = (await call("/characters", p2)).json.characters.find((x: any) => x.name === "Mira");
+    const garr = () => call(`/characters/${id}`, p1).then((r) => r.json.character);
+    const hpMax = () => call("/party", p2).then((r) => r.json.party.find((x: any) => x.id === id).hpMax);
+    const maxBefore = await hpMax();
+    // Not an ability the priest knows: no fake "Totally a spell" buffs and no free temp HP.
+    for (const fake of [{ kind: "buff", name: "Totally a spell", effects: { hpMax: 50, attack: 5 } }, { kind: "temp", name: "x", amount: 1e12 }])
+      expect((await call(`/characters/${healer.id}/support`, p2, "POST", { ...fake, targets: [id, healer.id] })).status).toBe(400);
+    // Power Word: Shield at rank 1 is 3d6: the most it can give is 18 (and the client's numbers and effects are ignored).
+    await call(`/characters/${healer.id}/action`, dm, "POST", { type: "longRest" });
+    expect((await call(`/characters/${healer.id}/action`, p2, "POST", { type: "useAbility", abilityId: "power-word-shield" })).status).toBe(200);
+    await call(`/characters/${healer.id}/support`, p2, "POST", { targets: [id, healer.id], kind: "temp", buffId: "power-word-shield", amount: 1e12, effects: { hpMax: 50 } });
+    expect((await garr()).state.tempHp).toBe(18);
+    expect((await call(`/characters/${healer.id}`, p2)).json.character.state.tempHp).toBe(0); // one target
+    // A buff's effects come from the spell (Fortitude rank 1: +3), and casting it twice replaces it, not stacks.
+    for (let i = 0; i < 2; i++) {
+      await call(`/characters/${healer.id}/action`, dm, "POST", { type: "longRest" });
+      expect((await call(`/characters/${healer.id}/action`, p2, "POST", { type: "useAbility", abilityId: "power-word-fortitude" })).status).toBe(200);
+      await call(`/characters/${healer.id}/support`, p2, "POST", { targets: [id], kind: "buff", name: "Fort", buffId: "power-word-fortitude", effects: { hpMax: 50, attack: 5, str: 4 } });
+    }
+    expect(await hpMax()).toBe(maxBefore + 3);
+    expect((await garr()).state.buffs.filter((x: any) => x.from === "Mira").map((x: any) => x.effects)).toEqual([{ hpMax: 3 }]);
+    await call(`/characters/${id}/action`, dm, "POST", { type: "removeBuff", buffId: "power-word-fortitude" });
   });
   it("monsters: the DM sees stats, players only names and status; hidden ones stay hidden", async () => {
     const def = { name: "Gnoll", level: 3, grade: "normal", hp: 34, ac: 12, saves: 2, dc: 12, initBonus: 2, attacks: [{ name: "Spear", bonus: 4, damage: "1d8 + 2 piercing", count: 1 }], features: [] };

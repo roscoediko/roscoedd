@@ -123,3 +123,28 @@ export function applyLevelUp(c: Character, data: GameData, choice: LevelUpChoice
   next.state = { ...c.state, hp: Math.min(after, Math.max(0, c.state.hp + (after - before))) };
   return next;
 }
+
+/**
+ * Problems with the ability score choices a player sends when making or editing a character (the DM may set
+ * anything). Chapter 3: the race gives +2 to one score and +1 to a different one, and no score goes above 20.
+ * Chapter 2: an Ability Score Improvement comes only at the class's ASI levels and is +2 to one score or +1
+ * to two, the same as Level up checks.
+ */
+export function scoreChoiceProblems(c: Pick<Character, "classId" | "level" | "baseScores" | "racialIncreases" | "asi">, data: GameData): string[] {
+  const out: string[] = [];
+  const racial = ABILITY_IDS.map((id) => c.racialIncreases[id] ?? 0).filter((v) => v);
+  if (racial.some((v) => v !== 1 && v !== 2) || racial.filter((v) => v === 2).length > 1 || racial.filter((v) => v === 1).length > 1)
+    out.push("Your race gives +2 to one score and +1 to a different one.");
+  const over = ABILITY_IDS.find((id) => (c.baseScores[id] ?? 0) + (c.racialIncreases[id] ?? 0) > 20);
+  if (over) out.push(`${over.toUpperCase()} can't go above 20.`);
+  const levels = data.classes[c.classId]?.features.find((f) => f.id === "ability-score-improvement")?.levels.filter((l) => l <= c.level) ?? [];
+  const seen = new Set<number>();
+  for (const a of c.asi) {
+    if (!levels.includes(a.level) || seen.has(a.level)) { out.push(`There's no Ability Score Improvement at level ${a.level} for this character.`); continue; }
+    seen.add(a.level);
+    const vals = ABILITY_IDS.map((id) => a.increases[id] ?? 0);
+    if (vals.some((v) => v < 0 || v > 2) || vals.reduce((t, v) => t + v, 0) !== 2)
+      out.push(`The Ability Score Improvement at level ${a.level} is +2 to one score or +1 to two.`);
+  }
+  return out;
+}
