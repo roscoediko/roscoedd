@@ -91,6 +91,15 @@ const matches = (target: string | undefined, name: string) => {
   const n = name.toLowerCase().replace(/\s+\d+$/, "");
   return !!t && (n === t || n.includes(t) || n.replace(/s$/, "") === t.replace(/s$/, ""));
 };
+/**
+ * Collect objectives want that exact item: "Herbs I" is not "Herbs II", and "Linen bandage" is not "Heavy Linen bandage"
+ * (a substring match counted, and took at turn-in, the player's better goods). Only plurals are forgiven.
+ */
+const sameItem = (target: string | undefined, name: string) => {
+  const forms = (s: string) => { const x = s.trim().toLowerCase(); return [x, x.replace(/e?s$/, ""), x.replace(/s$/, "")]; };
+  const t = forms(target ?? "");
+  return !!t[0] && forms(name).some((n) => t.includes(n));
+};
 
 /** Quest log colours by the quest's level against yours (Classic-style). */
 export function questColor(questLevel: number, level: number): "grey" | "green" | "yellow" | "orange" | "red" {
@@ -103,7 +112,7 @@ export function questCounts(c: Character, q: Quest): Record<string, number> {
   const p = c.quests?.[q.id];
   return Object.fromEntries(q.objectives.map((o) => {
     const have = o.kind === "collect"
-      ? c.inventory.filter((i) => matches(o.target ?? o.text, i.name)).reduce((t, i) => t + i.qty, 0)
+      ? c.inventory.filter((i) => sameItem(o.target ?? o.text, i.name)).reduce((t, i) => t + i.qty, 0)
       : p?.progress[o.id] ?? 0;
     return [o.id, Math.min(o.need, have)];
   }));
@@ -218,7 +227,7 @@ export function completeQuest(orig: Character, data: GameData, q: Quest, opts: {
     let left = o.need;
     for (const i of c.inventory) {
       if (left <= 0) break;
-      if (!matches(o.target ?? o.text, i.name)) continue;
+      if (!sameItem(o.target ?? o.text, i.name)) continue;
       const take = Math.min(i.qty, left);
       i.qty -= take;
       left -= take;

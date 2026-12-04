@@ -115,12 +115,17 @@ export function exampleMonsters(b: BestiaryData): MonsterDef[] {
 export function spawn(def: MonsterDef, count: number, opts: { hidden?: boolean; rng?: () => number; sameInit?: boolean } = {}) {
   const n = Math.max(1, Math.min(20, Math.trunc(count)));
   const shared = roll(`1d20 + ${def.initBonus}`, opts.rng).total;
-  return Array.from({ length: n }, (_, i) => ({
-    key: `m-${newUid()}`,
-    name: n > 1 ? `${def.name} ${i + 1}` : def.name,
-    init: opts.sameInit === false ? roll(`1d20 + ${def.initBonus}`, opts.rng).total : shared,
-    monster: { ...structuredClone(def), name: n > 1 ? `${def.name} ${i + 1}` : def.name, hpCurrent: def.hp, conditions: [], hidden: !!opts.hidden } as MonsterState,
-  }));
+  return Array.from({ length: n }, (_, i) => {
+    const m = structuredClone(def);
+    // Named drops belong to the group (one Payroll Chest for three Footpads): only the first copy carries them.
+    if (i > 0) delete m.drops;
+    return {
+      key: `m-${newUid()}`,
+      name: n > 1 ? `${def.name} ${i + 1}` : def.name,
+      init: opts.sameInit === false ? roll(`1d20 + ${def.initBonus}`, opts.rng).total : shared,
+      monster: { ...m, name: n > 1 ? `${def.name} ${i + 1}` : def.name, hpCurrent: def.hp, conditions: [], hidden: !!opts.hidden } as MonsterState,
+    };
+  });
 }
 
 /** A premade encounter: groups of monsters the DM loads in one tap. */

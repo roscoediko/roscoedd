@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { MAX_INVENTORY, buy, derive, equip, itemInfo, normalizeInventory, parsePrice, sell, startingGear, unequip } from "../src";
+import { type Character, MAX_INVENTORY, addItem, longRest, buy, derive, equip, itemInfo, normalizeInventory, parsePrice, sell, startingGear, unequip } from "../src";
 import { data, make } from "./fixtures";
 
 describe("inventory", () => {
@@ -37,5 +37,15 @@ describe("inventory", () => {
     c = unequip(c, data, "mainHand").character;
     expect(c.equipment.mainHand).toBeUndefined();
     expect(c.inventory.some((i) => i.ref === "weapon:longsword")).toBe(true);
+  });
+  it("bought drinks don't merge into a mage's conjured water, so they survive the long rest", () => {
+    let c: Character = { ...make("rogue", 5, {}), money: 10000, inventory: [] };
+    c.inventory.push({ uid: "cw", name: "Conjured water", qty: 6, ref: "drink:melon-juice", conjured: true });
+    c = buy(c, data, "drink:melon-juice", 4).character;
+    expect(c.inventory.map((i) => [i.name, i.qty, !!i.conjured])).toEqual([["Conjured water", 6, true], ["Melon juice", 4, false]]);
+    addItem(c, { name: "Conjured water", qty: 2, ref: "drink:melon-juice", conjured: true });
+    expect(c.inventory.find((i) => i.conjured)?.qty).toBe(8);
+    c = longRest(c, data).character;
+    expect(c.inventory.map((i) => `${i.qty} ${i.name}`)).toEqual(["4 Melon juice"]);
   });
 });
