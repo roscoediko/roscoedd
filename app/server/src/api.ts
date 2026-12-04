@@ -8,7 +8,7 @@ import { WebSocketServer, type WebSocket } from "ws";
 import {
   arrange, buyBag, equipBag, unequipBag, moveCell,
   applyLevelUp, addItem, WORN_SLOTS, formatMoney,
-  chooseProfession, advanceProfession, gather, smelt, craft, startProject, workProject, abandonProject, learnRecipe, disenchant, recipeForItem, grantNode, grantDowntime, DOWNTIME_SESSIONS,
+  chooseProfession, advanceProfession, gather, smelt, craft, startProject, workProject, abandonProject, learnRecipe, disenchant, recipeForItem, grantNode, giveDowntime, doDowntime,
   ABILITY_IDS, addComboPoints, changeStance, deathSave, derive, endCombat, endTurn, freshState, gainResource,
   heal, longRest, setTempHp, startingGear, useItem, removeBuff, addBuff, clearBuffs, weaponAttack, normalizeInventory, setTalents, respec, talentProblems,
   advance, current, derive as deriveSheet, emptyEncounter, receive, removeEntry, startTurn, tickBuff, toggleEconomy, upsert,
@@ -214,7 +214,22 @@ function applyAction(c: Character, data: GameData, a: any, acc: Account): Result
       return learnRecipe(c, data, String(a.recipeId));
     case "grantDowntime":
       if (acc.role !== "dm") throw new HttpError(403, "Only the DM can grant downtime.");
-      return grantDowntime(c, a.days == null ? 1 : n(a.days));
+      return giveDowntime(c, a.days == null ? 1 : n(a.days));
+    case "downtime": {
+      // A downtime activity (Chapter 5); the check is rolled on the player's screen.
+      const o = a.options && typeof a.options === "object" ? a.options : {};
+      const opts = {
+        profession: typeof o.profession === "string" ? o.profession : undefined,
+        text: typeof o.text === "string" ? o.text.slice(0, 200) : undefined,
+        faction: typeof o.faction === "string" ? o.faction : undefined,
+        items: Array.isArray(o.items) ? o.items.map(String).slice(0, 5) : undefined,
+        stake: o.stake == null ? undefined : n(o.stake),
+        trick: typeof o.trick === "string" ? o.trick : undefined,
+        condition: typeof o.condition === "string" ? o.condition : undefined,
+      };
+      const roll = a.total == null ? undefined : { total: n(a.total), nat: n(a.nat) };
+      return doDowntime(c, data, String(a.activity), opts, roll);
+    }
     case "grantNode":
       if (acc.role !== "dm") throw new HttpError(403, "Only the DM can place a gathering node.");
       return grantNode(c, data, String(a.profession));
@@ -790,20 +805,20 @@ export function createApp(store: Store, data: GameData, webDir: string) {
     }
     // DM: grant a level to the party (or to the ticked characters). Players then take it with Level up.
     if (path === "/api/party/downtime" && method === "POST") {
-      // A day of downtime: three crafting work sessions each (Chapter 5).
+      // Downtime days for the party (Chapter 5): they spend them on the Downtime tab.
       if (acc.role !== "dm") throw new HttpError(403, "Only the DM can do that.");
       const b = await body(req);
       const ids: string[] | null = Array.isArray(b.ids) && b.ids.length ? b.ids.map(String).slice(0, 20) : null;
-      const days = Math.max(1, Math.min(7, Math.trunc(Number(b.days) || 1)));
+      const days = Math.max(1, Math.min(30, Math.trunc(Number(b.days) || 1)));
       const names: string[] = [];
       for (const ch of store.characterList()) {
         if (ids && !ids.includes(ch.id)) continue;
-        const up = grantDowntime(ch, days).character;
+        const up = giveDowntime(ch, days).character;
         store.saveCharacter(up);
         pushCharacter(up);
         names.push(ch.name);
       }
-      if (names.length) pushLog(`${acc.name} grants ${days === 1 ? "a day" : `${days} days`} of downtime (${DOWNTIME_SESSIONS * days} crafting sessions each): ${names.join(", ")}.`, acc.name);
+      if (names.length) pushLog(`${acc.name} grants ${days === 1 ? "a day" : `${days} days`} of downtime: ${names.join(", ")}. Spend them on the Downtime tab.`, acc.name);
       return json(200, { granted: names.length });
     }
     if (path === "/api/party/levelup" && method === "POST") {

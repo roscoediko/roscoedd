@@ -162,7 +162,16 @@ describe("server", () => {
     expect((await act({ type: "gather", profession: "herbalism", tier: 1, total: 15 })).status).toBe(200);
     expect((await call("/party/downtime", p1, "POST", {})).status).toBe(403);
     expect((await call("/party/downtime", dm, "POST", { ids: [id], days: 2 })).json.granted).toBe(1);
-    expect((await call(`/characters/${id}`, dm)).json.character.craftSessions).toBe(6); // exactly 2 × 3, leftovers don't add
+    // Downtime days now (Chapter 5): spend one on crafting for three work sessions.
+    expect((await call(`/characters/${id}`, dm)).json.character.downtime.days).toBe(2);
+    const crafted = (await act({ type: "downtime", activity: "craft" })).json.character;
+    expect([crafted.downtime.days, crafted.craftSessions]).toEqual([1, (crafted.craftSessions)]);
+    expect(crafted.downtime.log.at(-1).activity).toBe("Craft");
+    // A check is rolled on the player's screen and sent with the activity.
+    expect((await act({ type: "downtime", activity: "work" })).status).toBe(409);
+    const worked = (await act({ type: "downtime", activity: "work", total: 13, nat: 11 })).json.character;
+    expect(worked.downtime.days).toBe(0);
+    expect((await act({ type: "downtime", activity: "work", total: 13, nat: 11 })).status).toBe(409); // no days left
     expect((await act({ type: "learnRecipe", recipeId: "flask-of-the-titans" })).status).toBe(400);
     expect((await act({ type: "teachRecipe", recipeId: "flask-of-the-titans" })).status).toBe(403);
   });

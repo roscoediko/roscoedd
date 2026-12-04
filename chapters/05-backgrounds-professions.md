@@ -848,3 +848,174 @@ A Classic-style party of five might take:
 | Mage | Tailoring + Enchanting | Bags, disenchants unwanted gear, Crusader at Artisan |
 | Priest | Herbalism + Alchemy | Potions, elixirs, protection potions for bosses |
 | Hunter | Mining + Engineering | Ammunition, scopes, grenades, Jumper Cables |
+
+---
+
+## Downtime
+
+Between adventures, characters live in the world: they train, work, chase rumors and spend their gold. The GM decides how much time passes and gives each character that many **downtime days**. A week in town is **5 downtime days**. Each activity below takes some of those days. Days you don't spend are lost when the next adventure begins.
+
+### Downtime Checks
+
+Most activities ask for one check: a d20 plus the listed ability and your proficiency bonus if you're proficient in the skill or tool. The DC is **12** unless the activity says otherwise (the GM can raise it to 15 in a hostile city or lower it to 10 among friends). The result falls into one of four bands:
+
+| Result | When |
+|---|---|
+| **Setback** | You miss the DC by 5 or more, or roll a natural 1 |
+| **Failure** | You miss the DC |
+| **Success** | You meet or beat the DC |
+| **Great success** | You beat the DC by 10 or more, or roll a natural 20 |
+
+### Rested
+
+If you spend at least one night of your downtime at an **inn**, you start the next session **Rested**: once during that session, you can reroll one d20 test and use the new roll. Rested doesn't stack with itself, and it ends when the session does.
+
+### Downtime Activities
+
+| Activity | Days | Cost | Check | Result |
+|---|---|---|---|---|
+| Craft | 1 | Materials | Profession | 3 crafting work sessions |
+| Gather or fish | 1 | — | Profession | 3 gathering or fishing checks |
+| Train | 1 | Trainer fees | — | New ranks, or a new profession rank |
+| Spar | 1 | — | Athletics or Acrobatics (optional) | Swap one Weapon Mastery |
+| Learn a language or tool | 10 | 1s a day | — | A new proficiency |
+| Work for pay | 1 | — | A profession or background skill | Wages |
+| Earn reputation | 2 | — | A skill that fits the job | Reputation marks |
+| Sell at the Auction House | 1 | 5% deposit | Persuasion or Investigation | More than a merchant pays |
+| Gamble | 1 | Your stake | Insight or Deception | Win or lose coin |
+| Fight in the arena | 1 | Entry fee | Your best attack bonus | Prize money, reputation |
+| Carouse | 1 | 5c × level | Persuasion | Contacts, rumors, trouble |
+| Gather rumors | 1 | 1c × level | Persuasion or Investigation | A lead |
+| Research | 2 | — | History, Arcana, Religion or Nature (DC 15) | An answer |
+| Recover | 2 | — | — | Hit Dice and lingering effects |
+| Commune (Priest, Paladin, Shaman, Druid) | 1 | — | Religion or Nature | A sign from your faith |
+| Train your pet (Hunter) | 2 | — | Animal Handling | A pet trick |
+| Ritual of Binding (Warlock) | 3 | 1 Soul Shard | Arcana (DC 15) | Your next demon |
+| Take a bounty | 0 | — | — | A Wanted poster for a later session |
+
+**Craft.** Each downtime day gives you **3 crafting work sessions** (see Crafting, above).
+
+**Gather or fish.** You spend the day in the wild near your town. Make **three** gathering checks (Herbalism, Mining or Skinning) or fishing checks at the area's tier DC, as described in each profession.
+
+**Train.** You visit your class trainer or a profession trainer in a city. If your table uses Trainers and Ranks (Chapter 2), you buy the abilities and ranks your level has unlocked. You can also advance a profession rank if you meet its requirements (level, 5 practice marks and the fee).
+
+**Spar.** You drill at the barracks with a weapons master. If you have Weapon Mastery, you swap one of your weapon kinds for another. You can also make an Athletics or Acrobatics check: on a **great success** you're **Sharp**, and once during the next session you can add **1d4** to an attack roll.
+
+**Learn a language or tool.** You study with a teacher for **10 downtime days** (they needn't be in a row) at **1 silver a day**. When you finish, you're proficient with one tool or speak one language. A teacher must be available: orcs teach Orcish in Orgrimmar, dwarves teach smithing in Ironforge.
+
+**Work for pay.** You work a trade, guard a caravan or labor at the docks. Use a profession or a background skill.
+
+| Result | Wages for the day |
+|---|---|
+| Setback | Nothing, and the GM can add a complication (an angry foreman, a stolen tool) |
+| Failure | 2c × your level |
+| Success | 5c × your level |
+| Great success | 10c × your level |
+
+**Earn reputation.** You spend **2 days** running errands for a faction in one of its towns. Use a skill that fits the work: Persuasion for diplomacy, Athletics for hauling, Religion for a temple. You can do this **once per faction per 5 downtime days**.
+
+| Result | Reputation |
+|---|---|
+| Setback | The errand goes badly: no marks, and that faction's quest-givers are cool to you until your next session ends |
+| Failure | No marks |
+| Success | **1 mark** with the faction (Chapter 8) |
+| Great success | **2 marks** |
+
+**Sell at the Auction House.** In a city with an auction house (Stormwind, Ironforge, Orgrimmar, Undercity, Booty Bay, Gadgetzan or Everlook), you list up to five items for a day. You pay a deposit of **5% of each item's price** up front. Merchants pay only a quarter of an item's price; the auction house can do better.
+
+| Result | Each item sells for |
+|---|---|
+| Setback | Nothing sells: the items come back and the deposit is lost |
+| Failure | 40% of its price |
+| Success | 60% of its price |
+| Great success | 90% of its price |
+
+**Gamble.** You play dice in a tavern or bet on the Gurubashi Arena. Choose your stake: up to **20c × your level**.
+
+| Result | Outcome |
+|---|---|
+| Setback | You lose your stake |
+| Failure | You lose half your stake |
+| Success | You win half your stake |
+| Great success | You win twice your stake |
+
+**Fight in the arena.** You pay a **5c × level** entry fee and fight a bout against a local champion (not to the death). Roll d20 + your best attack bonus.
+
+| Result | Outcome |
+|---|---|
+| Setback | You're carried out. You start the next session **Bruised**: one fewer Hit Die until your next long rest |
+| Failure | You lose the bout |
+| Success | Prize money: **15c × your level** |
+| Great success | **30c × your level**, and **1 reputation mark** with the Steamwheedle Cartel |
+
+**Carouse.** You buy rounds, swap stories and make friends (and enemies), for **5c × your level**. You also sleep at the inn, so you're Rested.
+
+| Result | Outcome |
+|---|---|
+| Setback | Trouble: roll on the Carousing Trouble table |
+| Failure | A good night, nothing more |
+| Success | A **contact**: a named local who'll help you once (a guard, a merchant, a smuggler) |
+| Great success | A contact, and a **rumor** (as Gather Rumors, Success) |
+
+| d6 | Carousing Trouble |
+|---|---|
+| 1 | You wake up with a terrible hangover: disadvantage on your first check of the next session |
+| 2 | Your purse is lighter: lose **5c × your level** more |
+| 3 | You insulted a local tough, who wants a rematch |
+| 4 | You wake up in the stocks: a **10c × level** fine |
+| 5 | You agreed to something last night. The GM decides what |
+| 6 | You wake up with a new tattoo, and no memory of it |
+
+**Gather rumors.** You spend the day asking around, buying drinks for **1c × your level**.
+
+| Result | Outcome |
+|---|---|
+| Setback | A rumor the GM knows to be false, told with great confidence |
+| Failure | Nothing new |
+| Success | One true rumor or lead |
+| Great success | A lead with something solid: a map, a name, a meeting place (the GM can give it as a handout) |
+
+**Research.** You spend **2 days** in a library or archive (the Royal Library of Stormwind, the Hall of Explorers in Ironforge, the Undercity's archives, the Elder Rise of Thunder Bluff) to answer one question. The DC is **15**.
+
+| Result | Outcome |
+|---|---|
+| Setback | A wrong answer, from a convincing old book |
+| Failure | No answer. You can try again |
+| Success | The answer, as far as the books know it |
+| Great success | The answer and a useful detail: you have **advantage** on one later check about that subject |
+
+**Recover.** You spend **2 days** resting under a healer's care or in a quiet inn. You regain all your Hit Dice, and one lingering effect ends: a disease, a poison, a curse, or one level of Exhaustion. You're also Rested.
+
+**Commune** *(Priest, Paladin, Shaman, Druid).* You spend a day at a shrine, a totem, a moonwell or an altar of the Light. Priests and paladins use Religion; shamans and druids use Nature.
+
+| Result | Outcome |
+|---|---|
+| Setback | An ominous sign. The GM tells you something bad is coming, but not what |
+| Failure | Silence |
+| Success | The GM answers one yes-or-no question about the next few days truthfully |
+| Great success | As Success, and you're **Blessed**: once during the next session, add **1d4** to a saving throw |
+
+**Train your pet** *(Hunter).* You spend **2 days** working with your pet. The DC is **12** for its first trick and **15** for each one after. A pet can know **1 trick**, plus 1 more at 5th, 10th and 15th hunter level.
+
+| Result | Outcome |
+|---|---|
+| Setback | Your pet sulks: it's **Unhappy** (−2 to its damage) for the next session |
+| Failure | No progress |
+| Success or great success | Your pet learns a trick from the Pet Tricks table |
+
+| Pet trick | Effect *(each is your bonus action to command, once per fight)* |
+|---|---|
+| **Dash** | Your pet's speed doubles until the end of the turn |
+| **Cower** | Until the start of your next turn, attacks against your pet have disadvantage |
+| **Furious Howl** | You and allies within 10 feet of your pet add **1d4** to the next weapon damage roll you each make this turn |
+| **Prowl** | Your pet takes the Hide action. Its next attack from hiding has advantage |
+
+**Ritual of Binding** *(Warlock).* When you reach the level for your next demon (Chapter 4), you can bind it in a downtime ritual instead of a trial: **3 days** and **1 Soul Shard**, with an Arcana check at DC 15.
+
+| Result | Outcome |
+|---|---|
+| Setback | The demon breaks the circle. The GM runs the fight; win it and the demon is bound |
+| Failure | The ritual fails and the shard is spent. You can try again |
+| Success or great success | The demon is bound and answers your summons |
+
+**Take a bounty.** Wanted posters hang in every town: a rare beast, a bandit chief, a renegade warlock. Taking one costs no time. The GM prepares the fight for a later session (the encounter generator's **A Rare may wander in** option makes a good bounty). The reward, paid on proof, is **20c × your level** each and **1 reputation mark** with the town's faction.

@@ -92,7 +92,7 @@ const HORDE = [
     want: { hp: 12, ac: 18, res: "0 / 6 Rage", hp3: 28, res3: "/ 6 Rage" },
     trees: ["Arms", "Fury", "Protection"], role: "melee", weapon: "Longsword", rider: "Heroic Strike",
     // Chapter 6: banded mail AC 17 (Str 15), with the shield 19.
-    buy: { item: "Banded mail", price: 20000, ac: 19 },
+    buy: { item: "Banded mail", price: 20000, armor: { base: 17, cap: 0, extra: 2 } },
     spells1: [], spells3: [],
   },
   {
@@ -103,8 +103,8 @@ const HORDE = [
     want: { hp: 10, ac: 14, res: "7 / 7 Mana", hp3: 24, res3: "/ 9 Mana" },
     trees: ["Beast Mastery", "Marksmanship", "Survival"], role: "ranged", weapon: "Shortbow", spiMod: 1,
     pet: { family: "wolf", name: "Grrlok" }, spells1: [], spells3: ["Arcane Shot"],
-    // Chain shirt: 13 + Agi (max 2) = 15.
-    buy: { item: "Chain shirt", price: 5000, ac: 15 },
+    // Chain shirt: 13 + Agi (max 2).
+    buy: { item: "Chain shirt", price: 5000, armor: { base: 13, cap: 2, extra: 0 } },
   },
   {
     player: "Rosa", pin: "1003", name: "Halona Windtotem", manaAb: ["spi", 2], staMod: 3, race: "Tauren", cls: "Shaman", classId: "shaman", phone: true,
@@ -115,8 +115,8 @@ const HORDE = [
     want: { hp: 12, ac: 14, res: "12 / 12 Mana", hp3: 30, res3: "/ 16 Mana" },
     trees: ["Elemental", "Enhancement", "Restoration"], role: "healer", weapon: "Mace", spiMod: 2,
     heal: "Healing Wave", totem: true, spells1: ["Lightning Bolt"], spells3: ["Earth Shock", "Lightning Bolt"],
-    // Chain shirt: 13 + Agi 1 + shield 2 = 16.
-    buy: { item: "Chain shirt", price: 5000, ac: 16 },
+    // Chain shirt: 13 + Agi (max 2) + shield 2.
+    buy: { item: "Chain shirt", price: 5000, armor: { base: 13, cap: 2, extra: 2 } },
   },
   {
     player: "Kai", pin: "1004", name: "Edric Vane", manaAb: ["int", 3], staMod: 2, race: "Undead", cls: "Warlock", classId: "warlock",
@@ -779,7 +779,15 @@ await part("Shopping for new gear", async () => {
     const c2 = await until(async () => { const c = await getChar(pc); return JSON.stringify(c.equipment) !== JSON.stringify(c1.equipment) && c; });
     check(`${pc.name} puts on the ${pc.buy.item}`, !!c2);
     await go(p, `/c/${c0.id}/combat`);
-    if (pc.buy.ac) same(`${pc.name}'s AC in the ${pc.buy.item}`, (await p.locator(".ac-pill").first().textContent()).replace("AC ", ""), pc.buy.ac);
+    if (pc.buy.armor) {
+      // Chapter 6: the armor's base + Agility (up to its cap) + shield or Quickness, with Agility from their gear now.
+      await go(p, `/c/${c0.id}/sheet`);
+      const agi = Number((await p.locator("main, .app").first().innerText()).match(/Agility\s+([+-]\d+)\s+\d+/)?.[1]);
+      const a = pc.buy.armor;
+      const want = a.base + Math.min(agi, a.cap) + a.extra;
+      await go(p, `/c/${c0.id}/combat`);
+      same(`${pc.name}'s AC in the ${pc.buy.item} (${a.base} + Agility ${Math.min(agi, a.cap)}${a.extra ? ` + ${a.extra}` : ""})`, (await p.locator(".ac-pill").first().textContent()).replace("AC ", ""), want);
+    }
     if (pc.buy.attack) check(`${pc.name}'s wand now deals ${pc.buy.attack}`, (await p.locator(".attack", { hasText: pc.buy.item }).innerText()).includes(pc.buy.attack), await p.locator(".card", { hasText: "Weapon attacks" }).innerText());
     say(`${pc.name} buys and puts on a ${pc.buy.item} (${pc.buy.price / 100}s).`);
   }
@@ -807,7 +815,7 @@ async function levelUp(pc, to) {
   // A talent point in this campaign's tree.
   const tree = specOf(pc);
   await go(p, `/c/${c0.id}/talents`);
-  await p.locator("nav.tabs a", { hasText: tree }).click();
+  await p.locator("nav.tabs").last().locator("a", { hasText: new RegExp(`^${tree}`) }).click();
   const add = p.locator("button[aria-label^='Add a rank of']:enabled").first();
   const tname = (await add.getAttribute("aria-label")).replace("Add a rank of ", "");
   await add.click();

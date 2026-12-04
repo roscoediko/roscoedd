@@ -12,7 +12,7 @@ export const PARTY2 = [
     trees: ["Balance", "Feral Combat", "Restoration"], role: "healer", weapon: "Quarterstaff", spiMod: 3,
     heal: "Healing Touch", spells1: ["Wrath"], spells3: ["Moonfire", "Wrath"],
     // Reinforced leather: 12 + Agi 2 + Quickness 1 = 15.
-    buy: { item: "Reinforced leather", price: 4500, ac: 15 },
+    buy: { item: "Reinforced leather", price: 4500, armor: { base: 12, cap: 99, extra: 1 } },
   },
   {
     player: "Theo", pin: "2002", name: "Pip Sparkwhistle", manaAb: ["int", 3], staMod: 2, race: "Gnome", cls: "Mage", classId: "mage",
@@ -37,7 +37,7 @@ export const PARTY2 = [
     trees: ["Holy", "Protection", "Retribution"], role: "melee", weapon: "Longsword", spiMod: 1,
     heal: "Holy Light", spells1: [], spells3: [],
     // Banded mail 17 + shield 2.
-    buy: { item: "Banded mail", price: 20000, ac: 19 },
+    buy: { item: "Banded mail", price: 20000, armor: { base: 17, cap: 0, extra: 2 } },
   },
   {
     player: "Ivy", pin: "2004", name: "Brenna Coppervein", manaAb: ["spi", 2], staMod: 3, race: "Dwarf", cls: "Priest", classId: "priest",
@@ -61,6 +61,6 @@ export const PARTY2 = [
     trees: ["Assassination", "Combat", "Subtlety"], role: "melee", weapon: "Shortsword",
     spells1: ["Sinister Strike"], spells3: ["Sinister Strike"],
     // Reinforced leather: 12 + Agi 3 + Quickness 1 = 16.
-    buy: { item: "Reinforced leather", price: 4500, ac: 16 },
+    buy: { item: "Reinforced leather", price: 4500, armor: { base: 12, cap: 99, extra: 1 } },
   },
 ];
