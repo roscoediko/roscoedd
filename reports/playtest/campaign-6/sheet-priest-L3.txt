@@ -36,7 +36,7 @@ Stamina
 16
 Intellect
 +1
-12
+13
 Spirit
 +2
 15
@@ -51,7 +51,7 @@ Armor Class 13
 
 Inner Fire 13 · Agility +0
 
-Wearing: Robe or vestmentsMaceLesser magic wand
+Wearing: Robe or vestmentsMaceLesser magic wandFine Wristguards of Intellect
 
 Racial traits
 
@@ -91,7 +91,7 @@ Skills
 ○ Persuasion -1
 Coins and items
 
-1g 50s 30c
+1g 50s 32c
 
 Holy symbol
 Blanket
@@ -103,8 +103,6 @@ Censer
 Vestments
 Waterskin
 Refreshing spring water ×4
-Torn hide scrap
-Worn Whip of the Wolf
 Torch
 Apprentice's wand
 Manage inventory and shop

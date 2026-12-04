@@ -28,7 +28,7 @@ PNG or JPEG, up to 5 MB. Tokens are cut to a circle, so keep the face in the mid
 
 Strength
 -1
-8
+9
 Agility
 +2
 14
@@ -52,7 +52,7 @@ Armor Class 16
 
 Frost Armor 14 · Agility +2
 
-Wearing: Robe or vestmentsQuarterstaffLesser magic wand
+Wearing: Robe or vestmentsQuarterstaffLesser magic wandScout's Cloak of the Gorilla
 
 Racial traits
 
@@ -93,7 +93,7 @@ Skills
 ○ Persuasion +0
 Coins and items
 
-1g 50s 30c
+1g 50s 32c
 
 Dagger
 Book of lore
@@ -103,8 +103,7 @@ Parchment ×10
 Little bag of sand
 Small knife
 Runes of Teleportation ×2
-Matted fur
-Fine Warhammer of the Monkey
+Minor Healing Potion
 Torch
 Apprentice's wand
 Manage inventory and shop

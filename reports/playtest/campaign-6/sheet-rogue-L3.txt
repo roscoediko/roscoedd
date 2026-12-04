@@ -52,7 +52,7 @@ Armor Class 16
 
 Reinforced leather 12 · Agility +3 · Quickness +1
 
-Wearing: Reinforced leatherShortswordDaggerThrowing knife
+Wearing: Reinforced leatherShortswordDaggerThrowing knifeRough Sandals of Healing
 
 Racial traits
 
@@ -93,7 +93,7 @@ Skills
 ○ Persuasion +1
 Coins and items
 
-1g 55s 20c
+1g 55s 22c
 
 Daggers ×2
 Throwing knives ×6
@@ -108,8 +108,6 @@ Candle ×5
 Tinderbox
 Hempen rope (50 ft)
 Flash Powder ×2
-Broken fang
-Fine Shield of the Whale
 Torch
 Leather armor
 Manage inventory and shop

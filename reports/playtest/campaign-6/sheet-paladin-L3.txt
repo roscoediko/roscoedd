@@ -31,10 +31,10 @@ Strength
 17
 Agility
 +0
-11
+10
 Stamina
-+2
-15
++3
+16
 Intellect
 -1
 8
@@ -45,14 +45,14 @@ Presence
 +1
 12
 Proficiency +2
-HP 28
+HP 31
 Mana 4
 Technique +3, DC 11
 Armor Class 19
 
 Banded mail 17 · Shield +2
 
-Wearing: Banded mailShieldLongswordBandit's Cap of Agility
+Wearing: Banded mailLongswordRough Shield of Stamina
 
 Racial traits
 Advantage on Presence checks to influence Alliance factions (Diplomacy)
@@ -62,7 +62,7 @@ Longsword	+5	1d8 + 3 slashing	Versatile (1d10), Reroll 1s on damage
 Saving throws
 ○ Strength +3
 ○ Agility +0
-○ Stamina +2
+○ Stamina +3
 ○ Intellect -1
 ● Spirit +3
 ● Presence +3
@@ -87,7 +87,7 @@ Skills
 ● Persuasion +3
 Coins and items
 
-20c
+22c
 
 Holy symbol
 Blanket
@@ -98,7 +98,8 @@ Incense ×2
 Censer
 Vestments
 Waterskin
-Matted fur
+Linen Cloth ×11
+Shield
 Torch
 Chain mail
 Manage inventory and shop
