@@ -1,5 +1,68 @@
 # Playtest report
 
+Six simulated campaigns played through the real app in real browsers (a DM and four or five players at once), plus a full run of the planned campaign *The Defias Brotherhood* and the balance simulator's check of every fight in it. Each campaign builds a party in the character form, then:
+
+1. Checks the sheets, and sets up the map.
+2. Fights on the tabletop (players acting from their combat pages, the DM from the Battle screen).
+3. Shares the loot, and has everyone equip it and shop for gear.
+4. Levels everyone to 3rd, picks talents, and fights again.
+5. Spends downtime and earns renown, then shows handouts and an NPC.
+
+## The parties
+
+| Campaigns | Party | Specs |
+|---|---|---|
+| 1–3 | Horde: orc Warrior, troll Hunter, tauren Shaman, undead Warlock | Each campaign uses a different talent tree for everyone |
+| 4–6 | Alliance: night elf Druid, gnome Mage, human Paladin, dwarf Priest, night elf Rogue | Likewise, all three trees of each class |
+
+## Bugs found and fixed along the way
+
+These were found by the playtests and their follow-ups, and are all fixed:
+
+- **Combat and classes:**
+  - Throwing knives ignored Finesse.
+  - Mage Mana was missing its +2.
+  - Paladin Mana was missing its −6 (now Base Mana − 6, minimum 3).
+  - Monster stat blocks dropped the number before "(Agility save for half)".
+- **Loot and items:**
+  - Loot names read "Robe or vestments".
+  - Random weapons were named after their table entry ("Fist weapon (claws, knuckles)").
+  - 170 items said "no special rules": kit gear, reagents, crafted goods and drop-only wands. All are described now, and every item everywhere can be clicked.
+  - Gear saved without its catalog link showed a generic sack and couldn't be equipped. It's repaired when the server starts.
+  - A waterskin counted as a drink.
+  - The warlock's soul pouch wasn't a bag.
+  - A split recipe made potions called "Fire" and "Frost".
+- **Bags and shops:**
+  - New campaigns started with an open Trading post.
+  - The shop notice covered the Level up button on phones.
+  - Once starting packs were opened into their contents, rogues' and priests' bags were full on day one, so shops refused to sell to them. The emptied pack is now worn as a bag.
+- **Area spells:** area spells now place, roll and apply on the map; there's no friendly fire; and monster roars and stomps work like the other area abilities.
+
+## Balance notes
+
+- **Paladin Mana:** Base − 6 (minimum 3) + Spirit. The simulator confirmed the change: party days survived at level 2 went from 86.9% to 88.8%.
+- **Campaign 1's level-3 fight** (five hyenas, rated "Medium") took the whole party down once. It's a reminder that a pack of fast skirmishers punishes a party without a tank in front. The rating is unchanged; worth watching if more groups hit it.
+- ***The Defias Brotherhood* fights,** with four-hero parties in the simulator (60 fights each):
+  - Chapter 1 is easy (about 5% of the party's health per fight).
+  - Bosses bite: Mother Fang costs 37% and wins 87% of the time; Ragemaw costs 27%.
+  - The finale against VanCleef wins 82% of the time, costs 42% and drops about one hero. It was retuned twice to get there, from 22% (built for five players at the wrong level) and from 100%.
+
+## The Defias Brotherhood: a full run
+
+A party of four played every chapter in the app. They took 64 quests each and fought every planned fight. They looted, shopped, put on upgrades and levelled from 1st to 10th. **44 of 44 checks passed** ([run report](../campaigns/defias-brotherhood-run.md)).
+
+- Everyone ended Honored with Stormwind, wearing at least four magic items.
+- Every boss dropped its named treasure, and the last quest (VanCleef's letter) closed the story.
+- In the browser, the DM started a chapter from the Campaign page, and a player opened an NPC card with its portrait.
+
+## Coverage
+
+- **Characters and classes:** all nine classes in all three talent trees, eight races, character creation in the app's form, and levelling with talents.
+- **Combat:** fights on the tabletop with initiative, turn order and both sides' attacks.
+- **Gear and money:** loot and need rolls, equipping, shops, bags, and every item's description.
+- **Between fights:** downtime and renown, handouts, NPC cards, quests and the quest library.
+- **Campaigns:** the party roster, separate campaigns, and the planned campaign chapter by chapter.
+
 <!-- campaigns -->
 
 ## Campaign 1: Arms Warrior, Beast Mastery Hunter, Elemental Shaman, Affliction Warlock
