@@ -94,6 +94,12 @@ export function createVtt({ data, store, broadcast, pushLog, setEncounter }: Dep
   }
 
   function save(v: VttState) {
+    // Where the party stood right after the DM's change: undo puts them back only if they haven't moved since.
+    if (justSnapped) {
+      const s = v.scenes.find((x) => x.id === justSnapped!.scene.id);
+      justSnapped.after = Object.fromEntries((s?.tokens ?? []).filter((t) => t.kind === "character").map((t) => [t.id, { x: t.x, y: t.y, elevation: t.elevation }]));
+      justSnapped = null;
+    }
     store.saveVtt(v);
     push();
   }
@@ -171,7 +177,9 @@ export function createVtt({ data, store, broadcast, pushLog, setEncounter }: Dep
   }
 
   /** The DM's recent map changes, newest last (kept while the server runs). */
-  const undo: { label: string; scene: Scene }[] = [];
+  type UndoEntry = { label: string; scene: Scene; after?: Record<string, { x: number; y: number; elevation?: number }> };
+  const undo: UndoEntry[] = [];
+  let justSnapped: UndoEntry | null = null;
   const undoState = () => ({ next: undo.at(-1)?.label ?? null });
 
   async function handle(acc: Account, req: IncomingMessage, path: string, method: string, body: () => Promise<any>): Promise<unknown | undefined> {
@@ -198,7 +206,7 @@ export function createVtt({ data, store, broadcast, pushLog, setEncounter }: Dep
     // Undo (DM): remember the map as it was before each change the DM makes.
     if (dm && b.op !== "undo" && !NO_UNDO.has(b.op)) {
       const s = v.scenes.find((x) => x.id === b.sceneId);
-      if (s) { undo.push({ label: UNDO_LABEL[b.op] ?? b.op, scene: structuredClone(s) }); if (undo.length > 40) undo.shift(); }
+      if (s) { justSnapped = { label: UNDO_LABEL[b.op] ?? b.op, scene: structuredClone(s) }; undo.push(justSnapped); if (undo.length > 40) undo.shift(); }
     }
 
     switch (b.op) {
@@ -212,9 +220,17 @@ export function createVtt({ data, store, broadcast, pushLog, setEncounter }: Dep
         // Put the map back, but keep where the party stands now and what they've explored.
         const now = v.scenes[i];
         const restored = last.scene;
+        const was = new Map(restored.tokens.map((t) => [t.id, t]));
+        const same = (t: Scene["tokens"][number]) => { const a = last.after?.[t.id]; return a && a.x === t.x && a.y === t.y && a.elevation === t.elevation; };
         restored.tokens = [
           ...restored.tokens.filter((t) => t.kind !== "character"),
-          ...now.tokens.filter((t) => t.kind === "character"),
+          // The party stays, but a token the DM moved goes back unless its player has moved it since.
+          ...now.tokens.filter((t) => t.kind === "character").map((t) => {
+            const before = was.get(t.id);
+            if (!before || !same(t)) return t;
+            const { elevation: _e, ...rest } = t;
+            return { ...rest, x: before.x, y: before.y, ...(before.elevation != null ? { elevation: before.elevation } : {}) };
+          }),
         ];
         restored.explored = now.explored;
         v.scenes[i] = restored;

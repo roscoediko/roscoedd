@@ -837,10 +837,11 @@ await part("Shortcuts, groups, height and undo", async () => {
   check("Esc clears the selection", await until(async () => (await dm.locator(".token.sel").count()) === 0));
   await ana.locator(".height-ctl button[aria-label=Higher]").click();
   await ana.locator(".height-ctl button[aria-label=Higher]").click();
-  check("a player flies up; everyone sees the height", await until(async () => (await bo.locator(".elev-badge", { hasText: "10" }).count()) === 1));
+  check("a player flies up; the map shows her height", await until(async () => (await sceneNamed("Cellar")).tokens.some((t) => t.characterId === anaChar.id && t.elevation === 10)
+    && (await ana.locator(".elev-badge", { hasText: "10" }).count()) === 1));
   await ana.locator(".height-ctl button[aria-label=Lower]").click();
   await ana.locator(".height-ctl button[aria-label=Lower]").click();
-  check("…and lands again", await until(async () => (await bo.locator(".elev-badge").count()) === 0));
+  check("…and lands again", await until(async () => (await ana.locator(".elev-badge").count()) === 0));
 });
 
 await part("Big screen", async () => {

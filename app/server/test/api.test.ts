@@ -340,6 +340,13 @@ describe("the tabletop", () => {
     await call("/vtt", dm, "POST", { op: "undo", sceneId: scene });
     expect((await call("/vtt", dm)).json.vtt.scenes.find((s: any) => s.id === scene).tokens.some((t: any) => t.id === prop)).toBe(true);
     await call("/vtt", ana, "POST", { op: "elevate", sceneId: scene, tokenId: a.id, elevation: 0 });
+    // Undoing a move of the party puts them back, unless a player has moved since.
+    await call("/vtt", dm, "POST", { op: "moveMany", sceneId: scene, moves: [{ tokenId: a.id, x: 8, y: 8 }, { tokenId: b.id, x: 9, y: 8 }] });
+    await call("/vtt", ana, "POST", { op: "move", sceneId: scene, tokenId: a.id, x: 1, y: 8 });
+    await call("/vtt", dm, "POST", { op: "undo", sceneId: scene });
+    now = (await call("/vtt", dm)).json.vtt.scenes.find((s: any) => s.id === scene).tokens;
+    expect(now.find((t: any) => t.id === b.id)).toMatchObject({ x: 4, y: 3 });
+    expect(now.find((t: any) => t.id === a.id)).toMatchObject({ x: 1, y: 8 });
   });
   it("several maps: move everyone, or send one player to another map", async () => {
     const other = (await call("/vtt", dm, "POST", { op: "createScene", name: "Upstairs", cols: 10, rows: 10 })).json.scene.id;
