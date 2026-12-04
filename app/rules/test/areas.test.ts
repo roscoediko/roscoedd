@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { areaOfAbility, areaOfBoon, areaOfMonsterFeature, derive, resolveArea, rosterMonster, type AreaSpell } from "../src";
+import { areaOfAbility, areaOfBoon, areaOfMonsterFeature, continueChannel, derive, resolveArea, rosterMonster, useAbility, type AreaSpell } from "../src";
 import { data, make } from "./fixtures";
 
 /** Every area ability a class has at a level (with all its talents), by name. */
@@ -25,7 +25,12 @@ describe("area spells read from the rules", () => {
     expect(areas("priest", 12)["Prayer of Healing"]).toMatchObject({ targets: "allies", size: 30 });
     expect(areas("priest", 12)["Holy Nova"]).toMatchObject({ targets: "enemies", dice: expect.any(String), heal: expect.any(String) });
     expect(areas("druid", 14).Tranquility).toMatchObject({ targets: "allies", lasting: true });
-    expect(areas("paladin", 17)["Holy Wrath"].only).toEqual(["Undead"]);
+    expect(areas("paladin", 17)["Holy Wrath"].only).toEqual(["Undead", "Demon"]);
+    expect(areas("paladin", 17)["Turn Undead"].only).toEqual(["Undead"]);
+    // "You and each ally": the caster is healed too; Holy Nova's "each ally of your choice" isn't.
+    expect(areas("priest", 12)["Prayer of Healing"].healsCaster).toBe(true);
+    expect(areas("druid", 14).Tranquility.healsCaster).toBe(true);
+    expect(areas("priest", 12)["Holy Nova"].healsCaster).toBeUndefined();
     expect(areas("paladin", 17).Consecration).toMatchObject({ origin: "self", size: 10, lasting: true, targets: "enemies" });
   });
   it("conditions: Psychic Scream frightens, Challenging Shout taunts, Inferno stuns", () => {
@@ -33,6 +38,46 @@ describe("area spells read from the rules", () => {
     expect(areas("warrior", 9)["Challenging Shout"]).toMatchObject({ condition: "Taunted", targets: "enemies" });
     expect(areas("warlock", 17).Inferno.condition).toBe("Stunned");
     expect(areas("warlock", 17)["Howl of Terror"]).toMatchObject({ condition: "Frightened", save: { ability: "spi" }, origin: "self", size: 15 });
+  });
+  it("saves: 'half damage only' halves; Frost Nova's damage isn't saved against; Inferno rolls both its dice", () => {
+    expect(areas("warrior", 20)["Thunder Clap"].save).toMatchObject({ ability: "sta", half: true });
+    expect(areas("mage", 20)["Cone of Cold"].save).toMatchObject({ ability: "sta", half: true });
+    expect(areas("mage", 20)["Blast Wave"].save).toMatchObject({ half: true });
+    expect(areas("mage", 20)["Frost Nova"].save).toMatchObject({ ability: "agi", damageStands: true });
+    expect(areas("mage", 20)["Arcane Explosion"].save?.damageStands).toBeUndefined();
+    expect(areas("priest", 20)["Holy Nova"].save).toMatchObject({ half: false }); // "succeed ... or take": no damage on a success
+    expect(areas("priest", 20)["Holy Nova"].save?.damageStands).toBeUndefined();
+    const inferno = areas("warlock", 20).Inferno;
+    expect(inferno.save).toMatchObject({ ability: "sta", half: true });
+    expect(inferno.dice).toBe("4d10 + 4d10"); // bludgeoning plus Fire
+    // A successful save: Inferno halves, Frost Nova still deals all of it.
+    const ok = resolveArea(inferno, "party", [{ id: "i", name: "Imp", side: "monsters", saveBonus: 0 }], () => 0.99);
+    expect(ok.damage).toBe(80);
+    expect(ok.outcomes[0]).toMatchObject({ save: { ok: true }, damage: 40 });
+    const nova = resolveArea(areas("mage", 20)["Frost Nova"], "party", [{ id: "i", name: "Imp", side: "monsters", saveBonus: 0 }], () => 0.99);
+    expect(nova.outcomes[0]).toMatchObject({ save: { ok: true }, damage: nova.damage });
+    expect(nova.damage).toBeGreaterThan(0);
+    // Holy Wrath reaches the Imp (Demon) as well as the Ghoul (Undead), not the Wolf.
+    const wrath = resolveArea(areas("paladin", 20)["Holy Wrath"], "party", [
+      { id: "i", name: "Imp", side: "monsters", type: "Demon", saveBonus: 0 }, { id: "g", name: "Ghoul", side: "monsters", type: "Undead", saveBonus: 0 },
+      { id: "w", name: "Wolf", side: "monsters", type: "Beast", saveBonus: 0 }], () => 0.1);
+    expect(wrath.outcomes.map((o) => o.name)).toEqual(["Imp", "Ghoul"]);
+  });
+  it("continuing a channel costs its Mana again and the action, but not its once-per-rest use", () => {
+    const c = make("druid", 14, {});
+    const cast = useAbility(c, data, "tranquility", {});
+    expect(cast.error).toBeUndefined();
+    expect(useAbility(cast.character, data, "tranquility", {}).error).toMatch(/spent/); // once per rest
+    const go = continueChannel(cast.character, data, "tranquility");
+    expect(go.error).toBeUndefined();
+    const cost = c.state.resource - cast.character.state.resource;
+    expect(cost).toBeGreaterThan(0);
+    expect(go.character.state.resource).toBe(cast.character.state.resource - cost);
+    const broke = continueChannel({ ...cast.character, state: { ...cast.character.state, resource: 1 } }, data, "tranquility");
+    expect(broke.error).toMatch(/Not enough/);
+    const busy = continueChannel({ ...cast.character, state: { ...cast.character.state, inCombat: true, economy: { action: true, bonus: false, reaction: false } } }, data, "tranquility");
+    expect(busy.error).toMatch(/action/);
+    expect(continueChannel(make("mage", 9, {}), data, "frost-nova").error).toMatch(/isn't channeled/);
   });
   it("single targets and attack sweeps aren't areas", () => {
     const w = areas("warrior", 20), r = areas("rogue", 20), h = areas("hunter", 20), p = areas("priest", 20);

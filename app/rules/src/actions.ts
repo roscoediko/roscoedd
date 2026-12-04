@@ -202,6 +202,33 @@ export function useAbility(orig: Character, data: GameData, abilityId: string, o
   return done(c, `${c.name} uses ${parts.join(" ")}${tail}.`);
 }
 
+/**
+ * Keep a channeled spell going (Blizzard, Rain of Fire, Tranquility...). Chapter 2, Channeled: on a later
+ * turn you use your action to continue it and pay its Mana cost again. Not a new cast, so its cooldown,
+ * once-per-rest limit and reagents don't apply again.
+ */
+export function continueChannel(orig: Character, data: GameData, abilityId: string): Result {
+  const c = clone(orig);
+  const sheet = derive(c, data);
+  const known = sheet.abilities.find((k) => k.ability.id === abilityId);
+  if (!known) return fail(orig, "You don't know that ability at this level.");
+  const a = known.ability;
+  if (!a.meta.some((m) => /Channeled/i.test(m))) return fail(orig, `${a.name} isn't channeled: cast it again instead.`);
+  const eco = c.state.economy ?? freshEconomy();
+  if (c.state.inCombat && eco.action) return fail(orig, `You've already used your action this turn. (Tap the marker to free it if that's wrong.)`);
+  const cost = known.cost ?? 0;
+  const pool = poolOf(sheet, a.cost?.resource);
+  if (cost > 0 && !pool) return fail(orig, `You can't pay for ${a.name} in this form.`);
+  const have = pool === "form" ? c.state.formResource ?? 0 : c.state.resource;
+  const poolName = pool === "form" ? sheet.formResource!.name : sheet.resource.name;
+  if (cost > have) return fail(orig, `Not enough ${poolName} to continue ${a.name} (it costs ${cost} a round).`);
+  if (pool === "form") c.state.formResource = have - cost;
+  else c.state.resource -= cost;
+  if (pool === "resource" && sheet.resource.kind === "mana" && cost > 0) c.state.manaSpentThisTurn = true;
+  if (c.state.inCombat) c.state.economy = { ...eco, action: true };
+  return done(c, `${c.name} continues ${a.name}${cost ? ` for ${cost} ${poolName}` : ""}.`);
+}
+
 /** What a few spells do to your own sheet: Evocation, Life Tap, conjuring, Healthstones, Health Funnel. */
 function specialEffects(c: Character, data: GameData, sheet: Sheet, id: string, rank: number, dice: string | null, variant: string | undefined, amount?: number): { error?: string; note?: string } {
   const pb = sheet.proficiencyBonus;

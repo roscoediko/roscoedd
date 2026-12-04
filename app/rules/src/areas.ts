@@ -22,11 +22,17 @@ export interface AreaSpell {
   range?: number;
   /** Who it touches: the caster's foes, or allies (healing). No friendly fire: an area never harms the caster's side. */
   targets: "enemies" | "allies";
-  save?: { ability: "str" | "agi" | "sta" | "int" | "spi" | "pre"; dc: number; half: boolean };
+  /**
+   * The save. `half`: a success halves the damage (else it avoids it). `damageStands`: the damage lands either
+   * way and the save only avoids the condition (Frost Nova: "takes 1d6 Frost damage and must succeed...").
+   */
+  save?: { ability: "str" | "agi" | "sta" | "int" | "spi" | "pre"; dc: number; half: boolean; damageStands?: boolean };
   /** Damage dice, rolled once for everyone caught. */
   dice?: string;
   /** Healing dice for allies in it (Holy Nova, Prayer of Healing, Tranquility). */
   heal?: string;
+  /** "You and each ally...": the caster is healed too (Prayer of Healing, Tranquility). */
+  healsCaster?: boolean;
   /** A condition caught creatures get (on a failed save, if there is one). */
   condition?: string;
   /** Only affects these creature types (Turn Undead, Holy Wrath). */
@@ -72,7 +78,8 @@ function rest(text: string): Pick<AreaSpell, "targets" | "save" | "condition" | 
   const t = strip(text);
   const save = t.match(/(?:make|makes|succeed on) an? (?:DC \d+ )?(Strength|Agility|Stamina|Intellect|Spirit|Presence) sav(?:e|ing throw)/i);
   const cond = CONDITIONS.find((c) => new RegExp(`\\b(?:be|is|are|becomes?|falls?)\\s+(?:${c})\\b`, "i").test(t) || new RegExp(`\\bTaunted\\b`).test(t) && c === "Taunted");
-  const only = [...new Set([...t.matchAll(/\bEach (Undead|Demon)\b|\b(Undead) and (Demon)s?\b|\bEach (Undead)\b/g)].flatMap((m) => m.slice(1).filter(Boolean)))];
+  // "Each Undead and Demon within 20 feet": every type the phrase names (an alternation stops at the first).
+  const only = [...new Set([...t.matchAll(/\bEach ((?:Undead|Demon)s?(?: and (?:Undead|Demon)s?)*)\b/g)].flatMap((m) => m[1].split(" and ").map((x) => x.replace(/s$/, ""))))];
   const heals = /regains?/i.test(t);
   const hurts = /takes?\b[^.]*damage|damage/i.test(t);
   const targets: AreaSpell["targets"] = heals && !hurts ? "allies" : "enemies";
@@ -101,12 +108,20 @@ export function areaOfAbility(k: KnownAbility, dc: number): AreaSpell | null {
   const heals = /regains?/i.test(text);
   const hurts = /takes?[^.]*damage|damage[^.]*(?:or half|on a fail)/i.test(text);
   const healDice = heals ? text.match(/regains? (\d+d\d+(?: \+ your \w+ modifier)?)/i)?.[1] : undefined;
+  // "On a success, it takes half damage only" says the same as "or half as much on a success".
+  const half = /half as much|half damage|\bor half\b/i.test(text);
+  // Damage named before the save ("takes 1d6 Frost damage and must succeed on...") isn't saved against.
+  const damageStands = /takes \d+d\d+ [\w ]*?damage and must (?:succeed|make)/i.test(text);
+  // "4d10 bludgeoning damage plus 4d10 Fire damage" (Inferno): both parts are rolled.
+  const plus = text.match(/\d+d\d+ \w+ damage plus (\d+d\d+) \w+ damage/i)?.[1];
+  const hit = k.dice?.split(" / ")[0];
   return {
     name: a.name, school, color: schoolColor(school), ...sh, ...r,
-    ...(r.saveAbility ? { save: { ability: r.saveAbility as never, dc, half: /half as much/i.test(text) } } : {}),
+    ...(r.saveAbility ? { save: { ability: r.saveAbility as never, dc, half, ...(damageStands ? { damageStands } : {}) } } : {}),
     // The first dice are the hit (Flamestrike's "5d6 / 3d6" also lists the flames left burning).
-    ...(hurts && k.dice ? { dice: k.dice.split(" / ")[0] } : {}),
+    ...(hurts && hit ? { dice: plus ? `${hit} + ${plus}` : hit } : {}),
     ...(heals && !hurts && k.dice ? { heal: k.dice } : heals && healDice ? { heal: healDice.replace(/ \+ your \w+ modifier/i, "") } : {}),
+    ...(heals && /\byou and each\b/i.test(text) ? { healsCaster: true } : {}),
     lasting: /Channeled|each time you continue|for (?:\d+|three) rounds|consecrated/i.test(`${meta} ${text}`),
     text: a.text,
   };
@@ -183,7 +198,7 @@ export function resolveArea(a: AreaSpell, caster: "party" | "monsters", caught: 
       ok = d20 + t.saveBonus >= a.save.dc;
       o.save = { d20, total: d20 + t.saveBonus, ok };
     }
-    if (damage != null) o.damage = ok ? (a.save?.half ? Math.floor(damage / 2) : 0) : damage;
+    if (damage != null) o.damage = !ok || a.save?.damageStands ? damage : a.save?.half ? Math.floor(damage / 2) : 0;
     if (a.condition && !ok) o.condition = a.condition;
     if (o.damage || o.condition || o.save) outcomes.push(o);
   }

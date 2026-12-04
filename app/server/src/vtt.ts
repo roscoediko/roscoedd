@@ -6,7 +6,7 @@ import type { IncomingMessage, ServerResponse } from "node:http";
 import { extname } from "node:path";
 import {
   defaultGrid, derive, distanceFeet, diagonals, placeToken, spawn, upsert, exploreFrom, sceneViewers, sightActive, LAYERS, simplify, wallBetween, LIGHTS, type Pt, type Wall, sceneFor, raceSpeed, TEMPLATE_KINDS, current, overlaySize, snap, snapOverlay, TOKEN_COLORS, tokensForEncounter, vttView, freeSquares, monsterFamily, cleanAura, cleanWeather, burnKey, LIGHT_BURN, type Light,
-  areaOfAbility, areaOfBoon, areaOfMonsterFeature, resolveArea, useAbility, placeTotem, takeDamage, heal, toggleCondition, boonRank, findBoon, tokensInTemplate, type AreaSpell, type AreaTarget,
+  areaOfAbility, areaOfBoon, areaOfMonsterFeature, resolveArea, useAbility, continueChannel, placeTotem, takeDamage, heal, toggleCondition, boonRank, findBoon, tokensInTemplate, type AreaSpell, type AreaTarget,
   type Character, type Encounter, type Template, type GameData, type Layer, type Scene, type Token, type VttState,
 } from "@azeroth/rules";
 import { newId, type Account, type Store } from "./store";
@@ -206,7 +206,8 @@ export function createVtt({ data, store, broadcast, pushLog, setEncounter, saveC
   function rollArea(s: Scene, t: Template, casterToken?: string) {
     const a = t.area!;
     const e = store.getEncounter();
-    const caught = tokensInTemplate(s, t, s.tokens).filter((k) => k.id !== casterToken && k.layer !== "gm");
+    // The caster isn't caught in their own area, except by a heal that says "You and each ally".
+    const caught = tokensInTemplate(s, t, s.tokens).filter((k) => (k.id !== casterToken || a.healsCaster) && k.layer !== "gm");
     const targets: (AreaTarget & { ch?: Character })[] = [];
     for (const k of caught) {
       if (k.characterId) {
@@ -587,6 +588,7 @@ export function createVtt({ data, store, broadcast, pushLog, setEncounter, saveC
         const e = store.getEncounter();
         let area: AreaSpell | null = null, side: "party" | "monsters", caster: string, casterName: string;
         let tok: Token | undefined, paid: Character | undefined, paidMsg: string | undefined;
+        let from: NonNullable<Template["area"]>["source"];
         if (src.kind === "monster") {
           dmOnly();
           const entry = e.entries.find((x) => x.key === src.entryKey && x.monster);
@@ -605,10 +607,12 @@ export function createVtt({ data, store, broadcast, pushLog, setEncounter, saveC
             const boon = findBoon(c, data, "totem", String(src.id));
             area = boon && boon.level <= c.level ? areaOfBoon(boon, boonRank(c.level), sheet.dc) : null;
             if (area) { const r = placeTotem(c, data, boon!.id); if (r.error) throw new VttError(409, r.error); paid = r.character; paidMsg = r.message; }
+            if (area) from = { kind: "totem", id: boon!.id, element: boon!.element ?? "Earth" };
           } else {
             const k = sheet.abilities.find((x) => x.ability.id === src.id);
             area = k ? areaOfAbility(k, sheet.dc) : null;
             if (area) { const r = useAbility(c, data, k!.ability.id, {}); if (r.error) throw new VttError(409, r.error); paid = r.character; paidMsg = r.message; }
+            if (area) from = { kind: "ability", id: k!.ability.id };
           }
           side = "party"; caster = c.id; casterName = c.name;
           tok = s.tokens.find((t) => t.characterId === c.id);
@@ -630,10 +634,14 @@ export function createVtt({ data, store, broadcast, pushLog, setEncounter, saveC
         if (paid) saveCharacter(paid);
         // A blast is over in an instant: the last one stays (to read what it did) until the next spell lands.
         s.templates = (s.templates ?? []).filter((x) => !x.area || x.area.lasting);
+        // One totem per element (Chapter 4, Shaman): the new one replaces the old one's area on the map.
+        if (from?.kind === "totem") s.templates = s.templates.filter((x) => !(x.area?.caster === caster && x.area.source?.kind === "totem" && x.area.source.element === from!.element));
         if (s.templates.length >= 30) s.templates.shift();
         const t: Template = {
           id: newId(), kind: area.shape, x: Math.round(x * 2) / 2, y: Math.round(y * 2) / 2, size, angle, color: area.color,
-          by: acc.id, byName: acc.name, label: area.name, area: { ...area, side, caster },
+          by: acc.id, byName: acc.name, label: area.name, area: { ...area, side, caster, ...(from ? { source: from } : {}) },
+          // Cast (or a totem placed) this round: a lasting one goes off again from next round.
+          ...(e.active ? { round: e.round } : {}),
         };
         s.templates.push(t);
         if (paidMsg) pushLog(paidMsg, casterName);
@@ -647,8 +655,43 @@ export function createVtt({ data, store, broadcast, pushLog, setEncounter, saveC
         const t = (s.templates ?? []).find((x) => x.id === b.templateId);
         if (!t?.area) throw new VttError(404, "That area is gone.");
         if (!dm && t.by !== acc.id) throw new VttError(403, "Only whoever cast it (or the DM) can do that.");
-        const tok = s.tokens.find((k) => k.characterId === t.area!.caster || k.entryKey === t.area!.caster);
+        if (!dm && s.id !== sceneFor(v, acc.id)) throw new VttError(403, "You're not on that map.");
+        const a = t.area;
+        // A blast is over once it lands; only a channel, lingering ground or a totem goes off again.
+        if (!a.lasting) throw new VttError(409, `${a.name} is over: cast it again instead.`);
+        // At most once a round (a channel on your turn, a totem at its start); the DM can still correct things.
+        const e = store.getEncounter();
+        if (!dm && e.active && t.round === e.round) throw new VttError(409, `${a.name} has already gone off this round.`);
+        let paid: Character | undefined, paidMsg: string | undefined;
+        const c = a.source && a.side === "party" ? store.getCharacter(a.caster) : undefined;
+        if (a.source?.kind === "totem") {
+          // A replaced (or exploded) totem is gone: its area can't go off any more.
+          if (!c || c.state.totems?.[a.source.element ?? "Earth"] !== a.source.id) {
+            s.templates = s.templates!.filter((x) => x.id !== t.id);
+            save(v);
+            throw new VttError(409, `${a.name} isn't standing any more.`);
+          }
+        } else if (a.source?.kind === "ability" && c) {
+          // Continuing a channel costs its Mana again (and your action); lingering ground (Consecration) is free.
+          const k = derive(c, data).abilities.find((x) => x.ability.id === a.source!.id);
+          if (k?.ability.meta.some((m) => /Channeled/i.test(m))) {
+            const r = continueChannel(c, data, k.ability.id);
+            if (r.error) throw new VttError(409, r.error);
+            paid = r.character; paidMsg = r.message;
+          }
+        }
+        // "The totem is then destroyed" (Fire Nova): it goes off once, then it's gone.
+        const once = a.source?.kind === "totem" && /is then destroyed/i.test(a.text);
+        if (once && c) {
+          const { [a.source!.element ?? "Earth"]: _gone, ...rest } = c.state.totems ?? {};
+          paid = { ...c, state: { ...c.state, totems: rest } };
+        }
+        if (paid) saveCharacter(paid);
+        if (paidMsg) pushLog(paidMsg, paid!.name);
+        const tok = s.tokens.find((k) => k.characterId === a.caster || k.entryKey === a.caster);
         rollArea(s, t, tok?.id);
+        if (e.active) t.round = e.round;
+        if (once) s.templates = s.templates!.filter((x) => x.id !== t.id);
         save(v);
         return { template: t };
       }

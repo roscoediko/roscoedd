@@ -227,9 +227,15 @@ export interface Template {
   /** A spell's name on the map ("Blizzard"). */
   label?: string;
   /** A spell cast with it: rolled on everyone caught when it lands (and again each time a lasting one pulses). */
-  area?: AreaSpell & { side: "party" | "monsters"; caster: string };
+  area?: AreaSpell & {
+    side: "party" | "monsters"; caster: string;
+    /** The player's ability or totem it came from: a channel is paid for again, a totem must still stand. */
+    source?: { kind: "ability" | "totem"; id: string; element?: string };
+  };
   /** What the last roll did, one line per creature. */
   result?: string[];
+  /** The fight's round when it last went off: a lasting area goes off at most once a round. */
+  round?: number;
 }
 
 /**

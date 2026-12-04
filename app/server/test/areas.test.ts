@@ -13,7 +13,7 @@ const dataDir = join(dirname(fileURLToPath(import.meta.url)), "../../data");
 const read = (p: string) => JSON.parse(readFileSync(join(dataDir, p), "utf8"));
 const data = loadGameData({
   rules: read("rules.json"), races: read("races.json"), backgrounds: read("backgrounds.json"), items: read("items.json"), bestiary: read("bestiary.json"),
-  classIndex: read("classes/index.json"), classes: ["warrior", "rogue", "priest", "mage"].map((c) => read(`classes/${c}.json`)),
+  classIndex: read("classes/index.json"), classes: ["warrior", "rogue", "priest", "mage", "shaman"].map((c) => read(`classes/${c}.json`)),
 });
 
 let server: Server;
@@ -43,6 +43,13 @@ const hero = {
   baseScores: { str: 15, agi: 13, sta: 14, int: 8, spi: 10, pre: 12 }, racialIncreases: { str: 2, sta: 1 },
   equipment: { armor: "plate" }, money: 999999, kit: "a", weapon: "battleaxe", state: { hp: 999 },
 };
+
+/** Turn the initiative tracker until a new round starts. */
+async function nextRound(dm: string) {
+  const round = async () => (await call("/encounter", dm)).json.encounter.round;
+  const r = await round();
+  for (let i = 0; i < 50 && (await round()) === r; i++) await call("/encounter", dm, "POST", { op: "next" });
+}
 
 describe("area spells on the map", () => {
   it("a mage drops Blizzard: every creature inside takes the same roll, nobody outside does, and Mana is spent", async () => {
@@ -94,11 +101,19 @@ describe("area spells on the map", () => {
     expect(r.json.template.result).toHaveLength(2);
     expect(r.json.template.result.join(" ")).not.toMatch(/Durgha/);
     expect((await call(`/characters/${war.id}`, bo)).json.character.state.hp).toBe(warHp);
-    expect((await call(`/characters/${mage.id}`, ana)).json.character.state.resource).toBeLessThan(manaBefore);
-    // Channel it again next turn: it rolls again on whoever is still in it.
+    const manaAfterCast = (await call(`/characters/${mage.id}`, ana)).json.character.state.resource;
+    expect(manaAfterCast).toBeLessThan(manaBefore);
+    // Not again this round.
+    const again = await call("/vtt", ana, "POST", { op: "pulseArea", sceneId: scene, templateId: r.json.template.id });
+    expect(again.status).toBe(409);
+    expect(again.json.error).toMatch(/this round/);
+    // Channel it again next round: it rolls again on whoever is still in it, and costs its Mana again.
+    await nextRound(dm);
+    const manaCast = (await call(`/characters/${mage.id}`, ana)).json.character.state.resource;
     const p = await call("/vtt", ana, "POST", { op: "pulseArea", sceneId: scene, templateId: r.json.template.id });
     expect(p.status).toBe(200);
     expect((await hp())[ghouls[0].entryKey]).toBeLessThan(hurt[0]);
+    expect((await call(`/characters/${mage.id}`, ana)).json.character.state.resource).toBe(manaCast - (manaBefore - manaAfterCast));
     expect((await call("/log", ana)).json.log?.some?.((l: any) => /Blizzard/.test(l.text)) ?? true).toBe(true);
 
     // Frost Nova goes around the caster: only what's next to her.
@@ -127,5 +142,85 @@ describe("area spells on the map", () => {
     // The thrower itself isn't caught in its own blast.
     expect(boom.json.template.result.join(" ")).not.toMatch(/Ghoul/);
     expect((await hp())[ghouls[0].entryKey]).toBe(pal);
+  });
+
+  it("a group heal heals its caster; a blast can't be set off again; totems go off once a round, only while they stand, and only from the map you're on", async () => {
+    const dm = (await call("/login", undefined, "POST", { name: "Dm", pin: "1234" })).json.token;
+    const ana = (await call("/login", undefined, "POST", { name: "Ana", pin: "5678" })).json.token;
+    const bo = (await call("/login", undefined, "POST", { name: "Bo", pin: "0000" })).json.token;
+    const ad = (await call("/me", ana)).json;
+    await call("/encounter", dm, "POST", { op: "end" });
+    const scene = (await call("/vtt", dm, "POST", { op: "createScene", name: "Chapel", cols: 30, rows: 30 })).json.scene.id;
+    const other = (await call("/vtt", dm, "POST", { op: "createScene", name: "Crypt", cols: 30, rows: 30 })).json.scene.id;
+    await call("/vtt", dm, "POST", { op: "activate", sceneId: scene });
+    const toks = () => call("/vtt", dm).then((r) => r.json.vtt.scenes.find((s: any) => s.id === scene).tokens);
+    const place = async (characterId: string, x: number, y: number) => {
+      await call("/vtt", dm, "POST", { op: "addToken", sceneId: scene, characterId, x, y });
+      const t = (await toks()).find((k: any) => k.characterId === characterId);
+      await call("/vtt", dm, "POST", { op: "move", sceneId: scene, tokenId: t.id, x, y });
+    };
+    const hpOf = async (id: string, tok: string) => (await call(`/characters/${id}`, tok)).json.character.state.hp;
+
+    // Prayer of Healing: "You and each ally within 30 feet" - the priest is healed too.
+    const priest = (await call("/characters", ana, "POST", { ...hero, name: "Mender", race: "human", classId: "priest", level: 12, weapon: undefined, equipment: {},
+      baseScores: { str: 8, agi: 13, sta: 14, int: 10, spi: 15, pre: 12 }, racialIncreases: { spi: 2, sta: 1 } })).json.character;
+    const war = (await call("/characters", bo, "POST", { ...hero, name: "Brakk" })).json.character;
+    await place(priest.id, 4, 4); await place(war.id, 5, 4);
+    await call(`/characters/${priest.id}/action`, ana, "POST", { type: "damage", amount: 30 });
+    await call(`/characters/${war.id}/action`, bo, "POST", { type: "damage", amount: 30 });
+    const [pHp, wHp] = [await hpOf(priest.id, ana), await hpOf(war.id, bo)];
+    const prayer = await call("/vtt", ana, "POST", { op: "castArea", sceneId: scene, source: { kind: "ability", characterId: priest.id, id: "prayer-of-healing" } });
+    expect(prayer.status).toBe(200);
+    expect(prayer.json.template.result.join(" ")).toMatch(/Mender: heals \d+/);
+    expect(await hpOf(priest.id, ana)).toBeGreaterThan(pHp);
+    expect(await hpOf(war.id, bo)).toBeGreaterThan(wHp);
+
+    // Psychic Scream is over once it lands: no free re-rolls.
+    const nova = await call("/vtt", ana, "POST", { op: "castArea", sceneId: scene, source: { kind: "ability", characterId: priest.id, id: "psychic-scream" } });
+    expect(nova.json.error ?? nova.status).toBe(200);
+    const again = await call("/vtt", ana, "POST", { op: "pulseArea", sceneId: scene, templateId: nova.json.template.id });
+    expect(again.status).toBe(409);
+
+    // A shaman and an Ogre to burn.
+    const sham = (await call("/characters", ana, "POST", { ...hero, name: "Rakka", race: "orc", classId: "shaman", level: 20, weapon: undefined, equipment: {},
+      baseScores: { str: 12, agi: 10, sta: 14, int: 10, spi: 15, pre: 10 }, racialIncreases: { spi: 2, sta: 1 } })).json.character;
+    await place(sham.id, 10, 10);
+    const def = { name: "Ogre", level: 5, grade: "normal", type: "Giant", hp: 500, ac: 10, attacks: [], saves: -10, dc: 13, initBonus: 0, features: [] };
+    await call("/encounter", dm, "POST", { op: "addMonsters", def, count: 1, hidden: false });
+    const ogre = (await toks()).find((t: any) => t.kind === "monster");
+    await call("/vtt", dm, "POST", { op: "move", sceneId: scene, tokenId: ogre.id, x: 11, y: 11 });
+    const totem = (id: string) => call("/vtt", ana, "POST", { op: "castArea", sceneId: scene, source: { kind: "totem", characterId: sham.id, id }, x: 11, y: 10 });
+    const pulse = (t: any, tok = ana) => call("/vtt", tok, "POST", { op: "pulseArea", sceneId: scene, templateId: t.id });
+    const labels = async () => (await call("/vtt", dm)).json.vtt.scenes.find((x: any) => x.id === scene).templates.map((x: any) => x.label);
+
+    // Fire Nova replaces Magma (one Fire totem): Magma's area leaves the map.
+    const magma = (await totem("magma")).json.template;
+    expect(magma.label).toBe("Magma Totem");
+    const fn = (await totem("fire-nova")).json.template;
+    expect(await labels()).not.toContain("Magma Totem");
+    expect((await pulse(magma)).status).toBe(404);
+    // It goes off at the start of the shaman's next turn, not the round it was placed; then it's destroyed.
+    expect((await pulse(fn)).status).toBe(409);
+    await nextRound(dm);
+    expect((await pulse(fn)).status).toBe(200);
+    expect(await labels()).not.toContain("Fire Nova Totem");
+    expect((await call(`/characters/${sham.id}`, ana)).json.character.state.totems?.Fire).toBeUndefined();
+
+    // A totem replaced from the sheet is gone from the map's point of view too.
+    const m2 = (await totem("magma")).json.template;
+    await call(`/characters/${sham.id}/action`, ana, "POST", { type: "totem", id: "searing" });
+    await nextRound(dm);
+    const stale = await pulse(m2);
+    expect(stale.status).toBe(409);
+    expect(stale.json.error).toMatch(/isn't standing/);
+
+    // Only from the map you're on.
+    const m3 = (await totem("magma")).json.template;
+    await nextRound(dm);
+    await call("/vtt", dm, "POST", { op: "sendPlayer", accountId: ad.account.id, sceneId: other });
+    expect((await pulse(m3)).status).toBe(403);
+    await call("/vtt", dm, "POST", { op: "sendPlayer", accountId: ad.account.id, sceneId: null });
+    expect((await pulse(m3)).status).toBe(200);
+    expect((await pulse(m3)).status).toBe(409); // once a round
   });
 });
