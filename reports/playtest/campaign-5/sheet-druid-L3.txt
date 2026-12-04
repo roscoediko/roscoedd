@@ -12,7 +12,8 @@ Techniques
 Talents
 Rest
 Inventory
-Professions
+Downtime
+Quests
 Sheet
 Features
 Pictures
@@ -26,13 +27,13 @@ PNG or JPEG, up to 5 MB. Tokens are cut to a circle, so keep the face in the mid
 
 Strength
 +0
-11
+10
 Agility
 +2
 15
 Stamina
 +2
-14
+15
 Intellect
 +1
 12
@@ -46,9 +47,11 @@ Proficiency +2
 HP 24
 Mana 17
 Technique +5, DC 13
-Armor Class 15
+Armor Class 17
 
-Reinforced leather 12 · Agility +2 · Quickness +1
+Reinforced leather 12 · Agility +2 · Shield +2 · Quickness +1
+
+Wearing: Reinforced leatherQuarterstaffFine Shield of Stamina
 
 Racial traits
 
@@ -87,14 +90,17 @@ Skills
 ○ Persuasion -1
 Coins and items
 
-1g 55s 23c
+1g 55s 21c
 
 Dagger
 Sprig of mistletoe (druidic focus)
-Explorer's pack
+Bedroll
+Mess kit
+Tinderbox
+Waterskin
+Hempen rope (50 ft)
 Refreshing spring water ×4
-Chipped dagger
-Dull whetstone
+Gnawed bone
 Torch
 Leather armor
 Manage inventory and shop

@@ -12,6 +12,7 @@ Talents
 Rest
 Inventory
 Downtime
+Quests
 Sheet
 Features
 Pictures
@@ -48,6 +49,8 @@ Technique +4, DC 12
 Armor Class 14
 
 Leather armor 11 · Agility +1 · Shield +2
+
+Wearing: Leather armorShieldMace
 
 Racial traits
 
@@ -89,7 +92,11 @@ Coins and items
 20c
 
 Totem pouch (Earth Totem)
-Explorer's pack
+Bedroll
+Mess kit
+Tinderbox
+Waterskin
+Hempen rope (50 ft)
 Refreshing spring water ×4
 Manage inventory and shop
 Seer of Elder Rise

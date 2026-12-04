@@ -12,7 +12,8 @@ Techniques
 Talents
 Rest
 Inventory
-Professions
+Downtime
+Quests
 Sheet
 Features
 Pictures
@@ -35,7 +36,7 @@ Stamina
 14
 Intellect
 +1
-12
+13
 Spirit
 +3
 16
@@ -49,6 +50,8 @@ Technique +5, DC 13
 Armor Class 15
 
 Reinforced leather 12 · Agility +2 · Quickness +1
+
+Wearing: Reinforced leatherQuarterstaffPolished Pauldrons of the Owl
 
 Racial traits
 
@@ -87,15 +90,17 @@ Skills
 ○ Persuasion -1
 Coins and items
 
-1g 55s 21c
+1g 55s 26c
 
 Dagger
 Sprig of mistletoe (druidic focus)
-Explorer's pack
+Bedroll
+Mess kit
+Tinderbox
+Waterskin
+Hempen rope (50 ft)
 Refreshing spring water ×4
-Cracked claw
-Splintered tusk
-Rough Greatclub of Spirit
+Bent spoon
 Torch
 Leather armor
 Manage inventory and shop

@@ -12,7 +12,8 @@ Techniques
 Talents
 Rest
 Inventory
-Professions
+Downtime
+Quests
 Sheet
 Features
 Pictures
@@ -49,6 +50,8 @@ Technique +5, DC 13
 Armor Class 14
 
 Leather armor 11 · Agility +3
+
+Wearing: Leather armorHandaxeShortbow
 
 Racial traits
 Regeneration: +1 HP at the start of your turn while Bloodied
@@ -89,7 +92,11 @@ Coins and items
 
 Shortbow
 Rough arrow ×60
-Explorer's pack
+Bedroll
+Mess kit
+Tinderbox
+Waterskin
+Hempen rope (50 ft)
 Manage inventory and shop
 Echo Isles Headhunter
 

@@ -12,7 +12,8 @@ Techniques
 Talents
 Rest
 Inventory
-Professions
+Downtime
+Quests
 Sheet
 Features
 Pictures
@@ -44,11 +45,13 @@ Presence
 12
 Proficiency +2
 HP 12
-Mana 2
+Mana 4
 Technique +3, DC 11
 Armor Class 18
 
 Chain mail 16 · Shield +2
+
+Wearing: Chain mailShieldLongsword
 
 Racial traits
 Advantage on Presence checks to influence Alliance factions (Diplomacy)
@@ -86,7 +89,14 @@ Coins and items
 20c
 
 Holy symbol
-Priest's pack
+Blanket
+Candle ×10
+Tinderbox
+Alms box
+Incense ×2
+Censer
+Vestments
+Waterskin
 Manage inventory and shop
 Westfall Militia
 

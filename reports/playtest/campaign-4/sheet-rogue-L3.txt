@@ -12,7 +12,8 @@ Techniques
 Talents
 Rest
 Inventory
-Professions
+Downtime
+Quests
 Sheet
 Features
 Pictures
@@ -37,8 +38,8 @@ Intellect
 +1
 13
 Spirit
-+1
-12
++0
+11
 Presence
 +1
 12
@@ -46,9 +47,11 @@ Proficiency +2
 HP 24
 Energy 10
 Technique +5, DC 13
-Armor Class 16
+Armor Class 15
 
-Reinforced leather 12 · Agility +3 · Quickness +1
+Leather armor 11 · Agility +3 · Quickness +1
+
+Wearing: Leather armorShortswordDaggerThrowing knife
 
 Racial traits
 
@@ -66,7 +69,7 @@ Saving throws
 ● Agility +5
 ○ Stamina +2
 ● Intellect +3
-○ Spirit +1
+○ Spirit +0
 ○ Presence +1
 Skills
 ○ Athletics -1
@@ -78,26 +81,33 @@ Skills
 ○ Investigation +1
 ○ Nature +1
 ○ Religion +1
-○ Animal Handling +1
-● Insight +3
-○ Medicine +1
-◆ Perception +5
-○ Survival +1
+○ Animal Handling +0
+● Insight +2
+○ Medicine +0
+◆ Perception +4
+○ Survival +0
 ● Deception +3
 ○ Intimidation +1
 ○ Performance +1
 ○ Persuasion +1
 Coins and items
 
-1g 55s 22c
+2g 22c
 
 Daggers ×2
 Throwing knives ×6
 Thieves' tools
-Burglar's pack
+Crowbar
+Hammer (tool)
+Piton ×10
+Ball bearings
+String (10 ft)
+Bell
+Candle ×5
+Tinderbox
+Hempen rope (50 ft)
 Flash Powder ×2
-Torch
-Leather armor
+Bandit's Cuffs of the Eagle
 Manage inventory and shop
 Sentinel Recruit
 

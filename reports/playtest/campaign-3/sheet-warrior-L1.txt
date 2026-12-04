@@ -12,7 +12,8 @@ Techniques
 Talents
 Rest
 Inventory
-Professions
+Downtime
+Quests
 Sheet
 Features
 Pictures
@@ -49,6 +50,8 @@ Technique +5, DC 13
 Armor Class 18
 
 Chain mail 16 · Shield +2
+
+Wearing: Chain mailShieldLongswordThrowing knife
 
 Racial traits
 Advantage on saves to avoid or end Stunned (Hardiness)
@@ -88,7 +91,11 @@ Coins and items
 40c
 
 Throwing knives ×4
-Explorer's pack
+Bedroll
+Mess kit
+Tinderbox
+Waterskin
+Hempen rope (50 ft)
 Manage inventory and shop
 Wolf Rider of Durotar
 

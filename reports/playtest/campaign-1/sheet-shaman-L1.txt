@@ -92,7 +92,11 @@ Coins and items
 20c
 
 Totem pouch (Earth Totem)
-Explorer's pack
+Bedroll
+Mess kit
+Tinderbox
+Waterskin
+Hempen rope (50 ft)
 Refreshing spring water ×4
 Manage inventory and shop
 Seer of Elder Rise

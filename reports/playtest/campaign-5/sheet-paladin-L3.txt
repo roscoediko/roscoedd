@@ -12,7 +12,8 @@ Techniques
 Talents
 Rest
 Inventory
-Professions
+Downtime
+Quests
 Sheet
 Features
 Pictures
@@ -29,7 +30,7 @@ Strength
 17
 Agility
 +0
-10
+11
 Stamina
 +2
 15
@@ -49,6 +50,8 @@ Technique +3, DC 11
 Armor Class 19
 
 Banded mail 17 · Shield +2
+
+Wearing: Banded mailShieldLongswordWorn Cloak of Agility
 
 Racial traits
 Advantage on Presence checks to influence Alliance factions (Diplomacy)
@@ -83,13 +86,18 @@ Skills
 ● Persuasion +3
 Coins and items
 
-22c
+20c
 
 Holy symbol
-Priest's pack
-Chipped dagger
-Cloth I ×4
-Fine Heavy crossbow
+Blanket
+Candle ×10
+Tinderbox
+Alms box
+Incense ×2
+Censer
+Vestments
+Waterskin
+Matted fur
 Torch
 Chain mail
 Manage inventory and shop

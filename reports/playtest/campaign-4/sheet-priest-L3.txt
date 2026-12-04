@@ -11,7 +11,8 @@ Spells
 Talents
 Rest
 Inventory
-Professions
+Downtime
+Quests
 Sheet
 Features
 Pictures
@@ -48,6 +49,8 @@ Spell attack +4, DC 12
 Armor Class 13
 
 Inner Fire 13 · Agility +0
+
+Wearing: Robe or vestmentsMaceLesser magic wand
 
 Racial traits
 
@@ -87,12 +90,19 @@ Skills
 ○ Persuasion -1
 Coins and items
 
-1g 50s 32c
+1g 50s 31c
 
 Holy symbol
-Priest's pack
+Blanket
+Candle ×10
+Tinderbox
+Alms box
+Incense ×2
+Censer
+Vestments
+Waterskin
 Refreshing spring water ×4
-Ridge Scimitar of the Owl
+Rough Pike of the Wolf
 Torch
 Apprentice's wand
 Manage inventory and shop

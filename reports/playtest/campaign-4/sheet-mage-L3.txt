@@ -12,7 +12,8 @@ Techniques
 Talents
 Rest
 Inventory
-Professions
+Downtime
+Quests
 Sheet
 Features
 Pictures
@@ -32,7 +33,7 @@ Agility
 14
 Stamina
 +2
-15
+14
 Intellect
 +3
 17
@@ -49,6 +50,8 @@ Technique +5, DC 13
 Armor Class 15
 
 Frost Armor 13 · Agility +2
+
+Wearing: Robe or vestmentsQuarterstaffLesser magic wand
 
 Racial traits
 
@@ -89,12 +92,18 @@ Skills
 ○ Persuasion +0
 Coins and items
 
-1g 50s 32c
+1g 50s 31c
 
 Dagger
-Scholar's pack
+Book of lore
+Ink
+Ink pen
+Parchment ×10
+Little bag of sand
+Small knife
 Runes of Teleportation ×2
-Moth-eaten gloves
+Cloth I
+Ridge Chain mail of the Falcon
 Torch
 Apprentice's wand
 Manage inventory and shop

@@ -12,7 +12,8 @@ Techniques
 Talents
 Rest
 Inventory
-Professions
+Downtime
+Quests
 Sheet
 Features
 Pictures
@@ -46,9 +47,11 @@ Proficiency +2
 HP 24
 Energy 10
 Technique +5, DC 13
-Armor Class 16
+Armor Class 15
 
-Reinforced leather 12 · Agility +3 · Quickness +1
+Leather armor 11 · Agility +3 · Quickness +1
+
+Wearing: Leather armorShortswordDaggerThrowing knife
 
 Racial traits
 
@@ -89,17 +92,23 @@ Skills
 ○ Persuasion +1
 Coins and items
 
-1g 55s 22c
+2g 21c
 
 Daggers ×2
 Throwing knives ×6
 Thieves' tools
-Burglar's pack
+Crowbar
+Hammer (tool)
+Piton ×10
+Ball bearings
+String (10 ft)
+Bell
+Candle ×5
+Tinderbox
+Hempen rope (50 ft)
 Flash Powder ×2
-Reinforced leather
-Scout's Club of Spirit
-Torch
-Leather armor
+Matted fur
+Rough Javelin of the Eagle
 Manage inventory and shop
 Sentinel Recruit
 

@@ -92,7 +92,11 @@ Coins and items
 
 Shortbow
 Rough arrow ×60
-Explorer's pack
+Bedroll
+Mess kit
+Tinderbox
+Waterskin
+Hempen rope (50 ft)
 Manage inventory and shop
 Echo Isles Headhunter
 

@@ -12,7 +12,8 @@ Techniques
 Talents
 Rest
 Inventory
-Professions
+Downtime
+Quests
 Sheet
 Features
 Pictures
@@ -49,6 +50,8 @@ Technique +5, DC 13
 Armor Class 15
 
 Leather armor 11 · Agility +3 · Quickness +1
+
+Wearing: Leather armorShortswordDaggerThrowing knife
 
 Racial traits
 
@@ -94,7 +97,15 @@ Coins and items
 Daggers ×2
 Throwing knives ×6
 Thieves' tools
-Burglar's pack
+Crowbar
+Hammer (tool)
+Piton ×10
+Ball bearings
+String (10 ft)
+Bell
+Candle ×5
+Tinderbox
+Hempen rope (50 ft)
 Flash Powder ×2
 Manage inventory and shop
 Sentinel Recruit

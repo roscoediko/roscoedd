@@ -89,13 +89,17 @@ Skills
 ○ Persuasion +0
 Coins and items
 
-2g 19c
+2g 20c
 
 Totem pouch (Earth Totem)
-Explorer's pack
+Bedroll
+Mess kit
+Tinderbox
+Waterskin
+Hempen rope (50 ft)
 Refreshing spring water ×4
-Gnawed bone
-Ridge Throwing axe
+Torn hide scrap
+Fine Dart of the Monkey
 Torch
 Leather armor
 Manage inventory and shop

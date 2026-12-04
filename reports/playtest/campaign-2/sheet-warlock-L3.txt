@@ -13,6 +13,7 @@ Talents
 Rest
 Inventory
 Downtime
+Quests
 Sheet
 Features
 Pictures
@@ -26,13 +27,13 @@ PNG or JPEG, up to 5 MB. Tokens are cut to a circle, so keep the face in the mid
 
 Strength
 -1
-9
+8
 Agility
 +1
 12
 Stamina
 +2
-14
+15
 Intellect
 +3
 17
@@ -49,6 +50,8 @@ Technique +5, DC 13
 Armor Class 11
 
 Robe or vestments 10 · Agility +1
+
+Wearing: Robe or vestmentsDaggerLesser magic wandWorn Pants of the Eagle
 
 Racial traits
 
@@ -91,9 +94,14 @@ Coins and items
 
 2g 30c
 
-Scholar's pack
+Book of lore
+Ink
+Ink pen
+Parchment ×10
+Little bag of sand
+Small knife
 Small soul pouch
-Minor Healing Potion
+Cracked claw
 Torch
 Apprentice's wand
 Manage inventory and shop

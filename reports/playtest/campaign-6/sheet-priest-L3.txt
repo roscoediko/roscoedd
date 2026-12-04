@@ -11,7 +11,8 @@ Spells
 Talents
 Rest
 Inventory
-Professions
+Downtime
+Quests
 Sheet
 Features
 Pictures
@@ -28,7 +29,7 @@ Strength
 14
 Agility
 +0
-10
+11
 Stamina
 +3
 16
@@ -45,9 +46,11 @@ Proficiency +2
 HP 23
 Mana 16
 Spell attack +4, DC 12
-Armor Class 13
+Armor Class 16
 
-Inner Fire 13 · Agility +0
+Chain mail 16
+
+Wearing: MaceLesser magic wandFine Chain mail of the Tiger
 
 Racial traits
 
@@ -87,13 +90,20 @@ Skills
 ○ Persuasion -1
 Coins and items
 
-1g 50s 30c
+1g 50s 32c
 
 Holy symbol
-Priest's pack
+Blanket
+Candle ×10
+Tinderbox
+Alms box
+Incense ×2
+Censer
+Vestments
+Waterskin
 Refreshing spring water ×4
-Cracked claw
-Bandit's Glaive
+Moth-eaten gloves
+Robe or vestments
 Torch
 Apprentice's wand
 Manage inventory and shop

@@ -12,7 +12,8 @@ Techniques
 Talents
 Rest
 Inventory
-Professions
+Downtime
+Quests
 Sheet
 Features
 Pictures
@@ -49,6 +50,8 @@ Technique +5, DC 13
 Armor Class 11
 
 Robe or vestments 10 · Agility +1
+
+Wearing: Robe or vestmentsDaggerApprentice's wand
 
 Racial traits
 
@@ -91,7 +94,12 @@ Coins and items
 
 30c
 
-Scholar's pack
+Book of lore
+Ink
+Ink pen
+Parchment ×10
+Little bag of sand
+Small knife
 Small soul pouch
 Manage inventory and shop
 Risen Noble of Lordaeron

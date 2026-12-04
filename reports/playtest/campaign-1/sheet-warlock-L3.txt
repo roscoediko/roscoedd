@@ -92,12 +92,17 @@ Skills
 ● Persuasion +2
 Coins and items
 
-2g 29c
+2g 30c
 
-Scholar's pack
+Book of lore
+Ink
+Ink pen
+Parchment ×10
+Little bag of sand
+Small knife
 Small soul pouch
-Splintered tusk
-Fine Dagger of Healing
+Gnawed bone
+Sentry's Glaive
 Torch
 Apprentice's wand
 Manage inventory and shop

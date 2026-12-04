@@ -12,7 +12,8 @@ Techniques
 Talents
 Rest
 Inventory
-Professions
+Downtime
+Quests
 Sheet
 Features
 Pictures
@@ -49,6 +50,8 @@ Technique +5, DC 13
 Armor Class 15
 
 Reinforced leather 12 · Agility +2 · Quickness +1
+
+Wearing: Reinforced leatherQuarterstaff
 
 Racial traits
 
@@ -91,10 +94,14 @@ Coins and items
 
 Dagger
 Sprig of mistletoe (druidic focus)
-Explorer's pack
+Bedroll
+Mess kit
+Tinderbox
+Waterskin
+Hempen rope (50 ft)
 Refreshing spring water ×4
-Dull whetstone
-Sturdy Dart of Strength
+Frayed belt
+Bandit's Shield of Intellect
 Torch
 Leather armor
 Manage inventory and shop

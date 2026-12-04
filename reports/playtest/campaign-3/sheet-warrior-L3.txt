@@ -12,7 +12,8 @@ Techniques
 Talents
 Rest
 Inventory
-Professions
+Downtime
+Quests
 Sheet
 Features
 Pictures
@@ -38,7 +39,7 @@ Intellect
 8
 Spirit
 +1
-13
+12
 Presence
 +0
 10
@@ -49,6 +50,8 @@ Technique +5, DC 13
 Armor Class 19
 
 Banded mail 17 · Shield +2
+
+Wearing: Banded mailShieldLongswordThrowing knifeSentry's Shoulderpads of Sorcery
 
 Racial traits
 Advantage on saves to avoid or end Stunned (Hardiness)
@@ -85,11 +88,15 @@ Skills
 ○ Persuasion +0
 Coins and items
 
-50s 39c
+50s 41c
 
 Throwing knives ×4
-Explorer's pack
-Splintered tusk
+Bedroll
+Mess kit
+Tinderbox
+Waterskin
+Hempen rope (50 ft)
+Bent spoon
 Torch
 Chain mail
 Manage inventory and shop

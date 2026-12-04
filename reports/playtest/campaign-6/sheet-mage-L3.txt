@@ -12,7 +12,8 @@ Techniques
 Talents
 Rest
 Inventory
-Professions
+Downtime
+Quests
 Sheet
 Features
 Pictures
@@ -26,7 +27,7 @@ PNG or JPEG, up to 5 MB. Tokens are cut to a circle, so keep the face in the mid
 
 Strength
 -1
-9
+8
 Agility
 +2
 14
@@ -49,6 +50,8 @@ Technique +5, DC 13
 Armor Class 16
 
 Frost Armor 14 · Agility +2
+
+Wearing: Robe or vestmentsQuarterstaffLesser magic wand
 
 Racial traits
 
@@ -89,12 +92,18 @@ Skills
 ○ Persuasion +0
 Coins and items
 
-1g 50s 30c
+1g 50s 32c
 
 Dagger
-Scholar's pack
+Book of lore
+Ink
+Ink pen
+Parchment ×10
+Little bag of sand
+Small knife
 Runes of Teleportation ×2
-Splintered tusk
+Greataxe
+Polished Hide of the Owl
 Torch
 Apprentice's wand
 Manage inventory and shop

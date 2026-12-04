@@ -12,7 +12,8 @@ Techniques
 Talents
 Rest
 Inventory
-Professions
+Downtime
+Quests
 Sheet
 Features
 Pictures
@@ -49,6 +50,8 @@ Technique +5, DC 13
 Armor Class 12
 
 Robe or vestments 10 · Agility +2
+
+Wearing: Robe or vestmentsQuarterstaffApprentice's wand
 
 Racial traits
 
@@ -92,7 +95,12 @@ Coins and items
 30c
 
 Dagger
-Scholar's pack
+Book of lore
+Ink
+Ink pen
+Parchment ×10
+Little bag of sand
+Small knife
 Runes of Teleportation ×2
 Manage inventory and shop
 Tinkers' Guild Inventor

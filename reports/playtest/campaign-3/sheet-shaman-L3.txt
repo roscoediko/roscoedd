@@ -11,7 +11,8 @@ Techniques
 Talents
 Rest
 Inventory
-Professions
+Downtime
+Quests
 Sheet
 Features
 Pictures
@@ -25,7 +26,7 @@ PNG or JPEG, up to 5 MB. Tokens are cut to a circle, so keep the face in the mid
 
 Strength
 +2
-14
+15
 Agility
 +1
 12
@@ -34,7 +35,7 @@ Stamina
 16
 Intellect
 -1
-9
+8
 Spirit
 +2
 15
@@ -48,6 +49,8 @@ Technique +4, DC 12
 Armor Class 16
 
 Chain shirt 13 · Agility +1 · Shield +2
+
+Wearing: Chain shirtShieldMaceBandit's Mantle of the Bear
 
 Racial traits
 
@@ -86,11 +89,16 @@ Skills
 ○ Persuasion +0
 Coins and items
 
-2g 19c
+2g 20c
 
 Totem pouch (Earth Totem)
-Explorer's pack
+Bedroll
+Mess kit
+Tinderbox
+Waterskin
+Hempen rope (50 ft)
 Refreshing spring water ×4
+Cloth I ×2
 Torch
 Leather armor
 Manage inventory and shop
