@@ -98,7 +98,7 @@ def main():
     ap.add_argument("--only", help="comma-separated icon names (default: all)")
     ap.add_argument("--force", action="store_true", help="redo icons that already exist")
     ap.add_argument("--quality", default="medium", choices=["low", "medium", "high"])
-    ap.add_argument("--model", default=os.environ.get("ICON_MODEL", "gpt-image-1"))
+    ap.add_argument("--model", default=os.environ.get("ICON_MODEL", "gpt-image-2"))
     ap.add_argument("--list", action="store_true", help="print what would be made and stop")
     a = ap.parse_args()
 
