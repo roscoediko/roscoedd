@@ -31,18 +31,16 @@ describe("every item says what it is", () => {
     const bad: string[] = [];
     for (const p of data.professions) for (const r of p.recipes) {
       for (const o of recipeOutputs(data, r)) if (!described(o)) bad.push(`${p.id} makes ${o.name}`);
-      const req = parseMaterials(r.materials ?? "", p.id);
-      for (const m of req.mats) if (!described({ name: matName(m.type, m.tier), ref: matRef(m.type, m.tier) })) bad.push(`${p.id} needs ${matName(m.type, m.tier)}`);
-      for (const n of req.named) if (!described({ name: n.name })) bad.push(`${p.id} needs ${n.name}`);
+      for (const n of parseMaterials(r.materials ?? "", p.id, data).items) if (!described({ name: n.name, ref: n.ref })) bad.push(`${p.id} needs ${n.name}`);
     }
     expect(bad).toEqual([]);
   });
-  it("split recipe names make whole item names (Fire Protection Potion, not just Fire)", () => {
-    const r = data.professions.find((p) => p.id === "alchemy")!.recipes.find((x) => /^Fire \/ Frost/.test(x.name))!;
-    expect(recipeOutputs(data, r).map((o) => o.name)).toEqual(["Fire Protection Potion", "Frost Protection Potion", "Shadow Protection Potion", "Nature Protection Potion", "Arcane Protection Potion"]);
-    expect(itemInfo(data, { name: "Frost Protection Potion" }).detail).toMatch(/Alchemy.*absorbed/);
-    const av = data.professions.find((p) => p.id === "first-aid")!.recipes.find((x) => /^Anti-Venom/.test(x.name))!;
-    expect(recipeOutputs(data, av).map((o) => o.name)).toEqual(["Anti-Venom", "Powerful Anti-Venom"]);
+  it("split recipe names make whole item names (Rough Weightstone, not just Weightstone)", () => {
+    const r = data.professions.find((p) => p.id === "blacksmithing")!.recipes.find((x) => /^Rough Sharpening Stone \//.test(x.name))!;
+    expect(recipeOutputs(data, r).map((o) => o.name)).toEqual(["Rough Sharpening Stone", "Rough Weightstone"]);
+    expect(itemInfo(data, { name: "Frost Protection Potion" }).detail).toMatch(/Alchemy.*Frost/);
+    const av = data.professions.find((p) => p.id === "leatherworking")!.recipes.find((x) => /^Light Quiver/.test(x.name))!;
+    expect(recipeOutputs(data, av).map((o) => o.name)).toEqual(["Light Quiver", "Small Ammo Pouch"]);
   });
   it("named items aren't mistaken for kit lamp oil, water or rations; the kit phrases still are", () => {
     const g = (n: string) => guessRef(n, data);

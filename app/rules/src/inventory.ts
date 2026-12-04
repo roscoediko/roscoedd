@@ -1,5 +1,6 @@
 // Bags, gear and shopping (Chapter 6): buy at the listed price, sell at a quarter, equip and unequip.
 
+import { SUPPLIES, materialDetail, materialRef } from "./materials";
 import { catalog, emptyPack, guessRef, newUid, normalizeInventory, packContents } from "./items";
 import { lootSummary } from "./gear";
 import { materialInfo, recipeOutputs, parseMaterials, RANK_NAMES } from "./professions";
@@ -48,7 +49,9 @@ export function shopItems(data: GameData): ShopItem[] {
     detail: `${a.kind === "arrow" ? "Arrows (bows, crossbows)" : "Bullets (guns)"}, Tier ${a.tier}: +${a.bonus} damage. Level ${a.level}+. Half your arrows come back after a fight.` }));
   const bags = (i.bags ?? []).map((b) => ({ ref: `bag:${b.id}`, name: b.name, group: "Bags", price: parsePrice(b.price ?? undefined), detail: bagText(b) }));
   const lights = (i.lights ?? []).map((l) => ({ ref: `light:${l.id}`, name: l.name, group: "Light", price: parsePrice(l.price), detail: lightText(l) }));
-  return [...consumables, ...[...weapons, ...armor, ...wands, ...ammo, ...bags, ...lights].filter((x): x is ShopItem => x.price != null)];
+  // A trade supplies merchant: vials, thread, flux, salt, spices, coal and wood for crafters (Chapter 5, Vendor supplies).
+  const supplies = SUPPLIES.map((m) => ({ ref: materialRef(m.id), name: m.name, group: "Trade supplies", price: m.price, detail: materialDetail(m) }));
+  return [...consumables, ...[...weapons, ...armor, ...wands, ...ammo, ...bags, ...lights].filter((x): x is ShopItem => x.price != null), ...supplies];
 }
 
 /** "Torch: bright light 20 ft, dim light 20 ft more. Burns 1 hour." */
@@ -347,7 +350,7 @@ function craftedInfo(data: GameData, name: string): ReturnType<typeof itemInfo> 
     for (const p of data.professions ?? []) for (const r of p.recipes ?? []) {
       const what = `Made by ${p.name} (${RANK_NAMES[r.rank] ?? "recipe"}${r.star ? ", ★ rare recipe" : ""}). ${strip(r.effect)}`;
       for (const o of [...recipeOutputs(data, r), { name: r.name }]) if (!idx.made.has(o.name.toLowerCase())) idx.made.set(o.name.toLowerCase(), what);
-      for (const n of parseMaterials(r.materials ?? "", p.id).named) {
+      for (const n of parseMaterials(r.materials ?? "", p.id, data).items.filter((x) => !x.ref)) {
         const k = n.name.toLowerCase();
         if (!idx.used.has(k)) idx.used.set(k, `A crafting material: ${p.name} uses it for ${r.name}. Find it as loot or buy it where your DM says.`);
       }

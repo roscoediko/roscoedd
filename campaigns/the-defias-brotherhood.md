@@ -240,10 +240,10 @@ The story quests come first; the rest are side work from the Quest Library. Rewa
 | Lights in the Tower | 3 | Magus Orrin Vale | Kill 2 Defias Wizards near the Tower of Azora and report what they were after. | 25c; choice of Scout's Shield of the Owl / Polished Charm of the Falcon / Worn Handaxe; +1 Stormwind |
 | Pork for the Pot | 2 | Cook Ambrose Penn | Bring back 6 boar haunches from the forest's boars. | 15c; choice of Minor Healing Potion ×2 / Linen bandage ×3 / Tough jerky ×5; +1 Stormwind |
 | A Taste of Home | 2 | Cook Ambrose Penn | Cook 3 Roasted Boar Meat for the inn's travellers. | 15c; choice of Minor Healing Potion ×2 / Linen bandage ×3 / Tough jerky ×5; +1 Stormwind |
-| Peacebloom for the Healers | 2 | Sister Imogen Vance | Gather 6 Herbs I for the abbey's herb room. | 15c; choice of Minor Healing Potion ×2 / Linen bandage ×3 / Tough jerky ×5; +1 Stormwind |
-| Copper for the Smithy | 2 | Smith Argus Tull | Mine 5 Ore I for Goldshire's smith. | 15c; choice of Minor Healing Potion ×2 / Linen bandage ×3 / Tough jerky ×5; +1 Stormwind |
-| Hides for Winter | 2 | Tanner Marla Stoke | Skin and bring 5 Leather I. | 15c; choice of Minor Healing Potion ×2 / Linen bandage ×3 / Tough jerky ×5; +1 Stormwind |
-| Crystal Lake Catch | 2 | Old Pell the Fisherman | Catch 5 Fish I at Crystal Lake. | 15c; choice of Minor Healing Potion ×2 / Linen bandage ×3 / Tough jerky ×5; +1 Stormwind |
+| Peacebloom for the Healers | 2 | Sister Imogen Vance | Gather 10 Peacebloom for the abbey's herb room. | 15c; choice of Minor Healing Potion ×2 / Linen bandage ×3 / Tough jerky ×5; +1 Stormwind |
+| Copper for the Smithy | 2 | Smith Argus Tull | Mine 10 Copper Ore for Goldshire's smith. | 15c; choice of Minor Healing Potion ×2 / Linen bandage ×3 / Tough jerky ×5; +1 Stormwind |
+| Hides for Winter | 2 | Tanner Marla Stoke | Skin and bring 10 Light Leather. | 15c; choice of Minor Healing Potion ×2 / Linen bandage ×3 / Tough jerky ×5; +1 Stormwind |
+| Crystal Lake Catch | 2 | Old Pell the Fisherman | Catch 10 Longjaw Mud Snapper at Crystal Lake. | 15c; choice of Minor Healing Potion ×2 / Linen bandage ×3 / Tough jerky ×5; +1 Stormwind |
 | Gurgles at the Shore | 3 | Old Pell the Fisherman | Kill 8 Murlocs along the shores of Crystal Lake. | 25c; choice of Rough Drape of the Eagle / Sentry's Gauntlets of the Owl / Worn Throwing knife; +1 Stormwind |
 | The Grey Wolf of Eastvale (group) | 3 | Woodsman Bram Fell | Hunt Gruff Swiftbite, the old wolf terrorizing Eastvale. | 25c; choice of Fine Shield of the Wolf / Scout's Scale mail of Intellect / Rough Mantle of the Tiger; +1 Stormwind |
 | Honey and Claws | 3 | Woodsman Bram Fell | Bring 4 bear claws from the black bears of the eastern woods. | 25c; choice of Bandit's Shield of the Owl / Fine Girdle of Spirit / Sturdy Plate of the Falcon; +1 Stormwind |
@@ -369,8 +369,8 @@ The story quests come first; the rest are side work from the Quest Library. Rewa
 | New in the City | 1 | Guard Thomas Reed | Visit the Trade District, the Cathedral of Light and Stormwind Keep. | 15c; +1 Stormwind |
 | Letters for the Canals | 2 | Postmaster Edwina Bright | Deliver 3 letters along Stormwind's canals. | 23c; +1 Stormwind |
 | Bandages for the Cathedral (repeatable) | 3 | Sister Mireille | Bring 6 Linen bandages to the Cathedral's infirmary. | 13c; choice of Ridge Talisman of Stamina / Bandit's Choker of Spirit / Worn Spaulders of Strength; +1 Stormwind |
-| Ore for the Dwarven District (repeatable) | 3 | Forgemaster Brom Hardanvil | Bring 8 Ore I to the Dwarven District forges. | 13c; choice of Bandit's Mace of the Monkey / Worn Banded mail of Spirit / Sturdy Mace of the Wolf; +1 Stormwind |
-| Cloth for the Poor (repeatable) | 3 | Almoner Hesper Wynn | Donate 10 Cloth I to Stormwind's poor. | 13c; choice of Bandit's Fist weapon of the Bear / Scout's Band of Intellect / Bandit's Javelin of Command; +1 Stormwind |
+| Ore for the Dwarven District (repeatable) | 3 | Forgemaster Brom Hardanvil | Bring 12 Copper Ore to the Dwarven District forges. | 13c; choice of Bandit's Mace of the Monkey / Worn Banded mail of Spirit / Sturdy Mace of the Wolf; +1 Stormwind |
+| Cloth for the Poor (repeatable) | 3 | Almoner Hesper Wynn | Donate 20 Linen Cloth to Stormwind's poor. | 13c; choice of Bandit's Fist weapon of the Bear / Scout's Band of Intellect / Bandit's Javelin of Command; +1 Stormwind |
 | Steel and Discipline (warrior only) | 2 | Captain Harlan Bricksteel | Spar with the barracks sergeant, then kill 3 Defias Thugs. | 15c; choice of Minor Healing Potion ×2 / Linen bandage ×3 / Tough jerky ×5; +1 Stormwind |
 | The Light's Errand (paladin only) | 2 | Brother Sammuel Ward | Tend the wounded at the Cathedral and bring 3 Linen bandages. | 15c; choice of Minor Healing Potion ×2 / Linen bandage ×3 / Tough jerky ×5; +1 Stormwind |
 | Lifting a Ledger (rogue only) | 2 | Maera Ashwhisper | Lift a ledger from a Defias contact in the Trade District without being seen. | 15c; choice of Minor Healing Potion ×2 / Linen bandage ×3 / Tough jerky ×5; +1 Stormwind |
@@ -378,7 +378,7 @@ The story quests come first; the rest are side work from the Quest Library. Rewa
 | A Matter of Focus (mage only) | 2 | Archmage Elena Kael | Recover a stolen spellbook from the Defias Wizards near the Tower of Azora. | 15c; choice of Minor Healing Potion ×2 / Linen bandage ×3 / Tough jerky ×5; +1 Stormwind |
 | A Bargain Struck (warlock only) | 2 | Darius Coldbane | Gather a forbidden tome from a Defias Wizard and bind your first imp. | 15c; choice of Minor Healing Potion ×2 / Linen bandage ×3 / Tough jerky ×5; +1 Stormwind |
 | Prove Your Aim (hunter only) | 2 | Huntsman Kael Brightarrow | Hunt 6 Timber Wolves and track a beast to its den. | 15c; choice of Minor Healing Potion ×2 / Linen bandage ×3 / Tough jerky ×5; +1 Stormwind |
-| Teachings of the Grove (druid only) | 2 | Arch Druid Fenra Moonleaf | Gather 4 Herbs I and commune at the oak in Cathedral Square. | 15c; choice of Minor Healing Potion ×2 / Linen bandage ×3 / Tough jerky ×5; +1 Stormwind |
+| Teachings of the Grove (druid only) | 2 | Arch Druid Fenra Moonleaf | Gather 6 Peacebloom and commune at the oak in Cathedral Square. | 15c; choice of Minor Healing Potion ×2 / Linen bandage ×3 / Tough jerky ×5; +1 Stormwind |
 
 **See Westfall for Yourselves** (story). *"I believe Marshal Dughan. I also know what the House of Nobles will say: one marshal's fears and a purse of silver. Go to Westfall. A man called Gryan Stoutmantle has raised a militia there. Help him, and bring me something no one can misfile."* When it's done: *"Stoutmantle looks you over. "Graye sent you? Then maybe someone in that city still has a heart.""*
 
@@ -493,7 +493,7 @@ The story quests come first; the rest are side work from the Quest Library. Rewa
 | A Letter in Code | 6 | Scholar Ernst Vale | Find the cipher key in the Defias hideout and decode the orders. | 1s 50c; choice of Durable Shield of Strength / Brigade Wristguards of the Owl / Glimmering Rapier of the Monkey; +1 Stormwind |
 | Moonbrook's Secret | 7 | Gryan Stoutmantle | Find the hidden entrance to the Deadmines beneath Moonbrook. | 6s; choice of Battleworn Club of the Monkey / Durable Sickle of the Eagle / Raider's Warhammer; +2 Stormwind |
 | Kobolds in the Jangolode | 4 | Miner Hoss Barrow | Kill 6 Kobold Tunnelers and 4 Kobold Geomancers. | 50c; choice of Fine Talisman of the Bear / Scout's Girdle of Intellect / Sentry's Handaxe; +1 Stormwind |
-| Mouths to Feed | 4 | Salma Holloway | Bring 6 Meat I for the refugee kitchens. | 50c; choice of Polished Band of the Eagle / Ridge Shortsword of Spirit / Bandit's Blunderbuss; +1 Stormwind |
+| Mouths to Feed | 4 | Salma Holloway | Bring 10 Chunks of Boar Meat for the refugee kitchens. | 50c; choice of Polished Band of the Eagle / Ridge Shortsword of Spirit / Bandit's Blunderbuss; +1 Stormwind |
 | Bread for Sentinel Hill | 4 | Quartermaster Lewis | Buy or bake 10 Freshly baked bread for the Militia. | 75c; +1 Stormwind |
 | Hungry Dogs | 4 | Farmer Tobin Molsen | Kill 8 Prairie Wolves harrying the farmsteads. | 50c; choice of Fine Scale mail of the Monkey / Polished Spaulders of Spirit / Rough Circlet of the Falcon; +1 Stormwind |
 | Spiced for Strength | 4 | Salma Holloway | Cook 4 Spiced Wolf Meat for the night watch. | 50c; choice of Rough Shield of Healing / Worn Blunderbuss of the Wolf / Sturdy Handaxe; +1 Stormwind |

@@ -2,7 +2,7 @@
 // offline and stays sharp), one per kind of item: weapons by type, armor by weight, worn gear by slot,
 // potions, food, lights, ammunition, bags and crafting materials.
 
-import type { InventoryItem } from "@azeroth/rules";
+import { materialByRef, type InventoryItem } from "@azeroth/rules";
 
 export type IconKind =
   | "sword" | "greatsword" | "dagger" | "axe" | "greataxe" | "mace" | "hammer" | "staff" | "spear" | "polearm"
@@ -107,7 +107,20 @@ export function iconKind(item: Pick<InventoryItem, "name" | "ref" | "loot">): Ic
   if (kind === "bandage") return "bandage";
   if (kind === "healthstone") return "healthstone";
   if (kind === "gem") return "gem";
-  if (kind === "mat") return MAT[id.split(":")[0]] ?? "ore";
+  if (kind === "mat") {
+    const m = materialByRef(`mat:${id}`);
+    if (!m) return MAT[id.split(":")[0]] ?? "ore";
+    if (m.kind === "supply" || m.kind === "part") {
+      if (/vial|oil|dye/i.test(m.name)) return "potion-mana";
+      if (/thread|bolt/i.test(m.name)) return "cloth";
+      if (/spice|salt/i.test(m.name)) return "herb";
+      if (/hide/i.test(m.name)) return "hide";
+      if (/leather/i.test(m.name)) return "hide";
+      return "bar";
+    }
+    return ({ ore: "ore", bar: "bar", stone: "ore", gem: "gem", herb: "herb", cloth: "cloth", leather: "hide", hide: "hide", scale: "hide",
+      dust: "dust", essence: "dust", shard: "gem", crystal: "gem", element: "gem", venom: "dust", meat: "meat", egg: "meat", fish: "fish" } as Record<string, IconKind>)[m.kind] ?? "ore";
+  }
   if (kind === "bag" || /bag|pouch|quiver|satchel|sack/.test(n)) {
     if (/quiver/.test(n)) return "quiver";
     if (/soul/.test(n)) return "soulbag";

@@ -5,6 +5,7 @@ import { abilityScores, modifier } from "./derive";
 import { addItem } from "./inventory";
 import { newUid } from "./items";
 import { WORN_SLOTS } from "./gear";
+import { MATERIALS, NODES, PRIZED_FINDS, SKINS, DISENCHANT, SMELTING, SMELT_BATCH, materialById, materialByName, materialByRef, materialDetail, materialItem, materialRef, type MaterialDef } from "./materials";
 import type { AbilityId, Character, CraftProject, GameData, GearSlot, InventoryItem, LootProps, ProfessionDef, ProfessionState, Quality, RecipeDef, Scores, WornSlot } from "./types";
 
 type R = { character: Character; error?: string; message?: string };
@@ -23,38 +24,25 @@ export const ROMAN = ["", "I", "II", "III", "IV"];
 export const RANK_LEVEL = [0, 1, 5, 9, 14];
 export const RANK_FEE = [0, 10, 500, 5000, 20000];
 export const TIER_DC = [0, 10, 13, 16, 19];
-/** Value of one material unit, by tier. */
-export const MU_VALUE = [0, 25, 100, 500, 2000];
 /** Zone tier for a level (Chapter 5, Zone Tiers). */
 export const tierForLevel = (level: number) => (level <= 4 ? 1 : level <= 8 ? 2 : level <= 13 ? 3 : 4);
 
-// ----------------------------------------------------------------- materials
+// ----------------------------------------------------------------- materials (named Classic goods: see materials.ts)
 
-export type MaterialType = "herb" | "ore" | "bar" | "leather" | "cloth" | "dust" | "meat" | "fish";
-const MAT_NAMES: Record<MaterialType, string> = { herb: "Herbs", ore: "Ore", bar: "Bars", leather: "Leather", cloth: "Cloth", dust: "Dust", meat: "Meat", fish: "Fish" };
-const MAT_FLAVOR: Record<MaterialType, string[]> = {
-  herb: ["", "Peacebloom, Silverleaf, Earthroot, Mageroyal, Briarthorn", "Bruiseweed, Wild Steelbloom, Kingsblood, Liferoot", "Goldthorn, Khadgar's Whisker, Firebloom, Sungrass", "Golden Sansam, Dreamfoil, Mountain Silversage, Plaguebloom"],
-  ore: ["", "Copper, Tin, Silver", "Iron, Gold", "Mithril, Truesilver", "Thorium"],
-  bar: ["", "Copper, tin, bronze and silver bars", "Iron, steel and gold bars", "Mithril and truesilver bars", "Thorium bars"],
-  leather: ["", "Light leather", "Medium and heavy leather", "Thick leather", "Rugged leather, scales"],
-  cloth: ["", "Linen", "Wool", "Silk, Mageweave", "Runecloth"],
-  dust: ["", "Strange Dust", "Soul Dust", "Vision Dust", "Dream and Illusion Dust"],
-  meat: ["", "Boar and wolf meat", "Crocolisk and goretusk meat", "Tender meat from higher zones", "Chimaerok and other rare meat"],
-  fish: ["", "Brilliant smallfish, longjaw mud snapper", "Bristle whisker catfish, oily blackmouth", "Rockscale cod, stonescale eel", "Spotted yellowtail, raw whitescale salmon"],
-};
-export const matRef = (type: MaterialType, tier: number) => `mat:${type}:${tier}`;
-export const matName = (type: MaterialType, tier: number) => `${MAT_NAMES[type]} ${ROMAN[tier]}`;
-export function material(type: MaterialType, tier: number, qty: number): Omit<InventoryItem, "uid"> {
-  return { name: matName(type, tier), qty, ref: matRef(type, tier) };
+export const matRef = materialRef;
+export const matName = (id: string) => materialById(id)?.name ?? id;
+/** An inventory item of a material, by id ("copper-bar"). */
+export function material(id: string, qty: number): Omit<InventoryItem, "uid"> {
+  const m = materialById(id);
+  if (!m) throw new Error(`No material ${id}`);
+  return materialItem(m, qty);
 }
-/** "mat:cloth:2" -> what it is, for item details. */
+/** "mat:copper-bar" -> what it is, for item details. */
 export function materialInfo(ref: string): { detail: string; price: number } | null {
-  const m = ref.match(/^mat:(\w+):(\d)$/);
-  if (!m || !(m[1] in MAT_NAMES)) return null;
-  const type = m[1] as MaterialType, tier = Number(m[2]);
-  return { detail: `Crafting material: ${MAT_NAMES[type]}, Tier ${ROMAN[tier]} (${MAT_FLAVOR[type][tier]}). 1 material unit.`, price: MU_VALUE[tier] };
+  const m = materialByRef(ref);
+  return m ? { detail: materialDetail(m), price: m.price } : null;
 }
-const countMat = (c: Character, ref: string) => c.inventory.filter((i) => i.ref === ref).reduce((t, i) => t + i.qty, 0);
+const countRef = (c: Character, ref: string) => c.inventory.filter((i) => i.ref === ref).reduce((t, i) => t + i.qty, 0);
 function takeRef(c: Character, ref: string, qty: number) {
   let left = qty;
   c.inventory = c.inventory.map((i) => {
@@ -182,14 +170,6 @@ export function grantNode(orig: Character, data: GameData, id: string): R {
 
 // ----------------------------------------------------------------- gathering
 
-const RARE_FINDS: Record<string, string[][]> = {
-  herbalism: [[], ["Swiftthistle"], ["Wild Steelbloom", "Grave Moss"], ["Gromsblood", "Arthas' Tears"], ["Ghost Mushroom"]],
-  mining: [[], ["Tigerseye", "Malachite"], ["Shadowgem", "Moss Agate"], ["Truesilver ore", "Citrine", "Aquamarine"], ["Star Ruby", "Blue Sapphire"]],
-  skinning: [[], ["Ruined leather scraps"], ["Thick wolfhide"], ["Scorpid scale", "Turtle scale"], ["Devilsaur Leather"]],
-};
-const PRIZED: Record<string, string> = { herbalism: "Black Lotus", mining: "Arcane Crystal", skinning: "Core Leather" };
-const GATHER_MAT: Record<string, MaterialType> = { herbalism: "herb", mining: "ore", skinning: "leather", fishing: "fish" };
-
 export interface CheckRoll {
   /** The check total (d20 + bonus), from digital dice or the player's own roll. */
   total?: number;
@@ -198,14 +178,25 @@ export interface CheckRoll {
   take10?: boolean;
 }
 
+/** The veins, herb patches or waters of a zone tier (Chapter 5, Gathering). */
+export const gatherNodes = (id: string, tier: number) => (NODES as Record<string, typeof NODES.mining>)[id]?.[tier] ?? [];
+function pickNode(id: string, tier: number, name: string | undefined, rng: Rng) {
+  const list = gatherNodes(id, tier);
+  const named = name ? list.find((n) => n.name.toLowerCase() === name.toLowerCase()) : undefined;
+  if (named) return named;
+  let r = rng() * list.reduce((t, n) => t + n.weight, 0);
+  for (const n of list) { r -= n.weight; if (r < 0) return n; }
+  return list[0];
+}
+const pick = <T,>(list: T[], rng: Rng) => list[Math.floor(rng() * list.length)];
+
 /**
- * Gather: herbs, ore, leather (skinning) or fish. Herbs, ore and fish use the zone's tier; skinning uses
- * the creature's level. You can gather a tier no higher than your rank.
+ * Gather: ore, herbs, leather (skinning) or fish, by name. Herbs, ore and fish use the zone's tier and a node
+ * (the GM names it, or one is rolled); skinning uses the creature's level. You can gather a tier no higher than your rank.
  */
-export function gather(orig: Character, data: GameData, id: string, opts: CheckRoll & { tier?: number; creatureLevel?: number; extra?: number }, rng: Rng = Math.random): R {
+export function gather(orig: Character, data: GameData, id: string, opts: CheckRoll & { tier?: number; creatureLevel?: number; extra?: number; node?: string }, rng: Rng = Math.random): R {
   const p = stateOf(orig, data, id);
-  const type = GATHER_MAT[id];
-  if (!p || !type) return fail(orig, "That isn't a gathering profession you have.");
+  if (!p || !["herbalism", "mining", "skinning", "fishing"].includes(id)) return fail(orig, "That isn't a gathering profession you have.");
   const tier = id === "skinning" ? tierForLevel(opts.creatureLevel ?? orig.level) : Math.max(1, Math.min(4, Math.trunc(opts.tier ?? tierForLevel(orig.level))));
   if (tier > p.rank) return fail(orig, `Tier ${ROMAN[tier]} needs ${RANK_NAMES[tier]} ${p.def.name}.`);
   const may = canGather(orig, id);
@@ -220,121 +211,147 @@ export function gather(orig: Character, data: GameData, id: string, opts: CheckR
     putState(c, may.node ? { ...st, nodes: (st.nodes ?? 1) - 1 } : { ...st, gathered: true });
   }
   const got: string[] = [];
+  const give = (mid: string, n: number) => { if (n > 0) { addItem(c, material(mid, n)); got.push(`${n} ${matName(mid)}`); } };
   const pb = data.rules.proficiencyBonus[String(c.level)];
-  let success = total >= dc;
-  if (nat === 1) success = false;
+  const success = total >= dc && nat !== 1;
+  const by5 = success && total >= dc + 5;
+  const prized = (key: string) => {
+    if (success && tier === 4 && p.rank >= 4 && (total >= dc + 10 || nat === 20)) { give(PRIZED_FINDS[key], 1); got[got.length - 1] += " (a prized find!)"; }
+  };
+  if (id === "skinning") {
+    const sk = SKINS[tier];
+    const heavy = tier === 2 && (opts.creatureLevel ?? 0) >= 7;
+    if (!success) give("ruined-leather-scraps", d(4, rng));
+    else {
+      give(heavy ? sk.extraLeather! : sk.leather, d(4, rng) + d(4, rng) + pb + 2 * Math.max(0, Math.min(10, Math.trunc(opts.extra ?? 0))));
+      if (by5) { give(heavy ? "heavy-hide" : sk.hide, 1); give(pick(sk.rare, rng), 1); }
+      prized("skinning");
+    }
+    give(sk.meat, d(2, rng)); // Apprentice perk: meat for Cooking
+    return done(c, `${c.name} skins (${total} vs DC ${dc}${success ? "" : ", failed"}): ${got.join(", ")}.${success ? mark(c, data, id, tier) : ""}`);
+  }
+  const node = pickNode(id, tier, opts.node, rng);
+  const at = `${node.name}, ${total} vs DC ${dc}`;
   if (id === "fishing") {
-    if (!success) return done(c, `${c.name} fishes (${total} vs DC ${dc}): nothing bites.`);
-    const n = d(4, rng);
-    addItem(c, material("fish", tier, n));
-    got.push(`${n} ${matName("fish", tier)}`);
-    if (nat === 20) got.push("something special (a crate, a rare fish… or a boot: ask your DM)");
-    return done(c, `${c.name} fishes (${total} vs DC ${dc}): ${got.join(", ")}.${mark(c, data, id, tier)}`);
+    if (!success) return done(c, `${c.name} fishes (${at}): nothing bites.`);
+    give(node.main, d(4, rng) + d(4, rng));
+    for (const x of node.extra ?? []) give(x.id, x.fixed ?? Array.from({ length: x.d4 ?? 1 }, () => d(4, rng)).reduce((t, v) => t + v, 0));
+    if (by5 && node.rare.length) give(pick(node.rare, rng), 1);
+    if (nat === 20) got.push("and something special (a crate, a rare fish… or a boot: ask your DM)");
+    return done(c, `${c.name} fishes (${at}): ${got.join(", ")}.${mark(c, data, id, tier)}`);
   }
-  let n = success ? d(4, rng) + pb : 1;
-  if (success && id === "mining" && p.rank >= 4) n += 2; // Artisan: Deep Vein
-  if (success && id === "skinning") n += Math.max(0, Math.min(10, Math.trunc(opts.extra ?? 0))); // +1 per other creature
-  addItem(c, material(type, tier, n));
-  got.push(`${n} ${matName(type, tier)}`);
-  if (id === "skinning") { addItem(c, material("meat", tier, 1)); got.push(`1 ${matName("meat", tier)}`); } // Apprentice perk
-  if (success && total >= dc + 5) {
-    const find = RARE_FINDS[id][tier][Math.floor(rng() * RARE_FINDS[id][tier].length)];
-    addItem(c, { name: find, qty: 1, loot: { quality: "uncommon", value: MU_VALUE[tier] * 5, level: tier * 5 - 2, text: `Rare find (Tier ${ROMAN[tier]}): counts as 1 rare material, or 5 material units of its tier.` } });
-    got.push(`a rare find: ${find}`);
+  if (!success) give(node.main, 1);
+  else {
+    give(node.main, d(4, rng) + d(4, rng) + pb + (id === "mining" && p.rank >= 4 ? 2 : 0)); // Artisan miners: Deep Vein
+    for (const x of node.extra ?? []) give(x.id, x.fixed ?? Array.from({ length: x.d4 ?? 1 }, () => d(4, rng)).reduce((t, v) => t + v, 0));
+    if (by5 && node.rare.length) { give(pick(node.rare, rng), 1); got[got.length - 1] += " (a rare find)"; }
+    prized(id);
   }
-  if (success && tier === 4 && p.rank >= 4 && (total >= dc + 10 || nat === 20)) {
-    addItem(c, { name: PRIZED[id], qty: 1, loot: { quality: "epic", value: MU_VALUE[4] * 15, level: 18, text: "Prized find: one of the most valuable materials in the game." } });
-    got.push(`a prized find: ${PRIZED[id]}!`);
-  }
-  return done(c, `${c.name} ${id === "skinning" ? "skins" : id === "mining" ? "mines" : "gathers herbs"} (${total} vs DC ${dc}${success ? "" : ", failed"}): ${got.join(", ")}.${success ? mark(c, data, id, tier) : ""}`);
+  return done(c, `${c.name} ${id === "mining" ? "mines" : "gathers herbs"} (${at}${success ? "" : ", failed"}): ${got.join(", ")}.${success ? mark(c, data, id, tier) : ""}`);
 }
 
-/** Mining: smelt up to 5 ore into bars, at or below your rank's tier. */
-export function smelt(orig: Character, data: GameData, tier: number, qty: number): R {
+/** What this miner can smelt now, and how many bars the ingredients in their bags would make. */
+export function smeltOptions(c: Character, data: GameData) {
+  const p = stateOf(c, data, "mining");
+  if (!p) return [];
+  return SMELTING.filter((r) => r.rank <= p.rank && !r.where).map((r) => ({
+    ...r, name: matName(r.bar),
+    canMake: Math.min(SMELT_BATCH, Math.min(...r.ingredients.map((x) => Math.floor(countRef(c, matRef(x.id)) / x.qty))) * r.makes),
+  }));
+}
+/** Mining: smelt bars from ore (and alloys from bars), up to 20 bars a batch, at or below your rank. */
+export function smelt(orig: Character, data: GameData, barId: string, qty: number): R {
   const p = stateOf(orig, data, "mining");
   if (!p) return fail(orig, "Only miners can smelt.");
-  const t = Math.max(1, Math.min(4, Math.trunc(tier)));
-  if (t > p.rank) return fail(orig, `Tier ${ROMAN[t]} ore needs ${RANK_NAMES[t]} Mining.`);
-  const n = Math.max(1, Math.min(5, Math.trunc(qty)));
-  if (countMat(orig, matRef("ore", t)) < n) return fail(orig, `You have ${countMat(orig, matRef("ore", t))} ${matName("ore", t)}.`);
+  const r = SMELTING.find((x) => x.id === barId || x.bar === barId);
+  if (!r) return fail(orig, "That isn't something you can smelt.");
+  if (r.rank > p.rank) return fail(orig, `${matName(r.bar)} needs ${RANK_NAMES[r.rank]} Mining.`);
+  const want = Math.max(1, Math.min(SMELT_BATCH, Math.trunc(qty)));
+  const runs = Math.ceil(want / r.makes);
+  const short = r.ingredients.filter((x) => countRef(orig, matRef(x.id)) < x.qty * runs);
+  if (short.length) return fail(orig, `You need ${short.map((x) => `${x.qty * runs - countRef(orig, matRef(x.id))} more ${matName(x.id)}`).join(" and ")}.`);
   const c = clone(orig);
-  takeRef(c, matRef("ore", t), n);
-  addItem(c, material("bar", t, n));
-  return done(c, `${c.name} smelts ${n} ${matName("ore", t)} into bars.`);
+  for (const x of r.ingredients) takeRef(c, matRef(x.id), x.qty * runs);
+  addItem(c, material(r.bar, runs * r.makes));
+  return done(c, `${c.name} smelts ${runs * r.makes} ${matName(r.bar)}${r.makes > 1 ? "s" : ""} from ${r.ingredients.map((x) => `${x.qty * runs} ${matName(x.id)}`).join(" and ")}${r.where ? ` at ${r.where}` : ""}.`);
 }
 
 // ----------------------------------------------------------------- recipes
 
-/** Blacksmithing and Engineering use bars; everyone else uses what the recipe names. */
-const USES_BARS = new Set(["blacksmithing", "engineering"]);
-const PROF_MAT: Record<string, MaterialType> = { blacksmithing: "bar", engineering: "bar", leatherworking: "leather", tailoring: "cloth", alchemy: "herb", enchanting: "dust", cooking: "meat", "first-aid": "cloth" };
-
+export interface Requirement {
+  qty: number;
+  name: string;
+  /** A material or catalog item: counted by its ref. Without one, any item of that name counts. */
+  ref?: string;
+  /** Materials that can stand in ("Bronze Bars can replace Copper Bars"). */
+  alt?: string[];
+}
 export interface Requirements {
-  mats: { type: MaterialType; tier: number; qty: number; alt?: MaterialType }[];
+  items: Requirement[];
   coins: number;
-  /** Named materials that must be in the bags (rare materials, components). */
-  named: { qty: number; name: string }[];
 }
 
-/** "2 Herb III + 2s", "12 Ore III + 2 Truesilver bars + 1 Mithril Casing (Engineering)" -> what's needed. */
-export function parseMaterials(text: string, profession: string): Requirements {
-  const out: Requirements = { mats: [], coins: 0, named: [] };
+/** Bronze is the other Tier I smithing metal: it can stand in for copper. */
+const STANDS_IN: Record<string, string[]> = { "mat:copper-bar": ["mat:bronze-bar"] };
+
+/** "1 Peacebloom + 1 Silverleaf + 1 Empty Vial", "12 Copper Bars + 3 Rough Grinding Stones" -> what's needed. */
+export function parseMaterials(text: string, _profession?: string, data?: GameData): Requirements {
+  const out: Requirements = { items: [], coins: 0 };
   for (const raw of text.replace(/\*/g, "").split(/\s\+\s/)) {
-    const part = raw.trim().replace(/\s*\([A-Z][a-z]+(?: \w+)?\)$/, "");
-    const m = part.match(/^(\d+)\s+(Herbs?|Ore|Leather|Cloth|Dust|Meat or Fish|Meat|Fish)\s+(IV|III|II|I)\b/i);
-    if (m) {
-      const word = m[2].toLowerCase();
-      let type: MaterialType = word.startsWith("herb") ? "herb" : word === "ore" ? (USES_BARS.has(profession) ? "bar" : "ore") : word.startsWith("meat") ? "meat" : (word as MaterialType);
-      const alt = word === "meat or fish" ? "fish" as const : undefined;
-      if (word === "meat or fish") type = "meat";
-      out.mats.push({ type, tier: ROMAN.indexOf(m[3].toUpperCase()), qty: Number(m[1]), alt });
-      continue;
-    }
+    const part = raw.trim().replace(/\s*\((?:Alchemy|Blacksmithing|Enchanting|Engineering|Leatherworking|Tailoring|Mining|Cooking)\)$/, "");
+    if (!part || /^—$/.test(part) || /by size/i.test(part)) continue;
     const cm = part.match(/^(\d+)\s*(c|s|g)$/);
     if (cm) { out.coins += Number(cm[1]) * (cm[2] === "g" ? 10000 : cm[2] === "s" ? 100 : 1); continue; }
-    if (/^(Herb|Ore|Leather|Cloth|Dust)s? (IV|III|II|I), by size/i.test(part) || /by size/i.test(part)) continue;
     const nm = part.match(/^(\d+)\s+(.+)$/);
-    if (nm) out.named.push({ qty: Number(nm[1]), name: nm[2].trim() });
-    else if (part && !/^—$/.test(part)) out.named.push({ qty: 1, name: part });
+    const qty = nm ? Number(nm[1]) : 1, name = (nm ? nm[2] : part).trim();
+    const m = materialByName(name);
+    if (m) { const ref = materialRef(m.id); out.items.push({ qty, name: m.name, ref, ...(STANDS_IN[ref] ? { alt: STANDS_IN[ref] } : {}) }); continue; }
+    const ref = data ? catalogRef(data, name) : undefined;
+    out.items.push({ qty, name, ...(ref ? { ref } : {}) });
   }
   return out;
 }
+/** A recipe ingredient that's an item from the catalog ("1 Minor Healing Potion"). */
+function catalogRef(data: GameData, name: string): string | undefined {
+  const n = name.toLowerCase();
+  const p = data.items.potions.find((x) => n === `${x.name.toLowerCase()} healing potion` || n === `${x.name.toLowerCase()} mana potion`);
+  if (p) return `potion-${/mana/.test(n) ? "mana" : "heal"}:${p.id}`;
+  return undefined;
+}
+const haveOf = (c: Character, r: Requirement) => r.ref
+  ? [r.ref, ...(r.alt ?? [])].reduce((t, ref) => t + countRef(c, ref), 0)
+  : findNamed(c, r.name).reduce((t, i) => t + i.qty, 0);
 /** Can the character pay these? Lists what's missing. */
 export function missing(c: Character, req: Requirements): string[] {
   const out: string[] = [];
-  for (const m of req.mats) {
-    const have = countMat(c, matRef(m.type, m.tier)) + (m.alt ? countMat(c, matRef(m.alt, m.tier)) : 0);
-    if (have < m.qty) out.push(`${m.qty - have} more ${m.alt ? `Meat or Fish ${ROMAN[m.tier]}` : matName(m.type, m.tier)}`);
-  }
-  for (const n of req.named) {
-    const have = findNamed(c, n.name).reduce((t, i) => t + i.qty, 0);
-    if (have < n.qty) out.push(`${n.qty > 1 ? `${n.qty} ` : ""}${n.name}`);
+  for (const r of req.items) {
+    const have = haveOf(c, r);
+    if (have < r.qty) out.push(`${r.qty - have} more ${r.name}${r.alt ? ` (or ${r.alt.map((a) => materialByRef(a)?.name ?? a).join(", ")})` : ""}`);
   }
   if (c.money < req.coins) out.push(coins(req.coins - c.money));
   return out;
 }
+/** Take the materials (a failed craft can ruin a fraction of them). Returns what was used, for a project. */
 function pay(c: Character, req: Requirements, fraction = 1): CraftProject["committed"] {
   const used: CraftProject["committed"] = [];
-  for (const m of req.mats) {
-    let left = Math.ceil(m.qty * fraction);
-    for (const t of [m.type, ...(m.alt ? [m.alt] : [])]) {
-      const ref = matRef(t, m.tier);
-      const n = Math.min(left, countMat(c, ref));
-      if (n) { takeRef(c, ref, n); used.push({ ref, name: matName(t, m.tier), qty: n }); left -= n; }
-    }
-  }
-  if (fraction >= 1) {
-    for (const nmd of req.named) {
-      let left = nmd.qty;
-      for (const it of findNamed(c, nmd.name)) {
-        const n = Math.min(left, it.qty);
-        c.inventory = c.inventory.map((i) => (i.uid === it.uid ? { ...i, qty: i.qty - n } : i)).filter((i) => i.qty > 0);
-        left -= n;
-        if (!left) break;
+  for (const r of req.items) {
+    let left = Math.ceil(r.qty * fraction);
+    if (r.ref) {
+      for (const ref of [r.ref, ...(r.alt ?? [])]) {
+        const n = Math.min(left, countRef(c, ref));
+        if (n) { takeRef(c, ref, n); used.push({ ref, name: materialByRef(ref)?.name ?? r.name, qty: n }); left -= n; }
       }
+      continue;
     }
-    c.money -= req.coins;
+    if (fraction < 1) continue; // rare named things aren't ruined by a failed batch
+    for (const it of findNamed(c, r.name)) {
+      const n = Math.min(left, it.qty);
+      c.inventory = c.inventory.map((i) => (i.uid === it.uid ? { ...i, qty: i.qty - n } : i)).filter((i) => i.qty > 0);
+      left -= n;
+      if (!left) break;
+    }
   }
+  if (fraction >= 1) c.money -= req.coins;
   return used;
 }
 
@@ -362,18 +379,22 @@ export const enchantSlot = (r: RecipeDef): string | null => r.name.match(/^(Ches
 /** What a consumable recipe can make: potions, bandages, food and ammunition link to the app's items. */
 export function recipeOutputs(data: GameData, r: RecipeDef): { name: string; ref?: string; per?: number }[] {
   const i = data.items;
+
   if (/Potions?$/.test(r.name) && /Healing|Mana/.test(r.name)) {
     const kinds = [/Healing/.test(r.name) && "heal", /Mana/.test(r.name) && "mana"].filter(Boolean) as string[];
     return i.potions.filter((p) => new RegExp(`\\b${p.name}\\b`).test(r.name))
       .flatMap((p) => kinds.map((k) => ({ name: `${p.name} ${k === "heal" ? "Healing" : "Mana"} Potion`, ref: `potion-${k}:${p.id}` })));
   }
-  if (i.bandages.length && /^(Linen|Wool|Silk|Runecloth)/.test(r.name)) {
+  if (i.bandages.length && /^(Heavy )?(Linen|Wool|Silk|Mageweave|Runecloth)\b/.test(r.name)) {
     const found = r.name.split("/").map((n) => n.trim()).map((n) => i.bandages.find((b) => b.name.toLowerCase() === `${n.toLowerCase()} bandage`))
       .filter(Boolean).map((b) => ({ name: b!.name, ref: `bandage:${b!.id}` }));
     if (found.length) return found; // "Woolen Bag (8)" also starts with Wool: not a bandage
   }
   const cooked = r.name.split(",").map((n) => i.cooked.find((f) => f.name.toLowerCase() === n.trim().toLowerCase())).filter(Boolean);
   if (cooked.length) return cooked.map((f) => ({ name: f!.name, ref: `cooked:${f!.id}` }));
+  // Parts and components ("Bolt of Linen Cloth", "Rough Blasting Powder", "Transmute: Arcanite Bar") are materials.
+  const mat = materialByName(r.name.replace(/^Transmute:\s*/, "").replace(/\s*\(.*?\)\s*/g, "").trim());
+  if (mat) return [{ name: mat.name, ref: materialRef(mat.id) }];
   const ammo = r.name.split("/").map((n) => (i.ammo ?? []).find((a) => a.name.toLowerCase().startsWith(n.trim().toLowerCase().split(" ")[0]) && a.name.toLowerCase().includes(n.trim().toLowerCase().split(" ").pop()!.replace(/s$/, ""))))
     .filter(Boolean);
   if (ammo.length && /shot|slug|shell|arrow/i.test(r.name)) return ammo.map((a) => ({ name: a!.name, ref: `ammo:${a!.id}`, per: 20 }));
@@ -411,7 +432,7 @@ export function craft(orig: Character, data: GameData, id: string, recipeId: str
   if (!p || !r) return fail(orig, "You don't know that recipe.");
   const bag = bagOf(r);
   if (isGearRecipe(r) && !(bag && opts.output === bag.name)) return fail(orig, "That's gear: start it as a project.");
-  const req = parseMaterials(bag ? bag.materials : r.materials, id);
+  const req = parseMaterials(bag ? bag.materials : r.materials, id, data);
   const short = missing(orig, req);
   if (short.length) return fail(orig, `You need ${short.join(", ")}.`);
   const ench = enchantSlot(r);
@@ -492,12 +513,29 @@ export type Size = "small" | "medium" | "large";
 export const SIZE_COST: Record<Size, number> = { small: 1, medium: 2, large: 3 };
 const ACC_SIZE: Record<string, Size> = { wrists: "small", hands: "small", waist: "small", feet: "small", ring: "small", head: "medium", shoulders: "medium", legs: "medium", back: "medium", neck: "small", trinket: "small" };
 /** Materials by Size: MU and coins for each rank's by-size gear. */
-const BY_SIZE: Record<number, { tier: number; mu: [number, number, number]; coins: [number, number, number]; quality: Quality; value: [number, number, number] }> = {
-  1: { tier: 1, mu: [1, 2, 3], coins: [5, 10, 15], quality: "common", value: [50, 100, 150] },
-  2: { tier: 2, mu: [4, 8, 12], coins: [100, 200, 300], quality: "uncommon", value: [1500, 2500, 4000] },
-  3: { tier: 3, mu: [4, 8, 12], coins: [300, 500, 800], quality: "uncommon", value: [6000, 10000, 15000] },
-  4: { tier: 4, mu: [2, 4, 6], coins: [500, 1000, 1500], quality: "uncommon", value: [10000, 20000, 30000] },
+/** Materials by Size (Chapter 5): each gear family's materials for a small, medium and large piece. */
+export const GEAR_BY_SIZE: Record<string, { rank: number; quality: Quality; mats: [string, string, string]; value: [number, number, number] }> = {
+  copper: { rank: 1, quality: "common", value: [50, 100, 150], mats: ["4 Copper Bars + 1 Rough Grinding Stone", "8 Copper Bars + 2 Rough Grinding Stones", "12 Copper Bars + 3 Rough Grinding Stones"] },
+  iron: { rank: 2, quality: "uncommon", value: [1500, 2500, 4000], mats: ["6 Iron Bars + 1 Heavy Grinding Stone", "10 Iron Bars + 1 Steel Bar + 2 Heavy Grinding Stones", "14 Iron Bars + 2 Steel Bars + 2 Heavy Grinding Stones"] },
+  mithril: { rank: 3, quality: "uncommon", value: [6000, 10000, 15000], mats: ["8 Mithril Bars + 1 Solid Grinding Stone", "12 Mithril Bars + 2 Solid Grinding Stones", "16 Mithril Bars + 3 Solid Grinding Stones"] },
+  thorium: { rank: 4, quality: "uncommon", value: [10000, 20000, 30000], mats: ["10 Thorium Bars + 1 Dense Grinding Stone", "16 Thorium Bars + 2 Dense Grinding Stones", "20 Thorium Bars + 3 Dense Grinding Stones"] },
+  "light leather": { rank: 1, quality: "common", value: [50, 100, 150], mats: ["4 Light Leather + 1 Coarse Thread", "6 Light Leather + 2 Coarse Thread", "8 Light Leather + 1 Cured Light Hide + 2 Coarse Thread"] },
+  "medium leather": { rank: 2, quality: "uncommon", value: [1500, 2500, 4000], mats: ["6 Medium Leather + 1 Fine Thread", "8 Medium Leather + 1 Cured Medium Hide + 2 Fine Thread", "10 Heavy Leather + 2 Cured Heavy Hides + 2 Fine Thread"] },
+  "thick leather": { rank: 3, quality: "uncommon", value: [6000, 10000, 15000], mats: ["8 Thick Leather + 1 Silken Thread", "10 Thick Leather + 1 Cured Thick Hide + 2 Silken Thread", "14 Thick Leather + 2 Cured Thick Hides + 2 Silken Thread"] },
+  "rugged leather": { rank: 4, quality: "uncommon", value: [10000, 20000, 30000], mats: ["8 Rugged Leather + 1 Rune Thread", "12 Rugged Leather + 1 Cured Rugged Hide + 2 Rune Thread", "16 Rugged Leather + 2 Cured Rugged Hides + 2 Rune Thread"] },
+  linen: { rank: 1, quality: "common", value: [50, 100, 150], mats: ["2 Bolts of Linen Cloth + 1 Coarse Thread", "3 Bolts of Linen Cloth + 2 Coarse Thread", "4 Bolts of Linen Cloth + 3 Coarse Thread"] },
+  woolen: { rank: 2, quality: "uncommon", value: [1500, 2500, 4000], mats: ["2 Bolts of Woolen Cloth + 1 Fine Thread", "3 Bolts of Woolen Cloth + 2 Fine Thread", "4 Bolts of Woolen Cloth + 2 Fine Thread + 1 Gray Dye"] },
+  mageweave: { rank: 3, quality: "uncommon", value: [6000, 10000, 15000], mats: ["2 Bolts of Silk Cloth + 1 Silken Thread", "3 Bolts of Mageweave + 2 Silken Thread", "4 Bolts of Mageweave + 2 Heavy Silken Thread"] },
+  runecloth: { rank: 4, quality: "uncommon", value: [10000, 20000, 30000], mats: ["3 Bolts of Runecloth + 1 Rune Thread", "4 Bolts of Runecloth + 1 Rune Thread", "5 Bolts of Runecloth + 2 Rune Thread"] },
+  goggles: { rank: 2, quality: "uncommon", value: [2500, 2500, 2500], mats: ["2 Bronze Tubes + 4 Medium Leather + 1 Moss Agate", "2 Bronze Tubes + 4 Medium Leather + 1 Moss Agate", "2 Bronze Tubes + 4 Medium Leather + 1 Moss Agate"] },
 };
+/** A by-size recipe's family: "by size (Copper)". */
+export const gearFamily = (r: RecipeDef) => {
+  const key = r.materials.match(/by size \(([^)]+)\)/i)?.[1]?.toLowerCase();
+  return key && GEAR_BY_SIZE[key] ? GEAR_BY_SIZE[key] : GEAR_BY_SIZE[["", "copper", "iron", "mithril", "thorium"][r.rank]];
+};
+/** What a by-size piece costs to make. */
+export const sizeMaterials = (r: RecipeDef, size: Size) => gearFamily(r).mats[["small", "medium", "large"].indexOf(size)];
 const SUFFIX_POINTS: Record<string, AbilityId[]> = {
   "of the Bear": ["str", "sta"], "of the Tiger": ["agi", "str"], "of the Monkey": ["agi", "sta"], "of the Eagle": ["int", "sta"], "of the Owl": ["int", "spi"],
   "of the Whale": ["sta", "spi"], "of the Gorilla": ["str", "int"], "of the Boar": ["str", "spi"], "of the Falcon": ["agi", "int"], "of the Wolf": ["agi", "spi"],
@@ -549,9 +587,9 @@ export function startProject(orig: Character, data: GameData, id: string, recipe
   const props: Partial<LootProps> = {};
   let suffixName = "";
   if (r.bySize) {
-    const row = BY_SIZE[r.rank];
+    const row = gearFamily(r);
     const i = ["small", "medium", "large"].indexOf(base.size);
-    req = { mats: [{ type: PROF_MAT[id] ?? "bar", tier: row.tier, qty: row.mu[i] }], coins: row.coins[i], named: [] };
+    req = parseMaterials(row.mats[i], id, data);
     cost = SIZE_COST[base.size];
     quality = row.quality;
     value = row.value[i];
@@ -564,7 +602,7 @@ export function startProject(orig: Character, data: GameData, id: string, recipe
       }
     }
   } else {
-    req = parseMaterials(r.materials, id);
+    req = parseMaterials(r.materials, id, data);
     const epic = /\bEpic\b/i.test(r.effect) || /raid materials/i.test(r.materials);
     cost = epic ? 15 : 5;
     quality = epic ? "epic" : "rare";
@@ -591,13 +629,13 @@ export function startProject(orig: Character, data: GameData, id: string, recipe
   const output: Omit<InventoryItem, "uid"> = quality === "common" && base.ref
     ? { name, qty: 1, ref: base.ref }
     : { name, qty: 1, ...(base.ref ? { ref: base.ref } : {}), loot: { quality, value, slot: base.slot, level: RANK_LEVEL[r.rank] + 2, ...props } };
-  const proj: CraftProject = { id: newUid(), profession: id, recipeId: r.id, name, tier: r.bySize ? BY_SIZE[r.rank].tier : r.rank, star: r.star, cost, progress: 0, output, committed, sessions: 0 };
+  const proj: CraftProject = { id: newUid(), profession: id, recipeId: r.id, name, tier: r.bySize ? gearFamily(r).rank : r.rank, star: r.star, cost, progress: 0, output, committed, sessions: 0 };
   c.projects = [...(c.projects ?? []), proj];
   return done(c, `${c.name} starts crafting ${name} (${cost} progress needed).`);
 }
 function defaultMaterialWord(r: RecipeDef): string {
-  const w = r.name.match(/^(Copper and bronze|Iron|Mithril and Truesilver|Thorium|Light leather|Uncommon leather|Uncommon mail|Linen|Woolen|Silk and mageweave|Runecloth|Engineer's)/i)?.[1] ?? "";
-  return ({ "copper and bronze": "Bronze", "mithril and truesilver": "Mithril", "light leather": "Light Leather", "uncommon leather": "Tanned", "uncommon mail": "Scaled", "silk and mageweave": "Mageweave", "engineer's": "Engineer's" } as Record<string, string>)[w.toLowerCase()] ?? (w ? w[0].toUpperCase() + w.slice(1) : "Crafted");
+  const w = r.name.match(/^(Copper and bronze|Iron|Mithril and Truesilver|Thorium|Light leather|Uncommon leather|Uncommon mail|Rugged leather|Linen|Woolen|Silk and mageweave|Runecloth|Engineer's)/i)?.[1] ?? "";
+  return ({ "copper and bronze": "Copper", "mithril and truesilver": "Mithril", "light leather": "Light Leather", "uncommon leather": "Tanned", "uncommon mail": "Scaled", "rugged leather": "Rugged", "silk and mageweave": "Mageweave", "engineer's": "Engineer's" } as Record<string, string>)[w.toLowerCase()] ?? (w ? w[0].toUpperCase() + w.slice(1) : "Crafted");
 }
 function suffixProps(sfx: string, points: number): Partial<LootProps> {
   if (sfx === "of Healing") return { heal: points };
@@ -713,8 +751,6 @@ export function learnRecipe(orig: Character, data: GameData, recipeId: string, f
   return done(c, `${c.name} learns ★ ${hit.r.name} (${hit.p.def.name}${hit.r.rank > hit.p.rank ? `, usable at ${RANK_NAMES[hit.r.rank]}` : ""}).`);
 }
 
-const SHARDS = ["", "Small Glimmering Shard", "Large Glimmering Shard", "Small Brilliant Shard", "Large Brilliant Shard"];
-/** Enchanting: destroy an Uncommon or better item for materials (Chapter 5, Disenchanting). */
 export function disenchant(orig: Character, data: GameData, uid: string, rng: Rng = Math.random): R {
   const p = stateOf(orig, data, "enchanting");
   if (!p) return fail(orig, "Only enchanters can disenchant.");
@@ -727,9 +763,11 @@ export function disenchant(orig: Character, data: GameData, uid: string, rng: Rn
   if (p.rank < need) return fail(orig, `${q === "rare" ? "Rare" : "Epic"} items need ${RANK_NAMES[need]} Enchanting.`);
   const c = clone(orig);
   c.inventory = c.inventory.map((i) => (i.uid === uid ? { ...i, qty: i.qty - 1 } : i)).filter((i) => i.qty > 0);
-  let got: string;
-  if (q === "uncommon") { const n = d(4, rng); addItem(c, material("dust", tier, n)); got = `${n} ${matName("dust", tier)}`; }
-  else if (q === "rare") { addItem(c, { name: SHARDS[tier], qty: 1, loot: { quality: "rare", value: MU_VALUE[tier] * 3, level: tier * 5 - 2, text: `Shard (worth 3 material units of Tier ${ROMAN[tier]}).` } }); got = `a ${SHARDS[tier]}`; }
-  else { addItem(c, { name: "Nexus Crystal", qty: 1, loot: { quality: "epic", value: MU_VALUE[4] * 15, level: 18, text: "Prized enchanting material." } }); got = "a Nexus Crystal"; }
+  // Armor and accessories give dust; weapons give essences (Classic's rule of thumb).
+  const weapon = ["mainHand", "offHand", "ranged"].includes(it.loot.slot) || /^weapon:/.test(it.ref ?? "");
+  const de = DISENCHANT[tier];
+  const [id, n] = q === "uncommon" ? (weapon ? [de.essence, d(2, rng)] : [de.dust, d(4, rng)]) : q === "rare" ? [de.shard, 1] : ["nexus-crystal", 1];
+  addItem(c, material(id, n));
+  const got = `${n} ${matName(id)}`;
   return done(c, `${c.name} disenchants ${it.name}: ${got}.`);
 }

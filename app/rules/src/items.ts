@@ -1,5 +1,6 @@
 // Consumables and buffs (Chapter 5 Cooking and First Aid, Chapter 6 Food and Drink and Potions).
 
+import { LEGACY_UNIT, legacyMaterial, materialByName, materialRef } from "./materials";
 import { gearRef } from "./inventory";
 import type { BuffEffects, Character, GameData, InventoryItem, LootProps, Scores } from "./types";
 
@@ -95,7 +96,9 @@ export function guessRef(name: string, data: GameData): string | undefined {
   if (gear) return gear;
   const ammo = (data.items.ammo ?? []).find((a) => a.name.toLowerCase() === name.toLowerCase().replace(/s$/, ""));
   if (ammo) return `ammo:${ammo.id}`;
-  // Crafting materials by name ("Herbs I", "Ore II").
+  // Crafting materials by name ("Copper Ore", "Peacebloom"), and the old tier names ("Herbs I", "Ore II").
+  const mat = materialByName(name.trim());
+  if (mat) return materialRef(mat.id);
   const m = name.trim().match(/^(Herbs|Ore|Bars|Leather|Cloth|Dust|Meat|Fish) (IV|III|II|I)$/i);
   if (m) return `mat:${({ herbs: "herb", ore: "ore", bars: "bar", leather: "leather", cloth: "cloth", dust: "dust", meat: "meat", fish: "fish" } as Record<string, string>)[m[1].toLowerCase()]}:${["", "I", "II", "III", "IV"].indexOf(m[2].toUpperCase())}`;
   // Kit food and drink by the whole phrase only: "Holy water", "Watermelon" or "Declaration of the Regent" are not rations.
@@ -182,9 +185,30 @@ export function unpackNames(names: string[]): string[] {
 export function repairInventory(c: Character, data: GameData): boolean {
   let changed = false;
   for (const it of c.inventory) {
+    // Rare finds, shards and the like were loot items before materials had names: they become materials.
+    if (it.loot && !it.loot.slot && !it.ref) {
+      const mat = materialByName(it.name);
+      if (mat) { it.ref = materialRef(mat.id); it.name = mat.name; delete it.loot; changed = true; continue; }
+    }
     if (it.ref || it.loot) continue;
     const ref = guessRef(it.name, data);
     if (ref) { it.ref = ref; changed = true; }
+  }
+  // Old tiered materials ("Ore II", ref mat:ore:2) become their tier's main material, at three to a unit.
+  for (const it of c.inventory) {
+    const legacy = it.ref?.match(/^mat:(\w+:\d)$/) ? legacyMaterial(it.ref.slice(4)) : undefined;
+    if (legacy) { it.ref = materialRef(legacy.id); it.name = legacy.name; it.qty *= LEGACY_UNIT; changed = true; }
+  }
+  if (changed) {
+    // Merge stacks of the same material.
+    const seen = new Map<string, InventoryItem>();
+    c.inventory = c.inventory.filter((it) => {
+      if (!it.ref?.startsWith("mat:") || it.loot) return true;
+      const prev = seen.get(it.ref);
+      if (prev) { prev.qty += it.qty; return false; }
+      seen.set(it.ref, it);
+      return true;
+    });
   }
   return changed;
 }

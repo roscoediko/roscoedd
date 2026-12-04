@@ -972,7 +972,7 @@
    "id": "monster-omelet",
    "name": "Monster Omelet",
    "tier": 3,
-   "wellFed": "+6 temporary hit points"
+   "wellFed": "+6 temporary hit points when you roll initiative"
   },
   {
    "id": "grilled-squid",

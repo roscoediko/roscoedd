@@ -389,51 +389,79 @@ A profession counts as a tool proficiency: you add your proficiency bonus to its
 
 ## Materials
 
-Materials are tracked in abstract **material units (MU)** of a **type** and a **tier**. Instead of tracking 14 Linen Cloth and 6 Wool, you track "Cloth I: 3, Cloth II: 1." The Classic names are there for flavor.
+Materials are real items with their Classic names: **Copper Ore**, **Bronze Bar**, **Peacebloom**, **Linen Cloth**, **Light Leather**. They sit in your bags like any other goods and **stack 20 to a slot**. Every recipe names exactly what it needs, in Classic amounts: a Minor Healing Potion takes 1 Peacebloom, 1 Silverleaf and 1 Empty Vial, and a copper chain vest takes 12 Copper Bars.
+
+Each material belongs to a **tier**, the same as zones and profession ranks. You can gather and use materials of your rank's tier and below.
 
 | Type | Tier I | Tier II | Tier III | Tier IV |
 |---|---|---|---|---|
-| **Herbs** | Peacebloom, Silverleaf, Earthroot, Mageroyal, Briarthorn | Bruiseweed, Wild Steelbloom, Kingsblood, Liferoot | Goldthorn, Khadgar's Whisker, Firebloom, Sungrass | Golden Sansam, Dreamfoil, Mountain Silversage, Plaguebloom |
-| **Ore and bars** | Copper, Tin, Silver | Iron, Gold | Mithril, Truesilver | Thorium |
-| **Leather** | Light leather | Medium and heavy leather | Thick leather | Rugged leather, scales |
-| **Cloth** | Linen | Wool | Silk, Mageweave | Runecloth |
-| **Enchanting dust** | Strange Dust | Soul Dust | Vision Dust | Dream and Illusion Dust |
-| **Fish** | Brilliant smallfish, longjaw mud snapper | Bristle whisker catfish, oily blackmouth | Rockscale cod, stonescale eel | Spotted yellowtail, raw whitescale salmon |
-| **Value per MU** | 25c | 1s | 5s | 20s |
+| **Ore** (Mining) | Copper, Tin, Silver | Iron, Gold | Mithril, Truesilver | Thorium, Dark Iron |
+| **Bars** (Smelting) | Copper, Tin, Bronze, Silver | Iron, Steel, Gold | Mithril, Truesilver | Thorium, Dark Iron, Arcanite |
+| **Stone** (Mining) | Rough, Coarse | Heavy | Solid | Dense |
+| **Herbs** (Herbalism) | Peacebloom, Silverleaf, Earthroot, Mageroyal, Briarthorn, Swiftthistle | Stranglekelp, Bruiseweed, Wild Steelbloom, Grave Moss, Kingsblood, Liferoot | Fadeleaf, Goldthorn, Khadgar's Whisker, Wintersbite, Firebloom, Purple Lotus, Sungrass, Arthas' Tears | Blindweed, Gromsblood, Golden Sansam, Dreamfoil, Mountain Silversage, Plaguebloom, Icecap, Ghost Mushroom |
+| **Cloth** (humanoids) | Linen | Wool | Silk, Mageweave | Runecloth, Felcloth |
+| **Leather and hides** (Skinning) | Light | Medium, Heavy | Thick | Rugged |
+| **Enchanting** (Disenchanting) | Strange Dust, Lesser Magic Essence, Small Glimmering Shard | Soul Dust, Lesser Astral Essence, Large Glimmering Shard | Vision Dust, Lesser Mystic Essence, Large Radiant Shard | Illusion Dust, Lesser Eternal Essence, Large Brilliant Shard |
+| **Meat and eggs** | Boar meat, wolf meat, small eggs | Crocolisk meat, goretusk liver | Tender wolf meat, giant eggs | Chimaerok tenderloin |
+| **Fish** (Fishing) | Brilliant Smallfish, Longjaw Mud Snapper | Bristle Whisker Catfish, Oily Blackmouth | Rockscale Cod, Stonescale Eel, Winter Squid | Spotted Yellowtail, Whitescale Salmon |
 
-**Rare materials** are named, and each one is worth a lot: Black Lotus, Arcanite Bar, Mooncloth, Elemental Fire/Earth/Water/Air, Essences, Large Brilliant Shard, Nexus Crystal, Devilsaur Leather, Dark Iron, and raid drops. Each rare recipe lists the ones it needs.
+**Prices.** A material's price is on its item card. As a guide: Tier I goods cost a few copper each (Copper Ore 10c, Peacebloom 4c, Linen Cloth 4c), Tier II a few dozen copper (Iron Ore 40c), Tier III around a silver (Mithril Ore 1s 20c), and Tier IV a few silver (Thorium Ore 3s). Merchants buy at a quarter of the price.
 
-**Vendor supplies** (thread, vials, flux, salt, spices, solder) are folded into each recipe's coin cost.
+**Rare materials** are named finds worth far more: gems (Malachite, Shadowgem, Citrine, Star Ruby), rare herbs (Swiftthistle, Grave Moss, Arthas' Tears, Ghost Mushroom), Truesilver, scales (Thick Wolfhide, Scorpid Scale, dragonscales), shards, and the elementals (Elemental Fire, Earth, Water and Air). **Prized** materials are the rarest of all: Black Lotus, Arcane Crystal, Devilsaur Leather, Core Leather and the Nexus Crystal.
+
+**Vendor supplies.** A trade supplies merchant (in every town with a crafting trainer) sells what crafters can't gather:
+
+| Supply | Price | Used by |
+|---|---|---|
+| Empty Vial / Leaded Vial / Crystal Vial | 1c / 8c / 20c | Alchemy (Tiers I, II–III, IV) |
+| Coarse / Fine / Silken / Heavy Silken / Rune Thread | 1c / 4c / 15c / 40c / 1s | Tailoring, Leatherworking |
+| Salt | 1c | Curing hides (Leatherworking) |
+| Mild / Hot / Soothing Spices | 1c / 8c / 20c | Cooking |
+| Weak Flux / Strong Flux | 2c / 20c | Blacksmithing, Engineering |
+| Coal | 5c | Smelting steel |
+| Simple Wood | 1c | Engineering |
+| Gray Dye | 25c | Tailoring, Leatherworking |
 
 ### Gathering
 
-**Herbalism and Mining** gather from the land, **Skinning** gathers from creatures you've killed, and anyone can collect **cloth** from defeated Humanoids.
+**Herbalism and Mining** gather from the land, **Skinning** gathers from creatures you've killed, **Fishing** from water, and anyone can collect **cloth** from defeated Humanoids.
 
 - **When.** Once per long rest spent in the wilderness, or whenever the GM places a node (a vein of ore, a patch of herbs), make a gathering check.
-- **What tier.** Herbs and ore use the region's tier (see Zone Tiers). You can gather a tier no higher than your rank.
+- **Where and what.** The zone's tier (see Zone Tiers) decides what grows and what's in the rocks. The GM names the node (a Copper Vein, a patch of Mageroyal), or rolls one from the zone's list below. You can gather a tier no higher than your rank.
 - **The check.** Roll against the tier's DC.
 
 | Result | You gather |
 |---|---|
-| Failure | 1 MU of the tier |
-| Success | **1d4 + your proficiency bonus** MU of the tier |
-| Success by 5 or more | As a success, **plus one rare find** (below) |
-| Success by 10 or more, or a natural 20, at **Artisan** in a Tier IV zone | As a success, **plus one prized find** (below) |
+| Failure | 1 of the node's main material |
+| Success | **2d4 + your proficiency bonus** of the main material, plus the node's extras |
+| Success by 5 or more | As a success, **plus one rare find** from that node |
+| Success by 10 or more, or a natural 20, at **Artisan** in a Tier IV zone | As a success, **plus one prized find** (Black Lotus, Arcane Crystal) |
 
 **Zone Tiers.** Starting zones and nearby areas (levels 1–4) are Tier I. Levels 5–8 are Tier II, 9–13 Tier III, and 14–20 Tier IV.
 
-#### Rare and Prized Finds
+#### Mining Nodes
 
-A **rare find** is a named rare material worth **5 MU of its tier**. It can be used wherever a recipe calls for "1 rare material." The GM picks one that suits the place, or rolls on this table. A **prized find** is one of the most valuable materials in the game. You get one only as shown above, or from special creatures and places.
+Each vein gives its ore, some stone (extras: **1d4**, or **2d4** from a rich vein) and, on a success by 5, one of its gems.
 
-| Tier | Herbalism | Mining | Skinning |
-|---|---|---|---|
-| I | Swiftthistle | Tigerseye, Malachite | Ruined leather scraps (cured: 2 MU) |
-| II | Wild Steelbloom, Grave Moss | Shadowgem, Moss Agate | Thick wolfhide |
-| III | Gromsblood, Arthas' Tears | Truesilver ore, Citrine, Aquamarine | Scorpid scale, turtle scale |
-| IV | Black Lotus *(prized)*; Ghost Mushroom | Arcane Crystal *(prized)*; Star Ruby, Blue Sapphire | Devilsaur Leather *(prized, devilsaurs only)*; Core Leather *(prized, Molten Core only)* |
+| Tier | Veins (most common first) | Gems (rare finds) |
+|---|---|---|
+| I | Copper Vein (copper ore, Rough Stone); Tin Vein (tin ore, Coarse Stone); Silver Vein (silver ore, Coarse Stone) | Malachite, Tigerseye, Shadowgem, Lesser Moonstone |
+| II | Iron Deposit (iron ore, Heavy Stone); Gold Vein; Tin Vein | Shadowgem, Moss Agate, Lesser Moonstone, Jade |
+| III | Mithril Deposit (mithril ore, Solid Stone); Truesilver Deposit; Gold Vein | Jade, Citrine, Aquamarine |
+| IV | Small Thorium Vein (thorium ore, Dense Stone); Rich Thorium Vein; Truesilver Deposit | Star Ruby, Blue Sapphire, Large Opal, Huge Emerald; Arcane Crystal *(prized)* |
 
-**Special places.** Some materials come only from one place: **Dark Iron ore** from Blackrock Mountain, **Felcloth** from satyrs and demons in Felwood and Azshara, **Dragonscales** from dragonkin (see Skinning). The GM can put a special node or creature in an adventure as a reward in itself.
+**Dark Iron Ore** comes only from veins in Blackrock Mountain.
+
+#### Herbs
+
+Each herb patch gives its herb, and often **1d4** of a herb that grows beside it. A success by 5 adds the zone's rare herb.
+
+| Tier | Herbs (a patch of one; beside it) | Rare find |
+|---|---|---|
+| I | Peacebloom (+ Silverleaf), Silverleaf (+ Peacebloom), Earthroot (+ Silverleaf), Mageroyal (+ 1 Swiftthistle), Briarthorn (+ 1 Swiftthistle) | Swiftthistle |
+| II | Bruiseweed (+ Briarthorn), Stranglekelp, Wild Steelbloom, Kingsblood (+ Liferoot), Liferoot (+ Kingsblood) | Grave Moss |
+| III | Fadeleaf (+ Goldthorn), Goldthorn (+ Khadgar's Whisker), Khadgar's Whisker (+ Goldthorn), Wintersbite, Firebloom, Purple Lotus (+ Sungrass), Sungrass (+ Purple Lotus) | Arthas' Tears |
+| IV | Blindweed (+ Sungrass), Gromsblood, Golden Sansam (+ Dreamfoil), Dreamfoil (+ Golden Sansam), Mountain Silversage, Plaguebloom, Icecap | Ghost Mushroom; Black Lotus *(prized)* |
 
 #### Skinning
 
@@ -441,14 +469,20 @@ Skinning uses the **creature's level** rather than the zone's tier (convert an S
 
 | Creature level | 1–4 | 5–8 | 9–13 | 14+ |
 |---|---|---|---|---|
-| Leather tier and DC | I (DC 10) | II (DC 13) | III (DC 16) | IV (DC 19) |
+| Tier and DC | I (DC 10) | II (DC 13) | III (DC 16) | IV (DC 19) |
+| Leather | Light Leather | Medium Leather (Heavy Leather from level 7–8 beasts) | Thick Leather | Rugged Leather |
+| Hide (success by 5) | Light Hide | Medium Hide (Heavy Hide) | Thick Hide | Rugged Hide |
 
-- **What you can skin.** Beasts and beast-like Monstrosities at any rank. **Demons** (felhounds, fel beasts) need **Journeyman**. **Dragonkin** need **Artisan**; on a success they always give a rare find (black, red, green or blue dragonscale).
-- **How.** After a fight, spend 10 minutes (it can be part of a short rest) and make **one** skinning check for the toughest skinnable creature. Every additional skinnable creature from that fight adds 1 MU to a successful result.
+- **What you can skin.** Beasts and beast-like Monstrosities at any rank. **Demons** (felhounds, fel beasts) need **Journeyman**. **Dragonkin** need **Artisan**; on a success they always give a dragonscale (black or green) as a rare find.
+- **How.** After a fight, spend 10 minutes (it can be part of a short rest) and make **one** skinning check for the toughest skinnable creature. A failure gives 1d4 Ruined Leather Scraps. A success gives **2d4 + your proficiency bonus** leather, plus **2 more** for every other skinnable creature from that fight. A success by 5 also gives **1 hide** (and a rare find: Thick Wolfhide from wolves, Scorpid Scale, Turtle Scale).
 
 #### Cloth
 
-Cloth comes from defeated Humanoids. Any character can collect it, with no check. After a fight with humanoids, the GM awards **1d4 MU** of cloth of the zone's tier. On a roll of 4, one of those units can be a special cloth instead (Felcloth from satyrs, Mooncloth-ready runecloth from Scholomance), if it suits the enemies.
+Cloth comes from defeated Humanoids. Any character can collect it, with no check. After a fight with humanoids, the GM awards **1d4 cloth for each humanoid** defeated (the app rolls it in the loot): Linen Cloth in Tier I zones, Wool Cloth in Tier II, Silk Cloth in Tier III (Mageweave from level 12+ foes), and Runecloth in Tier IV. Satyrs and demons in Felwood and Azshara can carry **Felcloth** instead.
+
+#### Fishing
+
+See Fishing (Secondary Professions).
 
 #### Disenchanting
 
@@ -487,14 +521,14 @@ Classic crafters needed each other. Here, every **★ Rare or Epic gear recipe**
 
 | Component | Made by | Rank | Materials | Used by |
 |---|---|---|---|---|
-| Bolt of Mageweave / Bolt of Runecloth | Tailoring | Expert / Artisan | 1 Cloth III / IV | Leatherworking, Engineering |
-| Dyes (gray, black, purple) | Alchemy | Journeyman+ | 1 Herb of the tier | Tailoring, Leatherworking |
-| Mithril Casing / Thorium Widget | Engineering | Expert / Artisan | 1 Ore III / IV | Blacksmithing, Leatherworking |
-| Enchanted Leather | Enchanting | Artisan | 1 Leather IV + 1 Dust IV | Leatherworking, Tailoring |
-| Enchanted Thorium Bar | Enchanting | Artisan | 1 Ore IV + 1 Dust IV | Blacksmithing, Engineering |
-| Arcanite Bar | Alchemy (transmute) | Artisan | 1 Thorium bar + 1 Arcane Crystal | Blacksmithing, Engineering |
-| Cured Rugged Hide | Leatherworking | Artisan | 1 Leather IV + 1 Deeprock Salt (5s) | Blacksmithing, Tailoring |
-| Steel Bar / Truesilver Bar | Mining (smelting alloy) | Journeyman / Expert | See Smelting | Blacksmithing, Engineering |
+| Bolt of Mageweave / Bolt of Runecloth | Tailoring | Expert / Artisan | 5 Mageweave Cloth / 5 Runecloth | Leatherworking, Engineering |
+| Black Dye / Purple Dye | Alchemy | Journeyman / Expert | 1 Blackmouth Oil + 1 Leaded Vial / 1 Purple Lotus + 1 Leaded Vial | Tailoring, Leatherworking |
+| Mithril Casing / Thorium Widget | Engineering | Expert / Artisan | 3 Mithril Bars / 3 Thorium Bars + 1 Runecloth | Blacksmithing, Leatherworking |
+| Enchanted Leather | Enchanting | Artisan | 1 Rugged Leather + 1 Lesser Eternal Essence | Leatherworking, Tailoring |
+| Enchanted Thorium Bar | Enchanting | Artisan | 1 Thorium Bar + 3 Illusion Dust | Blacksmithing, Engineering |
+| Arcanite Bar | Alchemy (transmute) | Artisan | 1 Thorium Bar + 1 Arcane Crystal | Blacksmithing, Engineering |
+| Cured Rugged Hide | Leatherworking | Artisan | 1 Rugged Hide + 1 Deeprock Salt | Blacksmithing, Tailoring |
+| Steel Bar / Truesilver Bar | Mining (smelting) | Journeyman / Expert | See Smelting | Blacksmithing, Engineering |
 
 Each ★ recipe in this chapter names its component. For a ★ recipe that doesn't (one you invent, or a drop), the GM picks the closest component from this table.
 
@@ -502,7 +536,7 @@ Each ★ recipe in this chapter names its component. For a ★ recipe that doesn
 
 ### Crafting Consumables
 
-1. **Gather the materials** and pay the coin cost for vendor supplies.
+1. **Gather the materials**, including any vendor supplies (vials, thread, flux, spices) the recipe names.
 2. **Spend 10 minutes** on the batch. One batch fits in a short rest.
 3. **Make the check.** Recipes of a lower tier than your rank succeed automatically. For recipes of your rank's tier, roll against the DC, or **take 10** if you aren't rushed or threatened. ★ consumables must always be rolled, at DC +2.
    - **Success:** you make the batch.
@@ -555,22 +589,31 @@ Each ★ recipe in this chapter names its component. For a ★ recipe that doesn
 
 ### Materials by Size
 
-Gear materials scale with the item's size. You always pay about half the market value.
+Gear recipes marked "**by size**" make any piece of their kind: the materials depend on the item's size. You always pay about half the market value. Bronze Bars can stand in for Copper Bars.
 
-| Item | Rank needed | Small | Medium | Large | Market value (S / M / L) |
+| Gear | Rank | Small | Medium | Large | Market value (S / M / L) |
 |---|---|---|---|---|---|
-| Common gear | Apprentice | 1 MU I + 5c | 2 MU I + 10c | 3 MU I + 15c | 50c / 1s / 1s 50c |
-| Uncommon gear (1 gear point or +1 weapon) | Journeyman | 4 MU II + 1s | 8 MU II + 2s | 12 MU II + 3s | 15s / 25s / 40s |
-| Uncommon gear, higher tier | Expert | 4 MU III + 3s | 8 MU III + 5s | 12 MU III + 8s | 60s / 1g / 1g 50s |
-| Uncommon gear, top tier | Artisan | 2 MU IV + 5s | 4 MU IV + 10s | 6 MU IV + 15s | 1g / 2g / 3g |
+| **Copper** (Blacksmithing, Common) | Apprentice | 4 Copper Bars + 1 Rough Grinding Stone | 8 Copper Bars + 2 Rough Grinding Stones | 12 Copper Bars + 3 Rough Grinding Stones | 50c / 1s / 1s 50c |
+| **Iron** (Blacksmithing, Uncommon) | Journeyman | 6 Iron Bars + 1 Heavy Grinding Stone | 10 Iron Bars + 1 Steel Bar + 2 Heavy Grinding Stones | 14 Iron Bars + 2 Steel Bars + 2 Heavy Grinding Stones | 15s / 25s / 40s |
+| **Mithril** (Blacksmithing, Uncommon) | Expert | 8 Mithril Bars + 1 Solid Grinding Stone | 12 Mithril Bars + 2 Solid Grinding Stones | 16 Mithril Bars + 3 Solid Grinding Stones | 60s / 1g / 1g 50s |
+| **Thorium** (Blacksmithing, Uncommon) | Artisan | 10 Thorium Bars + 1 Dense Grinding Stone | 16 Thorium Bars + 2 Dense Grinding Stones | 20 Thorium Bars + 3 Dense Grinding Stones | 1g / 2g / 3g |
+| **Light leather** (Leatherworking, Common) | Apprentice | 4 Light Leather + 1 Coarse Thread | 6 Light Leather + 2 Coarse Thread | 8 Light Leather + 1 Cured Light Hide + 2 Coarse Thread | 50c / 1s / 1s 50c |
+| **Medium leather** (Leatherworking, Uncommon) | Journeyman | 6 Medium Leather + 1 Fine Thread | 8 Medium Leather + 1 Cured Medium Hide + 2 Fine Thread | 10 Heavy Leather + 2 Cured Heavy Hides + 2 Fine Thread | 15s / 25s / 40s |
+| **Thick leather** (Leatherworking, Uncommon mail) | Expert | 8 Thick Leather + 1 Silken Thread | 10 Thick Leather + 1 Cured Thick Hide + 2 Silken Thread | 14 Thick Leather + 2 Cured Thick Hides + 2 Silken Thread | 60s / 1g / 1g 50s |
+| **Rugged leather** (Leatherworking, Uncommon) | Artisan | 8 Rugged Leather + 1 Rune Thread | 12 Rugged Leather + 1 Cured Rugged Hide + 2 Rune Thread | 16 Rugged Leather + 2 Cured Rugged Hides + 2 Rune Thread | 1g / 2g / 3g |
+| **Linen** (Tailoring, Common) | Apprentice | 2 Bolts of Linen Cloth + 1 Coarse Thread | 3 Bolts of Linen Cloth + 2 Coarse Thread | 4 Bolts of Linen Cloth + 3 Coarse Thread | 50c / 1s / 1s 50c |
+| **Woolen** (Tailoring, Uncommon) | Journeyman | 2 Bolts of Woolen Cloth + 1 Fine Thread | 3 Bolts of Woolen Cloth + 2 Fine Thread | 4 Bolts of Woolen Cloth + 2 Fine Thread + 1 Gray Dye | 15s / 25s / 40s |
+| **Mageweave** (Tailoring, Uncommon) | Expert | 2 Bolts of Silk Cloth + 1 Silken Thread | 3 Bolts of Mageweave + 2 Silken Thread | 4 Bolts of Mageweave + 2 Heavy Silken Thread | 60s / 1g / 1g 50s |
+| **Runecloth** (Tailoring, Uncommon) | Artisan | 3 Bolts of Runecloth + 1 Rune Thread | 4 Bolts of Runecloth + 1 Rune Thread | 5 Bolts of Runecloth + 2 Rune Thread | 1g / 2g / 3g |
+| **Goggles** (Engineering, Uncommon head) | Journeyman | — | 2 Bronze Tubes + 4 Medium Leather + 1 Moss Agate | — | 25s |
 
-| ★ Item (any size) | Rank needed | Materials | Market value |
-|---|---|---|---|
-| ★ Rare gear (2 gear points, +2 weapon, or +1 armor) | Expert | 12 MU III + 1 rare material + 1 crafted component + 10s | 2g |
-| ★ Rare gear, higher tier | Artisan | 10 MU IV + 1 rare material + 1 crafted component + 20s | 5g |
-| ★ Epic gear (3 points, +3 weapon, or +2 armor) | Artisan | 20 MU IV + raid materials + 2 crafted components + 1g | Can't be bought |
+**★ Rare and Epic gear** recipes list their own materials: about twice a Large item's worth of the tier's materials, plus rare materials and the crafted components they name.
 
-In the recipe tables below, gear lines listed as "**by size**" use this table.
+| ★ Item (any size) | Rank needed | Market value |
+|---|---|---|
+| ★ Rare gear (2 gear points, +2 weapon, or +1 armor) | Expert | 2g |
+| ★ Rare gear, higher tier | Artisan | 5g |
+| ★ Epic gear (3 points, +3 weapon, or +2 armor) | Artisan | Can't be bought |
 
 ### Crafting Balance
 
@@ -602,32 +645,56 @@ To keep buffs from piling up:
 
 ### Alchemy *(Intellect · uses Herbs)*
 
-Potions, elixirs, flasks and transmutes.
+Potions, elixirs, flasks, oils, dyes and transmutes.
 
-**Perks.** *Journeyman:* When you brew a batch, roll a d6. On a 6, you make one extra potion. *Artisan:* You can **transmute** once every two days. You turn 1 Thorium bar and 1 Arcane Crystal into an **Arcanite Bar**, or one elemental into another.
+**Perks.** *Journeyman:* When you brew a batch, roll a d6. On a 6, you make one extra potion. *Artisan:* You can **transmute** once every two days. You turn 1 Thorium Bar and 1 Arcane Crystal into an **Arcanite Bar**, or one elemental into another.
 
 | Recipe | Rank | Materials | Yield | Effect |
 |---|---|---|---|---|
-| Minor Healing / Mana Potion | Apprentice | 1 Herb I + 5c | 2 | See potions table (Chapter 6) |
-| Elixir of Lion's Strength / Minor Agility / Minor Fortitude | Apprentice | 1 Herb I + 5c | 2 | 1 hour: +1 to that ability score (Fortitude: +PB maximum hit points) |
-| Lesser and Standard Healing / Mana Potions | Journeyman | 1 Herb II + 20c | 2 | See potions table |
-| Swiftness Potion | Journeyman | 1 Herb II + 20c | 2 | Bonus action: you take the Dash action and ignore difficult terrain this turn |
-| Elixir of Water Breathing / Detect Invisible | Journeyman | 1 Herb II + 20c | 2 | 1 hour |
-| Elixir of Defense | Journeyman | 2 Herb II + 40c | 2 | 1 hour: gain temporary hit points equal to twice your proficiency bonus when you roll initiative |
-| Greater Healing / Mana Potion | Expert | 1 Herb III + 1s | 2 | See potions table |
-| Free Action Potion | Expert | 2 Herb III + 2s | 1 | 1 minute: immune to Grappled, Paralyzed, Restrained and speed reductions. Counts as your potion. |
-| Fire / Frost / Shadow / Nature / Arcane Protection Potion | Expert | 2 Herb III + 2s | 1 | Bonus action: the next 6d10 damage of that school you take within 1 hour is absorbed. Counts as your potion. |
-| Elixir of the Mongoose | Artisan | 2 Herb IV + 5s | 1 | 1 hour: +1 Agility, and +1 critical range (the 18–20 limit applies) |
-| Elixir of Giants | Artisan | 2 Herb IV + 5s | 1 | 1 hour: +2 Strength (maximum 22) |
-| Greater Arcane Elixir | Artisan | 2 Herb IV + 5s | 1 | 1 hour: +1 to spell damage rolls |
-| Superior and Major Healing / Mana Potions | Artisan | 1 Herb IV + 3s | 2 | See potions table |
-| Limited Invulnerability Potion | Artisan | 2 Herb IV + 5s | 1 | Until the start of your next turn: immune to Physical damage, but you can't attack. Counts as your potion. |
-| ★ Greater Protection Potions | Artisan | 2 Herb IV + 1 elemental | 1 | As Protection Potion, but absorbs 12d10 |
-| ★ Flask of the Titans | Artisan | 6 Herb IV + 1 Black Lotus | 1 | Until your next long rest, even through death: maximum hit points +2 × your level |
-| ★ Flask of Supreme Power | Artisan | 6 Herb IV + 1 Black Lotus | 1 | Until your next long rest: +2 to spell damage rolls |
-| ★ Flask of Distilled Wisdom | Artisan | 6 Herb IV + 1 Black Lotus | 1 | Until your next long rest: maximum Mana +2 × your level |
+| Minor Healing Potion | Apprentice | 1 Peacebloom + 1 Silverleaf + 1 Empty Vial | 1 | See potions table (Chapter 6) |
+| Minor Mana Potion | Apprentice | 1 Mageroyal + 1 Silverleaf + 1 Empty Vial | 1 | See potions table |
+| Elixir of Lion's Strength | Apprentice | 1 Earthroot + 1 Silverleaf + 1 Empty Vial | 1 | 1 hour: +1 Strength |
+| Elixir of Minor Agility | Apprentice | 1 Swiftthistle + 1 Silverleaf + 1 Empty Vial | 1 | 1 hour: +1 Agility |
+| Elixir of Minor Fortitude | Apprentice | 2 Earthroot + 1 Peacebloom + 1 Empty Vial | 1 | 1 hour: +PB maximum hit points |
+| Lesser Healing Potion | Journeyman | 1 Minor Healing Potion + 1 Briarthorn | 1 | See potions table |
+| Lesser Mana Potion | Journeyman | 1 Mageroyal + 1 Stranglekelp + 1 Empty Vial | 1 | See potions table |
+| Standard Healing Potion | Journeyman | 1 Bruiseweed + 1 Briarthorn + 1 Leaded Vial | 1 | See potions table |
+| Standard Mana Potion | Journeyman | 1 Stranglekelp + 1 Kingsblood + 1 Leaded Vial | 1 | See potions table |
+| Swiftness Potion | Journeyman | 1 Swiftthistle + 1 Briarthorn + 1 Empty Vial | 1 | Bonus action: you take the Dash action and ignore difficult terrain this turn |
+| Elixir of Water Breathing | Journeyman | 1 Stranglekelp + 2 Blackmouth Oil | 1 | 1 hour: breathe water |
+| Elixir of Detect Invisible | Journeyman | 1 Kingsblood + 1 Grave Moss + 1 Leaded Vial | 1 | 1 hour: see invisible creatures within 30 ft |
+| Elixir of Defense | Journeyman | 1 Stranglekelp + 1 Wild Steelbloom + 1 Leaded Vial | 1 | 1 hour: gain temporary hit points equal to twice your proficiency bonus when you roll initiative |
+| Blackmouth Oil | Journeyman | 2 Oily Blackmouth + 1 Empty Vial | 1 | Crafting part (dyes, Water Breathing) |
+| Black Dye | Journeyman | 1 Blackmouth Oil + 1 Leaded Vial | 1 | Crafting component (Tailoring, Leatherworking) |
+| Greater Healing Potion | Expert | 1 Liferoot + 1 Kingsblood + 1 Leaded Vial | 1 | See potions table |
+| Greater Mana Potion | Expert | 1 Khadgar's Whisker + 1 Goldthorn + 1 Leaded Vial | 1 | See potions table |
+| Free Action Potion | Expert | 2 Stranglekelp + 1 Blackmouth Oil + 1 Leaded Vial | 1 | 1 minute: immune to Grappled, Paralyzed, Restrained and speed reductions. Counts as your potion. |
+| Fire Protection Potion | Expert | 2 Firebloom + 1 Leaded Vial | 1 | Bonus action: the next 6d10 Fire damage you take within 1 hour is absorbed. Counts as your potion. |
+| Frost Protection Potion | Expert | 2 Wintersbite + 1 Leaded Vial | 1 | As Fire Protection Potion, for Frost |
+| Shadow Protection Potion | Expert | 2 Grave Moss + 1 Fadeleaf + 1 Leaded Vial | 1 | As Fire Protection Potion, for Shadow |
+| Nature Protection Potion | Expert | 2 Liferoot + 1 Stranglekelp + 1 Leaded Vial | 1 | As Fire Protection Potion, for Nature |
+| Arcane Protection Potion | Expert | 2 Purple Lotus + 1 Leaded Vial | 1 | As Fire Protection Potion, for Arcane |
+| Stonescale Oil | Expert | 1 Stonescale Eel + 1 Leaded Vial | 1 | Crafting part (flasks) |
+| Purple Dye | Expert | 1 Purple Lotus + 1 Leaded Vial | 1 | Crafting component (Tailoring, Leatherworking) |
+| Superior Healing Potion | Artisan | 1 Sungrass + 1 Khadgar's Whisker + 1 Crystal Vial | 1 | See potions table |
+| Superior Mana Potion | Artisan | 2 Sungrass + 2 Blindweed + 1 Crystal Vial | 1 | See potions table |
+| Major Healing Potion | Artisan | 2 Golden Sansam + 1 Mountain Silversage + 1 Crystal Vial | 1 | See potions table |
+| Major Mana Potion | Artisan | 3 Dreamfoil + 2 Icecap + 1 Crystal Vial | 1 | See potions table |
+| Elixir of the Mongoose | Artisan | 2 Mountain Silversage + 2 Plaguebloom + 1 Crystal Vial | 1 | 1 hour: +1 Agility, and +1 critical range (the 18–20 limit applies) |
+| Elixir of Giants | Artisan | 1 Sungrass + 1 Gromsblood + 1 Crystal Vial | 1 | 1 hour: +2 Strength (maximum 22) |
+| Greater Arcane Elixir | Artisan | 3 Dreamfoil + 1 Mountain Silversage + 1 Crystal Vial | 1 | 1 hour: +1 to spell damage rolls |
+| Limited Invulnerability Potion | Artisan | 2 Blindweed + 1 Ghost Mushroom + 1 Crystal Vial | 1 | Until the start of your next turn: immune to Physical damage, but you can't attack. Counts as your potion. |
+| Transmute: Arcanite Bar | Artisan | 1 Thorium Bar + 1 Arcane Crystal | 1 | Crafting component (Blacksmithing, Engineering). Once every two days. |
+| ★ Greater Fire Protection Potion | Artisan | 1 Elemental Fire + 1 Dreamfoil + 1 Crystal Vial | 1 | As Fire Protection Potion, but absorbs 12d10 |
+| ★ Greater Frost Protection Potion | Artisan | 1 Elemental Water + 1 Dreamfoil + 1 Crystal Vial | 1 | As Frost Protection Potion, but absorbs 12d10 |
+| ★ Greater Nature Protection Potion | Artisan | 1 Elemental Earth + 1 Dreamfoil + 1 Crystal Vial | 1 | As Nature Protection Potion, but absorbs 12d10 |
+| ★ Greater Shadow Protection Potion | Artisan | 1 Ghost Mushroom + 1 Dreamfoil + 1 Crystal Vial | 1 | As Shadow Protection Potion, but absorbs 12d10 |
+| ★ Greater Arcane Protection Potion | Artisan | 1 Elemental Air + 1 Dreamfoil + 1 Crystal Vial | 1 | As Arcane Protection Potion, but absorbs 12d10 |
+| ★ Flask of the Titans | Artisan | 30 Gromsblood + 10 Stonescale Oil + 1 Black Lotus + 1 Crystal Vial | 1 | Until your next long rest, even through death: maximum hit points +2 × your level |
+| ★ Flask of Supreme Power | Artisan | 30 Dreamfoil + 10 Mountain Silversage + 1 Black Lotus + 1 Crystal Vial | 1 | Until your next long rest: +2 to spell damage rolls |
+| ★ Flask of Distilled Wisdom | Artisan | 30 Dreamfoil + 10 Icecap + 1 Black Lotus + 1 Crystal Vial | 1 | Until your next long rest: maximum Mana +2 × your level |
 
-### Blacksmithing *(Strength · uses Ore)*
+### Blacksmithing *(Strength · uses Bars)*
 
 Mail and plate armor, weapons, sharpening stones and weightstones, and skeleton keys.
 
@@ -635,24 +702,30 @@ Mail and plate armor, weapons, sharpening stones and weightstones, and skeleton 
 
 | Recipe | Rank | Materials | Effect |
 |---|---|---|---|
-| Rough Sharpening Stone / Weightstone (×4) | Apprentice | 1 Ore I | 1 hour: +1 damage with one slashing/piercing (stone) or bludgeoning (weightstone) weapon |
-| Copper and bronze gear (Common mail, maces, axes, shields) | Apprentice | Ore I, by size | Common items |
-| Silver Skeleton Key (×2) | Apprentice | 1 Ore I | Use: advantage on one check to pick a lock |
-| Iron gear (Uncommon, fixed suffix: of the Bear, of Strength, of Defense*) | Journeyman | Ore II, by size | Uncommon mail and plate pieces, shields, and +1 weapons |
-| Coarse / Heavy Sharpening Stones and Weightstones | Journeyman | 1 Ore II | As above, +1 damage, and it also counts as a magic weapon for 1 hour |
-| Golden Skeleton Key | Journeyman | 1 Ore II | As above, with +2 |
-| Mithril and Truesilver gear (Uncommon) | Expert | Ore III, by size | Uncommon gear of a higher tier |
-| Mithril Spurs | Expert | 2 Ore III | Feet item enhancement: +5 ft speed while mounted |
-| ★ Truesilver Champion, Truesilver Breastplate and others | Expert | 12 Ore III + 2 Truesilver bars + 1 Mithril Casing (Engineering) | Rare items |
-| Dense Sharpening Stone / Weightstone | Artisan | 1 Ore IV | 1 hour: +2 damage |
-| Thorium gear (Uncommon) | Artisan | Ore IV, by size | Uncommon gear |
-| ★ Arcanite Reaper (greataxe) | Artisan (Axesmith) | 20 Ore IV + 10 Arcanite Bars (Alchemy) + 2 Cured Rugged Hide (Leatherworking) | Epic greataxe, +3 |
-| ★ Lionheart Helm | Artisan (Armorsmith) | 20 Ore IV + raid materials + 2 Enchanted Thorium Bars (Enchanting) | Epic plate helm: +2 Strength, +1 to critical range |
-| ★ Elemental Sharpening Stone | Artisan | 1 Ore IV + 1 Elemental Earth | 1 hour: +1 to critical range (the 18–20 limit applies) |
+| Rough Grinding Stone | Apprentice | 2 Rough Stone | Crafting part |
+| Coarse Grinding Stone | Apprentice | 2 Coarse Stone | Crafting part |
+| Rough Sharpening Stone / Rough Weightstone (×4) | Apprentice | 1 Rough Stone | 1 hour: +1 damage with one slashing/piercing (stone) or bludgeoning (weightstone) weapon |
+| Copper and bronze gear (Common mail, maces, axes, shields) | Apprentice | by size (Copper) | Common items |
+| Silver Skeleton Key (×2) | Apprentice | 1 Silver Bar + 1 Weak Flux | Use: advantage on one check to pick a lock |
+| Heavy Grinding Stone | Journeyman | 3 Heavy Stone | Crafting part |
+| Iron gear (Uncommon, fixed suffix: of the Bear, of Strength, of Defense*) | Journeyman | by size (Iron) | Uncommon mail and plate pieces, shields, and +1 weapons |
+| Coarse Sharpening Stone / Coarse Weightstone (×4) | Journeyman | 1 Coarse Stone | As above, +1 damage, and it also counts as a magic weapon for 1 hour |
+| Heavy Sharpening Stone / Heavy Weightstone (×4) | Journeyman | 1 Heavy Stone | As Coarse |
+| Golden Skeleton Key | Journeyman | 1 Gold Bar + 1 Weak Flux | As above, with +2 |
+| Solid Grinding Stone | Expert | 4 Solid Stone | Crafting part |
+| Mithril and Truesilver gear (Uncommon) | Expert | by size (Mithril) | Uncommon gear of a higher tier |
+| Mithril Spurs | Expert | 4 Mithril Bars + 1 Strong Flux | Feet item enhancement: +5 ft speed while mounted |
+| ★ Truesilver Champion, Truesilver Breastplate and others | Expert | 20 Mithril Bars + 8 Truesilver Bars + 2 Citrine + 1 Mithril Casing (Engineering) | Rare items |
+| Dense Grinding Stone | Artisan | 4 Dense Stone | Crafting part |
+| Dense Sharpening Stone / Dense Weightstone (×4) | Artisan | 1 Dense Stone | 1 hour: +2 damage |
+| Thorium gear (Uncommon) | Artisan | by size (Thorium) | Uncommon gear |
+| ★ Arcanite Reaper (greataxe) | Artisan (Axesmith) | 30 Thorium Bars + 10 Arcanite Bars (Alchemy) + 2 Cured Rugged Hides (Leatherworking) | Epic greataxe, +3 |
+| ★ Lionheart Helm | Artisan (Armorsmith) | 40 Thorium Bars + 4 Blue Sapphire + raid materials + 2 Enchanted Thorium Bars (Enchanting) | Epic plate helm: +2 Strength, +1 to critical range |
+| ★ Elemental Sharpening Stone | Artisan | 2 Dense Stone + 1 Elemental Earth | 1 hour: +1 to critical range (the 18–20 limit applies) |
 
 \* *of Defense costs 2 gear points, so it's only available on Rare (★) items.*
 
-### Enchanting *(Intellect · uses Dust from disenchanting)*
+### Enchanting *(Intellect · uses Dust, Essences and Shards from disenchanting)*
 
 Permanent enchantments on gear, wands and oils.
 
@@ -660,8 +733,9 @@ Permanent enchantments on gear, wands and oils.
 
 | Item | Rank needed | You get |
 |---|---|---|
-| Uncommon (green) | Apprentice | **1d4 Dust** of the item's tier |
-| Rare (blue) | Expert | **1 Shard** (worth 3 MU of its tier) |
+| Uncommon (green) armor or accessory | Apprentice | **1d4 Dust** of the item's tier (Strange, Soul, Vision, Illusion) |
+| Uncommon (green) weapon | Apprentice | **1d2 Lesser Essences** of the item's tier (Magic, Astral, Mystic, Eternal) |
+| Rare (blue) | Expert | **1 Shard** of the item's tier (Small Glimmering, Large Glimmering, Large Radiant, Large Brilliant) |
 | Epic (purple) | Artisan | **1 Nexus Crystal** (prized) |
 
  This is how enchanters get their materials, so expect them to ask for the party's unwanted greens.
@@ -672,25 +746,28 @@ Permanent enchantments on gear, wands and oils.
 
 | Enchantment | Rank | Materials | Effect |
 |---|---|---|---|
-| Runed Copper Rod (tool) | Apprentice | 1 Ore I + 1 Dust I | Your enchanting tool |
-| Chest: Minor Health | Apprentice | 1 Dust I | Maximum hit points +3 |
-| Minor Wizard Oil | Apprentice | 1 Dust I | Weapon coating, 1 hour: +1 to one spell damage roll per spell |
-| Weapon: Minor Beastslayer | Apprentice | 2 Dust I | +1d4 damage against Beasts |
-| Lesser / Greater Magic Wand | Journeyman | 2 Dust II | Wands (Chapter 6) |
-| Chest: Health | Journeyman | 2 Dust II | Maximum hit points +6 |
-| Cloak: Minor Resistance | Journeyman | 2 Dust II | Minor resistance to one school |
-| Weapon: Minor Striking | Journeyman | 2 Dust II | +1 weapon damage |
-| Bracers or Gloves: Strength, Agility, Stamina, Intellect or Spirit | Expert | 3 Dust III | +1 to that ability score |
-| Boots: Minor Speed | Expert | 3 Dust III + 1 Shard | +5 ft speed |
-| Weapon: Striking | Expert | 3 Dust III | +2 weapon damage |
-| Weapon: Fiery Weapon | Expert | 4 Dust III + 1 Elemental Fire | Chance on hit (natural 19–20): +2d6 Fire damage |
-| Chest: Major Health | Artisan | 4 Dust IV | Maximum hit points +15 |
-| Brilliant Wizard Oil / Brilliant Mana Oil | Artisan | 3 Dust IV | Weapon coating, 1 hour: +2 to spell damage rolls, **or** Spirit Regeneration +1 and +1 healing |
-| ★ Weapon: Crusader | Artisan | 6 Dust IV + 1 Large Brilliant Shard | Chance on hit (natural 18–20): you regain 2d6 hit points, and your weapon hits deal +1d4 Holy damage until the end of your next turn |
-| ★ Weapon: Lifestealing | Artisan | 6 Dust IV + 1 Large Brilliant Shard | Chance on hit (natural 19–20): +1d8 Shadow damage, and you regain that much |
-| ★ Chest: Greater Stats | Artisan | 6 Dust IV + 1 Large Brilliant Shard | +1 to all saving throws |
+| Runed Copper Rod (tool) | Apprentice | 1 Copper Bar + 1 Strange Dust + 1 Lesser Magic Essence | Your enchanting tool |
+| Chest: Minor Health | Apprentice | 1 Strange Dust | Maximum hit points +3 |
+| Minor Wizard Oil | Apprentice | 2 Strange Dust + 1 Empty Vial | Weapon coating, 1 hour: +1 to one spell damage roll per spell |
+| Weapon: Minor Beastslayer | Apprentice | 2 Strange Dust + 1 Lesser Magic Essence | +1d4 damage against Beasts |
+| Lesser Magic Wand | Journeyman | 1 Simple Wood + 1 Lesser Magic Essence | Wands (Chapter 6) |
+| Greater Magic Wand | Journeyman | 1 Simple Wood + 1 Lesser Astral Essence | Wands (Chapter 6) |
+| Chest: Health | Journeyman | 4 Soul Dust | Maximum hit points +6 |
+| Cloak: Minor Resistance | Journeyman | 1 Soul Dust + 1 Lesser Astral Essence | Minor resistance to one school |
+| Weapon: Minor Striking | Journeyman | 2 Soul Dust + 1 Lesser Astral Essence | +1 weapon damage |
+| Enchanted Leather | Artisan | 1 Rugged Leather + 1 Lesser Eternal Essence | Crafting component (Leatherworking, Tailoring) |
+| Enchanted Thorium Bar | Artisan | 1 Thorium Bar + 3 Illusion Dust | Crafting component (Blacksmithing, Engineering) |
+| Bracers or Gloves: Strength, Agility, Stamina, Intellect or Spirit | Expert | 6 Vision Dust | +1 to that ability score |
+| Boots: Minor Speed | Expert | 2 Lesser Mystic Essence + 1 Large Radiant Shard | +5 ft speed |
+| Weapon: Striking | Expert | 4 Vision Dust + 1 Lesser Mystic Essence | +2 weapon damage |
+| Weapon: Fiery Weapon | Expert | 4 Vision Dust + 1 Lesser Mystic Essence + 1 Elemental Fire | Chance on hit (natural 19–20): +2d6 Fire damage |
+| Chest: Major Health | Artisan | 6 Illusion Dust + 1 Lesser Eternal Essence | Maximum hit points +15 |
+| Brilliant Wizard Oil / Brilliant Mana Oil | Artisan | 3 Illusion Dust + 1 Large Brilliant Shard + 1 Crystal Vial | Weapon coating, 1 hour: +2 to spell damage rolls, **or** Spirit Regeneration +1 and +1 healing |
+| ★ Weapon: Crusader | Artisan | 4 Large Brilliant Shards + 2 Lesser Eternal Essence | Chance on hit (natural 18–20): you regain 2d6 hit points, and your weapon hits deal +1d4 Holy damage until the end of your next turn |
+| ★ Weapon: Lifestealing | Artisan | 6 Large Brilliant Shards + 6 Lesser Eternal Essence + 1 Ghost Mushroom | Chance on hit (natural 19–20): +1d8 Shadow damage, and you regain that much |
+| ★ Chest: Greater Stats | Artisan | 4 Large Brilliant Shards + 15 Illusion Dust + 10 Lesser Eternal Essence | +1 to all saving throws |
 
-### Engineering *(Intellect · uses Ore)*
+### Engineering *(Intellect · uses Bars and Stone)*
 
 Explosives, gadgets, scopes, ammunition, goggles and the occasional disaster.
 
@@ -700,23 +777,35 @@ Explosives, gadgets, scopes, ammunition, goggles and the occasional disaster.
 
 | Recipe | Rank | Materials | Effect |
 |---|---|---|---|
-| Rough Copper Bomb (×3) | Apprentice | 1 Ore I | Action, thrown 60 ft: each creature within 5 ft of the target point makes an Agility save, taking 2d4 Fire damage on a failure or half on a success |
-| Crude Scope | Apprentice | 1 Ore I | Attach to a ranged weapon: +1 ranged damage (counts toward caps) |
-| Light shot / Heavy shot (×4 stacks) | Apprentice / Journeyman | 1 Ore I / II | Ammunition (Chapter 6) |
-| ⚙ Target Dummy | Journeyman | 2 Ore II | Action: place a dummy (AC 10, 15 HP) for 1 minute. Each hostile creature within 30 ft must succeed on a Spirit save or be Taunted by it until the end of your next turn. |
-| Iron Grenade (×3) | Journeyman | 2 Ore II | As Rough Copper Bomb, but 3d6 Fire, and on a failed save the target is also Stunned until the start of your next turn |
-| ⚙ Goblin Jumper Cables | Journeyman | 3 Ore II + 2s | Action: revive a creature that died within the last minute. Roll a d20: on 11+, it returns with 1 HP. On 10 or less, the cables are destroyed. |
-| Engineer's goggles (Uncommon head, fixed suffix) | Journeyman | Ore II, by size (medium) | Uncommon head item |
-| Accurate Scope | Expert | 2 Ore III | +2 ranged damage |
-| Solid shot / Hi-impact mithril slugs | Expert | 1 Ore III | Ammunition tiers III and IV |
-| ⚙ Goblin Rocket Boots | Expert | 4 Ore III + 1 Elemental Fire | Feet. Use (once per short rest): you take the Dash action as a bonus action. |
-| Thorium Grenade (×3) | Artisan | 2 Ore IV | As Iron Grenade, but 4d6 Fire |
-| Sniper Scope | Artisan | 3 Ore IV | +3 ranged damage |
-| Thorium shells | Artisan | 1 Ore IV | Ammunition tier V |
-| ⚙ Field Repair Bot | Artisan | 6 Ore IV + 1 rare material + 1 Enchanted Thorium Bar (Enchanting) | Action: repairs all damaged gear of everyone within 10 ft. Usable once per long rest. |
-| ★ ⚙ Arcanite Dragonling | Artisan | 10 Ore IV + 2 Arcanite Bars (Alchemy) + 1 Star Ruby | Action, once per long rest: a dragonling companion fights for you for 1 minute (use Pet stat block, Ferocious, with Fire breath at 15 ft) |
-| ★ Goblin Sapper Charge (Goblin) | Artisan | 2 Ore IV + 1 Elemental Fire | Action: each creature within 10 ft of you takes 4d10 Fire damage (Agility save for half). You take 2d6 Fire damage. Explosive. |
-| ★ ⚙ Gnomish Cloaking Device (Gnomish) | Expert | 4 Ore III + 1 rare material + 1 Bolt of Mageweave (Tailoring) | Trinket. Use (once per long rest): you become Invisible for 1 minute or until you attack or cast a spell. |
+| Rough Blasting Powder | Apprentice | 1 Rough Stone | Crafting part |
+| Coarse Blasting Powder | Apprentice | 1 Coarse Stone | Crafting part |
+| Handful of Copper Bolts (×2) | Apprentice | 1 Copper Bar | Crafting part |
+| Copper Tube | Apprentice | 2 Copper Bars + 1 Weak Flux | Crafting part |
+| Rough Copper Bomb (×3) | Apprentice | 1 Copper Bar + 2 Rough Blasting Powder + 1 Linen Cloth | Action, thrown 60 ft: each creature within 5 ft of the target point makes an Agility save, taking 2d4 Fire damage on a failure or half on a success |
+| Crude Scope | Apprentice | 1 Copper Tube + 1 Malachite | Attach to a ranged weapon: +1 ranged damage (counts toward caps) |
+| Light shot (×10) | Apprentice | 1 Copper Bar + 1 Rough Blasting Powder | Ammunition (Chapter 6): 10 stacks of 20 |
+| Heavy Blasting Powder | Journeyman | 1 Heavy Stone | Crafting part |
+| Bronze Tube | Journeyman | 2 Bronze Bars + 1 Weak Flux | Crafting part |
+| Whirring Bronze Gizmo | Journeyman | 2 Bronze Bars + 1 Wool Cloth | Crafting part |
+| Heavy shot (×10) | Journeyman | 1 Iron Bar + 1 Coarse Blasting Powder | Ammunition (Chapter 6): 10 stacks of 20 |
+| ⚙ Target Dummy | Journeyman | 1 Bronze Tube + 2 Whirring Bronze Gizmos + 4 Wool Cloth | Action: place a dummy (AC 10, 15 HP) for 1 minute. Each hostile creature within 30 ft must succeed on a Spirit save or be Taunted by it until the end of your next turn. |
+| Iron Grenade (×3) | Journeyman | 1 Iron Bar + 1 Heavy Blasting Powder + 1 Silk Cloth | As Rough Copper Bomb, but 3d6 Fire, and on a failed save the target is also Stunned until the start of your next turn |
+| ⚙ Goblin Jumper Cables | Journeyman | 6 Iron Bars + 2 Whirring Bronze Gizmos + 2 Shadowgem | Action: revive a creature that died within the last minute. Roll a d20: on 11+, it returns with 1 HP. On 10 or less, the cables are destroyed. |
+| Engineer's goggles (Uncommon head, fixed suffix) | Journeyman | by size (Goggles) | Uncommon head item |
+| Solid Blasting Powder | Expert | 2 Solid Stone | Crafting part |
+| Mithril Casing | Expert | 3 Mithril Bars | Crafting component (Blacksmithing, Leatherworking) |
+| Accurate Scope | Expert | 1 Bronze Tube + 1 Mithril Casing + 1 Jade | +2 ranged damage |
+| Solid shot (×10) | Expert | 1 Mithril Bar + 1 Solid Blasting Powder | Ammunition (Chapter 6): 10 stacks of 20 |
+| ⚙ Goblin Rocket Boots | Expert | 4 Mithril Bars + 2 Heavy Leather + 1 Elemental Fire | Feet. Use (once per short rest): you take the Dash action as a bonus action. |
+| Dense Blasting Powder | Artisan | 2 Dense Stone | Crafting part |
+| Thorium Widget | Artisan | 3 Thorium Bars + 1 Runecloth | Crafting component (Blacksmithing, Leatherworking) |
+| Thorium Grenade (×3) | Artisan | 3 Thorium Bars + 3 Dense Blasting Powder + 3 Runecloth | As Iron Grenade, but 4d6 Fire |
+| Sniper Scope | Artisan | 1 Thorium Widget + 2 Mithril Casing + 1 Star Ruby | +3 ranged damage |
+| Thorium shells (×10) | Artisan | 2 Thorium Bars + 1 Dense Blasting Powder | Ammunition tier V: 10 stacks of 20 |
+| ⚙ Field Repair Bot | Artisan | 8 Thorium Bars + 4 Thorium Widgets + 1 Huge Emerald + 1 Enchanted Thorium Bar (Enchanting) | Action: repairs all damaged gear of everyone within 10 ft. Usable once per long rest. |
+| ★ ⚙ Arcanite Dragonling | Artisan | 8 Thorium Widgets + 6 Arcanite Bars (Alchemy) + 4 Star Ruby + 4 Elemental Fire | Action, once per long rest: a dragonling companion fights for you for 1 minute (use Pet stat block, Ferocious, with Fire breath at 15 ft) |
+| ★ Goblin Sapper Charge (Goblin) | Artisan | 1 Thorium Widget + 3 Dense Blasting Powder + 1 Runecloth | Action: each creature within 10 ft of you takes 4d10 Fire damage (Agility save for half). You take 2d6 Fire damage. Explosive. |
+| ★ ⚙ Gnomish Cloaking Device (Gnomish) | Expert | 4 Mithril Casings + 2 Aquamarine + 1 Bolt of Mageweave (Tailoring) | Trinket. Use (once per long rest): you become Invisible for 1 minute or until you attack or cast a spell. |
 
 ### Herbalism *(Spirit · gathering)*
 
@@ -724,7 +813,7 @@ You gather herbs from fields, swamps and graveyards.
 
 **Perks.** *Apprentice:* You can identify any plant, and you know whether it's poisonous. *Journeyman:* **Herbal Remedy.** Once per long rest, during a short rest, you can chew a mix of herbs to regain one spent Hit Die. *Artisan:* **Keen Eye.** You can search a zone for a specific herb or rare find you name. If your gathering check succeeds, you find it (rare finds still need a success by 5, and prized finds by 10).
 
-### Leatherworking *(Agility · uses Leather)*
+### Leatherworking *(Agility · uses Leather and Hides)*
 
 Leather and mail armor, cloaks, quivers, ammo pouches and armor kits.
 
@@ -732,40 +821,48 @@ Leather and mail armor, cloaks, quivers, ammo pouches and armor kits.
 
 | Recipe | Rank | Materials | Effect |
 |---|---|---|---|
-| Light leather gear (Common) | Apprentice | Leather I, by size | Common leather items |
-| Light Quiver / Small Ammo Pouch | Apprentice | 2 Leather I | Chapter 6 |
-| Light Armor Kit | Journeyman | 1 Leather I | Applied to your Chest armor (one kit at a time): you gain 2 temporary hit points when you roll initiative |
-| Medium Armor Kit | Journeyman | 1 Leather II | As above, 4 temporary hit points |
-| Uncommon leather gear (fixed suffix: of the Monkey, of the Tiger, of Agility, of the Wolf) | Journeyman | Leather II, by size | Uncommon light armor pieces and cloaks |
-| Hunting Quiver / Ammo Pouch | Journeyman | 4 Leather II | Chapter 6 |
-| Thick Armor Kit | Expert | 1 Leather III | 6 temporary hit points |
-| Uncommon mail (fixed suffix: of the Eagle, of the Monkey) | Expert | Leather III, by size | Uncommon mail for hunters and shamans |
-| Rugged Armor Kit | Artisan | 1 Leather IV | 8 temporary hit points |
-| Ribbed Quiver / Heavy Ammo Pouch | Artisan | 4 Leather IV | Chapter 6 |
-| ★ Devilsaur Gauntlets and Leggings | Artisan | 10 Leather IV + 2 Devilsaur Leather + 2 Bolts of Runecloth (Tailoring) | Rare set (2 pieces): +1 to weapon attack rolls, +1 critical range with the full set |
-| ★ Black Dragonscale Breastplate (Dragonscale) | Artisan | 20 Leather IV + 4 black dragonscales + 2 Enchanted Leather (Enchanting) | Epic mail chest: +2 AC, minor resistance to Fire |
+| Cured Light Hide | Apprentice | 1 Light Hide + 1 Salt | Crafting part |
+| Light leather gear (Common) | Apprentice | by size (Light leather) | Common leather items |
+| Light Quiver / Small Ammo Pouch | Apprentice | 4 Light Leather + 1 Coarse Thread | Chapter 6 |
+| Cured Medium Hide | Journeyman | 1 Medium Hide + 1 Salt | Crafting part |
+| Cured Heavy Hide | Journeyman | 1 Heavy Hide + 3 Salt | Crafting part |
+| Light Armor Kit | Journeyman | 1 Light Leather | Applied to your Chest armor (one kit at a time): you gain 2 temporary hit points when you roll initiative |
+| Medium Armor Kit | Journeyman | 4 Medium Leather + 1 Coarse Thread | As above, 4 temporary hit points |
+| Uncommon leather gear (fixed suffix: of the Monkey, of the Tiger, of Agility, of the Wolf) | Journeyman | by size (Medium leather) | Uncommon light armor pieces and cloaks |
+| Hunting Quiver / Ammo Pouch | Journeyman | 8 Medium Leather + 1 Cured Medium Hide + 2 Fine Thread | Chapter 6 |
+| Cured Thick Hide | Expert | 1 Thick Hide + 1 Deeprock Salt | Crafting part |
+| Thick Armor Kit | Expert | 5 Thick Leather + 1 Silken Thread | 6 temporary hit points |
+| Uncommon mail (fixed suffix: of the Eagle, of the Monkey) | Expert | by size (Thick leather) | Uncommon mail for hunters and shamans |
+| Cured Rugged Hide | Artisan | 1 Rugged Hide + 1 Deeprock Salt | Crafting component (Blacksmithing, Tailoring) |
+| Rugged Armor Kit | Artisan | 5 Rugged Leather | 8 temporary hit points |
+| Rugged leather gear (Uncommon) | Artisan | by size (Rugged leather) | Uncommon light armor pieces and cloaks |
+| Ribbed Quiver / Heavy Ammo Pouch | Artisan | 12 Rugged Leather + 1 Cured Rugged Hide + 2 Rune Thread | Chapter 6 |
+| ★ Devilsaur Gauntlets and Leggings | Artisan | 30 Rugged Leather + 4 Devilsaur Leather + 2 Bolts of Runecloth (Tailoring) | Rare set (2 pieces): +1 to weapon attack rolls, +1 critical range with the full set |
+| ★ Black Dragonscale Breastplate (Dragonscale) | Artisan | 40 Rugged Leather + 60 Black Dragonscale + 2 Enchanted Leather (Enchanting) + 1 Large Opal | Epic mail chest: +2 AC, minor resistance to Fire |
 
 ### Mining *(Strength · gathering)*
 
 You mine ore from veins in caves, hills and mountains, and smelt it into bars.
 
-**Perks.** *Apprentice:* **Smelting** (below). *Journeyman:* **Stone Sense.** You have advantage on checks to navigate underground, to spot unstable stone or tunnel traps, and to judge the value of metal or gems. *Artisan:* **Deep Vein.** When you succeed on a mining check, you gather 2 extra MU.
+**Perks.** *Apprentice:* **Smelting** (below). *Journeyman:* **Stone Sense.** You have advantage on checks to navigate underground, to spot unstable stone or tunnel traps, and to judge the value of metal or gems. *Artisan:* **Deep Vein.** When you succeed on a mining check, you gather 2 extra ore.
 
 #### Smelting
 
-Ore must be smelted into **bars** before Blacksmithing or Engineering can use it. Only miners can smelt. Anyone else buys bars (at the same MU value) from a miner or the auction house.
+Ore must be smelted into **bars** before Blacksmithing or Engineering can use it. Only miners can smelt. Anyone else buys bars from a miner or the auction house.
 
 - **Where.** At a forge: in any town, or a campfire forge built with mason's tools.
-- **How long.** One batch per short rest: you smelt up to **5 MU** of ore into the same number of bars. Smelting is automatic for tiers at or below your rank, with no check.
-- **Alloys.** Some recipes and components need an alloy. Making one is a smelting batch with extra ingredients:
+- **How long.** One batch per short rest: you smelt up to **20 bars**. Smelting is automatic for tiers at or below your rank, with no check.
 
-| Alloy | Rank | Ingredients (per bar) | Notes |
+| Bar | Rank | Ingredients | Makes |
 |---|---|---|---|
-| Bronze | Apprentice | 1 copper + 1 tin (Ore I) | Common Tier I gear and Engineering parts |
-| Steel | Journeyman | 1 iron (Ore II) + 1 coal (vendor, 5c) | Counts as Ore II; called for by some ★ recipes and as a component |
-| Truesilver | Expert | Truesilver ore (a Tier III rare find) | Needed for most Expert ★ recipes |
-| Dark Iron | Artisan | 8 Dark Iron ore at the **Black Forge** in Blackrock Depths | Needed for Thorium Brotherhood ★ recipes |
-| Arcanite | — | Made by **Alchemy** transmute, not smelting | Epic weapons |
+| Copper Bar / Tin Bar / Silver Bar | Apprentice | 1 Copper / Tin / Silver Ore | 1 |
+| Bronze Bar | Apprentice | 1 Copper Bar + 1 Tin Bar | 2 |
+| Iron Bar / Gold Bar | Journeyman | 1 Iron / Gold Ore | 1 |
+| Steel Bar | Journeyman | 1 Iron Bar + 1 Coal (vendor, 5c) | 1 |
+| Mithril Bar / Truesilver Bar | Expert | 1 Mithril / Truesilver Ore | 1 |
+| Thorium Bar | Artisan | 1 Thorium Ore | 1 |
+| Dark Iron Bar | Artisan | 8 Dark Iron Ore, at the **Black Forge** in Blackrock Depths | 1 |
+| Arcanite Bar | — | Made by an **Alchemy** transmute, not smelting | — |
 
 ### Skinning *(Agility · gathering)*
 
@@ -773,7 +870,7 @@ You take leather, hides and scales from beasts and dragonkin you've killed.
 
 See **Skinning** under Gathering for how skinning checks work and which creatures need a higher rank.
 
-**Perks.** *Apprentice:* Skinning a Beast also gives 1 Meat MU of its tier for Cooking. *Journeyman:* **Beast Anatomy.** Your critical hits against Beasts roll one extra damage die. *Artisan:* **Master Skinner.** You have advantage on skinning checks, and a successful check on a Beast of level 14 or higher always gives a find: its prized material if it has one (Devilsaur Leather from devilsaurs, Core Leather from core hounds), otherwise a rare find.
+**Perks.** *Apprentice:* Skinning a Beast also gives **1d2 meat** of its tier for Cooking (boar or wolf meat, crocolisk meat, tender wolf meat, chimaerok tenderloin). *Journeyman:* **Beast Anatomy.** Your critical hits against Beasts roll one extra damage die. *Artisan:* **Master Skinner.** You have advantage on skinning checks, and a successful check on a Beast of level 14 or higher always gives a find: its prized material if it has one (Devilsaur Leather from devilsaurs, Core Leather from core hounds), otherwise a rare find.
 
 ### Tailoring *(Agility · uses Cloth)*
 
@@ -783,18 +880,24 @@ Cloth armor, robes, shirts and the bags everyone wants.
 
 | Recipe | Rank | Materials | Effect |
 |---|---|---|---|
-| Linen gear (Common), Linen Bag (6 slots) | Apprentice | Cloth I, by size (bag: 1 Cloth I + 5c) | Common cloth items and a 6-slot bag |
-| Woolen gear (Uncommon, fixed suffix: of the Owl, of the Eagle, of Intellect, of Spirit) | Journeyman | Cloth II, by size | Uncommon cloth pieces |
-| Woolen Bag (8) | Journeyman | 1 Cloth II + 50c | 8-slot bag |
-| Silk Bag (10) | Expert | 1 Cloth III + 1s | 10-slot bag |
-| Mageweave Bag (12) | Expert | 2 Cloth III + 2s | 12-slot bag |
-| Silk and mageweave gear (Uncommon), of Healing / of Sorcery suffixes | Expert | Cloth III, by size | Uncommon cloth pieces |
-| Runecloth Bag (14) | Artisan | 1 Cloth IV + 5s | 14-slot bag |
-| Runecloth gear (Uncommon) | Artisan | Cloth IV, by size | Uncommon cloth pieces |
-| ★ Felcloth Bag (soul pouch, 20) | Artisan | 2 Cloth IV + 2 Felcloth + 1 black dye (Alchemy) | Warlock soul bag |
-| ★ Mooncloth Robe, Mooncloth Bag (16) | Artisan | 4 Cloth IV + 4 Mooncloth + 1 purple dye (Alchemy) | Rare robe (2 gear points of Spirit and Intellect), or a 16-slot bag |
-| ★ Robe of the Archmage | Artisan | 12 Cloth IV + raid materials + 2 Enchanted Leather (Enchanting) | Epic robe: +2 Intellect, +1 spell damage. Use (once per long rest): regain half your Mana. |
-| ★ Truefaith Vestments | Artisan | 12 Cloth IV + raid materials + 2 Cured Rugged Hide (Leatherworking) | Epic robe: +2 Spirit, +1 healing. Use (once per long rest): your next healing spell restores the maximum. |
+| Bolt of Linen Cloth | Apprentice | 2 Linen Cloth | Crafting part |
+| Linen gear (Common) | Apprentice | by size (Linen) | Common cloth items |
+| Linen Bag (6) | Apprentice | 3 Bolts of Linen Cloth + 3 Coarse Thread | 6-slot bag |
+| Bolt of Woolen Cloth | Journeyman | 3 Wool Cloth | Crafting part |
+| Woolen gear (Uncommon, fixed suffix: of the Owl, of the Eagle, of Intellect, of Spirit) | Journeyman | by size (Woolen) | Uncommon cloth pieces |
+| Woolen Bag (8) | Journeyman | 4 Bolts of Woolen Cloth + 1 Fine Thread | 8-slot bag |
+| Bolt of Silk Cloth | Expert | 4 Silk Cloth | Crafting part |
+| Bolt of Mageweave | Expert | 5 Mageweave Cloth | Crafting component (Leatherworking, Engineering) |
+| Silk Bag (10) | Expert | 4 Bolts of Silk Cloth + 1 Silken Thread | 10-slot bag |
+| Mageweave Bag (12) | Expert | 4 Bolts of Mageweave + 2 Heavy Silken Thread | 12-slot bag |
+| Silk and mageweave gear (Uncommon), of Healing / of Sorcery suffixes | Expert | by size (Mageweave) | Uncommon cloth pieces |
+| Bolt of Runecloth | Artisan | 5 Runecloth | Crafting component (Leatherworking, Engineering) |
+| Runecloth Bag (14) | Artisan | 5 Bolts of Runecloth + 2 Rugged Leather + 1 Rune Thread | 14-slot bag |
+| Runecloth gear (Uncommon) | Artisan | by size (Runecloth) | Uncommon cloth pieces |
+| ★ Felcloth Bag (soul pouch, 20) | Artisan | 12 Felcloth + 6 Bolts of Runecloth + 4 Black Dye (Alchemy) + 2 Rune Thread | Warlock soul bag |
+| ★ Mooncloth Robe, Mooncloth Bag (16) | Artisan | 4 Bolts of Runecloth + 4 Mooncloth + 1 Purple Dye (Alchemy) + 1 Rune Thread | Rare robe (2 gear points of Spirit and Intellect), or a 16-slot bag |
+| ★ Robe of the Archmage | Artisan | 12 Bolts of Runecloth + 10 Mooncloth + raid materials + 2 Enchanted Leather (Enchanting) | Epic robe: +2 Intellect, +1 spell damage. Use (once per long rest): regain half your Mana. |
+| ★ Truefaith Vestments | Artisan | 12 Bolts of Runecloth + 10 Mooncloth + raid materials + 2 Cured Rugged Hides (Leatherworking) | Epic robe: +2 Spirit, +1 healing. Use (once per long rest): your next healing spell restores the maximum. |
 
 ---
 
@@ -808,14 +911,19 @@ Cooked food counts as food of its tier (Chapter 6) **and** gives **Well Fed** fo
 
 | Recipe | Rank | Materials | Well Fed |
 |---|---|---|---|
-| Spiced Wolf Meat, Roasted Boar Meat | Apprentice | 1 Meat or Fish I | +2 temporary hit points when you roll initiative |
-| Herb Baked Egg, Brilliant Smallfish | Apprentice | 1 Meat or Fish I | Spirit Regeneration +1 |
-| Crocolisk Steak, Goretusk Liver Pie | Journeyman | 1 Meat or Fish II | +4 temporary hit points when you roll initiative |
-| Savory Deviate Delight | Journeyman ★ | 1 Meat II + 1 Deviate Fish | No Well Fed. Instead, you turn into a ninja or a pirate for 1 hour (cosmetic). |
-| Monster Omelet, Grilled Squid | Expert | 1 Meat or Fish III | +1 to weapon attack rolls (Grilled Squid) or +6 temporary hit points (Omelet) |
-| Nightfin Soup | Expert | 1 Fish III | Spirit Regeneration +2 |
-| Runn Tum Tuber Surprise | Artisan ★ | 1 Meat IV + 1 rare material | +1 to spell damage rolls |
-| Smoked Desert Dumplings, Dirge's Kickin' Chimaerok Chops | Artisan ★ | 1 Meat IV + 1 rare material | +1 Strength (Dumplings), or +PB maximum hit points (Chops) |
+| Spiced Wolf Meat | Apprentice | 1 Stringy Wolf Meat + 1 Mild Spices | +2 temporary hit points when you roll initiative |
+| Roasted Boar Meat | Apprentice | 1 Chunk of Boar Meat + 1 Mild Spices | +2 temporary hit points when you roll initiative |
+| Herb Baked Egg | Apprentice | 1 Small Egg + 1 Mild Spices | Spirit Regeneration +1 |
+| Brilliant Smallfish | Apprentice | 1 Brilliant Smallfish | Spirit Regeneration +1 |
+| Crocolisk Steak | Journeyman | 1 Crocolisk Meat + 1 Hot Spices | +4 temporary hit points when you roll initiative |
+| Goretusk Liver Pie | Journeyman | 1 Goretusk Liver + 1 Hot Spices | +4 temporary hit points when you roll initiative |
+| Savory Deviate Delight | Journeyman ★ | 1 Deviate Fish + 1 Mild Spices | No Well Fed. Instead, you turn into a ninja or a pirate for 1 hour (cosmetic). |
+| Monster Omelet | Expert | 1 Giant Egg + 2 Soothing Spices | +6 temporary hit points when you roll initiative |
+| Grilled Squid | Expert | 1 Winter Squid + 1 Soothing Spices | +1 to weapon attack rolls |
+| Nightfin Soup | Expert | 1 Raw Nightfin Snapper + 1 Soothing Spices | Spirit Regeneration +2 |
+| Runn Tum Tuber Surprise | Artisan ★ | 1 Runn Tum Tuber + 1 Soothing Spices | +1 to spell damage rolls |
+| Smoked Desert Dumplings | Artisan ★ | 1 Raw Whitescale Salmon + 1 Soothing Spices | +1 Strength |
+| Dirge's Kickin' Chimaerok Chops | Artisan ★ | 1 Chimaerok Tenderloin + 1 Hot Spices + 1 Soothing Spices | +PB maximum hit points |
 
 ### First Aid *(Spirit · uses Cloth)*
 
@@ -823,17 +931,22 @@ Bandages heal without magic and without Mana.
 
 **Applying a bandage** takes an action and can target you or a creature within 5 feet. The target regains the bandage's hit points **at the start of your next turn**, unless it takes damage before then, in which case the bandage is wasted. A creature that has been bandaged is **Recently Bandaged** and can't benefit from another bandage for 1 minute.
 
-| Bandage | Rank | Materials (makes 2) | Heals |
+| Bandage | Rank | Materials | Heals |
 |---|---|---|---|
-| Linen / Heavy Linen | Apprentice | 1 Cloth I | 1d8 + 2 / 2d8 + 2 |
-| Wool / Heavy Wool | Journeyman | 1 Cloth II | 3d8 + 3 / 4d8 + 4 |
-| Silk / Mageweave | Expert | 1 Cloth III | 5d8 + 5 / 6d8 + 6 |
-| Runecloth / Heavy Runecloth | Artisan | 1 Cloth IV | 7d8 + 7 / 8d8 + 8 |
-| Anti-Venom (Journeyman) / Powerful Anti-Venom (Artisan) | — | 1 Cloth + 1 venom sac | Action: ends one poison |
+| Linen | Apprentice | 1 Linen Cloth | 1d8 + 2 |
+| Heavy Linen | Apprentice | 2 Linen Cloth | 2d8 + 2 |
+| Wool | Journeyman | 1 Wool Cloth | 3d8 + 3 |
+| Heavy Wool | Journeyman | 2 Wool Cloth | 4d8 + 4 |
+| Silk | Expert | 1 Silk Cloth | 5d8 + 5 |
+| Mageweave | Expert | 1 Mageweave Cloth | 6d8 + 6 |
+| Runecloth | Artisan | 1 Runecloth | 7d8 + 7 |
+| Heavy Runecloth | Artisan | 2 Runecloth | 8d8 + 8 |
+| Anti-Venom | Journeyman | 1 Small Venom Sac | Action: ends one poison |
+| Powerful Anti-Venom | Artisan | 1 Huge Venom Sac | Action: ends one poison |
 
 ### Fishing *(Spirit · uses a fishing pole)*
 
-Once per long rest, by water, or whenever the GM places a fishing pool, make a fishing check at the area's tier DC. **On a success**, you catch **1d4** Fish MU of that tier. **On a failure**, you catch nothing. **On a natural 20**, you catch something special: a floating crate with treasure, a rare fish for a ★ recipe, an Oily Blackmouth for alchemy, or a boot. The GM decides, and the boot is traditional.
+Once per long rest, by water, or whenever the GM places a fishing pool, make a fishing check at the area's tier DC. **On a success**, you catch **2d4** of the water's common fish, plus **1d4** of another (Tier I: Longjaw Mud Snapper and Brilliant Smallfish; II: Bristle Whisker Catfish and Oily Blackmouth; III: Raw Rockscale Cod, Stonescale Eel and a Winter Squid; IV: Raw Spotted Yellowtail and Raw Whitescale Salmon). A success by 5 adds a rare fish (Deviate Fish, Raw Nightfin Snapper). **On a failure**, you catch nothing. **On a natural 20**, you catch something special: a floating crate with treasure, a rare fish for a ★ recipe, or a boot. The GM decides, and the boot is traditional.
 
 ---
 

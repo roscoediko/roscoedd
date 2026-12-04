@@ -52,6 +52,7 @@ export const SHOP_TEMPLATES: { id: string; name: string; description: string; st
   { id: "alchemist", name: "Alchemist", description: "Healing and mana potions.", stocks: (s) => s.group === "Potions" },
   { id: "innkeeper", name: "Innkeeper", description: "Food and drink.", stocks: (s) => s.group === "Food and drink" },
   { id: "arcane", name: "Arcane goods", description: "Wands, candles and lanterns.", stocks: (s) => s.group === "Wands" || s.group === "Light" },
+  { id: "trade-supplies", name: "Trade supplies", description: "Vials, thread, flux, salt, spices, coal and wood for crafters.", stocks: (s) => s.group === "Trade supplies" },
   { id: "trading-post", name: "Trading post", description: "A bit of everything.", stocks: () => true },
   { id: "custom", name: "Empty (stock it yourself)", description: "", stocks: () => false },
 ];

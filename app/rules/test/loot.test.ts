@@ -27,10 +27,11 @@ describe("loot", () => {
     expect(low.items.some((x) => x.loot?.quality === "uncommon")).toBe(true);
   });
   it("humanoids drop cloth of the level's tier", () => {
-    const pile = generateLoot(data, [{ level: 6, grade: "normal", type: "humanoid" }], 4, seeded(5));
-    const cloth = pile.items.find((x) => x.ref === "mat:cloth:2")!;
-    expect(cloth.qty).toBeGreaterThanOrEqual(1);
-    expect(cloth.qty).toBeLessThanOrEqual(4);
+    const pile = generateLoot(data, [{ level: 6, grade: "normal", type: "humanoid" }, { level: 6, grade: "normal", type: "humanoid" }], 4, seeded(5));
+    const cloth = pile.items.find((x) => x.ref === "mat:wool-cloth")!; // Tier II: wool, 1d4 for each humanoid
+    expect(cloth.qty).toBeGreaterThanOrEqual(2);
+    expect(cloth.qty).toBeLessThanOrEqual(8);
+    expect(generateLoot(data, [{ level: 12, grade: "elite", type: "humanoid" }], 4, seeded(5)).items.some((x) => x.ref === "mat:mageweave-cloth")).toBe(true);
     expect(generateLoot(data, [{ level: 6, grade: "normal", type: "beast" }], 4, seeded(5)).items.some((x) => /cloth/i.test(x.name))).toBe(false);
   });
   it("gear follows Chapter 6: +N weapons, +AC chests, gear points within the quality", () => {

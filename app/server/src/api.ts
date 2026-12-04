@@ -213,9 +213,10 @@ function applyAction(c: Character, data: GameData, a: any, acc: Account): Result
     case "chooseProfession": return chooseProfession(c, data, String(a.profession), typeof a.replace === "string" ? a.replace : undefined);
     case "advanceProfession": return advanceProfession(c, data, String(a.profession));
     case "gather": return gather(c, data, String(a.profession), {
-      tier: a.tier == null ? undefined : n(a.tier), creatureLevel: a.creatureLevel == null ? undefined : n(a.creatureLevel), extra: n(a.extra), ...check(a),
+      tier: a.tier == null ? undefined : n(a.tier), creatureLevel: a.creatureLevel == null ? undefined : n(a.creatureLevel), extra: n(a.extra),
+      node: typeof a.node === "string" ? a.node.slice(0, 60) : undefined, ...check(a),
     });
-    case "smelt": return smelt(c, data, n(a.tier), n(a.qty));
+    case "smelt": return smelt(c, data, String(a.bar ?? ""), n(a.qty));
     case "craft": return craft(c, data, String(a.profession), String(a.recipeId), {
       ...check(a), output: typeof a.output === "string" ? a.output.slice(0, 80) : undefined,
       slot: typeof a.slot === "string" ? a.slot : undefined, ability: typeof a.ability === "string" ? a.ability : undefined,

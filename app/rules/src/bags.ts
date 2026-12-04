@@ -4,6 +4,7 @@
 // Soul Shards (the warlock's counter, not slots), an herb or enchanting pouch holds those materials, and a quiver or
 // ammo pouch holds arrows or bullets.
 
+import { materialByRef } from "./materials";
 import { buy, parsePrice } from "./inventory";
 import { newUid } from "./items";
 import { formatMoney } from "./classes";
@@ -50,8 +51,9 @@ const ENCHANT_NAMES = /shard|nexus crystal|dust/i;
 export function holds(data: GameData, kind: BagHolds | undefined, item: InventoryItem): boolean {
   if (!kind) return true;
   const ref = item.ref ?? "";
-  if (kind === "herb") return ref.startsWith("mat:herb:") || (!ref && HERB_NAMES.test(item.name));
-  if (kind === "enchanting") return ref.startsWith("mat:dust:") || (!ref && !item.loot?.slot && ENCHANT_NAMES.test(item.name));
+  const mat = materialByRef(ref);
+  if (kind === "herb") return mat ? mat.kind === "herb" : !ref && HERB_NAMES.test(item.name);
+  if (kind === "enchanting") return mat ? ["dust", "essence", "shard", "crystal"].includes(mat.kind) : !ref && !item.loot?.slot && ENCHANT_NAMES.test(item.name);
   if (kind === "arrow" || kind === "bullet") {
     const a = (data.items.ammo ?? []).find((x) => `ammo:${x.id}` === ref);
     return !!a && a.kind === kind;

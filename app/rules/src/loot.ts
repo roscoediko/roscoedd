@@ -2,6 +2,7 @@
 // (Chapter 8 Loot Guidelines, Chapter 9 Grades), item quality and suffixes (Chapter 6), cloth from
 // humanoids (Chapter 5) and the odd potion. The DM reviews the pile and hands it out.
 
+import { CLOTH_BY_TIER } from "./materials";
 import { newUid } from "./items";
 import { parsePrice } from "./inventory";
 import { material, tierForLevel } from "./professions";
@@ -81,11 +82,13 @@ export function generateLoot(data: GameData, sources: LootSource[], partySize: n
       add({ ...g, ...(g.loot ? { loot: { ...g.loot, level: L } } : {}), from });
     }
   }
-  // Cloth from humanoids: 1d4 units of the tier, once per fight.
+  // Cloth from humanoids (Chapter 5, Cloth): 1d4 for each one, of the zone's tier; tougher Tier III foes carry mageweave.
   const humanoids = sources.filter((m) => (m.type ?? "humanoid").toLowerCase() === "humanoid");
   if (humanoids.length) {
     const top = Math.max(...humanoids.map((m) => m.level));
-    add({ ...material("cloth", tierForLevel(top), 1 + Math.floor(rng() * 4)), from: undefined });
+    const t = CLOTH_BY_TIER[tierForLevel(top)];
+    const id = t.better && t.better !== "felcloth" && top >= 12 ? t.better : t.main;
+    add({ ...material(id, humanoids.reduce((n) => n + 1 + Math.floor(rng() * 4), 0)), from: undefined });
   }
   return { coins, items };
 }

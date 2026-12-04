@@ -86,7 +86,7 @@ describe("bags", () => {
   });
   it("herbs go in an herb pouch", () => {
     let c = buyBag(empty(), data, "bag:herb-pouch").character;
-    addItem(c, material("herb", 1, 5));
+    addItem(c, material("peacebloom", 5));
     const a = arrange(c, data);
     expect(a.cells[16]).toBe(c.inventory[0].uid);
   });

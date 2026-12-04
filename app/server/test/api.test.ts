@@ -183,7 +183,7 @@ describe("server", () => {
     const act = (a: unknown, tok = p1) => call(`/characters/${id}/action`, tok, "POST", a);
     expect((await act({ type: "chooseProfession", profession: "herbalism" })).status).toBe(200);
     const g = await act({ type: "gather", profession: "herbalism", tier: 1, total: 15, natural: 12 });
-    expect(g.json.character.inventory.some((i: any) => i.ref === "mat:herb:1")).toBe(true);
+    expect(g.json.character.inventory.some((i: any) => i.ref?.startsWith("mat:") && ["peacebloom", "silverleaf", "earthroot", "mageroyal", "briarthorn"].includes(i.ref.slice(4)))).toBe(true);
     expect((await act({ type: "gather", profession: "herbalism", tier: 1, total: 15 })).status).toBe(409); // once per long rest
     expect((await act({ type: "grantNode", profession: "herbalism" })).status).toBe(403);
     expect((await act({ type: "grantNode", profession: "herbalism" }, dm)).status).toBe(200);

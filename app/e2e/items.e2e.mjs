@@ -168,7 +168,7 @@ await api("/loot/give", dmTok, "POST", { items: [
   { characterId: ana.id, item: "2 Torch" },
   { characterId: ana.id, item: "Minor Healing Potion" },
   { characterId: ana.id, item: "3 Tough jerky" },
-  { characterId: ana.id, item: { name: "Herb I", qty: 4, ref: "mat:herb:1" } },
+  { characterId: ana.id, item: { name: "Peacebloom", qty: 4, ref: "mat:peacebloom" } },
 ] });
 let a = await charOf(ana.id, aTok);
 const act = (id, tok, body) => api(`/characters/${id}/action`, tok, "POST", body);

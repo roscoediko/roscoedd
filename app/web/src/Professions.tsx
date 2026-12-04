@@ -4,7 +4,7 @@
 import { useState } from "react";
 import {
   RANK_FEE, RANK_LEVEL, RANK_NAMES, ROMAN, TIER_DC, bagOf, canGather, sessionsLeft, craftBases, craftSuffixes, enchantSlot, formatMoney, isGearRecipe, knownRecipes, materialInfo,
-  matName, matRef, missing, parseMaterials, primarySlots, professionBonus, professionsOf, recipeForItem, recipeOutputs, tierForLevel,
+  gatherNodes, gearFamily, matName, missing, parseMaterials, primarySlots, professionBonus, professionsOf, recipeForItem, recipeOutputs, smeltOptions, tierForLevel,
   type Character, type CraftProject, type ProfessionDef, type ProfessionState, type RecipeDef,
 } from "@azeroth/rules";
 import { ItemLink, ItemInfoButton } from "./ItemInfo";
@@ -22,7 +22,7 @@ export function ProfessionsTab({ ctx, c }: { ctx: Ctx; c: Character }) {
   const primaries = profs.filter((p) => p.def.kind !== "secondary");
   const free = primarySlots(c.level) - primaries.length;
   const mats = c.inventory.filter((i) => i.ref?.startsWith("mat:"));
-  const special = c.inventory.filter((i) => /^(Rare find|Prized find|Shard|Prized enchanting)/.test(i.loot?.text ?? ""));
+  const special = c.inventory.filter((i) => !i.ref && /^(Rare find|Prized find|Shard|Prized enchanting)/.test(i.loot?.text ?? ""));
   const recipeItems = c.inventory.map((i) => ({ i, hit: recipeForItem(c, d, i) })).filter((x) => x.hit);
   /** Roll a profession check in the roll window (digital or your own d20), then send it. */
   const rollCheck = (p: Prof, title: string, send: (total: number, natural: number) => void) =>
@@ -42,7 +42,7 @@ export function ProfessionsTab({ ctx, c }: { ctx: Ctx; c: Character }) {
             {mats.map((m) => <li key={m.uid} className="chip" title={materialInfo(m.ref!)?.detail}><ItemLink item={m} /> <strong>×{m.qty}</strong></li>)}
             {special.map((m) => <li key={m.uid} className={`chip q-${m.loot?.quality}`} title={m.loot?.text}><ItemLink item={m} />{m.qty > 1 ? ` ×${m.qty}` : ""}</li>)}
           </ul>
-        ) : <p className="muted small">No materials yet. Gather them, loot cloth from humanoids, or buy them from other players.</p>}
+        ) : <p className="muted small">No materials yet. Gather them, loot cloth from humanoids, buy vials, thread and flux from a trade supplies merchant, or trade with other players.</p>}
       </section>
 
       {(c.projects ?? []).length > 0 && (
@@ -132,7 +132,7 @@ function ProfessionCard({ ctx, c, p, act, rollCheck }: {
             </ul>
           )}
           {gathering && <Gather c={c} p={p} act={act} rollCheck={rollCheck} dm={ctx.account.role === "dm"} />}
-          {p.id === "mining" && <Smelt c={c} p={p} act={act} />}
+          {p.id === "mining" && <Smelt c={c} d={d} act={act} />}
           {p.def.recipes.length > 0 && <Recipes ctx={ctx} c={c} p={p} act={act} rollCheck={rollCheck} />}
           {p.id === "enchanting" && <Disenchant c={c} act={act} />}
         </>
@@ -151,6 +151,8 @@ function Gather({ c, p, act, rollCheck, dm }: { c: Character; p: Prof; act: (a: 
   const limited = p.id !== "skinning";
   const nodes = p.nodes ?? 0;
   const verb = p.id === "fishing" ? "Fish" : skin ? "Skin" : p.id === "mining" ? "Mine" : "Gather herbs";
+  const nodeList = skin ? [] : gatherNodes(p.id, t);
+  const [node, setNode] = useState("");
   return (
     <div className="row wrap gather">
       {skin ? (
@@ -159,26 +161,38 @@ function Gather({ c, p, act, rollCheck, dm }: { c: Character; p: Prof; act: (a: 
           <label className="small">Other skinnable creatures <input className="num tiny" type="number" min={0} max={10} value={extra} onChange={(e) => setExtra(Math.max(0, Math.min(10, Number(e.target.value) || 0)))} /></label>
         </>
       ) : (
-        <label className="small">Zone tier <select value={tier} onChange={(e) => setTier(Number(e.target.value))}>{[1, 2, 3, 4].filter((x) => x <= p.rank).map((x) => <option key={x} value={x}>Tier {ROMAN[x]} (DC {TIER_DC[x]})</option>)}</select></label>
+        <>
+          <label className="small">Zone tier <select value={tier} onChange={(e) => { setTier(Number(e.target.value)); setNode(""); }}>{[1, 2, 3, 4].filter((x) => x <= p.rank).map((x) => <option key={x} value={x}>Tier {ROMAN[x]} (DC {TIER_DC[x]})</option>)}</select></label>
+          {nodeList.length > 1 && (
+            <label className="small">{p.id === "mining" ? "Vein" : "Patch"} <select value={node} onChange={(e) => setNode(e.target.value)} aria-label={p.id === "mining" ? "Which vein" : "Which herb"}>
+              <option value="">Roll one (or the DM names it)</option>
+              {nodeList.map((n) => <option key={n.name} value={n.name}>{n.name}</option>)}
+            </select></label>
+          )}
+        </>
       )}
       <button className="primary small" disabled={t > p.rank || !may.ok} title={t > p.rank ? `Needs ${RANK_NAMES[t]}` : may.why ?? ""}
-        onClick={() => rollCheck(p, verb, (total, natural) => act({ type: "gather", profession: p.id, tier, creatureLevel: lvl, extra, total, natural }))}>
+        onClick={() => rollCheck(p, verb, (total, natural) => act({ type: "gather", profession: p.id, tier, creatureLevel: lvl, extra, node: node || undefined, total, natural }))}>
         {verb} (DC {TIER_DC[t]}){may.node ? " at the DM's node" : ""}
       </button>
       {limited && <span className={`tag ${may.ok ? "" : "warn"}`}>{!p.gathered ? "Ready" : nodes ? `${nodes} node${nodes > 1 ? "s" : ""} placed` : "Used: wait for a long rest"}</span>}
       {limited && dm && <button className="ghost small" onClick={() => act({ type: "grantNode", profession: p.id })}>Place a node (DM)</button>}
-      <span className="muted small">{p.id === "fishing" ? "Once per long rest, by water, or at a pool the DM places. Success: 1d4 fish." : skin ? "Once per fight, for the toughest skinnable creature. Each other skinnable creature adds 1 unit." : "Once per long rest in the wild, or at each node the DM places. Fail: 1 unit; success: 1d4 + proficiency; beat the DC by 5: a rare find."}</span>
+      <span className="muted small">{p.id === "fishing" ? "Once per long rest, by water, or at a pool the DM places. Success: 2d4 fish, plus 1d4 of another kind." : skin ? "Once per fight, for the toughest skinnable creature. Success: 2d4 + proficiency leather, +2 for each other skinnable creature; beat the DC by 5: a hide and a rare find. Fail: scraps." : "Once per long rest in the wild, or at each node the DM places. Fail: 1; success: 2d4 + proficiency, plus what grows or lies beside it; beat the DC by 5: a rare find."}</span>
     </div>
   );
 }
 
-function Smelt({ c, p, act }: { c: Character; p: Prof; act: (a: Record<string, unknown>) => Promise<boolean> }) {
-  const ores = [1, 2, 3, 4].filter((t) => t <= p.rank).map((t) => ({ t, n: c.inventory.filter((i) => i.ref === `mat:ore:${t}`).reduce((s, i) => s + i.qty, 0) })).filter((x) => x.n);
-  if (!ores.length) return null;
+function Smelt({ c, d, act }: { c: Character; d: import("@azeroth/rules").GameData; act: (a: Record<string, unknown>) => Promise<boolean> }) {
+  const opts = smeltOptions(c, d).filter((o) => o.canMake > 0);
+  if (!opts.length) return <p className="muted small">Smelting: bring ore to a forge (or copper and tin bars for bronze, iron bars and coal for steel).</p>;
   return (
-    <div className="row wrap small">
-      <span className="muted">Smelt (at a forge, up to 5 per short rest):</span>
-      {ores.map((o) => <button key={o.t} className="small" onClick={() => act({ type: "smelt", tier: o.t, qty: Math.min(5, o.n) })}>{Math.min(5, o.n)} Ore {ROMAN[o.t]} → Bars</button>)}
+    <div className="row wrap small smelt">
+      <span className="muted">Smelt at a forge (up to 20 bars a short rest):</span>
+      {opts.map((o) => (
+        <button key={o.id} className="small" onClick={() => act({ type: "smelt", bar: o.id, qty: o.canMake })}>
+          {o.canMake} {o.name}{o.canMake > 1 ? "s" : ""} ← {o.ingredients.map((x) => `${x.qty * Math.ceil(o.canMake / o.makes)} ${matName(x.id)}`).join(" + ")}
+        </button>
+      ))}
     </div>
   );
 }
@@ -229,10 +243,10 @@ function RecipeDetail({ ctx, c, p, r, act, rollCheck }: {
 }) {
   const d = ctx.data;
   const gear = isGearRecipe(r);
-  const req = parseMaterials(r.materials, p.id);
+  const req = parseMaterials(r.materials, p.id, d);
   const short = gear && r.bySize ? [] : missing(c, req);
   const bag = bagOf(r);
-  const bagShort = bag ? missing(c, parseMaterials(bag.materials, p.id)) : [];
+  const bagShort = bag ? missing(c, parseMaterials(bag.materials, p.id, d)) : [];
   const outs = recipeOutputs(d, r);
   const [output, setOutput] = useState(outs[0]?.name ?? "");
   const ench = enchantSlot(r);
@@ -248,10 +262,12 @@ function RecipeDetail({ ctx, c, p, r, act, rollCheck }: {
   };
   return (
     <div className="rule small">
-      <p><strong>Materials:</strong> {r.bySize ? "by size (below)" : (req.mats.length || req.named.length) ? (
+      <p><strong>Materials:</strong> {r.bySize ? "by size (below)" : req.items.length ? (
         <span className="mat-links">
-          {req.mats.map((m, i) => <span key={`m${i}`}>{m.qty} <ItemLink item={{ name: m.alt ? `${matName(m.type, m.tier)} (or ${matName(m.alt, m.tier)})` : matName(m.type, m.tier), ref: matRef(m.type, m.tier) }} /></span>)}
-          {req.named.map((n, i) => <span key={`n${i}`}>{n.qty} <ItemLink item={{ name: n.name }} /></span>)}
+          {req.items.map((m, i) => {
+            const have = c.inventory.filter((x) => (m.ref ? [m.ref, ...(m.alt ?? [])].includes(x.ref ?? "") : x.name.toLowerCase().includes(m.name.toLowerCase().replace(/s$/, "")))).reduce((t, x) => t + x.qty, 0);
+            return <span key={i} className={have >= m.qty ? "have" : "need"}>{m.qty} <ItemLink item={{ name: m.name, ...(m.ref ? { ref: m.ref } : {}) }} icon={20} /> <span className="muted">({have})</span></span>;
+          })}
           {req.coins ? <span>{formatMoney(req.coins)}</span> : null}
         </span>
       ) : r.materials}{r.yield > 1 && !gear ? ` · makes ${r.yield}` : ""}</p>
@@ -314,7 +330,7 @@ function StartProject({ ctx, c, p, r, act }: { ctx: Ctx; c: Character; p: Prof; 
   const fixed = r.star && /\+\d (Strength|Agility|Stamina|Intellect|Spirit|AC)|, \+\d/.test(r.effect);
   return (
     <div className="stack tight">
-      {r.bySize && <p className="muted">By size: {sizeText(r.rank, p.id)}. Commit all materials when you start.</p>}
+      {r.bySize && <p className="muted">By size ({gearFamily(r).quality}): small {gearFamily(r).mats[0]}; medium {gearFamily(r).mats[1]}; large {gearFamily(r).mats[2]}. Commit all materials when you start.</p>}
       {r.star && <p className="muted">★ gear: {/epic/i.test(r.effect) || /raid/i.test(r.materials) ? "Epic, 15 progress" : "Rare, 5 progress"}, rolled at DC {TIER_DC[r.rank] + 2}.</p>}
       <div className="row wrap">
         <select value={base} onChange={(e) => setBase(e.target.value)} aria-label="What to make">{bases.map((b) => <option key={b.key} value={b.key}>{b.name}</option>)}</select>
@@ -332,16 +348,6 @@ function StartProject({ ctx, c, p, r, act }: { ctx: Ctx; c: Character; p: Prof; 
     </div>
   );
 }
-const sizeText = (rank: number, prof: string) => {
-  const mat = { blacksmithing: "Bars", engineering: "Bars", leatherworking: "Leather", tailoring: "Cloth" }[prof] ?? "MU";
-  return ({
-    1: `small 1 ${mat} I + 5c, medium 2 + 10c, large 3 + 15c (Common)`,
-    2: `small 4 ${mat} II + 1s, medium 8 + 2s, large 12 + 3s (Uncommon)`,
-    3: `small 4 ${mat} III + 3s, medium 8 + 5s, large 12 + 8s (Uncommon)`,
-    4: `small 2 ${mat} IV + 5s, medium 4 + 10s, large 6 + 15s (Uncommon)`,
-  } as Record<number, string>)[rank];
-};
-
 function Project({ ctx, c, pr, act, rollCheck }: {
   ctx: Ctx; c: Character; pr: CraftProject; act: (a: Record<string, unknown>) => Promise<boolean>;
   rollCheck: (p: Prof, t: string, s: (total: number, nat: number) => void) => void;

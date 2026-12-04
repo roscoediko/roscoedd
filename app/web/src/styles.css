@@ -674,3 +674,6 @@ table.renown td { padding: 6px 4px; border-bottom: 1px solid var(--line); vertic
 }
 .move-confirm { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 40; max-width: min(420px, calc(100vw - 32px)); box-shadow: 0 8px 30px rgba(0,0,0,.5); border-color: var(--gold); }
 .move-confirm p { margin: 0 0 6px; }
+
+.mat-links .need { color: var(--danger); }
+.mat-links .have .muted, .mat-links .need .muted { font-size: 12px; }
