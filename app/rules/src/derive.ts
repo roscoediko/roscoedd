@@ -284,7 +284,8 @@ export function derive(c: Character, data: GameData): Sheet {
       const ranged = w.category.toLowerCase().includes("ranged");
       // A shaman's imbued weapon can use Spirit for attack and damage.
       const imbued = !ranged && c.classId === "shaman" && !!c.state?.imbue;
-      const ab = ranged ? mods.agi : Math.max(finesse ? Math.max(mods.str, mods.agi) : mods.str, imbued ? mods.spi : -99);
+      // Finesse (SRD) lets any weapon use the better of Strength and Agility, ranged ones too (throwing knife, dart).
+      const ab = finesse ? Math.max(mods.str, mods.agi, imbued ? mods.spi : -99) : ranged ? mods.agi : Math.max(mods.str, imbued ? mods.spi : -99);
       const [dice, ...type] = w.damage.split(" ");
       // Off-hand (two-weapon) attacks don't add a positive ability modifier to damage, unless Dual Wield Specialization.
       const dws = c.talents?.["dual-wield-specialization"] ?? 0;

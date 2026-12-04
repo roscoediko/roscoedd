@@ -63,6 +63,14 @@ describe("derived stats", () => {
     expect(s.attacks.map((a) => a.damage)).toEqual(["1d6 + 3 piercing", "1d4 piercing"]);
     expect(s.attacks[1].bonus).toBe(5);
   });
+  it("Finesse uses the better of Strength and Agility, on ranged weapons too (a strong warrior's throwing knife)", () => {
+    const s = derive(make("warrior", 1, { str: 17, agi: 13 }, { equipment: { mainHand: "longsword", ranged: "throwing-knife" } }), data);
+    const knife = s.attacks.find((a) => a.name === "Throwing knife")!;
+    expect([knife.bonus, knife.damage]).toEqual([5, "1d4 + 3 piercing"]);
+    // Not Finesse and ranged: Agility only (a shortbow).
+    const bow = derive(make("warrior", 1, { str: 17, agi: 13 }, { equipment: { ranged: "shortbow" } }), data).attacks[0];
+    expect(bow.bonus).toBe(3);
+  });
 });
 
 describe("dice with modifiers", () => {
