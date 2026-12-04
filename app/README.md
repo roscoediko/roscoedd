@@ -48,6 +48,16 @@ This needs a copy made with git, not a ZIP download. To switch once:
 
 Campaign data is saved as JSON in `app/campaign/` (one file per character plus `accounts.json`). To back up, copy that folder. To use another folder: `npm start -- --campaign /path/to/folder`. Another port: `npm start -- --port 8080`.
 
+### Playing over Tailscale (the app on phones, offline too)
+
+If your group is on your tailnet, give the table a real **https** address: phones can then install the app ("Add to Home Screen") and keep the rulebook and their sheets readable with no connection.
+
+1. In the Tailscale admin console, under **DNS**, turn on **MagicDNS** and **HTTPS certificates** (once).
+2. Start the server with `npm start -- --tailscale` (or run `tailscale serve --bg 3000` once yourself).
+3. The startup screen prints `https://<your-laptop>.<tailnet>.ts.net` and a QR code. Players open that, sign in, and add it to their home screen.
+
+Without https (a plain Wi-Fi address) everything works at the table, but phones can't keep the app offline; the rulebook's **Download ebook** button covers reading away from the table.
+
 **If players can't connect:** some phone hotspots block devices from reaching each other ("client isolation" or "AP isolation"). Try the laptop's own hotspot or a small travel router.
 
 ## What's in it

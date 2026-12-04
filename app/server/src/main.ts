@@ -11,6 +11,7 @@ import qrcode from "qrcode-terminal";
 import { loadGameData } from "@azeroth/rules";
 import { createApp } from "./api";
 import { Store } from "./store";
+import { serveHttps, servingPort, tailnetName } from "./tailscale";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const appDir = resolve(here, "../..");
@@ -80,6 +81,23 @@ server.listen(port, "0.0.0.0", () => {
     console.log("If a phone can't load it: allow Node.js through the firewall on private networks.");
   } else {
     console.log("\nNo Wi-Fi address found. Connect the laptop to the hotspot, then restart.");
+  }
+  // Tailscale: the https address installs the app on phones and keeps it (and the rulebook) working offline.
+  const tn = tailnetName();
+  if (tn) {
+    let on = servingPort(port);
+    if (!on && process.argv.includes("--tailscale")) {
+      const r = serveHttps(port);
+      on = r.ok;
+      if (!r.ok) console.log(`\nTailscale couldn't serve https: ${r.error}\n(Turn on HTTPS certificates in the Tailscale admin console under DNS, then try again.)`);
+    }
+    if (on) {
+      const url = `https://${tn}`;
+      console.log(`\nSecure address on your tailnet (players: open it once, then "Add to Home Screen" to play offline too):\n  ${url}`);
+      qrcode.generate(url, { small: true });
+    } else {
+      console.log(`\nTailscale is running. For a secure address that lets phones install the app and work offline, run once:\n  tailscale serve --bg ${port}\n(or start with: npm start -- --tailscale)`);
+    }
   }
   console.log("The first account created becomes the DM.\n");
 });

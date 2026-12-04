@@ -21,7 +21,7 @@ If the laptop has internet, it updates itself first (lines starting with `[updat
 - Players connect to the **same Wi-Fi or hotspot** as the laptop.
 - They scan the **QR code**, or type the `http://192.168…:3000` address shown under "On the Wi-Fi".
 - On your own laptop you can use `http://localhost:3000`.
-- Ignore any address marked **VPN (Tailscale)** unless the players are on Tailscale too.
+- Ignore any address marked **VPN (Tailscale)** unless the players are on Tailscale too. If they are, start with `npm start -- --tailscale`: it prints a secure **https** address that lets phones install the app and use it offline (see README, Playing over Tailscale).
 
 ## During the game
 
