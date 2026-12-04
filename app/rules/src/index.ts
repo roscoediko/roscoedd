@@ -33,3 +33,5 @@ export * from "./renown";
 export * from "./areas";
 export * from "./quests";
 export * from "./questLibrary";
+export * from "./campaign";
+export * from "./plans/defias";

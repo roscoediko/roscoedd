@@ -7,7 +7,11 @@ import { parsePrice } from "./inventory";
 import { material, tierForLevel } from "./professions";
 import type { AbilityId, GameData, GearSlot, InventoryItem, LootProps, Quality, Scores } from "./types";
 
+type MonsterDropList = NonNullable<import("./monsters").MonsterDef["drops"]>;
+
 export interface LootSource {
+  /** Named treasure it always drops. */
+  drops?: MonsterDropList;
   name?: string;
   level: number;
   grade: "normal" | "elite" | "rare" | "boss";
@@ -55,6 +59,7 @@ export function generateLoot(data: GameData, sources: LootSource[], partySize: n
   let coins = 0;
   const add = (d: Omit<LootDrop, "id">) => items.push({ id: newUid(), ...d });
   for (const m of sources) {
+    for (const d of m.drops ?? []) add({ ...d, from: m.name });
     const L = Math.max(1, Math.min(20, Math.trunc(m.level) || 1));
     const type = (m.type ?? "humanoid").toLowerCase();
     const w = WEIGHT[m.grade] ?? 1;

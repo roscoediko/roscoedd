@@ -68,11 +68,67 @@ export class Store {
   private charDir: string;
   private accountsFile: string;
 
-  constructor(private dir: string) {
-    this.charDir = join(dir, "characters");
-    this.accountsFile = join(dir, "accounts.json");
-    mkdirSync(this.charDir, { recursive: true });
+  /** The active campaign's folder: the main campaign is the root folder itself; others live in campaigns/<id>. */
+  private dir: string;
+
+  constructor(private root: string) {
+    this.accountsFile = join(root, "accounts.json");
+    mkdirSync(root, { recursive: true });
     if (existsSync(this.accountsFile)) this.accounts = JSON.parse(readFileSync(this.accountsFile, "utf8"));
+    const active = this.registry().active;
+    this.dir = active && active !== "main" && existsSync(join(root, "campaigns", active)) ? join(root, "campaigns", active) : root;
+    this.charDir = join(this.dir, "characters");
+    this.loadCharacters();
+  }
+
+  // ----- separate campaigns (campaigns.json): logins are shared; everything else belongs to one campaign
+  private registryFile() { return join(this.root, "campaigns.json"); }
+  private registry(): { active: string; mainName?: string; list: { id: string; name: string; createdAt: number; plan?: string }[] } {
+    try { return { active: "main", list: [], ...(existsSync(this.registryFile()) ? JSON.parse(readFileSync(this.registryFile(), "utf8")) : {}) }; }
+    catch { return { active: "main", list: [] }; }
+  }
+  campaigns() {
+    const r = this.registry();
+    return { active: r.active, list: [{ id: "main", name: r.mainName ?? "Main campaign", createdAt: 0 }, ...r.list] };
+  }
+  /** A new, empty campaign (its own characters, maps, quests and NPCs). */
+  createCampaign(name: string, plan?: string): string {
+    const r = this.registry();
+    const id = newId();
+    mkdirSync(join(this.root, "campaigns", id, "characters"), { recursive: true });
+    r.list.push({ id, name: name.trim().slice(0, 60) || "New campaign", createdAt: Date.now(), ...(plan ? { plan } : {}) });
+    writeJson(this.registryFile(), r);
+    return id;
+  }
+  renameCampaign(id: string, name: string) {
+    const r = this.registry();
+    if (id === "main") r.mainName = name.trim().slice(0, 60) || undefined;
+    else { const c = r.list.find((x) => x.id === id); if (c) c.name = name.trim().slice(0, 60) || c.name; }
+    writeJson(this.registryFile(), r);
+  }
+  /** Switch the whole table to another campaign. */
+  switchTo(id: string) {
+    const r = this.registry();
+    if (id !== "main" && !r.list.some((x) => x.id === id)) throw new Error("No such campaign.");
+    r.active = id;
+    writeJson(this.registryFile(), r);
+    this.dir = id === "main" ? this.root : join(this.root, "campaigns", id);
+    this.charDir = join(this.dir, "characters");
+    this.vttCache = undefined;
+    this.loadCharacters();
+  }
+  activeCampaign() { const c = this.campaigns(); return c.list.find((x) => x.id === c.active) ?? c.list[0]; }
+
+  /** The planned campaign this one was made from, and which chapters have started. */
+  getPlanState(): { plan: string; started: string[]; ids: Record<string, { quests: string[]; handouts: string[]; shops: string[]; premades: string[] }> } | null {
+    const f = join(this.dir, "plan.json");
+    try { return existsSync(f) ? JSON.parse(readFileSync(f, "utf8")) : null; } catch { return null; }
+  }
+  savePlanState(s: NonNullable<ReturnType<Store["getPlanState"]>>) { writeJson(join(this.dir, "plan.json"), s); }
+
+  private loadCharacters() {
+    this.characters.clear();
+    mkdirSync(this.charDir, { recursive: true });
     for (const f of readdirSync(this.charDir).filter((f) => f.endsWith(".json"))) {
       const c = JSON.parse(readFileSync(join(this.charDir, f), "utf8")) as Character;
       c.money ??= 0; // characters saved before coins, items and buffs existed

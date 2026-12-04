@@ -47,6 +47,8 @@ export type ServerMessage =
   | { type: "sfx"; file: string; volume: number; name: string }
   | { type: "shopOpened"; id: string; name: string }
   | { type: "quests" }
+  | { type: "campaign" }
+  | { type: "campaigns" }
   | { type: "questPosted"; title: string }
   | { type: "handoutGone"; id: string }
   | { type: "ping"; sceneId: string; from: string; at: { x: number; y: number } }

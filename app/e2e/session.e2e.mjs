@@ -92,7 +92,7 @@ const HORDE = [
     want: { hp: 12, ac: 18, res: "0 / 6 Rage", hp3: 28, res3: "/ 6 Rage" },
     trees: ["Arms", "Fury", "Protection"], role: "melee", weapon: "Longsword", rider: "Heroic Strike",
     // Chapter 6: banded mail AC 17 (Str 15), with the shield 19.
-    buy: { item: "Banded mail", price: 20000, armor: { base: 17, cap: 0, extra: 2 } },
+    buy: { item: "Banded mail", price: 20000, armor: { base: 17, cap: 0, extra: 0 } },
     spells1: [], spells3: [],
   },
   {
@@ -116,7 +116,7 @@ const HORDE = [
     trees: ["Elemental", "Enhancement", "Restoration"], role: "healer", weapon: "Mace", spiMod: 2,
     heal: "Healing Wave", totem: true, spells1: ["Lightning Bolt"], spells3: ["Earth Shock", "Lightning Bolt"],
     // Chain shirt: 13 + Agi (max 2) + shield 2.
-    buy: { item: "Chain shirt", price: 5000, armor: { base: 13, cap: 2, extra: 2 } },
+    buy: { item: "Chain shirt", price: 5000, armor: { base: 13, cap: 2, extra: 0 } },
   },
   {
     player: "Kai", pin: "1004", name: "Edric Vane", manaAb: ["int", 3], staMod: 2, race: "Undead", cls: "Warlock", classId: "warlock",
@@ -790,9 +790,11 @@ await part("Shopping for new gear", async () => {
       await go(p, `/c/${c0.id}/sheet`);
       const agi = Number((await p.locator("main, .app").first().innerText()).match(/Agility\s+([+-]\d+)\s+\d+/)?.[1]);
       const a = pc.buy.armor;
-      const want = a.base + Math.min(agi, a.cap) + a.extra;
+      // A shield (+2, more if it's a magic one from the loot) counts too, whether they started with it or found it.
+      const shield = c2?.equipment.shield ? 2 + (c2.equipment.worn?.shield?.loot?.ac ?? 0) : 0;
+      const want = a.base + Math.min(agi, a.cap) + a.extra + shield;
       await go(p, `/c/${c0.id}/combat`);
-      same(`${pc.name}'s AC in the ${pc.buy.item} (${a.base} + Agility ${Math.min(agi, a.cap)}${a.extra ? ` + ${a.extra}` : ""})`, (await p.locator(".ac-pill").first().textContent()).replace("AC ", ""), want);
+      same(`${pc.name}'s AC in the ${pc.buy.item} (${a.base} + Agility ${Math.min(agi, a.cap)}${a.extra ? ` + ${a.extra}` : ""}${shield ? ` + shield ${shield}` : ""})`, (await p.locator(".ac-pill").first().textContent()).replace("AC ", ""), want);
     }
     if (pc.buy.attack) check(`${pc.name}'s wand now deals ${pc.buy.attack}`, (await p.locator(".attack", { hasText: pc.buy.item }).innerText()).includes(pc.buy.attack), await p.locator(".card", { hasText: "Weapon attacks" }).innerText());
     say(`${pc.name} buys and puts on a ${pc.buy.item} (${pc.buy.price / 100}s).`);

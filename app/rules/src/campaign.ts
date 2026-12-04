@@ -1,0 +1,81 @@
+// Planned campaigns: a whole adventure in one place (its chapters, NPCs, quests, handouts, shops and fights),
+// loaded into a new campaign in the app and published as a DM guide. Chapters start one at a time: starting
+// one posts its quests and opens its shops; its NPCs and handouts wait for the DM to show them.
+
+import { rosterMonster } from "./encounters";
+import { buildMonster } from "./monsters";
+import type { BestiaryData, Grade, MonsterDef } from "./monsters";
+import type { QuestSeed } from "./questLibrary";
+
+export interface PlanNpc {
+  id: string;
+  name: string;
+  /** Title or role ("Marshal of Goldshire"). */
+  role: string;
+  /** Where to find them. */
+  where: string;
+  /** What players see on the NPC card. */
+  description: string;
+  /** How to play them: voice, manner, what they want. */
+  voice: string;
+  /** Secrets and plot notes: never shown to players. */
+  dmNotes: string;
+  /** For the portrait painter: what they look like. */
+  look: string;
+}
+export interface PlanHandout { id: string; title: string; text: string; dmNotes?: string }
+export interface PlanShop { id: string; kind: string; name: string; description?: string }
+export interface PlanFoe {
+  member?: string; name?: string; level: number; count: number; grade?: Grade; type?: string;
+  /** Named treasure this foe always drops (a boss's signature item, a payroll chest). */
+  drops?: NonNullable<MonsterDef["drops"]>;
+}
+export interface PlanEncounter { id: string; name: string; notes: string; foes: PlanFoe[] }
+export interface PlanScene { title: string; text: string }
+export interface PlanChapter {
+  id: string;
+  title: string;
+  levels: string;
+  /** For the DM: what this chapter is about. */
+  overview: string;
+  scenes: PlanScene[];
+  npcs: PlanNpc[];
+  /** Quest Library ids, and quests written for this campaign. */
+  library: string[];
+  story: QuestSeed[];
+  handouts: PlanHandout[];
+  shops: PlanShop[];
+  encounters: PlanEncounter[];
+  /** How the chapter ends, and how to move on. */
+  ending: string;
+}
+export interface CampaignPlan {
+  id: string;
+  title: string;
+  tagline: string;
+  levels: string;
+  sessions: string;
+  /** The adventure in a nutshell, for the DM. */
+  summary: string;
+  background: string;
+  /** The truth behind it all: what the players uncover over the campaign. */
+  secrets: string;
+  running: string[];
+  chapters: PlanChapter[];
+  /** What happens next, after the last chapter. */
+  sequel: string;
+}
+
+/** A planned fight's monsters: bestiary creatures at a level, or named foes built from the level table. */
+export function planEncounterGroups(b: BestiaryData, e: PlanEncounter): { def: MonsterDef; count: number }[] {
+  return e.foes.map((f) => {
+    if (f.member) {
+      for (const fam of b.families ?? []) {
+        const m = fam.members.find((x) => x.name === f.member);
+        if (m) return { def: { ...rosterMonster(b, fam, m, { level: f.level, elite: f.grade === "elite" }), ...(f.drops ? { drops: f.drops } : {}) }, count: f.count };
+      }
+      throw new Error(`No ${f.member} in the bestiary`);
+    }
+    return { def: { ...buildMonster(b, { name: f.name ?? "Foe", level: f.level, grade: f.grade ?? "elite", type: f.type ?? "Humanoid" }), ...(f.drops ? { drops: f.drops } : {}) }, count: f.count };
+  });
+}

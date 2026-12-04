@@ -147,6 +147,13 @@ export const PACK_CONTENTS: Record<string, [number, string][]> = {
 };
 export const packContents = (name: string) => PACK_CONTENTS[name.toLowerCase().replace(/^an? /, "").replace(/’/g, "'")];
 
+/** A pack once emptied: a worn bag big enough for what it held (6 slots, or 8 for the fuller packs). */
+export const emptyPack = (name: string): InventoryItem => {
+  const n = name.replace(/^\d+\s+/, "");
+  const held = packContents(n)?.length ?? 0;
+  return { uid: newUid(), name: `${n.replace(/^./, (c) => c.toUpperCase())} (empty)`, qty: 1, ref: held > 6 ? "bag:woolen-bag" : "bag:small-brown-pouch" };
+};
+
 /** Kit item names with every pack opened up into what's inside ("Explorer's pack" -> "Bedroll", "Mess kit"...). */
 export function unpackNames(names: string[]): string[] {
   const out: string[] = [];

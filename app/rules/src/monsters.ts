@@ -22,6 +22,8 @@ export interface MonsterDef {
   attacks: MonsterAttack[];
   features: { name: string; text: string }[];
   notes?: string;
+  /** Named treasure this creature always drops (a planned campaign's boss loot), on top of the random loot. */
+  drops?: { name: string; qty: number; ref?: string; loot?: import("./types").LootProps }[];
 }
 
 /** A monster in a fight: its stat block plus what's happened to it. */

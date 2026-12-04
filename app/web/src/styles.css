@@ -578,3 +578,7 @@ table.renown td { padding: 6px 4px; border-bottom: 1px solid var(--line); vertic
 .quest-library .library-row p { margin: 2px 0 0 28px; }
 .quest-library .quest-detail { margin: 8px 0 4px 28px; }
 .party-pick { color: var(--gold); }
+.campaign-page .campaign-list li, .campaign-page .plan-card { border-top: 1px solid var(--line); padding: 8px 0; }
+.campaign-page .chapters { padding-left: 20px; }
+.campaign-page .chapter { margin: 8px 0; }
+.campaign-page .chapter.started > .row strong { color: var(--gold); }

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   QUEST_LIBRARY, buildLibraryQuest, cleanQuest, completeQuest, acceptQuest, creditKill, itemInfo, libraryChain, rosterMonster,
-  repairInventory, setObjective, startingGear, unpack, normalizeInventory, type Quest,
+  arrange, repairInventory, setObjective, startingGear, unpack, normalizeInventory, type Quest,
 } from "../src";
 import { data, make } from "./fixtures";
 
@@ -17,6 +17,16 @@ describe("starting packs hold real things", () => {
     for (const n of ["Bedroll", "Mess kit", "Tinderbox", "Waterskin", "Hempen rope (50 ft)"]) expect(names).toContain(n);
     for (const it of g.inventory) expect(FALLBACK.test(itemInfo(data, it).detail), it.name).toBe(false);
   });
+  it("the emptied pack is worn as a 6-slot bag, so a new character's bags have room", () => {
+    for (const cls of Object.values(data.classes)) {
+      const g = startingGear(cls, "a", undefined, data);
+      const c = make(cls.id, 1, {}, { equipment: g.equipment, inventory: g.inventory });
+      const a = arrange(c, data);
+      expect(a.overflow.length, cls.id).toBe(0);
+      expect(a.total - a.used, `${cls.id} free slots`).toBeGreaterThanOrEqual(5);
+    }
+    expect(startingGear(data.classes.rogue, "a", undefined, data).equipment.bags?.[0]?.name).toBe("Burglar's pack (empty)");
+  });
   it("every class's kit opens its pack; candles become real candles that light", () => {
     for (const cls of Object.values(data.classes)) {
       const g = startingGear(cls, "a", undefined, data);
@@ -30,8 +40,9 @@ describe("starting packs hold real things", () => {
     const c = make("warrior", 1, {}, { inventory: normalizeInventory(["Explorer's pack"], data) });
     const r = unpack(c, data, c.inventory[0].uid);
     expect(r.error).toBeUndefined();
-    expect(r.character.inventory.map((i) => i.name).sort()).toEqual(["Bedroll", "Hempen rope (50 ft)", "Mess kit", "Tinderbox", "Waterskin"]);
-    expect(unpack(r.character, data, r.character.inventory[0].uid).error).toMatch(/isn't a pack/);
+    expect(r.character.inventory.map((i) => i.name).sort()).toEqual(["Bedroll", "Explorer's pack (empty)", "Hempen rope (50 ft)", "Mess kit", "Tinderbox", "Waterskin"]);
+    expect(r.character.inventory.find((i) => /empty/.test(i.name))?.ref).toBe("bag:small-brown-pouch");
+    expect(unpack(r.character, data, r.character.inventory.find((i) => /empty/.test(i.name))!.uid).error).toMatch(/isn't a pack/);
   });
   it("gear saved without its catalog link gets it back (so it shows its picture and can be equipped)", () => {
     const c = make("warrior", 1, {}, { inventory: [{ uid: "a", name: "Chain mail", qty: 1 }, { uid: "b", name: "Throwing knives", qty: 4 }, { uid: "c", name: "Odd trinket", qty: 1 }] });

@@ -6,6 +6,7 @@ import { MusicPlayer, playEffect, SoundBoard, type Playing } from "./Sounds";
 import { ItemIconDefs } from "./ItemIcon";
 import { ItemCard } from "./ItemInfo";
 import { QuestsPage } from "./Quests";
+import { CampaignPage } from "./Campaign";
 import { call, connect, getToken, setToken, tableEvents, type Account, type LogLine } from "./api";
 import { MapView, ScreenView } from "./Map";
 import { HandoutView, HandoutsDialog, TalkingCard, type Handout } from "./Handouts";
@@ -159,6 +160,7 @@ export function App() {
         if (m.type === "talking") setTalking(m.npc);
         if (m.type === "shops") loadShops();
         if (m.type === "quests") loadQuests();
+        if (m.type === "campaign") { location.hash = account.role === "dm" ? "/campaign" : "/"; location.reload(); } // the table moved to another campaign
         if (m.type === "questPosted") { loadQuests(); setQuestBanner(m.title); if (soundsRef.current) chime("next"); }
         if (m.type === "shopOpened") { loadShops(); setShopBanner(m.name); }
         if (m.type === "handoutGone") { setHandouts((l) => l.filter((h) => h.id !== m.id)); setShowing((s) => (s?.id === m.id ? null : s)); }
@@ -213,6 +215,7 @@ export function App() {
   else if (parts[0] === "map") page = <MapView ctx={ctx} />;
   else if (parts[0] === "shops") page = <ShopsPage ctx={ctx} />;
   else if (parts[0] === "quests") page = <QuestsPage ctx={ctx} quests={quests} />;
+  else if (parts[0] === "campaign") page = <CampaignPage ctx={ctx} />;
   else if (parts[0] === "screen") page = <ScreenView ctx={ctx} />;
   else if (parts[0] === "c" && parts[1]) {
     const c = characters.find((x) => x.id === parts[1]);
@@ -228,6 +231,7 @@ export function App() {
         <a href="#/map" className={`nav-link ${parts[0] === "map" ? "on" : ""}`}>Map</a>
         {account.role === "dm" && <a href="#/battle" className={`nav-link ${parts[0] === "battle" ? "on" : ""}`}>Battle</a>}
         {account.role === "dm" && <a href="#/shops" className={`nav-link ${parts[0] === "shops" ? "on" : ""}`}>Shops</a>}
+        {account.role === "dm" && <a href="#/campaign" className={`nav-link ${parts[0] === "campaign" ? "on" : ""}`}>Campaign</a>}
         {account.role === "dm" && <a href="#/quests" className={`nav-link ${parts[0] === "quests" ? "on" : ""}`}>Quests</a>}
         {account.role === "dm" && <a href="#/" className={`nav-link ${!parts[0] ? "on" : ""}`}>Party</a>}
         <button className="link handouts-btn" onClick={() => {

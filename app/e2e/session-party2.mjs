@@ -37,7 +37,7 @@ export const PARTY2 = [
     trees: ["Holy", "Protection", "Retribution"], role: "melee", weapon: "Longsword", spiMod: 1,
     heal: "Holy Light", spells1: [], spells3: [],
     // Banded mail 17 + shield 2.
-    buy: { item: "Banded mail", price: 20000, armor: { base: 17, cap: 0, extra: 2 } },
+    buy: { item: "Banded mail", price: 20000, armor: { base: 17, cap: 0, extra: 0 } },
   },
   {
     player: "Ivy", pin: "2004", name: "Brenna Coppervein", manaAb: ["spi", 2], staMod: 3, race: "Dwarf", cls: "Priest", classId: "priest",

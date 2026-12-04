@@ -193,8 +193,9 @@ function summarize(src: LootSource[]): string {
 }
 
 /** Monsters from the battle screen, as loot sources. */
-export function lootSources(entries: { monster?: { name: string; level: number; grade: string; type: string } }[]): LootSource[] {
+export function lootSources(entries: { monster?: { name: string; level: number; grade: string; type: string; drops?: LootSource["drops"] } }[]): LootSource[] {
   return entries.filter((x) => x.monster).map((x) => ({
+    ...(x.monster!.drops?.length ? { drops: x.monster!.drops } : {}),
     name: x.monster!.name, level: x.monster!.level, grade: (x.monster!.grade as LootSource["grade"]) ?? "normal", type: x.monster!.type,
   }));
 }

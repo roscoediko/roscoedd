@@ -1,6 +1,6 @@
 // Bags, gear and shopping (Chapter 6): buy at the listed price, sell at a quarter, equip and unequip.
 
-import { catalog, guessRef, newUid, normalizeInventory, packContents } from "./items";
+import { catalog, emptyPack, guessRef, newUid, normalizeInventory, packContents } from "./items";
 import { lootSummary } from "./gear";
 import { materialInfo, recipeOutputs, parseMaterials, RANK_NAMES } from "./professions";
 import { arrange, bagDef } from "./bags";
@@ -369,5 +369,8 @@ export function unpack(orig: Character, data: GameData, uid: string): R {
   pack.qty -= 1;
   c.inventory = c.inventory.filter((i) => i.qty > 0);
   for (const x of normalizeInventory(inside.map(([q, n]) => (q > 1 ? `${q} ${n}` : n)), data)) { const { uid: _u, ...rest } = x; addItem(c, rest); }
+  // What's left is an empty pack: a 6-slot bag to put on.
+  const { uid: _p, ...bag } = emptyPack(it.name);
+  addItem(c, bag);
   return done(c, `${c.name} unpacks the ${it.name}: ${inside.map(([q, n]) => (q > 1 ? `${q} ${n}` : n)).join(", ")}.`);
 }

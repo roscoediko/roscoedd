@@ -3,7 +3,8 @@
 
 import { existsSync, readFileSync, statSync } from "node:fs";
 import type { IncomingMessage, ServerResponse } from "node:http";
-import { extname, join, normalize, resolve } from "node:path";
+import { dirname, extname, join, normalize, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import { WebSocketServer, type WebSocket } from "ws";
 import {
   arrange, buyBag, equipBag, unequipBag, moveCell,
@@ -16,11 +17,15 @@ import {
   summon, dismissCompanion, companionHp, changeShards, shift, setAspect, tamePet, mendPet, revivePet,
   setSeal, setAura, bless, placeTotem, setImbue, auraBuff, totemBuffs, totemTicks,
   type Encounter, type MonsterDef, type PremadeEncounter, shortRest, startCombat, takeDamage, toggleCondition, useAbility, useTracker,
-  type Character, type GameData, type Result, unpack, repairInventory,
-  QUEST_LIBRARY, buildLibraryQuest, libraryChain, acceptQuest, abandonQuest, cleanQuest, completeQuest, creditKill, publicQuest, requestTurnIn, setObjective, type Quest,
+  cleanLoot, type Character, type GameData, type Result, unpack, repairInventory,
+  DEFIAS, planEncounterGroups, type CampaignPlan, QUEST_LIBRARY, buildLibraryQuest, libraryChain, acceptQuest, abandonQuest, cleanQuest, completeQuest, creditKill, publicQuest, requestTurnIn, setObjective, type Quest,
 } from "@azeroth/rules";
 import { newId, publicAccount, type Account, type Handout, type Sound, type Store } from "./store";
 import { createVtt, VttError } from "./vtt";
+
+/** Campaigns planned in advance, and where their portraits live. */
+const PLANS: CampaignPlan[] = [DEFIAS];
+const PLAN_ASSETS = resolve(dirname(fileURLToPath(import.meta.url)), "../../data/campaigns");
 
 class HttpError extends Error {
   constructor(public status: number, message: string) { super(message); }
@@ -130,6 +135,10 @@ function cleanMonster(m: any): MonsterDef {
     })),
     features: (Array.isArray(m.features) ? m.features : []).slice(0, 16).map((f: any) => ({ name: str(f?.name, 60), text: str(f?.text, 600) })),
     notes: str(m.notes, 1000),
+    ...(Array.isArray(m.drops) && m.drops.length ? { drops: m.drops.slice(0, 6).map((d: any) => ({
+      name: str(d?.name, 80).trim() || "Treasure", qty: int(d?.qty, 1, 99, 1),
+      ...(typeof d?.ref === "string" ? { ref: d.ref.slice(0, 80) } : {}), ...(d?.loot ? { loot: cleanLoot(d.loot) } : {}),
+    })) } : {}),
   };
 }
 
@@ -455,6 +464,53 @@ export function createApp(store: Store, data: GameData, webDir: string) {
     }
   }
 
+  /**
+   * Load a planned campaign into the (new, empty) active campaign: NPC cards with their portraits, handouts,
+   * quests (drafts until their chapter starts), shops (closed) and the chapters' fights as saved encounters.
+   */
+  function importPlan(plan: CampaignPlan) {
+    const st: NonNullable<ReturnType<Store["getPlanState"]>> = { plan: plan.id, started: [], ids: {} };
+    const handouts = store.getHandouts(), shops = store.getShops() ?? [], premades = store.getPremades(), quests = store.getQuests();
+    const questIds = new Map<string, string>();
+    const portraits = join(PLAN_ASSETS, plan.id, "portraits");
+    for (const ch of plan.chapters) {
+      const ids = { quests: [] as string[], handouts: [] as string[], shops: [] as string[], premades: [] as string[] };
+      for (const n of ch.npcs) {
+        const file = join(portraits, `${n.id}.webp`);
+        const image = existsSync(file) ? store.saveAsset(readFileSync(file), "webp") : undefined;
+        const h: Handout = { id: newId(), kind: "npc", title: n.name, role: n.role, text: `${n.description}\n\nFound: ${n.where}.`, to: "all",
+          dmNotes: `How to play: ${n.voice}\n\nSecrets: ${n.dmNotes}`, ...(image ? { image } : {}) };
+        handouts.push(h); ids.handouts.push(h.id);
+      }
+      for (const x of ch.handouts) {
+        const h: Handout = { id: newId(), kind: "handout", title: x.title, text: x.text, to: "all", ...(x.dmNotes ? { dmNotes: x.dmNotes } : {}) };
+        handouts.push(h); ids.handouts.push(h.id);
+      }
+      for (const sh of ch.shops) {
+        const shop = { ...newShop(data, newId(), sh.kind, sh.name), ...(sh.description ? { description: sh.description } : {}) };
+        shops.push(shop); ids.shops.push(shop.id);
+      }
+      for (const e of ch.encounters) {
+        const p = { id: newId(), name: `${ch.title.split(":")[0]}: ${e.name}`, notes: e.notes, groups: planEncounterGroups(data.bestiary as never, e) };
+        premades.push(p); ids.premades.push(p.id);
+      }
+      for (const seed of [...ch.library.map((id) => QUEST_LIBRARY.find((q) => q.id === id)!), ...ch.story]) {
+        const id = newId();
+        questIds.set(seed.id, id);
+        quests.push(cleanQuest({ ...buildLibraryQuest(seed, data), status: "draft", to: "all" }, id));
+        ids.quests.push(id);
+      }
+      st.ids[ch.id] = ids;
+    }
+    // Chains: each step requires the campaign's copy of the step before it.
+    for (const q of quests) {
+      const seed = [...QUEST_LIBRARY, ...plan.chapters.flatMap((c) => c.story)].find((x) => x.id === q.libraryId);
+      if (seed?.requires && questIds.has(seed.requires)) q.requires = questIds.get(seed.requires);
+    }
+    store.saveHandouts(handouts); store.saveShops(shops); store.savePremades(premades); store.saveQuests(quests);
+    store.savePlanState(st);
+  }
+
   function owned(acc: Account, id: string): Character {
     const c = store.getCharacter(id);
     if (!c || !canSee(acc, c)) throw new HttpError(404, "Character not found.");
@@ -558,6 +614,63 @@ export function createApp(store: Store, data: GameData, webDir: string) {
     }
     // Handouts: the DM writes them and shows them; players see the ones shown to them.
     const forMe = (h: Handout) => acc.role === "dm" || (h.shownAt && (h.to === "all" || h.to.includes(acc.id)));
+    // ----- separate campaigns, and campaigns planned in advance (The Defias Brotherhood)
+    if (path === "/api/campaigns" && method === "GET") {
+      const c = store.campaigns();
+      const plan = store.getPlanState();
+      const p = plan && PLANS.find((x) => x.id === plan.plan);
+      return json(200, {
+        ...c, plans: PLANS.map((x) => ({ id: x.id, title: x.title, tagline: x.tagline, levels: x.levels, sessions: x.sessions })),
+        ...(p && acc.role === "dm" ? { plan: { id: p.id, title: p.title, started: plan!.started, chapters: p.chapters.map((ch) => ({ id: ch.id, title: ch.title, levels: ch.levels, overview: ch.overview,
+          quests: plan!.ids[ch.id]?.quests.length ?? 0, npcs: ch.npcs.map((n) => n.name), handouts: ch.handouts.map((h) => h.title), shops: ch.shops.map((x) => x.name), fights: ch.encounters.map((e) => e.name), ending: ch.ending })) } } : {}),
+      });
+    }
+    if (path === "/api/campaigns" && method === "POST") {
+      if (acc.role !== "dm") throw new HttpError(403, "Only the DM makes campaigns.");
+      const b = await body(req);
+      const plan = typeof b.plan === "string" ? PLANS.find((x) => x.id === b.plan) : undefined;
+      if (b.plan && !plan) throw new HttpError(404, "No such planned campaign.");
+      const id = store.createCampaign(String(b.name ?? plan?.title ?? "New campaign"), plan?.id);
+      store.switchTo(id);
+      if (plan) importPlan(plan);
+      pushLog(`${acc.name} starts a new campaign: ${store.activeCampaign().name}.`, "Table");
+      for (const sock of sockets) send(sock.ws, { type: "campaign" });
+      return json(200, { id });
+    }
+    const cs = path.match(/^\/api\/campaigns\/([a-z0-9]+)\/(activate|rename)$/);
+    if (cs && method === "POST") {
+      if (acc.role !== "dm") throw new HttpError(403, "Only the DM switches campaigns.");
+      const b = await body(req);
+      if (cs[2] === "rename") { store.renameCampaign(cs[1], String(b.name ?? "")); for (const sock of sockets) send(sock.ws, { type: "campaigns" }); return json(200, {}); }
+      try { store.switchTo(cs[1]); } catch (e) { throw new HttpError(404, (e as Error).message); }
+      for (const c of store.characterList()) if (repairInventory(c, data)) store.saveCharacter(c);
+      for (const sock of sockets) send(sock.ws, { type: "campaign" });
+      return json(200, {});
+    }
+    const chs = path.match(/^\/api\/campaign\/chapters\/([a-z0-9-]+)\/start$/);
+    if (chs && method === "POST") {
+      if (acc.role !== "dm") throw new HttpError(403, "Only the DM starts chapters.");
+      const st = store.getPlanState();
+      const plan = st && PLANS.find((x) => x.id === st.plan);
+      const ch = plan?.chapters.find((x) => x.id === chs[1]);
+      if (!st || !plan || !ch) throw new HttpError(404, "No such chapter in this campaign.");
+      const ids = st.ids[ch.id];
+      const owners = [...new Set(partyChars().map((c) => c.owner))];
+      const to: Quest["to"] = store.getSettings().party?.length ? owners : "all";
+      const qs = store.getQuests().map((q) => (ids.quests.includes(q.id) && q.status === "draft" ? { ...q, status: "posted" as const, to } : q));
+      store.saveQuests(qs);
+      store.saveShops((store.getShops() ?? []).map((x) => (ids.shops.includes(x.id) ? { ...x, openFor: "all" as const } : x)));
+      if (!st.started.includes(ch.id)) st.started.push(ch.id);
+      store.savePlanState(st);
+      pushLog(`${ch.title} begins.`, "Table");
+      const posted = qs.filter((q) => ids.quests.includes(q.id));
+      for (const sock of sockets) {
+        send(sock.ws, { type: "quests" });
+        send(sock.ws, { type: "shops" });
+        if (sock.account.role !== "dm" && posted.some((q) => questFor(sock.account, q))) send(sock.ws, { type: "questPosted", title: `${ch.title}: ${posted.length} quests` });
+      }
+      return json(200, { quests: posted.length, shops: ids.shops.length });
+    }
     // ----- quests: the DM's quest board; players see the ones posted to them
     if (path === "/api/quests" && method === "GET") {
       const mine = store.characterList().filter((c) => acc.role === "dm" || c.owner === acc.id);

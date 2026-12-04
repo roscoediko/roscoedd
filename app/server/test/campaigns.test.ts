@@ -1,0 +1,103 @@
+// Separate campaigns, and loading a planned campaign (The Defias Brotherhood) chapter by chapter.
+import { mkdtempSync, readFileSync } from "node:fs";
+import { createServer, type Server } from "node:http";
+import { tmpdir } from "node:os";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { loadGameData } from "@azeroth/rules";
+import { createApp } from "../src/api";
+import { Store } from "../src/store";
+
+const dataDir = join(dirname(fileURLToPath(import.meta.url)), "../../data");
+const read = (p: string) => JSON.parse(readFileSync(join(dataDir, p), "utf8"));
+const data = loadGameData({
+  rules: read("rules.json"), races: read("races.json"), backgrounds: read("backgrounds.json"), items: read("items.json"), bestiary: read("bestiary.json"),
+  classIndex: read("classes/index.json"), classes: ["warrior", "rogue", "priest", "mage", "paladin"].map((c) => read(`classes/${c}.json`)),
+});
+
+let server: Server;
+let base = "";
+const dir = mkdtempSync(join(tmpdir(), "azeroth-campaigns-"));
+
+beforeAll(async () => {
+  const app = createApp(new Store(dir), data, join(dir, "no-web"));
+  server = createServer(app.handle);
+  await new Promise<void>((r) => server.listen(0, r));
+  base = `http://localhost:${(server.address() as any).port}`;
+  await call("/register", undefined, "POST", { name: "Dm", pin: "1234" });
+  await call("/register", undefined, "POST", { name: "Ana", pin: "5678" });
+  await call("/register", undefined, "POST", { name: "Bo", pin: "0000" });
+});
+afterAll(() => server.close());
+
+async function call(path: string, token?: string, method = "GET", body?: unknown) {
+  const res = await fetch(base + "/api" + path, {
+    method, headers: token ? { authorization: `Bearer ${token}` } : {}, body: body ? JSON.stringify(body) : undefined,
+  });
+  return { status: res.status, json: await res.json() };
+}
+
+const hero = {
+  name: "Garr", race: "orc", classId: "warrior", level: 3, background: data.backgrounds[0].id,
+  baseScores: { str: 15, agi: 13, sta: 14, int: 8, spi: 10, pre: 12 }, racialIncreases: { str: 2, sta: 1 },
+  equipment: { armor: "plate" }, money: 999999, kit: "a", weapon: "battleaxe", state: { hp: 999 },
+};
+
+describe("campaigns", () => {
+  it("separate campaigns keep their own characters; logins are shared", async () => {
+    const dm = (await call("/login", undefined, "POST", { name: "Dm", pin: "1234" })).json.token;
+    const ana = (await call("/login", undefined, "POST", { name: "Ana", pin: "5678" })).json.token;
+    const main = (await call("/characters", ana, "POST", { ...hero, name: "Old Hero" })).json.character;
+    expect((await call("/campaigns", ana, "POST", { name: "Test game" })).status).toBe(403);
+    const made = (await call("/campaigns", dm, "POST", { name: "Test game" })).json;
+    expect((await call("/campaigns", ana)).json.active).toBe(made.id);
+    expect((await call("/characters", ana)).json.characters).toEqual([]); // a fresh world, same login
+    const fresh = (await call("/characters", ana, "POST", { ...hero, name: "New Hero" })).json.character;
+    await call("/campaigns/main/activate", dm, "POST", {});
+    expect((await call("/characters", ana)).json.characters.map((c: any) => c.name)).toEqual(["Old Hero"]);
+    await call(`/campaigns/${made.id}/activate`, dm, "POST", {});
+    expect((await call("/characters", ana)).json.characters.map((c: any) => c.id)).toEqual([fresh.id]);
+    expect(main.id).not.toBe(fresh.id);
+  });
+
+  it("a planned campaign loads everything hidden; starting a chapter posts its quests and opens its shops", async () => {
+    const dm = (await call("/login", undefined, "POST", { name: "Dm", pin: "1234" })).json.token;
+    const ana = (await call("/login", undefined, "POST", { name: "Ana", pin: "5678" })).json.token;
+    const list = (await call("/campaigns", dm)).json;
+    expect(list.plans.map((p: any) => p.id)).toContain("defias-brotherhood");
+    await call("/campaigns", dm, "POST", { plan: "defias-brotherhood" });
+    const c = (await call("/campaigns", dm)).json;
+    expect(c.plan.title).toBe("The Defias Brotherhood");
+    expect(c.plan.chapters.map((x: any) => x.id)).toEqual(["northshire", "goldshire", "stormwind", "westfall", "deadmines"]);
+    expect(c.plan.started).toEqual([]);
+    expect((await call("/campaigns", ana)).json.plan).toBeUndefined(); // the plan is the DM's
+    // NPC cards and handouts are there for the DM, hidden from players until shown.
+    const ho = (await call("/handouts", dm)).json.handouts;
+    expect(ho.filter((h: any) => h.kind === "npc").length).toBeGreaterThanOrEqual(15);
+    expect(ho.find((h: any) => h.title === "Clerk Ambrin Coyle").dmNotes).toMatch(/Brotherhood's man/);
+    expect((await call("/handouts", ana)).json.handouts).toEqual([]);
+    // Quests wait as drafts; fights are saved encounters with the bosses' treasure.
+    const qs = (await call("/quests", dm)).json.quests;
+    expect(qs.length).toBeGreaterThan(60);
+    expect(qs.every((q: any) => q.status === "draft")).toBe(true);
+    expect((await call("/quests", ana)).json.quests).toEqual([]);
+    const pre = (await call("/premades", dm)).json.premades;
+    const van = pre.find((p: any) => /VanCleef/.test(p.name));
+    expect(van.groups[0].def.drops.map((d: any) => d.name)).toContain("VanCleef's Blade");
+    expect((await call("/shops", dm)).json.shops.every((s: any) => !s.openFor)).toBe(true);
+    // Chapter 1 begins.
+    const r = (await call("/campaign/chapters/northshire/start", dm, "POST", {})).json;
+    expect(r.quests).toBe(7);
+    const seen = (await call("/quests", ana)).json.quests.map((q: any) => q.title);
+    expect(seen).toEqual(expect.arrayContaining(["Teeth in the Treeline", "Watchers in the Vines", "The Road to Goldshire"]));
+    expect(seen).not.toContain("Trouble at Fargodeep"); // chapter 2
+    const shops = (await call("/shops", ana)).json.shops.map((s: any) => s.name);
+    expect(shops).toEqual(["Northshire Abbey Stores"]);
+    expect((await call("/campaigns", dm)).json.plan.started).toEqual(["northshire"]);
+    // The story chain: the Road to Goldshire waits for Watchers in the Vines.
+    const road = (await call("/quests", dm)).json.quests.find((q: any) => q.title === "The Road to Goldshire");
+    const vines = (await call("/quests", dm)).json.quests.find((q: any) => q.title === "Watchers in the Vines");
+    expect(road.requires).toBe(vines.id);
+  });
+});
