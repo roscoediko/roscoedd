@@ -106,7 +106,7 @@ export function guideMarkdown(plan: CampaignPlan, portraitPath: (npcId: string) 
       for (const h of ch.handouts) {
         p(`#### ${h.title}`); p();
         const pic = planPic(plan, "handouts", h.id);
-        if (pic) { p(`![${h.title}](${pic})`); p(); }
+        if (pic) { p(`![Handout: ${h.title}](${pic})`); p(); }
         for (const line of h.text.split("\n")) p(`> ${line}`);
         p();
         if (h.dmNotes) { p(`*DM's note:* ${h.dmNotes}`); p(); }
@@ -202,7 +202,13 @@ export function guidePage(plan: CampaignPlan, md: string): string {
   body = body.replace(/<h1>.*?<\/h1>\s*<p><em>.*?<\/em><\/p>\s*<p>.*?<\/p>/s, ""); // the header below replaces the title block
   const toc = plan.chapters.map((c) => `<a href="#${slug(c.title)}">${c.title.split(":")[0]}</a>`).join("");
   body = body.replace(/<h2>(.*?)<\/h2>/g, (_m, t) => `<h2 id="${slug(t.replace(/<[^>]+>/g, ""))}">${t}</h2>`);
-  return `<title>${plan.title}</title>
+  // The Horde's campaigns wear Orgrimmar's colours: blood red and iron, with fel green for the cult.
+  const horde = plan.chapters.some((ch) => ch.story.some((q) => questSide(q) === "Horde"));
+  const palette = (html: string) => (horde ? html
+    .replace("--blue:light-dark(#1d3a8a,#2c4fb0)", "--blue:light-dark(#8a1c12,#e0574d)")
+    .replace("--band:light-dark(#18306f,#141f45)", "--band:light-dark(#3a0f0b,#1e0807)")
+    .replace("--red:light-dark(#b3241b,#e0574d)", "--red:light-dark(#3f7d24,#6fc24a)") : html);
+  return palette(`<title>${plan.title}</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Alegreya:ital,wght@0,400;0,600;0,700;1,400&family=Alegreya+Sans:wght@400;600&display=swap" rel="stylesheet">
@@ -237,6 +243,8 @@ h3{font:700 21px/1.25 Cinzel,serif;margin:1.6em 0 .4em;color:var(--ink)}
 h4{font:700 19px/1.3 Alegreya,serif;margin:1.4em 0 .1em;clear:right}
 main img{float:right;width:132px;height:132px;object-fit:cover;border-radius:6px;border:2px solid var(--gold);margin:.3em 0 .6em 18px}
 blockquote{margin:1em 0;padding:12px 18px;border-left:4px solid var(--red);background:var(--zebra);font-style:italic}
+main img[alt^="Battle map"]{float:none;display:block;width:100%;height:auto;max-width:760px;border-radius:8px;margin:.6em 0}
+main img[alt^="Handout:"]{float:right;width:min(320px,45%);height:auto;border-radius:6px}
 blockquote p{margin:.3em 0}
 .scroll{overflow-x:auto;margin:1em 0;clear:both}
 table{border-collapse:collapse;width:100%;font:15px/1.4 "Alegreya Sans",sans-serif}
@@ -300,5 +308,5 @@ strong{font-weight:700}
   };
   const ro = new ResizeObserver(draw); ro.observe(el);
 }
-</script>`;
+</script>`);
 }

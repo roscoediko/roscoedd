@@ -114,7 +114,7 @@ The story quests come first; the rest are side work from the Quest Library. Rewa
 
 #### The Vineyard Map
 
-![The Vineyard Map](../app/data/campaigns/defias-brotherhood/handouts/vineyard-map.webp)
+![Handout: The Vineyard Map](../app/data/campaigns/defias-brotherhood/handouts/vineyard-map.webp)
 
 > A sheet of rough paper, folded small and greasy from a pocket.
 > It shows the road from Northshire Abbey to Goldshire in a careful hand. Three crosses mark the bend by the old mill, the ford, and the stand of birches. Beside them: 'Wagons, Firstday and Fourthday. Two guards. Never more.'
@@ -289,7 +289,7 @@ The story quests come first; the rest are side work from the Quest Library. Rewa
 
 #### A Purse of Silver
 
-![A Purse of Silver](../app/data/campaigns/defias-brotherhood/handouts/silver.webp)
+![Handout: A Purse of Silver](../app/data/campaigns/defias-brotherhood/handouts/silver.webp)
 
 > A small iron strongbox, too heavy for its size. Inside: forty Stormwind silver pieces, new and bright, and a scrap of parchment.
 > On the lid, scratched with a chisel point: a compass and a square, the old sign of the Stonemasons' Guild.
@@ -299,7 +299,7 @@ The story quests come first; the rest are side work from the Quest Library. Rewa
 
 #### The Builders' Survey
 
-![The Builders' Survey](../app/data/campaigns/defias-brotherhood/handouts/sewer-map.webp)
+![Handout: The Builders' Survey](../app/data/campaigns/defias-brotherhood/handouts/sewer-map.webp)
 
 > A large sheet of vellum, brittle with age: a survey of the drains, canals and cellars beneath Stormwind, drawn when the city was rebuilt.
 > At the bottom: 'Surveyed for the Stonemasons' Guild. E. VanCleef, Master.'
@@ -309,7 +309,7 @@ The story quests come first; the rest are side work from the Quest Library. Rewa
 
 #### The Masons' Song (sung at the Lion's Pride)
 
-![The Masons' Song (sung at the Lion's Pride)](../app/data/campaigns/defias-brotherhood/handouts/song.webp)
+![Handout: The Masons' Song (sung at the Lion's Pride)](../app/data/campaigns/defias-brotherhood/handouts/song.webp)
 
 > We cut the stone and raised the wall,
 > We hung the gates and built the hall,
@@ -612,7 +612,7 @@ The story quests come first; the rest are side work from the Quest Library. Rewa
 
 #### Ciphered Orders
 
-![Ciphered Orders](../app/data/campaigns/defias-brotherhood/handouts/cipher.webp)
+![Handout: Ciphered Orders](../app/data/campaigns/defias-brotherhood/handouts/cipher.webp)
 
 > A strip of parchment covered in rows of numbers, in groups of three:
 > '14.3.7  88.12.2  31.9.11  203.1.4  57.22.6 …'
@@ -622,7 +622,7 @@ The story quests come first; the rest are side work from the Quest Library. Rewa
 
 #### The Orders, Decoded
 
-![The Orders, Decoded](../app/data/campaigns/defias-brotherhood/handouts/decoded.webp)
+![Handout: The Orders, Decoded](../app/data/campaigns/defias-brotherhood/handouts/decoded.webp)
 
 > 'To the overseers of Moonbrook.
 > The ship is nearly finished. The last of the sails and powder comes from the city by the coast road on the new moon. See it safe to the Deadmines.
@@ -634,7 +634,7 @@ The story quests come first; the rest are side work from the Quest Library. Rewa
 
 #### WANTED: Ironjaw the Collector
 
-![WANTED: Ironjaw the Collector](../app/data/campaigns/defias-brotherhood/handouts/wanted-ironjaw.webp)
+![Handout: WANTED: Ironjaw the Collector](../app/data/campaigns/defias-brotherhood/handouts/wanted-ironjaw.webp)
 
 > WANTED by the People's Militia of Westfall
 > IRONJAW, called THE COLLECTOR
@@ -819,7 +819,7 @@ The story quests come first; the rest are side work from the Quest Library. Rewa
 
 #### The Letter in VanCleef's Coat
 
-![The Letter in VanCleef's Coat](../app/data/campaigns/defias-brotherhood/handouts/vancleef-letter.webp)
+![Handout: The Letter in VanCleef's Coat](../app/data/campaigns/defias-brotherhood/handouts/vancleef-letter.webp)
 
 > Heavy cream paper, folded twice, sealed with plain red wax: no device, no initials.
 > 'Master VanCleef,
