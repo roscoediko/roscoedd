@@ -3,7 +3,7 @@
 // (hit points take the average each level).
 export const PARTY2 = [
   {
-    player: "Lena", pin: "2001", name: "Thalanir Moonsong", race: "Night Elf", cls: "Druid", classId: "druid",
+    player: "Lena", pin: "2001", name: "Thalanir Moonsong", staMod: 2, race: "Night Elf", cls: "Druid", classId: "druid",
     scores: { Spirit: 15, Stamina: 14, Agility: 13, Intellect: 12, Strength: 10, Presence: 8 },
     background: "barrow-den-warden", skills: ["Perception", "Survival"],
     // Night Elf +2 Agi +1 Spi (Agi 15, Spi 16). Druid 8 + Sta 2; +5 + 2 a level. Leather 11 + 2, Quickness +1.
@@ -15,7 +15,7 @@ export const PARTY2 = [
     buy: { item: "Reinforced leather", price: 4500, ac: 15 },
   },
   {
-    player: "Theo", pin: "2002", name: "Pip Sparkwhistle", race: "Gnome", cls: "Mage", classId: "mage",
+    player: "Theo", pin: "2002", name: "Pip Sparkwhistle", staMod: 2, race: "Gnome", cls: "Mage", classId: "mage",
     scores: { Intellect: 15, Stamina: 14, Agility: 13, Spirit: 12, Presence: 10, Strength: 8 },
     background: "tinkers-guild-inventor", skills: ["History", "Insight"],
     // Gnome +2 Int +1 Agi (Int 17, Agi 14). Mage 6 + Sta 2; +4 + 2 a level. Robe 10 + 2.
@@ -28,7 +28,7 @@ export const PARTY2 = [
     buy: { item: "Lesser magic wand", price: 5000, attack: "1d8" },
   },
   {
-    player: "Sam", pin: "2003", name: "Aldric Brightwater", race: "Human", cls: "Paladin", classId: "paladin",
+    player: "Sam", pin: "2003", name: "Aldric Brightwater", staMod: 2, race: "Human", cls: "Paladin", classId: "paladin",
     scores: { Strength: 15, Stamina: 14, Spirit: 13, Presence: 12, Agility: 10, Intellect: 8 },
     background: "westfall-militia", skills: ["Religion", "Persuasion", "Perception"],
     // Human +2 Str +1 Sta (Str 17, Sta 15). Paladin 10 + Sta 2; +6 + 2 a level. Chain mail 16 + shield 2.
@@ -40,7 +40,7 @@ export const PARTY2 = [
     buy: { item: "Banded mail", price: 20000, ac: 19 },
   },
   {
-    player: "Ivy", pin: "2004", name: "Brenna Coppervein", race: "Dwarf", cls: "Priest", classId: "priest",
+    player: "Ivy", pin: "2004", name: "Brenna Coppervein", staMod: 3, race: "Dwarf", cls: "Priest", classId: "priest",
     scores: { Spirit: 15, Stamina: 14, Strength: 13, Intellect: 12, Agility: 10, Presence: 8 },
     background: "great-forge-hand", skills: ["Medicine", "Religion"], phone: true,
     // Dwarf +2 Sta +1 Str (Sta 16, Str 14). Priest 6 + Sta 3; +4 + 3 a level. Robe 10 + 0.
@@ -53,7 +53,7 @@ export const PARTY2 = [
     buy: { item: "Lesser magic wand", price: 5000, attack: "1d8" },
   },
   {
-    player: "Noor", pin: "2005", name: "Sylvara Nightbloom", race: "Night Elf", cls: "Rogue", classId: "rogue",
+    player: "Noor", pin: "2005", name: "Sylvara Nightbloom", staMod: 2, race: "Night Elf", cls: "Rogue", classId: "rogue",
     scores: { Agility: 15, Stamina: 14, Intellect: 13, Presence: 12, Spirit: 10, Strength: 8 },
     background: "sentinel-recruit", skills: ["Acrobatics", "Deception", "Insight", "Sleight of Hand"], expertise: ["Stealth", "Perception"],
     // Night Elf +2 Agi +1 Spi (Agi 17). Rogue 8 + Sta 2; +5 + 2 a level. Leather 11 + 3, Quickness +1. Energy 10.

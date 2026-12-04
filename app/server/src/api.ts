@@ -250,10 +250,13 @@ export function createApp(store: Store, data: GameData, webDir: string) {
   // New items (loot, crafting, buying) get a bag slot the moment they arrive, so nothing shifts around later.
   store.beforeSave = (c) => { c.bagCells = arrange(c, data).cells; };
   // Campaigns from before shops: the old one-stop shop becomes a "Trading post" with everything, open if it was.
+  // A brand-new campaign starts with no shops: the DM makes them.
   if (!store.getShops()) {
-    const tp = newShop(data, newId(), "trading-post", "Trading post");
-    tp.openFor = store.getSettings().shopOpen ? "all" : null;
-    store.saveShops([tp]);
+    if (store.characterList().length) {
+      const tp = newShop(data, newId(), "trading-post", "Trading post");
+      tp.openFor = store.getSettings().shopOpen ? "all" : null;
+      store.saveShops([tp]);
+    } else store.saveShops([]);
   }
   const sockets = new Set<{ ws: WebSocket; account: Account }>();
 

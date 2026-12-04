@@ -169,6 +169,10 @@ describe("server", () => {
   it("bags: buy one into a bag slot, move items, take it off", async () => {
     const act = (a: unknown, tok = p1) => call(`/characters/${id}/action`, tok, "POST", a);
     await call("/loot/give", dm, "POST", { coins: [{ characterId: id, amount: 1000 }] });
+    // A new campaign has no shops: the DM sets up a Trading post (everything) and opens it.
+    expect((await call("/shops", dm)).json.shops).toEqual([]);
+    const tp = (await call("/shops", dm, "POST", { kind: "trading-post", name: "Trading post" })).json.shop;
+    await call(`/shops/${tp.id}/open`, dm, "POST", { to: "all" });
     const b = await act({ type: "buyBag", ref: "bag:woolen-bag" });
     expect(b.status).toBe(200);
     const bagged = b.json.character;

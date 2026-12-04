@@ -84,7 +84,7 @@ const api = async (path, tok, method = "GET", body) => {
 // (hit points taking the average each level).
 const HORDE = [
   {
-    player: "Maya", pin: "1001", name: "Durgha Bloodfist", race: "Orc", cls: "Warrior", classId: "warrior",
+    player: "Maya", pin: "1001", name: "Durgha Bloodfist", staMod: 2, race: "Orc", cls: "Warrior", classId: "warrior",
     scores: { Strength: 15, Stamina: 14, Agility: 13, Spirit: 12, Presence: 10, Intellect: 8 },
     background: "wolf-rider-of-durotar", skills: ["Athletics", "Intimidation"],
     // Orc +2 Str +1 Sta. Warrior 10 + Sta (+2); +6 + 2 a level. Chain mail 16 + shield 2. Rage 6.
@@ -95,7 +95,7 @@ const HORDE = [
     spells1: [], spells3: [],
   },
   {
-    player: "Jon", pin: "1002", name: "Zal'tik", race: "Troll", cls: "Hunter", classId: "hunter",
+    player: "Jon", pin: "1002", name: "Zal'tik", staMod: 2, race: "Troll", cls: "Hunter", classId: "hunter",
     scores: { Agility: 15, Stamina: 14, Spirit: 13, Strength: 12, Presence: 10, Intellect: 8 },
     background: "echo-isles-headhunter", skills: ["Perception", "Survival", "Nature"],
     // Troll +2 Agi +1 Sta. Hunter 8 + Sta (+2); +5 + 2 a level. Leather 11 + 3. Mana 6 / 8 + Spi 1.
@@ -106,7 +106,7 @@ const HORDE = [
     buy: { item: "Chain shirt", price: 5000, ac: 15 },
   },
   {
-    player: "Rosa", pin: "1003", name: "Halona Windtotem", race: "Tauren", cls: "Shaman", classId: "shaman", phone: true,
+    player: "Rosa", pin: "1003", name: "Halona Windtotem", staMod: 3, race: "Tauren", cls: "Shaman", classId: "shaman", phone: true,
     scores: { Spirit: 15, Stamina: 14, Strength: 13, Agility: 12, Presence: 10, Intellect: 8 },
     background: "seer-of-elder-rise", skills: ["Medicine", "Perception"],
     // Tauren +2 Sta +1 Str, Endurance +1 HP a level. Shaman 8 + Sta (+3) + 1; +5 + 3 + 1 a level.
@@ -118,7 +118,7 @@ const HORDE = [
     buy: { item: "Chain shirt", price: 5000, ac: 16 },
   },
   {
-    player: "Kai", pin: "1004", name: "Edric Vane", race: "Undead", cls: "Warlock", classId: "warlock",
+    player: "Kai", pin: "1004", name: "Edric Vane", staMod: 2, race: "Undead", cls: "Warlock", classId: "warlock",
     scores: { Intellect: 15, Stamina: 14, Spirit: 13, Agility: 12, Presence: 10, Strength: 8 },
     background: "risen-noble-of-lordaeron", skills: ["Arcana", "Deception"],
     // Undead +2 Int +1 Spi. Warlock 6 + Sta (+2); +4 + 2 a level. Robe 10 + 1. Mana 10 / 14 + Int 3.
@@ -480,8 +480,9 @@ async function playerTurn(pc, round, label) {
       check(`${pc.name}'s ${pc.heal} heals ${hurt.x.name} for ${healed}`, after && after.state.hp === Math.min(hpMaxOf[hurt.c.id], hp0 + healed), after ? `${hp0} → ${after.state.hp} (max ${hpMaxOf[hurt.c.id]})` : "no change");
       const r1 = await resOf(pc);
       say(`${pc.name} casts ${pc.heal} on ${hurt.x.name}: +${healed} HP (${hp0} → ${after?.state.hp}); Mana ${r0} → ${r1}.`);
+      const hpEnd = (await getChar(pc)).state.hp;
       await d.locator("button", { hasText: "End turn" }).click();
-      turnStarts[pc.player] = { res: r1, spent: r1 < resStart, hp: (await getChar(pc)).state.hp, hpMax: before.hpMax };
+      turnStarts[pc.player] = { res: r1, spent: r1 < resStart, hp: hpEnd, hpMax: before.hpMax };
       await wait(300);
       return;
     }
@@ -536,8 +537,9 @@ async function playerTurn(pc, round, label) {
       }
     }
   }
-  await d.locator("button", { hasText: "End turn" }).click();
+  // Read before ending the turn: the app gives Spirit Regeneration as the turn ends.
   const cEnd = await getChar(pc);
+  await d.locator("button", { hasText: "End turn" }).click();
   turnStarts[pc.player] = { res: cEnd.state.resource, spent: cEnd.state.resource < resStart, hp: cEnd.state.hp, hpMax: before.hpMax };
   await wait(300);
 }
@@ -689,6 +691,18 @@ await part("Equipping the new gear", async () => {
     const scoreText = Object.entries(item.loot.scores ?? {}).map(([k, v]) => `+${v} ${k}`).join(", ");
     say(`${pc.name} wears ${it.name} (${item.loot.quality} ${item.loot.slot}${scoreText ? `, ${scoreText}` : ""}${item.loot.armor ? `, armor +${item.loot.armor}` : ""}): AC ${ac0} → ${ac1}.`);
     if (item.loot.armor) same(`${pc.name}'s AC goes up by the item's armor`, ac1 - ac0, item.loot.armor);
+    if (ac1 < ac0) {
+      // Worse armor than what they had: back to the old one (it went into the bags).
+      const oldName = (await getChar(pc)).inventory.find((i) => i.ref === `armor:${c0.equipment.armor}`)?.name;
+      say(`${it.name} is worse than ${pc.name}'s ${oldName} (AC ${ac0} → ${ac1}), so they swap back.`);
+      await go(p, `/c/${c0.id}/inventory`);
+      await p.locator(".slot.filled", { hasText: oldName.split(" ")[0] }).first().click();
+      await p.locator(".item-panel button", { hasText: /^(Wear|Equip)$/ }).first().click();
+      const back = await until(async () => (await getChar(pc)).equipment.armor === c0.equipment.armor);
+      check(`${pc.name} puts the ${oldName} back on`, !!back);
+      await go(p, `/c/${c0.id}/sheet`);
+      same(`${pc.name}'s AC is back`, Number((await p.locator("text=/Armor Class \\d+/").first().textContent()).match(/\d+/)[0]), ac0);
+    }
     for (const [ab, v] of Object.entries(item.loot.scores ?? {})) {
       const name = { str: "Strength", agi: "Agility", sta: "Stamina", int: "Intellect", spi: "Spirit", pre: "Presence" }[ab];
       const before = Number(scores0.match(new RegExp(`${name}\\s+[+-]\\d+\\s+(\\d+)`))?.[1]);
@@ -715,12 +729,13 @@ await part("Shopping for new gear", async () => {
   }
   // Three shops open in town: an armorer, arcane goods and a general store.
   await go(dm, "/shops");
-  for (const kind of ["armorer", "arcane", "general"]) {
+  check("a new campaign starts with no shops (the DM makes them)", (await api("/shops", dmTok)).shops.length === 0);
+  for (const [kind, name] of [["armorer", "Armorer"], ["arcane", "Arcane goods"], ["general", "General goods"]]) {
     await dm.locator("select[aria-label='Kind of shop']").selectOption(kind);
     await dm.locator("button", { hasText: "+ New shop" }).click();
-    await wait(300);
-    await dm.locator(".shop-card", { hasNotText: "Open for" }).locator("button", { hasText: /^Open$/ }).first().click();
-    await wait(300);
+    await dm.waitForSelector(`.shop-card:has-text("${name}")`);
+    await dm.locator(".shop-card", { hasText: name }).locator("button", { hasText: /^Open$/ }).click();
+    await until(async () => (await api("/shops", tokens[PARTY[0].player])).shops.some((x) => x.name === name));
   }
   check("three shops are open", await until(async () => (await api("/shops", tokens[PARTY[0].player])).shops.length === 3));
   for (const pc of PARTY) check(`${pc.name} sees the shops open`, await until(async () => (await P[pc.player].locator(".shop-banner").count()) > 0));
@@ -807,7 +822,11 @@ await part("Leveling up to 3, with talents in one spec", async () => {
     const b = await bars(pc, p);
     // The Imp's Blood Pact is still out for a warlock.
     const pact = pc.demon ? 3 : 0;
-    same(`${pc.name}: level 3 HP (average each level)`, b.hpMax, pc.want.hp3 + pact);
+    // Gear with Stamina adds its modifier change once per level.
+    await go(p, `/c/${chars[pc.player].id}/sheet`);
+    const staNow = Number((await p.locator("main, .app").first().innerText()).match(/Stamina\s+([+-]\d+)\s+\d+/)?.[1]);
+    const gearSta = (staNow - (pc.staMod ?? staNow)) * 3;
+    same(`${pc.name}: level 3 HP (average each level${gearSta ? `, +${gearSta} from Stamina on their gear` : ""})`, b.hpMax, pc.want.hp3 + pact + gearSta);
     check(`${pc.name}: level 3 ${pc.want.res3.split(" ").pop()} maximum`, b.res.endsWith(pc.want.res3), `app ${b.res}, rules …${pc.want.res3}`);
     await go(p, `/c/${chars[pc.player].id}/sheet`);
     writeFileSync(join(outDir, `sheet-${pc.classId}-L3.txt`), (await p.locator("main, .app").first().innerText()));
@@ -865,6 +884,7 @@ await part("Handouts and an NPC", async () => {
   await dm.locator(".wide-dialog button[aria-label=Close]").click().catch(() => {});
   await dm.locator(".talking button", { hasText: "End" }).click();
   const p0 = P[PARTY[0].player];
+  await go(p0, `/c/${chars[PARTY[0].player].id}/combat`);
   await p0.locator("button[aria-label=Handouts]").click();
   check(`${PARTY[0].name}'s player still has the handout and their note`, await until(async () => (await p0.locator(".handout-list li", { hasText: "A bloodstained map" }).locator(".muted", { hasText: "✎" }).count()) === 1));
   await p0.locator(".wide-dialog .seg button", { hasText: "People" }).click();
