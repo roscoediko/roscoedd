@@ -173,9 +173,11 @@ export function makeGear(data: GameData, quality: Quality, level: number, rng: R
     const w = pick(rng, data.items.weapons);
     const ranged = /ranged/i.test(w.category);
     const base: LootProps = { quality, slot: ranged ? "ranged" : "mainHand", value };
-    if (rng() < 0.5) return { name: `${adj} ${w.name}`, qty: 1, ref: `weapon:${w.id}`, loot: { ...base, weapon: bonus } };
+    // "Fist weapon (claws, knuckles)" in the weapon table: on a dropped item, just "Fist weapon".
+    const wn = w.name.replace(/\s*\(.*\)$/, "");
+    if (rng() < 0.5) return { name: `${adj} ${wn}`, qty: 1, ref: `weapon:${w.id}`, loot: { ...base, weapon: bonus } };
     const s = suffix(rng, points);
-    return { name: `${adj} ${w.name} ${s.name}`, qty: 1, ref: `weapon:${w.id}`, loot: { ...base, ...s.props } };
+    return { name: `${adj} ${wn} ${s.name}`, qty: 1, ref: `weapon:${w.id}`, loot: { ...base, ...s.props } };
   }
   if (r < 0.5) {
     const shield = r >= 0.45;

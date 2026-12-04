@@ -2,9 +2,10 @@
 // loaded into a new campaign in the app and published as a DM guide. Chapters start one at a time: starting
 // one posts its quests and opens its shops; its NPCs and handouts wait for the DM to show them.
 
-import { rosterMonster } from "./encounters";
+import { monsterWeight, rateEncounter, rosterMonster } from "./encounters";
 import { buildMonster } from "./monsters";
 import type { BestiaryData, Grade, MonsterDef } from "./monsters";
+import type { Role } from "./encounters";
 import type { QuestSeed } from "./questLibrary";
 
 export interface PlanNpc {
@@ -67,15 +68,27 @@ export interface CampaignPlan {
 }
 
 /** A planned fight's monsters: bestiary creatures at a level, or named foes built from the level table. */
-export function planEncounterGroups(b: BestiaryData, e: PlanEncounter): { def: MonsterDef; count: number }[] {
+export function planEncounterGroups(b: BestiaryData, e: PlanEncounter, partySize = 4): { def: MonsterDef; count: number }[] {
   return e.foes.map((f) => {
     if (f.member) {
       for (const fam of b.families ?? []) {
         const m = fam.members.find((x) => x.name === f.member);
-        if (m) return { def: { ...rosterMonster(b, fam, m, { level: f.level, elite: f.grade === "elite" }), ...(f.drops ? { drops: f.drops } : {}) }, count: f.count };
+        if (m) return { def: { ...rosterMonster(b, fam, m, { level: f.level, elite: f.grade === "elite", partySize }), ...(f.drops ? { drops: f.drops } : {}) }, count: f.count };
       }
       throw new Error(`No ${f.member} in the bestiary`);
     }
-    return { def: { ...buildMonster(b, { name: f.name ?? "Foe", level: f.level, grade: f.grade ?? "elite", type: f.type ?? "Humanoid" }), ...(f.drops ? { drops: f.drops } : {}) }, count: f.count };
+    return { def: { ...buildMonster(b, { name: f.name ?? "Foe", level: f.level, grade: f.grade ?? "elite", type: f.type ?? "Humanoid", partySize }), ...(f.drops ? { drops: f.drops } : {}) }, count: f.count };
   });
+}
+
+/** How hard a planned fight is for a party (Chapter 10's budget): bestiary foes by their role, named foes as rares. */
+export function ratePlanEncounter(b: BestiaryData, e: PlanEncounter, partyLevel: number, partySize = 4) {
+  let points = 0;
+  for (const f of e.foes) {
+    let role: Role = "rare";
+    if (f.member) for (const fam of b.families ?? []) { const m = fam.members.find((x) => x.name === f.member); if (m) role = m.role as Role; }
+    const elite = f.grade === "elite" || f.grade === "boss" || !f.member;
+    points += monsterWeight(b, role, elite, f.level, partyLevel) * f.count * (f.grade === "boss" ? 1.5 : 1);
+  }
+  return { ...rateEncounter(points, partySize, partyLevel), points };
 }
