@@ -813,6 +813,36 @@ await part("Several maps: split the party", async () => {
   await dm.locator(".wide-dialog button[aria-label=Close]").click();
 });
 
+await part("Shortcuts, groups, height and undo", async () => {
+  const cellar = async () => (await sceneNamed("Cellar")).tokens.filter((t) => t.kind === "character" && !t.overlay);
+  const bb = await dm.locator(".board").boundingBox();
+  await dm.mouse.click(bb.x + 60, bb.y + bb.height - 30); // an empty spot: the keyboard comes back to the map
+  await dm.keyboard.press("r");
+  check("R picks the ruler", await until(async () => (await dm.locator(".map-tools .seg button.on", { hasText: "Ruler" }).count()) === 1));
+  await dm.keyboard.press("m");
+  const chars = dm.locator(".token.character");
+  await chars.nth(0).click({ modifiers: ["Shift"] });
+  await chars.nth(1).click({ modifiers: ["Shift"] });
+  check("Shift-click selects a group", await until(async () => (await dm.locator(".token.character.sel").count()) === 2 && (await dm.locator(".tag", { hasText: "2 selected" }).count()) === 1));
+  const before = await cellar();
+  await dm.keyboard.press("ArrowRight");
+  check("an arrow key moves the whole group", await until(async () => {
+    const now = await cellar();
+    return before.every((b) => !now.find((t) => t.id === b.id) || now.find((t) => t.id === b.id).x === b.x + 1 || b.x + b.size >= 20);
+  }));
+  check("Undo names what it takes back", await until(async () => (await dm.locator("button", { hasText: "↶ Undo:" }).count()) === 1));
+  await dm.keyboard.press("Control+z");
+  check("Ctrl+Z puts them back", await until(async () => { const now = await cellar(); return before.every((b) => now.find((t) => t.id === b.id)?.x === b.x); }));
+  await dm.keyboard.press("Escape");
+  check("Esc clears the selection", await until(async () => (await dm.locator(".token.sel").count()) === 0));
+  await ana.locator(".height-ctl button[aria-label=Higher]").click();
+  await ana.locator(".height-ctl button[aria-label=Higher]").click();
+  check("a player flies up; everyone sees the height", await until(async () => (await bo.locator(".elev-badge", { hasText: "10" }).count()) === 1));
+  await ana.locator(".height-ctl button[aria-label=Lower]").click();
+  await ana.locator(".height-ctl button[aria-label=Lower]").click();
+  check("…and lands again", await until(async () => (await bo.locator(".elev-badge").count()) === 0));
+});
+
 await part("Big screen", async () => {
   const tv = await signIn(browser, "DM", "1111", { viewport: { width: 1280, height: 720 } });
   await api("/encounter", dmTok, "POST", { op: "addMonsters", def: { name: "Spy", level: 1, grade: "normal", type: "Humanoid", hp: 9, ac: 12, attacks: [], saves: 1, dc: 11, initBonus: 1, features: [] }, count: 1, hidden: true });

@@ -4,7 +4,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
-  conditionInfo, derive, distanceFeet, fogged, inArea, LIGHTS, lightPreset, simplify, tokenSeen, distToSegment, LAYERS, leavesReach, sceneSquares, templateCells, TEMPLATE_KINDS, tokenFogged, tokensInTemplate, TOKEN_COLORS,
+  conditionInfo, derive, distance3d, distanceFeet, fogged, inArea, LIGHTS, lightPreset, simplify, tokenSeen, distToSegment, LAYERS, leavesReach, sceneSquares, templateCells, TEMPLATE_KINDS, tokenFogged, tokensInTemplate, TOKEN_COLORS,
   type Layer, type SceneView, type Template, type TemplateKind, type TokenView,
 } from "@azeroth/rules";
 import { call, mediaUrl, tableEvents, uploadPicture } from "./api";
@@ -263,6 +263,13 @@ function Board({ ctx, scene: full, run, onError, screen, aligning, onAligned }: 
   const [areaDraft, setAreaDraft] = useState<Omit<Template, "id" | "by" | "byName" | "color"> | null>(null);
   const [selTemplate, setSelTemplate] = useState<string | null>(null);
   const [warning, setWarning] = useState("");
+  // The DM's group selection (Shift-click tokens, or Shift-drag a box), moved together.
+  const [multi, setMulti] = useState<string[]>([]);
+  const [boxSel, setBoxSel] = useState<{ a: Pt; b: Pt } | null>(null);
+  const [undoNext, setUndoNext] = useState<string | null>(null);
+  useEffect(() => { if (dm) call<{ next: string | null }>("/vtt/undo").then((r) => setUndoNext(r.next)).catch(() => {}); }, [full, dm]);
+  const doUndo = () => call<{ undone: string; next: string | null }>("/vtt", "POST", { op: "undo", sceneId: scene.id })
+    .then((r) => setUndoNext(r.next)).catch((e) => onError((e as Error).message));
   // Optimistic moves: show where you dropped it until the server's update arrives.
   const [moved, setMoved] = useState<Record<string, Pt>>({});
   const [sized, setSized] = useState<Record<string, { w: number; h: number }>>({});
@@ -383,13 +390,16 @@ function Board({ ctx, scene: full, run, onError, screen, aligning, onAligned }: 
   // ----- pointer handling: pan, pinch, drag tokens, ruler, long-press ping
   const pointers = useRef(new Map<number, Pt>());
   const gesture = useRef<null | {
-    kind: "pan" | "token" | "ruler" | "pinch" | "resize" | "fog" | "area" | "wall" | "pen" | "align" | "zone";
+    kind: "pan" | "token" | "ruler" | "pinch" | "resize" | "fog" | "area" | "wall" | "pen" | "align" | "zone" | "box";
     start: Pt; startView: View; id?: string; grab?: Pt; moved: boolean; pressTimer?: number; pinch?: { d: number; mid: Pt };
     /** Resizing an overlay: its shape (height ÷ width) to keep. */ aspect?: number;
   }>(null);
   const lastTap = useRef<{ id: string; at: number } | null>(null);
 
   const onDown = (e: React.PointerEvent, token?: TokenView) => {
+    // Touching the map takes the keyboard back from any box (so shortcuts work after picking from a list).
+    const focused = document.activeElement as HTMLElement | null;
+    if (focused && focused !== document.body && /^(INPUT|TEXTAREA|SELECT)$/.test(focused.tagName)) focused.blur();
     if (e.button === 2) return;
     (e.currentTarget as Element).setPointerCapture?.(e.pointerId);
     pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
@@ -474,7 +484,13 @@ function Board({ ctx, scene: full, run, onError, screen, aligning, onAligned }: 
       setAreaDraft({ kind: areaKind, x: Math.round(at.x * snapTo) / snapTo, y: Math.round(at.y * snapTo) / snapTo, size: areaSize, angle: 0 });
       return;
     }
+    // Shift-click adds a token to the DM's group (or takes it out); Shift-drag on empty map draws a box round a group.
+    if (dm && e.shiftKey && tool === "move") {
+      if (token && token.layer !== "map" && token.kind !== "overlay") { setMulti((m) => (m.includes(token.id) ? m.filter((x) => x !== token.id) : [...m, token.id])); gesture.current = null; return; }
+      if (!token) { gesture.current = { kind: "box", start, startView: viewRef.current, moved: true }; setBoxSel({ a: at, b: at }); return; }
+    }
     if (token && canDrag(token)) {
+      if (!multi.includes(token.id)) setMulti([]);
       gesture.current = { kind: "token", start, startView: viewRef.current, id: token.id, grab: { x: at.x - token.x, y: at.y - token.y }, moved: false };
       return;
     }
@@ -511,6 +527,7 @@ function Board({ ctx, scene: full, run, onError, screen, aligning, onAligned }: 
     if (!gs.moved && Math.hypot(dx, dy) > 6) { gs.moved = true; clearTimeout(gs.pressTimer); }
     if (!gs.moved) return;
     if (gs.kind === "pan") setView({ ...gs.startView, x: gs.startView.x + dx, y: gs.startView.y + dy });
+    if (gs.kind === "box") { const at = toSquares(e.clientX, e.clientY); setBoxSel((b) => (b ? { a: b.a, b: at } : b)); }
     if (gs.kind === "resize" && gs.id) {
       const t = scene.tokens.find((x) => x.id === gs.id);
       if (t) {
@@ -625,12 +642,32 @@ function Board({ ctx, scene: full, run, onError, screen, aligning, onAligned }: 
       if (size) op({ op: "updateToken", sceneId: scene.id, tokenId: gs.id, patch: size }).catch((err) => onError((err as Error).message));
       return;
     }
+    if (gs.kind === "box") {
+      if (boxSel) {
+        const x0 = Math.min(boxSel.a.x, boxSel.b.x), x1 = Math.max(boxSel.a.x, boxSel.b.x), y0 = Math.min(boxSel.a.y, boxSel.b.y), y1 = Math.max(boxSel.a.y, boxSel.b.y);
+        setMulti(scene.tokens.filter((t) => t.layer !== "map" && t.kind !== "overlay" && t.x + t.size / 2 >= x0 && t.x + t.size / 2 <= x1 && t.y + t.size / 2 >= y0 && t.y + t.size / 2 <= y1).map((t) => t.id));
+      }
+      setBoxSel(null);
+      return;
+    }
+    // Dropping a group: everyone moves by the same amount (whole squares unless placed freely).
+    if (gs.kind === "token" && gs.moved && drag && multi.length > 1 && multi.includes(drag.id)) {
+      const lead = scene.tokens.find((x) => x.id === drag.id)!;
+      const dx = Math.round(drag.at.x - lead.x), dy = Math.round(drag.at.y - lead.y);
+      const moves = scene.tokens.filter((t) => multi.includes(t.id)).map((t) => ({ tokenId: t.id, x: t.x + dx, y: t.y + dy }));
+      setMoved((m) => ({ ...m, ...Object.fromEntries(moves.map((mv) => [mv.tokenId, { x: mv.x, y: mv.y }])) }));
+      op({ op: "moveMany", sceneId: scene.id, moves }).catch((err) => onError((err as Error).message));
+      setDrag(null);
+      return;
+    }
     if (gs.kind === "token" && gs.moved && drag) {
       const t = scene.tokens.find((x) => x.id === drag.id);
       if (t) {
         const q = (n: number) => Math.round(n * 4) / 4;
+        const f = (n: number) => Math.round(n * 20) / 20;
         const to = t.kind === "overlay"
           ? { x: q(drag.at.x), y: q(drag.at.y) }
+          : t.free ? { x: Math.max(0, Math.min(sq.cols - t.size, f(drag.at.x))), y: Math.max(0, Math.min(sq.rows - t.size, f(drag.at.y))) }
           : { x: Math.max(0, Math.min(sq.cols - t.size, Math.round(drag.at.x))), y: Math.max(0, Math.min(sq.rows - t.size, Math.round(drag.at.y))) };
         setMoved((m) => ({ ...m, [t.id]: to }));
         // Leaving an enemy's reach: they may make an opportunity attack.
@@ -655,6 +692,7 @@ function Board({ ctx, scene: full, run, onError, screen, aligning, onAligned }: 
     const id = gs.id ?? (token?.id);
     if (!id) {
       setSelected(null);
+      setMulti([]);
       // Tapped inside an area template? Select it.
       const at = toSquares(e.clientX, e.clientY);
       const hit = [...(scene.templates ?? [])].reverse().find((tp) => templateCells(scene, tp).some((c) => c.x === Math.floor(at.x) && c.y === Math.floor(at.y)));
@@ -682,11 +720,54 @@ function Board({ ctx, scene: full, run, onError, screen, aligning, onAligned }: 
   const tokens = useMemo(() => [...scene.tokens].sort((a, b) =>
     order.indexOf(a.layer) - order.indexOf(b.layer) || rank(a) - rank(b) || (a.z ?? 0) - (b.z ?? 0)), [scene.tokens]);
   const selectedToken = scene.tokens.find((t) => t.id === selected);
+
+  // Keyboard shortcuts (not while typing in a box).
+  const keyRef = useRef<(e: KeyboardEvent) => void>();
+  keyRef.current = (e: KeyboardEvent) => {
+    const el = e.target as HTMLElement;
+    if (el && (el.tagName === "INPUT" || el.tagName === "TEXTAREA" || el.tagName === "SELECT" || el.isContentEditable)) return;
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") { if (dm && undoNext) { e.preventDefault(); doUndo(); } return; }
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const tools: Record<string, Tool> = { m: "move", r: "ruler", p: "ping", a: "area", d: "draw", ...(dm ? { f: "fog", w: "walls", l: "light" } : {}) };
+    const k = e.key.toLowerCase();
+    if (tools[k]) { setTool(tools[k]); return; }
+    if (e.key === "Escape") { setSelected(null); setMulti([]); setRuler(null); setBoxSel(null); setDrawer(null); return; }
+    if (e.key === "+" || e.key === "=") { zoomAt(1.25); return; }
+    if (e.key === "-" || e.key === "_") { zoomAt(1 / 1.25); return; }
+    if (e.key === "0") { fit(); return; }
+    const arrows: Record<string, Pt> = { ArrowLeft: { x: -1, y: 0 }, ArrowRight: { x: 1, y: 0 }, ArrowUp: { x: 0, y: -1 }, ArrowDown: { x: 0, y: 1 } };
+    const d = arrows[e.key];
+    if (d) {
+      const ids = multi.length > 1 ? multi : selected ? [selected] : !dm && myTokens.length ? [myTokens[0].id] : [];
+      const ts = scene.tokens.filter((t) => ids.includes(t.id) && canDrag(t));
+      if (!ts.length) return;
+      e.preventDefault();
+      const step = (t: TokenView) => (t.kind === "overlay" ? 0.25 : t.free && e.shiftKey ? 0.05 : 1);
+      const moves = ts.map((t) => ({ tokenId: t.id, x: Math.max(0, Math.min(sq.cols - t.size, t.x + d.x * step(t))), y: Math.max(0, Math.min(sq.rows - t.size, t.y + d.y * step(t))) }));
+      setMoved((m) => ({ ...m, ...Object.fromEntries(moves.map((mv) => [mv.tokenId, { x: mv.x, y: mv.y }])) }));
+      (moves.length > 1 ? op({ op: "moveMany", sceneId: scene.id, moves }) : op({ op: "move", sceneId: scene.id, ...moves[0] })).catch((err) => onError((err as Error).message));
+      return;
+    }
+    if (dm && (e.key === "Delete" || e.key === "Backspace")) {
+      const ids = multi.length > 1 ? multi : selected ? [selected] : [];
+      const ts = scene.tokens.filter((t) => ids.includes(t.id));
+      if (!ts.length || !confirm(`Remove ${ts.length === 1 ? ts[0].name : `${ts.length} tokens`} from the map?`)) return;
+      Promise.all(ts.map((t) => op({ op: "removeToken", sceneId: scene.id, tokenId: t.id }))).catch((err) => onError((err as Error).message));
+      setSelected(null); setMulti([]);
+    }
+  };
+  useEffect(() => {
+    if (screen) return;
+    const h = (e: KeyboardEvent) => keyRef.current?.(e);
+    addEventListener("keydown", h);
+    return () => removeEventListener("keydown", h);
+  }, [screen]);
   const drawerToken = scene.tokens.find((t) => t.id === drawer);
   const myTokens = scene.tokens.filter(mine);
 
   const renderToken = (t: TokenView) => {
-    const at = drag?.id === t.id ? drag.at : moved[t.id] ?? t;
+    const lead = drag && multi.length > 1 && multi.includes(drag.id) && multi.includes(t.id) && drag.id !== t.id ? scene.tokens.find((x) => x.id === drag.id) : undefined;
+    const at = drag?.id === t.id ? drag.at : lead ? { x: t.x + drag!.at.x - lead.x, y: t.y + drag!.at.y - lead.y } : moved[t.id] ?? t;
     const p = toPx(at);
     if (t.kind === "light") {
       // A placed light (only the DM sees the marker; everyone sees its light).
@@ -723,12 +804,13 @@ function Board({ ctx, scene: full, run, onError, screen, aligning, onAligned }: 
     const interactive = dm ? (editLayer === "map" ? t.layer === "map" : t.layer !== "map") : t.layer === "objects" && t.kind !== "object";
     return (
       <div key={t.id}
-        className={`token layer-${t.layer} ${t.kind} ${selected === t.id ? "sel" : ""} ${isTurn(t) ? "turn" : ""} ${t.status ?? ""} ${target === t.name ? "targeted" : ""} ${canDrag(t) ? "draggable" : ""} ${drag?.id === t.id ? "dragging" : ""}`}
+        className={`token layer-${t.layer} ${t.kind} ${selected === t.id || multi.includes(t.id) ? "sel" : ""} ${isTurn(t) ? "turn" : ""} ${t.status ?? ""} ${target === t.name ? "targeted" : ""} ${canDrag(t) ? "draggable" : ""} ${drag?.id === t.id ? "dragging" : ""}`}
         style={{ left: p.x, top: p.y, width: px, height: px, pointerEvents: interactive ? "auto" : "none", ["--tc" as string]: t.color, fontSize: Math.max(10, g.size * 0.32) }}
         onPointerDown={(e) => onDown(e, t)} onPointerUp={(e) => { e.stopPropagation(); onUp(e, t); }}
         onDoubleClick={(e) => { e.stopPropagation(); openDrawer(t); }}
         title={tokenTitle(t)}>
         <TokenBody t={t} size={px} />
+        {t.elevation ? <span className={`elev-badge ${t.elevation < 0 ? "down" : ""}`} title={`${Math.abs(t.elevation)} ft ${t.elevation > 0 ? "up" : "down"}`}>{t.elevation > 0 ? "↑" : "↓"}{Math.abs(t.elevation)}</span> : null}
         {t.turnStart && (() => {
           // Feet already moved this turn, plus the move being dragged (or just dropped) now.
           const done = t.turnStart.ft ?? 0;
@@ -885,6 +967,15 @@ function Board({ ctx, scene: full, run, onError, screen, aligning, onAligned }: 
           );
         })()}
         {(scene.templates?.length ?? 0) > 0 && dm && <button className="small ghost" onClick={() => run({ op: "clearTemplates", sceneId: scene.id })}>Clear areas</button>}
+        {dm && <button className="small ghost" disabled={!undoNext} onClick={doUndo} title={undoNext ? `Undo ${undoNext} (Ctrl+Z)` : "Nothing to undo"}>↶ Undo{undoNext ? `: ${undoNext}` : ""}</button>}
+        {dm && multi.length > 1 && <span className="tag">{multi.length} selected · drag one to move them all <button className="link" onClick={() => setMulti([])} aria-label="Clear selection">✕</button></span>}
+        {!dm && myTokens.length > 0 && (
+          <span className="row small height-ctl" title="Your height: flying, climbing, or down in a pit">
+            ↕ <button className="small ghost" onClick={() => run({ op: "elevate", sceneId: scene.id, tokenId: myTokens[0].id, elevation: (myTokens[0].elevation ?? 0) - 5 })} aria-label="Lower">−</button>
+            {myTokens[0].elevation ?? 0} ft
+            <button className="small ghost" onClick={() => run({ op: "elevate", sceneId: scene.id, tokenId: myTokens[0].id, elevation: (myTokens[0].elevation ?? 0) + 5 })} aria-label="Higher">+</button>
+          </span>
+        )}
         {target && <span className="tag">🎯 {target} <button className="link" onClick={() => setTarget("")} aria-label="Clear target">✕</button></span>}
       </div>}
 
@@ -928,6 +1019,10 @@ function Board({ ctx, scene: full, run, onError, screen, aligning, onAligned }: 
           {aligning && alignBox && (
             <div className="align-box" style={{ left: Math.min(alignBox.a.x, alignBox.b.x), top: Math.min(alignBox.a.y, alignBox.b.y), width: Math.abs(alignBox.a.x - alignBox.b.x), height: Math.abs(alignBox.a.y - alignBox.b.y), borderWidth: 2 / view.z }} />
           )}
+          {boxSel && (() => {
+            const p = toPx({ x: Math.min(boxSel.a.x, boxSel.b.x), y: Math.min(boxSel.a.y, boxSel.b.y) });
+            return <div className="select-box" style={{ left: p.x, top: p.y, width: Math.abs(boxSel.a.x - boxSel.b.x) * g.size, height: Math.abs(boxSel.a.y - boxSel.b.y) * g.size, borderWidth: 2 / view.z }} />;
+          })()}
           {pings.map((p) => {
             const at = toPx(p.at);
             return <div key={p.id} className="ping" style={{ left: at.x, top: at.y }}><span>{p.from}</span></div>;
@@ -981,7 +1076,7 @@ function Board({ ctx, scene: full, run, onError, screen, aligning, onAligned }: 
       )}
       {drawerToken && <Drawer ctx={ctx} t={drawerToken} target={target} onClose={() => setDrawer(null)} />}
       {!screen && <p className="muted small map-help">
-        Drag to pan · scroll or pinch to zoom · {dm ? "drag tokens on the chosen layer" : "drag your own token"} · double-tap {dm ? "a token" : "yours"} to open {dm ? "its card" : "your combat page"} · tap an enemy to target it · long-press to ping.
+        Drag to pan · scroll or pinch to zoom · {dm ? "drag tokens on the chosen layer" : "drag your own token"} · double-tap {dm ? "a token" : "yours"} to open {dm ? "its card" : "your combat page"} · tap an enemy to target it · long-press to ping · keys: M move, R ruler, P ping, A area, D draw{dm ? ", F fog, W walls, L light, Shift-click or Shift-drag to select a group, Delete removes, Ctrl+Z undoes" : ""}, arrows nudge, + − 0 zoom, Esc clears.
       </p>}
     </div>
   );
@@ -1037,7 +1132,10 @@ function RulerLine({ scene, a, b, who }: { scene: SceneView; a: Pt; b: Pt; who?:
   const g = scene.grid;
   const c = (p: Pt) => ({ x: g.offsetX + (p.x + 0.5) * g.size, y: g.offsetY + (p.y + 0.5) * g.size });
   const A = c(a), B = c(b);
-  const ft = distanceFeet(a, b, g.feet);
+  // From one creature to another, their heights count too.
+  const on = (p: Pt) => scene.tokens.find((t) => (t.kind === "character" || t.kind === "monster") && p.x >= Math.round(t.x) && p.x < Math.round(t.x) + t.size && p.y >= Math.round(t.y) && p.y < Math.round(t.y) + t.size);
+  const ta = on(a), tb = on(b);
+  const ft = ta && tb && (ta.elevation || tb.elevation) ? distance3d({ ...a, elevation: ta.elevation }, { ...b, elevation: tb.elevation }, g.feet) : distanceFeet(a, b, g.feet);
   const fs = Math.max(14, g.size * 0.35);
   return (
     <g className={`ruler ${who ? "remote" : ""}`}>
@@ -1235,6 +1333,14 @@ function TokenPanel({ ctx, scene, t, run, onOpen, onClose }: {
             {t.light && !LIGHTS.some((l) => l.light && l.light.bright === t.light!.bright && l.light.dim === t.light!.dim) && <option value="custom">{t.light.bright}/{t.light.dim} ft</option>}
           </select>
         </label>
+      </div>
+      <div className="row wrap">
+        <span className="row small">Height
+          <button className="small ghost" onClick={() => run({ op: "elevate", sceneId: scene.id, tokenId: t.id, elevation: (t.elevation ?? 0) - 5 })} aria-label="Lower">−</button>
+          {t.elevation ?? 0} ft
+          <button className="small ghost" onClick={() => run({ op: "elevate", sceneId: scene.id, tokenId: t.id, elevation: (t.elevation ?? 0) + 5 })} aria-label="Higher">+</button>
+        </span>
+        <label className="row small" title="Don't snap to the squares"><input type="checkbox" checked={!!t.free} onChange={(e) => patch({ free: e.target.checked })} /> Free placement</label>
       </div>
       <div className="row wrap swatches">
         {TOKEN_COLORS.map((col) => <button key={col} className={`swatch ${t.color === col ? "on" : ""}`} style={{ background: col }} onClick={() => patch({ color: col })} aria-label={`Colour ${col}`} />)}

@@ -313,6 +313,34 @@ describe("the tabletop", () => {
     expect((await call("/vtt", dm, "POST", { op: "move", sceneId: scene, tokenId: id, x: 1, y: 1 })).status).toBe(409);
     expect((await call("/vtt", ana, "POST", { op: "move", sceneId: scene, tokenId: id, x: 1, y: 1 })).status).toBe(403);
   });
+  it("group moves, height, free placement and undo", async () => {
+    const toks = (await call("/vtt", dm)).json.vtt.scenes.find((s: any) => s.id === scene).tokens;
+    const a = toks.find((t: any) => t.characterId === anaChar), b = toks.find((t: any) => t.characterId === boChar);
+    expect((await call("/vtt", ana, "POST", { op: "moveMany", sceneId: scene, moves: [{ tokenId: a.id, x: 1, y: 1 }] })).status).toBe(403);
+    await call("/vtt", dm, "POST", { op: "moveMany", sceneId: scene, moves: [{ tokenId: a.id, x: 3, y: 3 }, { tokenId: b.id, x: 4, y: 3 }] });
+    let now = (await call("/vtt", dm)).json.vtt.scenes.find((s: any) => s.id === scene).tokens;
+    expect(now.find((t: any) => t.id === a.id)).toMatchObject({ x: 3, y: 3 });
+    expect(now.find((t: any) => t.id === b.id)).toMatchObject({ x: 4, y: 3 });
+    // Players set their own height, not anyone else's.
+    expect((await call("/vtt", ana, "POST", { op: "elevate", sceneId: scene, tokenId: a.id, elevation: 30 })).status).toBe(200);
+    expect((await call("/vtt", ana, "POST", { op: "elevate", sceneId: scene, tokenId: b.id, elevation: 30 })).status).toBe(403);
+    expect((await call("/vtt", bo)).json.vtt.scenes[0].tokens.find((t: any) => t.id === a.id).elevation).toBe(30);
+    // Free placement: the DM turns it on, then a move keeps the fraction.
+    const prop = (await call("/vtt", dm, "POST", { op: "addToken", sceneId: scene, name: "Barrel" })).json.token.id;
+    await call("/vtt", dm, "POST", { op: "updateToken", sceneId: scene, tokenId: prop, patch: { free: true } });
+    await call("/vtt", dm, "POST", { op: "move", sceneId: scene, tokenId: prop, x: 2.37, y: 1.5 });
+    expect((await call("/vtt", dm)).json.vtt.scenes.find((s: any) => s.id === scene).tokens.find((t: any) => t.id === prop)).toMatchObject({ x: 2.35, y: 1.5 });
+    // Undo takes back the DM's last change (the move), then the free toggle; players can't undo.
+    expect((await call("/vtt/undo", dm)).json.next).toBeTruthy();
+    expect((await call("/vtt", ana, "POST", { op: "undo", sceneId: scene })).status).toBe(403);
+    await call("/vtt", dm, "POST", { op: "undo", sceneId: scene });
+    const back = (await call("/vtt", dm)).json.vtt.scenes.find((s: any) => s.id === scene).tokens.find((t: any) => t.id === prop);
+    expect(back.x === 2.35).toBe(false);
+    await call("/vtt", dm, "POST", { op: "removeToken", sceneId: scene, tokenId: prop });
+    await call("/vtt", dm, "POST", { op: "undo", sceneId: scene });
+    expect((await call("/vtt", dm)).json.vtt.scenes.find((s: any) => s.id === scene).tokens.some((t: any) => t.id === prop)).toBe(true);
+    await call("/vtt", ana, "POST", { op: "elevate", sceneId: scene, tokenId: a.id, elevation: 0 });
+  });
   it("several maps: move everyone, or send one player to another map", async () => {
     const other = (await call("/vtt", dm, "POST", { op: "createScene", name: "Upstairs", cols: 10, rows: 10 })).json.scene.id;
     const anaId = (await call("/me", ana)).json.account.id;

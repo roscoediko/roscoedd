@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { decodeExplored, encodeExplored, exploreFrom, EXPLORE_RES, type Explored, blocked, canSee, inPolygon, sightPolygon, type Viewer, type Wall, defaultGrid, distanceFeet, fogged, freeSquares, leavesReach, monsterSpeed, overlaySize, raceSpeed, snap, snapOverlay, templateCells, tokenFogged, tokensInTemplate, type Template, tokensForEncounter, upsert, emptyEncounter, type Scene } from "../src";
+import { decodeExplored, encodeExplored, exploreFrom, EXPLORE_RES, type Explored, blocked, canSee, inPolygon, sightPolygon, type Viewer, type Wall, defaultGrid, distanceFeet, fogged, freeSquares, leavesReach, distance3d, placeToken, monsterSpeed, overlaySize, raceSpeed, snap, snapOverlay, templateCells, tokenFogged, tokensInTemplate, type Template, tokensForEncounter, upsert, emptyEncounter, type Scene } from "../src";
 
 const scene = (): Scene => ({ id: "s", name: "S", width: 700, height: 420, grid: defaultGrid(), tokens: [] });
 
@@ -90,6 +90,20 @@ describe("fog, reach and speed", () => {
     const dead = { ...wolf, id: "d", name: "Dead", x: 4, y: 5, status: "down" };
     expect(leavesReach(me, me, { x: 2, y: 5 }, [me, wolf, dead]).map((t) => t.name)).toEqual(["Wolf"]);
     expect(leavesReach(me, me, { x: 6, y: 6 }, [me, wolf])).toEqual([]);
+  });
+  it("height: a flyer out of reach draws no attack; the ruler counts the climb", () => {
+    const me = { id: "me", name: "Me", x: 5, y: 5, size: 1, layer: "objects" as const, kind: "character" as const, color: "#000000", elevation: 30 };
+    const wolf = { id: "w", name: "Wolf", x: 6, y: 5, size: 1, layer: "objects" as const, kind: "monster" as const, color: "#000000" };
+    expect(leavesReach(me, me, { x: 2, y: 5 }, [me, wolf])).toEqual([]);
+    expect(leavesReach({ ...me, elevation: 5 }, me, { x: 2, y: 5 }, [me, wolf])).toHaveLength(1);
+    expect(distance3d({ x: 0, y: 0, elevation: 30 }, { x: 2, y: 0 })).toBe(30);
+    expect(distance3d({ x: 0, y: 0, elevation: 5 }, { x: 4, y: 0 })).toBe(20);
+  });
+  it("free placement keeps twentieths of a square; normal tokens snap", () => {
+    const t = { id: "t", name: "T", x: 0, y: 0, size: 1, layer: "objects" as const, kind: "object" as const, color: "#000000" };
+    expect(placeToken(scene(), t, 3.43, 2.61)).toEqual({ x: 3, y: 3 });
+    expect(placeToken(scene(), { ...t, free: true }, 3.43, 2.61)).toEqual({ x: 3.45, y: 2.6 });
+    expect(placeToken(scene(), { ...t, free: true }, 30, -1)).toEqual({ x: 9, y: 0 });
   });
   it("reads speeds", () => {
     expect(monsterSpeed({ features: [{ name: "Ambush", text: "Speed 40 ft. It starts hidden." }] })).toBe(40);

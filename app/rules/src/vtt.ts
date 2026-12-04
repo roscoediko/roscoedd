@@ -41,6 +41,10 @@ export interface Token {
   z?: number;
   /** Where this creature started its turn (for "moved 20 of 30 ft"); set when its turn begins. */
   turnStart?: { x: number; y: number; round: number; ft?: number };
+  /** Height above the ground in feet (flying, a ledge); negative for below (a pit). */
+  elevation?: number;
+  /** Placed freely, not snapped to the squares (rubble, a big monster off-grid). */
+  free?: boolean;
   /** A light it carries (a torch, a lantern) or gives off (a brazier). */
   light?: Light;
 }
@@ -239,6 +243,8 @@ export function gapSquares(a: { x: number; y: number; size: number }, b: { x: nu
 export function leavesReach<T extends Token & { status?: string }>(mover: T, from: { x: number; y: number }, to: { x: number; y: number }, others: T[]): T[] {
   const hostile = (o: T) => (mover.kind === "character" ? o.kind === "monster" : o.kind === "character") && o.status !== "down" && o.layer !== "gm";
   return others.filter((o) => o.id !== mover.id && hostile(o)
+    // Out of reach overhead: a creature more than 5 ft above or below can't make the attack.
+    && Math.abs((o.elevation ?? 0) - (mover.elevation ?? 0)) <= 5
     && gapSquares({ ...from, size: mover.size }, o) === 0 && gapSquares({ ...to, size: mover.size }, o) > 0);
 }
 
@@ -531,4 +537,18 @@ export function exploreFrom(s: Scene, prev: Explored | undefined, viewers: Viewe
     if (canSee(p, viewers, lights, walls, (q) => lightingAt(s, q))) { cells[k] = 1; changed = true; }
   }
   return changed ? encodeExplored(cells, w, h) : null;
+}
+
+/** Snap a token's spot: whole squares, or (placed freely) the nearest twentieth of a square. */
+export function placeToken(s: Scene, t: Token, x: number, y: number): { x: number; y: number } {
+  if (!t.free) return snap(s, x, y, t.size);
+  const { cols, rows } = sceneSquares(s);
+  const f = (n: number) => Math.round(n * 20) / 20;
+  return { x: Math.max(0, Math.min(cols - t.size, f(x))), y: Math.max(0, Math.min(rows - t.size, f(y))) };
+}
+
+/** Distance in feet between two creatures, counting height (5.5E: the longest of across, along and up). */
+export function distance3d(a: { x: number; y: number; elevation?: number }, b: { x: number; y: number; elevation?: number }, feet = 5): number {
+  const flat = distanceFeet(a, b, feet);
+  return Math.max(flat, Math.abs((b.elevation ?? 0) - (a.elevation ?? 0)));
 }

@@ -5,10 +5,20 @@ import { createReadStream, statSync } from "node:fs";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { extname } from "node:path";
 import {
-  defaultGrid, derive, distanceFeet, spawn, upsert, exploreFrom, sceneViewers, sightActive, LAYERS, simplify, wallBetween, LIGHTS, type Pt, type Wall, sceneFor, raceSpeed, TEMPLATE_KINDS, current, overlaySize, snap, snapOverlay, TOKEN_COLORS, tokensForEncounter, vttView, freeSquares,
+  defaultGrid, derive, distanceFeet, placeToken, spawn, upsert, exploreFrom, sceneViewers, sightActive, LAYERS, simplify, wallBetween, LIGHTS, type Pt, type Wall, sceneFor, raceSpeed, TEMPLATE_KINDS, current, overlaySize, snap, snapOverlay, TOKEN_COLORS, tokensForEncounter, vttView, freeSquares,
   type Character, type Encounter, type Template, type GameData, type Layer, type Scene, type Token, type VttState,
 } from "@azeroth/rules";
 import { newId, type Account, type Store } from "./store";
+
+/** Ops that aren't map edits (or are the players' own), so they aren't undone. */
+const NO_UNDO = new Set(["fog-noop", "activate", "sendPlayer", "saveSetup", "startSetup", "deleteSetup", "door", "setLight", "draw", "erase", "addTemplate", "removeTemplate"]);
+const UNDO_LABEL: Record<string, string> = {
+  move: "moving a token", moveMany: "moving tokens", addToken: "adding a token", updateToken: "changing a token", removeToken: "removing a token",
+  addWalls: "adding walls", removeWall: "removing a wall", clearWalls: "clearing walls", fog: "fog", addLight: "placing a light",
+  addZone: "a lighting zone", removeZone: "removing a zone", clearZones: "clearing zones", updateScene: "map and grid", vision: "vision settings",
+  placeEncounter: "placing the fight", addParty: "placing the party", clearMonsters: "clearing monsters", clearTemplates: "clearing areas",
+  clearDrawings: "clearing drawings", elevate: "a token's height", forgetExplored: "forgetting explored areas", deleteScene: "deleting a map",
+};
 
 export class VttError extends Error {
   constructor(public status: number, message: string) { super(message); }
@@ -160,8 +170,13 @@ export function createVtt({ data, store, broadcast, pushLog, setEncounter }: Dep
     return true;
   }
 
+  /** The DM's recent map changes, newest last (kept while the server runs). */
+  const undo: { label: string; scene: Scene }[] = [];
+  const undoState = () => ({ next: undo.at(-1)?.label ?? null });
+
   async function handle(acc: Account, req: IncomingMessage, path: string, method: string, body: () => Promise<any>): Promise<unknown | undefined> {
     if (path === "/api/vtt" && method === "GET") return { vtt: viewFor(acc) };
+    if (path === "/api/vtt/undo" && method === "GET") return acc.role === "dm" ? undoState() : { next: null };
     if (path === "/api/vtt/setups" && method === "GET") {
       if (acc.role !== "dm") throw new VttError(403, "Only the DM sees saved setups.");
       return { setups: store.getSetups().map(({ id, name, savedAt, scene, monsters, tokens }) => ({ id, name, savedAt, image: scene.image, monsters: monsters.length, lights: tokens.filter((t) => t.kind === "light").length, walls: scene.walls?.length ?? 0 })) };
@@ -180,9 +195,57 @@ export function createVtt({ data, store, broadcast, pushLog, setEncounter }: Dep
     const v = store.getVtt();
     const dm = acc.role === "dm";
     const dmOnly = () => { if (!dm) throw new VttError(403, "Only the DM can do that."); };
+    // Undo (DM): remember the map as it was before each change the DM makes.
+    if (dm && b.op !== "undo" && !NO_UNDO.has(b.op)) {
+      const s = v.scenes.find((x) => x.id === b.sceneId);
+      if (s) { undo.push({ label: UNDO_LABEL[b.op] ?? b.op, scene: structuredClone(s) }); if (undo.length > 40) undo.shift(); }
+    }
 
     switch (b.op) {
       // ----- players: move your own character
+      case "undo": {
+        dmOnly();
+        const last = undo.pop();
+        if (!last) throw new VttError(409, "Nothing to undo.");
+        const i = v.scenes.findIndex((x) => x.id === last.scene.id);
+        if (i < 0) { v.scenes.push(last.scene); save(v); return { undone: last.label, next: undo.at(-1)?.label ?? null }; } // a deleted map comes back
+        // Put the map back, but keep where the party stands now and what they've explored.
+        const now = v.scenes[i];
+        const restored = last.scene;
+        restored.tokens = [
+          ...restored.tokens.filter((t) => t.kind !== "character"),
+          ...now.tokens.filter((t) => t.kind === "character"),
+        ];
+        restored.explored = now.explored;
+        v.scenes[i] = restored;
+        save(v);
+        return { undone: last.label, next: undo.at(-1)?.label ?? null };
+      }
+      case "moveMany": {
+        // The DM drags a group: every token moves by its own new spot.
+        dmOnly();
+        const s = sceneOf(v, b.sceneId);
+        for (const m of (Array.isArray(b.moves) ? b.moves : []).slice(0, 100)) {
+          const t = s.tokens.find((x) => x.id === m?.tokenId);
+          if (!t || (t.kind === "overlay" && t.locked)) continue;
+          Object.assign(t, t.kind === "overlay" ? snapOverlay(s, Number(m.x), Number(m.y), t.w ?? 1, t.h ?? 1) : placeToken(s, t, Number(m.x), Number(m.y)));
+        }
+        save(v);
+        return { ok: true };
+      }
+      case "elevate": {
+        // Height: the DM for anything, players for their own token.
+        const s = sceneOf(v, b.sceneId);
+        const t = tokenOf(s, b.tokenId);
+        if (!dm) {
+          const c = t.characterId ? store.getCharacter(t.characterId) : undefined;
+          if (!c || c.owner !== acc.id) throw new VttError(403, "You can only change your own token's height.");
+        }
+        const e = Math.round((Number(b.elevation) || 0) / 5) * 5;
+        if (e) t.elevation = Math.max(-500, Math.min(1000, e)); else delete t.elevation;
+        save(v);
+        return { ok: true };
+      }
       case "move": {
         const s = sceneOf(v, b.sceneId);
         const t = tokenOf(s, b.tokenId);
@@ -196,7 +259,7 @@ export function createVtt({ data, store, broadcast, pushLog, setEncounter }: Dep
           Object.assign(t, snapOverlay(s, Number(b.x), Number(b.y), t.w ?? 1, t.h ?? 1));
         } else {
           const from = { x: t.x, y: t.y };
-          Object.assign(t, snap(s, Number(b.x), Number(b.y), t.size));
+          Object.assign(t, placeToken(s, t, Number(b.x), Number(b.y)));
           // Movement this turn adds up every move (there and back counts twice).
           if (t.turnStart) t.turnStart.ft = (t.turnStart.ft ?? 0) + distanceFeet(from, t, s.grid.feet);
         }
@@ -313,6 +376,7 @@ export function createVtt({ data, store, broadcast, pushLog, setEncounter }: Dep
         if (p.name != null) t.name = name(p.name, t.name);
         if (p.size != null) t.size = int(p.size, 1, 6, t.size);
         if (p.layer != null) t.layer = layer(p.layer, t.layer);
+        if (typeof p.free === "boolean") { if (p.free) t.free = true; else { delete t.free; Object.assign(t, snap(s, t.x, t.y, t.size)); } }
         if (p.light && typeof p.light === "object") t.light = { ...(t.light ?? { bright: 0, dim: 0 }), ...cleanLight({ ...t.light, ...p.light }) };
         if (p.color != null) t.color = color(p.color, t.color);
         if (p.image === null && t.kind !== "overlay") delete t.image;
