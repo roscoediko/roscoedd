@@ -19,6 +19,7 @@ import { CharacterView } from "./CharacterView";
 import { Battle } from "./Battle";
 import { RollDialog, type RollRequest } from "./Dice";
 import { LootRolls } from "./LootRolls";
+import { JournalPage } from "./Journal";
 
 export interface Ctx {
   data: GameData;
@@ -210,7 +211,7 @@ export function App() {
         if (m.type === "questPosted") { loadQuests(); setQuestBanner(m.title); if (soundsRef.current) chime("next"); }
         if (m.type === "shopOpened") { loadShops(); setShopBanner(m.name); }
         if (m.type === "handoutGone") { setHandouts((l) => l.filter((h) => h.id !== m.id)); setShowing((s) => (s?.id === m.id ? null : s)); }
-        if (m.type === "ping" || m.type === "ruler" || m.type === "portraitRequest" || m.type === "lootRoll" || m.type === "lootRollDone" || m.type === "hello" || m.type === "campaign") tableEvents.dispatchEvent(new CustomEvent("table", { detail: m }));
+        if (m.type === "ping" || m.type === "ruler" || m.type === "portraitRequest" || m.type === "lootRoll" || m.type === "lootRollDone" || m.type === "hello" || m.type === "campaign" || m.type === "handout") tableEvents.dispatchEvent(new CustomEvent("table", { detail: m }));
         if (m.type === "hello" && hellos++ > 0) { // a reconnect (the first hello is the sign-in, already loaded): catch up
           loadCampaign().then((id) => { if (id && campaign && id !== campaign) campaignMoved(); else { campaign ??= id; loadAll(); } });
         }
@@ -272,6 +273,7 @@ export function App() {
   else if (parts[0] === "shops") page = <ShopsPage ctx={ctx} />;
   else if (parts[0] === "quests") page = <QuestsPage ctx={ctx} quests={quests} />;
   else if (parts[0] === "campaign") page = <CampaignPage ctx={ctx} />;
+  else if (parts[0] === "journal") page = <JournalPage />;
   else if (parts[0] === "screen") page = <ScreenView ctx={ctx} />;
   else if (parts[0] === "rules") page = <RulesPage account={account} accounts={account.role === "dm" ? accounts : undefined} route={parts.slice(1)} />;
   else if (parts[0] === "c" && parts[1]) {
@@ -294,6 +296,7 @@ export function App() {
         {account.role === "dm" && <a href="#/campaign" className={`nav-link ${parts[0] === "campaign" ? "on" : ""}`}>Campaign</a>}
         {account.role === "dm" && <a href="#/quests" className={`nav-link ${parts[0] === "quests" ? "on" : ""}`}>Quests</a>}
         {account.role === "dm" && <a href="#/" className={`nav-link ${!parts[0] ? "on" : ""}`}>Party</a>}
+        <a href="#/journal" className={`nav-link ${parts[0] === "journal" ? "on" : ""}`}>Journal</a>
         <a href="#/rules" className={`nav-link ${parts[0] === "rules" ? "on" : ""}`}>Rules</a>
         </nav>
         <span className="top-tools">

@@ -932,6 +932,12 @@ export function createApp(store: Store, data: GameData, webDir: string, loadBook
       const all = store.readLog();
       return json(200, { log: all.slice(-200) });
     }
+    // The journal: every recap the DM has shown, for everyone to read back (the DM sees all of them).
+    if (path === "/api/journal" && method === "GET") {
+      const shown = new Set(store.getHandouts().filter((h) => h.shownAt).map((h) => h.id));
+      const list = store.getRecaps().filter((r) => acc.role === "dm" || (r.handout && shown.has(r.handout)));
+      return json(200, { campaign: store.activeCampaign().name, entries: list.map((r) => ({ id: r.id, title: r.title, text: r.text, at: r.at, shown: !!(r.handout && shown.has(r.handout)) })).reverse() });
+    }
     if (path === "/api/recaps" && method === "GET") { dmOnly(); return json(200, { recaps: store.getRecaps() }); }
     if (path === "/api/recaps/draft" && method === "GET") {
       dmOnly();

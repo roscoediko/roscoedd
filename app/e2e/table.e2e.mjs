@@ -164,6 +164,10 @@ await part("Session recap", async () => {
   await D.screenshot({ path: join(shots, "08-recap-journal.png") });
   // Players read it and close it.
   for (const p of P) { const x = p.locator(".dialog.handout button[aria-label='Close']"); if (await x.isVisible().catch(() => false)) await x.click(); }
+  // …and can read it back any time in the Journal.
+  await P[2].locator("a.nav-link", { hasText: "Journal" }).click();
+  check("players can read every shown recap in the Journal", await until(() => P[2].locator(".journal-entry", { hasText: "Previously: Bracers and Gnolls" }).locator("text=One gnoll fled east").isVisible(), 8000));
+  await P[2].screenshot({ path: join(shots, "13-journal.png") });
 });
 
 await part("Reputation rewards", async () => {

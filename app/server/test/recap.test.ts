@@ -98,6 +98,19 @@ describe("session recap", () => {
     expect((await call("/recaps", dm)).json.recaps).toEqual([]);
   });
 
+  it("the journal: players read the recaps that were shown; the DM sees them all", async () => {
+    const shown = (await call("/recaps", dm, "POST", { title: "Previously: Shown", text: "Told at the table.", show: true })).json.recap;
+    await call("/recaps", dm, "POST", { title: "Previously: Draft", text: "Not yet." });
+    const pj = (await call("/journal", ana)).json;
+    expect(pj.entries.map((e: any) => e.title)).toEqual(["Previously: Shown"]);
+    expect(pj.entries[0].text).toBe("Told at the table.");
+    const dj = (await call("/journal", dm)).json;
+    expect(dj.entries.map((e: any) => e.title)).toEqual(["Previously: Draft", "Previously: Shown"]);
+    expect(dj.entries.find((e: any) => e.title === "Previously: Draft").shown).toBe(false);
+    expect((await call("/journal")).status).toBe(401);
+    expect(shown.id).toBeTruthy();
+  });
+
   it("an old log is trimmed, keeping the newest lines", () => {
     const s = new Store(mkdtempSync(join(tmpdir(), "azeroth-log-")));
     for (let i = 0; i < 6100; i++) s.appendLog({ at: i, from: "x", text: `line ${i}` });
