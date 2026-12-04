@@ -90,3 +90,24 @@ describe("dropped gear on the sheet", () => {
     expect(r.character.money - c0.money).toBe(20);
   });
 });
+
+describe("ten gear slots", () => {
+  it("loot never makes shoulders, wrists, waist or neck pieces", async () => {
+    const { makeGear } = await import("../src");
+    let seed = 7; const rng = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+    for (let i = 0; i < 400; i++) expect(["shoulders", "wrists", "waist", "neck"]).not.toContain(makeGear(data, "uncommon", 5, rng).loot?.slot);
+  });
+  it("old pieces fold in: bracers count as hands, amulets as trinkets; worn ones move to their new slot", async () => {
+    const { repairInventory, derive, equip, make: _m } = await import("../src") as any;
+    const c: any = { ...make("rogue", 5, {}), inventory: [{ uid: "b", name: "Bracers of the Tiger", qty: 1, loot: { quality: "uncommon", slot: "wrists", value: 1, scores: { agi: 1 } } }] };
+    c.equipment = { ...c.equipment, worn: { neck: { uid: "n", name: "Pendant of Stamina", qty: 1, loot: { quality: "uncommon", slot: "neck", value: 1, scores: { sta: 1 } } } } };
+    const sta = derive({ ...c, equipment: { ...c.equipment, worn: {} } }, data).scores.sta;
+    expect(repairInventory(c, data)).toBe(true);
+    expect(c.inventory[0].loot.slot).toBe("hands");
+    expect(c.equipment.worn.neck).toBeUndefined();
+    expect(c.equipment.worn.trinket1.name).toBe("Pendant of Stamina");
+    expect(derive(c, data).scores.sta).toBe(sta + 1); // still counts
+    const r = equip(c, data, "b");
+    expect(r.character.equipment.worn.hands?.name).toBe("Bracers of the Tiger");
+  });
+});

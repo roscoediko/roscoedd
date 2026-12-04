@@ -269,6 +269,8 @@ export type Quality = "poor" | "common" | "uncommon" | "rare" | "epic" | "legend
 /** Where gear goes (Chapter 6, Equipment Slots). */
 export type GearSlot = "head" | "shoulders" | "chest" | "wrists" | "hands" | "waist" | "legs" | "feet" | "neck" | "back" | "ring" | "trinket"
   | "mainHand" | "offHand" | "ranged" | "shield";
+/** Classic slots folded into the ten (Chapter 6): old pieces in them count as the slot they map to. */
+export const RETIRED_SLOTS: Record<string, GearSlot> = { shoulders: "head", wrists: "hands", waist: "legs", neck: "trinket" };
 /** A worn position: rings and trinkets have two each. */
 export type WornSlot = Exclude<GearSlot, "ring" | "trinket" | "chest"> | "armor" | "ring1" | "ring2" | "trinket1" | "trinket2";
 

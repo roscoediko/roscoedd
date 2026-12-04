@@ -371,7 +371,7 @@ function RewardItems({ ctx, label, items, onChange }: { ctx: Ctx; label: string;
           </select>
           <select value={custom.slot} onChange={(e) => setCustom({ ...custom, slot: e.target.value })} aria-label="Slot">
             <option value="">(not worn)</option>
-            {["head", "shoulders", "chest", "wrists", "hands", "waist", "legs", "feet", "neck", "back", "ring", "trinket", "mainHand", "offHand", "ranged", "shield"].map((x) => <option key={x}>{x}</option>)}
+            {["head", "chest", "hands", "legs", "feet", "back", "ring", "trinket", "mainHand", "offHand", "ranged", "shield"].map((x) => <option key={x}>{x}</option>)}
           </select>
           <input className="num" value={custom.value} onChange={(e) => setCustom({ ...custom, value: e.target.value.replace(/\D/g, "") })} placeholder="Worth (copper)" aria-label="Worth in copper" />
           <input value={custom.text} onChange={(e) => setCustom({ ...custom, text: e.target.value })} placeholder="What it does (optional)" aria-label="What it does" />

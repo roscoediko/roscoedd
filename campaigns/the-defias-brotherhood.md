@@ -96,13 +96,13 @@ The story quests come first; the rest are side work from the Quest Library. Rewa
 
 | Quest | Level | Giver | What to do | Rewards |
 |---|---|---|---|---|
-| Watchers in the Vines (**story**) | 1 | Brother Aldous | Find out who is watching the abbey from the vineyard, and bring back what they carry. | 10c; choice of Minor Healing Potion ×2 / Linen bandage ×3 / Tough jerky ×5; +1 Stormwind |
-| The Road to Goldshire (**story**) | 1 | Quartermaster Lowell Barr | Take the mead crate to the Lion's Pride Inn, and the Defias map to Marshal Dughan. | 20c; choice of Bandit's Banded mail of Command / Sturdy Idol of the Gorilla / Rough Reinforced leather of Agility; +2 Stormwind |
-| Teeth in the Treeline | 1 | Ranger Tessa Holloway | Kill 6 Young Wolves around Northshire Valley. | 10c; choice of Minor Healing Potion ×2 / Linen bandage ×3 / Tough jerky ×5; +1 Stormwind |
-| Rats with Candles | 1 | Brother Aldous | Drive 8 Kobold Vermin out of the abbey vineyards. | 10c; choice of Minor Healing Potion ×2 / Linen bandage ×3 / Tough jerky ×5; +1 Stormwind |
-| Light for the Lower Galleries | 1 | Quartermaster Lowell Barr | Bring 5 Torches to the abbey quartermaster. | 15c; +1 Stormwind |
-| Clean Linen | 2 | Brother Aldous | Bring 4 Linen bandages to the abbey infirmary. | 15c; choice of Minor Healing Potion ×2 / Linen bandage ×3 / Tough jerky ×5; +1 Stormwind |
-| Red Kerchiefs | 2 | Marshal Dughan | Kill 6 Defias Thugs near the vineyards. | 15c; choice of Minor Healing Potion ×2 / Linen bandage ×3 / Tough jerky ×5; +1 Stormwind |
+| Watchers in the Vines (**story**) | 1 | Brother Aldous | Find out who is watching the abbey from the vineyard, and bring back what they carry. | 10c; choice of Worn Brigandine of Agility / Rough Gloves of the Whale / Sturdy Morningstar of Stamina; +1 Stormwind |
+| The Road to Goldshire (**story**) | 1 | Quartermaster Lowell Barr | Take the mead crate to the Lion's Pride Inn, and the Defias map to Marshal Dughan. | 20c; choice of Bandit's Banded mail of Command / Sturdy Idol of the Gorilla / Sturdy Greataxe; +2 Stormwind |
+| Teeth in the Treeline | 1 | Ranger Tessa Holloway | Kill 6 Young Wolves around Northshire Valley. | 10c; choice of Bandit's Fist weapon of the Eagle / Polished Throwing knife of the Gorilla / Sentry's Signet of the Wolf; +1 Stormwind |
+| Rats with Candles | 1 | Brother Aldous | Drive 8 Kobold Vermin out of the abbey vineyards. | 10c; choice of Fine Handaxe of the Bear / Polished Gloves of the Falcon / Scout's Leather armor of the Tiger; +1 Stormwind |
+| Light for the Lower Galleries | 1 | Quartermaster Lowell Barr | Bring 5 Torches to the abbey quartermaster. | 15c; choice of Bandit's Drape of the Eagle / Polished Greatclub of the Owl / Sturdy Amulet of Agility; +1 Stormwind |
+| Clean Linen | 2 | Brother Aldous | Bring 4 Linen bandages to the abbey infirmary. | 15c; choice of Sturdy Shield of Stamina / Worn Sandals of the Owl / Polished Throwing axe; +1 Stormwind |
+| Red Kerchiefs | 2 | Marshal Dughan | Kill 6 Defias Thugs near the vineyards. | 15c; choice of Sentry's Signet of the Eagle / Rough Leggings of Intellect / Bandit's Fist weapon; +1 Stormwind |
 
 **Watchers in the Vines** (story). *"The novices say there are men in the vineyard at dusk who aren't kobolds and aren't vintners. Red cloth over their faces. I'd rather not believe it. Go and see, and be careful."* When it's done: *"A map of our supply road, with the wagon days marked. Light preserve us. Take this to Marshal Dughan in Goldshire. He'll want to see it."*
 
@@ -228,27 +228,27 @@ The story quests come first; the rest are side work from the Quest Library. Rewa
 
 | Quest | Level | Giver | What to do | Rewards |
 |---|---|---|---|---|
-| Silver in the Gnoll Camp (**story**) | 3 | Marshal Dughan | Search the Riverpaw raiders' camp for whatever drives them to raid Elwynn. | 25c; choice of Bandit's Leggings of Stamina / Polished Gloves of the Owl / Scout's Fist weapon of the Falcon; +1 Stormwind |
-| A Report by Hand (**story**) | 3 | Marshal Dughan | Carry Marshal Dughan's fourth report to Stormwind Keep, and make sure someone reads it. | 25c; choice of Ridge Reinforced leather of Strength / Rough Legguards of the Whale / Worn Glaive of Strength; +1 Stormwind |
-| Trouble at Fargodeep | 2 | Foreman Ilsa Brandt | Clear 6 Kobold Laborers from the mouth of Fargodeep Mine. | 15c; choice of Minor Healing Potion ×2 / Linen bandage ×3 / Tough jerky ×5; +1 Stormwind |
-| Candle Stubs | 2 | Foreman Ilsa Brandt | Collect 8 candle stubs from Fargodeep's kobolds. | 15c; choice of Minor Healing Potion ×2 / Linen bandage ×3 / Tough jerky ×5; +1 Stormwind |
-| The Goldtooth Problem (group) | 3 | Foreman Ilsa Brandt | Defeat Goldtooth in the depths of Fargodeep and recover the mine's strongbox. | 50c; choice of Scout's Pike of the Whale / Rough Girdle of the Eagle / Sturdy Throwing axe; +2 Stormwind |
-| Ore Thieves of Jasperlode | 3 | Guard Corwin Hale | Kill 4 Kobold Geomancers and 2 Kobold Taskmasters in Jasperlode Mine. | 25c; choice of Scout's Handwraps of the Monkey / Worn Drape of the Gorilla / Polished Hand crossbow of Command; +1 Stormwind |
-| Webs in the Lower Shaft (group) | 3 | Guard Corwin Hale | Kill 5 Mine Spiders and the great spider Mother Fang. | 25c; choice of Sturdy Belt of the Monkey / Sturdy Helm of Intellect / Rough Quarterstaff of Sorcery; +1 Stormwind |
-| Riverpaw Raiders | 3 | Marshal Dughan | Kill 6 Gnoll Scavengers and 4 Gnoll Poachers raiding the eastern farms. | 25c; choice of Sturdy Belt of Stamina / Sentry's Padded leather of the Eagle / Sturdy Fist weapon of Stamina; +1 Stormwind |
-| Ragemaw the Gutter (group) | 4 | Marshal Dughan | Hunt down Ragemaw, the Riverpaw warlord, at the forest's western edge. | 1s; choice of Scout's Reinforced leather of Strength / Sturdy Chain mail of the Falcon / Rough Dagger of Healing; +2 Stormwind |
-| Lights in the Tower | 3 | Magus Orrin Vale | Kill 2 Defias Wizards near the Tower of Azora and report what they were after. | 25c; choice of Scout's Shield of the Owl / Polished Charm of the Falcon / Worn Handaxe; +1 Stormwind |
-| Pork for the Pot | 2 | Cook Ambrose Penn | Bring back 6 boar haunches from the forest's boars. | 15c; choice of Minor Healing Potion ×2 / Linen bandage ×3 / Tough jerky ×5; +1 Stormwind |
-| A Taste of Home | 2 | Cook Ambrose Penn | Cook 3 Roasted Boar Meat for the inn's travellers. | 15c; choice of Minor Healing Potion ×2 / Linen bandage ×3 / Tough jerky ×5; +1 Stormwind |
-| Peacebloom for the Healers | 2 | Sister Imogen Vance | Gather 10 Peacebloom for the abbey's herb room. | 15c; choice of Minor Healing Potion ×2 / Linen bandage ×3 / Tough jerky ×5; +1 Stormwind |
-| Copper for the Smithy | 2 | Smith Argus Tull | Mine 10 Copper Ore for Goldshire's smith. | 15c; choice of Minor Healing Potion ×2 / Linen bandage ×3 / Tough jerky ×5; +1 Stormwind |
-| Hides for Winter | 2 | Tanner Marla Stoke | Skin and bring 10 Light Leather. | 15c; choice of Minor Healing Potion ×2 / Linen bandage ×3 / Tough jerky ×5; +1 Stormwind |
-| Crystal Lake Catch | 2 | Old Pell the Fisherman | Catch 10 Longjaw Mud Snapper at Crystal Lake. | 15c; choice of Minor Healing Potion ×2 / Linen bandage ×3 / Tough jerky ×5; +1 Stormwind |
-| Gurgles at the Shore | 3 | Old Pell the Fisherman | Kill 8 Murlocs along the shores of Crystal Lake. | 25c; choice of Rough Drape of the Eagle / Sentry's Gauntlets of the Owl / Worn Throwing knife; +1 Stormwind |
-| The Grey Wolf of Eastvale (group) | 3 | Woodsman Bram Fell | Hunt Gruff Swiftbite, the old wolf terrorizing Eastvale. | 25c; choice of Fine Shield of the Wolf / Scout's Scale mail of Intellect / Rough Mantle of the Tiger; +1 Stormwind |
-| Honey and Claws | 3 | Woodsman Bram Fell | Bring 4 bear claws from the black bears of the eastern woods. | 25c; choice of Bandit's Shield of the Owl / Fine Girdle of Spirit / Sturdy Plate of the Falcon; +1 Stormwind |
-| Pumpkins and Pride | 2 | Granny Hollis Brightwood | Carry a peace offering between two feuding farms, and talk sense into both. | 15c; choice of Minor Healing Potion ×2 / Linen bandage ×3 / Tough jerky ×5; +1 Stormwind |
-| Patrol the Goldshire Road (repeatable) | 2 | Sergeant Willem Ashby | Kill 5 Defias along the road. The watch pays for every patrol. | 11c; +1 Stormwind |
+| Silver in the Gnoll Camp (**story**) | 3 | Marshal Dughan | Search the Riverpaw raiders' camp for whatever drives them to raid Elwynn. | 25c; choice of Bandit's Boots of Stamina / Polished Legguards of the Owl / Scout's Fist weapon of the Falcon; +1 Stormwind |
+| A Report by Hand (**story**) | 3 | Marshal Dughan | Carry Marshal Dughan's fourth report to Stormwind Keep, and make sure someone reads it. | 25c; choice of Ridge Reinforced leather of Strength / Rough Sabatons of the Whale / Worn Glaive of Strength; +1 Stormwind |
+| Trouble at Fargodeep | 2 | Foreman Ilsa Brandt | Clear 6 Kobold Laborers from the mouth of Fargodeep Mine. | 15c; choice of Sentry's Shield of the Monkey / Worn Throwing knife of the Boar / Worn Quarterstaff of Strength; +1 Stormwind |
+| Candle Stubs | 2 | Foreman Ilsa Brandt | Collect 8 candle stubs from Fargodeep's kobolds. | 15c; choice of Rough Scale mail of the Boar / Bandit's Boots of Intellect / Worn Pants of Agility; +1 Stormwind |
+| The Goldtooth Problem (group) | 3 | Foreman Ilsa Brandt | Defeat Goldtooth in the depths of Fargodeep and recover the mine's strongbox. | 50c; choice of Scout's Pike of the Whale / Rough Legguards of the Eagle / Sturdy Throwing axe; +2 Stormwind |
+| Ore Thieves of Jasperlode | 3 | Guard Corwin Hale | Kill 4 Kobold Geomancers and 2 Kobold Taskmasters in Jasperlode Mine. | 25c; choice of Scout's Pants of the Monkey / Worn Signet of the Gorilla / Polished Hand crossbow of Command; +1 Stormwind |
+| Webs in the Lower Shaft (group) | 3 | Guard Corwin Hale | Kill 5 Mine Spiders and the great spider Mother Fang. | 25c; choice of Sturdy Boots of the Monkey / Sturdy Helm of Intellect / Rough Quarterstaff of Sorcery; +1 Stormwind |
+| Riverpaw Raiders | 3 | Marshal Dughan | Kill 6 Gnoll Scavengers and 4 Gnoll Poachers raiding the eastern farms. | 25c; choice of Sturdy Leggings of Stamina / Sentry's Padded leather of the Eagle / Sturdy Fist weapon of Stamina; +1 Stormwind |
+| Ragemaw the Gutter (group) | 4 | Marshal Dughan | Hunt down Ragemaw, the Riverpaw warlord, at the forest's western edge. | 1s; choice of Scout's Reinforced leather of Strength / Rough Charm of Intellect / Bandit's Blunderbuss of Healing; +2 Stormwind |
+| Lights in the Tower | 3 | Magus Orrin Vale | Kill 2 Defias Wizards near the Tower of Azora and report what they were after. | 25c; choice of Scout's Shield of the Owl / Polished Idol of the Falcon / Worn Handaxe; +1 Stormwind |
+| Pork for the Pot | 2 | Cook Ambrose Penn | Bring back 6 boar haunches from the forest's boars. | 15c; choice of Sturdy Reinforced leather of Spirit / Rough Drape of the Whale / Ridge Light crossbow of the Monkey; +1 Stormwind |
+| A Taste of Home | 2 | Cook Ambrose Penn | Cook 3 Roasted Boar Meat for the inn's travellers. | 15c; choice of Sturdy Banded mail of the Wolf / Rough Sabatons of the Wolf / Worn Scimitar; +1 Stormwind |
+| Peacebloom for the Healers | 2 | Sister Imogen Vance | Gather 10 Peacebloom for the abbey's herb room. | 15c; choice of Worn Shield of the Eagle / Worn Band of Intellect / Worn Reinforced leather of Strength; +1 Stormwind |
+| Copper for the Smithy | 2 | Smith Argus Tull | Mine 10 Copper Ore for Goldshire's smith. | 15c; choice of Rough Helm of the Monkey / Scout's Ring mail of the Eagle / Ridge Halberd; +1 Stormwind |
+| Hides for Winter | 2 | Tanner Marla Stoke | Skin and bring 10 Light Leather. | 15c; choice of Rough Chain shirt of the Boar / Worn Gauntlets of the Wolf / Rough Club; +1 Stormwind |
+| Crystal Lake Catch | 2 | Old Pell the Fisherman | Catch 10 Longjaw Mud Snapper at Crystal Lake. | 15c; choice of Sentry's Scale mail of the Gorilla / Ridge Sandals of Spirit / Bandit's Shortbow; +1 Stormwind |
+| Gurgles at the Shore | 3 | Old Pell the Fisherman | Kill 8 Murlocs along the shores of Crystal Lake. | 25c; choice of Rough Signet of the Eagle / Sentry's Leggings of the Owl / Worn Throwing knife; +1 Stormwind |
+| The Grey Wolf of Eastvale (group) | 3 | Woodsman Bram Fell | Hunt Gruff Swiftbite, the old wolf terrorizing Eastvale. | 25c; choice of Fine Shield of the Wolf / Scout's Scale mail of Intellect / Rough Gloves of the Tiger; +1 Stormwind |
+| Honey and Claws | 3 | Woodsman Bram Fell | Bring 4 bear claws from the black bears of the eastern woods. | 25c; choice of Bandit's Shield of the Owl / Fine Sabatons of Spirit / Sturdy Plate of the Falcon; +1 Stormwind |
+| Pumpkins and Pride | 2 | Granny Hollis Brightwood | Carry a peace offering between two feuding farms, and talk sense into both. | 15c; choice of Rough Plate of Sorcery / Polished Drape of Intellect / Bandit's Ring of Agility; +1 Stormwind |
+| Patrol the Goldshire Road (repeatable) | 2 | Sergeant Willem Ashby | Kill 5 Defias along the road. The watch pays for every patrol. | 11c; choice of Bandit's Battleaxe of the Bear / Scout's Pants of Spirit / Scout's Throwing axe; +1 Stormwind |
 
 **Silver in the Gnoll Camp** (story). *"Gnolls raid when they're hungry. These ones aren't hungry: they burn and leave the food. Someone's put them up to it. Search their camp when you break them. Bring me anything that doesn't belong."* When it's done: *"Stormwind silver, with a mason's mark. The Defias are paying gnolls to burn our farms. This goes in my report, and you're carrying it."*
 
@@ -365,20 +365,20 @@ The story quests come first; the rest are side work from the Quest Library. Rewa
 
 | Quest | Level | Giver | What to do | Rewards |
 |---|---|---|---|---|
-| See Westfall for Yourselves (**story**) | 4 | Steward Halford Graye | Travel to Sentinel Hill in Westfall and report to Gryan Stoutmantle of the People's Militia. | 50c; choice of Sturdy Padded leather of Agility / Fine Hood of the Gorilla / Polished Pauldrons of the Gorilla; +1 Stormwind |
-| New in the City | 1 | Guard Thomas Reed | Visit the Trade District, the Cathedral of Light and Stormwind Keep. | 15c; +1 Stormwind |
-| Letters for the Canals | 2 | Postmaster Edwina Bright | Deliver 3 letters along Stormwind's canals. | 23c; +1 Stormwind |
-| Bandages for the Cathedral (repeatable) | 3 | Sister Mireille | Bring 6 Linen bandages to the Cathedral's infirmary. | 13c; choice of Ridge Talisman of Stamina / Bandit's Choker of Spirit / Worn Spaulders of Strength; +1 Stormwind |
-| Ore for the Dwarven District (repeatable) | 3 | Forgemaster Brom Hardanvil | Bring 12 Copper Ore to the Dwarven District forges. | 13c; choice of Bandit's Mace of the Monkey / Worn Banded mail of Spirit / Sturdy Mace of the Wolf; +1 Stormwind |
-| Cloth for the Poor (repeatable) | 3 | Almoner Hesper Wynn | Donate 20 Linen Cloth to Stormwind's poor. | 13c; choice of Bandit's Fist weapon of the Bear / Scout's Band of Intellect / Bandit's Javelin of Command; +1 Stormwind |
-| Steel and Discipline (warrior only) | 2 | Captain Harlan Bricksteel | Spar with the barracks sergeant, then kill 3 Defias Thugs. | 15c; choice of Minor Healing Potion ×2 / Linen bandage ×3 / Tough jerky ×5; +1 Stormwind |
-| The Light's Errand (paladin only) | 2 | Brother Sammuel Ward | Tend the wounded at the Cathedral and bring 3 Linen bandages. | 15c; choice of Minor Healing Potion ×2 / Linen bandage ×3 / Tough jerky ×5; +1 Stormwind |
-| Lifting a Ledger (rogue only) | 2 | Maera Ashwhisper | Lift a ledger from a Defias contact in the Trade District without being seen. | 15c; choice of Minor Healing Potion ×2 / Linen bandage ×3 / Tough jerky ×5; +1 Stormwind |
-| Comfort the Grieving (priest only) | 2 | High Priestess Laurena Vale | Comfort two grieving families in the Cathedral District. | 15c; choice of Minor Healing Potion ×2 / Linen bandage ×3 / Tough jerky ×5; +1 Stormwind |
-| A Matter of Focus (mage only) | 2 | Archmage Elena Kael | Recover a stolen spellbook from the Defias Wizards near the Tower of Azora. | 15c; choice of Minor Healing Potion ×2 / Linen bandage ×3 / Tough jerky ×5; +1 Stormwind |
-| A Bargain Struck (warlock only) | 2 | Darius Coldbane | Gather a forbidden tome from a Defias Wizard and bind your first imp. | 15c; choice of Minor Healing Potion ×2 / Linen bandage ×3 / Tough jerky ×5; +1 Stormwind |
-| Prove Your Aim (hunter only) | 2 | Huntsman Kael Brightarrow | Hunt 6 Timber Wolves and track a beast to its den. | 15c; choice of Minor Healing Potion ×2 / Linen bandage ×3 / Tough jerky ×5; +1 Stormwind |
-| Teachings of the Grove (druid only) | 2 | Arch Druid Fenra Moonleaf | Gather 6 Peacebloom and commune at the oak in Cathedral Square. | 15c; choice of Minor Healing Potion ×2 / Linen bandage ×3 / Tough jerky ×5; +1 Stormwind |
+| See Westfall for Yourselves (**story**) | 4 | Steward Halford Graye | Travel to Sentinel Hill in Westfall and report to Gryan Stoutmantle of the People's Militia. | 50c; choice of Sturdy Padded leather of Agility / Fine Hood of the Gorilla / Polished Gauntlets of the Gorilla; +1 Stormwind |
+| New in the City | 1 | Guard Thomas Reed | Visit the Trade District, the Cathedral of Light and Stormwind Keep. | 15c; choice of Sturdy Hide of Spirit / Bandit's Talisman of Intellect / Rough Dart of Spirit; +1 Stormwind |
+| Letters for the Canals | 2 | Postmaster Edwina Bright | Deliver 3 letters along Stormwind's canals. | 23c; choice of Scout's Ring mail of the Boar / Ridge Leggings of the Owl / Sturdy Light crossbow; +1 Stormwind |
+| Bandages for the Cathedral (repeatable) | 3 | Sister Mireille | Bring 6 Linen bandages to the Cathedral's infirmary. | 13c; choice of Ridge Amulet of Stamina / Bandit's Drape of Spirit / Worn Circlet of Strength; +1 Stormwind |
+| Ore for the Dwarven District (repeatable) | 3 | Forgemaster Brom Hardanvil | Bring 12 Copper Ore to the Dwarven District forges. | 13c; choice of Bandit's Mace of the Monkey / Worn Banded mail of Spirit / Scout's Sling; +1 Stormwind |
+| Cloth for the Poor (repeatable) | 3 | Almoner Hesper Wynn | Donate 20 Linen Cloth to Stormwind's poor. | 13c; choice of Bandit's Fist weapon of the Bear / Scout's Band of Intellect / Rough Boots of Strength; +1 Stormwind |
+| Steel and Discipline (warrior only) | 2 | Captain Harlan Bricksteel | Spar with the barracks sergeant, then kill 3 Defias Thugs. | 15c; choice of Sentry's Shield of the Owl / Worn Hood of Intellect / Scout's Trident of the Boar; +1 Stormwind |
+| The Light's Errand (paladin only) | 2 | Brother Sammuel Ward | Tend the wounded at the Cathedral and bring 3 Linen bandages. | 15c; choice of Fine Throwing axe of Stamina / Fine Cap of the Owl / Ridge Brigandine of the Wolf; +1 Stormwind |
+| Lifting a Ledger (rogue only) | 2 | Maera Ashwhisper | Lift a ledger from a Defias contact in the Trade District without being seen. | 15c; choice of Ridge Band of Stamina / Sentry's Charm of Intellect / Sentry's Sandals of Strength; +1 Stormwind |
+| Comfort the Grieving (priest only) | 2 | High Priestess Laurena Vale | Comfort two grieving families in the Cathedral District. | 15c; choice of Ridge Padded leather of the Eagle / Sentry's Cloak of Intellect / Polished War pick; +1 Stormwind |
+| A Matter of Focus (mage only) | 2 | Archmage Elena Kael | Recover a stolen spellbook from the Defias Wizards near the Tower of Azora. | 15c; choice of Sentry's Talisman of the Whale / Rough Sabatons of the Boar / Scout's Glaive of Sorcery; +1 Stormwind |
+| A Bargain Struck (warlock only) | 2 | Darius Coldbane | Gather a forbidden tome from a Defias Wizard and bind your first imp. | 15c; choice of Polished Hide of the Bear / Ridge Glaive of the Wolf / Polished Hood of the Falcon; +1 Stormwind |
+| Prove Your Aim (hunter only) | 2 | Huntsman Kael Brightarrow | Hunt 6 Timber Wolves and track a beast to its den. | 15c; choice of Polished Ring mail of Healing / Rough Hood of the Owl / Ridge Halberd; +1 Stormwind |
+| Teachings of the Grove (druid only) | 2 | Arch Druid Fenra Moonleaf | Gather 6 Peacebloom and commune at the oak in Cathedral Square. | 15c; choice of Bandit's Brigandine of the Owl / Ridge Sandals of Intellect / Scout's Heavy crossbow of the Boar; +1 Stormwind |
 
 **See Westfall for Yourselves** (story). *"I believe Marshal Dughan. I also know what the House of Nobles will say: one marshal's fears and a purse of silver. Go to Westfall. A man called Gryan Stoutmantle has raised a militia there. Help him, and bring me something no one can misfile."* When it's done: *"Stoutmantle looks you over. "Graye sent you? Then maybe someone in that city still has a heart.""*
 
@@ -479,30 +479,30 @@ The story quests come first; the rest are side work from the Quest Library. Rewa
 | Quest | Level | Giver | What to do | Rewards |
 |---|---|---|---|---|
 | A Leak on the Hill (**story**) | 5 | Gryan Stoutmantle | Find out who is selling the Militia's patrol routes to the Defias. | 1s; choice of Worn Padded leather of the Eagle / Rough Hood of the Whale / Bandit's Ring of Agility; +1 Stormwind |
-| Willem (**story**, group) | 6 | Corporal Dennick Hale | Free Dennick Hale's brother from the Defias in Moonbrook. | 1s 50c; choice of Raider's Plate of Spirit / Battleworn Sash of the Boar / Durable Brigandine of the Bear; +1 Stormwind |
-| Volunteers Wanted | 4 | Gryan Stoutmantle | Sign up with the People's Militia, then kill 6 Defias Footpads. | 50c; choice of Scout's Chain mail of the Bear / Sentry's Charm of Intellect / Worn Chain mail of the Falcon; +1 Stormwind |
-| Goretusk Flanks | 4 | Salma Holloway | Bring 6 goretusk flanks to Saldean's Farm. | 50c; choice of Sentry's Hide of Spirit / Rough Leather armor of Spirit / Fine Leggings of the Falcon; +1 Stormwind |
-| Pie for the Sentinels | 5 | Salma Holloway | Cook 3 Goretusk Liver Pies for the Militia on Sentinel Hill. | 1s; choice of Fine Shield of the Falcon / Ridge Sandals of the Gorilla / Rough Gauntlets of the Monkey; +1 Stormwind |
-| Rusted Harvesters | 4 | Farmer Tobin Molsen | Destroy 8 Harvest Golems stalking the fields. | 50c; choice of Sturdy Shield of the Tiger / Fine Wristguards of the Eagle / Scout's Banded mail of the Boar; +1 Stormwind |
-| Gears and Springs | 5 | Tinkerer Pipwick Gearsong | Salvage 6 golem cogs from Harvest Golems. | 1s; choice of Worn Brigandine of Agility / Scout's Handwraps of the Falcon / Sturdy Whip of the Whale; +1 Stormwind |
-| Longshore Raids | 5 | Captain Dalia Merrow | Kill 5 Murloc Netters and 5 Murloc Tidehunters on the coast. | 1s; choice of Bandit's Banded mail of the Bear / Worn Band of the Gorilla / Rough Cloak of the Monkey; +1 Stormwind |
-| The Old One of the Shore (group) | 6 | Captain Dalia Merrow | Slay Old Murk-Eye, the ancient murloc who leads the coast tribes. | 1s 50c; choice of Durable Scale mail of Healing / Ranger's Longbow of the Eagle / Brigade Choker of Strength; +1 Stormwind |
+| Willem (**story**, group) | 6 | Corporal Dennick Hale | Free Dennick Hale's brother from the Defias in Moonbrook. | 1s 50c; choice of Raider's Plate of Spirit / Battleworn Pants of the Boar / Durable Club; +1 Stormwind |
+| Volunteers Wanted | 4 | Gryan Stoutmantle | Sign up with the People's Militia, then kill 6 Defias Footpads. | 50c; choice of Scout's Chain mail of the Bear / Sentry's Idol of Intellect / Rough Handwraps of the Falcon; +1 Stormwind |
+| Goretusk Flanks | 4 | Salma Holloway | Bring 6 goretusk flanks to Saldean's Farm. | 50c; choice of Sentry's Hide of Spirit / Polished Charm of the Gorilla / Worn Shortsword of the Falcon; +1 Stormwind |
+| Pie for the Sentinels | 5 | Salma Holloway | Cook 3 Goretusk Liver Pies for the Militia on Sentinel Hill. | 1s; choice of Fine Shield of the Falcon / Ridge Drape of the Gorilla / Rough Leggings of the Monkey; +1 Stormwind |
+| Rusted Harvesters | 4 | Farmer Tobin Molsen | Destroy 8 Harvest Golems stalking the fields. | 50c; choice of Sturdy Shield of the Tiger / Fine Handwraps of the Eagle / Scout's Banded mail of the Boar; +1 Stormwind |
+| Gears and Springs | 5 | Tinkerer Pipwick Gearsong | Salvage 6 golem cogs from Harvest Golems. | 1s; choice of Worn Brigandine of Agility / Scout's Pants of the Falcon / Sturdy Whip of the Whale; +1 Stormwind |
+| Longshore Raids | 5 | Captain Dalia Merrow | Kill 5 Murloc Netters and 5 Murloc Tidehunters on the coast. | 1s; choice of Bandit's Banded mail of the Bear / Worn Idol of the Gorilla / Rough Ring of the Monkey; +1 Stormwind |
+| The Old One of the Shore (group) | 6 | Captain Dalia Merrow | Slay Old Murk-Eye, the ancient murloc who leads the coast tribes. | 1s 50c; choice of Durable Scale mail of Healing / Ranger's Longbow of the Eagle / Brigade Drape of Strength; +1 Stormwind |
 | Riverpaw in the Hills | 5 | Scout Hanna Reed | Kill 5 Gnoll Brutes and 3 Gnoll Mystics in the Dagger Hills. | 1s; choice of Worn Hide of Healing / Worn Cap of the Boar / Rough War pick of the Owl; +1 Stormwind |
 | Red Bandanas | 5 | Gryan Stoutmantle | Take 10 red bandanas from Defias in Westfall. | 1s; choice of Ridge Ring mail of Strength / Scout's Idol of the Gorilla / Worn Whip of Agility; +1 Stormwind |
-| The Overseers | 6 | Gryan Stoutmantle | Kill 3 Defias Overseers and search their bodies for orders. | 1s 50c; choice of Mercenary's Cape of the Eagle / Ranger's Cap of the Whale / Mercenary's Legguards of Agility; +1 Stormwind |
-| A Letter in Code | 6 | Scholar Ernst Vale | Find the cipher key in the Defias hideout and decode the orders. | 1s 50c; choice of Durable Shield of Strength / Brigade Wristguards of the Owl / Glimmering Rapier of the Monkey; +1 Stormwind |
-| Moonbrook's Secret | 7 | Gryan Stoutmantle | Find the hidden entrance to the Deadmines beneath Moonbrook. | 6s; choice of Battleworn Club of the Monkey / Durable Sickle of the Eagle / Raider's Warhammer; +2 Stormwind |
-| Kobolds in the Jangolode | 4 | Miner Hoss Barrow | Kill 6 Kobold Tunnelers and 4 Kobold Geomancers. | 50c; choice of Fine Talisman of the Bear / Scout's Girdle of Intellect / Sentry's Handaxe; +1 Stormwind |
+| The Overseers | 6 | Gryan Stoutmantle | Kill 3 Defias Overseers and search their bodies for orders. | 1s 50c; choice of Mercenary's Band of the Eagle / Ranger's Cap of the Whale / Mercenary's Sabatons of Agility; +1 Stormwind |
+| A Letter in Code | 6 | Scholar Ernst Vale | Find the cipher key in the Defias hideout and decode the orders. | 1s 50c; choice of Durable Shield of Strength / Brigade Handwraps of the Owl / Glimmering Rapier of the Monkey; +1 Stormwind |
+| Moonbrook's Secret | 7 | Gryan Stoutmantle | Find the hidden entrance to the Deadmines beneath Moonbrook. | 6s; choice of Battleworn Club of the Monkey / Glimmering Leggings of Spirit / Ranger's Hand cannon; +2 Stormwind |
+| Kobolds in the Jangolode | 4 | Miner Hoss Barrow | Kill 6 Kobold Tunnelers and 4 Kobold Geomancers. | 50c; choice of Fine Amulet of the Bear / Scout's Legguards of Intellect / Sentry's Handaxe; +1 Stormwind |
 | Mouths to Feed | 4 | Salma Holloway | Bring 10 Chunks of Boar Meat for the refugee kitchens. | 50c; choice of Polished Band of the Eagle / Ridge Shortsword of Spirit / Bandit's Blunderbuss; +1 Stormwind |
-| Bread for Sentinel Hill | 4 | Quartermaster Lewis | Buy or bake 10 Freshly baked bread for the Militia. | 75c; +1 Stormwind |
-| Hungry Dogs | 4 | Farmer Tobin Molsen | Kill 8 Prairie Wolves harrying the farmsteads. | 50c; choice of Fine Scale mail of the Monkey / Polished Spaulders of Spirit / Rough Circlet of the Falcon; +1 Stormwind |
+| Bread for Sentinel Hill | 4 | Quartermaster Lewis | Buy or bake 10 Freshly baked bread for the Militia. | 75c; choice of Rough Ring mail of the Owl / Sturdy Cap of the Owl / Rough Trident; +1 Stormwind |
+| Hungry Dogs | 4 | Farmer Tobin Molsen | Kill 8 Prairie Wolves harrying the farmsteads. | 50c; choice of Fine Scale mail of the Monkey / Polished Circlet of Spirit / Rough Longsword; +1 Stormwind |
 | Spiced for Strength | 4 | Salma Holloway | Cook 4 Spiced Wolf Meat for the night watch. | 50c; choice of Rough Shield of Healing / Worn Blunderbuss of the Wolf / Sturdy Handaxe; +1 Stormwind |
-| Edges for the Militia | 5 | Armorer Brenna Cole | Make 5 Rough Sharpening Stones for the Militia's blades. | 1s; choice of Sturdy Shield of the Owl / Scout's Leggings of the Eagle / Worn Trident; +1 Stormwind |
-| Shot for the Sentinels | 5 | Armorer Brenna Cole | Bring 40 Light shot for the Militia's few guns. | 1s 50c; +1 Stormwind |
-| The Collector (group) | 7 | Gryan Stoutmantle | Defeat Ironjaw the Collector, who extorts Westfall's farmers for the Defias. | 3s; choice of Raider's Scale mail of the Gorilla / Battleworn Choker of Intellect / Durable Chain shirt of the Bear; +1 Stormwind |
+| Edges for the Militia | 5 | Armorer Brenna Cole | Make 5 Rough Sharpening Stones for the Militia's blades. | 1s; choice of Sturdy Shield of the Owl / Scout's Boots of the Eagle / Worn Trident; +1 Stormwind |
+| Shot for the Sentinels | 5 | Armorer Brenna Cole | Bring 40 Light shot for the Militia's few guns. | 1s 50c; choice of Scout's Scale mail of Strength / Polished Leggings of the Owl / Bandit's Lance of the Monkey; +1 Stormwind |
+| The Collector (group) | 7 | Gryan Stoutmantle | Defeat Ironjaw the Collector, who extorts Westfall's farmers for the Defias. | 3s; choice of Raider's Scale mail of the Gorilla / Battleworn Drape of Intellect / Thick Halberd of the Eagle; +1 Stormwind |
 | Highway Robbery | 6 | Captain Dalia Merrow | Kill 6 Defias Highwaymen on the road to Duskwood. | 1s 50c; choice of Durable Robe of Healing / Thick Greatsword of the Whale / Raider's Hood of the Tiger; +1 Stormwind |
-| Militia Bounty (repeatable) | 5 | Gryan Stoutmantle | Kill 6 Defias. The Militia pays for every patrol. | 75c; +1 Stormwind |
-| Light the Beacon | 6 | Keeper Morwen Tide | Kill 3 Murloc Oracles at the lighthouse and relight its beacon. | 1s 50c; choice of Raider's Padded leather of the Monkey / Mercenary's Girdle of the Eagle / Brigade Lance of Spirit; +1 Stormwind |
+| Militia Bounty (repeatable) | 5 | Gryan Stoutmantle | Kill 6 Defias. The Militia pays for every patrol. | 75c; choice of Sentry's Plate of the Wolf / Rough Handwraps of Intellect / Fine Rifle of the Owl; +1 Stormwind |
+| Light the Beacon | 6 | Keeper Morwen Tide | Kill 3 Murloc Oracles at the lighthouse and relight its beacon. | 1s 50c; choice of Raider's Padded leather of the Monkey / Mercenary's Sabatons of the Eagle / Brigade Lance of Spirit; +1 Stormwind |
 
 **A Leak on the Hill** (story). *"Three patrols ambushed in a month, every one on a road we'd only just chosen. Somebody on this hill is talking. Find them. Quietly. I don't want a hanging; I want to know why."* When it's done: *"Stoutmantle listens to the whole story, then sits down heavily. "His brother. Of course it's his brother. All right. We'll get the boy out.""*
 
@@ -645,10 +645,10 @@ The story quests come first; the rest are side work from the Quest Library. Rewa
 
 | Quest | Level | Giver | What to do | Rewards |
 |---|---|---|---|---|
-| Fire in the Foundry (**story**, group) | 8 | Gryan Stoutmantle | Shut down the goblin foundry that casts the ship's cannon. | 5s; choice of Thick Pauldrons of the Whale / Raider's Handaxe of the Falcon / Brigade Rifle of Strength; +1 Stormwind |
-| The Letter in VanCleef's Coat (**story**) | 9 | Gryan Stoutmantle | Carry VanCleef's letter to Steward Graye at Stormwind Keep. | 14s; choice of Glimmering Hide of Stamina / Durable Sash of the Falcon / Glimmering Spear; +3 Stormwind |
-| Into the Deadmines (group) | 7 | Gryan Stoutmantle | Fight through the Deadmines: kill 12 Defias in the tunnels. | 3s; choice of Glimmering Hide of the Owl / Raider's Padded leather of Intellect / Thick Sling; +1 Stormwind |
-| The Brotherhood's Ship (group) | 9 | Gryan Stoutmantle | Board the hidden ship and defeat the Defias kingpin. | 21s; choice of Battleworn Cap of Defense / Mercenary's Amulet of the Whale / Ranger's Greatclub of the Wolf; +3 Stormwind |
+| Fire in the Foundry (**story**, group) | 8 | Gryan Stoutmantle | Shut down the goblin foundry that casts the ship's cannon. | 5s; choice of Thick Gauntlets of the Whale / Raider's Handaxe of the Falcon / Brigade Rifle of Strength; +1 Stormwind |
+| The Letter in VanCleef's Coat (**story**) | 9 | Gryan Stoutmantle | Carry VanCleef's letter to Steward Graye at Stormwind Keep. | 14s; choice of Glimmering Hide of Stamina / Durable Sandals of the Falcon / Glimmering Spear; +3 Stormwind |
+| Into the Deadmines (group) | 7 | Gryan Stoutmantle | Fight through the Deadmines: kill 12 Defias in the tunnels. | 3s; choice of Glimmering Hide of the Owl / Mercenary's Gloves of Spirit / Thick Sling; +1 Stormwind |
+| The Brotherhood's Ship (group) | 9 | Gryan Stoutmantle | Board the hidden ship and defeat the Defias kingpin. | 21s; choice of Battleworn Cap of Defense / Mercenary's Ring of the Whale / Ranger's Greatclub of the Wolf; +3 Stormwind |
 
 **Fire in the Foundry** (story). *"Willem says the goblins cast cannon down there, day and night. A warship with no guns is just a boat. Stop the foundry, however you manage it."* When it's done: *"The foundry falls silent. Whatever's waiting in the cove, it'll have fewer guns."*
 

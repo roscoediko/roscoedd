@@ -1675,8 +1675,8 @@
      "bySize": false
     },
     {
-     "id": "bracers-or-gloves-strength-agility-stamina-intellect-or-spirit",
-     "name": "Bracers or Gloves: Strength, Agility, Stamina, Intellect or Spirit",
+     "id": "gloves-strength-agility-stamina-intellect-or-spirit",
+     "name": "Gloves: Strength, Agility, Stamina, Intellect or Spirit",
      "rank": 3,
      "star": false,
      "device": false,

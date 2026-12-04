@@ -1,5 +1,6 @@
 // Consumables and buffs (Chapter 5 Cooking and First Aid, Chapter 6 Food and Drink and Potions).
 
+import { RETIRED_SLOTS } from "./types";
 import { LEGACY_UNIT, legacyMaterial, materialByName, materialRef } from "./materials";
 import { gearRef } from "./inventory";
 import type { BuffEffects, Character, GameData, InventoryItem, LootProps, Scores } from "./types";
@@ -131,7 +132,7 @@ export function cleanLoot(raw: unknown): LootProps {
     quality: QUALITIES.includes(l.quality) ? l.quality : "common",
     value: int(l.value, 0, 100_000_000),
   };
-  if (GEAR_SLOTS.includes(l.slot)) out.slot = l.slot;
+  if (GEAR_SLOTS.includes(l.slot)) out.slot = RETIRED_SLOTS[l.slot] ?? l.slot; // shoulders, wrists, waist, neck fold into the ten
   if (int(l.weapon, 0, 5)) out.weapon = int(l.weapon, 0, 5);
   if (int(l.ac, 0, 5)) out.ac = int(l.ac, 0, 5);
   if (Object.keys(scores).length) out.scores = scores;
@@ -193,6 +194,19 @@ export function repairInventory(c: Character, data: GameData): boolean {
     if (it.ref || it.loot) continue;
     const ref = guessRef(it.name, data);
     if (ref) { it.ref = ref; changed = true; }
+  }
+  // Ten gear slots (Chapter 6): pieces for shoulders, wrists, waist or neck count as head, hands, legs or a trinket.
+  for (const it of c.inventory) if (it.loot?.slot && RETIRED_SLOTS[it.loot.slot]) { it.loot = { ...it.loot, slot: RETIRED_SLOTS[it.loot.slot] }; changed = true; }
+  const worn = c.equipment?.worn;
+  if (worn) for (const old of Object.keys(RETIRED_SLOTS)) {
+    const it = (worn as Record<string, InventoryItem | undefined>)[old];
+    if (!it) continue;
+    const to = RETIRED_SLOTS[old];
+    const moved = it.loot ? { ...it, loot: { ...it.loot, slot: to } } : it;
+    const target = (to === "trinket" ? (!worn.trinket1 ? "trinket1" : !worn.trinket2 ? "trinket2" : null) : !(worn as Record<string, unknown>)[to] ? to : null) as keyof typeof worn | null;
+    if (target) (worn as Record<string, unknown>)[target] = moved; else c.inventory.push({ ...moved, uid: `${moved.uid ?? "g"}m` });
+    delete (worn as Record<string, unknown>)[old];
+    changed = true;
   }
   // Old tiered materials ("Ore II", ref mat:ore:2) become their tier's main material, at three to a unit.
   for (const it of c.inventory) {

@@ -258,7 +258,7 @@ function RecipeDetail({ ctx, c, p, r, act, rollCheck }: {
   // (a bag's output name comes in `extra` and overrides the select)
   const enchSlots: Record<string, [string, string][]> = {
     Chest: [["armor", "Chest armor"]], Weapon: [["mainHand", "Main hand"], ["offHand", "Off hand"], ["ranged", "Ranged"]],
-    Cloak: [["back", "Cloak"]], Boots: [["feet", "Boots"]], "Bracers or Gloves": [["wrists", "Bracers"], ["hands", "Gloves"]],
+    Cloak: [["back", "Cloak"]], Boots: [["feet", "Boots"]], Gloves: [["hands", "Gloves"]],
   };
   return (
     <div className="rule small">
@@ -317,7 +317,7 @@ function StartProject({ ctx, c, p, r, act }: { ctx: Ctx; c: Character; p: Prof; 
   const d = ctx.data;
   const bases = r.star
     ? [...d.items.weapons.map((w) => ({ key: `weapon:${w.id}`, name: w.name })), ...d.items.armor.map((a) => ({ key: `armor:${a.id}`, name: a.name })),
-       ...["head", "shoulders", "wrists", "hands", "waist", "legs", "feet", "back", "neck", "ring", "trinket"].map((s) => ({ key: `slot:${s}`, name: s[0].toUpperCase() + s.slice(1) }))]
+       ...["head", "hands", "legs", "feet", "back", "ring", "trinket"].map((s) => ({ key: `slot:${s}`, name: s[0].toUpperCase() + s.slice(1) }))]
     : craftBases(d, p.id, r).map((b) => ({ key: b.key, name: `${b.name} (${b.size}: ${b.size === "small" ? 1 : b.size === "medium" ? 2 : 3} progress)` }));
   const suffixes = craftSuffixes(c, d, p.id);
   const [base, setBase] = useState(bases[0]?.key ?? "");

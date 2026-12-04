@@ -138,7 +138,7 @@ await part("The DM writes a quest", async () => {
   await ed.locator(".reward-editor").nth(1).locator("button", { hasText: /^Add$/ }).first().click();
   await ed.locator(".reward-editor").nth(1).locator("summary").click();
   await ed.locator("input[aria-label='Choose one of: new item name']").fill("Bracers of the Footman");
-  await ed.locator(".reward-editor").nth(1).locator("select[aria-label='Slot']").selectOption("wrists");
+  await ed.locator(".reward-editor").nth(1).locator("select[aria-label='Slot']").selectOption("hands");
   await ed.locator(".reward-editor").nth(1).locator("input[aria-label='What it does']").fill("+1 Stamina.");
   await ed.locator(".reward-editor").nth(1).locator("button", { hasText: "Add it" }).click();
   await ed.locator("button", { hasText: "+ Reputation" }).click();
@@ -199,7 +199,7 @@ await part("Turning it in", async () => {
   check("done", !!after);
   check("the coins are added (75s)", after && after.money === before.money + 7500);
   check("the Linen bag goes straight into her bags (a real bag)", after && after.inventory.some((i) => i.ref === "bag:linen-bag"));
-  check("her chosen bracers are in her bags (uncommon, wrists)", after && after.inventory.some((i) => i.name === "Bracers of the Footman" && i.loot?.slot === "wrists"));
+  check("her chosen bracers are in her bags (uncommon, hands)", after && after.inventory.some((i) => i.name === "Bracers of the Footman" && i.loot?.slot === "hands"));
   check("the potion she didn't choose isn't", after && !after.inventory.some((i) => /healing potion/i.test(i.name) && !before.inventory.some((b) => b.uid === i.uid)));
   check("+1 Stormwind reputation", after && (after.renown?.stormwind ?? 0) === (before.renown?.stormwind ?? 8) + 1, JSON.stringify(after?.renown));
   check("the completion text shows", await until(async () => /miners can go back to work/.test(await d.innerText())));

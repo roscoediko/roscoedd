@@ -1,5 +1,6 @@
 // Bags, gear and shopping (Chapter 6): buy at the listed price, sell at a quarter, equip and unequip.
 
+import { RETIRED_SLOTS } from "./types";
 import { SUPPLIES, materialDetail, materialRef } from "./materials";
 import { catalog, emptyPack, guessRef, newUid, normalizeInventory, packContents } from "./items";
 import { lootSummary } from "./gear";
@@ -228,7 +229,7 @@ export function equip(orig: Character, data: GameData, uid: string, slot?: Slot 
   if (it.loot?.slot && ACCESSORY.has(it.loot.slot)) {
     const c = clone(orig);
     const worn = { ...(c.equipment.worn ?? {}) };
-    const kind = it.loot.slot;
+    const kind = RETIRED_SLOTS[it.loot.slot] ?? it.loot.slot; // an old Bracers counts as Hands
     let at: WornSlot = kind as WornSlot;
     if (kind === "ring" || kind === "trinket") {
       const a = `${kind}1` as WornSlot, b = `${kind}2` as WornSlot;

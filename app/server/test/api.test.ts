@@ -177,7 +177,7 @@ describe("server", () => {
     const belt = after.inventory.find((i: any) => i.name === item.name);
     expect(belt.loot.scores).toEqual({ agi: 3 }); // cleaned to sane values
     const worn = await call(`/characters/${id}/action`, p1, "POST", { type: "equip", uid: belt.uid });
-    expect(worn.json.character.equipment.worn.waist.name).toBe(item.name);
+    expect(worn.json.character.equipment.worn.legs.name).toBe(item.name);
   });
   it("professions: choose, gather with a rolled total, recipes from items only", async () => {
     const act = (a: unknown, tok = p1) => call(`/characters/${id}/action`, tok, "POST", a);

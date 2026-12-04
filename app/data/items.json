@@ -800,8 +800,8 @@
   {
    "name": "Uncommon",
    "color": "Green",
-   "level": "3rd+",
-   "effect": "A weapon gets +1 to attack and damage, **or** any item gets 1 **gear point** (see Suffixes)."
+   "level": "—",
+   "effect": "A weapon gets +1 to attack and damage, **or** any item gets 1 **gear point** (see Suffixes). Every quest offers a choice of one."
   },
   {
    "name": "Rare",

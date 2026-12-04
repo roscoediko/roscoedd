@@ -374,7 +374,7 @@ export function bagOf(r: RecipeDef): { name: string; materials: string } | null 
   return { name: `${m[1]} (${m[2]} slots)`, materials: r.materials.match(/\(bag: ([^)]+)\)/)?.[1] ?? r.materials };
 }
 /** Enchantments are put on a piece of gear. */
-export const enchantSlot = (r: RecipeDef): string | null => r.name.match(/^(Chest|Weapon|Cloak|Boots|Bracers or Gloves):/)?.[1] ?? null;
+export const enchantSlot = (r: RecipeDef): string | null => r.name.match(/^(Chest|Weapon|Cloak|Boots|Gloves):/)?.[1] ?? null;
 
 /** What a consumable recipe can make: potions, bandages, food and ammunition link to the app's items. */
 export function recipeOutputs(data: GameData, r: RecipeDef): { name: string; ref?: string; per?: number }[] {
@@ -471,7 +471,7 @@ export function craft(orig: Character, data: GameData, id: string, recipeId: str
 
 // ----------------------------------------------------------------- enchantments
 
-const ENCHANT_SLOTS: Record<string, WornSlot[]> = { Chest: ["armor"], Weapon: ["mainHand", "offHand", "ranged"], Cloak: ["back"], Boots: ["feet"], "Bracers or Gloves": ["wrists", "hands"] };
+const ENCHANT_SLOTS: Record<string, WornSlot[]> = { Chest: ["armor"], Weapon: ["mainHand", "offHand", "ranged"], Cloak: ["back"], Boots: ["feet"], Gloves: ["hands"] };
 function enchantTarget(c: Character, kind: string, slot?: string): WornSlot | undefined {
   const allowed = ENCHANT_SLOTS[kind] ?? [];
   const has = (s: WornSlot) => (s === "armor" ? !!c.equipment.armor : s === "mainHand" || s === "offHand" || s === "ranged" ? !!c.equipment[s] : !!c.equipment.worn?.[s]);
@@ -511,7 +511,7 @@ function applyEnchant(c: Character, data: GameData, slot: WornSlot, r: RecipeDef
 
 export type Size = "small" | "medium" | "large";
 export const SIZE_COST: Record<Size, number> = { small: 1, medium: 2, large: 3 };
-const ACC_SIZE: Record<string, Size> = { wrists: "small", hands: "small", waist: "small", feet: "small", ring: "small", head: "medium", shoulders: "medium", legs: "medium", back: "medium", neck: "small", trinket: "small" };
+const ACC_SIZE: Record<string, Size> = { hands: "small", feet: "small", ring: "small", head: "medium", legs: "medium", back: "medium", trinket: "medium" };
 /** Materials by Size: MU and coins for each rank's by-size gear. */
 /** Materials by Size (Chapter 5): each gear family's materials for a small, medium and large piece. */
 export const GEAR_BY_SIZE: Record<string, { rank: number; quality: Quality; mats: [string, string, string]; value: [number, number, number] }> = {
@@ -561,7 +561,7 @@ export function craftBases(data: GameData, id: string, r: RecipeDef): { key: str
   for (const a of data.items.armor.filter((x) => (armorTypes[id] ?? []).includes(x.type) && !smithSkip(x.id)))
     out.push({ key: `armor:${a.id}`, name: a.name, ref: `armor:${a.id}`, slot: "chest", size: "large" });
   if (id === "blacksmithing") out.push({ key: "armor:shield", name: "Shield", ref: "armor:shield", slot: "shield", size: "medium" });
-  const acc = id === "engineering" ? ["head"] : id === "tailoring" || id === "leatherworking" ? ["head", "shoulders", "wrists", "hands", "waist", "legs", "feet", "back"] : ["head", "shoulders", "wrists", "hands", "waist", "legs", "feet"];
+  const acc = id === "engineering" ? ["head"] : id === "tailoring" || id === "leatherworking" ? ["head", "hands", "legs", "feet", "back"] : ["head", "hands", "legs", "feet"];
   for (const s of acc) out.push({ key: `slot:${s}`, name: WORN_SLOTS.find((w) => w.id === s)?.label ?? s, slot: s as GearSlot, size: ACC_SIZE[s] });
   return out;
 }

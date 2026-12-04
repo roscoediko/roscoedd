@@ -81,7 +81,7 @@ Each faction gives a perk at each standing from Friendly up, on top of the gener
 | **Bloodsail Buccaneers** | Neutral (pirates) | A pirate's welcome; Booty Bay's rival |
 | **Earthen Ring** | Neutral (shamans) | Elemental lore, totem quests, shrines of the elements |
 | **Kirin Tor** | Neutral (mages) | Arcane favors, portals, the ruins and shield of Dalaran |
-| **Argent Dawn** | Neutral | Shoulder enchants (Honored), Argent Dawn trinkets, Naxxramas attunement (Revered) |
+| **Argent Dawn** | Neutral | Head enchants (Honored), Argent Dawn trinkets, Naxxramas attunement (Revered) |
 | **Cenarion Circle** | Neutral | ★ Alchemy, Leatherworking and Tailoring recipes, druid items, Ahn'Qiraj quests |
 | **Thorium Brotherhood** | Neutral | ★ Blacksmithing, Leatherworking and Tailoring fire-resistance recipes; Dark Iron crafting |
 | **Timbermaw Hold** | Neutral | Safe passage through Timbermaw lands, ★ recipes, furbolg allies |
@@ -170,7 +170,7 @@ Classic raids used 20 or 40 players. At the table, **your party is the raid's st
 
 ### Tier Sets
 
-Set pieces are the **Head, Shoulders, Chest, Hands and Legs**. Bonuses unlock at **2, 3 and 5 pieces**. Tier 0 comes from level 20 dungeons and is **Rare**. Tier 1 and 2 come from raids and are **Epic**. Each piece also has its normal gear points (Chapter 6).
+Set pieces are the **Head, Chest, Hands, Legs and Feet**. Bonuses unlock at **2, 3 and 5 pieces**. Tier 0 comes from level 20 dungeons and is **Rare**. Tier 1 and 2 come from raids and are **Epic**. Each piece also has its normal gear points (Chapter 6).
 
 | Class | Tier 0 (dungeons) | Tier 1 (Molten Core) | Tier 2 (Blackwing Lair) |
 |---|---|---|---|

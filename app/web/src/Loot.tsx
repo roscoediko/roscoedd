@@ -12,8 +12,8 @@ import type { Ctx } from "./App";
 const GRADES = [["normal", "Normal"], ["elite", "Elite"], ["rare", "Rare elite"], ["boss", "Boss"]] as const;
 const TYPES = ["Humanoid", "Beast", "Undead", "Demon", "Elemental", "Dragonkin", "Giant", "Mechanical"];
 const QUALITIES: [Quality, string][] = [["poor", "Poor (grey)"], ["common", "Common (white)"], ["uncommon", "Uncommon (green)"], ["rare", "Rare (blue)"], ["epic", "Epic (purple)"], ["legendary", "Legendary (orange)"]];
-const SLOTS: [GearSlot | "", string][] = [["", "Not gear"], ["mainHand", "Weapon"], ["ranged", "Ranged weapon"], ["chest", "Chest"], ["shield", "Shield"], ["head", "Head"], ["neck", "Neck"],
-  ["shoulders", "Shoulders"], ["back", "Back"], ["wrists", "Wrists"], ["hands", "Hands"], ["waist", "Waist"], ["legs", "Legs"], ["feet", "Feet"], ["ring", "Ring"], ["trinket", "Trinket"]];
+const SLOTS: [GearSlot | "", string][] = [["", "Not gear"], ["mainHand", "Weapon"], ["ranged", "Ranged weapon"], ["chest", "Chest"], ["shield", "Shield"], ["head", "Head"],
+  ["back", "Back"], ["hands", "Hands"], ["legs", "Legs"], ["feet", "Feet"], ["ring", "Ring"], ["trinket", "Trinket"]];
 
 export function LootDialog({ ctx, initial, partyIds, onClose }: { ctx: Ctx; initial: LootSource[]; partyIds?: string[]; onClose: () => void }) {
   const { data } = ctx;

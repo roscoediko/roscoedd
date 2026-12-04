@@ -117,10 +117,9 @@ const ADJ = [
   ["Champion's", "Masterwork", "Celestial", "Mystical", "Exalted", "Ancient", "Grand", "Warleader's"],
 ];
 const PIECES: Partial<Record<GearSlot, string[]>> = {
-  head: ["Helm", "Cap", "Hood", "Circlet"], shoulders: ["Pauldrons", "Mantle", "Shoulderpads", "Spaulders"],
-  wrists: ["Bracers", "Cuffs", "Wristguards"], hands: ["Gauntlets", "Gloves", "Handwraps"], waist: ["Belt", "Girdle", "Sash"],
-  legs: ["Leggings", "Legguards", "Pants"], feet: ["Boots", "Sabatons", "Sandals"], neck: ["Amulet", "Pendant", "Choker"],
-  back: ["Cloak", "Cape", "Drape"], ring: ["Ring", "Band", "Signet"], trinket: ["Charm", "Idol", "Talisman"],
+  head: ["Helm", "Cap", "Hood", "Circlet"], hands: ["Gauntlets", "Gloves", "Handwraps"],
+  legs: ["Leggings", "Legguards", "Pants"], feet: ["Boots", "Sabatons", "Sandals"],
+  back: ["Cloak", "Cape", "Drape"], ring: ["Ring", "Band", "Signet"], trinket: ["Charm", "Idol", "Talisman", "Amulet"],
 };
 const ACCESSORIES = Object.keys(PIECES) as GearSlot[];
 

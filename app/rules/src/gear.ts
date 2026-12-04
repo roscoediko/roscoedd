@@ -2,11 +2,10 @@
 // Gear can raise each ability score by at most +2 (up to 22); AC, attack, spell damage and
 // healing bonuses from gear can total at most +3 each.
 
-import { ABILITY_IDS, type Character, type InventoryItem, type Scores, type WornSlot } from "./types";
+import { ABILITY_IDS, RETIRED_SLOTS, type Character, type InventoryItem, type Scores, type WornSlot } from "./types";
 
 export const WORN_SLOTS: { id: WornSlot; label: string }[] = [
-  { id: "head", label: "Head" }, { id: "neck", label: "Neck" }, { id: "shoulders", label: "Shoulders" }, { id: "back", label: "Back" },
-  { id: "wrists", label: "Wrists" }, { id: "hands", label: "Hands" }, { id: "waist", label: "Waist" }, { id: "legs", label: "Legs" },
+  { id: "head", label: "Head" }, { id: "back", label: "Back" }, { id: "hands", label: "Hands" }, { id: "legs", label: "Legs" },
   { id: "feet", label: "Feet" }, { id: "ring1", label: "Ring" }, { id: "ring2", label: "Ring" }, { id: "trinket1", label: "Trinket" },
   { id: "trinket2", label: "Trinket" },
 ];
@@ -22,7 +21,7 @@ export function wornGear(c: Character): { slot: WornSlot; item: InventoryItem }[
       if (slot === "armor") return !!id && eq.armor === id;
       if (slot === "shield") return !!eq.shield;
       if (slot === "mainHand" || slot === "offHand" || slot === "ranged") return !!id && eq[slot] === id;
-      return true;
+      return !(slot in RETIRED_SLOTS); // shoulders, wrists, waist, neck: folded into the ten (moved on load)
     })
     .map(([slot, item]) => ({ slot, item }));
 }

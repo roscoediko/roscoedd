@@ -550,8 +550,8 @@ Each ★ recipe in this chapter names its component. For a ★ recipe that doesn
 
 | Size | Progress cost | Examples |
 |---|---|---|
-| **Small** | 1 | Bracers, gloves, belt, boots, ring, small device |
-| **Medium** | 2 | Helm, shoulders, legs, cloak, shield, one-handed weapon |
+| **Small** | 1 | Gloves, boots, ring, small device |
+| **Medium** | 2 | Helm, legs, cloak, shield, trinket, one-handed weapon |
 | **Large** | 3 | Chest armor, two-handed weapon, bow, crossbow, gun, staff |
 | **★ Rare** (any size) | 5 | Any rare recipe |
 | **★ Epic** (any size) | 15 | Any epic recipe |
@@ -583,7 +583,7 @@ Each ★ recipe in this chapter names its component. For a ★ recipe that doesn
 
 ### Examples
 
-- **Leather bracers.** A 6th-level rogue leatherworker at Journeyman (+6) takes 10 against DC 13. The result is 16, so +1 progress. Bracers are small (1), so they're **done in one long rest**.
+- **Leather gloves.** A 6th-level rogue leatherworker at Journeyman (+6) takes 10 against DC 13. The result is 16, so +1 progress. Gloves are small (1), so they're **done in one long rest**.
 - **A greatsword.** A 10th-level warrior blacksmith at Expert (+8) takes 10 against DC 16. The result is 18, so +1 per session. The greatsword is large (3), so it takes **3 long rests** or one downtime day. Rolling instead gives +2 on a 13 or higher (40%), but a setback on a 2 or lower (10%).
 - **Lionheart Helm (★ Epic).** A 15th-level Armorsmith (+10) must roll against DC 21. Each session is −1 (25%), +0 (25%), +1 (25%), +2 (20%) or +3 (5%), about **+0.55 progress** on average. 15 progress takes about **27 sessions** (around 9 downtime days, or a month of adventuring), or about 17 with a helper. It's a goal for a whole story arc.
 
@@ -757,7 +757,7 @@ Permanent enchantments on gear, wands and oils.
 | Weapon: Minor Striking | Journeyman | 2 Soul Dust + 1 Lesser Astral Essence | +1 weapon damage |
 | Enchanted Leather | Artisan | 1 Rugged Leather + 1 Lesser Eternal Essence | Crafting component (Leatherworking, Tailoring) |
 | Enchanted Thorium Bar | Artisan | 1 Thorium Bar + 3 Illusion Dust | Crafting component (Blacksmithing, Engineering) |
-| Bracers or Gloves: Strength, Agility, Stamina, Intellect or Spirit | Expert | 6 Vision Dust | +1 to that ability score |
+| Gloves: Strength, Agility, Stamina, Intellect or Spirit | Expert | 6 Vision Dust | +1 to that ability score |
 | Boots: Minor Speed | Expert | 2 Lesser Mystic Essence + 1 Large Radiant Shard | +5 ft speed |
 | Weapon: Striking | Expert | 4 Vision Dust + 1 Lesser Mystic Essence | +2 weapon damage |
 | Weapon: Fiery Weapon | Expert | 4 Vision Dust + 1 Lesser Mystic Essence + 1 Elemental Fire | Chance on hit (natural 19–20): +2d6 Fire damage |

@@ -35,9 +35,11 @@ You can benefit from one item in each slot:
 
 | Armor slots | Accessory slots | Weapon slots |
 |---|---|---|
-| Head, Shoulders, Chest, Wrists, Hands, Waist, Legs, Feet | Neck, Back (cloak), Ring ×2, Trinket ×2 | Main Hand, Off Hand (or shield), Ranged (or wand, relic, totem) |
+| Head, Chest, Hands, Legs, Feet | Back (cloak), Ring ×2, Trinket ×2 | Main Hand, Off Hand (or shield), Ranged (or wand, relic, totem) |
 
 **Your Chest slot item sets your armor type and base AC** (Armor, below). The other armor slots exist to hold suffixes and set pieces; they don't change your AC on their own.
+
+**Ten gear slots, not sixteen.** Classic's shoulders, wrists, waist and neck are folded in: bracers count as Hands, belts as Legs, shoulder pieces as Head, and amulets as Trinkets. Fewer slots means every piece you wear does something, and there's less to track at the table.
 
 ### Suffixes and Gear Points
 
