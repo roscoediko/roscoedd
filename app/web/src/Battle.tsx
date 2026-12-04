@@ -3,10 +3,12 @@
 
 import { useEffect, useMemo, useState } from "react";
 import {
+  areaOfMonsterFeature,
   buildMonster, conditionInfo, CONDITIONS, derive, exampleMonsters, roll,
   type Character, type EncounterEntry, type Grade, type MonsterAttack, type MonsterDef, type PremadeEncounter,
 } from "@azeroth/rules";
 import { call } from "./api";
+import { PlaceButton } from "./areaCast";
 import type { Ctx } from "./App";
 import { Bar } from "./CharacterList";
 import { LogPanel } from "./LogPanel";
@@ -140,7 +142,15 @@ export function MonsterPanel({ ctx, x, op }: { ctx: Ctx; x: EncounterEntry; op: 
       {m.features.length > 0 && (
         <>
           <h4>Features</h4>
-          {m.features.map((f, i) => <p key={i} className="small"><strong>{f.name}.</strong> {f.text}</p>)}
+          {m.features.map((f, i) => {
+            const ar = areaOfMonsterFeature(f);
+            return (
+              <div key={i}>
+                <p className="small"><strong>{f.name}.</strong> {f.text}</p>
+                {ar && <PlaceButton ctx={ctx} area={ar} source={{ kind: "monster", entryKey: x.key, feature: f.name }} who={m.name} label={`📍 Place ${ar.name}`} />}
+              </div>
+            );
+          })}
         </>
       )}
 

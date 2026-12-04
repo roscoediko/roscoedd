@@ -516,3 +516,15 @@ table.renown td { padding: 6px 4px; border-bottom: 1px solid var(--line); vertic
 .s-hated, .s-hostile { color: #ff6b6b; } .s-unfriendly { color: #ff9f5a; } .s-neutral { color: #e8d27a; }
 .s-friendly, .s-honored { color: #7fd36b; } .s-revered, .s-exalted { color: #5fd3c8; }
 .good-text { color: #7fd36b; } .nowrap { white-space: nowrap; }
+
+/* Casting an area spell on the map */
+.place-area { display: inline-flex; align-items: center; gap: 6px; border-color: var(--ac); }
+.place-area .swatch, .cast-banner .swatch { width: 12px; height: 12px; border-radius: 50%; background: var(--ac); box-shadow: 0 0 6px var(--ac); flex: none; }
+.cast-banner { position: absolute; left: 50%; top: 56px; transform: translateX(-50%); z-index: 30; display: flex; gap: 10px; align-items: center;
+  max-width: min(560px, calc(100% - 32px)); padding: 8px 12px; border-radius: 10px; background: rgba(15, 12, 8, 0.92); color: #f3e9d2; border: 1px solid var(--ac); }
+.cast-range, .cast-caught { position: absolute; left: 0; top: 0; pointer-events: none; }
+.cast-range circle { fill: none; stroke: #f3e9d2; stroke-opacity: 0.55; stroke-width: 3; stroke-dasharray: 10 8; }
+.cast-caught circle { fill: none; stroke-width: 4; }
+.cast-caught circle.foe { stroke: #ff4d4d; }
+.cast-caught circle.ally { stroke: #ffd75a; stroke-dasharray: 6 4; }
+.area-result { border-left: 3px solid var(--line, #6b5a40); padding-left: 8px; margin: 6px 0; }

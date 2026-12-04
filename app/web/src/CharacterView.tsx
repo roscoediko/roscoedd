@@ -17,6 +17,8 @@ import { ClassPanel } from "./ClassPanel";
 import { LevelUpDialog } from "./LevelUp";
 import { variantsFor, formsFor, ASPECTS } from "@azeroth/rules";
 import { useEffect } from "react";
+import { areaOfAbility } from "@azeroth/rules";
+import { PlaceButton } from "./areaCast";
 import { itemInfo, supportOf as supportFor, wellFedEffects as wellFed } from "@azeroth/rules";
 const itemInfoOf = (ctx: Ctx, i: { name: string; ref?: string }) => itemInfo(ctx.data, i).detail;
 
@@ -533,7 +535,9 @@ function AbilityList({ ctx, c, sheet, compact, target, onAttack }: {
                 {a.cost?.more && (
                   <input className="num tiny" type="number" min={0} value={extra[a.id] ?? 0} onChange={(e) => setExtra({ ...extra, [a.id]: Number(e.target.value) })} aria-label="Extra Rage" title="Extra Rage" />
                 )}
-                {k.spellAttack && !st && onAttack && !supportOf(a) ? (
+                {areaOfAbility(k, sheet.dc) ? (
+                  <PlaceButton ctx={ctx} area={areaOfAbility(k, sheet.dc)!} source={{ kind: "ability", characterId: c.id, id: a.id }} who={c.name} disabled={!!st} label={st ?? "📍 Place"} />
+                ) : k.spellAttack && !st && onAttack && !supportOf(a) ? (
                   <button className="primary" onClick={() => onAttack(k)}>Cast</button>
                 ) : k.attack && !st && onAttack ? (
                   <button className="primary" onClick={() => {

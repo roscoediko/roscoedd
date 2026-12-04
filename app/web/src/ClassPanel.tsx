@@ -2,7 +2,8 @@
 // show up on the rest of the party's sheets as buffs.
 
 import { useState } from "react";
-import { boonCost, boonDice, boonsFor, type Boon, type Character } from "@azeroth/rules";
+import { areaOfBoon, boonCost, boonDice, boonRank, boonsFor, derive, type Boon, type Character } from "@azeroth/rules";
+import { PlaceButton } from "./areaCast";
 import { call } from "./api";
 import type { Ctx } from "./App";
 import { TargetPicker } from "./Target";
@@ -96,6 +97,11 @@ function TotemRows({ ctx, c, act }: { ctx: Ctx; c: Character; act: (a: Record<st
                 </button>
               ))}
             </div>
+            {list.some((b) => areaOfBoon(b, 1, 10)) && (
+              <div className="chips">
+                {list.map((b) => { const ar = areaOfBoon(b, boonRank(c.level), derive(c, ctx.data).dc); return ar ? <PlaceButton key={b.id} ctx={ctx} area={ar} source={{ kind: "totem", characterId: c.id, id: b.id }} who={c.name} label={`📍 Place ${b.name.replace(" Totem", "")}`} /> : null; })}
+              </div>
+            )}
             {active && <p className="small muted"><strong>{active.name}.</strong> {atRank(active, c.level)}</p>}
           </div>
         );

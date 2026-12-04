@@ -626,7 +626,8 @@ export function createVtt({ data, store, broadcast, pushLog, setEncounter, saveC
           if (far > area.range + feet / 2) throw new VttError(400, `${area.name} reaches ${area.range} ft; that's ${Math.round(far / 5) * 5} ft away.`);
         }
         if (paid) saveCharacter(paid);
-        s.templates ??= [];
+        // A blast is over in an instant: the last one stays (to read what it did) until the next spell lands.
+        s.templates = (s.templates ?? []).filter((x) => !x.area || x.area.lasting);
         if (s.templates.length >= 30) s.templates.shift();
         const t: Template = {
           id: newId(), kind: area.shape, x: Math.round(x * 2) / 2, y: Math.round(y * 2) / 2, size, angle, color: area.color,

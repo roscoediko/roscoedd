@@ -110,6 +110,9 @@ describe("area spells on the map", () => {
     expect(boom.json.template).toMatchObject({ label: "Dynamite", color: "#ff7a2a", size: 10, area: { side: "monsters" } });
     expect(boom.json.template.result.join(" ")).toMatch(/Frosty \(save \d+: (made it|failed)\): \d+ damage/);
     expect((await call(`/characters/${mage.id}`, ana)).json.character.state.hp).toBeLessThan(before);
+    // Blasts don't linger: Frost Nova's template went when the Dynamite landed; Blizzard (lasting) stays.
+    const labels = (await call("/vtt", dm)).json.vtt.scenes.find((x: any) => x.id === scene).templates.map((x: any) => x.label);
+    expect(labels).toEqual(["Blizzard", "Dynamite"]);
     // The thrower itself isn't caught in its own blast.
     expect(boom.json.template.result.join(" ")).not.toMatch(/Ghoul/);
   });

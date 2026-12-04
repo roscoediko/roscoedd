@@ -4,6 +4,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { WeatherLayer } from "./MapWeather";
+import { areaSummary, startCast, usePendingCast } from "./areaCast";
 import {
   AURA_COLORS, AURA_SIZES, WEATHER_KINDS, burnKey, burnText, conditionInfo, derive, distance3d, monsterFamily, distanceFeet, fogged, inArea, LIGHTS, lightPreset, simplify, tokenSeen, distToSegment, LAYERS, leavesReach, sceneSquares, templateCells, TEMPLATE_KINDS, tokenFogged, tokensInTemplate, TOKEN_COLORS,
   type Layer, type SceneView, type Template, type TemplateKind, type TokenView,
@@ -283,6 +284,9 @@ function Board({ ctx, scene: full, run, onError, screen, aligning, onAligned }: 
   const [areaSize, setAreaSize] = useState(20);
   const [areaDraft, setAreaDraft] = useState<Omit<Template, "id" | "by" | "byName" | "color"> | null>(null);
   const [selTemplate, setSelTemplate] = useState<string | null>(null);
+  // An area spell picked on a sheet (or the battle screen), following the pointer until it's dropped.
+  const casting = usePendingCast();
+  const [castAt, setCastAt] = useState<Pt | null>(null);
   const [warning, setWarning] = useState("");
   // The DM's group selection (Shift-click tokens, or Shift-drag a box), moved together.
   const [multi, setMulti] = useState<string[]>([]);
@@ -411,11 +415,44 @@ function Board({ ctx, scene: full, run, onError, screen, aligning, onAligned }: 
   // ----- pointer handling: pan, pinch, drag tokens, ruler, long-press ping
   const pointers = useRef(new Map<number, Pt>());
   const gesture = useRef<null | {
-    kind: "pan" | "token" | "ruler" | "pinch" | "resize" | "fog" | "area" | "wall" | "pen" | "align" | "zone" | "box";
+    kind: "pan" | "token" | "ruler" | "pinch" | "resize" | "fog" | "area" | "wall" | "pen" | "align" | "zone" | "box" | "cast";
     start: Pt; startView: View; id?: string; grab?: Pt; moved: boolean; pressTimer?: number; pinch?: { d: number; mid: Pt };
     /** Resizing an overlay: its shape (height ÷ width) to keep. */ aspect?: number;
   }>(null);
   const lastTap = useRef<{ id: string; at: number } | null>(null);
+
+  // ----- casting an area spell: the ghost follows the pointer (around the caster for "self" spells)
+  const castTok = casting ? scene.tokens.find((t) => (casting.source.kind === "monster" ? t.entryKey === casting.source.entryKey : t.characterId === casting.source.characterId)) : undefined;
+  const ghostAt = (at: Pt | null): (Template & { far?: number }) | null => {
+    if (!casting || !at) return null;
+    const a = casting.area, feet = g.feet || 5;
+    let x = at.x, y = at.y, size = a.size, angle = 0, far: number | undefined;
+    if (a.origin === "self") {
+      if (!castTok) return null;
+      const cx = castTok.x + castTok.size / 2, cy = castTok.y + castTok.size / 2;
+      angle = Math.round((Math.atan2(at.y - cy, at.x - cx) * 180) / Math.PI);
+      if (a.shape === "circle" || a.shape === "square") { x = cx; y = cy; size = a.size + (castTok.size * feet) / 2; }
+      else { const r = (angle * Math.PI) / 180; x = cx + (Math.cos(r) * castTok.size) / 2; y = cy + (Math.sin(r) * castTok.size) / 2; }
+    } else if (castTok && a.range) {
+      far = Math.max(0, Math.hypot(at.x - (castTok.x + castTok.size / 2), at.y - (castTok.y + castTok.size / 2)) - castTok.size / 2) * feet;
+    }
+    return { id: "cast", kind: a.shape, x: Math.round(x * 2) / 2, y: Math.round(y * 2) / 2, size, angle, color: a.color, by: "", byName: "", label: a.name, far };
+  };
+  const ghost = ghostAt(castAt);
+  const outOfRange = !!(ghost?.far != null && casting?.area.range && ghost.far > casting.area.range + (g.feet || 5) / 2);
+  const caughtNow = ghost ? tokensInTemplate(scene, ghost, scene.tokens).filter((t) => t.id !== castTok?.id && t.layer !== "gm") : [];
+  const castSide = casting?.source.kind === "monster" ? "monster" : "character";
+  const alliesCaught = caughtNow.filter((t) => t.kind === castSide);
+  useEffect(() => { if (casting) { setDrawer(null); setTool("move"); setSelTemplate(null); } else setCastAt(null); }, [casting]);
+  const dropCast = (at: Pt) => {
+    const gh = ghostAt(at);
+    if (!casting || !gh) { if (casting?.area.origin === "self") onError(`${casting.who} needs a token on this map.`); return; }
+    if (outOfRange && gh.far != null && gh.far > (casting.area.range ?? 0) + (g.feet || 5) / 2) { onError(`${casting.area.name} reaches ${casting.area.range} ft; that's ${Math.round(gh.far / 5) * 5} ft away.`); return; }
+    const c = casting;
+    call<{ template: Template }>("/vtt", "POST", { op: "castArea", sceneId: scene.id, source: c.source, x: gh.x, y: gh.y, angle: gh.angle })
+      .then((r) => { startCast(null); setSelTemplate(r.template.id); setSelected(null); })
+      .catch((err) => onError((err as Error).message));
+  };
 
   const onDown = (e: React.PointerEvent, token?: TokenView) => {
     // Touching the map takes the keyboard back from any box (so shortcuts work after picking from a list).
@@ -437,6 +474,7 @@ function Board({ ctx, scene: full, run, onError, screen, aligning, onAligned }: 
     e.stopPropagation();
     const start = { x: e.clientX, y: e.clientY };
     const at = toSquares(e.clientX, e.clientY);
+    if (casting) { gesture.current = { kind: "cast", start, startView: viewRef.current, moved: false }; setCastAt(at); return; }
     if (aligning && dm) {
       const p = toMapPx(e.clientX, e.clientY);
       gesture.current = { kind: "align", start, startView: viewRef.current, moved: true };
@@ -529,6 +567,7 @@ function Board({ ctx, scene: full, run, onError, screen, aligning, onAligned }: 
   };
 
   const onMove = (e: React.PointerEvent) => {
+    if (casting && (e.pointerType === "mouse" || pointers.current.size === 1)) setCastAt(toSquares(e.clientX, e.clientY));
     if (!pointers.current.has(e.pointerId)) return;
     pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
     const gs = gesture.current;
@@ -599,6 +638,7 @@ function Board({ ctx, scene: full, run, onError, screen, aligning, onAligned }: 
     pointers.current.delete(e.pointerId);
     const gs = gesture.current;
     if (!gs) return;
+    if (gs.kind === "cast") { gesture.current = null; dropCast(toSquares(e.clientX, e.clientY)); return; }
     if (gs.kind === "pinch") { if (pointers.current.size === 0) gesture.current = null; return; }
     gesture.current = null;
     clearTimeout(gs.pressTimer);
@@ -752,6 +792,7 @@ function Board({ ctx, scene: full, run, onError, screen, aligning, onAligned }: 
     const tools: Record<string, Tool> = { m: "move", r: "ruler", p: "ping", a: "area", d: "draw", ...(dm ? { f: "fog", w: "walls", l: "light" } : {}) };
     const k = e.key.toLowerCase();
     if (tools[k]) { setTool(tools[k]); return; }
+    if (e.key === "Escape" && casting) { startCast(null); return; }
     if (e.key === "Escape") { setSelected(null); setMulti([]); setRuler(null); setBoxSel(null); setDrawer(null); return; }
     if (e.key === "+" || e.key === "=") { zoomAt(1.25); return; }
     if (e.key === "-" || e.key === "_") { zoomAt(1 / 1.25); return; }
@@ -1034,6 +1075,17 @@ function Board({ ctx, scene: full, run, onError, screen, aligning, onAligned }: 
 
           {(scene.templates ?? []).map((tp) => <TemplateShape key={tp.id} scene={scene} t={tp} selected={selTemplate === tp.id} />)}
           {areaDraft && <TemplateShape scene={scene} t={{ ...areaDraft, id: "draft", color: "#e67e22", by: "", byName: "" }} selected />}
+          {casting && castTok && casting.area.origin === "point" && casting.area.range && (
+            <svg className="cast-range" width={scene.width} height={scene.height} aria-hidden>
+              <circle cx={g.offsetX + (castTok.x + castTok.size / 2) * g.size} cy={g.offsetY + (castTok.y + castTok.size / 2) * g.size} r={(casting.area.range / g.feet + castTok.size / 2) * g.size} />
+            </svg>
+          )}
+          {ghost && <TemplateShape scene={scene} t={outOfRange ? { ...ghost, color: "#888888" } : ghost} selected />}
+          {ghost && caughtNow.length > 0 && (
+            <svg className="cast-caught" width={scene.width} height={scene.height} aria-hidden>
+              {caughtNow.map((t) => <circle key={t.id} className={t.kind === castSide ? "ally" : "foe"} cx={g.offsetX + (t.x + t.size / 2) * g.size} cy={g.offsetY + (t.y + t.size / 2) * g.size} r={(t.size / 2) * g.size + 4} />)}
+            </svg>
+          )}
           <LightingLayer scene={scene} viewers={lightViewers} see={dm && seeAs === "dm"} memory={memory} />
           {vision && <DarknessLayer scene={scene} viewers={vision} opacity={dm ? 0.78 : 1} memory={memory} />}
           {scene.fog?.enabled && <FogLayer scene={scene} see={dm} />}
@@ -1073,6 +1125,21 @@ function Board({ ctx, scene: full, run, onError, screen, aligning, onAligned }: 
       </div>
 
       {warning && <div className="map-warning" role="status">⚠ {warning}</div>}
+      {casting && (
+        <div className="cast-banner" role="status" style={{ ["--ac" as string]: casting.area.color }}>
+          <span className="swatch" aria-hidden />
+          <span className="grow">
+            <strong>{casting.who}: {casting.area.name}</strong> <span className="small">· {areaSummary(casting.area)}</span><br />
+            <span className="small">
+              {casting.area.origin === "self" && !castTok ? `${casting.who} isn't on this map.`
+                : outOfRange ? `Out of range (${Math.round((ghost?.far ?? 0) / 5) * 5} ft).`
+                : ghost ? `${caughtNow.length} caught${alliesCaught.length && casting.area.targets === "all" ? ` · ⚠ ${alliesCaught.length} of your side too` : alliesCaught.length && casting.area.targets === "enemies" ? ` (${alliesCaught.length} ally unharmed)` : ""}. Click to cast · Esc to cancel.`
+                : casting.area.origin === "self" ? "Point where it goes, then click." : "Move over the map, then click where it lands."}
+            </span>
+          </span>
+          <button className="small ghost" onClick={() => startCast(null)}>Cancel</button>
+        </div>
+      )}
       {auto && dm && (
         <div className="align-panel card auto-walls">
           <strong>✨ Auto-walls from the picture</strong>
@@ -1276,7 +1343,7 @@ function TemplateShape({ scene, t, selected }: { scene: SceneView; t: Template; 
     <svg className={`template-svg ${selected ? "sel" : ""}`} width={scene.width} height={scene.height} style={{ ["--ac" as string]: t.color }}>
       {cells.map((c) => <rect key={`${c.x},${c.y}`} className="cell" x={g.offsetX + c.x * g.size} y={g.offsetY + c.y * g.size} width={g.size} height={g.size} />)}
       <g className="outline">{outline}</g>
-      <text x={g.offsetX + t.x * g.size + 6} y={g.offsetY + t.y * g.size - 6} fontSize={Math.max(14, g.size * 0.3)}>{t.size} ft{t.byName ? ` · ${t.byName}` : ""}</text>
+      <text x={g.offsetX + t.x * g.size + 6} y={g.offsetY + t.y * g.size - 6} fontSize={Math.max(14, g.size * 0.3)}>{t.label ? `${t.label} · ` : ""}{t.size} ft{t.byName ? ` · ${t.byName}` : ""}</text>
     </svg>
   );
 }
@@ -1284,7 +1351,7 @@ function TemplateShape({ scene, t, selected }: { scene: SceneView; t: Template; 
 /** Who's caught in an area, and (for the DM) damage or healing for all of them, half for those who saved. */
 function TemplatePanel({ ctx, scene, t, onClose }: { ctx: Ctx; scene: SceneView; t: Template; onClose: () => void }) {
   const dm = ctx.account.role === "dm";
-  const caught = tokensInTemplate(scene, t, scene.tokens);
+  const caught = tokensInTemplate(scene, t, scene.tokens).filter((x) => !t.area || (x.characterId ?? x.entryKey) !== t.area.caster);
   const [saved, setSaved] = useState<string[]>([]);
   const [amount, setAmount] = useState("");
   const [dice, setDice] = useState("");
@@ -1312,19 +1379,30 @@ function TemplatePanel({ ctx, scene, t, onClose }: { ctx: Ctx; scene: SceneView;
   return (
     <div className="token-panel card template-panel">
       <div className="row between">
-        <strong>{TEMPLATE_KINDS.find((k) => k.id === t.kind)?.name.split(" (")[0]} · {t.size} ft</strong>
+        <strong>{t.label ? `${t.label} · ` : ""}{TEMPLATE_KINDS.find((k) => k.id === t.kind)?.name.split(" (")[0]} · {t.size} ft</strong>
         <button className="ghost small" onClick={onClose} aria-label="Close">✕</button>
       </div>
       <p className="muted small">Placed by {t.byName}. {caught.length ? `Caught: ${caught.length}` : "Nobody inside."}</p>
+      {t.area && (
+        <div className="area-result">
+          <p className="small">{t.area.save ? `DC ${t.area.save.dc} ${t.area.save.ability.toUpperCase()} save${t.area.save.half ? " for half" : ""}` : "No save"}{t.area.dice ? ` · ${t.area.dice} ${t.area.school}` : ""}{t.area.heal ? ` · heals ${t.area.heal}` : ""}{t.area.condition ? ` · ${t.area.condition}` : ""}</p>
+          {t.result && <ul className="plain small">{t.result.map((l, i) => <li key={i}>{l}</li>)}</ul>}
+          {t.area.lasting && (dm || t.by === ctx.account.id) && (
+            <button className="small primary" onClick={() => call("/vtt", "POST", { op: "pulseArea", sceneId: scene.id, templateId: t.id }).catch((e) => setDone((e as Error).message))}>
+              {/totem/i.test(t.area.name) ? "Totem goes off (start of turn)" : "Continue (roll again)"}
+            </button>
+          )}
+        </div>
+      )}
       <ul className="plain caught">
         {caught.map((x) => (
           <li key={x.id} className="row between">
             <span>{x.name}{x.hp != null ? <span className="muted small"> {x.hp}/{x.hpMax}</span> : null}</span>
-            {dm && <label className="row small"><input type="checkbox" checked={saved.includes(x.id)} onChange={(e) => setSaved(e.target.checked ? [...saved, x.id] : saved.filter((y) => y !== x.id))} /> saved (half)</label>}
+            {dm && !t.area && <label className="row small"><input type="checkbox" checked={saved.includes(x.id)} onChange={(e) => setSaved(e.target.checked ? [...saved, x.id] : saved.filter((y) => y !== x.id))} /> saved (half)</label>}
           </li>
         ))}
       </ul>
-      {dm && caught.length > 0 && (
+      {dm && !t.area && caught.length > 0 && (
         <>
           <div className="row wrap">
             <input className="num" inputMode="numeric" value={amount} onChange={(e) => setAmount(e.target.value.replace(/\D/g, ""))} placeholder="Amount" aria-label="Amount" />
