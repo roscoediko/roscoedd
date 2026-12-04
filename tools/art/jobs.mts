@@ -9,7 +9,7 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { PLANS, PLAN_ART, MATERIALS, catalog, itemInfo, recipeOutputs, shopItems, startingGear, isGearRecipe, type GameData } from "../../app/rules/src/index.ts";
+import { FACTION_REWARDS, RENOWN_FACTIONS, PLANS, PLAN_ART, MATERIALS, catalog, itemInfo, recipeOutputs, shopItems, startingGear, isGearRecipe, type GameData } from "../../app/rules/src/index.ts";
 import { data } from "../../app/rules/test/fixtures.ts";
 import { monsterArtSlug } from "../../app/rules/src/art.ts";
 
@@ -62,6 +62,13 @@ for (const m of MATERIALS) addItem(m.name, `mat:${m.id}`);
 for (const p of d.professions) for (const r of p.recipes) if (!isGearRecipe(r) && !/^(Chest|Weapon|Cloak|Boots|Gloves|Bracers or Gloves):/.test(r.name)) for (const o of recipeOutputs(d, r)) addItem(o.name, o.ref);
 for (const cls of Object.values(d.classes)) for (const kit of ["a"] as const) for (const it of startingGear(cls as any, kit, undefined, d).inventory) addItem(it.name, it.ref);
 for (const plan of PLANS) for (const ch of plan.chapters) for (const e of ch.encounters) for (const foe of e.foes) for (const dr of foe.drops ?? []) addItem(dr.name, dr.ref);
+// Faction quartermasters' gear: named for the faction, so the icon gets its look.
+for (const r of FACTION_REWARDS) {
+  const slug = slugOf(r.name);
+  if (!slug || items.has(slug)) continue;
+  const f = RENOWN_FACTIONS.find((x) => x.id === r.faction)?.name ?? r.faction;
+  items.set(slug, { name: r.name, detail: `A ${r.loot.quality} ${r.loot.slot ?? "item"} from the ${f} quartermaster, in ${f}'s colours and style. ${r.loot.text ?? ""}` });
+}
 const icons: Job[] = [...items.entries()].map(([slug, it]) => ({
   id: `items/${slug}`, out: `app/web/src/icons/items/${slug}.webp`, px: 256, crop: "square", quality: "low",
   prompt: ICON + `The item: ${it.name}. ${it.detail.replace(/\s+/g, " ").slice(0, 400)}`,

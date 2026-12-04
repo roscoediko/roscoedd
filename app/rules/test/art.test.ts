@@ -8,7 +8,7 @@ import { data } from "./fixtures";
 
 const ROOT = join(__dirname, "../../..");
 /** Icons OpenAI's image filter refused three times: they keep their drawn icon (a reworded prompt isn't tried). */
-const REFUSED = new Set(["items/rough-copper-bomb"]);
+const REFUSED = new Set<string>(); // OpenAI once refused the Rough Copper Bomb; a later run with the same prompt painted it
 const jobs = (f: string) => (existsSync(join(ROOT, "art/jobs", f)) ? JSON.parse(readFileSync(join(ROOT, "art/jobs", f), "utf8")) : null);
 
 describe("painted art", () => {
