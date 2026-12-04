@@ -85,11 +85,11 @@ export const CLASS_RULES: Record<string, ClassRules> = {
     trackers: () => [],
     spiritualFlow: true,
   },
-  // Chapter 4, Mage: Mana = Base Mana + Intellect modifier (+ Intellect score at 20th, Archmage).
+  // Chapter 4, Mage: Mana = Base Mana + 2 + Intellect modifier (+ Intellect score at 20th, Archmage).
   mage: {
     resource: "mana",
     resourceName: "Mana",
-    maxResource: (c, cls, mod, score) => tableColumn(cls, c.level, "Base Mana") + mod("int") + (c.level >= 20 ? score("int") : 0),
+    maxResource: (c, cls, mod, score) => tableColumn(cls, c.level, "Base Mana") + 2 + mod("int") + (c.level >= 20 ? score("int") : 0),
     castingAbility: "int",
     rankLevels: [5, 11],
     trackers: (c) => (c.level >= 2 ? [{ id: "conjured-refreshment", name: "Conjured Refreshment", max: 1, reset: "long", featureId: "conjured-refreshment" }] : []),
@@ -112,11 +112,11 @@ export const CLASS_RULES: Record<string, ClassRules> = {
     rankLevels: [5, 11],
     trackers: () => [],
   },
-  // Chapter 4, Paladin: Mana = Base Mana + Spirit modifier (+ Spirit score at 20th, Avatar of the Light).
+  // Chapter 4, Paladin: Mana = Base Mana − 6 + Spirit modifier (+ Spirit score at 20th, Avatar of the Light).
   paladin: {
     resource: "mana",
     resourceName: "Mana",
-    maxResource: (c, cls, mod, score) => tableColumn(cls, c.level, "Base Mana") + mod("spi") + (c.level >= 20 ? score("spi") : 0),
+    maxResource: (c, cls, mod, score) => Math.max(0, tableColumn(cls, c.level, "Base Mana") - 6 + mod("spi")) + (c.level >= 20 ? score("spi") : 0),
     castingAbility: "spi",
     rankLevels: [5, 11],
     trackers: () => [],

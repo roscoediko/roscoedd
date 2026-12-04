@@ -49,7 +49,7 @@ Mages are pure spellcasters. They wear cloth, carry wands, and run on a deep poo
 
 ### 1st Level: Mana
 
-You have a pool of Mana (see Mana in Chapter 2). Your maximum is your Base Mana plus your Intellect modifier. You recover Mana through Spirit Regeneration in combat, by drinking during a short rest, and fully on a long rest.
+You have a pool of Mana (see Mana in Chapter 2). Your maximum is your Base Mana plus 2 plus your Intellect modifier. You recover Mana through Spirit Regeneration in combat, by drinking during a short rest, and fully on a long rest.
 
 ### 1st Level: Spellcasting
 

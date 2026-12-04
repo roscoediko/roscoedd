@@ -5,12 +5,12 @@ import {
 import { data, make } from "./fixtures";
 
 describe("mage", () => {
-  it("Mana from Intellect; Frost Armor sets AC 13 + Agi; Archmage adds the Int score", () => {
+  it("Mana from Intellect (Base + 2 + Int); Frost Armor sets AC 13 + Agi; Archmage adds the Int score", () => {
     let m = make("mage", 1, { int: 16, agi: 14 }, { equipment: { armor: "robe-or-vestments" } });
-    expect(derive(m, data).resource.max).toBe(10 + 3);
+    expect(derive(m, data).resource.max).toBe(10 + 2 + 3);
     m = useAbility(m, data, "frost-armor").character;
     expect(derive(m, data).ac).toBe(15);
-    expect(derive(make("mage", 20, { int: 20 }), data).resource.max).toBe(48 + 5 + 20);
+    expect(derive(make("mage", 20, { int: 20 }), data).resource.max).toBe(48 + 2 + 5 + 20);
   });
   it("one armor spell at a time", () => {
     let m = make("mage", 12, {});
