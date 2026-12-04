@@ -4,3 +4,4 @@ node_modules/
 app/campaign/
 app/web/dist/
 app/e2e/maps/out/
+art/icons-full/

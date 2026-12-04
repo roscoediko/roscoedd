@@ -12,6 +12,29 @@ to a classic MMO bag. Any picture you add replaces the drawing for that kind of 
 
 Then send them to me (or commit them) and I'll rebuild. There's nothing else to set up.
 
+## Automatic: OpenAI's image API
+
+Instead of copying them over from ChatGPT by hand, Claude can make them all with `tools/icons/generate.py`:
+
+1. Get an API key at platform.openai.com. API use is billed separately from a ChatGPT subscription, a few
+   cents per image.
+2. Add it to the cloud environment: open the environment menu in the session's title bar, choose **Edit**, then
+   **Network secrets**, and add host `api.openai.com` with your key. On your own computer, set `OPENAI_API_KEY` instead.
+3. In a **new** session, ask: *"Make the item icons with tools/icons/generate.py: one test icon first, then the rest."*
+
+To run it by hand:
+
+```bash
+python3 tools/icons/generate.py --only sword
+```
+
+```bash
+python3 tools/icons/generate.py
+```
+
+The first command makes one test icon; the second makes every icon that's still missing. Then rebuild the web
+app. Add `--force` to redo icons that already exist and `--quality high` for more detail.
+
 ## The prompt (paste this first)
 
 > I'm making original inventory icons for a fantasy tabletop RPG app. Please paint one icon per image in a
