@@ -19,6 +19,7 @@ import {
   type Encounter, type MonsterDef, type PremadeEncounter, shortRest, startCombat, takeDamage, toggleCondition, useAbility, useTracker,
   cleanLoot, scoreChoiceProblems, supportCast, type Character, type GameData, type Result, unpack, repairInventory,
   wearFromHit, wearWeapon, wearFromDeath, wearGear, repair, repairBill,
+  allChosen, lootRollLine, resolveLootRoll, type LootRoll,
   PLANS, PLAN_ART, MAP_COLS, MAP_ROWS, builtInMonsterArt, defaultGrid, TOKEN_COLORS, planEncounterGroups, type CampaignPlan, QUEST_LIBRARY, buildLibraryQuest, libraryChain, acceptQuest, abandonQuest, cleanQuest, completeQuest, creditKill, publicQuest, requestTurnIn, setObjective, type Quest,
 } from "@azeroth/rules";
 import { newId, publicAccount, type Account, type Handout, type PortraitRequest, type SceneSetup, type Sound, type Store } from "./store";
@@ -330,6 +331,28 @@ export function createApp(store: Store, data: GameData, webDir: string, loadBook
   function pushLog(text: string, from: string) {
     for (const s of sockets) send(s.ws, { type: "log", at: Date.now(), from, text });
   }
+  // Need / Greed / Pass rolls open right now (they end when everyone has chosen, or the DM rolls them).
+  const lootRolls = new Map<string, LootRoll>();
+  /** Would this item fit in the hero's bags? */
+  const fits = (c: Character, item: LootRoll["item"]) => {
+    const t = structuredClone(c);
+    const before = t.inventory.length;
+    addItem(t, item);
+    return !(t.inventory.length > before && t.inventory.length > MAX_INVENTORY);
+  };
+  function finishLootRoll(r: LootRoll): LootRoll {
+    lootRolls.delete(r.id);
+    r.result = resolveLootRoll(r, Math.random, (id) => { const c = store.getCharacter(id); return !!c && fits(c, r.item); });
+    if (r.result.winner) {
+      const c = structuredClone(store.getCharacter(r.result.winner)!);
+      addItem(c, structuredClone(r.item));
+      store.saveCharacter(c);
+      pushCharacter(c);
+    }
+    for (const sock of sockets) send(sock.ws, { type: "lootRollDone", roll: r });
+    pushLog(lootRollLine(r), "Loot");
+    return r;
+  }
   const vtt = createVtt({
     data, store, pushLog,
     setEncounter: (e) => setEncounter(e, true, false),
@@ -637,6 +660,7 @@ export function createApp(store: Store, data: GameData, webDir: string, loadBook
   function switchCampaign(id: string) {
     store.switchTo(id);
     vtt.resetCampaign();
+    lootRolls.clear(); // rolls belong to the old campaign's heroes
     for (const s of sockets) { send(s.ws, { type: "music", playing: null }); send(s.ws, { type: "talking", npc: null }); }
   }
 
@@ -885,6 +909,7 @@ export function createApp(store: Store, data: GameData, webDir: string, loadBook
       let r;
       try { r = store.restore(buf, { name: acc.name, token }); } catch (e) { if (e instanceof BackupError) throw new HttpError(400, e.message); throw e; }
       vtt.resetCampaign();
+      lootRolls.clear();
       for (const sock of sockets) { send(sock.ws, { type: "music", playing: null }); send(sock.ws, { type: "talking", npc: null }); send(sock.ws, { type: "campaign" }); }
       if (r.signedIn) pushLog(`${acc.name} put back a backup from ${new Date(Number(r.manifest.at) || Date.now()).toLocaleString()}.`, "Table");
       return json(200, { signedIn: r.signedIn, undo: r.undo, at: r.manifest.at });
@@ -1304,6 +1329,42 @@ export function createApp(store: Store, data: GameData, webDir: string, loadBook
       pushLog(b.kind === "long" ? `${acc.name}: the party takes a long rest.` : `${acc.name}: the party takes a short rest. Spend Hit Dice and eat on your Rest tab.`, acc.name);
       for (const s of sockets) send(s.ws, { type: "rest", kind: b.kind === "long" ? "long" : "short" });
       return json(200, {});
+    }
+    // ----- Need / Greed / Pass: the DM puts an item up for rolls; each player chooses for their heroes; the app rolls
+    if (path === "/api/loot/rolls" && method === "GET") return json(200, { rolls: [...lootRolls.values()] });
+    if (path === "/api/loot/rolls" && method === "POST") {
+      if (acc.role !== "dm") throw new HttpError(403, "Only the DM puts loot up for rolls.");
+      const b = await body(req);
+      const item = normalizeInventory([b.item], data)[0];
+      if (!item) throw new HttpError(400, "Which item?");
+      const ids = strList(b.characterIds);
+      const heroes = (ids.length ? ids.map((id) => store.getCharacter(id)).filter((c): c is Character => !!c) : partyChars())
+        .map((c) => ({ id: c.id, name: c.name, owner: c.owner }));
+      if (!heroes.length) throw new HttpError(400, "No one to roll.");
+      const { uid: _uid, ...rest } = item;
+      const r: LootRoll = { id: newId(), item: rest, heroes, choices: {}, openedAt: Date.now() };
+      lootRolls.set(r.id, r);
+      for (const sock of sockets) send(sock.ws, { type: "lootRoll", roll: r });
+      pushLog(`${r.item.name} is up for rolls: Need, Greed or Pass.`, acc.name);
+      return json(200, { roll: r });
+    }
+    const lr = path.match(/^\/api\/loot\/rolls\/([a-f0-9]+)(\/finish)?$/);
+    if (lr && method === "POST") {
+      const r = lootRolls.get(lr[1]);
+      if (!r) throw new HttpError(404, "That roll is over.");
+      if (lr[2]) {
+        if (acc.role !== "dm") throw new HttpError(403, "Only the DM can roll it now.");
+        return json(200, { roll: finishLootRoll(r) });
+      }
+      const b = await body(req);
+      const hero = r.heroes.find((h) => h.id === b.characterId);
+      if (!hero) throw new HttpError(404, "That hero isn't rolling for this.");
+      if (acc.role !== "dm" && hero.owner !== acc.id) throw new HttpError(403, "Choose for your own hero.");
+      if (b.choice !== "need" && b.choice !== "greed" && b.choice !== "pass") throw new HttpError(400, "Need, Greed or Pass?");
+      r.choices[hero.id] = b.choice;
+      if (allChosen(r)) return json(200, { roll: finishLootRoll(r) });
+      for (const sock of sockets) send(sock.ws, { type: "lootRoll", roll: r });
+      return json(200, { roll: r });
     }
     // DM: hand out loot. Each item goes into a character's bags; coins are added to their purse.
     if (path === "/api/loot/give" && method === "POST") {

@@ -1,12 +1,12 @@
 // The DM's loot window: roll a pile from the monsters in the fight (Chapter 8 guidelines), look it over,
 // let players roll for items, then hand everything out in one tap. Coins split evenly.
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
-  formatMoney, generateLoot, itemInfo, makeGear, roll,
+  formatMoney, generateLoot, itemInfo, makeGear, type LootRoll,
   type GearSlot, type LootDrop, type LootSource, type Quality,
 } from "@azeroth/rules";
-import { call } from "./api";
+import { call, tableEvents } from "./api";
 import type { Ctx } from "./App";
 
 const GRADES = [["normal", "Normal"], ["elite", "Elite"], ["rare", "Rare elite"], ["boss", "Boss"]] as const;
@@ -47,13 +47,29 @@ export function LootDialog({ ctx, initial, partyIds, onClose }: { ctx: Ctx; init
   const addItem = (d: Omit<LootDrop, "id">) => setPile({ ...pile, items: [...pile.items, { id: Math.random().toString(36).slice(2, 10), ...d }] });
   const remove = (id: string) => setPile({ ...pile, items: pile.items.filter((x) => x.id !== id) });
 
-  /** Classic Need roll: everyone in the party rolls d100, highest takes it. */
-  const needRoll = (d: LootDrop) => {
-    if (!members.length) return;
-    const rolls = members.map((c) => ({ c, n: roll("1d100").total })).sort((a, b) => b.n - a.n);
-    setTo({ ...to, [d.id]: rolls[0].c.id });
-    ctx.say(`Need roll for ${d.name}: ${rolls.map((r) => `${r.c.name} ${r.n}`).join(", ")}. ${rolls[0].c.name} wins!`);
+  /** Need / Greed / Pass: the item goes up for the party's rolls; whoever wins gets it in their bags. */
+  const [rolling, setRolling] = useState<Record<string, string>>({}); // loot id → roll id
+  const putUp = async (d: LootDrop) => {
+    const { id: _id, from: _from, ...item } = d;
+    try {
+      const r = await call<{ roll: LootRoll }>("/loot/rolls", "POST", { item, characterIds: members.map((c) => c.id) });
+      setRolling((x) => ({ ...x, [d.id]: r.roll.id }));
+      setTo(({ [d.id]: _was, ...rest }) => rest);
+      setError("");
+    } catch (e) { setError((e as Error).message); }
   };
+  useEffect(() => {
+    const on = (e: Event) => {
+      const m = (e as CustomEvent).detail;
+      if (m?.type !== "lootRollDone") return;
+      const lootId = Object.keys(rolling).find((k) => rolling[k] === m.roll.id);
+      if (!lootId) return;
+      setRolling((x) => { const { [lootId]: _gone, ...rest } = x; return rest; });
+      if (m.roll.result?.winner) setPile((p) => ({ ...p, items: p.items.filter((x) => x.id !== lootId) })); // it's in the winner's bags
+    };
+    tableEvents.addEventListener("table", on);
+    return () => tableEvents.removeEventListener("table", on);
+  }, [rolling]);
 
   const give = async () => {
     const items = pile.items.filter((d) => to[d.id]).map((d) => {
@@ -126,11 +142,15 @@ export function LootDialog({ ctx, initial, partyIds, onClose }: { ctx: Ctx; init
                 <button className={`link name grow q-${d.loot?.quality ?? "common"}`} onClick={() => setOpen(open === d.id ? null : d.id)}>
                   {d.name}{d.qty > 1 ? <span className="muted small"> ×{d.qty}</span> : null}
                 </button>
-                <select value={to[d.id] ?? ""} onChange={(e) => setTo({ ...to, [d.id]: e.target.value })} aria-label={`Who gets ${d.name}`}>
-                  <option value="">Leave it</option>
-                  {members.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
-                </select>
-                <button className="ghost small" title="Everyone rolls d100; highest wins" onClick={() => needRoll(d)}>🎲 Need</button>
+                {rolling[d.id] ? <span className="small muted">🎲 The party is rolling…</span> : (
+                  <>
+                    <select value={to[d.id] ?? ""} onChange={(e) => setTo({ ...to, [d.id]: e.target.value })} aria-label={`Who gets ${d.name}`}>
+                      <option value="">Leave it</option>
+                      {members.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
+                    </select>
+                    <button className="ghost small" title="Need, Greed or Pass: each player chooses, the app rolls d100 and the winner gets it" disabled={!members.length} onClick={() => putUp(d)}>🎲 Roll</button>
+                  </>
+                )}
                 <button className="ghost small" aria-label={`Remove ${d.name}`} onClick={() => remove(d.id)}>✕</button>
                 {open === d.id && (
                   <p className="rule small full">

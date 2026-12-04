@@ -205,6 +205,16 @@ Gear is the main reward in this game. Use these guidelines so loot keeps pace wi
 
 **Quest rewards.** A quest should offer a choice of 2–3 items (one per role) or coins. Classic players will expect this, and it lets everyone get something.
 
+### Sharing Loot: Need, Greed or Pass
+
+When an item drops that more than one hero could want, put it up for rolls. Each player chooses one:
+
+- **Need:** your hero will use it now (it's for your class, an upgrade for your role).
+- **Greed:** you'd take it to sell, disenchant or give to an alt.
+- **Pass:** you don't want it.
+
+Need beats Greed. Everyone who chose the winning option rolls a d100; the highest takes it, and ties roll again. If everyone passes, the item stays with the GM (it might turn up in a shop later). Coins are simply split evenly. Agree as a table what counts as Need before the first dungeon; the classic rule is "Need only if you'll equip it right away." The companion app runs these rolls on everyone's screen: the GM taps **Roll** on an item in the loot window.
+
 ## Quests (for the GM)
 
 Quests give the party a reason to go somewhere and a reward for coming back. Each one has:

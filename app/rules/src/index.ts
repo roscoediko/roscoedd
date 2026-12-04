@@ -21,6 +21,7 @@ export * from "./boons";
 export * from "./levelup";
 export * from "./gear";
 export * from "./loot";
+export * from "./lootRoll";
 export * from "./professions";
 export * from "./materials";
 export * from "./bags";

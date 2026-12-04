@@ -83,7 +83,47 @@ await part("Backups", async () => {
   check("and nothing changed", (await api("/characters", dm.token)).characters.length === 3);
 });
 
-// (Loot rolls and the session recap are added below.)
+await part("Need / Greed / Pass", async () => {
+  await D.goto(`${B}/#/battle`);
+  await D.locator("button", { hasText: /^Loot$/ }).click();
+  const dlg = D.locator(".dialog.loot");
+  check("the DM's Loot window opens", await until(() => dlg.isVisible(), 8000));
+  await dlg.locator("summary", { hasText: "Add an item" }).click();
+  await dlg.locator("input[aria-label='Item name']").fill("Bracers of the Ox");
+  await dlg.locator("input[aria-label='What it does']").fill("+1 Strength.");
+  await dlg.locator("button", { hasText: "Add to the pile" }).click();
+  const row = dlg.locator("ul.bags li", { hasText: "Bracers of the Ox" });
+  await row.locator("button", { hasText: "Roll" }).click();
+  check("the DM sees the party rolling", await until(() => row.locator("text=The party is rolling").isVisible()));
+  for (const p of P) await p.goto(`${B}/#/`);
+  const cards = P.map((p) => p.locator(".loot-roll[aria-label='Roll for Bracers of the Ox']"));
+  check("it pops up for every player", (await Promise.all(cards.map((c) => until(() => c.isVisible(), 8000)))).every(Boolean));
+  await P[0].screenshot({ path: join(shots, "03-need-greed-player.png") });
+  await cards[0].locator("button", { hasText: /^Greed$/ }).click();
+  check("a player who chose waits for the others", await until(() => cards[0].locator("text=You chose").isVisible()));
+  check("the DM sees who chose what", await until(() => D.locator(".loot-roll li", { hasText: "Zuni the Bold: Greed" }).isVisible()));
+  await D.screenshot({ path: join(shots, "04-need-greed-dm.png") });
+  await cards[1].locator("button", { hasText: /^Need$/ }).click();
+  await cards[2].locator("button", { hasText: /^Pass$/ }).click();
+  const won = P[1].locator(".loot-roll.done", { hasText: "Garra the Bold wins Bracers of the Ox" });
+  check("when everyone has chosen it rolls, and Need beats Greed", await until(() => won.isVisible(), 8000));
+  check("every player sees the rolls", await until(() => P[2].locator(".loot-roll.done", { hasText: /Garra the Bold Need \d+ · Zuni the Bold Greed \d+ · Moonhoof the Bold passed/ }).isVisible()));
+  const bags = async (i) => (await api(`/characters/${players[i].hero.id}`, players[i].token)).character.inventory.map((x) => x.name);
+  check("the item is in the winner's bags, and no one else's", (await bags(1)).includes("Bracers of the Ox") && !(await bags(0)).includes("Bracers of the Ox"));
+  check("it leaves the DM's loot pile", await until(async () => (await row.count()) === 0));
+  await P[1].screenshot({ path: join(shots, "05-need-greed-won.png") });
+  // The DM rolls it now for a player who's away from the table.
+  await dlg.locator("input[aria-label='Item name']").fill("Spare Copper Ring");
+  await dlg.locator("button", { hasText: "Add to the pile" }).click();
+  await dlg.locator("ul.bags li", { hasText: "Spare Copper Ring" }).locator("button", { hasText: "Roll" }).click();
+  await until(() => cards[0].page().locator(".loot-roll[aria-label='Roll for Spare Copper Ring']").isVisible(), 8000);
+  await P[2].locator(".loot-roll[aria-label='Roll for Spare Copper Ring'] button", { hasText: /^Greed$/ }).click();
+  await D.locator(".loot-roll[aria-label='Roll for Spare Copper Ring'] button", { hasText: "Roll now" }).click();
+  check("Roll now: the ones who didn't choose pass, and it's rolled", await until(() => P[2].locator(".loot-roll.done", { hasText: "Moonhoof the Bold wins Spare Copper Ring" }).isVisible(), 8000));
+  check("…into the winner's bags", (await bags(2)).includes("Spare Copper Ring"));
+});
+
+// (The session recap is added below.)
 
 await part("No page errors", async () => { check("no uncaught errors in the browser", errors.length === 0, errors.slice(0, 3).join(" | ")); });
 await browser.close();

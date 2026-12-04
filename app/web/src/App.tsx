@@ -18,6 +18,7 @@ import { CharacterForm } from "./CharacterForm";
 import { CharacterView } from "./CharacterView";
 import { Battle } from "./Battle";
 import { RollDialog, type RollRequest } from "./Dice";
+import { LootRolls } from "./LootRolls";
 
 export interface Ctx {
   data: GameData;
@@ -191,7 +192,7 @@ export function App() {
         if (m.type === "questPosted") { loadQuests(); setQuestBanner(m.title); if (soundsRef.current) chime("next"); }
         if (m.type === "shopOpened") { loadShops(); setShopBanner(m.name); }
         if (m.type === "handoutGone") { setHandouts((l) => l.filter((h) => h.id !== m.id)); setShowing((s) => (s?.id === m.id ? null : s)); }
-        if (m.type === "ping" || m.type === "ruler" || m.type === "portraitRequest") tableEvents.dispatchEvent(new CustomEvent("table", { detail: m }));
+        if (m.type === "ping" || m.type === "ruler" || m.type === "portraitRequest" || m.type === "lootRoll" || m.type === "lootRollDone" || m.type === "hello" || m.type === "campaign") tableEvents.dispatchEvent(new CustomEvent("table", { detail: m }));
         if (m.type === "hello" && hellos++ > 0) { // a reconnect (the first hello is the sign-in, already loaded): catch up
           loadCampaign().then((id) => { if (id && campaign && id !== campaign) campaignMoved(); else { campaign ??= id; loadAll(); } });
         }
@@ -323,6 +324,7 @@ export function App() {
         );
       })()}
       <ItemCard ctx={ctx} />
+      {parts[0] !== "screen" && <LootRolls ctx={ctx} />}
       {rollReq && <RollDialog req={rollReq} onClose={() => setRollReq(null)} say={(t) => conn.current?.say(t)} />}
     </div>
   );

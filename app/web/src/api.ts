@@ -50,6 +50,8 @@ export type ServerMessage =
   | { type: "shopOpened"; id: string; name: string }
   | { type: "quests" }
   | { type: "campaign" }
+  | { type: "lootRoll"; roll: import("@azeroth/rules").LootRoll }
+  | { type: "lootRollDone"; roll: import("@azeroth/rules").LootRoll }
   | { type: "campaigns" }
   | { type: "questPosted"; title: string }
   | { type: "handoutGone"; id: string }
