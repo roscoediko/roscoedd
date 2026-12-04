@@ -1,5 +1,6 @@
 Heroes of Azeroth
 Map
+Journal
 Rules
 📜
 🔔
@@ -14,6 +15,7 @@ Talents
 Rest
 Inventory
 Downtime
+Travel
 Quests
 Sheet
 Features
@@ -40,23 +42,23 @@ Stamina
 +2
 14
 Intellect
-+3
-17
++4
+18
 Spirit
 +2
-15
+14
 Presence
 +0
 10
 Proficiency +2
 HP 23
-Mana 17
-Technique +5, DC 13
+Mana 18
+Technique +6, DC 14
 Armor Class 13
 
-Hide 12 · Agility +1
+Robe or vestments 10 · Agility +1 · Shield +2
 
-Wearing: DaggerLesser magic wandBandit's Hide of the Whale
+Wearing: Robe or vestmentsDaggerLesser magic wandFine Shield of Intellect
 
 Racial traits
 
@@ -68,12 +70,12 @@ Holds breath for 1 hour
 Not affected by effects that target only Undead
 Attacks
 Dagger	+3	1d4 + 1 piercing	Finesse, Light, Thrown (20/60)
-Lesser magic wand	+5	1d8 Arcane	Range 60 ft, Wand
+Lesser magic wand	+6	1d8 Arcane	Range 60 ft, Wand
 Saving throws
 ○ Strength -1
 ○ Agility +1
 ○ Stamina +2
-● Intellect +5
+● Intellect +6
 ● Spirit +4
 ○ Presence +0
 Skills
@@ -81,11 +83,11 @@ Skills
 ○ Acrobatics +1
 ○ Sleight of Hand +1
 ○ Stealth +1
-● Arcana +5
-● History +5
-○ Investigation +3
-○ Nature +3
-○ Religion +3
+● Arcana +6
+● History +6
+○ Investigation +4
+○ Nature +4
+○ Religion +4
 ○ Animal Handling +2
 ○ Insight +2
 ○ Medicine +2
@@ -97,7 +99,7 @@ Skills
 ● Persuasion +2
 Coins and items
 
-2g 31c
+2g 30c
 
 Book of lore
 Ink
@@ -106,8 +108,7 @@ Parchment ×10
 Little bag of sand
 Small knife
 Small soul pouch
-Linen Cloth ×8
-Robe or vestments
+Torn hide scrap
 Torch
 Apprentice's wand
 Manage inventory and shop

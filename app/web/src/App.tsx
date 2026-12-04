@@ -104,6 +104,14 @@ export function App() {
   // the turn, a chime, a buzz, and a notification if the phone is on another app (when they've allowed it).
   const nudged = useRef("");
   const [turnAlert, setTurnAlert] = useState<{ kind: "turn" | "next"; id: string; name: string } | null>(null);
+  // The banner shows for a few seconds, then gets out of the way (the map's tools are up there); the tab title keeps saying it.
+  const [turnBannerShown, setTurnBannerShown] = useState(false);
+  useEffect(() => {
+    if (!turnAlert) { setTurnBannerShown(false); return; }
+    setTurnBannerShown(true);
+    const t = setTimeout(() => setTurnBannerShown(false), turnAlert.kind === "turn" ? 8000 : 6000);
+    return () => clearTimeout(t);
+  }, [turnAlert?.kind, turnAlert?.id]);
   useEffect(() => {
     if (!encounter?.active || !account || account.role === "dm" || encounter.turn < 0) return;
     const n = encounter.entries.length;
@@ -317,11 +325,11 @@ export function App() {
       {!online && <div className="banner">Lost the connection to the laptop. Reconnecting…</div>}
       <ItemIconDefs />
       <main key={`art${artVersion}`}>{page}</main>
-      {turnAlert && account.role !== "dm" && parts[0] !== "screen" && (
+      {turnAlert && turnBannerShown && account.role !== "dm" && parts[0] !== "screen" && (
         <div className={`turn-alert ${turnAlert.kind}`} role="alert">
           <span>{turnAlert.kind === "turn" ? <>⚔ <strong>Your turn, {turnAlert.name}!</strong></> : <>⏳ <strong>{turnAlert.name}</strong>, you're up next: plan your move.</>}</span>
           {turnAlert.kind === "turn" && parts[1] !== turnAlert.id && <a className="button small primary" href={`#/c/${turnAlert.id}/combat`}>My sheet</a>}
-          <button className="ghost small" aria-label="Dismiss" onClick={() => setTurnAlert(null)}>✕</button>
+          <button className="ghost small" aria-label="Dismiss" onClick={() => setTurnBannerShown(false)}>✕</button>
         </div>
       )}
       {toast && <div className="toast" role="alert"><span>{toast}</span><button className="link toast-x" onClick={() => setToast("")} aria-label="Dismiss">✕</button></div>}

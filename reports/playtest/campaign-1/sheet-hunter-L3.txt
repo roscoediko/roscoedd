@@ -1,5 +1,6 @@
 Heroes of Azeroth
 Map
+Journal
 Rules
 📜
 🔔
@@ -14,6 +15,7 @@ Talents
 Rest
 Inventory
 Downtime
+Travel
 Quests
 Sheet
 Features
@@ -56,7 +58,7 @@ Armor Class 15
 
 Chain shirt 13 · Agility +2
 
-Wearing: Chain shirtHandaxeShortbowFine Charm of Healing
+Wearing: Chain shirtHandaxeShortbow
 
 Racial traits
 Regeneration: +1 HP at the start of your turn while Bloodied
@@ -93,7 +95,7 @@ Skills
 ○ Persuasion +0
 Coins and items
 
-2g 21c
+2g 20c
 
 Shortbow
 Rough arrow ×58
@@ -102,9 +104,10 @@ Mess kit
 Tinderbox
 Waterskin
 Hempen rope (50 ft)
-Minor Healing Potion
-Torch
+Splintered tusk
 Leather armor
+Torch
+Worn Plate of Agility
 Manage inventory and shop
 Echo Isles Headhunter
 

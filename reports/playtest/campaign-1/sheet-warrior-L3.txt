@@ -1,5 +1,6 @@
 Heroes of Azeroth
 Map
+Journal
 Rules
 📜
 🔔
@@ -14,6 +15,7 @@ Talents
 Rest
 Inventory
 Downtime
+Travel
 Quests
 Sheet
 Features
@@ -44,7 +46,7 @@ Intellect
 8
 Spirit
 +1
-12
+13
 Presence
 +0
 10
@@ -56,7 +58,7 @@ Armor Class 19
 
 Banded mail 17 · Shield +2
 
-Wearing: Banded mailShieldLongswordThrowing knife
+Wearing: Banded mailShieldLongswordThrowing knifeScout's Handwraps of the Wolf
 
 Racial traits
 Advantage on saves to avoid or end Stunned (Hardiness)
@@ -93,7 +95,7 @@ Skills
 ○ Persuasion +0
 Coins and items
 
-50s 42c
+50s 41c
 
 Throwing knives ×4
 Bedroll
@@ -101,8 +103,8 @@ Mess kit
 Tinderbox
 Waterskin
 Hempen rope (50 ft)
-Broken fang
-Scout's Padded leather of the Gorilla
+Shortbow
+Cracked claw
 Torch
 Chain mail
 Manage inventory and shop

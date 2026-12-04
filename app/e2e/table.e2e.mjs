@@ -264,7 +264,8 @@ await part("Your-turn alerts", async () => {
   const enc = (await api("/encounter", dm.token)).encounter;
   check("(the fight is on, Zuni first)", enc.active && enc.entries[enc.turn]?.characterId === players[0].hero.id, JSON.stringify({ active: enc.active, turn: enc.turn }));
   const zb = Z.locator(".turn-alert.turn", { hasText: "Your turn, Zuni the Bold!" });
-  check("it's Zuni's turn: a banner that stays", await until(() => zb.isVisible(), 8000));
+  check("it's Zuni's turn: a banner", await until(() => zb.isVisible(), 8000));
+  check("…that lets clicks through to the map and sheet under it", (await zb.evaluate((el) => getComputedStyle(el).pointerEvents)) === "none");
   check("…the phone buzzes", (await Z.evaluate(() => window.__buzz.length)) > 0);
   check("…and the tab's title says so", /^⚔ Your turn!/.test(await Z.title()));
   check("Moonhoof is told they're up next", await until(() => M.locator(".turn-alert.next", { hasText: "Moonhoof the Bold" }).isVisible(), 8000));
@@ -272,6 +273,7 @@ await part("Your-turn alerts", async () => {
   await api(`/characters/${players[0].hero.id}/action`, players[0].token, "POST", { type: "endTurn" });
   check("when Zuni ends their turn it's Moonhoof's", await until(() => M.locator(".turn-alert.turn", { hasText: "Your turn, Moonhoof the Bold!" }).isVisible(), 8000));
   check("…and Zuni's banner and title go back", await until(async () => !(await zb.isVisible()) && !/^⚔/.test(await Z.title())));
+  check("Moonhoof's banner steps aside after a few seconds; the title still says it's their turn", await until(async () => (await M.locator(".turn-alert").count()) === 0, 11000) && /^⚔ Your turn!/.test(await M.title()));
   await api("/encounter", dm.token, "POST", { op: "end" });
   check("ending the fight clears the alerts", await until(async () => (await M.locator(".turn-alert").count()) === 0));
 });

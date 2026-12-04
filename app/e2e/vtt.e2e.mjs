@@ -899,9 +899,9 @@ await part("Turn clock, nudges, auras, family pictures, rings", async () => {
   }
   await api("/encounter", dmTok, "POST", { op: "next" });
   await api("/encounter", dmTok, "POST", { op: "prev" });
-  check("the player hears they're up next", await until(async () => (await ana.locator(".toast", { hasText: "up next" }).count()) === 1));
+  check("the player hears they're up next", await until(async () => (await ana.locator(".turn-alert", { hasText: "up next" }).count()) === 1));
   await api("/encounter", dmTok, "POST", { op: "next" });
-  check("…then that it's their turn", await until(async () => (await ana.locator(".toast", { hasText: "Your turn" }).count()) === 1));
+  check("…then that it's their turn", await until(async () => (await ana.locator(".turn-alert", { hasText: "Your turn" }).count()) === 1));
   await dm.selectOption('select[aria-label="Turn limit"]', "0");
   // A player puts up an aura round their own token.
   await ana.selectOption('.aura-ctl select[aria-label="Aura size"]', "10");

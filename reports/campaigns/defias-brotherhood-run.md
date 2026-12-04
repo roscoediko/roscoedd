@@ -8,20 +8,20 @@ A party of four Alliance heroes played the whole campaign in the app, from 1st t
 
 | Hero | Race and class | Role | Quests done | Coins earned | Items gained (green / blue) | Upgrades worn |
 |---|---|---|---|---|---|---|
-| Bram Ironsworn | human warrior | tank | 64 | 96s 75c | 151 (74 / 4) | 80 |
-| Hilda Stonebrew | dwarf priest | healer | 64 | 96s 75c | 138 (70 / 1) | 37 |
-| Pip Cogspark | gnome mage | damage | 64 | 96s 75c | 121 (67 / 2) | 16 |
-| Lyra Shadowleaf | night-elf rogue | damage | 64 | 96s 75c | 106 (66 / 3) | 22 |
+| Bram Ironsworn | human warrior | tank | 64 | 96s 76c | 153 (75 / 5) | 86 |
+| Hilda Stonebrew | dwarf priest | healer | 64 | 96s 76c | 139 (74 / 3) | 39 |
+| Pip Cogspark | gnome mage | damage | 64 | 96s 76c | 127 (71 / 1) | 19 |
+| Lyra Shadowleaf | night-elf rogue | damage | 64 | 96s 76c | 116 (63 / 1) | 19 |
 
 ## Chapter by chapter
 
 | Chapter | Quests | Planned fights | Level after | Coins (each) | Greens held (each) | Blues held (each) | Stormwind renown |
 |---|---|---|---|---|---|---|---|
 | Chapter 1: Northshire | 7 | 3 | 2 | 1s 11c / 1s 11c / 1s 11c / 1s 11c | 7 / 7 / 7 / 7 | 0 / 0 / 0 / 0 | 16 |
-| Chapter 2: Goldshire and the Forest | 21 | 6 | 4 | 5s 98c / 5s 98c / 5s 98c / 5s 98c | 32 / 33 / 30 / 31 | 0 / 0 / 0 / 0 | 39 |
-| Interlude: The City That Doesn't Answer | 10 | 0 | 4 | 94c / 94c / 94c / 94c | 39 / 40 / 37 / 38 | 0 / 0 / 0 / 0 | 46 |
-| Chapter 3: Westfall | 25 | 6 | 7 | 35s 40c / 35s 90c / 35s 40c / 35s 40c | 69 / 67 / 64 / 63 | 1 / 0 / 0 / 0 | 72 |
-| Chapter 4: The Deadmines | 4 | 5 | 10 | 52s 32c / 52s 32c / 51s 82c / 52s 32c | 74 / 70 / 67 / 66 | 4 / 1 / 2 / 3 | 80 |
+| Chapter 2: Goldshire and the Forest | 21 | 6 | 4 | 6s 1c / 6s 1c / 6s 1c / 6s 1c | 32 / 33 / 31 / 28 | 0 / 0 / 0 / 0 | 39 |
+| Interlude: The City That Doesn't Answer | 10 | 0 | 4 | 1s 5c / 1s 5c / 1s 5c / 1s 5c | 39 / 41 / 38 / 35 | 0 / 0 / 0 / 0 | 46 |
+| Chapter 3: Westfall | 25 | 6 | 7 | 36s 72c / 36s 32c / 36s 32c / 36s 32c | 71 / 69 / 66 / 60 | 0 / 1 / 0 / 0 | 72 |
+| Chapter 4: The Deadmines | 4 | 5 | 10 | 51s 47c / 51s 47c / 51s 47c / 51s 47c | 75 / 74 / 71 / 63 | 5 / 3 / 1 / 1 | 80 |
 
 ## Named treasure found
 
@@ -32,10 +32,10 @@ A party of four Alliance heroes played the whole campaign in the app, from 1st t
 
 ## What each hero wore at the end
 
-- **Bram Ironsworn:** Greyhook's Cutlass (rare), Thick Cloak of the Bear (rare), Sturdy Shield of Stamina (uncommon), Mason's Signet (uncommon), Ridge Ring mail of Strength (uncommon), Sturdy Leggings of Stamina (uncommon), Sprocketgrind Goggles (rare), Rough Signet of the Eagle (uncommon), Sturdy Boots of the Monkey (uncommon), Fine Amulet of the Bear (uncommon), Fang-Silk Gloves (uncommon), Ridge Amulet of Stamina (uncommon)
-- **Hilda Stonebrew:** Rough Gloves of the Whale (uncommon), Worn Sandals of the Owl (uncommon), Rough Leggings of Intellect (uncommon), Worn Idol of the Gorilla (uncommon), Mercenary's Ring of the Whale (rare), Polished Idol of the Falcon (uncommon), Polished Drape of Intellect (uncommon), Worn Band of Intellect (uncommon), Sturdy Helm of Intellect (uncommon)
-- **Pip Cogspark:** Rough Ring of the Monkey (uncommon), Sturdy Amulet of Agility (uncommon), Rough Quarterstaff of Sorcery (uncommon), Rough Gloves of the Tiger (uncommon), Bandit's Ring of Agility (uncommon), Worn Pants of Agility (uncommon), Rough Charm of Command (uncommon), Polished Circlet of the Owl (uncommon), Rough Boots of Strength (uncommon), Thick Cape of the Gorilla (uncommon)
-- **Lyra Shadowleaf:** Rough Ring of the Monkey (uncommon), Scout's Leather armor of the Tiger (uncommon), Sturdy Amulet of Agility (uncommon), Rough Gloves of the Tiger (uncommon), Bandit's Ring of Agility (uncommon), Bandit's Leggings of the Tiger (uncommon), Worn Scimitar (uncommon), Worn Circlet of Strength (uncommon), Sentry's Sandals of Strength (uncommon), Battleworn Cape of Defense (rare)
+- **Bram Ironsworn:** VanCleef's Blade (rare), Bandit's Drape of the Eagle (uncommon), Sturdy Shield of Stamina (uncommon), Mercenary's Band of the Eagle (uncommon), Raider's Chain shirt of the Tiger (rare), Sturdy Leggings of Stamina (uncommon), Sprocketgrind Goggles (rare), Rough Signet of the Eagle (uncommon), Sturdy Boots of the Monkey (uncommon), Fine Amulet of the Bear (uncommon), Fang-Silk Gloves (uncommon), Ridge Amulet of Stamina (uncommon)
+- **Hilda Stonebrew:** Rough Gloves of the Whale (uncommon), Worn Sandals of the Owl (uncommon), Rough Leggings of Intellect (uncommon), Worn Idol of the Gorilla (uncommon), Mercenary's Ring of the Whale (rare), Polished Idol of the Falcon (uncommon), Cape of the Brotherhood (rare), Worn Band of Intellect (uncommon), Rough Hood of the Whale (uncommon), Hedge-Mage's Wand (uncommon), Durable Quarterstaff (uncommon)
+- **Pip Cogspark:** Mason's Signet (uncommon), Sturdy Amulet of Agility (uncommon), Rough Quarterstaff of Sorcery (uncommon), Sturdy Gauntlets of the Boar (uncommon), Bandit's Ring of Agility (uncommon), Worn Pants of Agility (uncommon), Worn Circlet of Strength (uncommon), Rough Boots of Strength (uncommon), Scout's Idol of Healing (uncommon), Brigade Drape of Strength (uncommon)
+- **Lyra Shadowleaf:** Rough Ring of the Monkey (uncommon), Scout's Leather armor of the Tiger (uncommon), Sturdy Amulet of Agility (uncommon), Rough Gloves of the Tiger (uncommon), Bandit's Ring of Agility (uncommon), Worn Pants of Agility (uncommon), Worn Scimitar (uncommon), Worn Circlet of Strength (uncommon), Sentry's Sandals of Strength (uncommon), Brigade Drape of Strength (uncommon)
 
 ## Checks
 
@@ -57,7 +57,7 @@ A party of four Alliance heroes played the whole campaign in the app, from 1st t
 - ✅ Chapter 2: Goldshire and the Forest › every quest the chapter posted for this party was completed (21 of 21)
 - ✅ Chapter 2: Goldshire and the Forest › every boss dropped its named treasure (5)
 - ✅ Chapter 2: Goldshire and the Forest › everyone reaches level 4
-- ✅ Interlude: The City That Doesn't Answer › the chapter starts (14 quests posted, 6 shops open)
+- ✅ Interlude: The City That Doesn't Answer › the chapter starts (14 quests posted, 7 shops open)
 - ✅ Interlude: The City That Doesn't Answer › its handouts and NPCs are shown to the players
 - ✅ Interlude: The City That Doesn't Answer › every quest the chapter posted for this party was completed (10 of 10)
 - ✅ Interlude: The City That Doesn't Answer › every boss dropped its named treasure (0)

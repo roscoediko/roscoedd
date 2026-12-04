@@ -179,7 +179,7 @@
       "section": "Fight 1 (level 1)",
       "name": "Fight 1: the monsters join the turn order",
       "ok": true,
-      "detail": "Razormane Hunter (HP 14, AC 12), Bristleback Boar 1 (HP 20, AC 11), Bristleback Boar 2 (HP 20, AC 11), Razormane Defender (HP 14, AC 14), Young Boar (HP 8, AC 11)"
+      "detail": "Scorpid Worker 1 (HP 14, AC 14), Scorpid Worker 2 (HP 14, AC 14), Scorpid Worker 3 (HP 14, AC 14), Scorpid Worker 4 (HP 14, AC 14), Scorpid Worker 5 (HP 14, AC 14)"
     },
     {
       "section": "Fight 1 (level 1)",
@@ -197,7 +197,7 @@
       "section": "Fight 1 (level 1)",
       "name": "Fight 1: the order runs from highest initiative down",
       "ok": true,
-      "detail": "Razormane Hunter 21, Zal'tik 20, Durgha Bloodfist 17, Bristleback Boar 1 14, Bristleback Boar 2 14, Razormane Defender 13, Halona Windtotem 7, Edric Vane 6, Young Boar 2"
+      "detail": "Halona Windtotem 20, Durgha Bloodfist 14, Edric Vane 6, Zal'tik 6, Scorpid Worker 1 2, Scorpid Worker 2 2, Scorpid Worker 3 2, Scorpid Worker 4 2, Scorpid Worker 5 2"
     },
     {
       "section": "Fight 1 (level 1)",
@@ -207,45 +207,27 @@
     },
     {
       "section": "Fight 1 (level 1)",
-      "name": "Fight 1: Razormane Hunter hits Durgha Bloodfist for 7; it lands on their sheet",
+      "name": "Halona Windtotem: the map asks to confirm the move",
       "ok": true,
-      "detail": "12 → 5"
+      "detail": "Move Halona Windtotem 15 ft?\n\n15 of 30 ft left this turn after this move.\n\nMove\nCancel"
     },
     {
       "section": "Fight 1 (level 1)",
-      "name": "Fight 1: Durgha Bloodfist gains 1 Rage from being damaged",
-      "ok": true,
-      "detail": "app 2, rules 2"
-    },
-    {
-      "section": "Fight 1 (level 1)",
-      "name": "Zal'tik: the map asks to confirm the move",
-      "ok": true,
-      "detail": "Move Zal'tik 15 ft?\n\n15 of 30 ft left this turn after this move.\n\nMove\nCancel"
-    },
-    {
-      "section": "Fight 1 (level 1)",
-      "name": "Zal'tik moves 2 squares diagonally on the map",
+      "name": "Halona Windtotem moves 2 squares diagonally on the map",
       "ok": true,
       "detail": ""
     },
     {
       "section": "Fight 1 (level 1)",
-      "name": "Zal'tik: the map counts 15 ft for two diagonal squares (5 + 10)",
+      "name": "Halona Windtotem: the map counts 15 ft for two diagonal squares (5 + 10)",
       "ok": true,
       "detail": "app 15, rules 15"
     },
     {
       "section": "Fight 1 (level 1)",
-      "name": "Razormane Hunter takes 9 (14 → 5 HP)",
+      "name": "Fight 1: Halona Windtotem's Lightning Bolt costs 3 Mana (a miss still costs it)",
       "ok": true,
-      "detail": ""
-    },
-    {
-      "section": "Fight 1 (level 1)",
-      "name": "Razormane Hunter takes 9 (5 → 0 HP)",
-      "ok": true,
-      "detail": ""
+      "detail": "app 3, rules 3"
     },
     {
       "section": "Fight 1 (level 1)",
@@ -269,49 +251,13 @@
       "section": "Fight 1 (level 1)",
       "name": "Fight 1: Durgha Bloodfist's Rage after a hit with Heroic Strike",
       "ok": true,
-      "detail": "app 2, rules 2"
+      "detail": "app 1, rules 1"
     },
     {
       "section": "Fight 1 (level 1)",
-      "name": "Bristleback Boar 1 takes 24 (20 → 0 HP)",
+      "name": "Scorpid Worker 1 takes 5 (14 → 9 HP)",
       "ok": true,
       "detail": ""
-    },
-    {
-      "section": "Fight 1 (level 1)",
-      "name": "Fight 1: Bristleback Boar 2 hits Durgha Bloodfist for 7; it lands on their sheet",
-      "ok": true,
-      "detail": "5 → 0"
-    },
-    {
-      "section": "Fight 1 (level 1)",
-      "name": "Fight 1: Durgha Bloodfist gains 1 Rage from being damaged",
-      "ok": true,
-      "detail": "app 3, rules 3"
-    },
-    {
-      "section": "Fight 1 (level 1)",
-      "name": "Halona Windtotem: the map asks to confirm the move",
-      "ok": true,
-      "detail": "Move Halona Windtotem 15 ft?\n\n15 of 30 ft left this turn after this move.\n\nMove\nCancel"
-    },
-    {
-      "section": "Fight 1 (level 1)",
-      "name": "Halona Windtotem moves 2 squares diagonally on the map",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "section": "Fight 1 (level 1)",
-      "name": "Halona Windtotem: the map counts 15 ft for two diagonal squares (5 + 10)",
-      "ok": true,
-      "detail": "app 15, rules 15"
-    },
-    {
-      "section": "Fight 1 (level 1)",
-      "name": "Halona Windtotem's Healing Wave heals Durgha Bloodfist for 19",
-      "ok": true,
-      "detail": "0 → 12 (max 12)"
     },
     {
       "section": "Fight 1 (level 1)",
@@ -339,57 +285,75 @@
     },
     {
       "section": "Fight 1 (level 1)",
-      "name": "Bristleback Boar 2 takes 14 (20 → 6 HP)",
+      "name": "Scorpid Worker 1 takes 17 (9 → 0 HP)",
       "ok": true,
       "detail": ""
     },
     {
       "section": "Fight 1 (level 1)",
-      "name": "Bristleback Boar 2 takes 10 (6 → 0 HP)",
+      "name": "Scorpid Worker 2 takes 11 (14 → 3 HP)",
       "ok": true,
       "detail": ""
     },
     {
       "section": "Fight 1 (level 1)",
-      "name": "Fight 1: Young Boar hits Zal'tik for 7; it lands on their sheet",
+      "name": "Zal'tik: the map asks to confirm the move",
       "ok": true,
-      "detail": "10 → 3"
+      "detail": "Move Zal'tik 15 ft?\n\n15 of 30 ft left this turn after this move.\n\nMove\nCancel"
     },
     {
       "section": "Fight 1 (level 1)",
-      "name": "Fight 1: Zal'tik's Mana at the start of the turn (didn't spend Mana)",
-      "ok": true,
-      "detail": "app 7, rules 7"
-    },
-    {
-      "section": "Fight 1 (level 1)",
-      "name": "Razormane Defender takes 7 (14 → 7 HP)",
+      "name": "Zal'tik moves 2 squares diagonally on the map",
       "ok": true,
       "detail": ""
     },
     {
       "section": "Fight 1 (level 1)",
-      "name": "Razormane Defender takes 2 (7 → 5 HP)",
+      "name": "Zal'tik: the map counts 15 ft for two diagonal squares (5 + 10)",
+      "ok": true,
+      "detail": "app 15, rules 15"
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "name": "Scorpid Worker 2 takes 5 (3 → 0 HP)",
       "ok": true,
       "detail": ""
     },
     {
       "section": "Fight 1 (level 1)",
-      "name": "Fight 1: Durgha Bloodfist's Rage after a miss",
+      "name": "Scorpid Worker 3 takes 6 (14 → 8 HP)",
       "ok": true,
-      "detail": "app 3, rules 3"
+      "detail": ""
     },
     {
       "section": "Fight 1 (level 1)",
-      "name": "Fight 1: Razormane Defender hits Durgha Bloodfist for 7; it lands on their sheet",
+      "name": "Fight 1: Scorpid Worker 3 hits Edric Vane for 5; it lands on their sheet",
       "ok": true,
-      "detail": "12 → 5"
+      "detail": "8 → 3"
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "name": "Fight 1: Scorpid Worker 4 hits Durgha Bloodfist for 9; it lands on their sheet",
+      "ok": true,
+      "detail": "12 → 3"
     },
     {
       "section": "Fight 1 (level 1)",
       "name": "Fight 1: Durgha Bloodfist gains 1 Rage from being damaged",
       "ok": true,
-      "detail": "app 4, rules 4"
+      "detail": "app 2, rules 2"
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "name": "Fight 1: Scorpid Worker 5 hits Durgha Bloodfist for 4; it lands on their sheet",
+      "ok": true,
+      "detail": "3 → 0"
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "name": "Fight 1: Durgha Bloodfist gains 1 Rage from being damaged",
+      "ok": true,
+      "detail": "app 3, rules 3"
     },
     {
       "section": "Fight 1 (level 1)",
@@ -399,9 +363,21 @@
     },
     {
       "section": "Fight 1 (level 1)",
-      "name": "Halona Windtotem's Healing Wave heals Zal'tik for 9",
+      "name": "Halona Windtotem's Healing Wave heals Durgha Bloodfist for 13",
       "ok": true,
-      "detail": "4 → 10 (max 10)"
+      "detail": "0 → 12 (max 12)"
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "name": "Fight 1: Durgha Bloodfist's Rage after a hit with Heroic Strike",
+      "ok": true,
+      "detail": "app 3, rules 3"
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "name": "Scorpid Worker 3 takes 9 (8 → 0 HP)",
+      "ok": true,
+      "detail": ""
     },
     {
       "section": "Fight 1 (level 1)",
@@ -411,15 +387,21 @@
     },
     {
       "section": "Fight 1 (level 1)",
-      "name": "Fight 1: Edric Vane's Shadow Bolt costs 3 Mana (a miss still costs it)",
+      "name": "Fight 1: Edric Vane's Shadow Bolt costs 3 Mana",
       "ok": true,
       "detail": "app 3, rules 3"
     },
     {
       "section": "Fight 1 (level 1)",
-      "name": "Fight 1: Young Boar hits Halona Windtotem for 7; it lands on their sheet",
+      "name": "Scorpid Worker 4 takes 7 (14 → 7 HP)",
       "ok": true,
-      "detail": "12 → 5"
+      "detail": ""
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "name": "Scorpid Worker 4 takes 5 (7 → 2 HP)",
+      "ok": true,
+      "detail": ""
     },
     {
       "section": "Fight 1 (level 1)",
@@ -429,15 +411,15 @@
     },
     {
       "section": "Fight 1 (level 1)",
-      "name": "Fight 1: Zal'tik regenerates 1 HP at the start of the turn while Bloodied",
+      "name": "Scorpid Worker 4 takes 9 (2 → 0 HP)",
       "ok": true,
-      "detail": "Zal'tik regenerates 1 HP (Troll Regeneration). | Zal'tik attacks with Shortbow: hit. | Zal'tik ends the turn. | Halona Windtotem's Healing Wave heals Zal'tik for 6."
+      "detail": ""
     },
     {
       "section": "Fight 1 (level 1)",
-      "name": "Fight 1: Durgha Bloodfist's Rage after a miss",
+      "name": "Fight 1: Scorpid Worker 5 hits Halona Windtotem for 9; it lands on their sheet",
       "ok": true,
-      "detail": "app 4, rules 4"
+      "detail": "12 → 3"
     },
     {
       "section": "Fight 1 (level 1)",
@@ -447,9 +429,15 @@
     },
     {
       "section": "Fight 1 (level 1)",
-      "name": "Halona Windtotem's Healing Wave heals Durgha Bloodfist for 24",
+      "name": "Halona Windtotem's Healing Wave heals Halona Windtotem for 21",
       "ok": true,
-      "detail": "5 → 12 (max 12)"
+      "detail": "3 → 12 (max 12)"
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "name": "Fight 1: Durgha Bloodfist's Rage after a miss",
+      "ok": true,
+      "detail": "app 3, rules 3"
     },
     {
       "section": "Fight 1 (level 1)",
@@ -465,13 +453,25 @@
     },
     {
       "section": "Fight 1 (level 1)",
-      "name": "Razormane Defender takes 12 (5 → 0 HP)",
+      "name": "Scorpid Worker 5 takes 5 (14 → 9 HP)",
       "ok": true,
       "detail": ""
     },
     {
       "section": "Fight 1 (level 1)",
-      "name": "Young Boar takes 10 (8 → 0 HP)",
+      "name": "Scorpid Worker 5 takes 4 (9 → 5 HP)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "name": "Fight 1: Zal'tik's Mana at the start of the turn (didn't spend Mana)",
+      "ok": true,
+      "detail": "app 7, rules 7"
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "name": "Scorpid Worker 5 takes 9 (5 → 0 HP)",
       "ok": true,
       "detail": ""
     },
@@ -519,49 +519,55 @@
     },
     {
       "section": "Loot",
-      "name": "Durgha Bloodfist gets the Broken fang",
+      "name": "Durgha Bloodfist gets the Shortbow",
       "ok": true,
       "detail": ""
     },
     {
       "section": "Loot",
-      "name": "Zal'tik gets the Minor Healing Potion",
+      "name": "Zal'tik gets the Splintered tusk",
       "ok": true,
       "detail": ""
     },
     {
       "section": "Loot",
-      "name": "Halona Windtotem gets the Splintered tusk",
+      "name": "Halona Windtotem gets the Flail",
       "ok": true,
       "detail": ""
     },
     {
       "section": "Loot",
-      "name": "Edric Vane gets the Linen Cloth",
+      "name": "Edric Vane gets the Torn hide scrap",
       "ok": true,
       "detail": ""
     },
     {
       "section": "Loot",
-      "name": "Durgha Bloodfist gets the Scout's Padded leather of the Gorilla",
+      "name": "Durgha Bloodfist gets the Cracked claw",
       "ok": true,
       "detail": ""
     },
     {
       "section": "Loot",
-      "name": "Zal'tik gets the Fine Charm of Healing",
+      "name": "Zal'tik gets the Worn Plate of Agility",
       "ok": true,
       "detail": ""
     },
     {
       "section": "Loot",
-      "name": "Halona Windtotem gets the Scout's Brigandine of the Monkey",
+      "name": "Halona Windtotem gets the Bandit's Chain mail of the Whale",
       "ok": true,
       "detail": ""
     },
     {
       "section": "Loot",
-      "name": "Edric Vane gets the Bandit's Hide of the Whale",
+      "name": "Edric Vane gets the Fine Shield of Intellect",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Loot",
+      "name": "Durgha Bloodfist gets the Scout's Handwraps of the Wolf",
       "ok": true,
       "detail": ""
     },
@@ -569,7 +575,7 @@
       "section": "Loot",
       "name": "the coins are split between the party (within a copper or two of rounding)",
       "ok": true,
-      "detail": "9c of 9c"
+      "detail": "5c of 5c"
     },
     {
       "section": "Loot",
@@ -579,55 +585,49 @@
     },
     {
       "section": "Equipping the new gear",
-      "name": "Durgha Bloodfist puts on the Scout's Padded leather of the Gorilla (chest)",
+      "name": "Zal'tik puts on the Worn Plate of Agility (chest)",
       "ok": true,
       "detail": ""
     },
     {
       "section": "Equipping the new gear",
-      "name": "Durgha Bloodfist's Intellect goes up by 1 from the Scout's Padded leather of the Gorilla",
+      "name": "Zal'tik's Agility goes up by 1 from the Worn Plate of Agility",
       "ok": true,
       "detail": "app 1, rules 1"
     },
     {
       "section": "Equipping the new gear",
-      "name": "Durgha Bloodfist puts the Chain mail back on",
+      "name": "Halona Windtotem puts on the Bandit's Chain mail of the Whale (chest)",
       "ok": true,
       "detail": ""
     },
     {
       "section": "Equipping the new gear",
-      "name": "Durgha Bloodfist's AC is back",
-      "ok": true,
-      "detail": "app 18, rules 18"
-    },
-    {
-      "section": "Equipping the new gear",
-      "name": "Zal'tik puts on the Fine Charm of Healing (trinket)",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "section": "Equipping the new gear",
-      "name": "Halona Windtotem puts on the Scout's Brigandine of the Monkey (chest)",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "section": "Equipping the new gear",
-      "name": "Halona Windtotem's Agility goes up by 1 from the Scout's Brigandine of the Monkey",
+      "name": "Halona Windtotem's Spirit goes up by 1 from the Bandit's Chain mail of the Whale",
       "ok": true,
       "detail": "app 1, rules 1"
     },
     {
       "section": "Equipping the new gear",
-      "name": "Edric Vane puts on the Bandit's Hide of the Whale (chest)",
+      "name": "Edric Vane puts on the Fine Shield of Intellect (shield)",
       "ok": true,
       "detail": ""
     },
     {
       "section": "Equipping the new gear",
-      "name": "Edric Vane's Spirit goes up by 1 from the Bandit's Hide of the Whale",
+      "name": "Edric Vane's Intellect goes up by 1 from the Fine Shield of Intellect",
+      "ok": true,
+      "detail": "app 1, rules 1"
+    },
+    {
+      "section": "Equipping the new gear",
+      "name": "Durgha Bloodfist puts on the Scout's Handwraps of the Wolf (hands)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Equipping the new gear",
+      "name": "Durgha Bloodfist's Spirit goes up by 1 from the Scout's Handwraps of the Wolf",
       "ok": true,
       "detail": "app 1, rules 1"
     },
@@ -785,7 +785,7 @@
       "section": "Shopping for new gear",
       "name": "Edric Vane's wand now deals 1d8",
       "ok": true,
-      "detail": "Weapon attacks\nDagger +3 · 1d4 + 1 piercing\nAttack\nLesser magic wand +5 · 1d8 Arcane\nAttack"
+      "detail": "Weapon attacks\nDagger +3 · 1d4 + 1 piercing\nAttack\nLesser magic wand +6 · 1d8 Arcane\nAttack"
     },
     {
       "section": "Leveling up to 3, with talents in one spec",
@@ -879,9 +879,9 @@
     },
     {
       "section": "Leveling up to 3, with talents in one spec",
-      "name": "Edric Vane: level 3 Mana maximum",
+      "name": "Edric Vane: level 3 Mana maximum (with gear)",
       "ok": true,
-      "detail": "app 4 / 17 Mana, rules …/ 17 Mana"
+      "detail": "app 4 / 18 Mana, rules …/ 18 Mana"
     },
     {
       "section": "Fight 2 (level 3)",
@@ -899,7 +899,7 @@
       "section": "Fight 2 (level 3)",
       "name": "Fight 2: the monsters join the turn order",
       "ok": true,
-      "detail": "Razormane Defender 1 (HP 29, AC 14), Razormane Defender 2 (HP 29, AC 14), Razormane Thornweaver (HP 27, AC 11), Young Boar (HP 17, AC 11), Bristleback Boar (HP 43, AC 11)"
+      "detail": "Burning Blade Felsworn 1 (HP 43, AC 11), Burning Blade Felsworn 2 (HP 43, AC 11), Burning Blade Felsworn 3 (HP 43, AC 11), Burning Blade Cultist (HP 31, AC 12)"
     },
     {
       "section": "Fight 2 (level 3)",
@@ -917,7 +917,7 @@
       "section": "Fight 2 (level 3)",
       "name": "Fight 2: the order runs from highest initiative down",
       "ok": true,
-      "detail": "Razormane Defender 1 22, Razormane Defender 2 22, Razormane Thornweaver 16, Young Boar 15, Bristleback Boar 11, Durgha Bloodfist 11, Edric Vane 7, Halona Windtotem 7, Zal'tik 5"
+      "detail": "Edric Vane 20, Burning Blade Felsworn 1 19, Burning Blade Felsworn 2 19, Burning Blade Felsworn 3 19, Burning Blade Cultist 16, Durgha Bloodfist 14, Zal'tik 12, Halona Windtotem 4"
     },
     {
       "section": "Fight 2 (level 3)",
@@ -927,9 +927,27 @@
     },
     {
       "section": "Fight 2 (level 3)",
-      "name": "Fight 2: Razormane Defender 2 hits Durgha Bloodfist for 12; it lands on their sheet",
+      "name": "Fight 2: Edric Vane's Immolate costs 3 Mana",
       "ok": true,
-      "detail": "28 → 16"
+      "detail": "app 3, rules 3"
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Burning Blade Felsworn 1 takes 11 (43 → 32 HP)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Fight 2: Burning Blade Felsworn 1 hits Edric Vane for 10; it lands on their sheet",
+      "ok": true,
+      "detail": "23 → 13"
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Fight 2: Burning Blade Cultist hits Durgha Bloodfist for 7; it lands on their sheet",
+      "ok": true,
+      "detail": "28 → 21"
     },
     {
       "section": "Fight 2 (level 3)",
@@ -939,33 +957,51 @@
     },
     {
       "section": "Fight 2 (level 3)",
-      "name": "Fight 2: Razormane Thornweaver hits Durgha Bloodfist for 4; it lands on their sheet",
-      "ok": true,
-      "detail": "16 → 12"
-    },
-    {
-      "section": "Fight 2 (level 3)",
-      "name": "Fight 2: Durgha Bloodfist gains 1 Rage from being damaged",
-      "ok": true,
-      "detail": "app 3, rules 3"
-    },
-    {
-      "section": "Fight 2 (level 3)",
-      "name": "Fight 2: Bristleback Boar hits Zal'tik for 9; it lands on their sheet",
-      "ok": true,
-      "detail": "24 → 15"
-    },
-    {
-      "section": "Fight 2 (level 3)",
       "name": "Fight 2: Durgha Bloodfist's Rage after a hit with Heroic Strike",
       "ok": true,
-      "detail": "app 3, rules 3"
+      "detail": "app 2, rules 2"
     },
     {
       "section": "Fight 2 (level 3)",
-      "name": "Razormane Defender 1 takes 12 (29 → 17 HP)",
+      "name": "Burning Blade Felsworn 1 takes 14 (32 → 18 HP)",
       "ok": true,
       "detail": ""
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Fight 2: Zal'tik's Arcane Shot costs 2 Mana",
+      "ok": true,
+      "detail": "app 2, rules 2"
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Burning Blade Felsworn 1 takes 8 (18 → 10 HP)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Burning Blade Felsworn 1 takes 9 (10 → 1 HP)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Fight 2: Halona Windtotem's Earth Shock costs 2 Mana",
+      "ok": true,
+      "detail": "app 2, rules 2"
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Burning Blade Felsworn 1 takes 4 (1 → 0 HP)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Fight 2: Edric Vane's Mana at the start of the turn (spent Mana last turn)",
+      "ok": true,
+      "detail": "app 15, rules 15"
     },
     {
       "section": "Fight 2 (level 3)",
@@ -975,87 +1011,21 @@
     },
     {
       "section": "Fight 2 (level 3)",
-      "name": "Razormane Defender 1 takes 10 (17 → 7 HP)",
+      "name": "Burning Blade Felsworn 2 takes 9 (43 → 34 HP)",
       "ok": true,
       "detail": ""
-    },
-    {
-      "section": "Fight 2 (level 3)",
-      "name": "Halona Windtotem's Healing Wave heals Durgha Bloodfist for 13",
-      "ok": true,
-      "detail": "12 → 25 (max 28)"
-    },
-    {
-      "section": "Fight 2 (level 3)",
-      "name": "Fight 2: Zal'tik's Arcane Shot costs 2 Mana (a miss still costs it)",
-      "ok": true,
-      "detail": "app 2, rules 2"
-    },
-    {
-      "section": "Fight 2 (level 3)",
-      "name": "Fight 2: Razormane Defender 2 hits Durgha Bloodfist for 8; it lands on their sheet",
-      "ok": true,
-      "detail": "25 → 17"
-    },
-    {
-      "section": "Fight 2 (level 3)",
-      "name": "Fight 2: Durgha Bloodfist gains 1 Rage from being damaged",
-      "ok": true,
-      "detail": "app 4, rules 4"
-    },
-    {
-      "section": "Fight 2 (level 3)",
-      "name": "Fight 2: Bristleback Boar hits Durgha Bloodfist for 12; it lands on their sheet",
-      "ok": true,
-      "detail": "17 → 5"
-    },
-    {
-      "section": "Fight 2 (level 3)",
-      "name": "Fight 2: Durgha Bloodfist gains 1 Rage from being damaged",
-      "ok": true,
-      "detail": "app 5, rules 5"
     },
     {
       "section": "Fight 2 (level 3)",
       "name": "Fight 2: Durgha Bloodfist's Rage after a hit with Heroic Strike",
       "ok": true,
-      "detail": "app 5, rules 5"
+      "detail": "app 2, rules 2"
     },
     {
       "section": "Fight 2 (level 3)",
-      "name": "Razormane Defender 1 takes 16 (7 → 0 HP)",
+      "name": "Burning Blade Felsworn 2 takes 17 (34 → 17 HP)",
       "ok": true,
       "detail": ""
-    },
-    {
-      "section": "Fight 2 (level 3)",
-      "name": "Fight 2: Edric Vane's Mana at the start of the turn (spent Mana last turn)",
-      "ok": true,
-      "detail": "app 14, rules 14"
-    },
-    {
-      "section": "Fight 2 (level 3)",
-      "name": "Fight 2: Edric Vane's Immolate costs 3 Mana",
-      "ok": true,
-      "detail": "app 3, rules 3"
-    },
-    {
-      "section": "Fight 2 (level 3)",
-      "name": "Razormane Defender 2 takes 9 (29 → 20 HP)",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "section": "Fight 2 (level 3)",
-      "name": "Fight 2: Halona Windtotem's Mana at the start of the turn (spent Mana last turn)",
-      "ok": true,
-      "detail": "app 14, rules 14"
-    },
-    {
-      "section": "Fight 2 (level 3)",
-      "name": "Halona Windtotem's Healing Wave heals Durgha Bloodfist for 19",
-      "ok": true,
-      "detail": "5 → 24 (max 28)"
     },
     {
       "section": "Fight 2 (level 3)",
@@ -1065,49 +1035,97 @@
     },
     {
       "section": "Fight 2 (level 3)",
-      "name": "Razormane Defender 2 takes 7 (20 → 13 HP)",
+      "name": "Burning Blade Felsworn 2 takes 8 (17 → 9 HP)",
       "ok": true,
       "detail": ""
     },
     {
       "section": "Fight 2 (level 3)",
-      "name": "Razormane Defender 2 takes 9 (13 → 4 HP)",
+      "name": "Burning Blade Felsworn 2 takes 2 (9 → 7 HP)",
       "ok": true,
       "detail": ""
     },
     {
       "section": "Fight 2 (level 3)",
-      "name": "Fight 2: Razormane Defender 2 hits Durgha Bloodfist for 8; it lands on their sheet",
+      "name": "Fight 2: Halona Windtotem's Mana at the start of the turn (spent Mana last turn)",
       "ok": true,
-      "detail": "24 → 16"
+      "detail": "app 15, rules 15"
     },
     {
       "section": "Fight 2 (level 3)",
-      "name": "Fight 2: Durgha Bloodfist gains 1 Rage from being damaged",
+      "name": "Fight 2: Halona Windtotem's Lightning Bolt costs 3 Mana (a miss still costs it)",
       "ok": true,
-      "detail": "app 6, rules 6"
+      "detail": "app 3, rules 3"
     },
     {
       "section": "Fight 2 (level 3)",
-      "name": "Fight 2: Bristleback Boar hits Durgha Bloodfist for 9; it lands on their sheet",
+      "name": "Fight 2: Edric Vane's Mana at the start of the turn (spent Mana last turn)",
       "ok": true,
-      "detail": "16 → 7"
+      "detail": "app 12, rules 12"
     },
     {
       "section": "Fight 2 (level 3)",
-      "name": "Fight 2: Durgha Bloodfist gains 1 Rage from being damaged",
+      "name": "Fight 2: Edric Vane's Immolate costs 3 Mana",
       "ok": true,
-      "detail": "app 6, rules 6"
+      "detail": "app 3, rules 3"
     },
     {
       "section": "Fight 2 (level 3)",
-      "name": "Fight 2: Durgha Bloodfist's Rage after a hit with Heroic Strike",
+      "name": "Burning Blade Felsworn 2 takes 9 (7 → 0 HP)",
       "ok": true,
-      "detail": "app 5, rules 5"
+      "detail": ""
     },
     {
       "section": "Fight 2 (level 3)",
-      "name": "Razormane Defender 2 takes 9 (4 → 0 HP)",
+      "name": "Burning Blade Felsworn 3 takes 11 (43 → 32 HP)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Fight 2: Burning Blade Felsworn 3 hits Zal'tik for 12; it lands on their sheet",
+      "ok": true,
+      "detail": "24 → 12"
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Fight 2: Durgha Bloodfist's Rage after a miss",
+      "ok": true,
+      "detail": "app 2, rules 2"
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Fight 2: Zal'tik's Mana at the start of the turn (didn't spend Mana)",
+      "ok": true,
+      "detail": "app 8, rules 8"
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Fight 2: Zal'tik's Arcane Shot costs 2 Mana",
+      "ok": true,
+      "detail": "app 2, rules 2"
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Burning Blade Felsworn 3 takes 7 (32 → 25 HP)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Fight 2: Halona Windtotem's Mana at the start of the turn (spent Mana last turn)",
+      "ok": true,
+      "detail": "app 13, rules 13"
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Fight 2: Halona Windtotem's Earth Shock costs 2 Mana",
+      "ok": true,
+      "detail": "app 2, rules 2"
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Burning Blade Felsworn 3 takes 8 (25 → 17 HP)",
       "ok": true,
       "detail": ""
     },
@@ -1115,17 +1133,47 @@
       "section": "Fight 2 (level 3)",
       "name": "Fight 2: Edric Vane's Mana at the start of the turn (spent Mana last turn)",
       "ok": true,
-      "detail": "app 11, rules 11"
+      "detail": "app 9, rules 9"
     },
     {
       "section": "Fight 2 (level 3)",
-      "name": "Fight 2: Edric Vane's Immolate costs 3 Mana (a miss still costs it)",
+      "name": "Fight 2: Edric Vane's Immolate costs 3 Mana",
       "ok": true,
       "detail": "app 3, rules 3"
     },
     {
       "section": "Fight 2 (level 3)",
-      "name": "Razormane Thornweaver takes 9 (27 → 18 HP)",
+      "name": "Burning Blade Felsworn 3 takes 12 (17 → 5 HP)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Fight 2: Durgha Bloodfist's Rage after a hit with Heroic Strike",
+      "ok": true,
+      "detail": "app 2, rules 2"
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Burning Blade Felsworn 3 takes 16 (5 → 0 HP)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Fight 2: Zal'tik's Mana at the start of the turn (spent Mana last turn)",
+      "ok": true,
+      "detail": "app 6, rules 6"
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Burning Blade Cultist takes 8 (31 → 23 HP)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Burning Blade Cultist takes 6 (23 → 17 HP)",
       "ok": true,
       "detail": ""
     },
@@ -1137,55 +1185,13 @@
     },
     {
       "section": "Fight 2 (level 3)",
-      "name": "Halona Windtotem's Healing Wave heals Durgha Bloodfist for 21",
+      "name": "Fight 2: Halona Windtotem's Lightning Bolt costs 3 Mana",
       "ok": true,
-      "detail": "7 → 28 (max 28)"
+      "detail": "app 3, rules 3"
     },
     {
       "section": "Fight 2 (level 3)",
-      "name": "Fight 2: Zal'tik's Mana at the start of the turn (didn't spend Mana)",
-      "ok": true,
-      "detail": "app 8, rules 8"
-    },
-    {
-      "section": "Fight 2 (level 3)",
-      "name": "Fight 2: Zal'tik's Arcane Shot costs 2 Mana (a miss still costs it)",
-      "ok": true,
-      "detail": "app 2, rules 2"
-    },
-    {
-      "section": "Fight 2 (level 3)",
-      "name": "Razormane Thornweaver takes 3 (18 → 15 HP)",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "section": "Fight 2 (level 3)",
-      "name": "Fight 2: Razormane Thornweaver hits Zal'tik for 7; it lands on their sheet",
-      "ok": true,
-      "detail": "15 → 8"
-    },
-    {
-      "section": "Fight 2 (level 3)",
-      "name": "Fight 2: Bristleback Boar hits Durgha Bloodfist for 18; it lands on their sheet",
-      "ok": true,
-      "detail": "28 → 10"
-    },
-    {
-      "section": "Fight 2 (level 3)",
-      "name": "Fight 2: Durgha Bloodfist gains 1 Rage from being damaged",
-      "ok": true,
-      "detail": "app 6, rules 6"
-    },
-    {
-      "section": "Fight 2 (level 3)",
-      "name": "Fight 2: Durgha Bloodfist's Rage after a hit with Heroic Strike",
-      "ok": true,
-      "detail": "app 5, rules 5"
-    },
-    {
-      "section": "Fight 2 (level 3)",
-      "name": "Razormane Thornweaver takes 18 (15 → 0 HP)",
+      "name": "Burning Blade Cultist takes 11 (17 → 6 HP)",
       "ok": true,
       "detail": ""
     },
@@ -1193,7 +1199,7 @@
       "section": "Fight 2 (level 3)",
       "name": "Fight 2: Edric Vane's Mana at the start of the turn (spent Mana last turn)",
       "ok": true,
-      "detail": "app 8, rules 8"
+      "detail": "app 6, rules 6"
     },
     {
       "section": "Fight 2 (level 3)",
@@ -1203,115 +1209,7 @@
     },
     {
       "section": "Fight 2 (level 3)",
-      "name": "Young Boar takes 11 (17 → 6 HP)",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "section": "Fight 2 (level 3)",
-      "name": "Young Boar takes 5 (6 → 1 HP)",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "section": "Fight 2 (level 3)",
-      "name": "Fight 2: Halona Windtotem's Mana at the start of the turn (spent Mana last turn)",
-      "ok": true,
-      "detail": "app 10, rules 10"
-    },
-    {
-      "section": "Fight 2 (level 3)",
-      "name": "Halona Windtotem's Healing Wave heals Zal'tik for 13",
-      "ok": true,
-      "detail": "8 → 21 (max 24)"
-    },
-    {
-      "section": "Fight 2 (level 3)",
-      "name": "Fight 2: Zal'tik's Mana at the start of the turn (spent Mana last turn)",
-      "ok": true,
-      "detail": "app 6, rules 6"
-    },
-    {
-      "section": "Fight 2 (level 3)",
-      "name": "Young Boar takes 6 (1 → 0 HP)",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "section": "Fight 2 (level 3)",
-      "name": "Fight 2: Bristleback Boar hits Durgha Bloodfist for 9; it lands on their sheet",
-      "ok": true,
-      "detail": "10 → 1"
-    },
-    {
-      "section": "Fight 2 (level 3)",
-      "name": "Fight 2: Durgha Bloodfist gains 1 Rage from being damaged",
-      "ok": true,
-      "detail": "app 6, rules 6"
-    },
-    {
-      "section": "Fight 2 (level 3)",
-      "name": "Fight 2: Durgha Bloodfist's Rage after a miss",
-      "ok": true,
-      "detail": "app 6, rules 6"
-    },
-    {
-      "section": "Fight 2 (level 3)",
-      "name": "Fight 2: Edric Vane's Mana at the start of the turn (spent Mana last turn)",
-      "ok": true,
-      "detail": "app 5, rules 5"
-    },
-    {
-      "section": "Fight 2 (level 3)",
-      "name": "Fight 2: Edric Vane's Immolate costs 3 Mana",
-      "ok": true,
-      "detail": "app 3, rules 3"
-    },
-    {
-      "section": "Fight 2 (level 3)",
-      "name": "Bristleback Boar takes 7 (43 → 36 HP)",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "section": "Fight 2 (level 3)",
-      "name": "Bristleback Boar takes 12 (36 → 24 HP)",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "section": "Fight 2 (level 3)",
-      "name": "Fight 2: Halona Windtotem's Mana at the start of the turn (spent Mana last turn)",
-      "ok": true,
-      "detail": "app 8, rules 8"
-    },
-    {
-      "section": "Fight 2 (level 3)",
-      "name": "Halona Windtotem's Healing Wave heals Durgha Bloodfist for 8",
-      "ok": true,
-      "detail": "1 → 9 (max 28)"
-    },
-    {
-      "section": "Fight 2 (level 3)",
-      "name": "Fight 2: Zal'tik's Mana at the start of the turn (didn't spend Mana)",
-      "ok": true,
-      "detail": "app 7, rules 7"
-    },
-    {
-      "section": "Fight 2 (level 3)",
-      "name": "Fight 2: Zal'tik's Arcane Shot costs 2 Mana",
-      "ok": true,
-      "detail": "app 2, rules 2"
-    },
-    {
-      "section": "Fight 2 (level 3)",
-      "name": "Bristleback Boar takes 13 (24 → 11 HP)",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "section": "Fight 2 (level 3)",
-      "name": "Bristleback Boar takes 9 (11 → 2 HP)",
+      "name": "Burning Blade Cultist takes 6 (6 → 0 HP)",
       "ok": true,
       "detail": ""
     },
@@ -1329,7 +1227,7 @@
     },
     {
       "section": "Fight 2 (level 3)",
-      "name": "the DM clears the fallen monsters off the map (5)",
+      "name": "the DM clears the fallen monsters off the map (4)",
       "ok": true,
       "detail": ""
     },
@@ -1371,9 +1269,9 @@
     },
     {
       "section": "Downtime and renown",
-      "name": "Durgha Bloodfist: wages for a failure",
+      "name": "Durgha Bloodfist: wages for a success",
       "ok": true,
-      "detail": "app 6, rules 6"
+      "detail": "app 15, rules 15"
     },
     {
       "section": "Downtime and renown",
@@ -1383,9 +1281,9 @@
     },
     {
       "section": "Downtime and renown",
-      "name": "Durgha Bloodfist: renown with the Argent Dawn for a success",
+      "name": "Durgha Bloodfist: renown with the Argent Dawn for a great",
       "ok": true,
-      "detail": "app 1, rules 1"
+      "detail": "app 2, rules 2"
     },
     {
       "section": "Downtime and renown",
@@ -1407,9 +1305,9 @@
     },
     {
       "section": "Downtime and renown",
-      "name": "Zal'tik: wages for a setback",
+      "name": "Zal'tik: wages for a success",
       "ok": true,
-      "detail": "app 0, rules 0"
+      "detail": "app 15, rules 15"
     },
     {
       "section": "Downtime and renown",
@@ -1427,7 +1325,7 @@
       "section": "Downtime and renown",
       "name": "Zal'tik's pet learns Dash on a success (DC 12)",
       "ok": true,
-      "detail": "success"
+      "detail": "failure"
     },
     {
       "section": "Downtime and renown",
@@ -1461,15 +1359,15 @@
     },
     {
       "section": "Downtime and renown",
-      "name": "Halona Windtotem: renown with the Argent Dawn for a success",
+      "name": "Halona Windtotem: renown with the Argent Dawn for a great",
       "ok": true,
-      "detail": "app 1, rules 1"
+      "detail": "app 2, rules 2"
     },
     {
       "section": "Downtime and renown",
       "name": "Halona Windtotem: communing on a great success Blesses them",
       "ok": true,
-      "detail": "setback"
+      "detail": "success"
     },
     {
       "section": "Downtime and renown",
@@ -1497,9 +1395,9 @@
     },
     {
       "section": "Downtime and renown",
-      "name": "Edric Vane: renown with the Argent Dawn for a failure",
+      "name": "Edric Vane: renown with the Argent Dawn for a success",
       "ok": true,
-      "detail": "app 0, rules 0"
+      "detail": "app 1, rules 1"
     },
     {
       "section": "Downtime and renown",
@@ -1639,39 +1537,39 @@
     },
     {
       "section": "Fight 1 (level 1)",
-      "t": "Fight 1: the DM generates a fight in Durotar (1–3), rated Medium · 4.7 of 5.1: 5 monsters."
+      "t": "Fight 1: the DM generates a fight in Durotar (1–3), rated Medium · 4.8 of 5.1: 5 monsters."
     },
     {
       "section": "Fight 1 (level 1)",
-      "t": "Razormane Hunter: level 1 normal, HP 14, AC 12, attacks Javelins (ranged 80/320 ft) +4 1d6 + 3 piercing"
+      "t": "Scorpid Worker 1: level 1 normal, HP 14, AC 14, attacks Pincer +4 1d6 + 3 slashing"
     },
     {
       "section": "Fight 1 (level 1)",
-      "t": "Bristleback Boar 1: level 1 normal, HP 20, AC 11, attacks Tusks +4 1d6 + 3 piercing"
+      "t": "Scorpid Worker 2: level 1 normal, HP 14, AC 14, attacks Pincer +4 1d6 + 3 slashing"
     },
     {
       "section": "Fight 1 (level 1)",
-      "t": "Bristleback Boar 2: level 1 normal, HP 20, AC 11, attacks Tusks +4 1d6 + 3 piercing"
+      "t": "Scorpid Worker 3: level 1 normal, HP 14, AC 14, attacks Pincer +4 1d6 + 3 slashing"
     },
     {
       "section": "Fight 1 (level 1)",
-      "t": "Razormane Defender: level 1 normal, HP 14, AC 14, attacks Spear +4 1d6 + 3 piercing"
+      "t": "Scorpid Worker 4: level 1 normal, HP 14, AC 14, attacks Pincer +4 1d6 + 3 slashing"
     },
     {
       "section": "Fight 1 (level 1)",
-      "t": "Young Boar: level 1 normal, HP 8, AC 11, attacks Tusks +4 1d6 + 2 piercing"
+      "t": "Scorpid Worker 5: level 1 normal, HP 14, AC 14, attacks Pincer +4 1d6 + 3 slashing"
     },
     {
       "section": "Fight 1 (level 1)",
-      "t": "Durgha Bloodfist rolls initiative: 17"
+      "t": "Durgha Bloodfist rolls initiative: 14"
     },
     {
       "section": "Fight 1 (level 1)",
-      "t": "Zal'tik rolls initiative: 20"
+      "t": "Zal'tik rolls initiative: 6"
     },
     {
       "section": "Fight 1 (level 1)",
-      "t": "Halona Windtotem rolls initiative: 7"
+      "t": "Halona Windtotem rolls initiative: 20"
     },
     {
       "section": "Fight 1 (level 1)",
@@ -1679,35 +1577,51 @@
     },
     {
       "section": "Fight 1 (level 1)",
-      "t": "Turn order: Razormane Hunter 21, Zal'tik 20, Durgha Bloodfist 17, Bristleback Boar 1 14, Bristleback Boar 2 14, Razormane Defender 13, Halona Windtotem 7, Edric Vane 6, Young Boar 2"
+      "t": "Turn order: Halona Windtotem 20, Durgha Bloodfist 14, Edric Vane 6, Zal'tik 6, Scorpid Worker 1 2, Scorpid Worker 2 2, Scorpid Worker 3 2, Scorpid Worker 4 2, Scorpid Worker 5 2"
     },
     {
       "section": "Fight 1 (level 1)",
-      "t": "Razormane Hunter hits Durgha Bloodfist: 20 to hit, 7 damage (12 → 5 HP)."
+      "t": "Halona Windtotem attacks Scorpid Worker 1: 12 vs AC 14, miss."
     },
     {
       "section": "Fight 1 (level 1)",
-      "t": "Zal'tik hits Razormane Hunter: 22 vs AC 12, 9 damage (1d6 + 3)."
+      "t": "Durgha Bloodfist hits Scorpid Worker 1: 22 vs AC 14, 5 damage (1d8 + 3 + 1d8, with Heroic Strike)."
     },
     {
       "section": "Fight 1 (level 1)",
-      "t": "Zal'tik's Bite or Claw hits Razormane Hunter: 19 vs AC 12, 9 damage (1d8 + 1)."
+      "t": "Edric Vane hits Scorpid Worker 1: 25 (natural 20) vs AC 14, 17 damage (4d6 + 3 (critical))."
     },
     {
       "section": "Fight 1 (level 1)",
-      "t": "Razormane Hunter is down."
+      "t": "Scorpid Worker 1 is down."
     },
     {
       "section": "Fight 1 (level 1)",
-      "t": "Durgha Bloodfist hits Bristleback Boar 1: 25 (natural 20) vs AC 11, 24 damage (2d8 + 3 + 2d8 (critical), with Heroic Strike)."
+      "t": "Edric Vane's Firebolt hits Scorpid Worker 2: 16 vs AC 14, 11 damage (1d10 + 2)."
     },
     {
       "section": "Fight 1 (level 1)",
-      "t": "Bristleback Boar 1 is down."
+      "t": "Zal'tik hits Scorpid Worker 2: 19 vs AC 14, 5 damage (1d6 + 3)."
     },
     {
       "section": "Fight 1 (level 1)",
-      "t": "Bristleback Boar 2 hits Durgha Bloodfist: 23 to hit, 7 damage (5 → 0 HP)."
+      "t": "Scorpid Worker 2 is down."
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "t": "Zal'tik's Bite or Claw hits Scorpid Worker 3: 19 vs AC 14, 6 damage (1d8 + 1)."
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "t": "Scorpid Worker 3 hits Edric Vane: 15 to hit, 5 damage (8 → 3 HP)."
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "t": "Scorpid Worker 4 hits Durgha Bloodfist: 24 to hit, 9 damage (12 → 3 HP)."
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "t": "Scorpid Worker 5 hits Durgha Bloodfist: 20 to hit, 4 damage (3 → 0 HP)."
     },
     {
       "section": "Fight 1 (level 1)",
@@ -1715,95 +1629,67 @@
     },
     {
       "section": "Fight 1 (level 1)",
-      "t": "Razormane Defender attacks Zal'tik: 10, miss."
+      "t": "Halona Windtotem casts Healing Wave on Durgha Bloodfist: +13 HP (0 → 12); Mana 10 → 7."
     },
     {
       "section": "Fight 1 (level 1)",
-      "t": "Halona Windtotem casts Healing Wave on Durgha Bloodfist: +19 HP (0 → 12); Mana 12 → 9."
+      "t": "Durgha Bloodfist hits Scorpid Worker 3: 22 vs AC 14, 9 damage (1d8 + 3 + 1d8, with Heroic Strike)."
     },
     {
       "section": "Fight 1 (level 1)",
-      "t": "Edric Vane hits Bristleback Boar 2: 18 vs AC 11, 14 damage (2d6 + 3)."
+      "t": "Scorpid Worker 3 is down."
     },
     {
       "section": "Fight 1 (level 1)",
-      "t": "Edric Vane's Firebolt hits Bristleback Boar 2: 15 vs AC 11, 10 damage (1d10 + 2)."
+      "t": "Edric Vane hits Scorpid Worker 4: 15 vs AC 14, 7 damage (2d6 + 3)."
     },
     {
       "section": "Fight 1 (level 1)",
-      "t": "Bristleback Boar 2 is down."
+      "t": "Edric Vane's Firebolt hits Scorpid Worker 4: 15 vs AC 14, 5 damage (1d10 + 2)."
     },
     {
       "section": "Fight 1 (level 1)",
-      "t": "Young Boar hits Zal'tik: 17 to hit, 7 damage (10 → 3 HP)."
+      "t": "Zal'tik attacks Scorpid Worker 4: 9 vs AC 14, miss."
     },
     {
       "section": "Fight 1 (level 1)",
-      "t": "Zal'tik hits Razormane Defender: 22 vs AC 14, 7 damage (1d6 + 3)."
+      "t": "Zal'tik's Bite or Claw hits Scorpid Worker 4: 22 vs AC 14, 9 damage (1d8 + 1)."
     },
     {
       "section": "Fight 1 (level 1)",
-      "t": "Zal'tik's Bite or Claw hits Razormane Defender: 20 vs AC 14, 2 damage (1d8 + 1)."
+      "t": "Scorpid Worker 4 is down."
     },
     {
       "section": "Fight 1 (level 1)",
-      "t": "Durgha Bloodfist attacks Razormane Defender: 6 vs AC 14, miss."
+      "t": "Scorpid Worker 5 hits Halona Windtotem: 15 to hit, 9 damage (12 → 3 HP)."
     },
     {
       "section": "Fight 1 (level 1)",
-      "t": "Razormane Defender hits Durgha Bloodfist: 21 to hit, 7 damage (12 → 5 HP)."
+      "t": "Halona Windtotem casts Healing Wave on Halona Windtotem: +21 HP (3 → 12); Mana 8 → 5."
     },
     {
       "section": "Fight 1 (level 1)",
-      "t": "Halona Windtotem casts Healing Wave on Zal'tik: +9 HP (4 → 10); Mana 10 → 7."
+      "t": "Durgha Bloodfist attacks Scorpid Worker 5: 9 vs AC 14, miss."
     },
     {
       "section": "Fight 1 (level 1)",
-      "t": "Edric Vane attacks Razormane Defender: 11 vs AC 14, miss."
+      "t": "Edric Vane hits Scorpid Worker 5: 20 vs AC 14, 5 damage (2d6 + 3)."
     },
     {
       "section": "Fight 1 (level 1)",
-      "t": "Edric Vane's Firebolt attacks Razormane Defender: 6 vs AC 14, miss."
+      "t": "Edric Vane's Firebolt hits Scorpid Worker 5: 17 vs AC 14, 4 damage (1d10 + 2)."
     },
     {
       "section": "Fight 1 (level 1)",
-      "t": "Young Boar hits Halona Windtotem: 14 to hit, 7 damage (12 → 5 HP)."
+      "t": "Zal'tik attacks Scorpid Worker 5: 9 vs AC 14, miss."
     },
     {
       "section": "Fight 1 (level 1)",
-      "t": "Zal'tik attacks Razormane Defender: 10 vs AC 14, miss."
+      "t": "Zal'tik's Bite or Claw hits Scorpid Worker 5: 14 vs AC 14, 9 damage (1d8 + 1)."
     },
     {
       "section": "Fight 1 (level 1)",
-      "t": "Zal'tik's Bite or Claw attacks Razormane Defender: 9 vs AC 14, miss."
-    },
-    {
-      "section": "Fight 1 (level 1)",
-      "t": "Durgha Bloodfist attacks Razormane Defender: 9 vs AC 14, miss."
-    },
-    {
-      "section": "Fight 1 (level 1)",
-      "t": "Razormane Defender attacks Halona Windtotem: 5, miss."
-    },
-    {
-      "section": "Fight 1 (level 1)",
-      "t": "Halona Windtotem casts Healing Wave on Durgha Bloodfist: +24 HP (5 → 12); Mana 8 → 5."
-    },
-    {
-      "section": "Fight 1 (level 1)",
-      "t": "Edric Vane hits Razormane Defender: 19 vs AC 14, 12 damage (2d6 + 3)."
-    },
-    {
-      "section": "Fight 1 (level 1)",
-      "t": "Razormane Defender is down."
-    },
-    {
-      "section": "Fight 1 (level 1)",
-      "t": "Edric Vane's Firebolt hits Young Boar: 24 vs AC 11, 10 damage (1d10 + 2)."
-    },
-    {
-      "section": "Fight 1 (level 1)",
-      "t": "Young Boar is down."
+      "t": "Scorpid Worker 5 is down."
     },
     {
       "section": "Fight 1 (level 1)",
@@ -1811,15 +1697,11 @@
     },
     {
       "section": "Loot",
-      "t": "The loot: Broken fang → Durgha Bloodfist; Minor Healing Potion → Zal'tik; Splintered tusk → Halona Windtotem; Linen Cloth → Edric Vane; Scout's Padded leather of the Gorilla → Durgha Bloodfist; Fine Charm of Healing → Zal'tik; Scout's Brigandine of the Monkey → Halona Windtotem; Bandit's Hide of the Whale → Edric Vane; 9c in coins."
+      "t": "The loot: Shortbow → Durgha Bloodfist; Splintered tusk → Zal'tik; Flail → Halona Windtotem; Torn hide scrap → Edric Vane; Cracked claw → Durgha Bloodfist; Worn Plate of Agility → Zal'tik; Bandit's Chain mail of the Whale → Halona Windtotem; Fine Shield of Intellect → Edric Vane; Scout's Handwraps of the Wolf → Durgha Bloodfist; 5c in coins."
     },
     {
       "section": "Equipping the new gear",
-      "t": "Broken fang isn't something to wear (no slot)."
-    },
-    {
-      "section": "Equipping the new gear",
-      "t": "Minor Healing Potion isn't something to wear (not gear)."
+      "t": "Shortbow isn't something to wear (not gear)."
     },
     {
       "section": "Equipping the new gear",
@@ -1827,27 +1709,31 @@
     },
     {
       "section": "Equipping the new gear",
-      "t": "Linen Cloth isn't something to wear (not gear)."
+      "t": "Flail isn't something to wear (not gear)."
     },
     {
       "section": "Equipping the new gear",
-      "t": "Durgha Bloodfist wears Scout's Padded leather of the Gorilla (uncommon chest, +1 int): AC 18 → 14."
+      "t": "Torn hide scrap isn't something to wear (no slot)."
     },
     {
       "section": "Equipping the new gear",
-      "t": "Scout's Padded leather of the Gorilla is worse than Durgha Bloodfist's Chain mail (AC 18 → 14), so they swap back."
+      "t": "Cracked claw isn't something to wear (no slot)."
     },
     {
       "section": "Equipping the new gear",
-      "t": "Zal'tik wears Fine Charm of Healing (uncommon trinket): AC 14 → 14."
+      "t": "Zal'tik wears Worn Plate of Agility (uncommon chest, +1 agi): AC 14 → 18."
     },
     {
       "section": "Equipping the new gear",
-      "t": "Halona Windtotem wears Scout's Brigandine of the Monkey (uncommon chest, +1 agi): AC 14 → 17."
+      "t": "Halona Windtotem wears Bandit's Chain mail of the Whale (uncommon chest, +1 spi): AC 14 → 18."
     },
     {
       "section": "Equipping the new gear",
-      "t": "Edric Vane wears Bandit's Hide of the Whale (uncommon chest, +1 spi): AC 11 → 13."
+      "t": "Edric Vane wears Fine Shield of Intellect (uncommon shield, +1 int): AC 11 → 13."
+    },
+    {
+      "section": "Equipping the new gear",
+      "t": "Durgha Bloodfist wears Scout's Handwraps of the Wolf (uncommon hands, +1 spi): AC 18 → 18."
     },
     {
       "section": "Shopping for new gear",
@@ -1891,7 +1777,7 @@
     },
     {
       "section": "Leveling up to 3, with talents in one spec",
-      "t": "Edric Vane reaches level 2: What you gain Mana 13 → 15 Talent point +1 (spend it on the Talents tab) New spell: Corruption · 1d6 New spell: Curse of Weakness · 1d4 New spell: Life Tap New spell: Immolate · 1d8 Hit points Roll 1d6 +2 (Stamina), or t"
+      "t": "Edric Vane reaches level 2: What you gain Mana 14 → 16 Talent point +1 (spend it on the Talents tab) New spell: Corruption · 1d6 New spell: Curse of Weakness · 1d4 New spell: Life Tap New spell: Immolate · 1d8 Hit points Roll 1d6 +2 (Stamina), or t"
     },
     {
       "section": "Leveling up to 3, with talents in one spec",
@@ -1923,7 +1809,7 @@
     },
     {
       "section": "Leveling up to 3, with talents in one spec",
-      "t": "Edric Vane reaches level 3: What you gain Mana 15 → 17 Talent point +1 (spend it on the Talents tab) New spell: Curse of Agony · 1d4 New spell: Fear Hit points Roll 1d6 +2 (Stamina), or take the average (4). Roll 1d6 Take 4 Use my roll Roll or take"
+      "t": "Edric Vane reaches level 3: What you gain Mana 16 → 18 Talent point +1 (spend it on the Talents tab) New spell: Curse of Agony · 1d4 New spell: Fear Hit points Roll 1d6 +2 (Stamina), or take the average (4). Roll 1d6 Take 4 Use my roll Roll or take"
     },
     {
       "section": "Leveling up to 3, with talents in one spec",
@@ -1931,267 +1817,215 @@
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Fight 2: the DM generates a fight in Durotar (1–3), rated Medium · 4.7 of 5.1: 5 monsters."
+      "t": "Fight 2: the DM generates a fight in Durotar (1–3), rated Medium · 4.2 of 5.1: 4 monsters."
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Razormane Defender 1: level 3 normal, HP 29, AC 14, attacks Spear +4 1d10 + 6 piercing"
+      "t": "Burning Blade Felsworn 1: level 3 normal, HP 43, AC 11, attacks Fel-etched axe +4 1d10 + 6 slashing"
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Razormane Defender 2: level 3 normal, HP 29, AC 14, attacks Spear +4 1d10 + 6 piercing"
+      "t": "Burning Blade Felsworn 2: level 3 normal, HP 43, AC 11, attacks Fel-etched axe +4 1d10 + 6 slashing"
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Razormane Thornweaver: level 3 normal, HP 27, AC 11, attacks Staff (only when it can't cast) +4 1d6 + 3 bludgeoning"
+      "t": "Burning Blade Felsworn 3: level 3 normal, HP 43, AC 11, attacks Fel-etched axe +4 1d10 + 6 slashing"
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Young Boar: level 3 normal, HP 17, AC 11, attacks Tusks +4 2d6 + 1 piercing"
+      "t": "Burning Blade Cultist: level 3 normal, HP 31, AC 12, attacks Curved dagger +4 1d10 + 6 slashing"
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Bristleback Boar: level 3 normal, HP 43, AC 11, attacks Tusks +4 1d10 + 6 piercing"
+      "t": "Durgha Bloodfist rolls initiative: 14"
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Durgha Bloodfist rolls initiative: 11"
+      "t": "Zal'tik rolls initiative: 12"
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Zal'tik rolls initiative: 5"
+      "t": "Halona Windtotem rolls initiative: 4"
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Halona Windtotem rolls initiative: 7"
+      "t": "Edric Vane rolls initiative: 20"
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Edric Vane rolls initiative: 7"
+      "t": "Turn order: Edric Vane 20, Burning Blade Felsworn 1 19, Burning Blade Felsworn 2 19, Burning Blade Felsworn 3 19, Burning Blade Cultist 16, Durgha Bloodfist 14, Zal'tik 12, Halona Windtotem 4"
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Turn order: Razormane Defender 1 22, Razormane Defender 2 22, Razormane Thornweaver 16, Young Boar 15, Bristleback Boar 11, Durgha Bloodfist 11, Edric Vane 7, Halona Windtotem 7, Zal'tik 5"
+      "t": "Edric Vane hits Burning Blade Felsworn 1: 17 vs AC 11, 11 damage (1d8 + 4)."
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Razormane Defender 1 attacks Durgha Bloodfist: 18, miss."
+      "t": "Edric Vane's Firebolt attacks Burning Blade Felsworn 1: 9 vs AC 11, miss."
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Razormane Defender 2 hits Durgha Bloodfist: 19 to hit, 12 damage (28 → 16 HP)."
+      "t": "Burning Blade Felsworn 1 hits Edric Vane: 13 to hit, 10 damage (23 → 13 HP)."
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Razormane Thornweaver hits Durgha Bloodfist: 21 to hit, 4 damage (16 → 12 HP)."
+      "t": "Burning Blade Felsworn 2 attacks Durgha Bloodfist: 7, miss."
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Young Boar attacks Durgha Bloodfist: 15, miss."
+      "t": "Burning Blade Felsworn 3 attacks Durgha Bloodfist: 10, miss."
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Bristleback Boar hits Zal'tik: 23 to hit, 9 damage (24 → 15 HP)."
+      "t": "Burning Blade Cultist hits Durgha Bloodfist: 20 to hit, 7 damage (28 → 21 HP)."
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Durgha Bloodfist hits Razormane Defender 1: 16 vs AC 14, 12 damage (1d8 + 3 + 1d8 + 2, with Heroic Strike)."
+      "t": "Durgha Bloodfist hits Burning Blade Felsworn 1: 12 vs AC 11, 14 damage (1d8 + 3 + 1d8 + 2, with Heroic Strike)."
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Edric Vane attacks Razormane Defender 1: 12 vs AC 14, miss."
+      "t": "Zal'tik hits Burning Blade Felsworn 1: 13 vs AC 11, 8 damage (1d6 + 3 + 1d6)."
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Edric Vane's Firebolt hits Razormane Defender 1: 21 vs AC 14, 10 damage (1d10 + 2)."
+      "t": "Zal'tik's Bite or Claw hits Burning Blade Felsworn 1: 16 vs AC 11, 9 damage (1d8 + 1)."
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Halona Windtotem casts Healing Wave on Durgha Bloodfist: +13 HP (12 → 25); Mana 16 → 13."
+      "t": "Halona Windtotem hits Burning Blade Felsworn 1: 17 vs AC 11, 4 damage (1d8)."
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Zal'tik attacks Razormane Defender 1: 7 vs AC 14, miss."
+      "t": "Burning Blade Felsworn 1 is down."
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Zal'tik's Bite or Claw attacks Razormane Defender 1: 10 vs AC 14, miss."
+      "t": "Edric Vane attacks Burning Blade Felsworn 2: 7 vs AC 11, miss."
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Razormane Defender 1 attacks Durgha Bloodfist: 13, miss."
+      "t": "Edric Vane's Firebolt hits Burning Blade Felsworn 2: 22 vs AC 11, 9 damage (1d10 + 2)."
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Razormane Defender 2 hits Durgha Bloodfist: 21 to hit, 8 damage (25 → 17 HP)."
+      "t": "Burning Blade Felsworn 2 attacks Edric Vane: 7, miss."
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Razormane Thornweaver attacks Durgha Bloodfist: 14, miss."
+      "t": "Burning Blade Felsworn 3 attacks Durgha Bloodfist: 6, miss."
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Young Boar attacks Durgha Bloodfist: 12, miss."
+      "t": "Burning Blade Cultist attacks Durgha Bloodfist: 8, miss."
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Bristleback Boar hits Durgha Bloodfist: 21 to hit, 12 damage (17 → 5 HP)."
+      "t": "Durgha Bloodfist hits Burning Blade Felsworn 2: 16 vs AC 11, 17 damage (1d8 + 3 + 1d8 + 2, with Heroic Strike)."
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Durgha Bloodfist hits Razormane Defender 1: 15 vs AC 14, 16 damage (1d8 + 3 + 1d8 + 2, with Heroic Strike)."
+      "t": "Zal'tik hits Burning Blade Felsworn 2: 15 vs AC 11, 8 damage (1d6 + 3)."
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Razormane Defender 1 is down."
+      "t": "Zal'tik's Bite or Claw hits Burning Blade Felsworn 2: 21 vs AC 11, 2 damage (1d8 + 1)."
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Edric Vane hits Razormane Defender 2: 20 vs AC 14, 9 damage (1d8 + 3)."
+      "t": "Halona Windtotem attacks Burning Blade Felsworn 2: 9 vs AC 11, miss."
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Edric Vane's Firebolt attacks Razormane Defender 2: 8 vs AC 14, miss."
+      "t": "Edric Vane hits Burning Blade Felsworn 2: 16 vs AC 11, 9 damage (1d8 + 4)."
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Halona Windtotem casts Healing Wave on Durgha Bloodfist: +19 HP (5 → 24); Mana 14 → 11."
+      "t": "Burning Blade Felsworn 2 is down."
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Zal'tik hits Razormane Defender 2: 22 vs AC 14, 7 damage (1d6 + 3)."
+      "t": "Edric Vane's Firebolt hits Burning Blade Felsworn 3: 11 vs AC 11, 11 damage (1d10 + 2)."
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Zal'tik's Bite or Claw hits Razormane Defender 2: 17 vs AC 14, 9 damage (1d8 + 1)."
+      "t": "Burning Blade Felsworn 3 hits Zal'tik: 21 to hit, 12 damage (24 → 12 HP)."
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Razormane Defender 2 hits Durgha Bloodfist: 20 to hit, 8 damage (24 → 16 HP)."
+      "t": "Burning Blade Cultist attacks Durgha Bloodfist: 16, miss."
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Razormane Thornweaver attacks Durgha Bloodfist: 11, miss."
+      "t": "Durgha Bloodfist attacks Burning Blade Felsworn 3: 9 vs AC 11, miss."
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Young Boar attacks Durgha Bloodfist: 14, miss."
+      "t": "Zal'tik hits Burning Blade Felsworn 3: 14 vs AC 11, 7 damage (1d6 + 3 + 1d6)."
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Bristleback Boar hits Durgha Bloodfist: 23 to hit, 9 damage (16 → 7 HP)."
+      "t": "Zal'tik's Bite or Claw attacks Burning Blade Felsworn 3: 7 vs AC 11, miss."
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Durgha Bloodfist hits Razormane Defender 2: 15 vs AC 14, 9 damage (1d8 + 3 + 1d8 + 2, with Heroic Strike)."
+      "t": "Halona Windtotem hits Burning Blade Felsworn 3: 23 vs AC 11, 8 damage (1d8)."
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Razormane Defender 2 is down."
+      "t": "Edric Vane hits Burning Blade Felsworn 3: 14 vs AC 11, 12 damage (1d8 + 4)."
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Edric Vane attacks Razormane Thornweaver: 6 vs AC 11, miss."
+      "t": "Edric Vane's Firebolt attacks Burning Blade Felsworn 3: 9 vs AC 11, miss."
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Edric Vane's Firebolt hits Razormane Thornweaver: 23 vs AC 11, 9 damage (1d10 + 2)."
+      "t": "Burning Blade Felsworn 3 attacks Edric Vane: 5, miss."
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Halona Windtotem casts Healing Wave on Durgha Bloodfist: +21 HP (7 → 28); Mana 12 → 9."
+      "t": "Burning Blade Cultist attacks Durgha Bloodfist: 7, miss."
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Zal'tik attacks Razormane Thornweaver: 10 vs AC 11, miss."
+      "t": "Durgha Bloodfist hits Burning Blade Felsworn 3: 14 vs AC 11, 16 damage (1d8 + 3 + 1d8 + 2, with Heroic Strike)."
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Zal'tik's Bite or Claw hits Razormane Thornweaver: 15 vs AC 11, 3 damage (1d8 + 1)."
+      "t": "Burning Blade Felsworn 3 is down."
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Razormane Thornweaver hits Zal'tik: 21 to hit, 7 damage (15 → 8 HP)."
+      "t": "Zal'tik hits Burning Blade Cultist: 14 vs AC 12, 8 damage (1d6 + 3)."
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Young Boar attacks Durgha Bloodfist: 10, miss."
+      "t": "Zal'tik's Bite or Claw hits Burning Blade Cultist: 21 vs AC 12, 6 damage (1d8 + 1)."
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Bristleback Boar hits Durgha Bloodfist: 24 to hit, 18 damage (28 → 10 HP)."
+      "t": "Halona Windtotem hits Burning Blade Cultist: 19 vs AC 12, 11 damage (2d8)."
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Durgha Bloodfist hits Razormane Thornweaver: 13 vs AC 11, 18 damage (1d8 + 3 + 1d8 + 2, with Heroic Strike)."
+      "t": "Edric Vane hits Burning Blade Cultist: 14 vs AC 12, 6 damage (1d8 + 4)."
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Razormane Thornweaver is down."
+      "t": "Burning Blade Cultist is down."
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Edric Vane hits Young Boar: 17 vs AC 11, 11 damage (1d8 + 3)."
-    },
-    {
-      "section": "Fight 2 (level 3)",
-      "t": "Edric Vane's Firebolt hits Young Boar: 11 vs AC 11, 5 damage (1d10 + 2)."
-    },
-    {
-      "section": "Fight 2 (level 3)",
-      "t": "Halona Windtotem casts Healing Wave on Zal'tik: +13 HP (8 → 21); Mana 10 → 7."
-    },
-    {
-      "section": "Fight 2 (level 3)",
-      "t": "Zal'tik hits Young Boar: 13 vs AC 11, 6 damage (1d6 + 3)."
-    },
-    {
-      "section": "Fight 2 (level 3)",
-      "t": "Young Boar is down."
-    },
-    {
-      "section": "Fight 2 (level 3)",
-      "t": "Zal'tik's Bite or Claw attacks Bristleback Boar: 9 vs AC 11, miss."
-    },
-    {
-      "section": "Fight 2 (level 3)",
-      "t": "Bristleback Boar hits Durgha Bloodfist: 22 to hit, 9 damage (10 → 1 HP)."
-    },
-    {
-      "section": "Fight 2 (level 3)",
-      "t": "Durgha Bloodfist attacks Bristleback Boar: 8 vs AC 11, miss."
-    },
-    {
-      "section": "Fight 2 (level 3)",
-      "t": "Edric Vane hits Bristleback Boar: 21 vs AC 11, 7 damage (1d8 + 3)."
-    },
-    {
-      "section": "Fight 2 (level 3)",
-      "t": "Edric Vane's Firebolt hits Bristleback Boar: 25 (natural 20) vs AC 11, 12 damage (2d10 + 2 (critical))."
-    },
-    {
-      "section": "Fight 2 (level 3)",
-      "t": "Halona Windtotem casts Healing Wave on Durgha Bloodfist: +8 HP (1 → 9); Mana 8 → 5."
-    },
-    {
-      "section": "Fight 2 (level 3)",
-      "t": "Zal'tik hits Bristleback Boar: 20 vs AC 11, 13 damage (1d6 + 3 + 1d6)."
-    },
-    {
-      "section": "Fight 2 (level 3)",
-      "t": "Zal'tik's Bite or Claw hits Bristleback Boar: 14 vs AC 11, 9 damage (1d8 + 1)."
-    },
-    {
-      "section": "Fight 2 (level 3)",
-      "t": "The DM calls it after round 5; the rest flee."
+      "t": "All the monsters are down in round 5."
     },
     {
       "section": "Downtime and renown",
-      "t": "Durgha Bloodfist, downtime: Work for pay (11 vs DC 12: failure). A day's work: 6c."
+      "t": "Durgha Bloodfist, downtime: Work for pay (15 vs DC 12: success). A day's work: 15c."
     },
     {
       "section": "Downtime and renown",
-      "t": "Durgha Bloodfist, downtime: Earn reputation (20 vs DC 12: success). 1 reputation mark with Argent Dawn."
+      "t": "Durgha Bloodfist, downtime: Earn reputation (22 vs DC 12: great). 2 reputation marks with Argent Dawn."
     },
     {
       "section": "Downtime and renown",
@@ -2199,35 +2033,35 @@
     },
     {
       "section": "Downtime and renown",
-      "t": "Zal'tik, downtime: Work for pay (6 vs DC 12: setback). A bad day: no pay, and the GM can add a complication."
+      "t": "Zal'tik, downtime: Work for pay (17 vs DC 12: success). A day's work: 15c."
     },
     {
       "section": "Downtime and renown",
-      "t": "Zal'tik, downtime: Earn reputation (12 vs DC 12: success). 1 reputation mark with Argent Dawn."
+      "t": "Zal'tik, downtime: Earn reputation (17 vs DC 12: success). 1 reputation mark with Argent Dawn."
     },
     {
       "section": "Downtime and renown",
-      "t": "Zal'tik, downtime: Train your pet (13 vs DC 12: success). Your pet learns Dash: Your bonus action to command, once per fight: your pet's speed doubles until the end of the turn."
+      "t": "Zal'tik, downtime: Train your pet (11 vs DC 12: failure). No progress on Dash."
     },
     {
       "section": "Downtime and renown",
-      "t": "Halona Windtotem, downtime: Work for pay (13 vs DC 12: success). A day's work: 15c."
+      "t": "Halona Windtotem, downtime: Work for pay (19 vs DC 12: success). A day's work: 15c."
     },
     {
       "section": "Downtime and renown",
-      "t": "Halona Windtotem, downtime: Earn reputation (14 vs DC 12: success). 1 reputation mark with Argent Dawn."
+      "t": "Halona Windtotem, downtime: Earn reputation (24 vs DC 12: great). 2 reputation marks with Argent Dawn."
     },
     {
       "section": "Downtime and renown",
-      "t": "Halona Windtotem, downtime: Commune (5 vs DC 12: setback). An ominous sign: something bad is coming (the GM says no more)."
+      "t": "Halona Windtotem, downtime: Commune (18 vs DC 12: success). The GM answers one yes-or-no question about the next few days."
     },
     {
       "section": "Downtime and renown",
-      "t": "Edric Vane, downtime: Work for pay (15 vs DC 12: success). A day's work: 15c."
+      "t": "Edric Vane, downtime: Work for pay (14 vs DC 12: success). A day's work: 15c."
     },
     {
       "section": "Downtime and renown",
-      "t": "Edric Vane, downtime: Earn reputation (9 vs DC 12: failure). No marks with Argent Dawn this time."
+      "t": "Edric Vane, downtime: Earn reputation (19 vs DC 12: success). 1 reputation mark with Argent Dawn."
     },
     {
       "section": "Downtime and renown",
@@ -2294,19 +2128,19 @@
     },
     {
       "section": "Equipping the new gear",
-      "file": "15-equip-warrior.jpg"
+      "file": "15-equip-hunter.jpg"
     },
     {
       "section": "Equipping the new gear",
-      "file": "16-equip-hunter.jpg"
+      "file": "16-equip-shaman.jpg"
     },
     {
       "section": "Equipping the new gear",
-      "file": "17-equip-shaman.jpg"
+      "file": "17-equip-warlock.jpg"
     },
     {
       "section": "Equipping the new gear",
-      "file": "18-equip-warlock.jpg"
+      "file": "18-equip-warrior.jpg"
     },
     {
       "section": "Shopping for new gear",

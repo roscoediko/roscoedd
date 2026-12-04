@@ -1,5 +1,6 @@
 Heroes of Azeroth
 Map
+Journal
 Rules
 📜
 🔔
@@ -13,6 +14,7 @@ Talents
 Rest
 Inventory
 Downtime
+Travel
 Quests
 Sheet
 Features
@@ -94,7 +96,7 @@ Skills
 ○ Persuasion +0
 Coins and items
 
-2g 21c
+2g 20c
 
 Totem pouch (Earth Totem)
 Bedroll
@@ -103,10 +105,10 @@ Tinderbox
 Waterskin
 Hempen rope (50 ft)
 Refreshing spring water ×4
-Splintered tusk
+Flail
 Leather armor
 Torch
-Scout's Brigandine of the Monkey
+Bandit's Chain mail of the Whale
 Manage inventory and shop
 Seer of Elder Rise
 
