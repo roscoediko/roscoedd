@@ -300,6 +300,18 @@ export class Store {
     return this.accounts.find((a) => a.id === id)?.name ?? "?";
   }
 
+  /** The DM sets a new PIN for a player who forgot theirs; their other devices are signed out. */
+  resetPin(id: string, pin: string): PublicAccount {
+    const a = this.accounts.find((x) => x.id === id);
+    if (!a) throw new Error("No such account.");
+    if (!/^\d{4,8}$/.test(pin)) throw new Error("The PIN must be 4 to 8 digits.");
+    a.salt = randomBytes(16).toString("hex");
+    a.pinHash = hashPin(pin, a.salt);
+    a.tokens = [];
+    this.saveAccounts();
+    return publicAccount(a);
+  }
+
   /** Let a player read the DM's chapters of the rulebook, or take that back. */
   setFullBook(id: string, on: boolean): PublicAccount {
     const a = this.accounts.find((x) => x.id === id);
@@ -320,11 +332,11 @@ export class Store {
   private settingsFile() { return join(this.dir, "settings.json"); }
 
   /** Campaign settings the DM controls (the shop is open unless the DM closes it). */
-  getSettings(): { shopOpen: boolean; party?: string[]; durability?: boolean; /** Where the party is: a flight point id (Chapters 6 and 8). */ location?: string } {
+  getSettings(): { shopOpen: boolean; party?: string[]; durability?: boolean; /** Where the party is: a flight point id (Chapters 6 and 8). */ location?: string; lastBackupAt?: number; /** Session zero items the DM has ticked. */ sessionZero?: string[] } {
     return { shopOpen: true, ...readJson(this.settingsFile(), {}) };
   }
 
-  saveSettings(s: { shopOpen: boolean; party?: string[]; durability?: boolean }) {
+  saveSettings(s: ReturnType<Store["getSettings"]>) {
     writeJson(this.settingsFile(), s);
   }
 

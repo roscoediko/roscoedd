@@ -276,6 +276,47 @@ await part("Your-turn alerts", async () => {
   check("ending the fight clears the alerts", await until(async () => (await M.locator(".turn-alert").count()) === 0));
 });
 
+await part("Session zero", async () => {
+  await D.goto(`${B}/#/campaign`);
+  const card = D.locator("section.card.session-zero");
+  check("the Campaign page has the session-zero checklist", await until(() => card.isVisible(), 8000));
+  check("it sees players have signed up and made heroes", await until(() => card.locator("li.done", { hasText: "Every player has made a hero" }).isVisible()) && await card.locator("li.done", { hasText: "Players have signed up" }).isVisible());
+  const need = card.getByLabel("You've agreed what counts as Need");
+  await need.check();
+  await D.reload();
+  check("ticking an item by hand sticks", await until(() => D.locator("section.card.session-zero").getByLabel("You've agreed what counts as Need").isChecked(), 8000));
+  await D.locator("section.card.session-zero summary", { hasText: "Players and logins" }).click();
+  await D.locator(`select[aria-label='Hand ${players[2].hero.name} to another player']`).selectOption({ label: "Zuni" });
+  check("the DM can hand a hero to another player", await until(async () => (await api("/characters", players[0].token)).characters.some((c) => c.name === players[2].hero.name)));
+  await api(`/characters/${players[2].hero.id}/owner`, dm.token, "POST", { accountId: (await api("/characters", players[2].token)).accounts?.find?.((a) => a.name === "Moonhoof")?.id ?? (await api("/characters", dm.token)).accounts.find((a) => a.name === "Moonhoof").id });
+  await D.screenshot({ path: join(shots, "14-session-zero.png") });
+  await D.locator("section.card.session-zero a", { hasText: "Join sheet" }).click();
+  const sheet = D.locator(".join-sheet");
+  check("the join sheet opens", await until(() => sheet.locator(".js-qr svg").isVisible(), 8000));
+  const url = (await sheet.locator(".js-url").innerText()).trim();
+  check("it shows an address players can reach (not localhost)", /^https?:\/\/(?!localhost)/.test(url), url);
+  // Read the QR code back, the way a phone camera would.
+  await D.addScriptTag({ path: process.env.JSQR ?? "" }).catch(() => {});
+  const decoded = await D.evaluate(async () => {
+    if (!window.jsQR) return "(no decoder)";
+    const svg = document.querySelector(".js-qr svg").outerHTML;
+    const img = new Image();
+    img.src = "data:image/svg+xml;base64," + btoa(svg);
+    await img.decode();
+    const c = document.createElement("canvas"); c.width = c.height = 400;
+    const g = c.getContext("2d"); g.drawImage(img, 0, 0, 400, 400);
+    return window.jsQR(g.getImageData(0, 0, 400, 400).data, 400, 400)?.data ?? "(unreadable)";
+  });
+  if (process.env.JSQR) check("the QR code scans to that address", decoded === url, `${decoded} vs ${url}`);
+  else console.log("SKIP  Session zero › the QR code scans to that address (set JSQR to the path of jsQR.js to check it)");
+  check("…and the table's rules are on it (durability as set)", /Gear durability:\s*on/.test(await sheet.innerText()));
+  await D.emulateMedia({ media: "print" });
+  check("printing hides the app around it", !(await D.locator(".top").isVisible()) && !(await D.locator(".print-actions").isVisible()));
+  await D.pdf({ path: join(shots, "join-sheet.pdf"), format: "A4", printBackground: true });
+  await D.emulateMedia({ media: "screen" });
+  await D.screenshot({ path: join(shots, "15-join-sheet.png"), fullPage: true });
+});
+
 await part("No page errors", async () => { check("no uncaught errors in the browser", errors.length === 0, errors.slice(0, 3).join(" | ")); });
 await browser.close();
 bail();

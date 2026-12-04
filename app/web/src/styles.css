@@ -743,3 +743,28 @@ table.renown td { padding: 6px 4px; border-bottom: 1px solid var(--line); vertic
 }
 /* The DM's page links wrap onto a second line on a phone rather than hiding off to the side. */
 @media (max-width: 560px) { .top-dm .top-nav { flex-wrap: wrap; overflow-x: visible; row-gap: 2px; } }
+/* session zero */
+.session-zero summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 8px; }
+.session-zero h3.inline { display: inline; margin: 0; }
+.checklist { list-style: none; padding: 0; margin: 10px 0 0; }
+.checklist li { display: flex; gap: 8px; padding: 8px 0; border-top: 1px solid var(--line, #3a3128); }
+.checklist li.done strong { color: var(--muted); }
+.checklist .check { display: flex; gap: 8px; align-items: flex-start; }
+/* the join sheet: ink-friendly on paper, readable on a screen */
+.join-sheet { max-width: 760px; margin: 0 auto; background: #fff; color: #111; padding: 28px; border-radius: 8px; }
+.join-sheet h1 { font-family: Georgia, serif; color: #6b2a12; margin: 0; font-size: 2rem; }
+.join-sheet h2 { font-family: Georgia, serif; color: #6b2a12; font-size: 1.2rem; margin: 18px 0 6px; }
+.join-sheet .js-sub { margin: 2px 0 14px; font-size: 1.1rem; }
+.js-join { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; border: 2px solid #b8862b; border-radius: 10px; padding: 14px; }
+.js-qr { width: 210px; height: 210px; flex: none; }
+.js-qr svg { width: 100%; height: 100%; }
+.js-join > div:last-child { flex: 1; min-width: 220px; }
+.js-step-title { margin: 0; font-weight: 700; }
+.js-url { font-family: ui-monospace, monospace; font-size: 1.25rem; font-weight: 700; word-break: break-all; margin: 6px 0; }
+.js-steps { padding-left: 22px; line-height: 1.5; }
+.js-steps li { margin: 6px 0; }
+.js-rules ul { padding-left: 20px; line-height: 1.6; }
+.join-sheet .small { color: #444; }
+.js-foot { margin-top: 18px; border-top: 1px solid #ccc; padding-top: 8px; }
+@media print { .join-sheet { padding: 0; max-width: none; } @page { margin: 14mm; } }
+.login-row { border-top: 1px solid var(--line, #3a3128); padding: 6px 0; }

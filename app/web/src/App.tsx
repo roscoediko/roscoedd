@@ -20,6 +20,7 @@ import { Battle } from "./Battle";
 import { RollDialog, type RollRequest } from "./Dice";
 import { LootRolls } from "./LootRolls";
 import { JournalPage } from "./Journal";
+import { JoinSheet } from "./JoinSheet";
 
 export interface Ctx {
   data: GameData;
@@ -274,6 +275,7 @@ export function App() {
   else if (parts[0] === "quests") page = <QuestsPage ctx={ctx} quests={quests} />;
   else if (parts[0] === "campaign") page = <CampaignPage ctx={ctx} />;
   else if (parts[0] === "journal") page = <JournalPage />;
+  else if (parts[0] === "join") page = <JoinSheet />;
   else if (parts[0] === "screen") page = <ScreenView ctx={ctx} />;
   else if (parts[0] === "rules") page = <RulesPage account={account} accounts={account.role === "dm" ? accounts : undefined} route={parts.slice(1)} />;
   else if (parts[0] === "c" && parts[1]) {

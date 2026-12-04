@@ -37,6 +37,7 @@ export function CampaignPage({ ctx }: { ctx: Ctx }) {
           Gear durability (Chapter 6): hits, fumbles and dying wear gear down; broken gear needs repairs
         </label>
       </section>
+      <SessionZero ctx={ctx} />
       <PartyTravel ctx={ctx} />
       <SessionRecap />
       <Backups />
@@ -105,6 +106,79 @@ export function CampaignPage({ ctx }: { ctx: Ctx }) {
 }
 
 /** The DM's OpenAI key (saved on this laptop only) and players' portrait requests waiting for approval. */
+interface SzItem { id: string; label: string; note: string; done: boolean }
+/** Session zero: a checklist before the first game. The app ticks what it can see; the DM ticks the rest. */
+function SessionZero({ ctx }: { ctx: Ctx }) {
+  const [sz, setSz] = useState<{ auto: SzItem[]; manual: SzItem[] } | null>(null);
+  const load = () => call<{ auto: SzItem[]; manual: SzItem[] }>("/session-zero").then(setSz).catch(() => {});
+  useEffect(() => { load(); }, []);
+  if (!sz) return null;
+  const all = [...sz.auto, ...sz.manual];
+  const left = all.filter((x) => !x.done).length;
+  const tick = async (id: string, on: boolean) => {
+    const manual = sz.manual.map((m) => (m.id === id ? { ...m, done: on } : m));
+    setSz({ ...sz, manual }); // ticks at once; the server keeps it
+    try { setSz(await call("/session-zero", "POST", { done: manual.filter((m) => m.done).map((m) => m.id) })); } catch { load(); }
+  };
+  return (
+    <section className="card session-zero">
+      <details open={left > 0}>
+        <summary><h3 className="inline">🎲 Session zero</h3> <span className={`tag ${left ? "" : "status-posted"}`}>{left ? `${left} to go` : "Ready to play"}</span></summary>
+        <p className="small muted">Before the first game: get everyone into the app, make heroes, and agree on the table's rules. The app ticks what it can see; tick the rest when you've talked it through.</p>
+        <div className="row wrap"><a className="button small primary" href="#/join">🖨 Join sheet (QR code, steps, table rules)</a><button className="small ghost" onClick={load}>Check again</button></div>
+        <ul className="checklist">
+          {sz.auto.map((x) => <li key={x.id} className={x.done ? "done" : ""}><span className="check-mark" aria-hidden>{x.done ? "✅" : "⬜"}</span><span><strong>{x.label}</strong><br /><span className="small muted">{x.note}</span></span></li>)}
+          {sz.manual.map((x) => (
+            <li key={x.id} className={x.done ? "done" : ""}>
+              <label className="check"><input type="checkbox" checked={x.done} onChange={(e) => tick(x.id, e.target.checked)} aria-label={x.label} />
+                <span><strong>{x.label}</strong><br /><span className="small muted">{x.note}</span></span></label>
+            </li>
+          ))}
+        </ul>
+        <Logins ctx={ctx} />
+      </details>
+    </section>
+  );
+}
+
+/** Players and logins: a new PIN for a player who forgot theirs, and handing a hero to another player. */
+function Logins({ ctx }: { ctx: Ctx }) {
+  const players = ctx.accounts.filter((a) => a.role === "player");
+  const [msg, setMsg] = useState("");
+  if (!players.length) return null;
+  const resetPin = async (id: string, name: string) => {
+    const pin = window.prompt(`A new PIN for ${name} (4 to 8 digits). Tell it to them; they'll be signed out of their other devices.`);
+    if (!pin) return;
+    try { await call(`/accounts/${id}/pin`, "POST", { pin }); setMsg(`${name} has a new PIN.`); } catch (e) { setMsg((e as Error).message); }
+  };
+  const give = async (charId: string, accountId: string, hero: string) => {
+    const to = players.find((p) => p.id === accountId);
+    if (!to || !window.confirm(`Hand ${hero} to ${to.name}?`)) return;
+    try { await call(`/characters/${charId}/owner`, "POST", { accountId }); setMsg(`${hero} now belongs to ${to.name}.`); } catch (e) { setMsg((e as Error).message); }
+  };
+  return (
+    <details className="logins">
+      <summary className="small">Players and logins ({players.length})</summary>
+      <p className="small muted">Forgot a PIN? Set a new one here. Made a new login? Hand their hero over to it.</p>
+      {players.map((p) => (
+        <div key={p.id} className="login-row">
+          <div className="row between wrap"><strong>{p.name}</strong><button className="small ghost" onClick={() => resetPin(p.id, p.name)}>Set a new PIN</button></div>
+          {ctx.characters.filter((c) => c.owner === p.id).map((c) => (
+            <div key={c.id} className="row wrap small">
+              <span>{c.name}</span>
+              <select value="" onChange={(e) => give(c.id, e.target.value, c.name)} aria-label={`Hand ${c.name} to another player`}>
+                <option value="">Hand to…</option>
+                {players.filter((o) => o.id !== p.id).map((o) => <option key={o.id} value={o.id}>{o.name}</option>)}
+              </select>
+            </div>
+          ))}
+        </div>
+      ))}
+      {msg && <p className="small">{msg}</p>}
+    </details>
+  );
+}
+
 /** Where the party is (a town with a flight master): arriving there teaches the party its flight path; the DM can fly everyone on. */
 function PartyTravel({ ctx }: { ctx: Ctx }) {
   const here = flightPoint(ctx.settings.location);

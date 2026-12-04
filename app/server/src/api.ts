@@ -28,6 +28,7 @@ import { createVtt, VttError } from "./vtt";
 import { bookFor, bookLoader, epub, type Book } from "./book";
 import { builtInArt, serveArt } from "./art";
 import { BackupError } from "./backup";
+import { qrSvg, type JoinInfo } from "./join";
 import { ICON_STYLE, MAP_STYLE, PORTRAIT_STYLE, PaintError, imageExt, openAiPainter, type Painter } from "./paint";
 
 const REPO = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
@@ -289,6 +290,16 @@ function applyAction(c: Character, data: GameData, a: any, acc: Account): Result
   }
 }
 
+/** Session zero: things only the table can settle (the DM ticks them off). */
+const SZ_MANUAL = [
+  { id: "join", label: "Everyone has opened the app on their phone and added it to the home screen", note: "Print or show the join sheet; with Tailscale, the https address works offline too." },
+  { id: "alerts", label: "Everyone has tapped the bell 🔔 to turn on turn alerts", note: "A chime, a buzz and a banner when it's their turn." },
+  { id: "need", label: "You've agreed what counts as Need", note: "The classic rule: Need only what you'll equip right away (Chapter 8, Sharing Loot)." },
+  { id: "durability", label: "You've agreed on gear durability", note: "On: hits and deaths wear gear down and it needs repairs. Switch it in Table rules." },
+  { id: "safety", label: "You've talked about what's off the table", note: "Lines (never in the game) and veils (happens off-screen). Agree on a way to pause a scene." },
+  { id: "expect", label: "Everyone knows how often you'll play and how long", note: "And what happens to a hero when a player can't make it." },
+];
+
 const TRAVEL = new Set(["mount", "dismount", "useHearth", "bindHearth", "discoverFlight", "fly"]);
 
 /** Sound files the DM can upload. */
@@ -297,7 +308,8 @@ const AUDIO_TYPES: Record<string, string> = {
   "audio/mp4": "m4a", "audio/x-m4a": "m4a", "audio/aac": "m4a", "audio/webm": "weba",
 };
 
-export function createApp(store: Store, data: GameData, webDir: string, loadBook: () => Book = defaultBook, painterFor: (key: string) => Painter = openAiPainter) {
+export function createApp(store: Store, data: GameData, webDir: string, loadBook: () => Book = defaultBook, painterFor: (key: string) => Painter = openAiPainter,
+  joinInfo: () => JoinInfo = () => ({ wifi: [], vpn: [] })) {
   // New items (loot, crafting, buying) get a bag slot the moment they arrive, so nothing shifts around later.
   store.beforeSave = (c) => { c.bagCells = arrange(c, data).cells; };
   // Items saved without their catalog link (older versions, gear given by name) get it back.
@@ -345,6 +357,23 @@ export function createApp(store: Store, data: GameData, webDir: string, loadBook
     addItem(t, item);
     return !(t.inventory.length > before && t.inventory.length > MAX_INVENTORY);
   };
+  /** Session zero: what the app can see is ready, and what the DM ticks off by hand. */
+  function sessionZero() {
+    const s = store.getSettings();
+    const players = store.listAccounts().filter((a) => a.role === "player");
+    const chars = store.characterList();
+    const without = players.filter((p) => !chars.some((c) => c.owner === p.id)).map((p) => p.name);
+    const plan = store.getPlanState();
+    const auto = [
+      { id: "players", label: "Players have signed up", done: players.length > 0, note: players.length ? players.map((p) => p.name).join(", ") : "Nobody yet: share the join sheet." },
+      { id: "heroes", label: "Every player has made a hero", done: players.length > 0 && !without.length, note: without.length ? `Still to make one: ${without.join(", ")}.` : `${chars.length} hero${chars.length === 1 ? "" : "es"}.` },
+      { id: "campaign", label: "A campaign is ready", done: !!plan || store.getQuests().length > 0, note: plan ? `${PLANS.find((x) => x.id === plan.plan)?.title ?? plan.plan}${plan.started.length ? `, ${plan.started.length} chapter(s) started` : ", chapter 1 not started yet"}.` : "Load a planned campaign below, or post your own quests." },
+      { id: "location", label: "You've said where the party starts", done: !!s.location, note: s.location ? `At ${flightPoint(s.location)?.name}.` : "Pick the town in Where is the party?" },
+      { id: "backup", label: "You've downloaded a backup", done: !!s.lastBackupAt, note: s.lastBackupAt ? `Last one ${new Date(s.lastBackupAt).toLocaleDateString()}.` : "Backups card, below." },
+    ];
+    const done = new Set(s.sessionZero ?? []);
+    return { auto, manual: SZ_MANUAL.map((m) => ({ ...m, done: done.has(m.id) })), durability: s.durability !== false };
+  }
   /** Show a recap to everyone, as a handout (made once, then shown again with the latest text). */
   function showRecap(r: Recap, by: string) {
     const list = store.getHandouts();
@@ -973,10 +1002,58 @@ export function createApp(store: Store, data: GameData, webDir: string, loadBook
       }
       if (!rc[2] && method === "DELETE") { store.saveRecaps(list.filter((x) => x !== r)); return json(200, {}); }
     }
+    // ----- session zero: how players join (addresses and a QR code), and the DM's checklist
+    if (path === "/api/join" && method === "GET") {
+      const j = joinInfo();
+      const host = String(req.headers.host ?? "");
+      // The address this page was opened at works too, unless it's the laptop's own "localhost".
+      const here = host && !/^(localhost|127\.|\[::1\])/.test(host) ? `${req.headers["x-forwarded-proto"] === "https" ? "https" : "http"}://${host}` : undefined;
+      const best = j.secure ?? j.wifi[0] ?? here ?? j.vpn[0];
+      const s = store.getSettings();
+      return json(200, { best, secure: j.secure, wifi: j.wifi, vpn: j.vpn, qr: best ? qrSvg(best) : null, campaign: store.activeCampaign().name, durability: s.durability !== false });
+    }
+    // The DM looks after logins: a new PIN for a player who forgot theirs, and handing a hero to another player.
+    const pinM = path.match(/^\/api\/accounts\/([a-f0-9]+)\/pin$/);
+    if (pinM && method === "POST") {
+      dmOnly();
+      const b = await body(req);
+      const target = store.listAccounts().find((a) => a.id === pinM[1]);
+      if (!target) throw new HttpError(404, "No such player.");
+      if (target.role === "dm") throw new HttpError(409, "The DM's own PIN can't be reset from the app.");
+      try { store.resetPin(target.id, String(b.pin ?? "")); } catch (e) { throw new HttpError(400, (e as Error).message); }
+      for (const sock of [...sockets]) if (sock.account.id === target.id) sock.ws.close();
+      pushLog(`${acc.name} set a new PIN for ${target.name}.`, acc.name);
+      return json(200, {});
+    }
+    const ownM = path.match(/^\/api\/characters\/([a-f0-9]+)\/owner$/);
+    if (ownM && method === "POST") {
+      dmOnly();
+      const b = await body(req);
+      const c = store.getCharacter(ownM[1]);
+      const to = store.listAccounts().find((a) => a.id === b.accountId);
+      if (!c) throw new HttpError(404, "Character not found.");
+      if (!to) throw new HttpError(404, "No such player.");
+      const moved = { ...c, owner: to.id };
+      store.saveCharacter(moved);
+      for (const sock of sockets) if (sock.account.id === c.owner && sock.account.id !== to.id) send(sock.ws, { type: "deleted", id: c.id }); // off the old player's list
+      pushCharacter(moved);
+      pushLog(`${acc.name} handed ${c.name} to ${to.name}.`, acc.name);
+      return json(200, { character: moved });
+    }
+    if (path === "/api/session-zero" && method === "GET") { dmOnly(); return json(200, sessionZero()); }
+    if (path === "/api/session-zero" && method === "POST") {
+      dmOnly();
+      const b = await body(req);
+      const ids = new Set(SZ_MANUAL.map((x) => x.id));
+      const next = { ...store.getSettings(), sessionZero: strList(b.done).filter((x) => ids.has(x)) };
+      store.saveSettings(next);
+      return json(200, sessionZero());
+    }
     // ----- backups: the whole table in one file; automatic daily copies kept on this laptop
     if (path === "/api/backup" && method === "GET") {
       dmOnly();
       const buf = store.backup();
+      store.saveSettings({ ...store.getSettings(), lastBackupAt: Date.now() });
       res.writeHead(200, { "content-type": "application/zip", "content-length": buf.length, "cache-control": "no-store",
         "content-disposition": `attachment; filename="heroes-of-azeroth-backup-${new Date().toISOString().slice(0, 10)}.zip"` });
       res.end(buf);

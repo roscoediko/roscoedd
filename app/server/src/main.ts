@@ -12,6 +12,7 @@ import { loadGameData } from "@azeroth/rules";
 import { createApp } from "./api";
 import { Store } from "./store";
 import { serveHttps, servingPort, tailnetName } from "./tailscale";
+import { tableAddresses } from "./join";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const appDir = resolve(here, "../..");
@@ -43,7 +44,9 @@ setInterval(daily, 10 * 60_000).unref();
 // AZEROTH_FAKE_PAINT (browser tests only): paint with a stock picture instead of calling OpenAI.
 const fakePaint = process.env.AZEROTH_FAKE_PAINT ? () => async (_p: string, o: { size: string }) =>
   readFileSync(join(appDir, o.size === "1536x1024" ? "data/campaigns/defias-brotherhood/maps/northshire-vineyard.webp" : "data/art/monsters/kobolds/kobold-vermin.webp")) : undefined;
-const app = createApp(store, data, join(appDir, "web/dist"), undefined, fakePaint);
+// Where players can reach the table (for the printable join sheet): the Wi-Fi addresses, and the secure Tailscale one.
+let secure: string | undefined;
+const app = createApp(store, data, join(appDir, "web/dist"), undefined, fakePaint, () => ({ ...tableAddresses(port), secure }));
 const server = createServer(app.handle);
 server.on("upgrade", app.upgrade);
 // Keep running through bad connections; a dropped phone or odd request is logged, not fatal.
@@ -100,6 +103,7 @@ server.listen(port, "0.0.0.0", () => {
     }
     if (on) {
       const url = `https://${tn}`;
+      secure = url;
       console.log(`\nSecure address on your tailnet (players: open it once, then "Add to Home Screen" to play offline too):\n  ${url}`);
       qrcode.generate(url, { small: true });
     } else {
