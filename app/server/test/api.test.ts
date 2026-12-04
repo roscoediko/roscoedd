@@ -189,20 +189,21 @@ describe("server", () => {
     const b = await act({ type: "buyBag", ref: "bag:woolen-bag" });
     expect(b.status).toBe(200);
     const bagged = b.json.character;
-    expect(bagged.equipment.bags.filter(Boolean)[0].name).toBe("Woolen bag");
+    // A new warrior already wears the emptied Explorer's pack (6 slots); the Woolen bag (8) goes in the next slot.
+    expect(bagged.equipment.bags.filter(Boolean).map((x: any) => x.name)).toEqual(["Explorer's pack (empty)", "Woolen bag"]);
     const cells: (string | null)[] = bagged.bagCells;
-    expect(cells.length).toBe(24);
+    expect(cells.length).toBe(30);
     const from = cells.findIndex(Boolean);
     const moved = await act({ type: "moveCell", from, to: 20 });
     expect(moved.json.character.bagCells[20]).toBe(cells[from]);
     expect(moved.json.message).toBeUndefined();
     // the DM's edit form keeps the bag
     const put = await call(`/characters/${id}`, dm, "PUT", moved.json.character);
-    expect(put.json.character.equipment.bags.filter(Boolean).length).toBe(1);
-    const off = await act({ type: "unequipBag", slot: bagged.equipment.bags.findIndex(Boolean) });
+    expect(put.json.character.equipment.bags.filter(Boolean).length).toBe(2);
+    const off = await act({ type: "unequipBag", slot: bagged.equipment.bags.findIndex((x: any) => x?.name === "Woolen bag") });
     expect(off.status).toBe(200); // the backpack has room, so its contents just move back
     expect(off.json.character.inventory.some((i: any) => i.ref === "bag:woolen-bag")).toBe(true);
-    expect(off.json.character.bagCells.length).toBe(16);
+    expect(off.json.character.bagCells.length).toBe(22); // backpack 16 + the emptied pack 6
   });
   it("loot lands in a bag slot at once and stays put", async () => {
     const give = (item: unknown) => call("/loot/give", dm, "POST", { items: [{ characterId: id, item }] });
