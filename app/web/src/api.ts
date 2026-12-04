@@ -43,6 +43,8 @@ export type ServerMessage =
   | { type: "handout"; handout: import("./Handouts").Handout; quiet?: boolean }
   | { type: "talking"; npc: import("./Handouts").Handout | null }
   | { type: "shops" }
+  | { type: "music"; playing: import("./Sounds").Playing | null }
+  | { type: "sfx"; file: string; volume: number; name: string }
   | { type: "shopOpened"; id: string; name: string }
   | { type: "handoutGone"; id: string }
   | { type: "ping"; sceneId: string; from: string; at: { x: number; y: number } }

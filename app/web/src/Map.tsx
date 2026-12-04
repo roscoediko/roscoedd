@@ -3,8 +3,9 @@
 // drag to pan, pinch or scroll to zoom, double-tap your token for your combat page, long-press to ping.
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { WeatherLayer } from "./MapWeather";
 import {
-  AURA_COLORS, AURA_SIZES, conditionInfo, derive, distance3d, monsterFamily, distanceFeet, fogged, inArea, LIGHTS, lightPreset, simplify, tokenSeen, distToSegment, LAYERS, leavesReach, sceneSquares, templateCells, TEMPLATE_KINDS, tokenFogged, tokensInTemplate, TOKEN_COLORS,
+  AURA_COLORS, AURA_SIZES, WEATHER_KINDS, burnKey, burnText, conditionInfo, derive, distance3d, monsterFamily, distanceFeet, fogged, inArea, LIGHTS, lightPreset, simplify, tokenSeen, distToSegment, LAYERS, leavesReach, sceneSquares, templateCells, TEMPLATE_KINDS, tokenFogged, tokensInTemplate, TOKEN_COLORS,
   type Layer, type SceneView, type Template, type TemplateKind, type TokenView,
 } from "@azeroth/rules";
 import { call, mediaUrl, tableEvents, uploadPicture } from "./api";
@@ -53,6 +54,26 @@ export function MapView({ ctx }: { ctx: Ctx }) {
             const n = prompt("Save this setup as:", scene.name);
             if (n) { await run({ op: "saveSetup", sceneId: scene.id, name: n }); setError(""); }
           }}>💾 Save setup</button>}
+          {scene && (
+            <span className="row weather-ctl">
+              <select value={scene.weather?.kind ?? ""} aria-label="Weather" title="Weather and effects over this map"
+                onChange={(e) => run({ op: "weather", sceneId: scene.id, weather: e.target.value ? { kind: e.target.value, intensity: scene.weather?.intensity ?? 2 } : null })}>
+                <option value="">☀ Clear</option>
+                {WEATHER_KINDS.map((k) => <option key={k.id} value={k.id}>{k.name}</option>)}
+              </select>
+              {scene.weather && (
+                <select value={scene.weather.intensity} aria-label="How strong" onChange={(e) => run({ op: "weather", sceneId: scene.id, weather: { ...scene.weather, intensity: Number(e.target.value) } })}>
+                  <option value={1}>Light</option><option value={2}>Steady</option><option value={3}>Heavy</option>
+                </select>
+              )}
+            </span>
+          )}
+          <select value="" aria-label="Time passes" title="Move the clock on: torches, candles and lanterns burn down (rests and combat rounds count on their own)"
+            onChange={(e) => e.target.value && run({ op: "time", minutes: Number(e.target.value) })}>
+            <option value="">⏳ Time passes…</option>
+            <option value={10}>10 minutes</option><option value={30}>30 minutes</option><option value={60}>1 hour</option>
+            <option value={120}>2 hours</option><option value={240}>4 hours</option><option value={480}>8 hours</option>
+          </select>
           {scene && <PlayersHere ctx={ctx} sceneId={scene.id} />}
         </div>
       )}
@@ -976,12 +997,18 @@ function Board({ ctx, scene: full, run, onError, screen, aligning, onAligned }: 
           const options = LIGHTS.filter((l) => l.carried && has(l.id === "hooded-lantern" ? "lantern" : l.id));
           const current = t.light?.source ?? "none";
           return (
-            <select value={current} onChange={(e) => run({ op: "setLight", sceneId: scene.id, tokenId: t.id, preset: e.target.value })} aria-label="My light"
-              title={options.length ? "A light you carry" : "Buy a torch (1c) or a lantern in the shop to light your way"}>
-              <option value="none">💡 No light</option>
-              {options.map((l) => <option key={l.id} value={l.id}>🔥 {l.name}</option>)}
-              {!options.length && <option disabled>(nothing to light: buy a torch)</option>}
-            </select>
+            <span className="row">
+              <select value={current} onChange={(e) => run({ op: "setLight", sceneId: scene.id, tokenId: t.id, preset: e.target.value })} aria-label="My light"
+                title={options.length ? "A light you carry" : "Buy a torch (1c) or a lantern in the shop to light your way"}>
+                <option value="none">💡 No light</option>
+                {options.map((l) => {
+                  const part = t.fuel?.[burnKey(l.id) ?? ""];
+                  return <option key={l.id} value={l.id}>🔥 {l.name}{part != null ? ` · ${burnText(part)} left` : ""}</option>;
+                })}
+                {!options.length && <option disabled>(nothing to light: buy a torch)</option>}
+              </select>
+              {t.light?.burnLeft != null && <span className={`tag burn ${t.light.burnLeft <= 10 ? "low" : ""}`} title="Game time before it burns out">🕯 {burnText(t.light.burnLeft)}</span>}
+            </span>
           );
         })()}
         {(scene.templates?.length ?? 0) > 0 && dm && <button className="small ghost" onClick={() => run({ op: "clearTemplates", sceneId: scene.id })}>Clear areas</button>}
@@ -1042,6 +1069,7 @@ function Board({ ctx, scene: full, run, onError, screen, aligning, onAligned }: 
             return <div key={p.id} className="ping" style={{ left: at.x, top: at.y }}><span>{p.from}</span></div>;
           })}
         </div>
+        <WeatherLayer weather={scene.weather} />
       </div>
 
       {warning && <div className="map-warning" role="status">⚠ {warning}</div>}

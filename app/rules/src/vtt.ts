@@ -47,6 +47,8 @@ export interface Token {
   free?: boolean;
   /** A light it carries (a torch, a lantern) or gives off (a brazier). */
   light?: Light;
+  /** What's left of lights it put out part-burnt (by fuel: "torch" → minutes), to carry on with when relit. */
+  fuel?: Record<string, number>;
   /** An aura around it (a paladin's aura, a totem, a spell): feet out from its edge, a colour and a name. */
   aura?: Aura;
 }
@@ -95,9 +97,26 @@ export interface Grid {
   show: boolean;
 }
 
+/** Weather and effects over a map: falling rain or snow, drifting ash, mist, swirling sand. */
+export interface Weather { kind: string; intensity: 1 | 2 | 3; lightning?: boolean }
+export const WEATHER_KINDS: { id: string; name: string }[] = [
+  { id: "rain", name: "🌧 Rain" }, { id: "storm", name: "⛈ Storm" }, { id: "snow", name: "❄ Snow" }, { id: "blizzard", name: "🌨 Blizzard" },
+  { id: "fog", name: "🌫 Mist" }, { id: "ash", name: "🌋 Falling ash" }, { id: "embers", name: "🔥 Embers" }, { id: "leaves", name: "🍂 Leaves" },
+  { id: "sand", name: "🏜 Sandstorm" }, { id: "fel", name: "🟢 Fel motes" }, { id: "spores", name: "🍄 Spores" },
+];
+export function cleanWeather(w: unknown): Weather | undefined {
+  if (!w || typeof w !== "object") return undefined;
+  const x = w as Record<string, unknown>;
+  if (!WEATHER_KINDS.some((k) => k.id === x.kind)) return undefined;
+  const intensity = Math.max(1, Math.min(3, Math.round(Number(x.intensity) || 2))) as 1 | 2 | 3;
+  return { kind: String(x.kind), intensity, ...(x.lightning || x.kind === "storm" ? { lightning: true } : {}) };
+}
+
 export interface Scene {
   id: string;
   name: string;
+  /** Weather over the map, for everyone. */
+  weather?: Weather;
   /** Asset file name of the map picture; a plain grid without one. */
   image?: string;
   /** The picture's size in pixels (or the plain grid's). */

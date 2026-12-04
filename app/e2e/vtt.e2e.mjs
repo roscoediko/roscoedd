@@ -882,6 +882,37 @@ await part("Turn clock, nudges, auras, family pictures, rings", async () => {
   await api("/encounter", dmTok, "POST", { op: "monster", key: rat.key, condition: "poisoned" });
 });
 
+await part("Weather, burning torches, music", async () => {
+  await dm.selectOption('select[aria-label="Weather"]', "snow");
+  check("the DM makes it snow; players see it", await until(async () => (await ana.locator(".weather-snow canvas").count()) === 1));
+  await dm.selectOption('select[aria-label="How strong"]', "3");
+  check("…heavier", await until(async () => (await sceneNamed("Cellar")).weather?.intensity === 3));
+  await dm.selectOption('select[aria-label="Weather"]', "");
+  check("…and clears it", await until(async () => (await ana.locator(".weather").count()) === 0));
+  // Ana lights the torch she bought: an hour of light, burning down as time passes.
+  await ana.selectOption('select[aria-label="My light"]', "torch");
+  check("a lit torch shows how long it has left", await until(async () => (await ana.locator(".tag.burn", { hasText: "1 h" }).count()) === 1));
+  await dm.selectOption('select[aria-label="Time passes"]', "10");
+  check("…and burns down when time passes", await until(async () => (await ana.locator(".tag.burn", { hasText: "50 min" }).count()) === 1));
+  await ana.selectOption('select[aria-label="My light"]', "none");
+  check("put out, the rest is kept for next time", await until(async () => ((await ana.locator('select[aria-label="My light"] option[value=torch]').textContent()) ?? "").includes("50 min left")));
+  // Music: a small silent WAV through the sound board.
+  const rate = 8000, n = rate; // one second
+  const wav = Buffer.alloc(44 + n);
+  wav.write("RIFF", 0); wav.writeUInt32LE(36 + n, 4); wav.write("WAVEfmt ", 8); wav.writeUInt32LE(16, 16); wav.writeUInt16LE(1, 20); wav.writeUInt16LE(1, 22);
+  wav.writeUInt32LE(rate, 24); wav.writeUInt32LE(rate, 28); wav.writeUInt16LE(1, 32); wav.writeUInt16LE(8, 34); wav.write("data", 36); wav.writeUInt32LE(n, 40); wav.fill(128, 44);
+  const file = join(campaign, "tavern.wav");
+  writeFileSync(file, wav);
+  await dm.click("button[aria-label='Music and sounds']");
+  await dm.setInputFiles(".wide-dialog input[type=file]", file);
+  check("the DM adds music", await until(async () => (await dm.locator(".sound-row").count()) === 1));
+  await dm.click("button[aria-label='Play tavern']");
+  check("it plays on the players' screens", await until(async () => (await ana.locator(".music-chip").count()) === 1));
+  await dm.click("button[aria-label='Stop tavern']");
+  check("…and stops", await until(async () => (await ana.locator(".music-chip").count()) === 0));
+  await dm.locator(".wide-dialog button[aria-label=Close]").click();
+});
+
 await part("Big screen", async () => {
   const tv = await signIn(browser, "DM", "1111", { viewport: { width: 1280, height: 720 } });
   await api("/encounter", dmTok, "POST", { op: "addMonsters", def: { name: "Spy", level: 1, grade: "normal", type: "Humanoid", hp: 9, ac: 12, attacks: [], saves: 1, dc: 11, initBonus: 1, features: [] }, count: 1, hidden: true });

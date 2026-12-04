@@ -208,3 +208,19 @@ describe("batch B: family pictures, auras, the turn clock", async () => {
     expect(e.turnAt!).toBeGreaterThanOrEqual(before);
   });
 });
+
+describe("batch C: weather and burning lights", async () => {
+  const { cleanWeather, burnKey, burnText, LIGHT_BURN } = await import("../src");
+  it("weather is one of the kinds, light to heavy; a storm brings lightning", () => {
+    expect(cleanWeather({ kind: "snow", intensity: 7 })).toEqual({ kind: "snow", intensity: 3 });
+    expect(cleanWeather({ kind: "storm" })).toEqual({ kind: "storm", intensity: 2, lightning: true });
+    expect(cleanWeather({ kind: "lava rain" })).toBeUndefined();
+  });
+  it("torches and candles burn an hour; a lantern six hours of oil, hood up or down", () => {
+    expect(LIGHT_BURN.torch.minutes).toBe(60);
+    expect(LIGHT_BURN.lantern).toMatchObject({ minutes: 360, fuel: "flask-of-oil" });
+    expect(burnKey("hooded-lantern")).toBe("lantern");
+    expect(burnKey("wall-torch")).toBeUndefined();
+    expect([burnText(42.3), burnText(60), burnText(310)]).toEqual(["43 min", "1 h", "5 h 10 min"]);
+  });
+});

@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import type { Character, Encounter, GameData, ShopView, VttView } from "@azeroth/rules";
 import { ShopsPage } from "./Shops";
 import { chime, setSoundsOn, soundsOn } from "./sound";
+import { MusicPlayer, playEffect, SoundBoard, type Playing } from "./Sounds";
 import { call, connect, getToken, setToken, tableEvents, type Account, type LogLine } from "./api";
 import { MapView, ScreenView } from "./Map";
 import { HandoutView, HandoutsDialog, TalkingCard, type Handout } from "./Handouts";
@@ -77,6 +78,10 @@ export function App() {
   };
   const [loadError, setLoadError] = useState("");
   const [sounds, setSounds] = useState(soundsOn());
+  const soundsRef = useRef(sounds);
+  soundsRef.current = sounds;
+  const [playing, setPlaying] = useState<Playing | null>(null);
+  const [soundBoard, setSoundBoard] = useState(false);
   // In a fight, tell players when they're up next and when it's their turn (once each, with a chime).
   const nudged = useRef("");
   useEffect(() => {
@@ -121,6 +126,7 @@ export function App() {
     call<{ handouts: Handout[] }>("/handouts").then((r) => setHandouts(r.handouts)).catch(() => {});
     call<{ npc: Handout | null }>("/talking").then((r) => setTalking(r.npc)).catch(() => {});
     loadShops();
+    call<{ playing: Playing | null }>("/sounds").then((r) => setPlaying(r.playing)).catch(() => {});
     conn.current = connect(
       (m) => {
         if (m.type === "character" && !knownOwners.current.has(m.character.owner)) load(); // a new player joined
@@ -128,6 +134,8 @@ export function App() {
           setCharacters((cs) => (cs.some((c) => c.id === m.character.id) ? cs.map((c) => (c.id === m.character.id ? m.character : c)) : [...cs, m.character]));
         if (m.type === "deleted") setCharacters((cs) => cs.filter((c) => c.id !== m.id));
         if (m.type === "encounter") setEncounter(m.encounter);
+        if (m.type === "music") setPlaying(m.playing);
+        if (m.type === "sfx") playEffect(m.file, m.volume, soundsRef.current);
         if (m.type === "settings") setSettings(m.settings);
         if (m.type === "rest" && m.kind === "short") setRestCall(Date.now());
         if (m.type === "log") setLog((l) => [...l.slice(-199), m]);
@@ -210,6 +218,7 @@ export function App() {
           setHandoutList(true);
           if (account.role === "dm") call<{ handouts: Handout[] }>("/handouts").then((r) => setHandouts(r.handouts)).catch(() => {});
         }} title="Handouts" aria-label="Handouts">📜{handouts.filter((h) => h.shownAt || account.role === "dm").length ? <sup>{handouts.filter((h) => h.shownAt || account.role === "dm").length}</sup> : null}</button>
+        {account.role === "dm" && <button className="link handouts-btn" onClick={() => setSoundBoard(true)} title="Music and sounds" aria-label="Music and sounds">🎵</button>}
         <button className="link handouts-btn" onClick={() => { setSoundsOn(!sounds); setSounds(!sounds); if (!sounds) chime("next"); }}
           title={sounds ? "Sounds on (tap to mute)" : "Sounds off (tap to turn on)"} aria-label={sounds ? "Mute sounds" : "Turn sounds on"}>{sounds ? "🔔" : "🔕"}</button>
         <span className={`dot ${online ? "on" : "off"}`} title={online ? "Connected" : "Reconnecting…"} />
@@ -219,6 +228,8 @@ export function App() {
       {!online && <div className="banner">Lost the connection to the laptop. Reconnecting…</div>}
       <main>{page}</main>
       {toast && <div className="toast" role="alert" onClick={() => setToast("")}>{toast}</div>}
+      <MusicPlayer playing={playing} on={sounds} />
+      {soundBoard && account.role === "dm" && <SoundBoard playing={playing} onClose={() => setSoundBoard(false)} />}
       {handoutList && <HandoutsDialog ctx={ctx} handouts={handouts} onOpen={(h) => setShowing(h)} onClose={() => setHandoutList(false)} />}
       {showing && <HandoutView h={handouts.find((h) => h.id === showing.id) ?? showing} dm={account.role === "dm"} onClose={() => {
         setShowing(null);

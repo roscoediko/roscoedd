@@ -59,6 +59,9 @@ function writeJson(path: string, value: unknown) {
 const hashPin = (pin: string, salt: string) => scryptSync(pin, salt, 32).toString("hex");
 export const newId = () => randomBytes(8).toString("hex");
 
+/** A sound the DM uploaded: music loops for everyone; an effect plays once. */
+export interface Sound { id: string; name: string; file: string; kind: "music" | "effect"; volume: number }
+
 export class Store {
   private accounts: Account[] = [];
   private characters = new Map<string, Character>();
@@ -195,6 +198,15 @@ export class Store {
   }
   saveNotes(n: Record<string, Record<string, string>>) { writeJson(join(this.dir, "handout-notes.json"), n); }
 
+  // ----- sounds (sounds.json): the DM's music and sound effects, uploaded from their own files
+  getSounds(): Sound[] {
+    const f = join(this.dir, "sounds.json");
+    try { return existsSync(f) ? JSON.parse(readFileSync(f, "utf8")) : []; } catch { return []; }
+  }
+  saveSounds(list: Sound[]) { writeJson(join(this.dir, "sounds.json"), list); }
+  /** The music playing now, for everyone (kept while the server runs). */
+  playing: { id: string; name: string; file: string; volume: number; startedAt: number } | null = null;
+
   /** The NPC the party is talking to right now (shown in a corner of every screen it's for). */
   talking: string | null = null;
 
@@ -229,7 +241,7 @@ export class Store {
   }
 
   assetPath(name: string): string | undefined {
-    if (!/^[a-f0-9]+\.(png|jpe?g|webp|gif)$/.test(name)) return undefined;
+    if (!/^[a-f0-9]+\.(png|jpe?g|webp|gif|mp3|ogg|oga|wav|m4a|opus|weba)$/.test(name)) return undefined;
     const f = join(this.assetDir(), name);
     return existsSync(f) ? f : undefined;
   }

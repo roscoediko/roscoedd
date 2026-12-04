@@ -130,6 +130,30 @@ Monsters you add hidden on the Battle screen go on the GM only layer, and move t
 - **Ping:** long-press the map, or use the Ping tool, to flash a spot on everyone's screen.
 - Drag the empty map to pan. Scroll or pinch to zoom, and press **Fit** to see the whole map.
 
+**Turn clock and "up next".** Pick a limit from **⏱** next to Next turn (30 seconds to 3 minutes). The current turn's clock shows for everyone: gold in the last 10 seconds, red once time is up. Players get "You're up next" a turn ahead and "Your turn!" when it comes, each with a soft chime. Anyone can mute sounds on their own screen with **🔔** in the top bar.
+
+**Height.** Flying, climbing or down in a pit: players use **↕ − / +** on the map bar for their own token; you set any token's height in its panel. Tokens show "↑30" or "↓10". The ruler counts height between two creatures, and a creature more than 5 ft above or below draws no opportunity attack.
+
+**Auras.** Pick a size (5 to 60 ft), a colour and a name ("Devotion Aura") for any token in its panel; players set their own on the map bar. Everyone sees the ring reaching out from the token's edge.
+
+**Status rings.** Conditions show as coloured rings round a token: green poisoned, yellow stunned, purple frightened, pink charmed, blue for buffs like Frost Armor. The short labels stay beside it.
+
+**Monster pictures by family.** In a monster's panel, **Picture for every Ghoul** (or **Use it for every Ghoul** for the one it has) gives every Ghoul on every map that picture, unless one has its own.
+
+**Moving several at once (DM).** Shift-click tokens, or Shift-drag a box round them, then drag one: they all move. Tick **Free placement** in a token's panel to place it off the squares.
+
+**Undo (DM).** **↶ Undo** (or Ctrl+Z) takes back your last change to a map, and names it ("Undo: moving tokens"). It brings back a deleted map too. It won't undo a player's own moves.
+
+**Keyboard.** M move, R ruler, P ping, A area, D draw; for you also F fog, W walls, L light. Arrow keys nudge the selected token (or a player's own), + and − zoom, 0 fits, Esc clears, Delete removes (DM).
+
+**Weather.** Pick rain, a storm (with lightning), snow, a blizzard, mist, falling ash, embers, leaves, a sandstorm, fel motes or spores from **☀ Clear** in your map bar, light to heavy. It shows on every screen for that map, the big screen included.
+
+**Torches burn down.** A lit torch or candle lasts 1 hour and a lantern 6 hours per flask of oil (Chapter 6). Players see the time left beside their light. Time passes with each combat round (6 seconds), a short rest (1 hour), a long rest (8 hours), or your **⏳ Time passes** menu. A burnt-out torch or candle is used up from the bags; a lantern takes another flask of oil if they carry one, or goes dark. A light put out part-burnt keeps what's left for next time.
+
+## Music and sounds
+
+Press **🎵** in the top bar. Add your own files (MP3, OGG, WAV or M4A; they stay on the laptop, no internet needed) as **Music** or **Effects**. Music loops on every screen until you stop it, and players who join late hear it from where it's up to. Effects (a door, thunder, a roar) play once. Each sound has a volume for everyone; players can turn the music down on their own screen by tapping its name in the corner, or mute everything with **🔔**. If a phone blocks sound until it's touched, it shows **Tap to hear the music**.
+
 ## Handouts
 
 The **📜** button in the top bar holds handouts: letters, wanted posters, maps, riddles.

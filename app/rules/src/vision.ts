@@ -15,7 +15,30 @@ export interface Wall {
 }
 
 /** A light, in feet (a torch: 20 bright, then 20 dim), with its colour and whether it flickers like a flame. */
-export interface Light { bright: number; dim: number; color?: string; flicker?: boolean; source?: string }
+export interface Light {
+  bright: number; dim: number; color?: string; flicker?: boolean; source?: string;
+  /** Minutes of game time left before a carried light burns out (Chapter 6). */
+  burnLeft?: number;
+}
+
+/**
+ * How long carried lights burn (Chapter 6): a candle or torch an hour, then it's used up; a lantern six hours
+ * per flask of oil (a burnt-out lantern takes another flask from the bags, or goes dark).
+ */
+export const LIGHT_BURN: Record<string, { minutes: number; item: string; fuel?: string }> = {
+  candle: { minutes: 60, item: "candle" },
+  torch: { minutes: 60, item: "torch" },
+  lantern: { minutes: 360, item: "lantern", fuel: "flask-of-oil" },
+  "hooded-lantern": { minutes: 360, item: "lantern", fuel: "flask-of-oil" },
+};
+/** The fuel a light burns (a lantern's hood up or down burns the same oil). */
+export const burnKey = (source?: string) => (source && LIGHT_BURN[source] ? LIGHT_BURN[source].item : undefined);
+
+/** "42 min" or "5 h 10 min". */
+export const burnText = (min: number) => {
+  const m = Math.max(0, Math.ceil(min));
+  return m >= 60 ? `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ""}` : `${m} min`;
+};
 
 /**
  * Lights the DM can place or give to a token. Carried ones (candle, torch, lantern) follow Chapter 6;

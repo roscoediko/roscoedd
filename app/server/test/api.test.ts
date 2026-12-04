@@ -377,6 +377,68 @@ describe("the tabletop", () => {
     await call("/encounter", dm, "POST", { op: "timer", seconds: 0 });
     expect((await call("/encounter", ana)).json.encounter.timer).toBeUndefined();
   });
+  it("weather, and torches that burn down and get used up", async () => {
+    expect((await call("/vtt", ana, "POST", { op: "weather", sceneId: scene, weather: { kind: "rain" } })).status).toBe(403);
+    await call("/vtt", dm, "POST", { op: "weather", sceneId: scene, weather: { kind: "snow", intensity: 3 } });
+    expect((await call("/vtt", ana)).json.vtt.scenes[0].weather).toEqual({ kind: "snow", intensity: 3 });
+    await call("/vtt", dm, "POST", { op: "weather", sceneId: scene, weather: null });
+    expect((await call("/vtt", ana)).json.vtt.scenes[0].weather).toBeUndefined();
+    // Bo gets a torch, a lantern and one flask of oil.
+    const torches = (r: any) => r.inventory.filter((i: any) => i.ref === "light:torch").reduce((n: number, i: any) => n + i.qty, 0);
+    const oil = (r: any) => r.inventory.filter((i: any) => i.ref === "light:flask-of-oil").reduce((n: number, i: any) => n + i.qty, 0);
+    await call("/loot/give", dm, "POST", { items: [
+      { characterId: boChar, item: { ref: "light:torch", name: "Torch", qty: 1 } },
+      { characterId: boChar, item: { ref: "light:lantern", name: "Lantern", qty: 1 } },
+      { characterId: boChar, item: { ref: "light:flask-of-oil", name: "Flask of oil", qty: 1 } },
+    ] });
+    const before = torches((await call(`/characters/${boChar}`, bo)).json.character);
+    const tok = async () => (await call("/vtt", dm)).json.vtt.scenes.find((s: any) => s.id === scene).tokens.find((t: any) => t.characterId === boChar);
+    const id = (await tok()).id;
+    await call("/vtt", bo, "POST", { op: "setLight", sceneId: scene, tokenId: id, preset: "torch" });
+    expect((await tok()).light.burnLeft).toBe(60);
+    expect((await call("/vtt", bo, "POST", { op: "time", minutes: 30 })).status).toBe(403);
+    await call("/vtt", dm, "POST", { op: "time", minutes: 20 });
+    expect((await tok()).light.burnLeft).toBe(40);
+    // Put out part-burnt, it keeps what's left; lit again, it carries on.
+    await call("/vtt", bo, "POST", { op: "setLight", sceneId: scene, tokenId: id, preset: "none" });
+    expect((await tok()).fuel).toEqual({ torch: 40 });
+    await call("/vtt", bo, "POST", { op: "setLight", sceneId: scene, tokenId: id, preset: "torch" });
+    expect((await tok()).light.burnLeft).toBe(40);
+    // A short rest (an hour) burns it out: one torch fewer, and the light is gone.
+    await call("/party/rest", dm, "POST", { kind: "short" });
+    expect((await tok()).light).toBeUndefined();
+    expect(torches((await call(`/characters/${boChar}`, bo)).json.character)).toBe(before - 1);
+    // A lantern burns six hours on its oil, then takes the spare flask, then goes dark.
+    await call("/vtt", bo, "POST", { op: "setLight", sceneId: scene, tokenId: id, preset: "lantern" });
+    expect((await tok()).light.burnLeft).toBe(360);
+    await call("/vtt", dm, "POST", { op: "time", minutes: 480 });
+    expect((await tok()).light.burnLeft).toBe(240);
+    expect(oil((await call(`/characters/${boChar}`, bo)).json.character)).toBe(0);
+    await call("/vtt", dm, "POST", { op: "time", minutes: 240 });
+    expect((await tok()).light).toBeUndefined();
+  });
+  it("sounds: the DM's music plays for everyone, effects play once", async () => {
+    const wav = Buffer.concat([Buffer.from("RIFF"), Buffer.alloc(40)]);
+    const up = (tok: string, kind: string) => fetch(base + `/api/sounds/upload?kind=${kind}&name=Tavern.mp3`, { method: "POST", headers: { authorization: `Bearer ${tok}`, "content-type": "audio/wav" }, body: wav });
+    expect((await up(ana, "music")).status).toBe(403);
+    const music = (await (await up(dm, "music")).json()).sound;
+    const door = (await (await up(dm, "effect")).json()).sound;
+    expect(music).toMatchObject({ name: "Tavern", kind: "music" });
+    expect((await call("/sounds", ana)).json).toEqual({ sounds: [], playing: null });
+    expect((await call("/sounds/play", ana, "POST", { id: music.id })).status).toBe(403);
+    await call("/sounds/play", dm, "POST", { id: music.id });
+    expect((await call("/sounds", ana)).json.playing).toMatchObject({ id: music.id, file: music.file });
+    // Players can fetch it, in parts too (for looping and skipping).
+    const r = await fetch(base + `/media/${music.file}?t=${ana}`, { headers: { range: "bytes=4-7" } });
+    expect([r.status, r.headers.get("content-range"), r.headers.get("content-type")]).toEqual([206, "bytes 4-7/44", "audio/wav"]);
+    expect((await call("/sounds/play", dm, "POST", { id: door.id })).status).toBe(200); // an effect doesn't stop the music
+    expect((await call("/sounds", ana)).json.playing.id).toBe(music.id);
+    await call(`/sounds/${music.id}`, dm, "POST", { volume: 0.2, name: "Lion's Pride Inn" });
+    expect((await call("/sounds", ana)).json.playing.volume).toBe(0.2);
+    await call(`/sounds/${music.id}`, dm, "DELETE");
+    expect((await call("/sounds", ana)).json.playing).toBeNull();
+    expect((await call("/sounds", dm)).json.sounds.map((x: any) => x.name)).toEqual(["Tavern"]);
+  });
   it("several maps: move everyone, or send one player to another map", async () => {
     const other = (await call("/vtt", dm, "POST", { op: "createScene", name: "Upstairs", cols: 10, rows: 10 })).json.scene.id;
     const anaId = (await call("/me", ana)).json.account.id;

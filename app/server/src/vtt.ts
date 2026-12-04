@@ -5,19 +5,19 @@ import { createReadStream, statSync } from "node:fs";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { extname } from "node:path";
 import {
-  defaultGrid, derive, distanceFeet, placeToken, spawn, upsert, exploreFrom, sceneViewers, sightActive, LAYERS, simplify, wallBetween, LIGHTS, type Pt, type Wall, sceneFor, raceSpeed, TEMPLATE_KINDS, current, overlaySize, snap, snapOverlay, TOKEN_COLORS, tokensForEncounter, vttView, freeSquares, monsterFamily, cleanAura,
+  defaultGrid, derive, distanceFeet, placeToken, spawn, upsert, exploreFrom, sceneViewers, sightActive, LAYERS, simplify, wallBetween, LIGHTS, type Pt, type Wall, sceneFor, raceSpeed, TEMPLATE_KINDS, current, overlaySize, snap, snapOverlay, TOKEN_COLORS, tokensForEncounter, vttView, freeSquares, monsterFamily, cleanAura, cleanWeather, burnKey, LIGHT_BURN, type Light,
   type Character, type Encounter, type Template, type GameData, type Layer, type Scene, type Token, type VttState,
 } from "@azeroth/rules";
 import { newId, type Account, type Store } from "./store";
 
 /** Ops that aren't map edits (or are the players' own), so they aren't undone. */
-const NO_UNDO = new Set(["fog-noop", "activate", "sendPlayer", "saveSetup", "startSetup", "deleteSetup", "door", "setLight", "draw", "erase", "addTemplate", "removeTemplate"]);
+const NO_UNDO = new Set(["time", "fog-noop", "activate", "sendPlayer", "saveSetup", "startSetup", "deleteSetup", "door", "setLight", "draw", "erase", "addTemplate", "removeTemplate"]);
 const UNDO_LABEL: Record<string, string> = {
   move: "moving a token", moveMany: "moving tokens", addToken: "adding a token", updateToken: "changing a token", removeToken: "removing a token",
   addWalls: "adding walls", removeWall: "removing a wall", clearWalls: "clearing walls", fog: "fog", addLight: "placing a light",
   addZone: "a lighting zone", removeZone: "removing a zone", clearZones: "clearing zones", updateScene: "map and grid", vision: "vision settings",
   placeEncounter: "placing the fight", addParty: "placing the party", clearMonsters: "clearing monsters", clearTemplates: "clearing areas",
-  clearDrawings: "clearing drawings", elevate: "a token's height", aura: "an aura", forgetExplored: "forgetting explored areas", deleteScene: "deleting a map",
+  clearDrawings: "clearing drawings", elevate: "a token's height", aura: "an aura", weather: "the weather", forgetExplored: "forgetting explored areas", deleteScene: "deleting a map",
 };
 
 export class VttError extends Error {
@@ -26,7 +26,10 @@ export class VttError extends Error {
 
 const IMAGE_TYPES: Record<string, string> = { "image/png": "png", "image/jpeg": "jpg", "image/webp": "webp", "image/gif": "gif" };
 const MAX_UPLOAD = 15 * 1024 * 1024;
-const ASSET_MIME: Record<string, string> = { ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp", ".gif": "image/gif" };
+const ASSET_MIME: Record<string, string> = {
+  ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp", ".gif": "image/gif",
+  ".mp3": "audio/mpeg", ".ogg": "audio/ogg", ".oga": "audio/ogg", ".opus": "audio/ogg", ".wav": "audio/wav", ".m4a": "audio/mp4", ".weba": "audio/webm",
+};
 
 const int = (v: unknown, min: number, max: number, fallback: number) => {
   const n = Math.round(Number(v));
@@ -44,9 +47,11 @@ interface Deps {
   pushLog(text: string, from: string): void;
   /** Save the turn order and tell everyone (monsters from a saved setup join it). */
   setEncounter(e: Encounter): void;
+  /** Save a character and tell everyone (a burnt-out torch leaves their bags). */
+  saveCharacter(c: Character): void;
 }
 
-export function createVtt({ data, store, broadcast, pushLog, setEncounter }: Deps) {
+export function createVtt({ data, store, broadcast, pushLog, setEncounter, saveCharacter }: Deps) {
   const bars = (id: string) => {
     const c = store.getCharacter(id);
     if (!c) return undefined;
@@ -171,7 +176,19 @@ export function createVtt({ data, store, broadcast, pushLog, setEncounter }: Dep
     if (!store.byToken(url.searchParams.get("t") ?? undefined)) { res.writeHead(401); res.end(); return true; }
     const path = store.assetPath(file);
     if (!path) { res.writeHead(404); res.end(); return true; }
-    res.writeHead(200, { "content-type": ASSET_MIME[extname(path)] ?? "application/octet-stream", "content-length": statSync(path).size, "cache-control": "private, max-age=31536000, immutable" });
+    const size = statSync(path).size;
+    const type = ASSET_MIME[extname(path)] ?? "application/octet-stream";
+    // Music players ask for parts of the file (to loop and skip); answer with just that part.
+    const range = /^bytes=(\d*)-(\d*)$/.exec(String(req.headers.range ?? ""));
+    if (range && (range[1] || range[2])) {
+      const start = range[1] ? Number(range[1]) : Math.max(0, size - Number(range[2]));
+      const end = range[1] && range[2] ? Math.min(size - 1, Number(range[2])) : size - 1;
+      if (start >= size || start > end) { res.writeHead(416, { "content-range": `bytes */${size}` }); res.end(); return true; }
+      res.writeHead(206, { "content-type": type, "content-length": end - start + 1, "content-range": `bytes ${start}-${end}/${size}`, "accept-ranges": "bytes", "cache-control": "private, max-age=31536000, immutable" });
+      createReadStream(path, { start, end }).pipe(res);
+      return true;
+    }
+    res.writeHead(200, { "content-type": type, "content-length": size, "accept-ranges": "bytes", "cache-control": "private, max-age=31536000, immutable" });
     createReadStream(path).pipe(res);
     return true;
   }
@@ -574,6 +591,22 @@ export function createVtt({ data, store, broadcast, pushLog, setEncounter }: Dep
         if (b.open != null) pushLog(`${acc.name} ${w.open ? "opens" : "closes"} a door.`, acc.name);
         return { ok: true };
       }
+      case "time": {
+        // The DM moves the clock on (exploring, a rest): lights burn down.
+        dmOnly();
+        const m = Math.max(0, Math.min(24 * 60, Number(b.minutes) || 0));
+        passTime(m);
+        if (m) pushLog(`${m >= 60 ? `${m / 60} hour${m === 60 ? "" : "s"}` : `${m} minutes`} pass.`, acc.name);
+        return { ok: true };
+      }
+      case "weather": {
+        dmOnly();
+        const s = sceneOf(v, b.sceneId);
+        const w = cleanWeather(b.weather);
+        if (w) s.weather = w; else delete s.weather;
+        save(v);
+        return { ok: true };
+      }
       case "vision": {
         dmOnly();
         const s = sceneOf(v, b.sceneId);
@@ -599,7 +632,15 @@ export function createVtt({ data, store, broadcast, pushLog, setEncounter }: Dep
             if (!c.inventory.some((i) => i.ref === `light:${item}` && i.qty > 0)) throw new VttError(409, `You don't have a ${item} in your bags. Buy one first (1c for a torch).`);
           } else if (!preset) throw new VttError(400, "Pick a light you carry.");
         }
-        const light = preset ? (preset.light ? { ...preset.light, source: preset.id } : null) : b.light ? cleanLight(b.light) : null;
+        const light: Light | null = preset ? (preset.light ? { ...preset.light, source: preset.id } : null) : b.light ? cleanLight(b.light) : null;
+        // Carried lights burn down (Chapter 6). One put out part-burnt keeps what's left for next time;
+        // a lantern's hood up or down burns the same oil.
+        const was = burnKey(t.light?.source), now = burnKey(light?.source);
+        if (t.characterId && was && was !== now && t.light?.burnLeft != null) t.fuel = { ...(t.fuel ?? {}), [was]: t.light.burnLeft };
+        if (t.characterId && light && now) {
+          light.burnLeft = was === now && t.light?.burnLeft != null ? t.light.burnLeft : t.fuel?.[now] ?? LIGHT_BURN[light.source!].minutes;
+          if (t.fuel?.[now] != null) { const { [now]: _f, ...rest } = t.fuel; t.fuel = rest; }
+        }
         if (light && light.bright + light.dim > 0) t.light = light; else delete t.light;
         save(v);
         if (!dm) pushLog(light ? `${t.name} lights a ${preset?.name.split(" (")[0].toLowerCase()}.` : `${t.name} puts out their light.`, acc.name);
@@ -798,7 +839,40 @@ export function createVtt({ data, store, broadcast, pushLog, setEncounter }: Dep
     if (changed) save(v);
   }
 
-  return { handle, serveAsset, push, onEncounter, placeEncounter, relay, forgetCharacter };
+  /**
+   * Game time passes (combat rounds, rests, or the DM's "time passes"): carried lights burn down. A torch or
+   * candle that burns out is used up from the bags; a lantern takes another flask of oil, or goes dark.
+   */
+  function passTime(minutes: number) {
+    if (!(minutes > 0)) return;
+    const v = store.getVtt();
+    let changed = false;
+    for (const s of v.scenes) for (const t of s.tokens) {
+      const l = t.light;
+      if (!l || l.burnLeft == null || !t.characterId) continue;
+      changed = true;
+      l.burnLeft = Math.round((l.burnLeft - minutes) * 100) / 100;
+      const burn = LIGHT_BURN[l.source ?? ""];
+      while (l.burnLeft <= 0 && t.light) {
+        const c = structuredClone(store.getCharacter(t.characterId));
+        if (!burn || !c) { delete t.light; break; }
+        const use = (ref: string) => { const i = c.inventory.find((x) => x.ref === ref && x.qty > 0); if (i) { i.qty -= 1; c.inventory = c.inventory.filter((x) => x.qty > 0); } return !!i; };
+        if (burn.fuel) {
+          if (use(`light:${burn.fuel}`)) { l.burnLeft += burn.minutes; pushLog(`${t.name}'s lantern runs dry; they pour in another flask of oil.`, t.name); }
+          else { delete t.light; pushLog(`${t.name}'s lantern runs out of oil and goes dark.`, t.name); }
+        } else {
+          use(`light:${burn.item}`);
+          const left = c.inventory.filter((x) => x.ref === `light:${burn.item}`).reduce((n, x) => n + x.qty, 0);
+          delete t.light;
+          pushLog(`${t.name}'s ${burn.item} burns out${left ? ` (${left} left)` : ", and that was the last one"}.`, t.name);
+        }
+        saveCharacter(c);
+      }
+    }
+    if (changed) save(v);
+  }
+
+  return { handle, serveAsset, push, onEncounter, placeEncounter, relay, forgetCharacter, passTime };
 }
 
 export type Vtt = ReturnType<typeof createVtt>;

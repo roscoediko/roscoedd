@@ -18,7 +18,7 @@ import {
   type Encounter, type MonsterDef, type PremadeEncounter, shortRest, startCombat, takeDamage, toggleCondition, useAbility, useTracker,
   type Character, type GameData, type Result,
 } from "@azeroth/rules";
-import { newId, publicAccount, type Account, type Handout, type Store } from "./store";
+import { newId, publicAccount, type Account, type Handout, type Sound, type Store } from "./store";
 import { createVtt, VttError } from "./vtt";
 
 class HttpError extends Error {
@@ -240,6 +240,12 @@ function applyAction(c: Character, data: GameData, a: any, acc: Account): Result
   }
 }
 
+/** Sound files the DM can upload. */
+const AUDIO_TYPES: Record<string, string> = {
+  "audio/mpeg": "mp3", "audio/mp3": "mp3", "audio/ogg": "ogg", "audio/opus": "opus", "audio/wav": "wav", "audio/x-wav": "wav", "audio/wave": "wav",
+  "audio/mp4": "m4a", "audio/x-m4a": "m4a", "audio/aac": "m4a", "audio/webm": "weba",
+};
+
 export function createApp(store: Store, data: GameData, webDir: string) {
   // New items (loot, crafting, buying) get a bag slot the moment they arrive, so nothing shifts around later.
   store.beforeSave = (c) => { c.bagCells = arrange(c, data).cells; };
@@ -266,6 +272,7 @@ export function createApp(store: Store, data: GameData, webDir: string) {
   const vtt = createVtt({
     data, store, pushLog,
     setEncounter: (e) => setEncounter(e, true, false),
+    saveCharacter: (c) => { store.saveCharacter(c); pushCharacter(c); },
     broadcast(build) { for (const s of sockets) { const m = build(s.account); if (m !== undefined) send(s.ws, m); } },
   });
 
@@ -514,6 +521,59 @@ export function createApp(store: Store, data: GameData, webDir: string) {
       if (h) pushLog(`The party is talking to ${h.title}${h.role ? `, ${h.role}` : ""}.`, acc.name);
       return json(200, {});
     }
+    // ----- sounds: the DM's music (loops for everyone) and effects (play once), from their own files
+    if (path === "/api/sounds" && method === "GET") {
+      return json(200, { sounds: acc.role === "dm" ? store.getSounds() : [], playing: store.playing });
+    }
+    if (path === "/api/sounds/upload" && method === "POST") {
+      if (acc.role !== "dm") throw new HttpError(403, "Only the DM adds sounds.");
+      const ext = AUDIO_TYPES[String(req.headers["content-type"] ?? "").split(";")[0]];
+      if (!ext) throw new HttpError(400, "Use an MP3, OGG, WAV, M4A or WebM sound file.");
+      const chunks: Buffer[] = [];
+      let n = 0;
+      for await (const c of req) { n += (c as Buffer).length; if (n > 60 * 1024 * 1024) throw new HttpError(413, "That sound is too big (60 MB at most)."); chunks.push(c as Buffer); }
+      if (!n) throw new HttpError(400, "That file is empty.");
+      const q = new URL(req.url ?? "/", "http://x").searchParams;
+      const kind = q.get("kind") === "effect" ? "effect" : "music";
+      const sound: Sound = { id: newId(), name: (q.get("name") ?? "").trim().replace(/\.[a-z0-9]+$/i, "").slice(0, 60) || "Sound", file: store.saveAsset(Buffer.concat(chunks), ext), kind, volume: kind === "music" ? 0.5 : 0.8 };
+      store.saveSounds([...store.getSounds(), sound]);
+      return json(200, { sound });
+    }
+    const snd = path.match(/^\/api\/sounds\/([a-f0-9]+)$/);
+    if (snd && (method === "POST" || method === "DELETE")) {
+      // Rename, change its kind or volume, or delete.
+      if (acc.role !== "dm") throw new HttpError(403, "Only the DM changes sounds.");
+      const list = store.getSounds();
+      const x = list.find((s) => s.id === snd[1]);
+      if (!x) throw new HttpError(404, "That sound is gone.");
+      if (method === "DELETE") {
+        store.saveSounds(list.filter((s) => s !== x));
+        if (store.playing?.id === x.id) { store.playing = null; for (const s of sockets) send(s.ws, { type: "music", playing: null }); }
+        return json(200, {});
+      }
+      const b = await body(req);
+      if (typeof b.name === "string" && b.name.trim()) x.name = b.name.trim().slice(0, 60);
+      if (b.kind === "music" || b.kind === "effect") x.kind = b.kind;
+      if (b.volume != null) x.volume = Math.max(0, Math.min(1, Number(b.volume) || 0));
+      store.saveSounds(list);
+      // Turning the playing track up or down changes it for everyone at once.
+      if (store.playing?.id === x.id && b.volume != null) { store.playing = { ...store.playing, volume: x.volume }; for (const s of sockets) send(s.ws, { type: "music", playing: store.playing }); }
+      return json(200, { sound: x });
+    }
+    if (path === "/api/sounds/play" && method === "POST") {
+      // Music: start a track for everyone (or stop it). Effects: play once on every screen.
+      if (acc.role !== "dm") throw new HttpError(403, "Only the DM plays sounds.");
+      const b = await body(req);
+      const x = b.id ? store.getSounds().find((s) => s.id === b.id) : undefined;
+      if (b.id && !x) throw new HttpError(404, "That sound is gone.");
+      if (x?.kind === "effect") {
+        for (const s of sockets) send(s.ws, { type: "sfx", file: x.file, volume: x.volume, name: x.name });
+        return json(200, {});
+      }
+      store.playing = x ? { id: x.id, name: x.name, file: x.file, volume: x.volume, startedAt: Date.now() } : null;
+      for (const s of sockets) send(s.ws, { type: "music", playing: store.playing });
+      return json(200, { playing: store.playing });
+    }
     const note = path.match(/^\/api\/handouts\/([a-f0-9]+)\/note$/);
     if (note && method === "POST") {
       // A player's own notes on a handout or NPC they've been shown.
@@ -649,7 +709,7 @@ export function createApp(store: Store, data: GameData, webDir: string) {
           if (typeof b.name === "string" && b.name.trim()) { m.name = b.name.trim().slice(0, 40); x.name = m.name; }
           break;
         }
-        case "next": e = advance(e, 1); break;
+        case "next": { const r = e.round; e = advance(e, 1); if (e.round > r) vtt.passTime(0.1); break; } // a round is 6 seconds
         // The turn clock: a limit in seconds (0 = none); "restart" starts this turn's clock again.
         case "timer": {
           if (b.seconds != null) { const t = Math.max(0, Math.min(600, Math.round(Number(b.seconds) || 0))); if (t) e.timer = t; else delete e.timer; }
@@ -689,6 +749,7 @@ export function createApp(store: Store, data: GameData, webDir: string) {
         store.saveCharacter(r.character);
         pushCharacter(r.character);
       }
+      vtt.passTime(b.kind === "long" ? 8 * 60 : 60); // lights burn through the rest
       pushLog(b.kind === "long" ? `${acc.name}: the party takes a long rest.` : `${acc.name}: the party takes a short rest. Spend Hit Dice and eat on your Rest tab.`, acc.name);
       for (const s of sockets) send(s.ws, { type: "rest", kind: b.kind === "long" ? "long" : "short" });
       return json(200, {});
@@ -936,7 +997,7 @@ export function createApp(store: Store, data: GameData, webDir: string) {
   async function handle(req: IncomingMessage, res: ServerResponse) {
     const path = new URL(req.url ?? "/", "http://x").pathname;
     try {
-      const asset = path.match(/^\/media\/([a-f0-9]+\.(?:png|jpe?g|webp|gif))$/);
+      const asset = path.match(/^\/media\/([a-f0-9]+\.(?:png|jpe?g|webp|gif|mp3|ogg|oga|wav|m4a|opus|weba))$/);
       if (asset) vtt.serveAsset(req, res, asset[1]);
       else if (path.startsWith("/api/")) await api(req, res, path);
       else serveStatic(res, path);
