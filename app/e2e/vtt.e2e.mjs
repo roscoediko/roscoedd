@@ -166,8 +166,10 @@ await part("Maps: make, align, switch", async () => {
   let s = await until(async () => { const x = await sceneNamed("Cellar"); return x.grid.size === 80 && x.grid.offsetX === 10 && x; }) || await sceneNamed("Cellar");
   check("grid size and offset change", s.grid.size === 80 && s.grid.offsetX === 10, JSON.stringify(s.grid));
   const across = dm.locator(".dialog label", { hasText: "Squares across" }).locator("input");
-  await across.fill("16"); await across.blur(); await wait(400);
-  s = await sceneNamed("Cellar");
+  // The box resets when the grid changes: wait until it shows the new count (1110 px / 80 = 14) before typing.
+  await until(async () => (await across.inputValue()) === "14");
+  await across.fill("16"); await across.blur();
+  s = await until(async () => { const x = await sceneNamed("Cellar"); return (x.grid.size === 69 || x.grid.size === 70) && x; }) || await sceneNamed("Cellar");
   check("'squares across' sets the square size", s.grid.size === 69 || s.grid.size === 70, `size ${s.grid.size}`);
   await dm.locator(".dialog label", { hasText: "Offset right" }).locator("input").fill("0");
   await dm.locator(".dialog label", { hasText: "Pixels per square" }).locator("input").fill("70");
