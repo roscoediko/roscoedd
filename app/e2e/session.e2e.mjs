@@ -675,6 +675,7 @@ await part("Equipping the new gear", async () => {
     const c0 = await getChar(pc);
     const item = c0.inventory.find((i) => i.name === it.name);
     if (!item?.loot?.slot) { say(`${it.name} isn't something to wear (${item?.loot ? "no slot" : "not gear"}).`); continue; }
+    if (["mainHand", "offHand", "ranged"].includes(item.loot.slot)) { say(`${pc.name} keeps the ${it.name} in their bags to sell (they stick with their own weapon).`); continue; }
     await go(p, `/c/${c0.id}/sheet`);
     const scores0 = await p.locator(".scores, .ability-scores").first().innerText().catch(() => "");
     const ac0 = Number((await p.locator("text=/Armor Class \\d+/").first().textContent()).match(/\d+/)[0]);
@@ -742,20 +743,24 @@ await part("Shopping for new gear", async () => {
   await shot(dm, "shops");
   for (const pc of PARTY) {
     const p = P[pc.player];
-    const buyRow = async (name) => {
+    // Pick the shop on the Inventory tab, search for the item, and find its row.
+    const buyRow = async (name, shopName) => {
       await go(p, `/c/${chars[pc.player].id}/inventory`);
-      return p.locator("tr", { hasText: name }).filter({ has: p.locator("button", { hasText: "Buy" }) }).first();
+      const pick = p.locator("select[aria-label=Shop]");
+      if (await pick.count()) await pick.selectOption({ label: shopName });
+      await p.locator("input[aria-label='Search the shop']").fill(name);
+      return p.locator("table.shop tr", { hasText: name }).filter({ has: p.locator("button", { hasText: "Buy" }) }).first();
     };
     // Everyone stocks up on a torch.
     let c0 = await getChar(pc);
-    let row = await buyRow("Torch");
+    let row = await buyRow("Torch", "General goods");
     await row.locator("button", { hasText: "Buy" }).click();
     let c1 = await until(async () => { const c = await getChar(pc); return c.money !== c0.money && c; });
     same(`${pc.name} buys a torch for 1c`, c1 ? c0.money - c1.money : "none", 1);
     // And an upgrade.
     if (!pc.buy) continue;
     c0 = await getChar(pc);
-    row = await buyRow(pc.buy.item);
+    row = await buyRow(pc.buy.item, /wand/i.test(pc.buy.item) ? "Arcane goods" : "Armorer");
     if (!(await row.count())) { check(`${pc.name} finds a ${pc.buy.item} in the shops`, false); continue; }
     await shot(p, `shop-${pc.classId}`);
     await row.locator("button", { hasText: "Buy" }).click();

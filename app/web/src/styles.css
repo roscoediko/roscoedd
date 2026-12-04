@@ -462,7 +462,7 @@ ul.chips { list-style: none; padding: 0; } ul.chips .chip { display: inline-flex
 .shop-card.open { border-color: var(--gold); }
 .shop-icon { font-size: 1.8rem; width: 44px; text-align: center; }
 .npc-mini.big { width: 44px; height: 44px; }
-.shop-banner { position: fixed; top: 64px; left: 50%; transform: translateX(-50%); z-index: 46; display: flex; align-items: center; gap: 10px; background: #2a2010; border: 1px solid var(--gold); border-radius: 12px; padding: 8px 12px; box-shadow: 0 8px 30px rgba(0,0,0,.6); max-width: calc(100% - 24px); }
+.shop-banner { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); z-index: 46; display: flex; align-items: center; gap: 10px; background: #2a2010; border: 1px solid var(--gold); border-radius: 12px; padding: 8px 12px; box-shadow: 0 8px 30px rgba(0,0,0,.6); max-width: calc(100% - 24px); }
 .shop-editor label { display: flex; flex-direction: column; gap: 4px; }
 
 .elev-badge { position: absolute; right: -14%; bottom: -6%; font-size: .45em; background: #1d3a5c; border: 1px solid #7ab8ff; border-radius: 6px; padding: 0 3px; pointer-events: none; z-index: 3; }

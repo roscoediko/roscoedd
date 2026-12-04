@@ -69,6 +69,8 @@ export function App() {
   const [talking, setTalking] = useState<Handout | null>(null);
   const [shops, setShops] = useState<ShopView[]>([]);
   const [shopBanner, setShopBanner] = useState<string | null>(null);
+  // "A shop is open" goes away on its own after a while; the Inventory tab still shows the shop.
+  useEffect(() => { if (!shopBanner) return; const t = setTimeout(() => setShopBanner(null), 12000); return () => clearTimeout(t); }, [shopBanner]);
   const loadShops = () => call<{ shops: ShopView[] }>("/shops").then((r) => setShops(r.shops)).catch(() => {});
   const [toast, setToast] = useState<string>("");
   const toastTimer = useRef<number>();
