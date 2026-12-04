@@ -528,3 +528,10 @@ table.renown td { padding: 6px 4px; border-bottom: 1px solid var(--line); vertic
 .cast-caught circle.foe { stroke: #ff4d4d; }
 .cast-caught circle.ally { stroke: #6fd36b; stroke-dasharray: 6 4; } /* safe: no friendly fire */
 .area-result { border-left: 3px solid var(--line, #6b5a40); padding-left: 8px; margin: 6px 0; }
+
+/* What an item is: clickable names and the item card */
+.item-link { display: inline-flex; align-items: center; gap: 6px; text-decoration: underline dotted; text-underline-offset: 3px; padding: 0; min-height: 0; }
+.item-card .item-card-detail { margin: 0; line-height: 1.45; }
+.item-info-btn { min-width: 30px; padding: 2px 6px; }
+.mat-links > span:not(:last-child)::after { content: " + "; }
+.kit-items > span:not(:last-of-type)::after { content: ", "; }

@@ -4,9 +4,10 @@
 import { useState } from "react";
 import {
   RANK_FEE, RANK_LEVEL, RANK_NAMES, ROMAN, TIER_DC, bagOf, canGather, sessionsLeft, craftBases, craftSuffixes, enchantSlot, formatMoney, isGearRecipe, knownRecipes, materialInfo,
-  missing, parseMaterials, primarySlots, professionBonus, professionsOf, recipeForItem, recipeOutputs, tierForLevel,
+  matName, matRef, missing, parseMaterials, primarySlots, professionBonus, professionsOf, recipeForItem, recipeOutputs, tierForLevel,
   type Character, type CraftProject, type ProfessionDef, type ProfessionState, type RecipeDef,
 } from "@azeroth/rules";
+import { ItemLink, ItemInfoButton } from "./ItemInfo";
 import type { Ctx } from "./App";
 import { Text } from "./Text";
 
@@ -38,8 +39,8 @@ export function ProfessionsTab({ ctx, c }: { ctx: Ctx; c: Character }) {
         <h3>Materials</h3>
         {mats.length || special.length ? (
           <ul className="chips">
-            {mats.map((m) => <li key={m.uid} className="chip" title={materialInfo(m.ref!)?.detail}>{m.name} <strong>×{m.qty}</strong></li>)}
-            {special.map((m) => <li key={m.uid} className={`chip q-${m.loot?.quality}`} title={m.loot?.text}>{m.name}{m.qty > 1 ? ` ×${m.qty}` : ""}</li>)}
+            {mats.map((m) => <li key={m.uid} className="chip" title={materialInfo(m.ref!)?.detail}><ItemLink item={m} /> <strong>×{m.qty}</strong></li>)}
+            {special.map((m) => <li key={m.uid} className={`chip q-${m.loot?.quality}`} title={m.loot?.text}><ItemLink item={m} />{m.qty > 1 ? ` ×${m.qty}` : ""}</li>)}
           </ul>
         ) : <p className="muted small">No materials yet. Gather them, loot cloth from humanoids, or buy them from other players.</p>}
       </section>
@@ -247,12 +248,18 @@ function RecipeDetail({ ctx, c, p, r, act, rollCheck }: {
   };
   return (
     <div className="rule small">
-      <p><strong>Materials:</strong> {r.bySize ? "by size (below)" : r.materials}{r.yield > 1 && !gear ? ` · makes ${r.yield}` : ""}</p>
+      <p><strong>Materials:</strong> {r.bySize ? "by size (below)" : (req.mats.length || req.named.length) ? (
+        <span className="mat-links">
+          {req.mats.map((m, i) => <span key={`m${i}`}>{m.qty} <ItemLink item={{ name: m.alt ? `${matName(m.type, m.tier)} (or ${matName(m.alt, m.tier)})` : matName(m.type, m.tier), ref: matRef(m.type, m.tier) }} /></span>)}
+          {req.named.map((n, i) => <span key={`n${i}`}>{n.qty} <ItemLink item={{ name: n.name }} /></span>)}
+          {req.coins ? <span>{formatMoney(req.coins)}</span> : null}
+        </span>
+      ) : r.materials}{r.yield > 1 && !gear ? ` · makes ${r.yield}` : ""}</p>
       <p><Text text={r.effect} inlineOnly /></p>
       {short.length > 0 && <p className="error">You need {short.join(", ")}.</p>}
       {gear && bag && (
         <div className="row wrap">
-          <span>Or make a <strong>{bag.name}</strong> now ({bag.materials}){bagShort.length ? <span className="error"> · you need {bagShort.join(", ")}</span> : ""}:</span>
+          <span>Or make a <strong><ItemLink item={{ name: bag.name }} /></strong> now ({bag.materials}){bagShort.length ? <span className="error"> · you need {bagShort.join(", ")}</span> : ""}:</span>
           {auto ? <button className="small" disabled={bagShort.length > 0} onClick={() => send({ take10: true, output: bag.name })}>Craft the bag</button> : (
             <>
               {!r.star && <button className="small" disabled={bagShort.length > 0} onClick={() => send({ take10: true, output: bag.name })}>Take 10 for the bag</button>}
@@ -264,6 +271,8 @@ function RecipeDetail({ ctx, c, p, r, act, rollCheck }: {
       {gear ? <StartProject ctx={ctx} c={c} p={p} r={r} act={act} /> : (
         <div className="row wrap">
           {outs.length > 1 && <select value={output} onChange={(e) => setOutput(e.target.value)} aria-label="Make which">{outs.map((o) => <option key={o.name}>{o.name}</option>)}</select>}
+          {outs.length > 1 && output && <ItemInfoButton item={outs.find((o) => o.name === output) ?? { name: output }} />}
+          {outs.length === 1 && <span className="small">Makes <ItemLink item={outs[0]} icon={24} /></span>}
           {ench && (
             <select value={slot} onChange={(e) => setSlot(e.target.value)} aria-label="Enchant which item">
               <option value="">Pick the item…</option>
@@ -345,7 +354,7 @@ function Project({ ctx, c, pr, act, rollCheck }: {
   return (
     <div className="project">
       <div className="row between wrap">
-        <strong className={`q-${pr.output.loot?.quality ?? "common"}`}>{pr.name}</strong>
+        <strong><ItemLink item={pr.output}>{pr.name}</ItemLink></strong>
         <span className="muted small">{p.def.name} · {pr.progress}/{pr.cost} progress · {pr.sessions} session{pr.sessions === 1 ? "" : "s"}</span>
       </div>
       <div className="bar slim"><div className="fill" style={{ width: `${(100 * pr.progress) / pr.cost}%` }} /></div>
@@ -369,7 +378,7 @@ function Disenchant({ c, act }: { c: Character; act: (a: Record<string, unknown>
       <h4>Disenchant</h4>
       {gear.length ? gear.map((i) => (
         <div key={i.uid} className="row between wrap">
-          <span className={`q-${i.loot!.quality}`}>{i.name}</span>
+          <ItemLink item={i} />
           <button className="ghost small" onClick={() => confirm(`Destroy ${i.name} for enchanting materials?`) && act({ type: "disenchant", uid: i.uid })}>Disenchant</button>
         </div>
       )) : <p className="muted small">No green or better gear in your bags. (Your party's unwanted greens are your dust.)</p>}

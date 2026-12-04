@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { catalog, newUid, type InventoryItem } from "@azeroth/rules";
+import { ItemLink, ItemInfoButton } from "./ItemInfo";
 import type { Ctx } from "./App";
 
 /** Gold, silver and copper boxes. Whatever you type is tidied up: 110 copper becomes 1 silver 10 copper. */
@@ -37,7 +38,7 @@ export function ItemEditor({ ctx, items, onChange }: { ctx: Ctx; items: Inventor
       <ul className="bags">
         {items.map((i) => (
           <li key={i.uid} className="row between">
-            <span className="grow">{i.name}</span>
+            <span className="grow"><ItemLink item={i} icon={24} /></span>
             <button className="ghost small" onClick={() => onChange(items.map((x) => (x === i ? { ...x, qty: Math.max(1, x.qty - 1) } : x)))}>−</button>
             <span>{i.qty}</span>
             <button className="ghost small" onClick={() => onChange(items.map((x) => (x === i ? { ...x, qty: x.qty + 1 } : x)))}>+</button>
@@ -54,6 +55,7 @@ export function ItemEditor({ ctx, items, onChange }: { ctx: Ctx; items: Inventor
             </optgroup>
           ))}
         </select>
+        <ItemInfoButton item={all.find((a) => a.ref === ref)} />
         <input type="number" className="num tiny" min={1} value={qty} onChange={(e) => setQty(Math.max(1, Number(e.target.value) || 1))} aria-label="Quantity" />
         <button onClick={() => { const x = all.find((a) => a.ref === ref); if (x) add(x.name, x.ref); }}>Add</button>
       </div>

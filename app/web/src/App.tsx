@@ -4,6 +4,7 @@ import { ShopsPage } from "./Shops";
 import { chime, setSoundsOn, soundsOn } from "./sound";
 import { MusicPlayer, playEffect, SoundBoard, type Playing } from "./Sounds";
 import { ItemIconDefs } from "./ItemIcon";
+import { ItemCard } from "./ItemInfo";
 import { call, connect, getToken, setToken, tableEvents, type Account, type LogLine } from "./api";
 import { MapView, ScreenView } from "./Map";
 import { HandoutView, HandoutsDialog, TalkingCard, type Handout } from "./Handouts";
@@ -250,6 +251,7 @@ export function App() {
         );
       })()}
       {talking && <TalkingCard npc={talking} dm={account.role === "dm" && parts[0] !== "screen"} big={parts[0] === "screen"} onOpen={() => setShowing(talking)} />}
+      <ItemCard ctx={ctx} />
       {rollReq && <RollDialog req={rollReq} onClose={() => setRollReq(null)} say={(t) => conn.current?.say(t)} />}
     </div>
   );

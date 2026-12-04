@@ -4,6 +4,7 @@
 import { useEffect, useState } from "react";
 import { formatMoney, SHOP_TEMPLATES, shopItems, type ShopView } from "@azeroth/rules";
 import { call, mediaUrl } from "./api";
+import { ItemLink } from "./ItemInfo";
 import type { Ctx } from "./App";
 import type { Handout } from "./Handouts";
 
@@ -100,7 +101,7 @@ function ShopEditor({ ctx, shop, npcs, save, onDelete }: { ctx: Ctx; shop: ShopV
         <tbody>
           {shop.wares.map((w, i) => (
             <tr key={w.ref}>
-              <td>{w.name} <span className="muted small">{w.group}</span></td>
+              <td><ItemLink item={{ name: w.name, ref: w.ref }} icon={24} /> <span className="muted small">{w.group}</span></td>
               <td className="num-col muted">{formatMoney(w.listPrice)}</td>
               <td className="num-col">
                 <input className="num" type="number" min={1} placeholder={String(w.price)} value={items[i].price ?? ""} aria-label={`Price of ${w.name} in copper`}
@@ -119,7 +120,7 @@ function ShopEditor({ ctx, shop, npcs, save, onDelete }: { ctx: Ctx; shop: ShopV
         <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Add an item: search the catalog (torch, longsword, potion…)" aria-label="Add an item" />
         {catalog.map((s) => (
           <div key={s.ref} className="row between">
-            <span>{s.name} <span className="muted small">{s.group} · {formatMoney(s.price)}</span></span>
+            <span><ItemLink item={{ name: s.name, ref: s.ref }} icon={24} /> <span className="muted small">{s.group} · {formatMoney(s.price)}</span></span>
             <button className="small" onClick={() => setItems([...items, { ref: s.ref, price: undefined, stock: undefined }])}>Add</button>
           </div>
         ))}

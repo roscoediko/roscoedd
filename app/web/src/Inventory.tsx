@@ -7,6 +7,7 @@ import {
   BAG_SLOTS, HOLDS_TEXT, WORN_SLOTS, arrange, bagDef, bagSummary, formatMoney, itemInfo, lookup, recipeForItem, shardLimit, shopItems, wornGear,
   type Character, type InventoryItem,
 } from "@azeroth/rules";
+import { ItemLink, ItemInfoButton } from "./ItemInfo";
 import type { Ctx } from "./App";
 
 export function InventoryTab({ ctx, c }: { ctx: Ctx; c: Character }) {
@@ -32,7 +33,7 @@ export function InventoryTab({ ctx, c }: { ctx: Ctx; c: Character }) {
     { slot: "armor", label: "Armor", name: d.items.armor.find((a) => a.id === eq.armor)?.name, ref: eq.armor && `armor:${eq.armor}`, item: mItem("armor") },
     { slot: "mainHand", label: "Main hand", name: wName(eq.mainHand), ref: eq.mainHand && `weapon:${eq.mainHand}`, item: mItem("mainHand") },
     { slot: "offHand", label: "Off hand", name: eq.shield ? "Shield" : wName(eq.offHand), ref: eq.shield ? "armor:shield" : eq.offHand && `weapon:${eq.offHand}`, item: eq.shield ? mItem("shield") : mItem("offHand") },
-    { slot: "ranged", label: "Ranged", name: wName(eq.ranged) ?? d.items.wands.find((w) => w.id === eq.ranged)?.name, ref: eq.ranged && `weapon:${eq.ranged}`, item: mItem("ranged") },
+    { slot: "ranged", label: "Ranged", name: wName(eq.ranged) ?? d.items.wands.find((w) => w.id === eq.ranged)?.name, ref: eq.ranged && (wName(eq.ranged) ? `weapon:${eq.ranged}` : `wand:${eq.ranged}`), item: mItem("ranged") },
     ...WORN_SLOTS.map((w) => ({ slot: w.id as string, label: w.label, name: eq.worn?.[w.id]?.name, item: eq.worn?.[w.id] })),
   ];
   const [showAll, setShowAll] = useState(false);
@@ -89,8 +90,7 @@ export function InventoryTab({ ctx, c }: { ctx: Ctx; c: Character }) {
               {list.map((s) => (
                 <tr key={s.ref}>
                   <td>
-                    <span className="row shop-item"><ItemIcon item={{ name: s.name, ref: s.ref }} size={32} /><button className="link name" onClick={() => setOpen(open === s.ref ? null : s.ref)}>{s.name}</button></span>
-                    {open === s.ref && <div className="muted small show-narrow">{s.detail}</div>}
+                    <span className="row shop-item"><ItemLink item={{ name: s.name, ref: s.ref }} icon={32} /></span>
                   </td>
                   <td className="muted small hide-narrow">{s.detail}</td>
                   <td className="num-col price">{formatMoney(s.price)}{s.stock != null && <div className={`small ${s.stock ? "muted" : "warn-text"}`}>{s.stock ? `${s.stock} left` : "Sold out"}</div>}</td>
@@ -158,7 +158,7 @@ function BagBar({ ctx, c, act, shopOpen }: { ctx: Ctx; c: Character; act: Act; s
           const def = b ? bagDef(d, b) : undefined;
           return b ? (
             <div key={i} className={`bagtile on q-${b.loot?.quality ?? "common"}`}>
-              <strong>{b.name}</strong>
+              <strong><ItemLink item={b} /></strong>
               <span className="muted small">{def ? bagSummary(def) : "?"}</span>
               <button className="ghost small" onClick={() => act({ type: "unequipBag", slot: i })}>Take off</button>
             </div>
@@ -175,6 +175,7 @@ function BagBar({ ctx, c, act, shopOpen }: { ctx: Ctx; c: Character; act: Act; s
         ))}
         {forSale.length ? (
           <>
+            <ItemInfoButton item={pick ? { name: forSale.find((b) => `bag:${b.id}` === pick)?.name ?? "Bag", ref: pick } : null} />
             <select value={pick} onChange={(e) => setPick(e.target.value)} aria-label="Buy a bag">
               <option value="">Buy a bag…</option>
               {forSale.map((b) => (

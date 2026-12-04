@@ -5,6 +5,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { WeatherLayer } from "./MapWeather";
 import { areaSummary, startCast, usePendingCast } from "./areaCast";
+import { ItemInfoButton } from "./ItemInfo";
 import {
   AURA_COLORS, AURA_SIZES, WEATHER_KINDS, burnKey, burnText, conditionInfo, derive, distance3d, monsterFamily, distanceFeet, fogged, inArea, LIGHTS, lightPreset, simplify, tokenSeen, distToSegment, LAYERS, leavesReach, sceneSquares, templateCells, TEMPLATE_KINDS, tokenFogged, tokensInTemplate, TOKEN_COLORS,
   type Layer, type SceneView, type Template, type TemplateKind, type TokenView,
@@ -1048,6 +1049,7 @@ function Board({ ctx, scene: full, run, onError, screen, aligning, onAligned }: 
                 })}
                 {!options.length && <option disabled>(nothing to light: buy a torch)</option>}
               </select>
+              {current !== "none" && <ItemInfoButton item={c?.inventory.find((i) => i.ref === `light:${current === "hooded-lantern" ? "lantern" : current}`)} />}
               {t.light?.burnLeft != null && <span className={`tag burn ${t.light.burnLeft <= 10 ? "low" : ""}`} title="Game time before it burns out">🕯 {burnText(t.light.burnLeft)}</span>}
             </span>
           );

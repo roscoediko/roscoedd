@@ -6,6 +6,7 @@ import {
   activitiesFor, BAND_NAMES, dcFor, derive, downtimeOf, formatMoney, nextStanding, PET_TRICKS, perksAt, petTrickLimit,
   professionBonus, professionsOf, renownOf, RENOWN_FACTIONS, standingOf, type Activity, type Character, type DowntimeOptions,
 } from "@azeroth/rules";
+import { ItemLink } from "./ItemInfo";
 import type { Ctx } from "./App";
 import { ProfessionsTab } from "./Professions";
 
@@ -150,7 +151,7 @@ function ActivityCard({ ctx, c, a, open, onOpen, onDone }: { ctx: Ctx; c: Charac
                 <label key={i.uid} className="row small">
                   <input type="checkbox" checked={!!opts.items?.includes(i.uid)} disabled={!opts.items?.includes(i.uid) && (opts.items?.length ?? 0) >= 5}
                     onChange={(e) => setOpts({ ...opts, items: e.target.checked ? [...(opts.items ?? []), i.uid] : (opts.items ?? []).filter((x) => x !== i.uid) })} />
-                  {i.name} <span className="muted">({formatMoney(i.loot!.value)})</span>
+                  <ItemLink item={i} /> <span className="muted">({formatMoney(i.loot!.value)})</span>
                 </label>
               )) : <p className="muted">Nothing in your bags worth listing.</p>}
             </div>

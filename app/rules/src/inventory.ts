@@ -2,7 +2,7 @@
 
 import { catalog, newUid } from "./items";
 import { lootSummary } from "./gear";
-import { materialInfo } from "./professions";
+import { materialInfo, recipeOutputs, parseMaterials, RANK_NAMES } from "./professions";
 import { arrange, bagDef } from "./bags";
 import type { Character, GameData, InventoryItem, WornSlot } from "./types";
 
@@ -84,6 +84,14 @@ export function itemInfo(data: GameData, item: { name: string; ref?: string; con
   if (item.conjured) return { detail: `${catalog(data).find((c) => c.ref === ref)?.detail ?? "Conjured"}. Conjured: vanishes at your next long rest.`, price: null };
   const shop = ref ? shopItems(data).find((s) => s.ref === ref) : undefined;
   const cat = ref ? catalog(data).find((c) => c.ref === ref) : undefined;
+  // Wands that only drop (Wand of [school], Epic wand) aren't in shops: their stats come from the wand table.
+  const wandId = ref?.match(/^wand:(.+)$/)?.[1];
+  const wand = !shop && wandId ? data.items.wands.find((w) => w.id === wandId) : undefined;
+  if (wand) return { detail: `${wand.quality} wand: ${wand.damage}, range ${wand.range}. Shoot it as an action (a ranged spell attack); it costs no Mana. ${/drop/i.test(wand.price) ? "Found, not bought." : ""}`.trim(), price: parsePrice(wand.price), slot: "wand" };
+  if (!shop && !cat) {
+    const known = gearNote(item.name) ?? craftedInfo(data, item.name);
+    if (known) return known;
+  }
   const slot = ref?.startsWith("weapon:") ? "weapon" : ref === "armor:shield" ? "shield" : ref?.startsWith("armor:") ? "armor" : ref?.startsWith("wand:") ? "wand" : undefined;
   return {
     detail: shop?.detail ?? cat?.detail ?? "Adventuring gear. No special rules: ask your DM what it can do.",
@@ -277,4 +285,53 @@ export function unequip(orig: Character, data: GameData, slot: Slot | WornSlot):
   delete worn[s];
   c.equipment.worn = worn;
   return done(c, `${c.name} takes off ${item.name}.`);
+}
+
+// ----------------------------------------------------------------- what other items are
+// Starting-kit gear and class reagents (Chapter 4 Starting Equipment; Chapter 6, Reagents). Described in our words.
+const GEAR_NOTES: { match: RegExp; detail: string; price?: string }[] = [
+  { match: /^explorer'?s pack$/i, detail: "Travel gear in one bundle: a bedroll, a mess kit, a tinderbox, a waterskin and 50 feet of rope. Food, drink and torches are separate items in your bags.", price: "10s" },
+  { match: /^burglar'?s pack$/i, detail: "A rogue's bundle: a crowbar, a hammer and pitons, a bag of ball bearings, string and a bell, candles, a tinderbox and 50 feet of rope.", price: "16s" },
+  { match: /^priest'?s pack$/i, detail: "A blanket, candles, a tinderbox, an alms box, incense and a censer, spare vestments and a waterskin.", price: "19s" },
+  { match: /^scholar'?s pack$/i, detail: "A book of lore, a bottle of ink and a pen, parchment, a little bag of sand and a small knife.", price: "40s" },
+  { match: /^thieves'? tools$/i, detail: "Lock picks, a small file and a mirror on a handle. If you're proficient, add your proficiency bonus to checks to pick a lock or disarm a trap.", price: "25s" },
+  { match: /^holy symbol$/i, detail: "An emblem of the Light (an amulet, a tabard badge or a small reliquary). A focus for your prayers; it has no rules of its own.", price: "5s" },
+  { match: /mistletoe/i, detail: "A sprig of mistletoe: a druid's focus, a sign of the Cenarion way. It has no rules of its own." },
+  { match: /totem pouch|^earth totem$/i, detail: "A pouch holding your Earth Totem, the focus a shaman calls totems through. Part of your kit; it has no rules of its own." },
+  { match: /^flash powder$/i, detail: "Reagent: the rogue's Vanish uses one.", price: "25c" },
+  { match: /^blinding powder$/i, detail: "Reagent: the rogue's Blind uses one.", price: "25c" },
+  { match: /poison reagent/i, detail: "Reagent: one dose for the rogue's Poisons.", price: "5s" },
+  { match: /^runes? of teleportation$/i, detail: "Reagent: the mage's Teleport uses one.", price: "10s" },
+  { match: /^runes? of portals$/i, detail: "Reagent: the mage's Portal uses one.", price: "20s" },
+  { match: /^ankh$/i, detail: "Reagent: the shaman's Reincarnation uses one.", price: "2s" },
+  { match: /^maple seed$/i, detail: "Reagent: the druid's Rebirth uses one.", price: "5s" },
+  { match: /^infernal stone$/i, detail: "Reagent: the warlock's Inferno uses one.", price: "50s" },
+];
+function gearNote(name: string): ReturnType<typeof itemInfo> | null {
+  const g = GEAR_NOTES.find((x) => x.match.test(name.trim()));
+  return g ? { detail: g.detail, price: parsePrice(g.price) } : null;
+}
+
+/** Things professions make or use (Chapter 5): the recipe's own text says what they are. */
+const craftIndex = new WeakMap<GameData, { made: Map<string, string>; used: Map<string, string> }>();
+function craftedInfo(data: GameData, name: string): ReturnType<typeof itemInfo> | null {
+  let idx = craftIndex.get(data);
+  if (!idx) {
+    idx = { made: new Map(), used: new Map() };
+    const strip = (t: string) => t.replace(/\*/g, "").trim();
+    for (const p of data.professions ?? []) for (const r of p.recipes ?? []) {
+      const what = `Made by ${p.name} (${RANK_NAMES[r.rank] ?? "recipe"}${r.star ? ", ★ rare recipe" : ""}). ${strip(r.effect)}`;
+      for (const o of [...recipeOutputs(data, r), { name: r.name }]) if (!idx.made.has(o.name.toLowerCase())) idx.made.set(o.name.toLowerCase(), what);
+      for (const n of parseMaterials(r.materials ?? "", p.id).named) {
+        const k = n.name.toLowerCase();
+        if (!idx.used.has(k)) idx.used.set(k, `A crafting material: ${p.name} uses it for ${r.name}. Find it as loot or buy it where your DM says.`);
+      }
+    }
+    craftIndex.set(data, idx);
+  }
+  const k = name.toLowerCase().trim();
+  const made = idx.made.get(k) ?? idx.made.get(k.replace(/s$/, ""));
+  if (made) return { detail: made, price: null };
+  const used = idx.used.get(k);
+  return used ? { detail: used, price: null } : null;
 }

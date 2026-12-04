@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { CONDITIONS, conditionInfo, derive, formatMoney, lookup, supportOf, tierFor, type Character, type KnownAbility, type Sheet } from "@azeroth/rules";
 import { call, mediaUrl, uploadPicture } from "./api";
+import { ItemLink, ItemInfoButton, slotItem, equippedItems } from "./ItemInfo";
 import type { Ctx } from "./App";
 import { Bar } from "./CharacterList";
 import { LogPanel } from "./LogPanel";
@@ -263,7 +264,7 @@ export function Combat({ ctx, c, sheet, mapTarget }: { ctx: Ctx; c: Character; s
           <h3>Weapon attacks</h3>
           {sheet.attacks.map((w, i) => (
             <div key={i} className="row wrap attack">
-              <span className="grow"><strong>{w.name}</strong> <span className="muted small">{fmt(w.bonus)} · {w.damage}</span></span>
+              <span className="grow"><strong>{slotItem(c, ctx.data, w.slot) ? <ItemLink item={slotItem(c, ctx.data, w.slot)!}>{w.name}</ItemLink> : w.name}</strong> <span className="muted small">{fmt(w.bonus)} · {w.damage}</span></span>
               <button className="primary small" onClick={() => {
                 if (!s.inCombat && sheet.resource.kind === "rage" && confirm("You haven't rolled initiative: Rage from this hit would be lost. Roll initiative first?")) return rollInitiative(ctx, c, sheet, act);
                 setAttacking({ weapon: w });
@@ -658,6 +659,9 @@ function SheetTab({ ctx, c, sheet }: { ctx: Ctx; c: Character; sheet: Sheet }) {
         <h3>Armor Class {sheet.ac}</h3>
         <p className="small">{sheet.acParts.map((p) => `${p.label} ${p.value >= 0 && p !== sheet.acParts[0] ? "+" : ""}${p.value}`).join(" · ")}</p>
         {sheet.talentEffects.acVsMelee > 0 && <p className="small muted">+{sheet.talentEffects.acVsMelee} more against melee attacks (Deflection).</p>}
+        {equippedItems(ctx.data, c).length > 0 && (
+          <p className="small kit-items worn-list"><span className="muted">Wearing: </span>{equippedItems(ctx.data, c).map((it, i) => <span key={i}><ItemLink item={it} /></span>)}</p>
+        )}
       </section>
 
       {(sheet.racial.senses.length > 0 || sheet.racial.resistances.length > 0 || sheet.racial.notes.length > 0) && (
@@ -676,7 +680,7 @@ function SheetTab({ ctx, c, sheet }: { ctx: Ctx; c: Character; sheet: Sheet }) {
             <tbody>
               {sheet.attacks.map((a, i) => (
                 <tr key={i}>
-                  <td>{a.name}</td>
+                  <td>{slotItem(c, ctx.data, a.slot) ? <ItemLink item={slotItem(c, ctx.data, a.slot)!}>{a.name}</ItemLink> : a.name}</td>
                   <td><button className="ghost" onClick={() => ctx.roll({ title: `${a.name} attack`, dice: `1d20 + ${a.bonus}`, who: c.name })}>{fmt(a.bonus)}</button></td>
                   <td><button className="ghost" onClick={() => ctx.roll({ title: `${a.name} damage`, dice: dmgExpr(a.damage), who: c.name })}>{a.damage}</button></td>
                   <td className="muted small">{a.properties.join(", ")}</td>

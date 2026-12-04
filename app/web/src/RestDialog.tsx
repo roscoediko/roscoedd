@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { lookup, roll, tierFor, type Character, type Sheet } from "@azeroth/rules";
+import { ItemInfoButton } from "./ItemInfo";
 import type { Ctx } from "./App";
 
 const TIER = ["", "I", "II", "III"];
@@ -68,6 +69,7 @@ export function ShortRestDialog({ ctx, c, sheet, alreadyRested, onClose }: {
               <option value="">Nothing (half Mana)</option>
               {drinks.map((d) => <option key={d.item.uid} value={d.item.uid}>{d.item.name} ×{d.item.qty} (Tier {TIER[d.info?.tier ?? 1]}{(d.info?.tier ?? 1) >= myTier ? ": full Mana" : ": half"})</option>)}
             </select>
+              <ItemInfoButton item={drinks.find((x) => x.item.uid === drink)?.item} />
           </label>
         )}
 
@@ -76,6 +78,7 @@ export function ShortRestDialog({ ctx, c, sheet, alreadyRested, onClose }: {
             <option value="">Nothing</option>
             {foods.map((f) => <option key={f.item.uid} value={f.item.uid}>{f.item.name} ×{f.item.qty}{f.info?.kind === "cooked" ? " (Well Fed)" : ""}</option>)}
           </select>
+              <ItemInfoButton item={foods.find((x) => x.item.uid === food)?.item} />
         </label>
         {food && <DiceField dice={foodDice} value={foodHp} onChange={setFoodHp} />}
         {!foods.length && <p className="muted small">No food in your bags (buy some on the Inventory tab).</p>}

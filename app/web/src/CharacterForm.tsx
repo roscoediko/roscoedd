@@ -9,6 +9,7 @@ import {
 } from "@azeroth/rules";
 import { call } from "./api";
 import { Coins, ItemEditor } from "./Items";
+import { ItemLink, ItemInfoButton, eqItems } from "./ItemInfo";
 import type { Ctx } from "./App";
 import { Text } from "./Text";
 
@@ -360,7 +361,13 @@ export function CharacterForm({ ctx, existing }: { ctx: Ctx; existing?: Characte
                   </button>
                 );
               })}
+              <ItemInfoButton item={{ name: data.items.weapons.find((x) => x.id === (weapon || kitChoice.options[0]))?.name ?? "", ref: `weapon:${weapon || kitChoice.options[0]}` }} />
             </div>
+          )}
+          {kit === "a" && gear && (
+            <p className="small kit-items"><span className="muted">You get (tap one to see it): </span>
+              {[...eqItems(data, gear.equipment), ...gear.inventory].map((it, i) => <span key={i}><ItemLink item={it} />{it.qty && it.qty > 1 ? ` ×${it.qty}` : ""}</span>)}
+            </p>
           )}
         </section>
       )}
@@ -517,8 +524,8 @@ function GearEditor({ ctx, d, set, dm, armors, allowedArmor }: {
     return (
       <section className="card">
         <h3>Gear</h3>
-        <p className="small">
-          {[name(d.equipment.armor), d.equipment.shield && "Shield", name(d.equipment.mainHand), name(d.equipment.offHand), name(d.equipment.ranged)].filter(Boolean).join(", ") || "Nothing equipped"}
+        <p className="small kit-items">
+          {eqItems(data, d.equipment).length ? eqItems(data, d.equipment).map((it, i) => <span key={i}><ItemLink item={it} /></span>) : "Nothing equipped"}
           {" · "}{formatMoney(d.money)}
         </p>
         <p className="muted small">Your DM can change your gear and coins.</p>
@@ -533,6 +540,7 @@ function GearEditor({ ctx, d, set, dm, armors, allowedArmor }: {
             <option value="">None</option>
             {armors.map((a) => <option key={a.id} value={a.id}>{a.name} (AC {a.baseAc}{a.addAgi ? (a.agiMax != null ? ` + Agi, max ${a.agiMax}` : " + Agi") : ""})</option>)}
           </select>
+          <ItemInfoButton item={eqItems(data, { armor: d.equipment.armor })[0]} />
         </label>
         {allowedArmor.includes("Shield") && (
           <label className="check">
@@ -547,6 +555,7 @@ function GearEditor({ ctx, d, set, dm, armors, allowedArmor }: {
                 .filter((w) => (slot === "ranged" ? /ranged/i.test(w.category) || w.properties.some((p) => p.startsWith("Thrown")) : !/ranged/i.test(w.category)))
                 .map((w) => <option key={w.id} value={w.id}>{w.name} ({w.damage})</option>)}
             </select>
+            <ItemInfoButton item={eqItems(data, { [slot]: d.equipment[slot] })[0]} />
           </label>
         ))}
         <label>Magic armor bonus
@@ -563,3 +572,4 @@ function GearEditor({ ctx, d, set, dm, armors, allowedArmor }: {
     </section>
   );
 }
+

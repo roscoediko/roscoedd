@@ -3,6 +3,7 @@
 
 import { useState } from "react";
 import { lookup, tierFor, type Character, type Sheet } from "@azeroth/rules";
+import { ItemInfoButton } from "./ItemInfo";
 import type { Ctx } from "./App";
 import { ShortRestDialog } from "./RestDialog";
 
@@ -39,6 +40,7 @@ export function RestTab({ ctx, c, sheet }: { ctx: Ctx; c: Character; sheet: Shee
                 <option value="">Nothing (half Mana)</option>
                 {drinks.map((d) => <option key={d.item.uid} value={d.item.uid}>{d.item.name} ×{d.item.qty} (Tier {TIER[d.info?.tier ?? 1]}{(d.info?.tier ?? 1) >= myTier ? ": full Mana" : ": too low, half Mana"})</option>)}
               </select>
+              <ItemInfoButton item={drinks.find((x) => x.item.uid === drink)?.item} />
             </label>
           ) : (
             <label className="check"><input type="checkbox" checked={drank} onChange={(e) => setDrank(e.target.checked)} /> I had a Tier {TIER[myTier]} drink (not in my bags)</label>
@@ -69,6 +71,7 @@ export function RestTab({ ctx, c, sheet }: { ctx: Ctx; c: Character; sheet: Shee
             <select value={food} onChange={(e) => setFood(e.target.value)}>
               {foods.map((f) => <option key={f.item.uid} value={f.item.uid}>{f.item.name} ×{f.item.qty}{f.info?.kind === "cooked" ? " (Well Fed)" : ""}</option>)}
             </select>
+              <ItemInfoButton item={foods.find((x) => x.item.uid === food)?.item} />
             {foodInfo && <p className="muted small">{foodInfo.info?.detail}</p>}
             <button disabled={!foodDice} onClick={() => ctx.roll({ title: `Eat ${foodInfo!.item.name}`, dice: foodDice!, who: c.name, onResult: (total) => act({ type: "eat", uid: food, total }) })}>
               Eat and roll {foodDice}
