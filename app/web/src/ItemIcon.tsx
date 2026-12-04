@@ -3,6 +3,7 @@
 // potions, food, lights, ammunition, bags and crafting materials.
 
 import { materialByRef, type InventoryItem } from "@azeroth/rules";
+import { mediaUrl } from "./api";
 
 export type IconKind =
   | "sword" | "greatsword" | "dagger" | "axe" | "greataxe" | "mace" | "hammer" | "staff" | "spear" | "polearm"
@@ -284,6 +285,10 @@ const QUALITY: Record<string, string> = { poor: "#8a8a8a", common: "#6b5c48", un
 // src/icons/items named after an item ("defias-gauntlets.png") is used for that item only. Missing ones keep the drawing.
 const PICS = import.meta.glob("./icons/**/*.{png,webp,jpg,jpeg}", { eager: true, query: "?url", import: "default" }) as Record<string, string>;
 const picFor = (path: string) => PICS[`./icons/${path}.png`] ?? PICS[`./icons/${path}.webp`] ?? PICS[`./icons/${path}.jpg`] ?? PICS[`./icons/${path}.jpeg`];
+/** Icons the DM painted during play (slug → campaign picture), loaded by the app and updated live. */
+let painted: Record<string, string> = {};
+export const setPaintedIcons = (m: Record<string, string>) => { painted = m || {}; };
+const paintedFor = (name: string) => (painted[slugOf(name)] ? mediaUrl(painted[slugOf(name)]) : undefined);
 export const slugOf = (name: string) => name.toLowerCase().replace(/['’]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 export function ItemIcon({ item, size = 48, kind }: { item: Pick<InventoryItem, "name" | "ref" | "loot">; size?: number; kind?: IconKind }) {
@@ -293,8 +298,11 @@ export function ItemIcon({ item, size = 48, kind }: { item: Pick<InventoryItem, 
     <svg className={`item-icon q-${q}`} width={size} height={size} viewBox="0 0 64 64" role="img" aria-label={item.name}>
       <rect x="1" y="1" width="62" height="62" rx="7" fill={BG[k] ?? "#2a2016"} />
       <rect x="1" y="1" width="62" height="62" rx="7" fill="url(#ig-bg)" />
-      {(() => { const pic = picFor(`items/${slugOf(item.name)}`) ?? picFor(k); return pic ? <image href={pic} x="3" y="3" width="58" height="58" preserveAspectRatio="xMidYMid slice" /> : art(picFor(k) ? k : DRAWN_AS[k] ?? k); })()}
+      {(() => { const pic = picFor(`items/${slugOf(item.name)}`) ?? paintedFor(item.name) ?? picFor(k); return pic ? <image href={pic} x="3" y="3" width="58" height="58" preserveAspectRatio="xMidYMid slice" /> : art(picFor(k) ? k : DRAWN_AS[k] ?? k); })()}
       <rect x="1.5" y="1.5" width="61" height="61" rx="7" fill="none" stroke={QUALITY[q] ?? QUALITY.common} strokeWidth={q === "common" ? 1.5 : 2.5} />
     </svg>
   );
 }
+
+/** Does this item have its own picture (painted with the app, or by the DM)? */
+export const hasOwnIcon = (name: string) => !!(picFor(`items/${slugOf(name)}`) ?? paintedFor(name));

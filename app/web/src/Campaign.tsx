@@ -2,6 +2,7 @@
 // advance (load one and everything is in place, hidden), and its chapters (start one to post its quests and
 // open its shops; its NPCs and handouts wait in the Handouts list for the DM to show).
 
+import { tableEvents } from "./api";
 import { useEffect, useState } from "react";
 import { call } from "./api";
 import type { Ctx } from "./App";
@@ -35,6 +36,7 @@ export function CampaignPage({ ctx }: { ctx: Ctx }) {
           Gear durability (Chapter 6): hits, fumbles and dying wear gear down; broken gear needs repairs
         </label>
       </section>
+      <ArtOnDemand />
       <section className="card">
         <div className="row between wrap">
           <h2>{active?.name ?? "Campaign"}</h2>
@@ -95,5 +97,63 @@ export function CampaignPage({ ctx }: { ctx: Ctx }) {
       </section>
       {msg && <p className="small">{msg}</p>}
     </div>
+  );
+}
+
+/** The DM's OpenAI key (saved on this laptop only) and players' portrait requests waiting for approval. */
+function ArtOnDemand() {
+  const [status, setStatus] = useState<{ hasKey: boolean; portraitCap: number } | null>(null);
+  const [requests, setRequests] = useState<{ id: string; characterName: string; byName: string; description: string }[]>([]);
+  const [key, setKey] = useState("");
+  const [msg, setMsg] = useState("");
+  const [busy, setBusy] = useState("");
+  const load = () => {
+    call<{ hasKey: boolean; portraitCap: number }>("/art/status").then(setStatus).catch(() => {});
+    call<{ requests: typeof requests }>("/art/requests").then((r) => setRequests(r.requests)).catch(() => {});
+  };
+  useEffect(() => {
+    load();
+    const on = (e: Event) => { if ((e as CustomEvent).detail?.type === "portraitRequest") load(); };
+    tableEvents.addEventListener("table", on);
+    return () => tableEvents.removeEventListener("table", on);
+  }, []);
+  const saveKey = async (k: string) => {
+    setMsg("");
+    try { await call("/art/key", "POST", { key: k }); setKey(""); setMsg(k ? "Key saved on this laptop." : "Key removed."); load(); } catch (e) { setMsg((e as Error).message); }
+  };
+  const decide = async (id: string, approve: boolean) => {
+    setBusy(id);
+    try { await call(`/art/requests/${id}`, "POST", { approve }); } catch (e) { setMsg((e as Error).message); } finally { setBusy(""); load(); }
+  };
+  return (
+    <section className="card">
+      <h3>🎨 Art on demand</h3>
+      <p className="small muted">Paint pictures during play with your own OpenAI key: an icon for an item you made up (from its item card), a battle map from a description (Map, Maps), and portraits your players ask for. About 1 cent an icon or portrait, about 6 cents a map. The key stays on this laptop; players never see it.</p>
+      {status?.hasKey ? (
+        <div className="row wrap"><span className="tag status-posted">Key saved</span><button className="small ghost" onClick={() => saveKey("")}>Remove the key</button></div>
+      ) : (
+        <div className="row wrap">
+          <input type="password" value={key} onChange={(e) => setKey(e.target.value)} placeholder="sk-…" aria-label="OpenAI key" autoComplete="off" />
+          <button className="primary small" disabled={!key.trim()} onClick={() => saveKey(key.trim())}>Save the key</button>
+          <span className="small muted">From platform.openai.com, API keys.</span>
+        </div>
+      )}
+      {requests.length > 0 && (
+        <>
+          <h4>Portrait requests</h4>
+          {requests.map((r) => (
+            <div key={r.id} className="row between wrap portrait-request">
+              <span><strong>{r.characterName}</strong> <span className="muted small">({r.byName})</span>: <em>{r.description}</em></span>
+              <span className="row">
+                <button className="primary small" disabled={!!busy || !status?.hasKey} onClick={() => decide(r.id, true)}>{busy === r.id ? "Painting…" : "Paint it"}</button>
+                <button className="small ghost" disabled={!!busy} onClick={() => decide(r.id, false)}>No</button>
+              </span>
+            </div>
+          ))}
+          <p className="small muted">Players can have up to {status?.portraitCap ?? 3} portraits painted per hero; you can always paint more from their sheet.</p>
+        </>
+      )}
+      {msg && <p className="small">{msg}</p>}
+    </section>
   );
 }

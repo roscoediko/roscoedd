@@ -11,6 +11,7 @@ import { call, connect, getToken, setToken, tableEvents, type Account, type LogL
 import { MapView, ScreenView } from "./Map";
 import { HandoutView, HandoutsDialog, TalkingCard, type Handout } from "./Handouts";
 import { Login } from "./Login";
+import { setPaintedIcons } from "./ItemIcon";
 import { RulesPage } from "./Rules";
 import { CharacterList } from "./CharacterList";
 import { CharacterForm } from "./CharacterForm";
@@ -82,6 +83,8 @@ export function App() {
   useEffect(() => { if (!shopBanner) return; const t = setTimeout(() => setShopBanner(null), 12000); return () => clearTimeout(t); }, [shopBanner]);
   const loadShops = () => call<{ shops: ShopView[] }>("/shops").then((r) => setShops(r.shops)).catch(() => {});
   const [toast, setToast] = useState<string>("");
+  /** Bumped when the DM paints an item icon, so every icon redraws. */
+  const [artVersion, setArtVersion] = useState(0);
   const toastTimer = useRef<number>();
   const showToast = (msg: string) => {
     setToast(msg);
@@ -153,6 +156,7 @@ export function App() {
       call<{ npc: Handout | null }>("/talking").then((r) => setTalking(r.npc)).catch(() => {});
       loadShops();
       loadQuests();
+      call<{ art: Record<string, string> }>("/art/items").then((r) => { setPaintedIcons(r.art); setArtVersion((n) => n + 1); }).catch(() => {});
       call<{ playing: Playing | null }>("/sounds").then((r) => setPlaying(r.playing)).catch(() => {});
     };
     const campaignMoved = () => { location.hash = account.role === "dm" ? "/campaign" : "/"; location.reload(); }; // the table moved to another campaign
@@ -174,6 +178,7 @@ export function App() {
         if (m.type === "settings") setSettings(m.settings);
         if (m.type === "rest" && m.kind === "short") setRestCall(Date.now());
         if (m.type === "log") setLog((l) => [...l.slice(-199), m]);
+        if (m.type === "itemArt") { setPaintedIcons(m.art); setArtVersion((n) => n + 1); }
         if (m.type === "vtt") setVtt(m.vtt);
         if (m.type === "handout") {
           setHandouts((l) => [...l.filter((h) => h.id !== m.handout.id), m.handout]);
@@ -186,7 +191,7 @@ export function App() {
         if (m.type === "questPosted") { loadQuests(); setQuestBanner(m.title); if (soundsRef.current) chime("next"); }
         if (m.type === "shopOpened") { loadShops(); setShopBanner(m.name); }
         if (m.type === "handoutGone") { setHandouts((l) => l.filter((h) => h.id !== m.id)); setShowing((s) => (s?.id === m.id ? null : s)); }
-        if (m.type === "ping" || m.type === "ruler") tableEvents.dispatchEvent(new CustomEvent("table", { detail: m }));
+        if (m.type === "ping" || m.type === "ruler" || m.type === "portraitRequest") tableEvents.dispatchEvent(new CustomEvent("table", { detail: m }));
         if (m.type === "hello" && hellos++ > 0) { // a reconnect (the first hello is the sign-in, already loaded): catch up
           loadCampaign().then((id) => { if (id && campaign && id !== campaign) campaignMoved(); else { campaign ??= id; loadAll(); } });
         }
@@ -287,7 +292,7 @@ export function App() {
       </header>
       {!online && <div className="banner">Lost the connection to the laptop. Reconnecting…</div>}
       <ItemIconDefs />
-      <main>{page}</main>
+      <main key={`art${artVersion}`}>{page}</main>
       {toast && <div className="toast" role="alert"><span>{toast}</span><button className="link toast-x" onClick={() => setToast("")} aria-label="Dismiss">✕</button></div>}
       <MusicPlayer playing={playing} on={sounds} />
       {soundBoard && account.role === "dm" && <SoundBoard playing={playing} onClose={() => setSoundBoard(false)} />}

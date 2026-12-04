@@ -49,6 +49,9 @@ export interface Handout {
   dmNotes?: string;
 }
 
+/** A player asks for a painted portrait; the DM approves it (it costs the DM's OpenAI key a cent or so). */
+export interface PortraitRequest { id: string; characterId: string; characterName: string; by: string; byName: string; description: string; at: number }
+
 export type PublicAccount = Pick<Account, "id" | "name" | "role" | "fullBook">;
 export const publicAccount = (a: Account): PublicAccount => ({ id: a.id, name: a.name, role: a.role, ...(a.fullBook ? { fullBook: true } : {}) });
 
@@ -351,6 +354,19 @@ export class Store {
     mkdirSync(d, { recursive: true });
     return d;
   }
+
+  // ----- painting on demand: the DM's OpenAI key (this laptop only, for every campaign), painted item icons, portrait requests
+  getOpenAiKey(): string | undefined { return readJson<{ openai?: string }>(join(this.root, "secrets.json"), {}).openai || undefined; }
+  setOpenAiKey(key: string | null) {
+    const s = readJson<{ openai?: string }>(join(this.root, "secrets.json"), {});
+    if (key) s.openai = key; else delete s.openai;
+    writeJson(join(this.root, "secrets.json"), s);
+  }
+  /** Icons painted for items by name (slug → asset), for this campaign. */
+  getItemArt(): Record<string, string> { return readJson(join(this.dir, "item-art.json"), {}); }
+  saveItemArt(m: Record<string, string>) { writeJson(join(this.dir, "item-art.json"), m); }
+  getPortraitRequests(): PortraitRequest[] { return readJson(join(this.dir, "portrait-requests.json"), []); }
+  savePortraitRequests(l: PortraitRequest[]) { writeJson(join(this.dir, "portrait-requests.json"), l); }
 
   /** Save an uploaded picture; returns its file name. */
   saveAsset(bytes: Buffer, ext: string): string {

@@ -5,6 +5,7 @@
 // Guidelines), a choice of supplies or green gear (one for each role), and Stormwind reputation.
 // All story text is original.
 
+import { HORDE_QUESTS } from "./questLibraryHorde";
 import { makeGear } from "./loot";
 import type { Quest, QuestObjective, QuestRewardItem } from "./quests";
 import type { GameData } from "./types";
@@ -27,8 +28,10 @@ export interface QuestSeed {
   type: LibraryType;
   /** What it pays (default: supplies below 3rd level, gear from 3rd). */
   reward?: RewardStyle;
-  /** Stormwind marks (default 1; a chain's last step 2; a dungeon 3). */
+  /** Renown marks (default 1; a chain's last step 2; a dungeon 3). */
   marks?: number;
+  /** Whose renown it earns (default Stormwind): "orgrimmar", "thunder-bluff", "undercity", "darkspear"... */
+  faction?: string;
   /** A story of several quests: its name, and the quest before this one. */
   chain?: string;
   requires?: string;
@@ -46,7 +49,7 @@ const todo = (text: string, need = 1): Omit<QuestObjective, "id"> => ({ kind: "o
 
 const E = "Elwynn Forest", W = "Westfall", R = "Redridge Mountains", D = "Duskwood", S = "Stormwind City";
 
-export const QUEST_LIBRARY: QuestSeed[] = [
+const ALLIANCE_QUESTS: QuestSeed[] = [
   // ================================================================ Elwynn Forest (1–4)
   { id: "elw-teeth-treeline", zone: E, place: "Northshire Valley", level: 1, giver: "Ranger Tessa Holloway", type: "kill",
     title: "Teeth in the Treeline", summary: "Kill 6 Young Wolves around Northshire Valley.",
@@ -567,7 +570,7 @@ export function buildLibraryQuest(s: QuestSeed, data: GameData): Omit<Quest, "id
   return {
     title: s.title, giver: s.giver, zone: s.place ? `${s.zone}: ${s.place}` : s.zone, level: s.level, text: s.text, summary: s.summary, completion: s.completion,
     objectives: s.objectives.map((o, i) => ({ ...o, id: `o${i + 1}` })),
-    rewards: { money, items, choice, renown: marks ? [{ faction: "stormwind", marks }] : [] },
+    rewards: { money, items, choice, renown: marks ? [{ faction: s.faction ?? "stormwind", marks }] : [] },
     status: "posted", to: "all", turnIn: "player",
     ...(s.repeatable ? { repeatable: true } : {}), ...(s.group ? { group: true } : {}), ...(s.classes ? { classes: s.classes } : {}),
     libraryId: s.id,
@@ -589,3 +592,8 @@ export function libraryChain(id: string): QuestSeed[] {
   }
   return QUEST_LIBRARY.filter((q) => linked.has(q.id));
 }
+
+/** Every ready-made quest: the Alliance's around Stormwind, and the Horde's around Orgrimmar and the Barrens. */
+export const QUEST_LIBRARY: QuestSeed[] = [...ALLIANCE_QUESTS, ...HORDE_QUESTS];
+/** Which side a library quest belongs to, from whose renown it pays. */
+export const questSide = (s: QuestSeed): "Alliance" | "Horde" => (["orgrimmar", "thunder-bluff", "undercity", "darkspear"].includes(s.faction ?? "") ? "Horde" : "Alliance");

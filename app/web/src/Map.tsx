@@ -167,6 +167,7 @@ function MapsDialog({ ctx, run, onOpen, onNew, onClose }: {
           })}
           <button className="map-card new" onClick={onNew}>+ New map</button>
         </div>
+        <PaintMap run={run} onOpen={onOpen} />
         <SavedSetups run={run} onStarted={onOpen} />
         {players.length > 0 && v.scenes.length > 1 && (
           <>
@@ -1852,5 +1853,32 @@ export function ScreenView({ ctx }: { ctx: Ctx }) {
         : <p className="muted center">Waiting for the DM to put up a map…</p>}
       {!document.fullscreenElement && <button className="screen-full ghost small" onClick={full}>⛶ Full screen</button>}
     </div>
+  );
+}
+
+/** DM: paint a battle map from a description (the OpenAI key on the Campaign page), and make it a new map. */
+function PaintMap({ run, onOpen }: { run: (b: Record<string, unknown>) => Promise<boolean>; onOpen: (id: string) => void }) {
+  const [text, setText] = useState("");
+  const [name, setName] = useState("");
+  const [state, setState] = useState("");
+  const paint = async () => {
+    setState("busy");
+    try {
+      const art = await call<{ image: string; width: number; height: number }>("/art/map", "POST", { description: text });
+      const r = await call<{ scene: { id: string } }>("/vtt", "POST", { op: "createScene", name: name.trim() || text.split(/[,.]/)[0].slice(0, 40), image: art.image, width: art.width, height: art.height });
+      await run({ op: "updateScene", sceneId: r.scene.id, grid: { size: 64, offsetX: 0, offsetY: 0, feet: 5, show: true } });
+      setState(""); setText(""); setName("");
+      onOpen(r.scene.id);
+    } catch (e) { setState((e as Error).message); }
+  };
+  return (
+    <details className="paint-map">
+      <summary>🎨 Paint a battle map</summary>
+      <p className="small muted">Describe the place, top down: ground, buildings, cover, water. It comes back as a 24 × 16 grid map in about a minute (about 6 cents on your OpenAI key).</p>
+      <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Map name (optional)" aria-label="Map name" />
+      <textarea rows={3} value={text} onChange={(e) => setText(e.target.value)} placeholder="A quilboar kraal of thorny brambles around a mud pit, hide huts, a bonfire, a gate of tusks" aria-label="Describe the map" />
+      <button className="primary small" disabled={text.trim().length < 10 || state === "busy"} onClick={paint}>{state === "busy" ? "Painting… (about a minute)" : "Paint it"}</button>
+      {state && state !== "busy" && <p className="error small">{state}</p>}
+    </details>
   );
 }

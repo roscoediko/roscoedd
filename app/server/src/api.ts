@@ -21,10 +21,11 @@ import {
   wearFromHit, wearWeapon, wearFromDeath, wearGear, repair, repairBill,
   DEFIAS, DEFIAS_READ_ALOUD, DEFIAS_MAPS, DEFIAS_ENCOUNTER_MAPS, MAP_COLS, MAP_ROWS, builtInMonsterArt, defaultGrid, TOKEN_COLORS, planEncounterGroups, type CampaignPlan, QUEST_LIBRARY, buildLibraryQuest, libraryChain, acceptQuest, abandonQuest, cleanQuest, completeQuest, creditKill, publicQuest, requestTurnIn, setObjective, type Quest,
 } from "@azeroth/rules";
-import { newId, publicAccount, type Account, type Handout, type SceneSetup, type Sound, type Store } from "./store";
+import { newId, publicAccount, type Account, type Handout, type PortraitRequest, type SceneSetup, type Sound, type Store } from "./store";
 import { createVtt, VttError } from "./vtt";
 import { bookFor, bookLoader, epub, type Book } from "./book";
 import { builtInArt, serveArt } from "./art";
+import { ICON_STYLE, MAP_STYLE, PORTRAIT_STYLE, PaintError, imageExt, openAiPainter, type Painter } from "./paint";
 
 const REPO = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
 const defaultBook = bookLoader(join(REPO, "chapters"), join(REPO, "campaigns"));
@@ -291,7 +292,7 @@ const AUDIO_TYPES: Record<string, string> = {
   "audio/mp4": "m4a", "audio/x-m4a": "m4a", "audio/aac": "m4a", "audio/webm": "weba",
 };
 
-export function createApp(store: Store, data: GameData, webDir: string, loadBook: () => Book = defaultBook) {
+export function createApp(store: Store, data: GameData, webDir: string, loadBook: () => Book = defaultBook, painterFor: (key: string) => Painter = openAiPainter) {
   // New items (loot, crafting, buying) get a bag slot the moment they arrive, so nothing shifts around later.
   store.beforeSave = (c) => { c.bagCells = arrange(c, data).cells; };
   // Items saved without their catalog link (older versions, gear given by name) get it back.
@@ -470,6 +471,30 @@ export function createApp(store: Store, data: GameData, webDir: string, loadBook
     return repair(c, data, { slots });
   }
 
+  /** Paint one picture with the DM's key; saved in the campaign's pictures. */
+  async function paintAsset(prompt: string, size: "1024x1024" | "1536x1024", quality: "low" | "medium"): Promise<string> {
+    const key = store.getOpenAiKey();
+    if (!key) throw new HttpError(409, "Add your OpenAI key on the Campaign page first (Art on demand).");
+    try {
+      const img = await painterFor(key)(prompt, { size, quality });
+      return store.saveAsset(img, imageExt(img));
+    } catch (e) {
+      if (e instanceof PaintError) throw new HttpError(502, e.message);
+      throw new HttpError(502, `Couldn't reach OpenAI: ${(e as Error).message}`);
+    }
+  }
+  const slugOf = (name: string) => name.toLowerCase().replace(/['’]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const PORTRAIT_CAP = 3;
+  async function paintPortrait(c: Character, description: string) {
+    const race = data.races.find((r) => r.id === c.race)?.name ?? c.race;
+    const cls = data.classes[c.classId]?.name ?? c.classId;
+    const img = await paintAsset(`${PORTRAIT_STYLE}${c.name}, a ${race} ${cls} adventurer. ${description}`, "1024x1024", "low");
+    const fresh = store.getCharacter(c.id)!;
+    const up = { ...fresh, portrait: img, portraitPaints: (fresh.portraitPaints ?? 0) + 1 };
+    store.saveCharacter(up);
+    pushCharacter(up);
+    return up;
+  }
   /** A handout as one viewer sees it: players never get the DM's notes, but do get their own. */
   function handoutFor(viewer: Account, h: Handout) {
     const { dmNotes, ...rest } = h;
@@ -665,6 +690,74 @@ export function createApp(store: Store, data: GameData, webDir: string, loadBook
       // A signed-out phone stops getting the live sheet, map and log at once.
       for (const s of sockets) if (s.token === token) { sockets.delete(s); s.ws.close(4001, "Signed out"); }
       return json(200, {});
+    }
+    // ----- painting on demand, with the DM's own OpenAI key (kept on this laptop; players never see it)
+    const dmOnly = () => { if (acc.role !== "dm") throw new HttpError(403, "Only the DM can do that."); };
+    if (path === "/api/art/status" && method === "GET") { dmOnly(); return json(200, { hasKey: !!store.getOpenAiKey(), portraitCap: PORTRAIT_CAP }); }
+    if (path === "/api/art/key" && method === "POST") {
+      dmOnly();
+      const b = await body(req);
+      const key = typeof b.key === "string" ? b.key.trim().slice(0, 300) : "";
+      if (key && !/^sk-[\w-]{10,}$/.test(key)) throw new HttpError(400, "That doesn't look like an OpenAI key (they start with sk-).");
+      store.setOpenAiKey(key || null);
+      return json(200, { hasKey: !!key });
+    }
+    if (path === "/api/art/items" && method === "GET") return json(200, { art: store.getItemArt() });
+    if (path === "/api/art/item" && method === "POST") {
+      // An icon for an item the DM made up (or any item without its own picture): every copy of that name uses it.
+      dmOnly();
+      const b = await body(req);
+      const name = typeof b.name === "string" ? b.name.trim().slice(0, 80) : "";
+      if (!name) throw new HttpError(400, "Which item?");
+      const detail = typeof b.detail === "string" ? b.detail.slice(0, 400) : "";
+      const image = await paintAsset(`${ICON_STYLE}${name}. ${detail}`, "1024x1024", "low");
+      const art = { ...store.getItemArt(), [slugOf(name)]: image };
+      store.saveItemArt(art);
+      for (const s of sockets) send(s.ws, { type: "itemArt", art });
+      return json(200, { slug: slugOf(name), image });
+    }
+    if (path === "/api/art/map" && method === "POST") {
+      // A battle map from a description: the client then makes it a scene (Map, New map).
+      dmOnly();
+      const b = await body(req);
+      const description = typeof b.description === "string" ? b.description.trim().slice(0, 600) : "";
+      if (description.length < 10) throw new HttpError(400, "Describe the place in a sentence or two.");
+      const image = await paintAsset(`${MAP_STYLE}${description}.`, "1536x1024", "medium");
+      return json(200, { image, width: 1536, height: 1024 });
+    }
+    if (path === "/api/art/portrait" && method === "POST") {
+      // A painted portrait for a hero: the DM paints at once; a player asks, and the DM approves (it costs their key).
+      const b = await body(req);
+      const c = owned(acc, String(b.characterId ?? ""));
+      const description = typeof b.description === "string" ? b.description.trim().slice(0, 500) : "";
+      if (description.length < 5) throw new HttpError(400, "Describe your hero: their look, clothes, anything that stands out.");
+      if (acc.role === "dm") return json(200, { character: await paintPortrait(c, description) });
+      if ((c.portraitPaints ?? 0) >= PORTRAIT_CAP) throw new HttpError(409, `${c.name} has had ${PORTRAIT_CAP} portraits painted already. Ask your DM for another.`);
+      const list = store.getPortraitRequests().filter((r) => r.characterId !== c.id);
+      const r: PortraitRequest = { id: newId(), characterId: c.id, characterName: c.name, by: acc.id, byName: acc.name, description, at: Date.now() };
+      store.savePortraitRequests([...list, r]);
+      for (const s of sockets) if (s.account.role === "dm") send(s.ws, { type: "portraitRequest", request: r });
+      pushLog(`${acc.name} would like a painted portrait for ${c.name}. (DM: approve it on the Campaign page.)`, acc.name);
+      return json(200, { requested: true });
+    }
+    if (path === "/api/art/requests" && method === "GET") { dmOnly(); return json(200, { requests: store.getPortraitRequests() }); }
+    const pr = path.match(/^\/api\/art\/requests\/([a-f0-9]+)$/);
+    if (pr && method === "POST") {
+      dmOnly();
+      const b = await body(req);
+      const r = store.getPortraitRequests().find((x) => x.id === pr[1]);
+      if (!r) throw new HttpError(404, "That request is gone.");
+      store.savePortraitRequests(store.getPortraitRequests().filter((x) => x.id !== r.id));
+      const c = store.getCharacter(r.characterId);
+      if (!b.approve || !c) { pushLog(`No portrait for ${r.characterName} this time.`, acc.name); return json(200, { approved: false }); }
+      try {
+        const up = await paintPortrait(c, r.description);
+        pushLog(`${up.name}'s portrait is painted.`, acc.name);
+        return json(200, { approved: true, character: up });
+      } catch (e) {
+        store.savePortraitRequests([...store.getPortraitRequests(), r]); // keep it to try again
+        throw e;
+      }
     }
     // The rulebook: the player's chapters for everyone, the DM's chapters for the DM and players the DM flags.
     const fullBook = acc.role === "dm" || !!acc.fullBook;

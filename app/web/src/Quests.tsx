@@ -4,7 +4,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import {
-  QUEST_LIBRARY, buildLibraryQuest, type QuestSeed,
+  QUEST_LIBRARY, buildLibraryQuest, questSide, type QuestSeed,
   RENOWN_FACTIONS, formatMoney, questColor, questComplete, questCounts, renownOf, shopItems, standingOf,
   type Character, type Quest, type QuestObjective, type QuestRewardItem,
 } from "@azeroth/rules";
@@ -395,6 +395,7 @@ function QuestLibrary({ ctx, quests, onEdit }: { ctx: Ctx; quests: Quest[]; onEd
   const levels = party.map((c) => c.level);
   const lo = levels.length ? Math.min(...levels) : 1, hi = levels.length ? Math.max(...levels) : 3;
   const classes = new Set(party.map((c) => c.classId));
+  const [side, setSide] = useState<"both" | "Alliance" | "Horde">("both");
   const [zone, setZone] = useState("all");
   const [type, setType] = useState("all");
   const [fits, setFits] = useState(true);
@@ -403,9 +404,10 @@ function QuestLibrary({ ctx, quests, onEdit }: { ctx: Ctx; quests: Quest[]; onEd
   const [open, setOpen] = useState<string | null>(null);
   const [msg, setMsg] = useState("");
   const added = new Set(quests.map((q) => q.libraryId).filter(Boolean));
-  const zones = [...new Set(QUEST_LIBRARY.map((q) => q.zone))];
+  const onSide = (s: QuestSeed) => side === "both" || questSide(s) === side;
+  const zones = [...new Set(QUEST_LIBRARY.filter(onSide).map((q) => q.zone))];
   const fit = (s: QuestSeed) => s.level >= lo - 1 && s.level <= hi + 2 && (!s.classes || s.classes.some((c) => classes.has(c)));
-  const list = QUEST_LIBRARY.filter((s) => (zone === "all" || s.zone === zone) && (type === "all" || s.type === type) && (!fits || fit(s))
+  const list = QUEST_LIBRARY.filter((s) => onSide(s) && (zone === "all" || s.zone === zone) && (type === "all" || s.type === type) && (!fits || fit(s))
     && (!search || `${s.title} ${s.giver} ${s.place} ${s.summary}`.toLowerCase().includes(search.toLowerCase())));
   const activate = async (ids: string[], status: "posted" | "draft") => {
     try {
@@ -417,11 +419,13 @@ function QuestLibrary({ ctx, quests, onEdit }: { ctx: Ctx; quests: Quest[]; onEd
   return (
     <div className="stack quest-library">
       <p className="small muted">
-        Ready-made Alliance quests around Stormwind. Kill quests name the zone's own creatures, so they count in fights; gather and craft quests count the bags.
-        Rewards are set by level: coins, a choice of supplies or green gear (tank, healer, damage), and Stormwind reputation.
+        Ready-made quests for both sides: the Alliance's around Stormwind, and the Horde's in Durotar, Mulgore, Orgrimmar, Thunder Bluff and the Barrens.
+        Kill quests name the zone's own creatures, so they count in fights; gather and craft quests count the bags.
+        Rewards are set by level: coins, a choice of supplies or green gear (tank, healer, damage), and reputation with the city that offers the quest.
         {party.length ? ` The party: ${party.map((c) => `${c.name} (${c.level})`).join(", ")}.` : " Pick your party on the Party page to filter by their levels and classes."}
       </p>
       <div className="row wrap">
+        <select value={side} onChange={(e) => { setSide(e.target.value as typeof side); setZone("all"); }} aria-label="Side"><option value="both">Both sides</option><option value="Alliance">Alliance</option><option value="Horde">Horde</option></select>
         <select value={zone} onChange={(e) => setZone(e.target.value)} aria-label="Zone"><option value="all">Every zone</option>{zones.map((z) => <option key={z}>{z}</option>)}</select>
         <select value={type} onChange={(e) => setType(e.target.value)} aria-label="Type"><option value="all">Every kind</option>{Object.entries(TYPE_NAMES).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>
         <label className="check"><input type="checkbox" checked={fits} onChange={(e) => setFits(e.target.checked)} /> Fits the party (levels {Math.max(1, lo - 1)}–{hi + 2}{classes.size ? ", their classes" : ""})</label>

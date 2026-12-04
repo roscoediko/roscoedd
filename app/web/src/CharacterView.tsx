@@ -2,6 +2,7 @@ import { rulesLink } from "./Rules";
 import { useState } from "react";
 import { CONDITIONS, conditionInfo, derive, formatMoney, lookup, supportOf, tierFor, type Character, type KnownAbility, type Sheet } from "@azeroth/rules";
 import { call, mediaUrl, uploadPicture } from "./api";
+import { PrintSheet } from "./PrintSheet";
 import { ItemLink, ItemInfoButton, slotItem, equippedItems } from "./ItemInfo";
 import type { Ctx } from "./App";
 import { Bar } from "./CharacterList";
@@ -77,6 +78,7 @@ export function CharacterView({ ctx, c, tab }: { ctx: Ctx; c: Character; tab: st
       <PartyRestPrompt ctx={ctx} c={c} sheet={sheet} />
       {tab === "sheet" && <SheetTab ctx={ctx} c={c} sheet={sheet} />}
       {tab === "features" && <Features c={c} ctx={ctx} />}
+      {tab === "print" && <PrintSheet ctx={ctx} c={c} />}
     </div>
   );
 }
@@ -629,6 +631,8 @@ function Pictures({ c }: { c: Character }) {
         </div>
       </div>
       <p className="muted small">PNG or JPEG, up to 5 MB. Tokens are cut to a circle, so keep the face in the middle.</p>
+      <PaintPortrait c={c} />
+      <p><a className="button small" href={`#/c/${c.id}/print`}>🖨 Printable sheet</a></p>
       {error && <p className="error">{error}</p>}
     </section>
   );
@@ -797,5 +801,28 @@ function SheetItems({ ctx, c }: { ctx: Ctx; c: Character }) {
       </ul>
       <a className="button ghost" href={`#/c/${c.id}/inventory`}>Manage inventory and shop</a>
     </>
+  );
+}
+
+/** Ask for a painted portrait: players send a request the DM approves (it costs the DM's OpenAI key); the DM paints at once. */
+function PaintPortrait({ c }: { c: Character }) {
+  const [text, setText] = useState("");
+  const [state, setState] = useState("");
+  const send = async () => {
+    setState("busy");
+    try {
+      const r = await call<{ requested?: boolean }>("/art/portrait", "POST", { characterId: c.id, description: text });
+      setState(r.requested ? "Sent to your DM: the portrait appears here once they approve it." : "Painted!");
+      setText("");
+    } catch (e) { setState((e as Error).message); }
+  };
+  return (
+    <details className="paint-portrait">
+      <summary>🎨 Paint a portrait</summary>
+      <p className="small muted">Describe how {c.name} looks: face, hair, clothes, anything that stands out. It's painted in the same style as the NPCs.</p>
+      <textarea rows={2} value={text} onChange={(e) => setText(e.target.value)} placeholder="Weathered face, a braided white beard, a dented helm under one arm" aria-label="Describe your hero" />
+      <button className="small" disabled={text.trim().length < 5 || state === "busy"} onClick={send}>{state === "busy" ? "Sending…" : "Ask for a portrait"}</button>
+      {state && state !== "busy" && <p className="small">{state}</p>}
+    </details>
   );
 }

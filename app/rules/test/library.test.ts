@@ -6,7 +6,10 @@ import {
 import { data, make } from "./fixtures";
 
 const b = (data as any).bestiary;
-const monsterNames: string[] = b.families.flatMap((f: any) => f.members.map((m: any) => m.name));
+// Every name a monster can carry in a fight: "{V} Elemental" is "Air Elemental", "Water Elemental"... (or plain "Elemental").
+const monsterNames: string[] = b.families.flatMap((f: any) => f.members.flatMap((m: any) => m.name.includes("{V}")
+  ? [m.name.replace(/\{V\}\s*/g, "").trim(), ...(f.variants ?? []).map((v: any) => m.name.replace(/\{V\}/g, v.name))]
+  : [m.name]));
 const FALLBACK = /No special rules/;
 
 describe("starting packs hold real things", () => {
@@ -65,7 +68,7 @@ describe("quest rewards", () => {
   });
 });
 
-describe("the quest library (Alliance, around Stormwind)", () => {
+describe("the quest library (Alliance, around Stormwind; the Horde's has its own tests)", () => {
   it("has plenty of quests in every zone, every kind, with unique ids", () => {
     expect(QUEST_LIBRARY.length).toBeGreaterThanOrEqual(100);
     expect(new Set(QUEST_LIBRARY.map((q) => q.id)).size).toBe(QUEST_LIBRARY.length);
@@ -93,7 +96,7 @@ describe("the quest library (Alliance, around Stormwind)", () => {
       expect(q.title, s.id).toBe(s.title);
       expect(q.objectives.length, s.id).toBe(s.objectives.length);
       expect(q.rewards.money, s.id).toBeGreaterThan(0);
-      expect(q.rewards.renown[0]?.faction, s.id).toBe("stormwind");
+      expect(q.rewards.renown[0]?.faction, s.id).toBe(s.faction ?? "stormwind");
       for (const it of q.rewards.choice) expect(FALLBACK.test(itemInfo(data, { ...it }).detail), `${s.id}: ${it.name}`).toBe(false);
       if (s.level >= 3 && !s.reward) expect(q.rewards.choice.map((i) => i.loot?.quality), s.id).toEqual(["uncommon", "uncommon", "uncommon"]);
     }

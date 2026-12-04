@@ -402,6 +402,8 @@ export interface Character {
   owner: string;
   name: string;
   /** A picture for the sheet (asset file name), uploaded by the player. */
+  /** How many portraits have been painted for this hero with the DM's key (players are capped). */
+  portraitPaints?: number;
   portrait?: string;
   /** A picture for the map token; the portrait is used when there isn't one. */
   tokenImage?: string;

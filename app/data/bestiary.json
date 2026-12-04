@@ -563,7 +563,8 @@
     "boars",
     "quilboar",
     "harpies",
-    "murlocs"
+    "murlocs",
+    "the-burning-blade"
    ]
   },
   {
@@ -679,7 +680,8 @@
     "hyenas",
     "boars",
     "scorpids",
-    "big-cats"
+    "big-cats",
+    "the-burning-blade"
    ]
   },
   {
@@ -5172,6 +5174,195 @@
     "Trees with green-black sap, and a smell of sulfur.",
     "A summoning circle, half drawn.",
     "Satyrs dance around a corrupted moonwell."
+   ]
+  },
+  {
+   "id": "the-burning-blade",
+   "name": "The Burning Blade",
+   "flavor": "Orcs who never let go of the demons' gift. They hide in caves and under Orgrimmar, burn fel candles, and plot to give the Horde back to the Legion.",
+   "locations": [
+    "cave",
+    "desert",
+    "grassland",
+    "volcanic"
+   ],
+   "levels": [
+    1,
+    10
+   ],
+   "allies": [
+    "the-burning-legion"
+   ],
+   "variants": [],
+   "members": [
+    {
+     "name": "Burning Blade Acolyte",
+     "role": "minion",
+     "levels": [
+      1,
+      6
+     ],
+     "type": "Humanoid",
+     "where": [],
+     "attack": {
+      "name": "Ritual knife",
+      "type": "piercing",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Last Offering",
+       "text": "When it drops, one ally within 30 ft gains temporary hit points equal to a quarter of its turn damage."
+      }
+     ]
+    },
+    {
+     "name": "Vile Familiar",
+     "role": "minion",
+     "levels": [
+      1,
+      6
+     ],
+     "type": "Demon",
+     "where": [],
+     "attack": {
+      "name": "Firebolt",
+      "type": "fire",
+      "ranged": true
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Bound Servant",
+       "text": "When the cultist who called it drops, it vanishes at the end of its next turn."
+      }
+     ]
+    },
+    {
+     "name": "Burning Blade Cultist",
+     "role": "skirmisher",
+     "levels": [
+      2,
+      8
+     ],
+     "type": "Humanoid",
+     "where": [],
+     "attack": {
+      "name": "Curved dagger",
+      "type": "slashing",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Searing Cut",
+       "text": "A hit against a Bloodied creature deals extra fire damage equal to a quarter of its turn damage."
+      }
+     ]
+    },
+    {
+     "name": "Burning Blade Felsworn",
+     "role": "brute",
+     "levels": [
+      3,
+      10
+     ],
+     "type": "Humanoid",
+     "where": [],
+     "attack": {
+      "name": "Fel-etched axe",
+      "type": "slashing",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Blood Oath",
+       "text": "While Bloodied, its hits deal extra fire damage equal to a quarter of its turn damage."
+      }
+     ]
+    },
+    {
+     "name": "Searing Blade Warlock",
+     "role": "caster",
+     "levels": [
+      4,
+      10
+     ],
+     "type": "Humanoid",
+     "where": [],
+     "attack": {
+      "name": "Staff",
+      "type": "bludgeoning",
+      "ranged": false
+     },
+     "spells": [
+      {
+       "name": "Shadow Bolt",
+       "kind": "bolt",
+       "school": "shadow",
+       "condition": null
+      }
+     ],
+     "features": [
+      {
+       "name": "Call Familiar",
+       "text": "Once per fight, as a bonus action, a Vile Familiar appears within 10 ft of it."
+      }
+     ]
+    },
+    {
+     "name": "Burning Blade Enforcer",
+     "role": "leader",
+     "levels": [
+      4,
+      10
+     ],
+     "type": "Humanoid",
+     "where": [],
+     "attack": {
+      "name": "Spiked mace",
+      "type": "bludgeoning",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Hold the Circle",
+       "text": "Reaction: when a creature within 5 ft attacks one of its allies, it makes one weapon attack against that creature."
+      }
+     ]
+    },
+    {
+     "name": "Gazz'uz",
+     "role": "rare",
+     "levels": [
+      3,
+      8
+     ],
+     "type": "Humanoid",
+     "where": [
+      "cave"
+     ],
+     "attack": {
+      "name": "Fel-forged dagger",
+      "type": "shadow",
+      "ranged": false
+     },
+     "spells": [],
+     "features": [
+      {
+       "name": "Demon's Bargain",
+       "text": "The first time he is Bloodied, a Vile Familiar appears beside him and he regains hit points equal to his turn damage."
+      }
+     ]
+    }
+   ],
+   "hooks": [
+    "Green candlelight at the back of a cave that should be empty.",
+    "A grunt off duty wears a curved dagger he didn't buy in the Drag.",
+    "Chanting under the floor of an Orgrimmar storeroom."
    ]
   },
   {

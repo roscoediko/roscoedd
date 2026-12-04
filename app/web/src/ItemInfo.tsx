@@ -2,10 +2,11 @@
 // quality, what it does (stats or rules) and its price. The card is mounted once in App.
 
 import { rulesLink } from "./Rules";
-import { useSyncExternalStore, type ReactNode } from "react";
+import { useState, useSyncExternalStore, type ReactNode } from "react";
+import { call } from "./api";
 import { formatMoney, itemInfo, wornGear, type InventoryItem } from "@azeroth/rules";
 import type { Ctx } from "./App";
-import { ItemIcon } from "./ItemIcon";
+import { ItemIcon, hasOwnIcon } from "./ItemIcon";
 
 export type ItemLike = { name: string; ref?: string; loot?: InventoryItem["loot"]; conjured?: boolean; qty?: number };
 
@@ -45,6 +46,7 @@ export function ItemCard({ ctx }: { ctx: Ctx }) {
           <button className="ghost small" onClick={() => showItem(null)} aria-label="Close">✕</button>
         </div>
         <p className="item-card-detail">{info.detail}</p>
+        {ctx.account.role === "dm" && <PaintIcon name={it.name} detail={info.detail ?? ""} />}
         {!it.loot && <p className="small"><a href={rulesLink(it.name.replace(/\s*\(.*\)$/, ""))} onClick={() => showItem(null)}>📖 Look it up in the rules</a></p>}
         {info.price ? <p className="small muted">{it.loot ? `Worth ${formatMoney(info.price)} · sells for ${formatMoney(Math.floor(info.price / 4))}` : `Costs ${formatMoney(info.price)} in shops · sells for ${formatMoney(Math.floor(info.price / 4))}`}</p> : null}
       </div>
@@ -89,4 +91,19 @@ export function equippedItems(data: import("@azeroth/rules").GameData, c: import
   try { worn = wornGear(c).map((g) => g.item); } catch { /* none */ }
   const base = eqItems(data, c.equipment).filter((b) => !worn.some((w) => w.ref === b.ref || w.name === b.name));
   return [...base, ...worn];
+}
+
+/** DM: paint an icon for an item that doesn't have its own (or repaint one), with the OpenAI key on the laptop. */
+export function PaintIcon({ name, detail }: { name: string; detail: string }) {
+  const [state, setState] = useState<"" | "busy" | "done" | string>("");
+  if (hasOwnIcon(name) && state !== "done") return null;
+  return (
+    <p className="small row wrap">
+      <button className="small" disabled={state === "busy"} onClick={async () => {
+        setState("busy");
+        try { await call("/art/item", "POST", { name, detail }); setState("done"); } catch (e) { setState((e as Error).message); }
+      }}>{state === "busy" ? "Painting… (about 15 seconds)" : "🎨 Paint an icon for it"}</button>
+      {state === "done" ? <span className="muted">Painted: every {name} now shows it.</span> : state && state !== "busy" ? <span className="error">{state}</span> : <span className="muted">About a cent, on your OpenAI key.</span>}
+    </p>
+  );
 }

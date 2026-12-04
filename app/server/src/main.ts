@@ -36,7 +36,10 @@ const data = loadGameData({
 });
 
 const store = new Store(campaignDir);
-const app = createApp(store, data, join(appDir, "web/dist"));
+// AZEROTH_FAKE_PAINT (browser tests only): paint with a stock picture instead of calling OpenAI.
+const fakePaint = process.env.AZEROTH_FAKE_PAINT ? () => async (_p: string, o: { size: string }) =>
+  readFileSync(join(appDir, o.size === "1536x1024" ? "data/campaigns/defias-brotherhood/maps/northshire-vineyard.webp" : "data/art/monsters/kobolds/kobold-vermin.webp")) : undefined;
+const app = createApp(store, data, join(appDir, "web/dist"), undefined, fakePaint);
 const server = createServer(app.handle);
 server.on("upgrade", app.upgrade);
 // Keep running through bad connections; a dropped phone or odd request is logged, not fatal.

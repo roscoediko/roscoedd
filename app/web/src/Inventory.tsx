@@ -8,7 +8,7 @@ import {
   packContents, BAG_SLOTS, HOLDS_TEXT, WORN_SLOTS, DURABLE_SLOTS, durOf, repairBill, canRepairFree, arrange, bagDef, bagSummary, formatMoney, itemInfo, lookup, recipeForItem, shardLimit, shopItems, wornGear,
   type Character, type InventoryItem,
 } from "@azeroth/rules";
-import { ItemLink, ItemInfoButton } from "./ItemInfo";
+import { ItemLink, ItemInfoButton, PaintIcon } from "./ItemInfo";
 import type { Ctx } from "./App";
 
 export function InventoryTab({ ctx, c }: { ctx: Ctx; c: Character }) {
@@ -368,6 +368,7 @@ function ItemPanel({ ctx, c, it, act, shopOpen, onMove, onClose }: { ctx: Ctx; c
         <button className="ghost small" onClick={onClose} aria-label="Close">✕</button>
       </div>
       <p className="small">{info.detail}</p>
+      {ctx.account.role === "dm" && <PaintIcon name={it.name} detail={info.detail ?? ""} />}
       <div className="row wrap">
         {usable && <button className="small primary" onClick={() => act({ type: "useItem", uid: it.uid })}>{use!.kind === "cooked" ? "Eat" : "Use"}</button>}
         {info.slot && <button className="small" onClick={() => act({ type: "equip", uid: it.uid })}>{info.slot === "gear" ? "Wear" : "Equip"}</button>}

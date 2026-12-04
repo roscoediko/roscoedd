@@ -41,6 +41,8 @@ export type ServerMessage =
   | ({ type: "log" } & LogLine)
   | { type: "vtt"; vtt: VttView }
   | { type: "handout"; handout: import("./Handouts").Handout; quiet?: boolean }
+  | { type: "itemArt"; art: Record<string, string> }
+  | { type: "portraitRequest"; request: { id: string; characterName: string; byName: string; description: string } }
   | { type: "talking"; npc: import("./Handouts").Handout | null }
   | { type: "shops" }
   | { type: "music"; playing: import("./Sounds").Playing | null }
