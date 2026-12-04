@@ -97,8 +97,8 @@ Incense ×2
 Censer
 Vestments
 Waterskin
-Splintered tusk
-Worn Scimitar of Command
+Torn hide scrap
+Scout's Reinforced leather of Stamina
 Torch
 Chain mail
 Manage inventory and shop

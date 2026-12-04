@@ -33,7 +33,7 @@ Agility
 15
 Stamina
 +2
-14
+15
 Intellect
 +1
 12
@@ -51,7 +51,7 @@ Armor Class 15
 
 Reinforced leather 12 · Agility +2 · Quickness +1
 
-Wearing: Reinforced leatherQuarterstaff
+Wearing: Reinforced leatherQuarterstaffWorn Band of the Eagle
 
 Racial traits
 
@@ -90,7 +90,7 @@ Skills
 ○ Persuasion -1
 Coins and items
 
-1g 55s 20c
+1g 55s 21c
 
 Dagger
 Sprig of mistletoe (druidic focus)
@@ -100,10 +100,10 @@ Tinderbox
 Waterskin
 Hempen rope (50 ft)
 Refreshing spring water ×4
-Broken fang
-Leather armor
+Cracked claw
+Splintered tusk
 Torch
-Sturdy Reinforced leather of Sorcery
+Leather armor
 Manage inventory and shop
 Barrow Den Warden
 

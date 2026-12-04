@@ -29,8 +29,8 @@ Strength
 -1
 8
 Agility
-+3
-17
++4
+18
 Stamina
 +2
 14
@@ -46,12 +46,12 @@ Presence
 Proficiency +2
 HP 24
 Energy 10
-Technique +5, DC 13
-Armor Class 16
+Technique +6, DC 14
+Armor Class 17
 
-Reinforced leather 12 · Agility +3 · Quickness +1
+Reinforced leather 12 · Agility +4 · Quickness +1
 
-Wearing: Reinforced leatherShortswordDaggerThrowing knife
+Wearing: Reinforced leatherShortswordDaggerThrowing knifeScout's Gloves of the Falcon
 
 Racial traits
 
@@ -61,21 +61,21 @@ Resistance: Nature (minor)
 
 Advantage on death saves (Wisp Spirit)
 Attacks
-Shortsword	+5	1d6 + 3 piercing	Finesse, Light
-Dagger (off hand)	+5	1d4 piercing	Finesse, Light, Thrown (20/60)
-Throwing knife	+5	1d4 + 3 piercing	Finesse, Light, Thrown (20/60)
+Shortsword	+6	1d6 + 4 piercing	Finesse, Light
+Dagger (off hand)	+6	1d4 piercing	Finesse, Light, Thrown (20/60)
+Throwing knife	+6	1d4 + 4 piercing	Finesse, Light, Thrown (20/60)
 Saving throws
 ○ Strength -1
-● Agility +5
+● Agility +6
 ○ Stamina +2
 ● Intellect +3
 ○ Spirit +0
 ○ Presence +1
 Skills
 ○ Athletics -1
-● Acrobatics +5
-● Sleight of Hand +5
-◆ Stealth +7
+● Acrobatics +6
+● Sleight of Hand +6
+◆ Stealth +8
 ○ Arcana +1
 ○ History +1
 ○ Investigation +1
@@ -107,9 +107,9 @@ Candle ×5
 Tinderbox
 Hempen rope (50 ft)
 Flash Powder ×2
-Leather armor
+Minor Healing Potion
 Torch
-Fine Chain shirt of Stamina
+Leather armor
 Manage inventory and shop
 Sentinel Recruit
 

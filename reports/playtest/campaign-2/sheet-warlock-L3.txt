@@ -27,7 +27,7 @@ PNG or JPEG, up to 5 MB. Tokens are cut to a circle, so keep the face in the mid
 
 Strength
 -1
-8
+9
 Agility
 +1
 12
@@ -51,7 +51,7 @@ Armor Class 11
 
 Robe or vestments 10 · Agility +1
 
-Wearing: Robe or vestmentsDaggerLesser magic wand
+Wearing: Robe or vestmentsDaggerLesser magic wandScout's Spaulders of Strength
 
 Racial traits
 
@@ -101,7 +101,6 @@ Parchment ×10
 Little bag of sand
 Small knife
 Small soul pouch
-Ridge Pike of Healing
 Torch
 Apprentice's wand
 Manage inventory and shop

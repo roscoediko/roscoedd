@@ -32,26 +32,26 @@ Agility
 +1
 13
 Stamina
-+2
-15
++3
+16
 Intellect
 -1
 8
 Spirit
 +1
-13
+12
 Presence
 +0
 10
 Proficiency +2
-HP 28
+HP 31
 Rage 6
 Technique +5, DC 13
 Armor Class 19
 
 Banded mail 17 · Shield +2
 
-Wearing: Banded mailShieldLongswordThrowing knifeScout's Hood of Spirit
+Wearing: Banded mailShieldLongswordThrowing knifePolished Girdle of the Monkey
 
 Racial traits
 Advantage on saves to avoid or end Stunned (Hardiness)
@@ -63,7 +63,7 @@ Throwing knife	+5	1d4 + 3 piercing	Finesse, Light, Thrown (20/60)
 Saving throws
 ● Strength +5
 ○ Agility +1
-● Stamina +4
+● Stamina +5
 ○ Intellect -1
 ○ Spirit +1
 ○ Presence +0
@@ -96,7 +96,7 @@ Mess kit
 Tinderbox
 Waterskin
 Hempen rope (50 ft)
-Torn hide scrap
+Gnawed bone
 Torch
 Chain mail
 Manage inventory and shop
