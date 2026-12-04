@@ -316,7 +316,7 @@ export function App() {
       <ItemIconDefs />
       <main key={`art${artVersion}`}>{page}</main>
       {turnAlert && account.role !== "dm" && parts[0] !== "screen" && (
-        <div className={`turn-banner ${turnAlert.kind}`} role="alert">
+        <div className={`turn-alert ${turnAlert.kind}`} role="alert">
           <span>{turnAlert.kind === "turn" ? <>⚔ <strong>Your turn, {turnAlert.name}!</strong></> : <>⏳ <strong>{turnAlert.name}</strong>, you're up next: plan your move.</>}</span>
           {turnAlert.kind === "turn" && parts[1] !== turnAlert.id && <a className="button small primary" href={`#/c/${turnAlert.id}/combat`}>My sheet</a>}
           <button className="ghost small" aria-label="Dismiss" onClick={() => setTurnAlert(null)}>✕</button>

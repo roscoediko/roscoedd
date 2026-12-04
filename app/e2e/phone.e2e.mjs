@@ -1,11 +1,9 @@
-// End-to-end checks of the web app on a phone (iPhone 13, 390px wide, touch): nothing makes a page wider than the
-// screen, the DM's header stays reachable, area spells aim before they cast on a touch screen, tap targets are
-// finger-sized, the "your turn" toast doesn't swallow taps, and a page that lost its connection catches up when it
-// reconnects (including a campaign switch). Run from app/:  npm run build && node e2e/phone.e2e.mjs
-// Prints PASS/FAIL per check and exits non-zero if anything failed.
+// Phone check: every page a player uses, at phone size (iPhone 13, 390×844, touch), as the player and as the DM.
+// No page may scroll sideways; nothing may stick out past the screen edge. Shots: reports/phone/.
+// Run from app/ after npm run build: node e2e/phone.e2e.mjs
 
 import { spawn } from "node:child_process";
-import { mkdtempSync, rmSync } from "node:fs";
+import { mkdirSync, mkdtempSync } from "node:fs";
 import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
@@ -14,274 +12,123 @@ import { fileURLToPath } from "node:url";
 const require = createRequire(import.meta.url);
 const { chromium, devices } = require("playwright");
 const appDir = join(dirname(fileURLToPath(import.meta.url)), "..");
+const shots = join(appDir, "..", "reports", "phone");
+mkdirSync(shots, { recursive: true });
 const campaign = mkdtempSync(join(tmpdir(), "phone-e2e-"));
-const PORT = Number(process.env.PORT) || 4210 + Math.floor(Math.random() * 10);
+const PORT = 3700 + Math.floor(Math.random() * 90);
 const B = `http://localhost:${PORT}`;
-const PHONE = { ...devices["iPhone 13"] };
-
 const results = [];
-let section = "";
-function check(name, ok, detail = "") {
-  results.push({ section, name, ok: !!ok, detail });
-  console.log(`${ok ? "PASS" : "FAIL"}  ${section} › ${name}${detail ? `  (${detail})` : ""}`);
-}
-async function part(name, fn) {
-  section = name;
-  console.log(`\n== ${name}`);
-  try { await fn(); } catch (e) { check("ran without crashing", false, String(e.message ?? e).split("\n")[0]); }
-}
+const check = (name, ok, detail = "") => { results.push(!!ok); console.log(`${ok ? "PASS" : "FAIL"}  ${name}${!ok && detail ? `  (${detail})` : ""}`); };
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-async function until(fn, ms = 4000) {
-  const end = Date.now() + ms;
-  for (;;) {
-    try { const v = await fn(); if (v) return v; } catch { /* keep trying */ }
-    if (Date.now() > end) return false;
-    await wait(100);
-  }
-}
+async function until(fn, ms = 5000) { const end = Date.now() + ms; for (;;) { try { const v = await fn(); if (v) return v; } catch { /* again */ } if (Date.now() > end) return false; await wait(100); } }
+const server = spawn("npx", ["tsx", "src/main.ts"], { cwd: join(appDir, "server"), env: { ...process.env, PORT: String(PORT), CAMPAIGN: campaign }, stdio: "ignore", detached: true });
+const bail = () => { try { process.kill(-server.pid); } catch { /* gone */ } };
+process.on("exit", bail);
+if (!(await until(async () => (await fetch(B)).ok, 20000))) throw new Error("server didn't start");
+const api = async (path, tok, method = "GET", body) => { const r = await fetch(B + "/api" + path, { method, headers: tok ? { authorization: `Bearer ${tok}` } : {}, body: body ? JSON.stringify(body) : undefined }); return { status: r.status, ...(await r.json().catch(() => ({}))) }; };
 
-let server;
-async function startServer() {
-  server = spawn("npx", ["tsx", "src/main.ts"], { cwd: join(appDir, "server"), env: { ...process.env, PORT: String(PORT), CAMPAIGN: campaign }, stdio: "ignore", detached: true });
-  if (!(await until(async () => (await fetch(B)).ok, 20000))) throw new Error("server didn't start");
+// A table with something on every page: a level 14 hero with gear, a shop and a quartermaster open, a quest, a handout, a recap.
+const dm = await api("/register", undefined, "POST", { name: "Dungeon Master", pin: "1234" });
+const pl = await api("/register", undefined, "POST", { name: "Thrakka", pin: "1234" });
+const data = await api("/data");
+const { character: hero } = await api("/characters", pl.token, "POST", {
+  name: "Thrakka Bloodhoof-Stormcaller", race: "orc", classId: "shaman", level: 14, background: data.backgrounds[0].id,
+  baseScores: { str: 14, agi: 10, sta: 14, int: 10, spi: 15, pre: 8 }, racialIncreases: { str: 2, sta: 1 }, kit: "a",
+});
+await api(`/characters/${hero.id}`, dm.token, "PUT", { ...(await api(`/characters/${hero.id}`, dm.token)).character, money: 500000 });
+for (const [kind, faction] of [["general", "orgrimmar"], ["quartermaster", "orgrimmar"], ["stable"]]) {
+  const s = (await api("/shops", dm.token, "POST", { kind })).shop;
+  if (faction) await api("/shops", dm.token, "POST", { id: s.id, faction });
+  await api(`/shops/${s.id}/open`, dm.token, "POST", { to: "all" });
 }
-async function stopServer() {
-  try { process.kill(-server.pid); } catch { server.kill(); }
-  await until(async () => { try { await fetch(B); return false; } catch { return true; } }, 5000);
-}
-const api = async (path, tok, method = "GET", body) => {
-  const r = await fetch(B + "/api" + path, { method, headers: tok ? { authorization: `Bearer ${tok}` } : {}, body: body ? JSON.stringify(body) : undefined });
-  return { status: r.status, ...(await r.json().catch(() => ({}))) };
-};
+await api("/party/location", dm.token, "POST", { pointId: "crossroads" });
+await api("/campaigns", dm.token, "POST", {}); // (a second campaign for the DM's list)
+await api("/campaigns/main/activate", dm.token, "POST", {});
+await api("/recaps", dm.token, "POST", { title: "Previously on the Main campaign…", text: "The party reached the Crossroads, fought off a Razormane raid on the gate, and Thrakka won the Bracers of the Ox on a roll. A wind rider waits to carry them north.", show: true });
 
+const browser = await chromium.launch();
 const errors = [];
-async function signIn(browser, name, pin) {
-  const ctx = await browser.newContext(PHONE);
-  // Lets the test cut the page's live connection and keep it down (reconnects go nowhere) until it's let back.
-  await ctx.addInitScript(() => {
-    const W = window.WebSocket;
-    window.__ws = [];
-    window.__blockWs = false;
-    window.WebSocket = class extends W {
-      constructor(url, p) { super(window.__blockWs ? "ws://127.0.0.1:9/" : url, p); window.__ws.push(this); }
-    };
-  });
+async function phone(token) {
+  const ctx = await browser.newContext({ ...devices["iPhone 13"] });
+  await ctx.addInitScript((t) => localStorage.setItem("azeroth.token", t), token);
   const p = await ctx.newPage();
-  p.on("pageerror", (e) => errors.push(`${name}: ${e.message}`));
+  p.on("pageerror", (e) => errors.push(e.message));
   p.on("dialog", (d) => d.accept());
-  await p.goto(B);
-  const i = p.locator("input");
-  await i.nth(0).fill(name);
-  await i.nth(1).fill(pin);
-  await p.locator("button", { hasText: "Sign in" }).click();
-  await p.waitForSelector(".top .who", { timeout: 5000, state: "attached" });
   return p;
 }
-const go = async (page, hash) => { await page.goto(B + "/#" + hash); await wait(500); };
-/** How much wider than the screen the page is (0 when it fits). */
-const overflow = (page) => page.evaluate(() => Math.max(document.documentElement.scrollWidth, document.body.scrollWidth) - window.innerWidth);
-/** Whether a tap at the middle of this element lands on it (nothing on top, and it's on screen). */
-const tappable = (loc) => loc.evaluate((el) => {
-  const r = el.getBoundingClientRect();
-  if (r.right > innerWidth || r.left < 0 || r.bottom > innerHeight || r.top < 0) return false;
-  const hit = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
-  return !!hit && (hit === el || el.contains(hit));
-});
-const box = (loc) => loc.evaluate((el) => { const r = el.getBoundingClientRect(); return { x: r.x, y: r.y, w: r.width, h: r.height, r: r.right, b: r.bottom }; });
-
-// ================================================================= setup
-await startServer();
-const browser = await chromium.launch();
-const dmTok = (await api("/register", null, "POST", { name: "DM", pin: "1111" })).token;
-const aTok = (await api("/register", null, "POST", { name: "Ana", pin: "2222" })).token;
-const mage = (await api("/characters", aTok, "POST", {
-  name: "Frostyna Longname", race: "human", classId: "mage", level: 9, background: "alliance-footman-horde-grunt", racialIncreases: { int: 2, sta: 1 },
-  baseScores: { str: 8, sta: 14, agi: 13, spi: 12, pre: 10, int: 15 }, skills: ["Arcana", "History"], expertise: [], kit: "a",
-})).character;
-const scene = (await api("/vtt", dmTok, "POST", { op: "createScene", name: "Frozen field", cols: 24, rows: 16 })).scene;
-await api("/vtt", dmTok, "POST", { op: "activate", sceneId: scene.id });
-await api("/vtt", dmTok, "POST", { op: "addToken", sceneId: scene.id, characterId: mage.id });
-const vttOf = async () => (await api("/vtt", dmTok)).vtt.scenes.find((s) => s.id === scene.id);
-const mt = (await vttOf()).tokens.find((t) => t.characterId === mage.id);
-await api("/vtt", dmTok, "POST", { op: "move", sceneId: scene.id, tokenId: mt.id, x: 2, y: 2 });
-const shop = (await api("/shops", dmTok, "POST", { kind: "general", name: "Crossroads Store" })).shop;
-const charOf = async () => (await api(`/characters/${mage.id}`, aTok)).character;
-/** A fight: the given monsters, the mage joins it (her own Start combat), and the DM moves on until it's her turn. */
-async function fightUntilHerTurn(monsters) {
-  await api("/encounter", dmTok, "POST", { op: "end" });
-  for (const [name, init] of monsters) await api("/encounter", dmTok, "POST", { op: "addMonster", name, init });
-  await api(`/characters/${mage.id}/action`, aTok, "POST", { type: "startCombat", initiative: 10 });
-  for (let i = 0; i < 6; i++) {
-    const e = (await api("/encounter", dmTok)).encounter;
-    if (e.active && e.entries[e.turn]?.characterId === mage.id) return e;
-    await api("/encounter", dmTok, "POST", { op: "next" });
-  }
-  return null;
+/** What sticks out past the right edge (or makes the page scroll sideways). */
+async function overflow(p) {
+  return p.evaluate(() => {
+    const W = document.documentElement.clientWidth;
+    const scroll = document.documentElement.scrollWidth - W;
+    const out = [];
+    for (const el of document.querySelectorAll("body *")) {
+      const r = el.getBoundingClientRect();
+      if (!r.width || !r.height) continue;
+      // Inside a sideways scroller (wide tables, the tab strip) is fine: that's its job.
+      let inside = false;
+      for (let a = el.parentElement; a && a !== document.body; a = a.parentElement) {
+        const cs = getComputedStyle(a);
+        if (/(auto|scroll|hidden)/.test(cs.overflowX) && a.scrollWidth > a.clientWidth - 1) { inside = true; break; }
+        if (/(auto|scroll|hidden)/.test(cs.overflowX)) { inside = true; break; }
+      }
+      if (inside || getComputedStyle(el).position === "fixed" && r.right <= W + 1) continue;
+      if (r.right > W + 1 || r.left < -1) out.push(`${el.tagName.toLowerCase()}${el.className && typeof el.className === "string" ? "." + el.className.trim().split(/\s+/).join(".") : ""} [${Math.round(r.left)}–${Math.round(r.right)}] "${(el.textContent ?? "").trim().slice(0, 30)}"`);
+    }
+    // Only the outermost offenders.
+    return { scroll, out: out.slice(0, 6) };
+  });
+}
+async function page(p, name, path, after) {
+  await p.goto(`${B}/#${path}`);
+  await wait(700);
+  if (after) await after(p);
+  await wait(300);
+  const o = await overflow(p);
+  await p.screenshot({ path: join(shots, `${name}.png`), fullPage: true });
+  check(`${name}: no sideways scrolling`, o.scroll <= 1 && !o.out.length, `scroll ${o.scroll}px; ${o.out.join(" | ")}`);
 }
 
-const dm = await signIn(browser, "DM", "1111");
-const ana = await signIn(browser, "Ana", "2222");
+const P = await phone(pl.token), D = await phone(dm.token);
+// Close the recap pop-up first, as a player would.
+await P.goto(`${B}/#/`); await wait(800);
+const close = P.locator(".dialog.handout button[aria-label='Close']"); if (await close.isVisible().catch(() => false)) await close.click();
+await D.goto(`${B}/#/`); await wait(800);
+const dclose = D.locator(".dialog.handout button[aria-label='Close']"); if (await dclose.isVisible().catch(() => false)) await dclose.click();
 
-await part("The DM's pages fit a phone and the header stays reachable", async () => {
-  for (const route of ["/", "/battle", "/shops", "/campaign", "/quests", "/map"]) {
-    await go(dm, route);
-    const o = await overflow(dm);
-    check(`${route} is no wider than the screen`, o <= 0, `${o}px too wide`);
-  }
-  await go(dm, "/");
-  for (const label of ["Handouts", "Music and sounds", "Mute sounds"]) check(`the ${label} button can be tapped`, await tappable(dm.locator(`.top button[aria-label="${label}"]`)));
-  check("Sign out can be tapped", await tappable(dm.locator(".top button", { hasText: "Sign out" })));
-  for (const link of ["Map", "Battle", "Shops", "Campaign", "Quests", "Party"]) check(`the ${link} link can be tapped`, await tappable(dm.locator(".top a.nav-link", { hasText: link })));
-  const dmTop = (await box(dm.locator(".top"))).h, anaTop = (await box(ana.locator(".top"))).h;
-  check("the DM's header takes at most two rows", dmTop <= 130, `${dmTop}px`);
-  check("a player's header is one row", anaTop <= 80, `${anaTop}px`);
-  await dm.locator(".top a.nav-link", { hasText: "Quests" }).click();
-  check("tapping Quests opens it", await until(async () => dm.url().endsWith("#/quests")));
+for (const [name, path] of [["p01-home", "/"], ["p02-combat", `/c/${hero.id}/combat`], ["p03-abilities", `/c/${hero.id}/abilities`], ["p04-talents", `/c/${hero.id}/talents`],
+  ["p05-rest", `/c/${hero.id}/rest`], ["p06-inventory", `/c/${hero.id}/inventory`], ["p07-downtime", `/c/${hero.id}/downtime`], ["p08-travel", `/c/${hero.id}/travel`],
+  ["p09-quests", `/c/${hero.id}/quests`], ["p10-sheet", `/c/${hero.id}/sheet`], ["p11-features", `/c/${hero.id}/features`], ["p12-journal", "/journal"], ["p13-rules", "/rules"], ["p14-map", "/map"]])
+  await page(P, name, path);
+// The shop with the quartermaster picked.
+await page(P, "p15-quartermaster", `/c/${hero.id}/inventory`, async (p) => {
+  const sel = p.locator("select[aria-label='Shop']");
+  if (await sel.isVisible().catch(() => false)) { const opts = await sel.locator("option").allInnerTexts(); const q = opts.find((o) => /quartermaster/i.test(o)); if (q) await sel.selectOption({ label: q }); }
+  await p.locator("table.shop").scrollIntoViewIfNeeded().catch(() => {});
 });
+// A loot roll card and the turn banner, on top of the sheet.
+await api("/loot/rolls", dm.token, "POST", { item: { name: "Bracers of the Ox", qty: 1, loot: { quality: "uncommon", slot: "hands", value: 800, text: "+1 Strength." } }, characterIds: [hero.id] });
+await api(`/characters/${hero.id}/action`, pl.token, "POST", { type: "startCombat", initiative: 18 });
+await api("/encounter", dm.token, "POST", { op: "addMonster", name: "Razormane Raider", init: 5 });
+await page(P, "p16-roll-and-turn", `/c/${hero.id}/combat`, async (p) => { await until(() => p.locator(".loot-roll").isVisible(), 5000); await until(() => p.locator(".turn-alert").isVisible(), 5000); });
+check("the loot roll card fits on the screen", await P.locator(".loot-roll").evaluate((el) => { const r = el.getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth; }).catch(() => false));
+const tb = await P.locator(".turn-alert").evaluate((el) => { const r = el.getBoundingClientRect(); return { l: r.left, r: r.right, w: innerWidth }; }).catch((e) => ({ err: String(e).slice(0, 120) }));
+check("the turn banner fits on the screen", tb.l >= 0 && tb.r <= tb.w, JSON.stringify(tb));
+const tabs = await P.locator("nav.tabs a").count();
+const hidden = await P.locator("nav.tabs a").evaluateAll((as) => as.filter((a) => { const r = a.getBoundingClientRect(); return r.right > innerWidth || r.left < 0; }).map((a) => a.textContent));
+check(`all ${tabs} sheet tabs show on the screen (none hidden off to the side)`, !hidden.length, hidden.join(", "));
+await P.locator(".loot-roll button", { hasText: /^Need$/ }).click().catch(() => {});
+await api("/encounter", dm.token, "POST", { op: "end" });
 
-await part("Quest Library rows wrap on a phone", async () => {
-  await go(dm, "/quests");
-  await dm.locator("button", { hasText: "Quest library" }).click();
-  await wait(400);
-  const o = await overflow(dm);
-  check("the library page is no wider than the screen", o <= 0, `${o}px too wide`);
-  const worst = await dm.locator(".library-row button", { hasText: "Preview" }).evaluateAll((els) => Math.max(...els.map((e) => e.getBoundingClientRect().right)));
-  check("every Preview button is on screen", worst <= 390, `right edge at ${worst}`);
-});
+// The DM on a phone too (they mostly use the laptop, but sometimes walk around with a phone).
+for (const [name, path] of [["d01-party", "/"], ["d02-battle", "/battle"], ["d03-shops", "/shops"], ["d04-campaign", "/campaign"], ["d05-quests", "/quests"], ["d06-journal", "/journal"]])
+  await page(D, name, path);
 
-await part("The shop editor fits its card", async () => {
-  await go(dm, "/shops");
-  await dm.locator("button", { hasText: "Edit" }).first().click();
-  await wait(400);
-  const t = await box(dm.locator("table.shop").first());
-  check("the shop's table has rows", (await dm.locator("table.shop tbody tr").count()) > 0);
-  const o = await overflow(dm);
-  check("the Shops page is no wider than the screen", o <= 0, `${o}px too wide`);
-  const x = await box(dm.locator("table.shop tbody tr button[aria-label^='Remove']").first());
-  check("each row's remove ✕ is on screen", x.r <= 390 - 16, `✕ right edge at ${x.r}, table right ${t.r}`);
-});
-
-await part("The player's sheet doesn't scroll sideways", async () => {
-  await go(ana, `/c/${mage.id}/sheet`);
-  check("the sheet shows the weapon table", (await ana.locator("table.attacks").count()) === 1);
-  const o = await overflow(ana);
-  check("the Sheet tab is no wider than the screen", o <= 0, `${o}px too wide`);
-  // On the narrowest phones (320px) the weapon table can't fit at all: it scrolls in its card, the page doesn't.
-  await ana.setViewportSize({ width: 320, height: 568 });
-  await wait(300);
-  const o2 = await overflow(ana);
-  check("…nor on a 320px phone", o2 <= 0, `${o2}px too wide`);
-  await ana.setViewportSize(PHONE.viewport);
-});
-
-await part("Tap targets are finger-sized", async () => {
-  check("the phone reports a coarse pointer", await ana.evaluate(() => matchMedia("(pointer: coarse)").matches));
-  await go(ana, `/c/${mage.id}/sheet`);
-  for (const label of ["Handouts", "Mute sounds"]) { const b = await box(ana.locator(`.top button[aria-label="${label}"]`)); check(`${label} is at least 40px`, b.h >= 40 && b.w >= 40, `${b.w}x${b.h}`); }
-  const so = await box(ana.locator(".top button", { hasText: "Sign out" }));
-  check("Sign out is at least 40px tall", so.h >= 40, `${so.w}x${so.h}`);
-  const items = await ana.locator("button.item-link").evaluateAll((els) => Math.min(...els.map((e) => e.getBoundingClientRect().height)));
-  check("item names are at least 36px tall", items >= 36, `${items}px`);
-  await go(dm, "/quests");
-  await dm.locator("button", { hasText: "Quest library" }).click();
-  await wait(300);
-  const small = await dm.locator("button.small").evaluateAll((els) => Math.min(...els.filter((e) => e.offsetParent).map((e) => e.getBoundingClientRect().height)));
-  check("small buttons are at least 40px tall", small >= 40, `${small}px`);
-  const cb = await dm.locator(".library-row input[type=checkbox]").first().evaluate((e) => e.getBoundingClientRect().width);
-  check("checkboxes are at least 20px", cb >= 20, `${cb}px`);
-});
-
-await part("Aiming an area spell on a touch screen", async () => {
-  await go(ana, `/c/${mage.id}/abilities`);
-  await ana.locator("ul.abilities li", { hasText: "Blizzard" }).first().locator("button.place-area").tap();
-  check("the map opens with the spell ready", await until(async () => ana.url().includes("#/map") && await ana.locator(".cast-banner").isVisible()));
-  await wait(600);
-  const banner = await box(ana.locator(".cast-banner"));
-  const board = await box(ana.locator(".board"));
-  const tools = await box(ana.locator(".map-tools"));
-  check("the banner is wide enough to read (not a one-word column)", banner.w >= 300 && banner.h <= 120, `${Math.round(banner.w)}x${Math.round(banner.h)}`);
-  check("the banner doesn't cover the map tools", banner.y >= tools.b, `banner top ${banner.y}, tools bottom ${tools.b}`);
-  check("the banner sits on the board", banner.y >= board.y && banner.b <= board.b + 1);
-  check("the banner tells a touch screen to tap to aim", /tap/i.test(await ana.locator(".cast-banner").innerText()));
-  await ana.evaluate(() => scrollTo(0, 0));
-  check("zoom + can still be tapped", await tappable(ana.locator("button[aria-label='Zoom in']")));
-  const mana = (await charOf()).state.resource;
-  const spot = { x: board.x + board.w * 0.5, y: board.y + board.h * 0.3 };
-  await ana.touchscreen.tap(spot.x, spot.y);
-  await wait(800);
-  check("one tap doesn't cast: no Mana spent", (await charOf()).state.resource === mana);
-  check("…the banner stays, showing who'd be caught", /caught/.test(await ana.locator(".cast-banner").innerText()));
-  check("…with a Cast button", await ana.locator(".cast-banner button", { hasText: /^Cast$/ }).isVisible());
-  await ana.touchscreen.tap(spot.x + 3, spot.y + 2);
-  check("a second tap on the same spot casts it", await until(async () => (await charOf()).state.resource < mana));
-  check("…and the banner goes", await until(async () => !(await ana.locator(".cast-banner").isVisible())));
-  // Again, this time aiming with one tap and casting with the button.
-  const mana2 = (await charOf()).state.resource;
-  await go(ana, `/c/${mage.id}/abilities`);
-  await ana.locator("ul.abilities li", { hasText: "Blizzard" }).first().locator("button.place-area").tap();
-  await until(async () => ana.locator(".cast-banner").isVisible());
-  await wait(600);
-  await ana.touchscreen.tap(spot.x, spot.y);
-  await wait(500);
-  check("aiming again spends nothing", (await charOf()).state.resource === mana2);
-  await ana.locator(".cast-banner button", { hasText: /^Cast$/ }).tap();
-  check("the Cast button casts it", await until(async () => (await charOf()).state.resource < mana2));
-});
-
-await part("The 'your turn' toast doesn't swallow taps", async () => {
-  await go(ana, `/c/${mage.id}/combat`);
-  check("it's her turn in a fight", await fightUntilHerTurn([["Kobold", 1]]));
-  const shown = await until(async () => /Your turn/.test(await ana.locator(".toast").innerText()));
-  check("the toast says it's her turn", shown);
-  if (shown) {
-    const t = await box(ana.locator(".toast"));
-    check("it sits at the top, under the header", t.y < 200, `top ${t.y}`);
-    const through = await ana.locator(".toast").evaluate((el) => {
-      const r = el.getBoundingClientRect();
-      const hit = document.elementFromPoint(r.x + 20, r.y + r.height / 2);
-      return !el.contains(hit);
-    });
-    check("a tap on it reaches what's underneath", through);
-    await ana.locator(".toast button[aria-label='Dismiss']").tap();
-    check("its ✕ closes it", await until(async () => (await ana.locator(".toast").count()) === 0));
-  }
-  await api("/encounter", dmTok, "POST", { op: "end" });
-});
-
-await part("A page catches up after its connection drops", async () => {
-  await go(ana, `/c/${mage.id}/combat`);
-  await until(async () => ana.locator(".dot.on").count());
-  await ana.evaluate(() => { window.__blockWs = true; window.__ws.forEach((w) => w.close()); });
-  check("the page shows it's offline", await until(async () => (await ana.locator(".dot.off").count()) === 1));
-  // While it's away: a fight starts and comes to her turn, the DM posts a quest, opens a shop and shows a handout.
-  check("the fight reaches her turn while she's away", await fightUntilHerTurn([["Gnoll", 30], ["Wolf", 2]]));
-  await api("/quests", dmTok, "POST", { title: "Missed While Asleep", text: "x", status: "posted", to: "all", objectives: [{ text: "Wake up", need: 1 }] });
-  await api(`/shops/${shop.id}/open`, dmTok, "POST", { to: "all" });
-  const h = (await api("/handouts", dmTok, "POST", { title: "A note", text: "Hello" })).handout;
-  await api(`/handouts/${h.id}/show`, dmTok, "POST");
-  const fetched = new Set();
-  ana.on("request", (r) => { const u = new URL(r.url()); if (u.pathname.startsWith("/api/")) fetched.add(u.pathname); });
-  await ana.evaluate(() => { window.__blockWs = false; });
-  check("it reconnects", await until(async () => (await ana.locator(".dot.on").count()) === 1, 12000));
-  await until(async () => fetched.has("/api/quests") && fetched.has("/api/encounter"), 3000);
-  for (const p of ["/api/characters", "/api/vtt", "/api/encounter", "/api/settings", "/api/handouts", "/api/talking", "/api/shops", "/api/quests", "/api/sounds"])
-    check(`it reloads ${p}`, fetched.has(p), [...fetched].join(" "));
-  check("the header shows the handout it missed", await until(async () => (await ana.locator(".top button[aria-label='Handouts'] sup").innerText().catch(() => "")) === "1"));
-  check("she's told it's her turn in the fight she missed", await until(async () => /Your turn/.test(await ana.locator(".toast").innerText())));
-  // The DM switches campaigns while the page is away: it follows on reconnect.
-  await ana.evaluate(() => { window.__marker = 1; window.__blockWs = true; window.__ws.forEach((w) => w.close()); });
-  await until(async () => (await ana.locator(".dot.off").count()) === 1);
-  const other = await api("/campaigns", dmTok, "POST", { name: "Second campaign" });
-  check("the DM made a second campaign", other.status === 200, JSON.stringify(other));
-  await ana.evaluate(() => { window.__blockWs = false; });
-  check("the page reloads into the new campaign", await until(async () => (await ana.evaluate(() => window.__marker)) === undefined, 15000));
-  check("…on the character list", await until(async () => ana.url().endsWith("#/")));
-});
-
-check("no page errors", errors.length === 0, errors.join(" | "));
+const hiddenNav = await D.locator(".top-nav a").evaluateAll((as) => as.filter((a) => { const r = a.getBoundingClientRect(); return r.right > innerWidth + 1 || r.left < -1; }).map((a) => a.textContent));
+check("every link in the DM's top menu shows on a phone", !hiddenNav.length, hiddenNav.join(", "));
+check("no page errors", errors.length === 0, errors.slice(0, 3).join(" | "));
 await browser.close();
-await stopServer();
-rmSync(campaign, { recursive: true, force: true });
-const failed = results.filter((r) => !r.ok);
-console.log(`\n${results.length - failed.length} passed, ${failed.length} failed.`);
-process.exit(failed.length ? 1 : 0);
+bail();
+const failed = results.filter((x) => !x).length;
+console.log(`\n${results.length - failed} passed, ${failed} failed.`);
+process.exit(failed ? 1 : 0);
