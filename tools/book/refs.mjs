@@ -130,6 +130,7 @@ ${box("Professions", table(["Rank", "Level", "Fee", "Tier, DC"], [
 <li><b>Practice marks:</b> succeed at your rank's tier to earn one (max 1 per profession per day). Five marks, the level and the fee: train the next rank.</li>
 <li><b>Gathering</b> (herbs, ore, fish): once per long rest, or at each node the GM places. <b>Skinning:</b> once per fight.</li>
 <li><b>Crafting gear:</b> one work session per long rest; three per downtime day.</li>
+<li><b>Durability:</b> armor and weapons have 5 pips. A hit has a 15% chance to cost a worn piece a pip; a natural 1 costs your weapon one; dying costs every piece 2. At 0 it's broken: no bonuses, −1 AC or −1 to attack. Repair at an armorer or smith.</li>
 <li><b>Take 10</b> on basic recipes at your rank when not rushed. ★ recipes are always rolled (DC +2).</li></ul>`)}
 ${box("Making a character (Chapter 2)", `<ol>
 <li><b>Race</b> (Chapter 3): faction, ability increases, racial traits.</li>
@@ -202,6 +203,7 @@ ${col(box("Professions", table(["Zone tier (levels)", "DC"], [["I (1–4)", "10"
 <li>★ recipes: DC +2, always rolled.</li>
 <li><b>Gathering:</b> once per long rest in the wild, or at each node you place. Skinning: once per fight.</li>
 <li><b>Crafting gear:</b> one session per long rest; <b>3 per downtime day</b>.</li>
+<li><b>Durability</b> (the app rolls it): a hit 15% → one worn piece −1 pip (chest most often); natural 1 → weapon −1; death → all −2; acid, fire, traps: your call. Broken (0): no bonuses, −1 AC or attack.</li>
 <li>Practice marks: max 1 per profession per day; 5 to train.</li></ul>`),
   box("Renown (Chapter 8)", table(["Renown Score", "Standing"], [["−10 or lower", "Hated"], ["−9 to −4", "Hostile"], ["−3 to −1", "Unfriendly"], ["0 to 2", "Neutral"], ["3 to 7", "Friendly"], ["8 to 15", "Honored"], ["16 to 25", "Revered"], ["26+", "Exalted"]], "num") +
   `<p>Each reputation mark adds 1. Start: own city 8, faction cities 3, the other faction −4; druid, shaman, mage orders 3. Honored: 10% discount. Each standing from Friendly gives the faction's perk.</p>`))}
@@ -211,7 +213,7 @@ ${col(box("Loot per session", table(["Level", "Typical drops"], [
   `<p>Uncommon from 3rd, Rare from 6th, Epic from 14th. A quest offers 2–3 items (one per role) or coins.</p>`),
   box("Coins per character per session", table(["Levels", "Coins"], [["1–3", "20c"], ["4–6", "1s"], ["7–9", "5s"], ["10–13", "20s"], ["14–16", "50s"], ["17–20", "1g+"]], "num")))}
 ${col(box("Prices and services", table(["Item or service", "Cost"], [
-  ["Riding + racial mount (14th)", "20g + 10g"], ["Epic riding + mount (20th)", "100g + 50g"], ["Flight, per leg", "5c–1s"], ["Repair", "10% of price"],
+  ["Riding + racial mount (14th)", "20g + 10g"], ["Epic riding + mount (20th)", "100g + 50g"], ["Flight, per leg", "5c–1s"], ["Repair, per pip", "2c common to 2s epic, × tier"],
   ["Talent reset", "1g, 5g, then 10g"], ["Merchants buy at", "¼ of the price"]])),
   box("Rests", `<ul><li><b>Short rest, 10 min:</b> Hit Dice; food adds HP; a drink refills Mana (half without).</li><li><b>Long rest, 8 h:</b> all HP and Mana, half Hit Dice.</li><li>Potions: one per combat. Elixirs, flasks, Well Fed: one at a time.</li></ul>`),
   box("Leveling", table(["Level", "Classic", "Where"], [["1–3", "3–9", "Starting zones"], ["4–6", "12–18", "Westfall, the Barrens"], ["7–9", "21–27", "Redridge, Stonetalon"], ["10–12", "30–36", "Scarlet Monastery, Arathi"], ["13–15", "39–45", "Stranglethorn, Zul'Farrak"], ["16–18", "48–54", "Un'Goro, Blackrock Depths"], ["19–20", "57–60", "Molten Core, Onyxia"]])))}
