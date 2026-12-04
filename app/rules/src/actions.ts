@@ -212,6 +212,16 @@ function specialEffects(c: Character, data: GameData, sheet: Sheet, id: string, 
       c.state.seal = undefined;
       return { note: `${seal?.name ?? "Seal"}: ${seal?.judgement?.replace(/\*/g, "").replace(/\s*\((II|III)[^)]*\)/g, "") ?? ""}`.trim() };
     }
+    case "inferno": {
+      // The Infernal fights for you while you concentrate. The app tracks one companion, so it takes the demon's
+      // place on the companion card (summon your demon again once the Infernal is gone).
+      const def = data.classes[c.classId].companions?.find((d) => d.id === "infernal");
+      if (!def) return {};
+      const was = c.state.companion ? derive(c, data).companion?.def.name : undefined;
+      c.state.companion = { id: def.id, hp: 0 };
+      c.state.companion.hp = derive(c, data).companion?.hpMax ?? 1;
+      return { note: `the ${def.name} joins you${was && was !== def.name ? ` in place of your ${was}` : ""}` };
+    }
     case "lay-on-hands":
       c.state.resource = 0;
       return { note: "all Mana spent" };

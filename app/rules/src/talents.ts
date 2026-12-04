@@ -72,9 +72,12 @@ function matchTalent(tree: TalentTree, name: string): Talent | undefined {
  */
 export function buildOrder(cls: ClassData, picks: string): string[] {
   const order: string[] = [];
-  for (const m of picks.matchAll(/(\d+)\s+([A-Za-z]+)\s*\(([^)]*)\)/g)) {
+  // Tree names can be several words ("Beast Mastery") or shortened ("Feral" for "Feral Combat").
+  for (const m of picks.matchAll(/(\d+)\s+([A-Za-z' ]+?)\s*\(([^)]*)\)/g)) {
     const budget = Number(m[1]);
-    const tree = cls.talentTrees.find((t) => t.name.toLowerCase() === m[2].toLowerCase());
+    const name = m[2].toLowerCase();
+    const tree = cls.talentTrees.find((t) => t.name.toLowerCase() === name)
+      ?? cls.talentTrees.find((t) => t.name.toLowerCase().startsWith(name + " "));
     if (!tree) continue;
     // Talent id -> [ranks needed now, ranks wanted in the end]. A named talent gets at least 1 rank on the way
     // and is topped up to full ranks once the tree's capstone path is paid for.
@@ -141,8 +144,10 @@ export function talentAbility(talent: Talent, cls: ClassData): Ability | null {
   let cost: Ability["cost"];
   const res = meta.match(/(\d+)\s*(Rage|Energy)/);
   if (res) cost = { resource: res[2].toLowerCase() as "rage" | "energy", byRank: [Number(res[1])] };
-  const mana = meta.match(/Mana ([\d\s/]+)/);
-  if (mana) cost = { resource: "mana", byRank: mana[1].split("/").map((x) => Number(x.trim())).filter((x) => !Number.isNaN(x)), perRound: /per round/.test(meta) };
+  // Spell meta says "Mana 3 / 4 / 5"; technique meta (Hunter shots, Seal of Command) says "3 / 5 / 7 Mana" or "4 Mana".
+  const mana = meta.match(/Mana (\d[\d\s/]*)/);
+  const amounts = mana?.[1] ?? meta.match(/(\d+(?:\s*\/\s*\d+)*)\s*Mana\b/)?.[1];
+  if (amounts) cost = { resource: "mana", byRank: amounts.split("/").map((x) => Number(x.trim())).filter((x) => !Number.isNaN(x)), perRound: /per round/.test(meta) };
   const text = m[2].trim();
   const dice = text.match(/\*\*(\d+d\d+(?:\s*\+\s*\d+)?)\*\*/);
   return {
