@@ -90,7 +90,7 @@ Skills
 ○ Persuasion -1
 Coins and items
 
-1g 55s 23c
+1g 55s 20c
 
 Dagger
 Sprig of mistletoe (druidic focus)
@@ -100,10 +100,10 @@ Tinderbox
 Waterskin
 Hempen rope (50 ft)
 Refreshing spring water ×4
-Frayed belt
-Bandit's Shield of Intellect
-Torch
+Broken fang
 Leather armor
+Torch
+Sturdy Reinforced leather of Sorcery
 Manage inventory and shop
 Barrow Den Warden
 

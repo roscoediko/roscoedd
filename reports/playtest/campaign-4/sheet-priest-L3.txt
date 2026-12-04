@@ -37,20 +37,20 @@ Intellect
 +1
 12
 Spirit
-+2
-15
++3
+16
 Presence
 -1
 8
 Proficiency +2
 HP 23
-Mana 16
-Spell attack +4, DC 12
+Mana 17
+Spell attack +5, DC 13
 Armor Class 13
 
 Inner Fire 13 · Agility +0
 
-Wearing: Robe or vestmentsMaceLesser magic wand
+Wearing: Robe or vestmentsMaceLesser magic wandRough Sabatons of the Boar
 
 Racial traits
 
@@ -61,13 +61,13 @@ Resistance: Frost (minor)
 +1 to hit with firearms (Gun Specialization)
 Attacks
 Mace	+4	1d6 + 3 bludgeoning	
-Lesser magic wand	+4	1d8 + 1 Arcane	Range 60 ft, Wand
+Lesser magic wand	+5	1d8 + 1 Arcane	Range 60 ft, Wand
 Saving throws
 ○ Strength +2
 ○ Agility +0
 ○ Stamina +3
 ○ Intellect +1
-● Spirit +4
+● Spirit +5
 ● Presence +1
 Skills
 ● Athletics +4
@@ -79,18 +79,18 @@ Skills
 ○ Investigation +1
 ○ Nature +1
 ● Religion +3
-○ Animal Handling +2
-○ Insight +2
-● Medicine +4
-○ Perception +2
-○ Survival +2
+○ Animal Handling +3
+○ Insight +3
+● Medicine +5
+○ Perception +3
+○ Survival +3
 ○ Deception -1
 ○ Intimidation -1
 ○ Performance -1
 ○ Persuasion -1
 Coins and items
 
-1g 50s 31c
+1g 50s 30c
 
 Holy symbol
 Blanket
@@ -102,7 +102,7 @@ Censer
 Vestments
 Waterskin
 Refreshing spring water ×4
-Rough Pike of the Wolf
+Cracked claw
 Torch
 Apprentice's wand
 Manage inventory and shop

@@ -51,7 +51,7 @@ Armor Class 19
 
 Banded mail 17 · Shield +2
 
-Wearing: Banded mailShieldLongswordWorn Talisman of the Tiger
+Wearing: Banded mailShieldLongswordRough Cloak of the Tiger
 
 Racial traits
 Advantage on Presence checks to influence Alliance factions (Diplomacy)
@@ -86,7 +86,7 @@ Skills
 ● Persuasion +3
 Coins and items
 
-22c
+20c
 
 Holy symbol
 Blanket
@@ -97,7 +97,7 @@ Incense ×2
 Censer
 Vestments
 Waterskin
-Minor Healing Potion
+Matted fur
 Torch
 Chain mail
 Manage inventory and shop

@@ -26,11 +26,11 @@ Own token picture
 PNG or JPEG, up to 5 MB. Tokens are cut to a circle, so keep the face in the middle.
 
 Strength
-+3
-17
++4
+18
 Agility
 +0
-11
+10
 Stamina
 +2
 15
@@ -51,22 +51,22 @@ Armor Class 19
 
 Banded mail 17 · Shield +2
 
-Wearing: Banded mailShieldLongswordWorn Cloak of Agility
+Wearing: Banded mailShieldLongswordWorn Charm of Strength
 
 Racial traits
 Advantage on Presence checks to influence Alliance factions (Diplomacy)
 Reroll 1s on sword and mace damage dice
 Attacks
-Longsword	+5	1d8 + 3 slashing	Versatile (1d10), Reroll 1s on damage
+Longsword	+6	1d8 + 4 slashing	Versatile (1d10), Reroll 1s on damage
 Saving throws
-○ Strength +3
+○ Strength +4
 ○ Agility +0
 ○ Stamina +2
 ○ Intellect -1
 ● Spirit +3
 ● Presence +3
 Skills
-● Athletics +5
+● Athletics +6
 ○ Acrobatics +0
 ○ Sleight of Hand +0
 ○ Stealth +0
@@ -97,7 +97,7 @@ Incense ×2
 Censer
 Vestments
 Waterskin
-Matted fur
+Leather armor
 Torch
 Chain mail
 Manage inventory and shop

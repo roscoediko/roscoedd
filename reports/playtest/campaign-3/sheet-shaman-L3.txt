@@ -26,7 +26,7 @@ PNG or JPEG, up to 5 MB. Tokens are cut to a circle, so keep the face in the mid
 
 Strength
 +2
-15
+14
 Agility
 +1
 12
@@ -50,7 +50,7 @@ Armor Class 16
 
 Chain shirt 13 · Agility +1 · Shield +2
 
-Wearing: Chain shirtShieldMaceBandit's Mantle of the Bear
+Wearing: Chain shirtShieldMace
 
 Racial traits
 
@@ -98,7 +98,8 @@ Tinderbox
 Waterskin
 Hempen rope (50 ft)
 Refreshing spring water ×4
-Cloth I ×2
+Cloth I
+Polished Fist weapon of the Owl
 Torch
 Leather armor
 Manage inventory and shop

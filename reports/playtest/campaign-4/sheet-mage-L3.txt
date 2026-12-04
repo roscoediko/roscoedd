@@ -35,8 +35,8 @@ Stamina
 +2
 14
 Intellect
-+3
-17
++4
+18
 Spirit
 +1
 12
@@ -45,13 +45,13 @@ Presence
 10
 Proficiency +2
 HP 20
-Mana 21
-Technique +5, DC 13
+Mana 22
+Technique +6, DC 14
 Armor Class 15
 
 Frost Armor 13 · Agility +2
 
-Wearing: Robe or vestmentsQuarterstaffLesser magic wand
+Wearing: Robe or vestmentsQuarterstaffLesser magic wandSentry's Belt of the Eagle
 
 Racial traits
 
@@ -63,12 +63,12 @@ Advantage on Intellect saves (Expansive Mind)
 Proficient with tinker's tools; double proficiency on Engineering checks
 Attacks
 Quarterstaff	+1	1d6 - 1 bludgeoning	Versatile (1d8)
-Lesser magic wand	+5	1d8 Arcane	Range 60 ft, Wand
+Lesser magic wand	+6	1d8 Arcane	Range 60 ft, Wand
 Saving throws
 ○ Strength -1
 ○ Agility +2
 ○ Stamina +2
-● Intellect +5 (adv.)
+● Intellect +6 (adv.)
 ● Spirit +3
 ○ Presence +0
 Skills
@@ -76,11 +76,11 @@ Skills
 ○ Acrobatics +2
 ○ Sleight of Hand +2
 ○ Stealth +2
-● Arcana +5
-● History +5
-● Investigation +5
-○ Nature +3
-○ Religion +3
+● Arcana +6
+● History +6
+● Investigation +6
+○ Nature +4
+○ Religion +4
 ○ Animal Handling +1
 ● Insight +3
 ○ Medicine +1
@@ -92,7 +92,7 @@ Skills
 ○ Persuasion +0
 Coins and items
 
-1g 50s 31c
+1g 50s 30c
 
 Dagger
 Book of lore
@@ -102,8 +102,7 @@ Parchment ×10
 Little bag of sand
 Small knife
 Runes of Teleportation ×2
-Cloth I
-Ridge Chain mail of the Falcon
+Broken fang
 Torch
 Apprentice's wand
 Manage inventory and shop

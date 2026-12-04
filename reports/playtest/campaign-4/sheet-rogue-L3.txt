@@ -47,11 +47,11 @@ Proficiency +2
 HP 24
 Energy 10
 Technique +5, DC 13
-Armor Class 15
+Armor Class 16
 
-Leather armor 11 · Agility +3 · Quickness +1
+Reinforced leather 12 · Agility +3 · Quickness +1
 
-Wearing: Leather armorShortswordDaggerThrowing knife
+Wearing: Reinforced leatherShortswordDaggerThrowing knife
 
 Racial traits
 
@@ -92,7 +92,7 @@ Skills
 ○ Persuasion +1
 Coins and items
 
-2g 22c
+1g 55s 20c
 
 Daggers ×2
 Throwing knives ×6
@@ -107,7 +107,9 @@ Candle ×5
 Tinderbox
 Hempen rope (50 ft)
 Flash Powder ×2
-Bandit's Cuffs of the Eagle
+Leather armor
+Torch
+Fine Chain shirt of Stamina
 Manage inventory and shop
 Sentinel Recruit
 

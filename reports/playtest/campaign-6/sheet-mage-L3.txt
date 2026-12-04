@@ -39,7 +39,7 @@ Intellect
 17
 Spirit
 +1
-12
+13
 Presence
 +0
 10
@@ -47,11 +47,11 @@ Proficiency +2
 HP 20
 Mana 21
 Technique +5, DC 13
-Armor Class 16
+Armor Class 18
 
-Frost Armor 14 · Agility +2
+Frost Armor 14 · Agility +2 · Shield +2
 
-Wearing: Robe or vestmentsQuarterstaffLesser magic wand
+Wearing: Robe or vestmentsQuarterstaffLesser magic wandFine Shield of the Owl
 
 Racial traits
 
@@ -92,7 +92,7 @@ Skills
 ○ Persuasion +0
 Coins and items
 
-1g 50s 32c
+1g 50s 30c
 
 Dagger
 Book of lore
@@ -102,8 +102,7 @@ Parchment ×10
 Little bag of sand
 Small knife
 Runes of Teleportation ×2
-Greataxe
-Polished Hide of the Owl
+Splintered tusk
 Torch
 Apprentice's wand
 Manage inventory and shop

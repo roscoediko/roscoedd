@@ -35,8 +35,8 @@ Stamina
 +2
 14
 Intellect
-+1
-13
++2
+14
 Spirit
 +0
 11
@@ -47,11 +47,11 @@ Proficiency +2
 HP 24
 Energy 10
 Technique +5, DC 13
-Armor Class 15
+Armor Class 16
 
-Leather armor 11 · Agility +3 · Quickness +1
+Reinforced leather 12 · Agility +3 · Quickness +1
 
-Wearing: Leather armorShortswordDaggerThrowing knife
+Wearing: Reinforced leatherShortswordDaggerThrowing knifeRidge Helm of the Owl
 
 Racial traits
 
@@ -68,7 +68,7 @@ Saving throws
 ○ Strength -1
 ● Agility +5
 ○ Stamina +2
-● Intellect +3
+● Intellect +4
 ○ Spirit +0
 ○ Presence +1
 Skills
@@ -76,11 +76,11 @@ Skills
 ● Acrobatics +5
 ● Sleight of Hand +5
 ◆ Stealth +7
-○ Arcana +1
-○ History +1
-○ Investigation +1
-○ Nature +1
-○ Religion +1
+○ Arcana +2
+○ History +2
+○ Investigation +2
+○ Nature +2
+○ Religion +2
 ○ Animal Handling +0
 ● Insight +2
 ○ Medicine +0
@@ -92,7 +92,7 @@ Skills
 ○ Persuasion +1
 Coins and items
 
-2g 21c
+1g 55s 20c
 
 Daggers ×2
 Throwing knives ×6
@@ -107,8 +107,9 @@ Candle ×5
 Tinderbox
 Hempen rope (50 ft)
 Flash Powder ×2
-Matted fur
-Rough Javelin of the Eagle
+Splintered tusk
+Torch
+Leather armor
 Manage inventory and shop
 Sentinel Recruit
 

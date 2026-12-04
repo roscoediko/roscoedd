@@ -35,8 +35,8 @@ Stamina
 +2
 14
 Intellect
-+3
-17
++4
+18
 Spirit
 +2
 14
@@ -45,13 +45,13 @@ Presence
 10
 Proficiency +2
 HP 23
-Mana 17
-Technique +5, DC 13
+Mana 18
+Technique +6, DC 14
 Armor Class 11
 
 Robe or vestments 10 · Agility +1
 
-Wearing: Robe or vestmentsDaggerLesser magic wand
+Wearing: Robe or vestmentsDaggerLesser magic wandWorn Cape of the Owl
 
 Racial traits
 
@@ -63,12 +63,12 @@ Holds breath for 1 hour
 Not affected by effects that target only Undead
 Attacks
 Dagger	+3	1d4 + 1 piercing	Finesse, Light, Thrown (20/60)
-Lesser magic wand	+5	1d8 Arcane	Range 60 ft, Wand
+Lesser magic wand	+6	1d8 Arcane	Range 60 ft, Wand
 Saving throws
 ○ Strength -1
 ○ Agility +1
 ○ Stamina +2
-● Intellect +5
+● Intellect +6
 ● Spirit +4
 ○ Presence +0
 Skills
@@ -76,11 +76,11 @@ Skills
 ○ Acrobatics +1
 ○ Sleight of Hand +1
 ○ Stealth +1
-● Arcana +5
-● History +5
-○ Investigation +3
-○ Nature +3
-○ Religion +3
+● Arcana +6
+● History +6
+○ Investigation +4
+○ Nature +4
+○ Religion +4
 ○ Animal Handling +2
 ○ Insight +2
 ○ Medicine +2
@@ -101,7 +101,6 @@ Parchment ×10
 Little bag of sand
 Small knife
 Small soul pouch
-Worn Longsword
 Torch
 Apprentice's wand
 Manage inventory and shop

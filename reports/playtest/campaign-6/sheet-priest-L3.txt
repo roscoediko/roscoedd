@@ -29,7 +29,7 @@ Strength
 14
 Agility
 +0
-11
+10
 Stamina
 +3
 16
@@ -41,16 +41,16 @@ Spirit
 15
 Presence
 -1
-8
+9
 Proficiency +2
 HP 23
 Mana 16
 Spell attack +4, DC 12
-Armor Class 16
+Armor Class 13
 
-Chain mail 16
+Inner Fire 13 · Agility +0
 
-Wearing: MaceLesser magic wandFine Chain mail of the Tiger
+Wearing: Robe or vestmentsMaceLesser magic wandPolished Ring of Command
 
 Racial traits
 
@@ -90,7 +90,7 @@ Skills
 ○ Persuasion -1
 Coins and items
 
-1g 50s 32c
+1g 50s 30c
 
 Holy symbol
 Blanket
@@ -102,8 +102,6 @@ Censer
 Vestments
 Waterskin
 Refreshing spring water ×4
-Moth-eaten gloves
-Robe or vestments
 Torch
 Apprentice's wand
 Manage inventory and shop

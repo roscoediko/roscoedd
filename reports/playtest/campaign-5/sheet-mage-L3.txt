@@ -39,7 +39,7 @@ Intellect
 17
 Spirit
 +1
-12
+13
 Presence
 +0
 10
@@ -51,7 +51,7 @@ Armor Class 15
 
 Frost Armor 13 · Agility +2
 
-Wearing: Robe or vestmentsQuarterstaffLesser magic wandFine Bracers of Healing
+Wearing: Robe or vestmentsQuarterstaffLesser magic wandPolished Belt of the Owl
 
 Racial traits
 
@@ -102,7 +102,7 @@ Parchment ×10
 Little bag of sand
 Small knife
 Runes of Teleportation ×2
-Minor Healing Potion
+Torn hide scrap
 Torch
 Apprentice's wand
 Manage inventory and shop

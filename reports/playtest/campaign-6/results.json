@@ -204,7 +204,7 @@
       "section": "Fight 1 (level 1)",
       "name": "Fight 1: the monsters join the turn order",
       "ok": true,
-      "detail": "Kobold Laborer 1 (HP 20, AC 11), Kobold Laborer 2 (HP 20, AC 11), Kobold Laborer 3 (HP 20, AC 11), Kobold Laborer 4 (HP 20, AC 11), Kobold Laborer 5 (HP 20, AC 11), Kobold Laborer 6 (HP 20, AC 11)"
+      "detail": "Bristleback Boar 1 (HP 20, AC 11), Bristleback Boar 2 (HP 20, AC 11), Bristleback Boar 3 (HP 20, AC 11), Bristleback Boar 4 (HP 20, AC 11), Bristleback Boar 5 (HP 20, AC 11), Bristleback Boar 6 (HP 20, AC 11)"
     },
     {
       "section": "Fight 1 (level 1)",
@@ -222,7 +222,37 @@
       "section": "Fight 1 (level 1)",
       "name": "Fight 1: the order runs from highest initiative down",
       "ok": true,
-      "detail": "Thalanir Moonsong 19, Pip Sparkwhistle 17, Aldric Brightwater 14, Kobold Laborer 1 11, Kobold Laborer 2 11, Kobold Laborer 3 11, Kobold Laborer 4 11, Kobold Laborer 5 11, Kobold Laborer 6 11, Sylvara Nightbloom 7, Brenna Coppervein 5"
+      "detail": "Aldric Brightwater 20, Bristleback Boar 1 18, Bristleback Boar 2 18, Bristleback Boar 3 18, Bristleback Boar 4 18, Bristleback Boar 5 18, Bristleback Boar 6 18, Thalanir Moonsong 18, Sylvara Nightbloom 15, Brenna Coppervein 10, Pip Sparkwhistle 7"
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "name": "Aldric Brightwater moves 2 squares diagonally on the map",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "name": "Aldric Brightwater: the map counts 15 ft for two diagonal squares (5 + 10)",
+      "ok": true,
+      "detail": "app 15, rules 15"
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "name": "Fight 1: Bristleback Boar 2 hits Sylvara Nightbloom for 9; it lands on their sheet",
+      "ok": true,
+      "detail": "10 → 1"
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "name": "Fight 1: Bristleback Boar 3 hits Brenna Coppervein for 8; it lands on their sheet",
+      "ok": true,
+      "detail": "9 → 1"
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "name": "Fight 1: Bristleback Boar 6 hits Aldric Brightwater for 12; it lands on their sheet",
+      "ok": true,
+      "detail": "12 → 0"
     },
     {
       "section": "Fight 1 (level 1)",
@@ -238,15 +268,51 @@
     },
     {
       "section": "Fight 1 (level 1)",
-      "name": "Fight 1: Thalanir Moonsong's Wrath costs 3 Mana",
+      "name": "Thalanir Moonsong's Healing Touch heals Aldric Brightwater for 11",
       "ok": true,
-      "detail": "app 3, rules 3"
+      "detail": "0 → 11 (max 12)"
     },
     {
       "section": "Fight 1 (level 1)",
-      "name": "Kobold Laborer 1 takes 2 (20 → 18 HP)",
+      "name": "Sylvara Nightbloom moves 2 squares diagonally on the map",
       "ok": true,
       "detail": ""
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "name": "Sylvara Nightbloom: the map counts 15 ft for two diagonal squares (5 + 10)",
+      "ok": true,
+      "detail": "app 15, rules 15"
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "name": "Fight 1: Sylvara Nightbloom's Sinister Strike costs 4 Energy",
+      "ok": true,
+      "detail": "app 4, rules 4"
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "name": "Bristleback Boar 1 takes 10 (20 → 10 HP)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "name": "Brenna Coppervein moves 2 squares diagonally on the map",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "name": "Brenna Coppervein: the map counts 15 ft for two diagonal squares (5 + 10)",
+      "ok": true,
+      "detail": "app 15, rules 15"
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "name": "Brenna Coppervein's Lesser Heal heals Brenna Coppervein for 12",
+      "ok": true,
+      "detail": "1 → 9 (max 9)"
     },
     {
       "section": "Fight 1 (level 1)",
@@ -268,75 +334,33 @@
     },
     {
       "section": "Fight 1 (level 1)",
-      "name": "Kobold Laborer 1 takes 8 (18 → 10 HP)",
+      "name": "Bristleback Boar 1 takes 8 (10 → 2 HP)",
       "ok": true,
       "detail": ""
     },
     {
       "section": "Fight 1 (level 1)",
-      "name": "Aldric Brightwater moves 2 squares diagonally on the map",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "section": "Fight 1 (level 1)",
-      "name": "Aldric Brightwater: the map counts 15 ft for two diagonal squares (5 + 10)",
-      "ok": true,
-      "detail": "app 15, rules 15"
-    },
-    {
-      "section": "Fight 1 (level 1)",
-      "name": "Kobold Laborer 1 takes 8 (10 → 2 HP)",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "section": "Fight 1 (level 1)",
-      "name": "Fight 1: Kobold Laborer 2 hits Pip Sparkwhistle for 4; it lands on their sheet",
-      "ok": true,
-      "detail": "8 → 4"
-    },
-    {
-      "section": "Fight 1 (level 1)",
-      "name": "Fight 1: Kobold Laborer 5 hits Aldric Brightwater for 9; it lands on their sheet",
-      "ok": true,
-      "detail": "12 → 3"
-    },
-    {
-      "section": "Fight 1 (level 1)",
-      "name": "Sylvara Nightbloom moves 2 squares diagonally on the map",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "section": "Fight 1 (level 1)",
-      "name": "Sylvara Nightbloom: the map counts 15 ft for two diagonal squares (5 + 10)",
-      "ok": true,
-      "detail": "app 15, rules 15"
-    },
-    {
-      "section": "Fight 1 (level 1)",
-      "name": "Fight 1: Sylvara Nightbloom's Sinister Strike costs 4 Energy (a miss still costs it)",
+      "name": "Fight 1: Aldric Brightwater's Mana at the start of the turn (didn't spend Mana)",
       "ok": true,
       "detail": "app 4, rules 4"
     },
     {
       "section": "Fight 1 (level 1)",
-      "name": "Brenna Coppervein moves 2 squares diagonally on the map",
+      "name": "Aldric Brightwater's Holy Light heals Sylvara Nightbloom for 3",
       "ok": true,
-      "detail": ""
+      "detail": "1 → 4 (max 10)"
     },
     {
       "section": "Fight 1 (level 1)",
-      "name": "Brenna Coppervein: the map counts 15 ft for two diagonal squares (5 + 10)",
+      "name": "Fight 1: Bristleback Boar 2 hits Aldric Brightwater for 7; it lands on their sheet",
       "ok": true,
-      "detail": "app 15, rules 15"
+      "detail": "11 → 4"
     },
     {
       "section": "Fight 1 (level 1)",
-      "name": "Brenna Coppervein's Lesser Heal heals Aldric Brightwater for 12",
+      "name": "Fight 1: Bristleback Boar 5 hits Pip Sparkwhistle for 6; it lands on their sheet",
       "ok": true,
-      "detail": "3 → 12 (max 12)"
+      "detail": "8 → 2"
     },
     {
       "section": "Fight 1 (level 1)",
@@ -346,9 +370,39 @@
     },
     {
       "section": "Fight 1 (level 1)",
-      "name": "Thalanir Moonsong's Healing Touch heals Pip Sparkwhistle for 12",
+      "name": "Thalanir Moonsong's Healing Touch heals Pip Sparkwhistle for 10",
       "ok": true,
-      "detail": "4 → 8 (max 8)"
+      "detail": "2 → 8 (max 8)"
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "name": "Fight 1: Sylvara Nightbloom regains 6 Energy at the start of the turn",
+      "ok": true,
+      "detail": "app 10, rules 10"
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "name": "Fight 1: Sylvara Nightbloom's Sinister Strike costs 4 Energy",
+      "ok": true,
+      "detail": "app 4, rules 4"
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "name": "Bristleback Boar 1 takes 10 (2 → 0 HP)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "name": "Fight 1: Brenna Coppervein's Mana at the start of the turn (spent Mana last turn)",
+      "ok": true,
+      "detail": "app 8, rules 8"
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "name": "Brenna Coppervein's Lesser Heal heals Aldric Brightwater for 14",
+      "ok": true,
+      "detail": "4 → 12 (max 12)"
     },
     {
       "section": "Fight 1 (level 1)",
@@ -364,237 +418,45 @@
     },
     {
       "section": "Fight 1 (level 1)",
-      "name": "Kobold Laborer 1 takes 6 (2 → 0 HP)",
+      "name": "Bristleback Boar 2 takes 22 (20 → 0 HP)",
       "ok": true,
       "detail": ""
     },
     {
       "section": "Fight 1 (level 1)",
-      "name": "Fight 1: Aldric Brightwater's Mana at the start of the turn (didn't spend Mana)",
-      "ok": true,
-      "detail": "app 4, rules 4"
-    },
-    {
-      "section": "Fight 1 (level 1)",
-      "name": "Kobold Laborer 2 takes 10 (20 → 10 HP)",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "section": "Fight 1 (level 1)",
-      "name": "Fight 1: Kobold Laborer 5 hits Brenna Coppervein for 9; it lands on their sheet",
-      "ok": true,
-      "detail": "9 → 0"
-    },
-    {
-      "section": "Fight 1 (level 1)",
-      "name": "Fight 1: Sylvara Nightbloom regains 6 Energy at the start of the turn",
-      "ok": true,
-      "detail": "app 10, rules 10"
-    },
-    {
-      "section": "Fight 1 (level 1)",
-      "name": "Fight 1: Sylvara Nightbloom's Sinister Strike costs 4 Energy",
-      "ok": true,
-      "detail": "app 4, rules 4"
-    },
-    {
-      "section": "Fight 1 (level 1)",
-      "name": "Kobold Laborer 2 takes 9 (10 → 1 HP)",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "section": "Fight 1 (level 1)",
-      "name": "Fight 1: Brenna Coppervein's Mana at the start of the turn (spent Mana last turn)",
-      "ok": true,
-      "detail": "app 8, rules 8"
-    },
-    {
-      "section": "Fight 1 (level 1)",
-      "name": "Fight 1: Thalanir Moonsong's Mana at the start of the turn (spent Mana last turn)",
-      "ok": true,
-      "detail": "app 7, rules 7"
-    },
-    {
-      "section": "Fight 1 (level 1)",
-      "name": "Thalanir Moonsong's Healing Touch heals Brenna Coppervein for 14",
-      "ok": true,
-      "detail": "0 → 9 (max 9)"
-    },
-    {
-      "section": "Fight 1 (level 1)",
-      "name": "Fight 1: Pip Sparkwhistle's Mana at the start of the turn (spent Mana last turn)",
-      "ok": true,
-      "detail": "app 11, rules 11"
-    },
-    {
-      "section": "Fight 1 (level 1)",
-      "name": "Fight 1: Pip Sparkwhistle's Fireball costs 2 Mana",
-      "ok": true,
-      "detail": "app 2, rules 2"
-    },
-    {
-      "section": "Fight 1 (level 1)",
-      "name": "Kobold Laborer 2 takes 17 (1 → 0 HP)",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "section": "Fight 1 (level 1)",
-      "name": "Fight 1: Aldric Brightwater's Mana at the start of the turn (didn't spend Mana)",
-      "ok": true,
-      "detail": "app 4, rules 4"
-    },
-    {
-      "section": "Fight 1 (level 1)",
-      "name": "Kobold Laborer 3 takes 11 (20 → 9 HP)",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "section": "Fight 1 (level 1)",
-      "name": "Fight 1: Kobold Laborer 4 hits Aldric Brightwater for 7; it lands on their sheet",
-      "ok": true,
-      "detail": "12 → 5"
-    },
-    {
-      "section": "Fight 1 (level 1)",
-      "name": "Fight 1: Sylvara Nightbloom regains 6 Energy at the start of the turn",
-      "ok": true,
-      "detail": "app 10, rules 10"
-    },
-    {
-      "section": "Fight 1 (level 1)",
-      "name": "Fight 1: Sylvara Nightbloom's Sinister Strike costs 4 Energy",
-      "ok": true,
-      "detail": "app 4, rules 4"
-    },
-    {
-      "section": "Fight 1 (level 1)",
-      "name": "Kobold Laborer 3 takes 7 (9 → 2 HP)",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "section": "Fight 1 (level 1)",
-      "name": "Fight 1: Brenna Coppervein's Mana at the start of the turn (didn't spend Mana)",
-      "ok": true,
-      "detail": "app 10, rules 10"
-    },
-    {
-      "section": "Fight 1 (level 1)",
-      "name": "Brenna Coppervein's Lesser Heal heals Aldric Brightwater for 19",
-      "ok": true,
-      "detail": "5 → 12 (max 12)"
-    },
-    {
-      "section": "Fight 1 (level 1)",
-      "name": "Fight 1: Thalanir Moonsong's Mana at the start of the turn (spent Mana last turn)",
-      "ok": true,
-      "detail": "app 4, rules 4"
-    },
-    {
-      "section": "Fight 1 (level 1)",
-      "name": "Fight 1: Thalanir Moonsong's Wrath costs 3 Mana (a miss still costs it)",
-      "ok": true,
-      "detail": "app 3, rules 3"
-    },
-    {
-      "section": "Fight 1 (level 1)",
-      "name": "Fight 1: Pip Sparkwhistle's Mana at the start of the turn (spent Mana last turn)",
-      "ok": true,
-      "detail": "app 9, rules 9"
-    },
-    {
-      "section": "Fight 1 (level 1)",
-      "name": "Fight 1: Pip Sparkwhistle's Fireball costs 2 Mana (a miss still costs it)",
-      "ok": true,
-      "detail": "app 2, rules 2"
-    },
-    {
-      "section": "Fight 1 (level 1)",
-      "name": "Fight 1: Aldric Brightwater's Mana at the start of the turn (didn't spend Mana)",
-      "ok": true,
-      "detail": "app 4, rules 4"
-    },
-    {
-      "section": "Fight 1 (level 1)",
-      "name": "Fight 1: Kobold Laborer 3 hits Aldric Brightwater for 11; it lands on their sheet",
-      "ok": true,
-      "detail": "12 → 1"
-    },
-    {
-      "section": "Fight 1 (level 1)",
-      "name": "Fight 1: Sylvara Nightbloom regains 6 Energy at the start of the turn",
-      "ok": true,
-      "detail": "app 10, rules 10"
-    },
-    {
-      "section": "Fight 1 (level 1)",
-      "name": "Fight 1: Sylvara Nightbloom's Sinister Strike costs 4 Energy",
-      "ok": true,
-      "detail": "app 4, rules 4"
-    },
-    {
-      "section": "Fight 1 (level 1)",
-      "name": "Kobold Laborer 3 takes 8 (2 → 0 HP)",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "section": "Fight 1 (level 1)",
-      "name": "Fight 1: Brenna Coppervein's Mana at the start of the turn (spent Mana last turn)",
-      "ok": true,
-      "detail": "app 8, rules 8"
-    },
-    {
-      "section": "Fight 1 (level 1)",
-      "name": "Brenna Coppervein's Lesser Heal heals Aldric Brightwater for 17",
-      "ok": true,
-      "detail": "1 → 12 (max 12)"
-    },
-    {
-      "section": "Fight 1 (level 1)",
-      "name": "Fight 1: Thalanir Moonsong's Mana at the start of the turn (spent Mana last turn)",
+      "name": "Fight 1: Aldric Brightwater's Mana at the start of the turn (spent Mana last turn)",
       "ok": true,
       "detail": "app 1, rules 1"
     },
     {
       "section": "Fight 1 (level 1)",
-      "name": "Fight 1: Pip Sparkwhistle's Mana at the start of the turn (spent Mana last turn)",
-      "ok": true,
-      "detail": "app 7, rules 7"
-    },
-    {
-      "section": "Fight 1 (level 1)",
-      "name": "Fight 1: Pip Sparkwhistle's Fireball costs 2 Mana (a miss still costs it)",
-      "ok": true,
-      "detail": "app 2, rules 2"
-    },
-    {
-      "section": "Fight 1 (level 1)",
-      "name": "Fight 1: Aldric Brightwater's Mana at the start of the turn (didn't spend Mana)",
-      "ok": true,
-      "detail": "app 4, rules 4"
-    },
-    {
-      "section": "Fight 1 (level 1)",
-      "name": "Kobold Laborer 4 takes 8 (20 → 12 HP)",
+      "name": "Bristleback Boar 3 takes 11 (20 → 9 HP)",
       "ok": true,
       "detail": ""
     },
     {
       "section": "Fight 1 (level 1)",
-      "name": "Fight 1: Kobold Laborer 4 hits Aldric Brightwater for 8; it lands on their sheet",
+      "name": "Fight 1: Bristleback Boar 5 hits Aldric Brightwater for 7; it lands on their sheet",
       "ok": true,
-      "detail": "12 → 4"
+      "detail": "12 → 5"
     },
     {
       "section": "Fight 1 (level 1)",
-      "name": "Fight 1: Kobold Laborer 5 hits Brenna Coppervein for 9; it lands on their sheet",
+      "name": "Fight 1: Bristleback Boar 6 hits Thalanir Moonsong for 5; it lands on their sheet",
       "ok": true,
-      "detail": "9 → 0"
+      "detail": "10 → 5"
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "name": "Fight 1: Thalanir Moonsong's Mana at the start of the turn (spent Mana last turn)",
+      "ok": true,
+      "detail": "app 7, rules 7"
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "name": "Thalanir Moonsong's Healing Touch heals Sylvara Nightbloom for 19",
+      "ok": true,
+      "detail": "4 → 10 (max 10)"
     },
     {
       "section": "Fight 1 (level 1)",
@@ -610,7 +472,7 @@
     },
     {
       "section": "Fight 1 (level 1)",
-      "name": "Kobold Laborer 4 takes 10 (12 → 2 HP)",
+      "name": "Bristleback Boar 3 takes 10 (9 → 0 HP)",
       "ok": true,
       "detail": ""
     },
@@ -622,21 +484,15 @@
     },
     {
       "section": "Fight 1 (level 1)",
-      "name": "Fight 1: Thalanir Moonsong's Mana at the start of the turn (didn't spend Mana)",
+      "name": "Brenna Coppervein's Lesser Heal heals Thalanir Moonsong for 16",
       "ok": true,
-      "detail": "app 4, rules 4"
-    },
-    {
-      "section": "Fight 1 (level 1)",
-      "name": "Thalanir Moonsong's Healing Touch heals Brenna Coppervein for 7",
-      "ok": true,
-      "detail": "0 → 7 (max 9)"
+      "detail": "5 → 10 (max 10)"
     },
     {
       "section": "Fight 1 (level 1)",
       "name": "Fight 1: Pip Sparkwhistle's Mana at the start of the turn (spent Mana last turn)",
       "ok": true,
-      "detail": "app 5, rules 5"
+      "detail": "app 11, rules 11"
     },
     {
       "section": "Fight 1 (level 1)",
@@ -648,13 +504,163 @@
       "section": "Fight 1 (level 1)",
       "name": "Fight 1: Aldric Brightwater's Mana at the start of the turn (didn't spend Mana)",
       "ok": true,
+      "detail": "app 2, rules 2"
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "name": "Bristleback Boar 4 takes 8 (20 → 12 HP)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "name": "Fight 1: Bristleback Boar 5 hits Aldric Brightwater for 7; it lands on their sheet",
+      "ok": true,
+      "detail": "5 → 0"
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "name": "Fight 1: Bristleback Boar 6 hits Sylvara Nightbloom for 9; it lands on their sheet",
+      "ok": true,
+      "detail": "10 → 1"
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "name": "Fight 1: Thalanir Moonsong's Mana at the start of the turn (spent Mana last turn)",
+      "ok": true,
       "detail": "app 4, rules 4"
     },
     {
       "section": "Fight 1 (level 1)",
-      "name": "Aldric Brightwater's Holy Light heals Aldric Brightwater for 7",
+      "name": "Thalanir Moonsong's Healing Touch heals Aldric Brightwater for 7",
       "ok": true,
-      "detail": "4 → 11 (max 12)"
+      "detail": "0 → 7 (max 12)"
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "name": "Fight 1: Sylvara Nightbloom regains 6 Energy at the start of the turn",
+      "ok": true,
+      "detail": "app 10, rules 10"
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "name": "Fight 1: Sylvara Nightbloom's Sinister Strike costs 4 Energy",
+      "ok": true,
+      "detail": "app 4, rules 4"
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "name": "Bristleback Boar 4 takes 11 (12 → 1 HP)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "name": "Fight 1: Brenna Coppervein's Mana at the start of the turn (spent Mana last turn)",
+      "ok": true,
+      "detail": "app 4, rules 4"
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "name": "Brenna Coppervein's Lesser Heal heals Sylvara Nightbloom for 13",
+      "ok": true,
+      "detail": "1 → 10 (max 10)"
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "name": "Fight 1: Pip Sparkwhistle's Mana at the start of the turn (spent Mana last turn)",
+      "ok": true,
+      "detail": "app 9, rules 9"
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "name": "Fight 1: Pip Sparkwhistle's Fireball costs 2 Mana",
+      "ok": true,
+      "detail": "app 2, rules 2"
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "name": "Bristleback Boar 4 takes 9 (1 → 0 HP)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "name": "Fight 1: Aldric Brightwater's Mana at the start of the turn (didn't spend Mana)",
+      "ok": true,
+      "detail": "app 3, rules 3"
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "name": "Bristleback Boar 5 takes 7 (20 → 13 HP)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "name": "Fight 1: Thalanir Moonsong's Mana at the start of the turn (spent Mana last turn)",
+      "ok": true,
+      "detail": "app 1, rules 1"
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "name": "Fight 1: Sylvara Nightbloom regains 6 Energy at the start of the turn",
+      "ok": true,
+      "detail": "app 10, rules 10"
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "name": "Fight 1: Sylvara Nightbloom's Sinister Strike costs 4 Energy",
+      "ok": true,
+      "detail": "app 4, rules 4"
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "name": "Bristleback Boar 5 takes 8 (13 → 5 HP)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "name": "Fight 1: Brenna Coppervein's Mana at the start of the turn (spent Mana last turn)",
+      "ok": true,
+      "detail": "app 2, rules 2"
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "name": "Bristleback Boar 5 takes 1 (5 → 4 HP)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "name": "Fight 1: Pip Sparkwhistle's Mana at the start of the turn (spent Mana last turn)",
+      "ok": true,
+      "detail": "app 7, rules 7"
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "name": "Fight 1: Pip Sparkwhistle's Fireball costs 2 Mana",
+      "ok": true,
+      "detail": "app 2, rules 2"
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "name": "Bristleback Boar 5 takes 11 (4 → 0 HP)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "name": "Fight 1: Aldric Brightwater's Mana at the start of the turn (didn't spend Mana)",
+      "ok": true,
+      "detail": "app 4, rules 4"
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "name": "Bristleback Boar 6 takes 7 (20 → 13 HP)",
+      "ok": true,
+      "detail": ""
     },
     {
       "section": "Fight 1 (level 1)",
@@ -666,7 +672,7 @@
       "section": "Fight 1 (level 1)",
       "name": "Fight 1: players see the fallen monsters as Down",
       "ok": true,
-      "detail": "3 down"
+      "detail": "5 down"
     },
     {
       "section": "Loot",
@@ -700,61 +706,49 @@
     },
     {
       "section": "Loot",
-      "name": "Thalanir Moonsong gets the Bent spoon",
+      "name": "Thalanir Moonsong gets the Splintered tusk",
       "ok": true,
       "detail": ""
     },
     {
       "section": "Loot",
-      "name": "Pip Sparkwhistle gets the Greataxe",
+      "name": "Pip Sparkwhistle gets the Splintered tusk",
       "ok": true,
       "detail": ""
     },
     {
       "section": "Loot",
-      "name": "Aldric Brightwater gets the Minor Healing Potion",
+      "name": "Aldric Brightwater gets the Matted fur",
       "ok": true,
       "detail": ""
     },
     {
       "section": "Loot",
-      "name": "Brenna Coppervein gets the Moth-eaten gloves",
+      "name": "Brenna Coppervein gets the Polished Ring of Command",
       "ok": true,
       "detail": ""
     },
     {
       "section": "Loot",
-      "name": "Sylvara Nightbloom gets the Cloth I",
+      "name": "Sylvara Nightbloom gets the Rough Robe of the Bear",
       "ok": true,
       "detail": ""
     },
     {
       "section": "Loot",
-      "name": "Thalanir Moonsong gets the Polished Pauldrons of the Owl",
+      "name": "Thalanir Moonsong gets the Rough Chain shirt of Healing",
       "ok": true,
       "detail": ""
     },
     {
       "section": "Loot",
-      "name": "Pip Sparkwhistle gets the Polished Hide of the Owl",
+      "name": "Pip Sparkwhistle gets the Fine Shield of the Owl",
       "ok": true,
       "detail": ""
     },
     {
       "section": "Loot",
-      "name": "Aldric Brightwater gets the Worn Talisman of the Tiger",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "section": "Loot",
-      "name": "Brenna Coppervein gets the Fine Chain mail of the Tiger",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "section": "Loot",
-      "name": "Sylvara Nightbloom gets the Worn Charm of the Whale",
+      "name": "Aldric Brightwater gets the Rough Cloak of the Tiger",
       "ok": true,
       "detail": ""
     },
@@ -762,7 +756,7 @@
       "section": "Loot",
       "name": "the coins are split between the party (within a copper or two of rounding)",
       "ok": true,
-      "detail": "19c of 19c"
+      "detail": "6c of 6c"
     },
     {
       "section": "Loot",
@@ -772,69 +766,69 @@
     },
     {
       "section": "Equipping the new gear",
-      "name": "Thalanir Moonsong puts on the Polished Pauldrons of the Owl (shoulders)",
+      "name": "Brenna Coppervein puts on the Polished Ring of Command (ring)",
       "ok": true,
       "detail": ""
     },
     {
       "section": "Equipping the new gear",
-      "name": "Thalanir Moonsong's Intellect goes up by 1 from the Polished Pauldrons of the Owl",
+      "name": "Brenna Coppervein's Presence goes up by 1 from the Polished Ring of Command",
       "ok": true,
       "detail": "app 1, rules 1"
     },
     {
       "section": "Equipping the new gear",
-      "name": "Pip Sparkwhistle puts on the Polished Hide of the Owl (chest)",
+      "name": "Sylvara Nightbloom puts on the Rough Robe of the Bear (chest)",
       "ok": true,
       "detail": ""
     },
     {
       "section": "Equipping the new gear",
-      "name": "Pip Sparkwhistle's Spirit goes up by 1 from the Polished Hide of the Owl",
+      "name": "Sylvara Nightbloom's Strength goes up by 1 from the Rough Robe of the Bear",
       "ok": true,
       "detail": "app 1, rules 1"
     },
     {
       "section": "Equipping the new gear",
-      "name": "Pip Sparkwhistle puts the Robe or vestments back on",
+      "name": "Sylvara Nightbloom puts the Leather armor back on",
       "ok": true,
       "detail": ""
     },
     {
       "section": "Equipping the new gear",
-      "name": "Pip Sparkwhistle's AC is back",
+      "name": "Sylvara Nightbloom's AC is back",
       "ok": true,
       "detail": "app 15, rules 15"
     },
     {
       "section": "Equipping the new gear",
-      "name": "Aldric Brightwater puts on the Worn Talisman of the Tiger (trinket)",
+      "name": "Thalanir Moonsong puts on the Rough Chain shirt of Healing (chest)",
       "ok": true,
       "detail": ""
     },
     {
       "section": "Equipping the new gear",
-      "name": "Aldric Brightwater's Agility goes up by 1 from the Worn Talisman of the Tiger",
-      "ok": true,
-      "detail": "app 1, rules 1"
-    },
-    {
-      "section": "Equipping the new gear",
-      "name": "Brenna Coppervein puts on the Fine Chain mail of the Tiger (chest)",
+      "name": "Pip Sparkwhistle puts on the Fine Shield of the Owl (shield)",
       "ok": true,
       "detail": ""
     },
     {
       "section": "Equipping the new gear",
-      "name": "Brenna Coppervein's Agility goes up by 1 from the Fine Chain mail of the Tiger",
+      "name": "Pip Sparkwhistle's Spirit goes up by 1 from the Fine Shield of the Owl",
       "ok": true,
       "detail": "app 1, rules 1"
     },
     {
       "section": "Equipping the new gear",
-      "name": "ran without crashing",
-      "ok": false,
-      "detail": "locator.click: Timeout 30000ms exceeded."
+      "name": "Aldric Brightwater puts on the Rough Cloak of the Tiger (back)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Equipping the new gear",
+      "name": "Aldric Brightwater's Agility goes up by 1 from the Rough Cloak of the Tiger",
+      "ok": true,
+      "detail": "app 1, rules 1"
     },
     {
       "section": "Shopping for new gear",
@@ -976,7 +970,7 @@
     },
     {
       "section": "Shopping for new gear",
-      "name": "Aldric Brightwater's AC in the Banded mail (17 + Agility 0 + 2)",
+      "name": "Aldric Brightwater's AC in the Banded mail (17 + Agility 0 + shield 2)",
       "ok": true,
       "detail": "app 19, rules 19"
     },
@@ -1007,20 +1001,26 @@
     {
       "section": "Shopping for new gear",
       "name": "Sylvara Nightbloom buys a torch for 1c",
-      "ok": false,
-      "detail": "app none, rules 1"
+      "ok": true,
+      "detail": "app 1, rules 1"
     },
     {
       "section": "Shopping for new gear",
       "name": "Sylvara Nightbloom buys a Reinforced leather for its Chapter 6 price",
-      "ok": false,
-      "detail": "app none, rules 4500"
+      "ok": true,
+      "detail": "app 4500, rules 4500"
     },
     {
       "section": "Shopping for new gear",
-      "name": "ran without crashing",
-      "ok": false,
-      "detail": "Cannot read properties of undefined (reading 'find')"
+      "name": "Sylvara Nightbloom puts on the Reinforced leather",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Shopping for new gear",
+      "name": "Sylvara Nightbloom's AC in the Reinforced leather (12 + Agility 3 + 1)",
+      "ok": true,
+      "detail": "app 16, rules 16"
     },
     {
       "section": "Leveling up to 3, with talents in one spec",
@@ -1092,7 +1092,7 @@
       "section": "Leveling up to 3, with talents in one spec",
       "name": "Thalanir Moonsong: level 3 Mana maximum",
       "ok": true,
-      "detail": "app 1 / 17 Mana, rules …/ 17 Mana"
+      "detail": "app 4 / 17 Mana, rules …/ 17 Mana"
     },
     {
       "section": "Leveling up to 3, with talents in one spec",
@@ -1104,7 +1104,7 @@
       "section": "Leveling up to 3, with talents in one spec",
       "name": "Pip Sparkwhistle: level 3 Mana maximum",
       "ok": true,
-      "detail": "app 3 / 21 Mana, rules …/ 21 Mana"
+      "detail": "app 5 / 21 Mana, rules …/ 21 Mana"
     },
     {
       "section": "Leveling up to 3, with talents in one spec",
@@ -1116,7 +1116,7 @@
       "section": "Leveling up to 3, with talents in one spec",
       "name": "Aldric Brightwater: level 3 Mana maximum",
       "ok": true,
-      "detail": "app 1 / 4 Mana, rules …/ 4 Mana"
+      "detail": "app 4 / 4 Mana, rules …/ 4 Mana"
     },
     {
       "section": "Leveling up to 3, with talents in one spec",
@@ -1128,7 +1128,7 @@
       "section": "Leveling up to 3, with talents in one spec",
       "name": "Brenna Coppervein: level 3 Mana maximum",
       "ok": true,
-      "detail": "app 8 / 16 Mana, rules …/ 16 Mana"
+      "detail": "app 4 / 16 Mana, rules …/ 16 Mana"
     },
     {
       "section": "Leveling up to 3, with talents in one spec",
@@ -1146,7 +1146,7 @@
       "section": "Fight 2 (level 3)",
       "name": "Fight 2: the monsters join the turn order",
       "ok": true,
-      "detail": "Venom Spitter (HP 29, AC 12), Webwood Lurker 1 (HP 31, AC 12), Webwood Lurker 2 (HP 31, AC 12), Webwood Lurker 3 (HP 31, AC 12), Webwood Lurker 4 (HP 31, AC 12), Webwood Lurker 5 (HP 31, AC 12)"
+      "detail": "Defias Highwayman (HP 29, AC 12), Defias Wizard (HP 27, AC 11), Defias Footpad 1 (HP 31, AC 12), Defias Footpad 2 (HP 31, AC 12), Defias Footpad 3 (HP 31, AC 12), Defias Thug (HP 43, AC 11)"
     },
     {
       "section": "Fight 2 (level 3)",
@@ -1164,43 +1164,13 @@
       "section": "Fight 2 (level 3)",
       "name": "Fight 2: the order runs from highest initiative down",
       "ok": true,
-      "detail": "Venom Spitter 18, Brenna Coppervein 16, Pip Sparkwhistle 15, Webwood Lurker 1 15, Webwood Lurker 2 15, Webwood Lurker 3 15, Webwood Lurker 4 15, Webwood Lurker 5 15, Sylvara Nightbloom 10, Aldric Brightwater 8, Thalanir Moonsong 8"
+      "detail": "Pip Sparkwhistle 20, Sylvara Nightbloom 18, Defias Highwayman 14, Defias Wizard 13, Defias Footpad 1 8, Defias Footpad 2 8, Defias Footpad 3 8, Brenna Coppervein 7, Defias Thug 7, Thalanir Moonsong 5, Aldric Brightwater 1"
     },
     {
       "section": "Fight 2 (level 3)",
-      "name": "Fight 2: Brenna Coppervein's Smite costs 3 Mana",
+      "name": "Fight 2: Pip Sparkwhistle's Frostbolt costs 3 Mana (a miss still costs it)",
       "ok": true,
       "detail": "app 3, rules 3"
-    },
-    {
-      "section": "Fight 2 (level 3)",
-      "name": "Venom Spitter takes 12 (29 → 17 HP)",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "section": "Fight 2 (level 3)",
-      "name": "Fight 2: Pip Sparkwhistle's Frostbolt costs 3 Mana",
-      "ok": true,
-      "detail": "app 3, rules 3"
-    },
-    {
-      "section": "Fight 2 (level 3)",
-      "name": "Venom Spitter takes 8 (17 → 9 HP)",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "section": "Fight 2 (level 3)",
-      "name": "Fight 2: Webwood Lurker 1 hits Aldric Brightwater for 15; it lands on their sheet",
-      "ok": true,
-      "detail": "28 → 13"
-    },
-    {
-      "section": "Fight 2 (level 3)",
-      "name": "Fight 2: Webwood Lurker 5 hits Pip Sparkwhistle for 14; it lands on their sheet",
-      "ok": true,
-      "detail": "20 → 6"
     },
     {
       "section": "Fight 2 (level 3)",
@@ -1210,39 +1180,33 @@
     },
     {
       "section": "Fight 2 (level 3)",
-      "name": "Venom Spitter takes 7 (9 → 2 HP)",
+      "name": "Defias Highwayman takes 10 (29 → 19 HP)",
       "ok": true,
       "detail": ""
     },
     {
       "section": "Fight 2 (level 3)",
-      "name": "Aldric Brightwater's Holy Light heals Pip Sparkwhistle for 9",
+      "name": "Fight 2: Defias Footpad 3 hits Pip Sparkwhistle for 14; it lands on their sheet",
       "ok": true,
-      "detail": "6 → 15 (max 20)"
+      "detail": "20 → 6"
     },
     {
       "section": "Fight 2 (level 3)",
-      "name": "Thalanir Moonsong's Healing Touch heals Aldric Brightwater for 13",
+      "name": "Brenna Coppervein's Lesser Heal heals Pip Sparkwhistle for 5",
       "ok": true,
-      "detail": "13 → 26 (max 28)"
+      "detail": "6 → 11 (max 20)"
     },
     {
       "section": "Fight 2 (level 3)",
-      "name": "Fight 2: Venom Spitter hits Aldric Brightwater for 13; it lands on their sheet",
+      "name": "Fight 2: Thalanir Moonsong's Moonfire costs 2 Mana",
       "ok": true,
-      "detail": "26 → 13"
+      "detail": "app 2, rules 2"
     },
     {
       "section": "Fight 2 (level 3)",
-      "name": "Fight 2: Brenna Coppervein's Mana at the start of the turn (spent Mana last turn)",
+      "name": "Defias Highwayman takes 2 (19 → 17 HP)",
       "ok": true,
-      "detail": "app 14, rules 14"
-    },
-    {
-      "section": "Fight 2 (level 3)",
-      "name": "Brenna Coppervein's Lesser Heal heals Aldric Brightwater for 16",
-      "ok": true,
-      "detail": "13 → 28 (max 28)"
+      "detail": ""
     },
     {
       "section": "Fight 2 (level 3)",
@@ -1258,15 +1222,9 @@
     },
     {
       "section": "Fight 2 (level 3)",
-      "name": "Venom Spitter takes 11 (2 → 0 HP)",
+      "name": "Defias Highwayman takes 13 (17 → 4 HP)",
       "ok": true,
       "detail": ""
-    },
-    {
-      "section": "Fight 2 (level 3)",
-      "name": "Fight 2: Webwood Lurker 5 hits Aldric Brightwater for 14; it lands on their sheet",
-      "ok": true,
-      "detail": "28 → 14"
     },
     {
       "section": "Fight 2 (level 3)",
@@ -1276,183 +1234,33 @@
     },
     {
       "section": "Fight 2 (level 3)",
-      "name": "Fight 2: Sylvara Nightbloom's Sinister Strike costs 4 Energy",
+      "name": "Fight 2: Sylvara Nightbloom's Sinister Strike costs 4 Energy (a miss still costs it)",
       "ok": true,
       "detail": "app 4, rules 4"
     },
     {
       "section": "Fight 2 (level 3)",
-      "name": "Webwood Lurker 1 takes 9 (31 → 22 HP)",
+      "name": "Fight 2: Defias Footpad 2 hits Aldric Brightwater for 16; it lands on their sheet",
       "ok": true,
-      "detail": ""
+      "detail": "28 → 12"
     },
     {
       "section": "Fight 2 (level 3)",
-      "name": "Fight 2: Aldric Brightwater's Mana at the start of the turn (spent Mana last turn)",
-      "ok": true,
-      "detail": "app 1, rules 1"
-    },
-    {
-      "section": "Fight 2 (level 3)",
-      "name": "Webwood Lurker 1 takes 9 (22 → 13 HP)",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "section": "Fight 2 (level 3)",
-      "name": "Fight 2: Thalanir Moonsong's Mana at the start of the turn (spent Mana last turn)",
+      "name": "Fight 2: Brenna Coppervein's Mana at the start of the turn (spent Mana last turn)",
       "ok": true,
       "detail": "app 14, rules 14"
     },
     {
       "section": "Fight 2 (level 3)",
-      "name": "Thalanir Moonsong's Healing Touch heals Aldric Brightwater for 16",
+      "name": "Brenna Coppervein's Lesser Heal heals Aldric Brightwater for 19",
       "ok": true,
-      "detail": "14 → 28 (max 28)"
+      "detail": "12 → 28 (max 28)"
     },
     {
       "section": "Fight 2 (level 3)",
-      "name": "Fight 2: Brenna Coppervein's Mana at the start of the turn (spent Mana last turn)",
-      "ok": true,
-      "detail": "app 12, rules 12"
-    },
-    {
-      "section": "Fight 2 (level 3)",
-      "name": "Fight 2: Brenna Coppervein's Smite costs 3 Mana (a miss still costs it)",
-      "ok": true,
-      "detail": "app 3, rules 3"
-    },
-    {
-      "section": "Fight 2 (level 3)",
-      "name": "Fight 2: Pip Sparkwhistle's Mana at the start of the turn (spent Mana last turn)",
+      "name": "Fight 2: Thalanir Moonsong's Mana at the start of the turn (spent Mana last turn)",
       "ok": true,
       "detail": "app 15, rules 15"
-    },
-    {
-      "section": "Fight 2 (level 3)",
-      "name": "Fight 2: Pip Sparkwhistle's Frostbolt costs 3 Mana",
-      "ok": true,
-      "detail": "app 3, rules 3"
-    },
-    {
-      "section": "Fight 2 (level 3)",
-      "name": "Webwood Lurker 1 takes 12 (13 → 1 HP)",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "section": "Fight 2 (level 3)",
-      "name": "Fight 2: Sylvara Nightbloom regains 6 Energy at the start of the turn",
-      "ok": true,
-      "detail": "app 10, rules 10"
-    },
-    {
-      "section": "Fight 2 (level 3)",
-      "name": "Fight 2: Sylvara Nightbloom's Sinister Strike costs 4 Energy",
-      "ok": true,
-      "detail": "app 4, rules 4"
-    },
-    {
-      "section": "Fight 2 (level 3)",
-      "name": "Webwood Lurker 1 takes 10 (1 → 0 HP)",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "section": "Fight 2 (level 3)",
-      "name": "Fight 2: Aldric Brightwater's Mana at the start of the turn (didn't spend Mana)",
-      "ok": true,
-      "detail": "app 2, rules 2"
-    },
-    {
-      "section": "Fight 2 (level 3)",
-      "name": "Webwood Lurker 2 takes 10 (31 → 21 HP)",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "section": "Fight 2 (level 3)",
-      "name": "Fight 2: Thalanir Moonsong's Mana at the start of the turn (spent Mana last turn)",
-      "ok": true,
-      "detail": "app 11, rules 11"
-    },
-    {
-      "section": "Fight 2 (level 3)",
-      "name": "Fight 2: Thalanir Moonsong's Moonfire costs 2 Mana (a miss still costs it)",
-      "ok": true,
-      "detail": "app 2, rules 2"
-    },
-    {
-      "section": "Fight 2 (level 3)",
-      "name": "Fight 2: Brenna Coppervein's Mana at the start of the turn (spent Mana last turn)",
-      "ok": true,
-      "detail": "app 10, rules 10"
-    },
-    {
-      "section": "Fight 2 (level 3)",
-      "name": "Fight 2: Brenna Coppervein's Smite costs 3 Mana",
-      "ok": true,
-      "detail": "app 3, rules 3"
-    },
-    {
-      "section": "Fight 2 (level 3)",
-      "name": "Webwood Lurker 2 takes 13 (21 → 8 HP)",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "section": "Fight 2 (level 3)",
-      "name": "Fight 2: Pip Sparkwhistle's Mana at the start of the turn (spent Mana last turn)",
-      "ok": true,
-      "detail": "app 12, rules 12"
-    },
-    {
-      "section": "Fight 2 (level 3)",
-      "name": "Fight 2: Pip Sparkwhistle's Frostbolt costs 3 Mana (a miss still costs it)",
-      "ok": true,
-      "detail": "app 3, rules 3"
-    },
-    {
-      "section": "Fight 2 (level 3)",
-      "name": "Fight 2: Webwood Lurker 4 hits Sylvara Nightbloom for 11; it lands on their sheet",
-      "ok": true,
-      "detail": "24 → 13"
-    },
-    {
-      "section": "Fight 2 (level 3)",
-      "name": "Fight 2: Webwood Lurker 5 hits Aldric Brightwater for 10; it lands on their sheet",
-      "ok": true,
-      "detail": "28 → 18"
-    },
-    {
-      "section": "Fight 2 (level 3)",
-      "name": "Fight 2: Sylvara Nightbloom regains 6 Energy at the start of the turn",
-      "ok": true,
-      "detail": "app 10, rules 10"
-    },
-    {
-      "section": "Fight 2 (level 3)",
-      "name": "Fight 2: Sylvara Nightbloom's Sinister Strike costs 4 Energy",
-      "ok": true,
-      "detail": "app 4, rules 4"
-    },
-    {
-      "section": "Fight 2 (level 3)",
-      "name": "Webwood Lurker 2 takes 13 (8 → 0 HP)",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "section": "Fight 2 (level 3)",
-      "name": "Fight 2: Aldric Brightwater's Mana at the start of the turn (didn't spend Mana)",
-      "ok": true,
-      "detail": "app 3, rules 3"
-    },
-    {
-      "section": "Fight 2 (level 3)",
-      "name": "Fight 2: Thalanir Moonsong's Mana at the start of the turn (spent Mana last turn)",
-      "ok": true,
-      "detail": "app 9, rules 9"
     },
     {
       "section": "Fight 2 (level 3)",
@@ -1462,51 +1270,27 @@
     },
     {
       "section": "Fight 2 (level 3)",
-      "name": "Webwood Lurker 3 takes 2 (31 → 29 HP)",
+      "name": "Defias Highwayman takes 2 (4 → 2 HP)",
       "ok": true,
       "detail": ""
     },
     {
       "section": "Fight 2 (level 3)",
-      "name": "Fight 2: Brenna Coppervein's Mana at the start of the turn (spent Mana last turn)",
+      "name": "Fight 2: Aldric Brightwater's Mana at the start of the turn (didn't spend Mana)",
       "ok": true,
-      "detail": "app 8, rules 8"
-    },
-    {
-      "section": "Fight 2 (level 3)",
-      "name": "Fight 2: Brenna Coppervein's Smite costs 3 Mana",
-      "ok": true,
-      "detail": "app 3, rules 3"
-    },
-    {
-      "section": "Fight 2 (level 3)",
-      "name": "Webwood Lurker 3 takes 10 (29 → 19 HP)",
-      "ok": true,
-      "detail": ""
+      "detail": "app 4, rules 4"
     },
     {
       "section": "Fight 2 (level 3)",
       "name": "Fight 2: Pip Sparkwhistle's Mana at the start of the turn (spent Mana last turn)",
       "ok": true,
-      "detail": "app 9, rules 9"
+      "detail": "app 15, rules 15"
     },
     {
       "section": "Fight 2 (level 3)",
-      "name": "Fight 2: Pip Sparkwhistle's Frostbolt costs 3 Mana",
+      "name": "Fight 2: Pip Sparkwhistle's Frostbolt costs 3 Mana (a miss still costs it)",
       "ok": true,
       "detail": "app 3, rules 3"
-    },
-    {
-      "section": "Fight 2 (level 3)",
-      "name": "Webwood Lurker 3 takes 8 (19 → 11 HP)",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "section": "Fight 2 (level 3)",
-      "name": "Fight 2: Webwood Lurker 4 hits Aldric Brightwater for 15; it lands on their sheet",
-      "ok": true,
-      "detail": "18 → 3"
     },
     {
       "section": "Fight 2 (level 3)",
@@ -1522,7 +1306,49 @@
     },
     {
       "section": "Fight 2 (level 3)",
-      "name": "Webwood Lurker 3 takes 12 (11 → 0 HP)",
+      "name": "Defias Highwayman takes 8 (2 → 0 HP)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Fight 2: Defias Footpad 1 hits Thalanir Moonsong for 16; it lands on their sheet",
+      "ok": true,
+      "detail": "24 → 8"
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Fight 2: Defias Footpad 2 hits Sylvara Nightbloom for 7; it lands on their sheet",
+      "ok": true,
+      "detail": "24 → 17"
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Fight 2: Brenna Coppervein's Mana at the start of the turn (spent Mana last turn)",
+      "ok": true,
+      "detail": "app 12, rules 12"
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Brenna Coppervein's Lesser Heal heals Thalanir Moonsong for 20",
+      "ok": true,
+      "detail": "8 → 24 (max 24)"
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Fight 2: Thalanir Moonsong's Mana at the start of the turn (spent Mana last turn)",
+      "ok": true,
+      "detail": "app 13, rules 13"
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Fight 2: Thalanir Moonsong's Moonfire costs 2 Mana",
+      "ok": true,
+      "detail": "app 2, rules 2"
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Defias Wizard takes 5 (27 → 22 HP)",
       "ok": true,
       "detail": ""
     },
@@ -1534,21 +1360,159 @@
     },
     {
       "section": "Fight 2 (level 3)",
-      "name": "Aldric Brightwater's Holy Light heals Aldric Brightwater for 3",
+      "name": "Defias Wizard takes 10 (22 → 12 HP)",
       "ok": true,
-      "detail": "3 → 6 (max 28)"
+      "detail": ""
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Fight 2: Pip Sparkwhistle's Mana at the start of the turn (spent Mana last turn)",
+      "ok": true,
+      "detail": "app 12, rules 12"
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Fight 2: Pip Sparkwhistle's Frostbolt costs 3 Mana",
+      "ok": true,
+      "detail": "app 3, rules 3"
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Defias Wizard takes 10 (12 → 2 HP)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Fight 2: Sylvara Nightbloom regains 6 Energy at the start of the turn",
+      "ok": true,
+      "detail": "app 10, rules 10"
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Fight 2: Sylvara Nightbloom's Sinister Strike costs 4 Energy (a miss still costs it)",
+      "ok": true,
+      "detail": "app 4, rules 4"
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Fight 2: Defias Wizard hits Aldric Brightwater for 8; it lands on their sheet",
+      "ok": true,
+      "detail": "28 → 20"
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Fight 2: Brenna Coppervein's Mana at the start of the turn (spent Mana last turn)",
+      "ok": true,
+      "detail": "app 10, rules 10"
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Fight 2: Brenna Coppervein's Smite costs 3 Mana",
+      "ok": true,
+      "detail": "app 3, rules 3"
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Defias Wizard takes 13 (2 → 0 HP)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Fight 2: Defias Thug hits Brenna Coppervein for 12; it lands on their sheet",
+      "ok": true,
+      "detail": "23 → 11"
     },
     {
       "section": "Fight 2 (level 3)",
       "name": "Fight 2: Thalanir Moonsong's Mana at the start of the turn (spent Mana last turn)",
       "ok": true,
-      "detail": "app 7, rules 7"
+      "detail": "app 11, rules 11"
     },
     {
       "section": "Fight 2 (level 3)",
-      "name": "Thalanir Moonsong's Healing Touch heals Aldric Brightwater for 12",
+      "name": "Thalanir Moonsong's Healing Touch heals Brenna Coppervein for 19",
       "ok": true,
-      "detail": "6 → 18 (max 28)"
+      "detail": "11 → 23 (max 23)"
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Fight 2: Aldric Brightwater's Mana at the start of the turn (didn't spend Mana)",
+      "ok": true,
+      "detail": "app 4, rules 4"
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Fight 2: Pip Sparkwhistle's Mana at the start of the turn (spent Mana last turn)",
+      "ok": true,
+      "detail": "app 9, rules 9"
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Fight 2: Pip Sparkwhistle's Frostbolt costs 3 Mana",
+      "ok": true,
+      "detail": "app 3, rules 3"
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Defias Footpad 1 takes 17 (31 → 14 HP)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Fight 2: Sylvara Nightbloom regains 6 Energy at the start of the turn",
+      "ok": true,
+      "detail": "app 10, rules 10"
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Fight 2: Sylvara Nightbloom's Sinister Strike costs 4 Energy (a miss still costs it)",
+      "ok": true,
+      "detail": "app 4, rules 4"
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Fight 2: Brenna Coppervein's Mana at the start of the turn (spent Mana last turn)",
+      "ok": true,
+      "detail": "app 8, rules 8"
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Fight 2: Brenna Coppervein's Smite costs 3 Mana (a miss still costs it)",
+      "ok": true,
+      "detail": "app 3, rules 3"
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Fight 2: Thalanir Moonsong's Mana at the start of the turn (spent Mana last turn)",
+      "ok": true,
+      "detail": "app 8, rules 8"
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Fight 2: Thalanir Moonsong's Moonfire costs 2 Mana",
+      "ok": true,
+      "detail": "app 2, rules 2"
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Defias Footpad 1 takes 5 (14 → 9 HP)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Fight 2: Aldric Brightwater's Mana at the start of the turn (didn't spend Mana)",
+      "ok": true,
+      "detail": "app 4, rules 4"
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Defias Footpad 1 takes 7 (9 → 2 HP)",
+      "ok": true,
+      "detail": ""
     },
     {
       "section": "Fight 2 (level 3)",
@@ -1560,7 +1524,7 @@
       "section": "Fight 2 (level 3)",
       "name": "Fight 2: players see the fallen monsters as Down",
       "ok": true,
-      "detail": "4 down"
+      "detail": "2 down"
     },
     {
       "section": "Fight 2 (level 3)",
@@ -1638,7 +1602,7 @@
       "section": "Downtime and renown",
       "name": "Thalanir Moonsong: communing on a great success Blesses them",
       "ok": true,
-      "detail": "setback"
+      "detail": "success"
     },
     {
       "section": "Downtime and renown",
@@ -1660,9 +1624,9 @@
     },
     {
       "section": "Downtime and renown",
-      "name": "Pip Sparkwhistle: wages for a failure",
+      "name": "Pip Sparkwhistle: wages for a success",
       "ok": true,
-      "detail": "app 6, rules 6"
+      "detail": "app 15, rules 15"
     },
     {
       "section": "Downtime and renown",
@@ -1672,9 +1636,9 @@
     },
     {
       "section": "Downtime and renown",
-      "name": "Pip Sparkwhistle: renown with the Argent Dawn for a success",
+      "name": "Pip Sparkwhistle: renown with the Argent Dawn for a failure",
       "ok": true,
-      "detail": "app 1, rules 1"
+      "detail": "app 0, rules 0"
     },
     {
       "section": "Downtime and renown",
@@ -1708,15 +1672,15 @@
     },
     {
       "section": "Downtime and renown",
-      "name": "Aldric Brightwater: renown with the Argent Dawn for a great",
+      "name": "Aldric Brightwater: renown with the Argent Dawn for a success",
       "ok": true,
-      "detail": "app 2, rules 2"
+      "detail": "app 1, rules 1"
     },
     {
       "section": "Downtime and renown",
       "name": "Aldric Brightwater: communing on a great success Blesses them",
       "ok": true,
-      "detail": "success"
+      "detail": "setback"
     },
     {
       "section": "Downtime and renown",
@@ -1732,9 +1696,9 @@
     },
     {
       "section": "Downtime and renown",
-      "name": "Brenna Coppervein: wages for a great",
+      "name": "Brenna Coppervein: wages for a success",
       "ok": true,
-      "detail": "app 30, rules 30"
+      "detail": "app 15, rules 15"
     },
     {
       "section": "Downtime and renown",
@@ -1744,15 +1708,15 @@
     },
     {
       "section": "Downtime and renown",
-      "name": "Brenna Coppervein: renown with the Argent Dawn for a success",
+      "name": "Brenna Coppervein: renown with the Argent Dawn for a failure",
       "ok": true,
-      "detail": "app 1, rules 1"
+      "detail": "app 0, rules 0"
     },
     {
       "section": "Downtime and renown",
       "name": "Brenna Coppervein: communing on a great success Blesses them",
       "ok": true,
-      "detail": "great"
+      "detail": "success"
     },
     {
       "section": "Downtime and renown",
@@ -1938,271 +1902,275 @@
     },
     {
       "section": "Fight 1 (level 1)",
-      "t": "Kobold Laborer 1: level 1 normal, HP 20, AC 11, attacks Pickaxe +4 1d6 + 3 bludgeoning"
+      "t": "Bristleback Boar 1: level 1 normal, HP 20, AC 11, attacks Tusks +4 1d6 + 3 piercing"
     },
     {
       "section": "Fight 1 (level 1)",
-      "t": "Kobold Laborer 2: level 1 normal, HP 20, AC 11, attacks Pickaxe +4 1d6 + 3 bludgeoning"
+      "t": "Bristleback Boar 2: level 1 normal, HP 20, AC 11, attacks Tusks +4 1d6 + 3 piercing"
     },
     {
       "section": "Fight 1 (level 1)",
-      "t": "Kobold Laborer 3: level 1 normal, HP 20, AC 11, attacks Pickaxe +4 1d6 + 3 bludgeoning"
+      "t": "Bristleback Boar 3: level 1 normal, HP 20, AC 11, attacks Tusks +4 1d6 + 3 piercing"
     },
     {
       "section": "Fight 1 (level 1)",
-      "t": "Kobold Laborer 4: level 1 normal, HP 20, AC 11, attacks Pickaxe +4 1d6 + 3 bludgeoning"
+      "t": "Bristleback Boar 4: level 1 normal, HP 20, AC 11, attacks Tusks +4 1d6 + 3 piercing"
     },
     {
       "section": "Fight 1 (level 1)",
-      "t": "Kobold Laborer 5: level 1 normal, HP 20, AC 11, attacks Pickaxe +4 1d6 + 3 bludgeoning"
+      "t": "Bristleback Boar 5: level 1 normal, HP 20, AC 11, attacks Tusks +4 1d6 + 3 piercing"
     },
     {
       "section": "Fight 1 (level 1)",
-      "t": "Kobold Laborer 6: level 1 normal, HP 20, AC 11, attacks Pickaxe +4 1d6 + 3 bludgeoning"
+      "t": "Bristleback Boar 6: level 1 normal, HP 20, AC 11, attacks Tusks +4 1d6 + 3 piercing"
     },
     {
       "section": "Fight 1 (level 1)",
-      "t": "Thalanir Moonsong rolls initiative: 19"
+      "t": "Thalanir Moonsong rolls initiative: 18"
     },
     {
       "section": "Fight 1 (level 1)",
-      "t": "Pip Sparkwhistle rolls initiative: 17"
+      "t": "Pip Sparkwhistle rolls initiative: 7"
     },
     {
       "section": "Fight 1 (level 1)",
-      "t": "Aldric Brightwater rolls initiative: 14"
+      "t": "Aldric Brightwater rolls initiative: 20"
     },
     {
       "section": "Fight 1 (level 1)",
-      "t": "Brenna Coppervein rolls initiative: 5"
+      "t": "Brenna Coppervein rolls initiative: 10"
     },
     {
       "section": "Fight 1 (level 1)",
-      "t": "Sylvara Nightbloom rolls initiative: 7"
+      "t": "Sylvara Nightbloom rolls initiative: 15"
     },
     {
       "section": "Fight 1 (level 1)",
-      "t": "Turn order: Thalanir Moonsong 19, Pip Sparkwhistle 17, Aldric Brightwater 14, Kobold Laborer 1 11, Kobold Laborer 2 11, Kobold Laborer 3 11, Kobold Laborer 4 11, Kobold Laborer 5 11, Kobold Laborer 6 11, Sylvara Nightbloom 7, Brenna Coppervein 5"
+      "t": "Turn order: Aldric Brightwater 20, Bristleback Boar 1 18, Bristleback Boar 2 18, Bristleback Boar 3 18, Bristleback Boar 4 18, Bristleback Boar 5 18, Bristleback Boar 6 18, Thalanir Moonsong 18, Sylvara Nightbloom 15, Brenna Coppervein 10, Pip Sparkwhistle 7"
     },
     {
       "section": "Fight 1 (level 1)",
-      "t": "Thalanir Moonsong hits Kobold Laborer 1: 18 vs AC 11, 2 damage (2d6)."
+      "t": "Aldric Brightwater attacks Bristleback Boar 1: 10 vs AC 11, miss."
     },
     {
       "section": "Fight 1 (level 1)",
-      "t": "Pip Sparkwhistle hits Kobold Laborer 1: 23 vs AC 11, 8 damage (2d10 + 3)."
+      "t": "Bristleback Boar 1 attacks Aldric Brightwater: 10, miss."
     },
     {
       "section": "Fight 1 (level 1)",
-      "t": "Aldric Brightwater hits Kobold Laborer 1: 25 (natural 20) vs AC 11, 8 damage (2d8 + 3 (critical))."
+      "t": "Bristleback Boar 2 hits Sylvara Nightbloom: 18 to hit, 9 damage (10 → 1 HP)."
     },
     {
       "section": "Fight 1 (level 1)",
-      "t": "Kobold Laborer 1 attacks Aldric Brightwater: 17, miss."
+      "t": "Bristleback Boar 3 hits Brenna Coppervein: 14 to hit, 8 damage (9 → 1 HP)."
     },
     {
       "section": "Fight 1 (level 1)",
-      "t": "Kobold Laborer 2 hits Pip Sparkwhistle: 19 to hit, 4 damage (8 → 4 HP)."
+      "t": "Bristleback Boar 4 attacks Aldric Brightwater: 15, miss."
     },
     {
       "section": "Fight 1 (level 1)",
-      "t": "Kobold Laborer 3 attacks Aldric Brightwater: 10, miss."
+      "t": "Bristleback Boar 5 attacks Aldric Brightwater: 5, miss."
     },
     {
       "section": "Fight 1 (level 1)",
-      "t": "Kobold Laborer 4 attacks Aldric Brightwater: 10, miss."
+      "t": "Bristleback Boar 6 hits Aldric Brightwater: 24 to hit, 12 damage (12 → 0 HP)."
     },
     {
       "section": "Fight 1 (level 1)",
-      "t": "Kobold Laborer 5 hits Aldric Brightwater: 22 to hit, 9 damage (12 → 3 HP)."
+      "t": "Aldric Brightwater drops to 0 HP!"
     },
     {
       "section": "Fight 1 (level 1)",
-      "t": "Kobold Laborer 6 attacks Aldric Brightwater: 10, miss."
+      "t": "Thalanir Moonsong casts Healing Touch on Aldric Brightwater: +11 HP (0 → 11); Mana 13 → 10."
     },
     {
       "section": "Fight 1 (level 1)",
-      "t": "Sylvara Nightbloom attacks Kobold Laborer 1: 6 vs AC 11, miss."
+      "t": "Sylvara Nightbloom hits Bristleback Boar 1: 23 vs AC 11, 10 damage (1d6 + 3 + 1d4)."
     },
     {
       "section": "Fight 1 (level 1)",
-      "t": "Brenna Coppervein casts Lesser Heal on Aldric Brightwater: +12 HP (3 → 12); Mana 10 → 7."
+      "t": "Brenna Coppervein casts Lesser Heal on Brenna Coppervein: +12 HP (1 → 9); Mana 10 → 7."
     },
     {
       "section": "Fight 1 (level 1)",
-      "t": "Thalanir Moonsong casts Healing Touch on Pip Sparkwhistle: +12 HP (4 → 8); Mana 10 → 7."
+      "t": "Pip Sparkwhistle hits Bristleback Boar 1: 23 vs AC 11, 8 damage (2d10 + 3)."
     },
     {
       "section": "Fight 1 (level 1)",
-      "t": "Pip Sparkwhistle hits Kobold Laborer 1: 17 vs AC 11, 6 damage (2d10 + 3)."
+      "t": "Aldric Brightwater casts Holy Light on Sylvara Nightbloom: +3 HP (1 → 4); Mana 4 → 1."
     },
     {
       "section": "Fight 1 (level 1)",
-      "t": "Kobold Laborer 1 is down."
+      "t": "Bristleback Boar 1 attacks Aldric Brightwater: 9, miss."
     },
     {
       "section": "Fight 1 (level 1)",
-      "t": "Aldric Brightwater hits Kobold Laborer 2: 17 vs AC 11, 10 damage (1d8 + 3)."
+      "t": "Bristleback Boar 2 hits Aldric Brightwater: 21 to hit, 7 damage (11 → 4 HP)."
     },
     {
       "section": "Fight 1 (level 1)",
-      "t": "Kobold Laborer 2 attacks Aldric Brightwater: 7, miss."
+      "t": "Bristleback Boar 3 attacks Aldric Brightwater: 8, miss."
     },
     {
       "section": "Fight 1 (level 1)",
-      "t": "Kobold Laborer 3 attacks Aldric Brightwater: 9, miss."
+      "t": "Bristleback Boar 4 attacks Thalanir Moonsong: 6, miss."
     },
     {
       "section": "Fight 1 (level 1)",
-      "t": "Kobold Laborer 4 attacks Aldric Brightwater: 14, miss."
+      "t": "Bristleback Boar 5 hits Pip Sparkwhistle: 16 to hit, 6 damage (8 → 2 HP)."
     },
     {
       "section": "Fight 1 (level 1)",
-      "t": "Kobold Laborer 5 hits Brenna Coppervein: 19 to hit, 9 damage (9 → 0 HP)."
+      "t": "Bristleback Boar 6 attacks Aldric Brightwater: 5, miss."
     },
     {
       "section": "Fight 1 (level 1)",
-      "t": "Brenna Coppervein drops to 0 HP!"
+      "t": "Thalanir Moonsong casts Healing Touch on Pip Sparkwhistle: +10 HP (2 → 8); Mana 10 → 7."
     },
     {
       "section": "Fight 1 (level 1)",
-      "t": "Kobold Laborer 6 attacks Aldric Brightwater: 5, miss."
+      "t": "Sylvara Nightbloom hits Bristleback Boar 1: 17 vs AC 11, 10 damage (1d6 + 3 + 1d4)."
     },
     {
       "section": "Fight 1 (level 1)",
-      "t": "Sylvara Nightbloom hits Kobold Laborer 2: 20 vs AC 11, 9 damage (1d6 + 3 + 1d4)."
+      "t": "Bristleback Boar 1 is down."
     },
     {
       "section": "Fight 1 (level 1)",
-      "t": "Brenna Coppervein is down and rolls a death save: 12."
+      "t": "Brenna Coppervein casts Lesser Heal on Aldric Brightwater: +14 HP (4 → 12); Mana 8 → 5."
     },
     {
       "section": "Fight 1 (level 1)",
-      "t": "Thalanir Moonsong casts Healing Touch on Brenna Coppervein: +14 HP (0 → 9); Mana 7 → 4."
+      "t": "Pip Sparkwhistle hits Bristleback Boar 2: 16 vs AC 11, 22 damage (2d10 + 3)."
     },
     {
       "section": "Fight 1 (level 1)",
-      "t": "Pip Sparkwhistle hits Kobold Laborer 2: 19 vs AC 11, 17 damage (2d10 + 3)."
+      "t": "Bristleback Boar 2 is down."
     },
     {
       "section": "Fight 1 (level 1)",
-      "t": "Kobold Laborer 2 is down."
+      "t": "Aldric Brightwater would heal Sylvara Nightbloom, but can't cast Holy Light (1 / 4 Mana)."
     },
     {
       "section": "Fight 1 (level 1)",
-      "t": "Aldric Brightwater hits Kobold Laborer 3: 24 vs AC 11, 11 damage (1d8 + 3)."
+      "t": "Aldric Brightwater hits Bristleback Boar 3: 24 vs AC 11, 11 damage (1d8 + 3)."
     },
     {
       "section": "Fight 1 (level 1)",
-      "t": "Kobold Laborer 3 attacks Aldric Brightwater: 10, miss."
+      "t": "Bristleback Boar 3 attacks Aldric Brightwater: 15, miss."
     },
     {
       "section": "Fight 1 (level 1)",
-      "t": "Kobold Laborer 4 hits Aldric Brightwater: 18 to hit, 7 damage (12 → 5 HP)."
+      "t": "Bristleback Boar 4 attacks Pip Sparkwhistle: 9, miss."
     },
     {
       "section": "Fight 1 (level 1)",
-      "t": "Kobold Laborer 5 attacks Aldric Brightwater: 16, miss."
+      "t": "Bristleback Boar 5 hits Aldric Brightwater: 21 to hit, 7 damage (12 → 5 HP)."
     },
     {
       "section": "Fight 1 (level 1)",
-      "t": "Kobold Laborer 6 attacks Aldric Brightwater: 6, miss."
+      "t": "Bristleback Boar 6 hits Thalanir Moonsong: 19 to hit, 5 damage (10 → 5 HP)."
     },
     {
       "section": "Fight 1 (level 1)",
-      "t": "Sylvara Nightbloom hits Kobold Laborer 3: 13 vs AC 11, 7 damage (1d6 + 3 + 1d4)."
+      "t": "Thalanir Moonsong casts Healing Touch on Sylvara Nightbloom: +19 HP (4 → 10); Mana 7 → 4."
     },
     {
       "section": "Fight 1 (level 1)",
-      "t": "Brenna Coppervein casts Lesser Heal on Aldric Brightwater: +19 HP (5 → 12); Mana 10 → 7."
+      "t": "Sylvara Nightbloom hits Bristleback Boar 3: 22 vs AC 11, 10 damage (1d6 + 3 + 1d4)."
     },
     {
       "section": "Fight 1 (level 1)",
-      "t": "Thalanir Moonsong attacks Kobold Laborer 3: 7 vs AC 11, miss."
+      "t": "Bristleback Boar 3 is down."
     },
     {
       "section": "Fight 1 (level 1)",
-      "t": "Pip Sparkwhistle attacks Kobold Laborer 3: 10 vs AC 11, miss."
+      "t": "Brenna Coppervein casts Lesser Heal on Thalanir Moonsong: +16 HP (5 → 10); Mana 6 → 3."
     },
     {
       "section": "Fight 1 (level 1)",
-      "t": "Aldric Brightwater attacks Kobold Laborer 3: 7 vs AC 11, miss."
+      "t": "Pip Sparkwhistle attacks Bristleback Boar 4: 10 vs AC 11, miss."
     },
     {
       "section": "Fight 1 (level 1)",
-      "t": "Kobold Laborer 3 hits Aldric Brightwater: 24 to hit, 11 damage (12 → 1 HP)."
+      "t": "Aldric Brightwater would heal Aldric Brightwater, but can't cast Holy Light (2 / 4 Mana)."
     },
     {
       "section": "Fight 1 (level 1)",
-      "t": "Kobold Laborer 4 attacks Aldric Brightwater: 14, miss."
+      "t": "Aldric Brightwater hits Bristleback Boar 4: 16 vs AC 11, 8 damage (1d8 + 3)."
     },
     {
       "section": "Fight 1 (level 1)",
-      "t": "Kobold Laborer 5 attacks Aldric Brightwater: 15, miss."
+      "t": "Bristleback Boar 4 attacks Aldric Brightwater: 8, miss."
     },
     {
       "section": "Fight 1 (level 1)",
-      "t": "Kobold Laborer 6 attacks Aldric Brightwater: 15, miss."
+      "t": "Bristleback Boar 5 hits Aldric Brightwater: 22 to hit, 7 damage (5 → 0 HP)."
     },
     {
       "section": "Fight 1 (level 1)",
-      "t": "Sylvara Nightbloom hits Kobold Laborer 3: 16 vs AC 11, 8 damage (1d6 + 3 + 1d4)."
+      "t": "Aldric Brightwater drops to 0 HP!"
     },
     {
       "section": "Fight 1 (level 1)",
-      "t": "Kobold Laborer 3 is down."
+      "t": "Bristleback Boar 6 hits Sylvara Nightbloom: 15 to hit, 9 damage (10 → 1 HP)."
     },
     {
       "section": "Fight 1 (level 1)",
-      "t": "Brenna Coppervein casts Lesser Heal on Aldric Brightwater: +17 HP (1 → 12); Mana 8 → 5."
+      "t": "Thalanir Moonsong casts Healing Touch on Aldric Brightwater: +7 HP (0 → 7); Mana 4 → 1."
     },
     {
       "section": "Fight 1 (level 1)",
-      "t": "Thalanir Moonsong attacks Kobold Laborer 4: 6 vs AC 11, miss."
+      "t": "Sylvara Nightbloom hits Bristleback Boar 4: 18 vs AC 11, 11 damage (1d6 + 3 + 1d4)."
     },
     {
       "section": "Fight 1 (level 1)",
-      "t": "Pip Sparkwhistle attacks Kobold Laborer 4: 7 vs AC 11, miss."
+      "t": "Brenna Coppervein casts Lesser Heal on Sylvara Nightbloom: +13 HP (1 → 10); Mana 4 → 1."
     },
     {
       "section": "Fight 1 (level 1)",
-      "t": "Aldric Brightwater hits Kobold Laborer 4: 18 vs AC 11, 8 damage (1d8 + 3)."
+      "t": "Pip Sparkwhistle hits Bristleback Boar 4: 18 vs AC 11, 9 damage (2d10 + 3)."
     },
     {
       "section": "Fight 1 (level 1)",
-      "t": "Kobold Laborer 4 hits Aldric Brightwater: 22 to hit, 8 damage (12 → 4 HP)."
+      "t": "Bristleback Boar 4 is down."
     },
     {
       "section": "Fight 1 (level 1)",
-      "t": "Kobold Laborer 5 hits Brenna Coppervein: 21 to hit, 9 damage (9 → 0 HP)."
+      "t": "Aldric Brightwater hits Bristleback Boar 5: 14 vs AC 11, 7 damage (1d8 + 3)."
     },
     {
       "section": "Fight 1 (level 1)",
-      "t": "Brenna Coppervein drops to 0 HP!"
+      "t": "Bristleback Boar 5 attacks Aldric Brightwater: 8, miss."
     },
     {
       "section": "Fight 1 (level 1)",
-      "t": "Kobold Laborer 6 attacks Aldric Brightwater: 13, miss."
+      "t": "Bristleback Boar 6 attacks Pip Sparkwhistle: 13, miss."
     },
     {
       "section": "Fight 1 (level 1)",
-      "t": "Sylvara Nightbloom hits Kobold Laborer 4: 24 vs AC 11, 10 damage (1d6 + 3 + 1d4)."
+      "t": "Thalanir Moonsong attacks Bristleback Boar 5: 3 vs AC 11, miss."
     },
     {
       "section": "Fight 1 (level 1)",
-      "t": "Brenna Coppervein is down and rolls a death save: 19."
+      "t": "Sylvara Nightbloom hits Bristleback Boar 5: 21 vs AC 11, 8 damage (1d6 + 3 + 1d4)."
     },
     {
       "section": "Fight 1 (level 1)",
-      "t": "Thalanir Moonsong casts Healing Touch on Brenna Coppervein: +7 HP (0 → 7); Mana 4 → 1."
+      "t": "Brenna Coppervein hits Bristleback Boar 5: 17 vs AC 11, 1 damage (1d6)."
     },
     {
       "section": "Fight 1 (level 1)",
-      "t": "Pip Sparkwhistle attacks Kobold Laborer 4: 8 vs AC 11, miss."
+      "t": "Pip Sparkwhistle hits Bristleback Boar 5: 17 vs AC 11, 11 damage (2d10 + 3)."
     },
     {
       "section": "Fight 1 (level 1)",
-      "t": "Aldric Brightwater casts Holy Light on Aldric Brightwater: +7 HP (4 → 11); Mana 4 → 1."
+      "t": "Bristleback Boar 5 is down."
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "t": "Aldric Brightwater hits Bristleback Boar 6: 11 vs AC 11, 7 damage (1d8 + 3)."
     },
     {
       "section": "Fight 1 (level 1)",
@@ -2210,47 +2178,43 @@
     },
     {
       "section": "Loot",
-      "t": "The loot: Bent spoon → Thalanir Moonsong; Greataxe → Pip Sparkwhistle; Minor Healing Potion → Aldric Brightwater; Moth-eaten gloves → Brenna Coppervein; Cloth I → Sylvara Nightbloom; Polished Pauldrons of the Owl → Thalanir Moonsong; Polished Hide of the Owl → Pip Sparkwhistle; Worn Talisman of the Tiger → Aldric Brightwater; Fine Chain mail of the Tiger → Brenna Coppervein; Worn Charm of the Whale → Sylvara Nightbloom; 19c in coins."
+      "t": "The loot: Splintered tusk → Thalanir Moonsong; Splintered tusk → Pip Sparkwhistle; Matted fur → Aldric Brightwater; Polished Ring of Command → Brenna Coppervein; Rough Robe of the Bear → Sylvara Nightbloom; Rough Chain shirt of Healing → Thalanir Moonsong; Fine Shield of the Owl → Pip Sparkwhistle; Rough Cloak of the Tiger → Aldric Brightwater; 6c in coins."
     },
     {
       "section": "Equipping the new gear",
-      "t": "Bent spoon isn't something to wear (no slot)."
+      "t": "Splintered tusk isn't something to wear (no slot)."
     },
     {
       "section": "Equipping the new gear",
-      "t": "Greataxe isn't something to wear (not gear)."
+      "t": "Splintered tusk isn't something to wear (no slot)."
     },
     {
       "section": "Equipping the new gear",
-      "t": "Minor Healing Potion isn't something to wear (not gear)."
+      "t": "Matted fur isn't something to wear (no slot)."
     },
     {
       "section": "Equipping the new gear",
-      "t": "Moth-eaten gloves isn't something to wear (no slot)."
+      "t": "Brenna Coppervein wears Polished Ring of Command (uncommon ring, +1 pre): AC 13 → 13."
     },
     {
       "section": "Equipping the new gear",
-      "t": "Cloth I isn't something to wear (not gear)."
+      "t": "Sylvara Nightbloom wears Rough Robe of the Bear (uncommon chest, +1 str): AC 15 → 14."
     },
     {
       "section": "Equipping the new gear",
-      "t": "Thalanir Moonsong wears Polished Pauldrons of the Owl (uncommon shoulders, +1 int): AC 14 → 14."
+      "t": "Rough Robe of the Bear is worse than Sylvara Nightbloom's Leather armor (AC 15 → 14), so they swap back."
     },
     {
       "section": "Equipping the new gear",
-      "t": "Pip Sparkwhistle wears Polished Hide of the Owl (uncommon chest, +1 spi): AC 15 → 14."
+      "t": "Thalanir Moonsong wears Rough Chain shirt of Healing (uncommon chest): AC 14 → 16."
     },
     {
       "section": "Equipping the new gear",
-      "t": "Polished Hide of the Owl is worse than Pip Sparkwhistle's Robe or vestments (AC 15 → 14), so they swap back."
+      "t": "Pip Sparkwhistle wears Fine Shield of the Owl (uncommon shield, +1 spi): AC 15 → 17."
     },
     {
       "section": "Equipping the new gear",
-      "t": "Aldric Brightwater wears Worn Talisman of the Tiger (uncommon trinket, +1 agi): AC 18 → 18."
-    },
-    {
-      "section": "Equipping the new gear",
-      "t": "Brenna Coppervein wears Fine Chain mail of the Tiger (uncommon chest, +1 agi): AC 13 → 16."
+      "t": "Aldric Brightwater wears Rough Cloak of the Tiger (uncommon back, +1 agi): AC 18 → 18."
     },
     {
       "section": "Shopping for new gear",
@@ -2267,6 +2231,10 @@
     {
       "section": "Shopping for new gear",
       "t": "Brenna Coppervein buys and puts on a Lesser magic wand (50s)."
+    },
+    {
+      "section": "Shopping for new gear",
+      "t": "Sylvara Nightbloom buys and puts on a Reinforced leather (45s)."
     },
     {
       "section": "Leveling up to 3, with talents in one spec",
@@ -2350,271 +2318,267 @@
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Fight 2: the DM generates a fight in Elwynn Forest (1–3), rated Medium · 5.7 of 6.7: 6 monsters."
+      "t": "Fight 2: the DM generates a fight in Elwynn Forest (1–3), rated Medium · 6.0 of 6.7: 6 monsters."
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Venom Spitter: level 3 normal, HP 29, AC 12, attacks Spit venom (ranged 80/320 ft) +4 1d10 + 6 nature"
+      "t": "Defias Highwayman: level 3 normal, HP 29, AC 12, attacks Light crossbow (ranged 80/320 ft) +4 1d10 + 6 piercing"
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Webwood Lurker 1: level 3 normal, HP 31, AC 12, attacks Bite +4 1d10 + 6 piercing"
+      "t": "Defias Wizard: level 3 normal, HP 27, AC 11, attacks Staff (only when it can't cast) +4 1d6 + 3 bludgeoning"
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Webwood Lurker 2: level 3 normal, HP 31, AC 12, attacks Bite +4 1d10 + 6 piercing"
+      "t": "Defias Footpad 1: level 3 normal, HP 31, AC 12, attacks Dagger +4 1d10 + 6 piercing"
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Webwood Lurker 3: level 3 normal, HP 31, AC 12, attacks Bite +4 1d10 + 6 piercing"
+      "t": "Defias Footpad 2: level 3 normal, HP 31, AC 12, attacks Dagger +4 1d10 + 6 piercing"
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Webwood Lurker 4: level 3 normal, HP 31, AC 12, attacks Bite +4 1d10 + 6 piercing"
+      "t": "Defias Footpad 3: level 3 normal, HP 31, AC 12, attacks Dagger +4 1d10 + 6 piercing"
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Webwood Lurker 5: level 3 normal, HP 31, AC 12, attacks Bite +4 1d10 + 6 piercing"
+      "t": "Defias Thug: level 3 normal, HP 43, AC 11, attacks Club +4 1d10 + 6 bludgeoning"
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Thalanir Moonsong rolls initiative: 8"
+      "t": "Thalanir Moonsong rolls initiative: 5"
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Pip Sparkwhistle rolls initiative: 15"
+      "t": "Pip Sparkwhistle rolls initiative: 20"
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Aldric Brightwater rolls initiative: 8"
+      "t": "Aldric Brightwater rolls initiative: 1"
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Brenna Coppervein rolls initiative: 16"
+      "t": "Brenna Coppervein rolls initiative: 7"
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Sylvara Nightbloom rolls initiative: 10"
+      "t": "Sylvara Nightbloom rolls initiative: 18"
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Turn order: Venom Spitter 18, Brenna Coppervein 16, Pip Sparkwhistle 15, Webwood Lurker 1 15, Webwood Lurker 2 15, Webwood Lurker 3 15, Webwood Lurker 4 15, Webwood Lurker 5 15, Sylvara Nightbloom 10, Aldric Brightwater 8, Thalanir Moonsong 8"
+      "t": "Turn order: Pip Sparkwhistle 20, Sylvara Nightbloom 18, Defias Highwayman 14, Defias Wizard 13, Defias Footpad 1 8, Defias Footpad 2 8, Defias Footpad 3 8, Brenna Coppervein 7, Defias Thug 7, Thalanir Moonsong 5, Aldric Brightwater 1"
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Venom Spitter attacks Aldric Brightwater: 14, miss."
+      "t": "Pip Sparkwhistle attacks Defias Highwayman: 8 vs AC 12, miss."
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Brenna Coppervein hits Venom Spitter: 23 vs AC 12, 12 damage (2d8 + 2)."
+      "t": "Sylvara Nightbloom hits Defias Highwayman: 20 vs AC 12, 10 damage (1d6 + 3 + 1d4)."
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Pip Sparkwhistle hits Venom Spitter: 18 vs AC 12, 8 damage (2d6 + 3)."
+      "t": "Defias Highwayman attacks Aldric Brightwater: 12, miss."
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Webwood Lurker 1 hits Aldric Brightwater: 20 to hit, 15 damage (28 → 13 HP)."
+      "t": "Defias Wizard attacks Aldric Brightwater: 14, miss."
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Webwood Lurker 2 attacks Aldric Brightwater: 13, miss."
+      "t": "Defias Footpad 1 attacks Thalanir Moonsong: 11, miss."
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Webwood Lurker 3 attacks Aldric Brightwater: 7, miss."
+      "t": "Defias Footpad 2 attacks Aldric Brightwater: 14, miss."
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Webwood Lurker 4 attacks Sylvara Nightbloom: 5, miss."
+      "t": "Defias Footpad 3 hits Pip Sparkwhistle: 18 to hit, 14 damage (20 → 6 HP)."
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Webwood Lurker 5 hits Pip Sparkwhistle: 24 to hit, 14 damage (20 → 6 HP)."
+      "t": "Brenna Coppervein casts Lesser Heal on Pip Sparkwhistle: +5 HP (6 → 11); Mana 16 → 13."
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Sylvara Nightbloom hits Venom Spitter: 24 vs AC 12, 7 damage (1d6 + 3 + 1d4)."
+      "t": "Defias Thug attacks Aldric Brightwater: 6, miss."
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Aldric Brightwater casts Holy Light on Pip Sparkwhistle: +9 HP (6 → 15); Mana 4 → 1."
+      "t": "Thalanir Moonsong hits Defias Highwayman: 17 vs AC 12, 2 damage (1d6)."
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Thalanir Moonsong casts Healing Touch on Aldric Brightwater: +13 HP (13 → 26); Mana 17 → 14."
+      "t": "Aldric Brightwater attacks Defias Highwayman: 9 vs AC 12, miss."
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Venom Spitter hits Aldric Brightwater: 23 to hit, 13 damage (26 → 13 HP)."
+      "t": "Pip Sparkwhistle hits Defias Highwayman: 24 vs AC 12, 13 damage (2d6 + 3)."
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Brenna Coppervein casts Lesser Heal on Aldric Brightwater: +16 HP (13 → 28); Mana 14 → 11."
+      "t": "Sylvara Nightbloom attacks Defias Highwayman: 11 vs AC 12, miss."
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Pip Sparkwhistle hits Venom Spitter: 20 vs AC 12, 11 damage (2d6 + 3)."
+      "t": "Defias Highwayman attacks Aldric Brightwater: 5, miss."
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Venom Spitter is down."
+      "t": "Defias Wizard attacks Aldric Brightwater: 12, miss."
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Webwood Lurker 1 attacks Aldric Brightwater: 14, miss."
+      "t": "Defias Footpad 1 attacks Aldric Brightwater: 14, miss."
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Webwood Lurker 2 attacks Aldric Brightwater: 16, miss."
+      "t": "Defias Footpad 2 hits Aldric Brightwater: 21 to hit, 16 damage (28 → 12 HP)."
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Webwood Lurker 3 attacks Aldric Brightwater: 5, miss."
+      "t": "Defias Footpad 3 attacks Thalanir Moonsong: 12, miss."
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Webwood Lurker 4 attacks Aldric Brightwater: 5, miss."
+      "t": "Brenna Coppervein casts Lesser Heal on Aldric Brightwater: +19 HP (12 → 28); Mana 14 → 11."
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Webwood Lurker 5 hits Aldric Brightwater: 19 to hit, 14 damage (28 → 14 HP)."
+      "t": "Defias Thug attacks Sylvara Nightbloom: 5, miss."
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Sylvara Nightbloom hits Webwood Lurker 1: 16 vs AC 12, 9 damage (1d6 + 3 + 1d4)."
+      "t": "Thalanir Moonsong hits Defias Highwayman: 18 vs AC 12, 2 damage (1d6)."
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Aldric Brightwater would heal Aldric Brightwater, but can't cast Holy Light (1 / 4 Mana)."
+      "t": "Aldric Brightwater attacks Defias Highwayman: 11 vs AC 12, miss."
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Aldric Brightwater hits Webwood Lurker 1: 20 vs AC 12, 9 damage (1d8 + 3)."
+      "t": "Pip Sparkwhistle attacks Defias Highwayman: 8 vs AC 12, miss."
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Thalanir Moonsong casts Healing Touch on Aldric Brightwater: +16 HP (14 → 28); Mana 14 → 11."
+      "t": "Sylvara Nightbloom hits Defias Highwayman: 23 vs AC 12, 8 damage (1d6 + 3 + 1d4)."
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Brenna Coppervein attacks Webwood Lurker 1: 8 vs AC 12, miss."
+      "t": "Defias Highwayman is down."
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Pip Sparkwhistle hits Webwood Lurker 1: 12 vs AC 12, 12 damage (2d6 + 3)."
+      "t": "Defias Wizard attacks Aldric Brightwater: 5, miss."
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Webwood Lurker 1 attacks Aldric Brightwater: 7, miss."
+      "t": "Defias Footpad 1 hits Thalanir Moonsong: 17 to hit, 16 damage (24 → 8 HP)."
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Webwood Lurker 2 attacks Thalanir Moonsong: 10, miss."
+      "t": "Defias Footpad 2 hits Sylvara Nightbloom: 18 to hit, 7 damage (24 → 17 HP)."
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Webwood Lurker 3 attacks Aldric Brightwater: 5, miss."
+      "t": "Defias Footpad 3 attacks Brenna Coppervein: 6, miss."
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Webwood Lurker 4 attacks Aldric Brightwater: 11, miss."
+      "t": "Brenna Coppervein casts Lesser Heal on Thalanir Moonsong: +20 HP (8 → 24); Mana 12 → 9."
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Webwood Lurker 5 attacks Aldric Brightwater: 18, miss."
+      "t": "Defias Thug attacks Aldric Brightwater: 15, miss."
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Sylvara Nightbloom hits Webwood Lurker 1: 14 vs AC 12, 10 damage (1d6 + 3 + 1d4)."
+      "t": "Thalanir Moonsong hits Defias Wizard: 18 vs AC 11, 5 damage (1d6)."
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Webwood Lurker 1 is down."
+      "t": "Aldric Brightwater hits Defias Wizard: 15 vs AC 11, 10 damage (1d8 + 3)."
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Aldric Brightwater hits Webwood Lurker 2: 13 vs AC 12, 10 damage (1d8 + 3)."
+      "t": "Pip Sparkwhistle hits Defias Wizard: 24 vs AC 11, 10 damage (2d6 + 3)."
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Thalanir Moonsong attacks Webwood Lurker 2: 7 vs AC 12, miss."
+      "t": "Sylvara Nightbloom attacks Defias Wizard: 7 vs AC 11, miss."
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Brenna Coppervein hits Webwood Lurker 2: 21 vs AC 12, 13 damage (2d8 + 2)."
+      "t": "Defias Wizard hits Aldric Brightwater: 22 to hit, 8 damage (28 → 20 HP)."
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Pip Sparkwhistle attacks Webwood Lurker 2: 6 vs AC 12, miss."
+      "t": "Defias Footpad 1 attacks Aldric Brightwater: 7, miss."
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Webwood Lurker 2 attacks Aldric Brightwater: 12, miss."
+      "t": "Defias Footpad 2 attacks Thalanir Moonsong: 14, miss."
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Webwood Lurker 3 attacks Aldric Brightwater: 5, miss."
+      "t": "Defias Footpad 3 attacks Thalanir Moonsong: 7, miss."
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Webwood Lurker 4 hits Sylvara Nightbloom: 23 to hit, 11 damage (24 → 13 HP)."
+      "t": "Brenna Coppervein hits Defias Wizard: 19 vs AC 11, 13 damage (2d8 + 2)."
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Webwood Lurker 5 hits Aldric Brightwater: 22 to hit, 10 damage (28 → 18 HP)."
+      "t": "Defias Wizard is down."
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Sylvara Nightbloom hits Webwood Lurker 2: 17 vs AC 12, 13 damage (1d6 + 3 + 1d4)."
+      "t": "Defias Thug hits Brenna Coppervein: 10 to hit, 12 damage (23 → 11 HP)."
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Webwood Lurker 2 is down."
+      "t": "Thalanir Moonsong casts Healing Touch on Brenna Coppervein: +19 HP (11 → 23); Mana 11 → 8."
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Aldric Brightwater attacks Webwood Lurker 3: 11 vs AC 12, miss."
+      "t": "Aldric Brightwater attacks Defias Footpad 1: 7 vs AC 12, miss."
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Thalanir Moonsong hits Webwood Lurker 3: 15 vs AC 12, 2 damage (1d6)."
+      "t": "Pip Sparkwhistle hits Defias Footpad 1: 25 (natural 20) vs AC 12, 17 damage (4d6 + 3 (critical))."
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Brenna Coppervein hits Webwood Lurker 3: 12 vs AC 12, 10 damage (2d8 + 2)."
+      "t": "Sylvara Nightbloom attacks Defias Footpad 1: 10 vs AC 12, miss."
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Pip Sparkwhistle hits Webwood Lurker 3: 19 vs AC 12, 8 damage (2d6 + 3)."
+      "t": "Defias Footpad 1 attacks Aldric Brightwater: 8, miss."
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Webwood Lurker 3 attacks Thalanir Moonsong: 12, miss."
+      "t": "Defias Footpad 2 attacks Aldric Brightwater: 16, miss."
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Webwood Lurker 4 hits Aldric Brightwater: 22 to hit, 15 damage (18 → 3 HP)."
+      "t": "Defias Footpad 3 attacks Sylvara Nightbloom: 12, miss."
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Webwood Lurker 5 attacks Aldric Brightwater: 9, miss."
+      "t": "Brenna Coppervein attacks Defias Footpad 1: 6 vs AC 12, miss."
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Sylvara Nightbloom hits Webwood Lurker 3: 22 vs AC 12, 12 damage (1d6 + 3 + 1d4)."
+      "t": "Defias Thug attacks Aldric Brightwater: 6, miss."
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Webwood Lurker 3 is down."
+      "t": "Thalanir Moonsong hits Defias Footpad 1: 24 vs AC 12, 5 damage (1d6)."
     },
     {
       "section": "Fight 2 (level 3)",
-      "t": "Aldric Brightwater casts Holy Light on Aldric Brightwater: +3 HP (3 → 6); Mana 4 → 1."
-    },
-    {
-      "section": "Fight 2 (level 3)",
-      "t": "Thalanir Moonsong casts Healing Touch on Aldric Brightwater: +12 HP (6 → 18); Mana 7 → 4."
+      "t": "Aldric Brightwater hits Defias Footpad 1: 17 vs AC 12, 7 damage (1d8 + 3)."
     },
     {
       "section": "Fight 2 (level 3)",
@@ -2622,7 +2586,7 @@
     },
     {
       "section": "Downtime and renown",
-      "t": "Thalanir Moonsong, downtime: Work for pay (12 vs DC 12: success). A day's work: 15c."
+      "t": "Thalanir Moonsong, downtime: Work for pay (15 vs DC 12: success). A day's work: 15c."
     },
     {
       "section": "Downtime and renown",
@@ -2630,15 +2594,15 @@
     },
     {
       "section": "Downtime and renown",
-      "t": "Thalanir Moonsong, downtime: Commune (4 vs DC 12: setback). An ominous sign: something bad is coming (the GM says no more)."
+      "t": "Thalanir Moonsong, downtime: Commune (21 vs DC 12: success). The GM answers one yes-or-no question about the next few days."
     },
     {
       "section": "Downtime and renown",
-      "t": "Pip Sparkwhistle, downtime: Work for pay (8 vs DC 12: failure). A day's work: 6c."
+      "t": "Pip Sparkwhistle, downtime: Work for pay (20 vs DC 12: success). A day's work: 15c."
     },
     {
       "section": "Downtime and renown",
-      "t": "Pip Sparkwhistle, downtime: Earn reputation (19 vs DC 12: success). 1 reputation mark with Argent Dawn."
+      "t": "Pip Sparkwhistle, downtime: Earn reputation (11 vs DC 12: failure). No marks with Argent Dawn this time."
     },
     {
       "section": "Downtime and renown",
@@ -2646,35 +2610,35 @@
     },
     {
       "section": "Downtime and renown",
-      "t": "Aldric Brightwater, downtime: Work for pay (21 vs DC 12: success). A day's work: 15c."
+      "t": "Aldric Brightwater, downtime: Work for pay (20 vs DC 12: success). A day's work: 15c."
     },
     {
       "section": "Downtime and renown",
-      "t": "Aldric Brightwater, downtime: Earn reputation (23 vs DC 12: great). 2 reputation marks with Argent Dawn."
+      "t": "Aldric Brightwater, downtime: Earn reputation (12 vs DC 12: success). 1 reputation mark with Argent Dawn."
     },
     {
       "section": "Downtime and renown",
-      "t": "Aldric Brightwater, downtime: Commune (16 vs DC 12: success). The GM answers one yes-or-no question about the next few days."
+      "t": "Aldric Brightwater, downtime: Commune (7 vs DC 12: setback). An ominous sign: something bad is coming (the GM says no more)."
     },
     {
       "section": "Downtime and renown",
-      "t": "Brenna Coppervein, downtime: Work for pay (23 vs DC 12: great). A day's work: 30c."
+      "t": "Brenna Coppervein, downtime: Work for pay (16 vs DC 12: success). A day's work: 15c."
     },
     {
       "section": "Downtime and renown",
-      "t": "Brenna Coppervein, downtime: Earn reputation (12 vs DC 12: success). 1 reputation mark with Argent Dawn."
+      "t": "Brenna Coppervein, downtime: Earn reputation (11 vs DC 12: failure). No marks with Argent Dawn this time."
     },
     {
       "section": "Downtime and renown",
-      "t": "Brenna Coppervein, downtime: Commune (23 vs DC 12: great). The GM answers one yes-or-no question, and you're Blessed: +1d4 to a saving throw next session."
+      "t": "Brenna Coppervein, downtime: Commune (17 vs DC 12: success). The GM answers one yes-or-no question about the next few days."
     },
     {
       "section": "Downtime and renown",
-      "t": "Sylvara Nightbloom, downtime: Work for pay (22 vs DC 12: great). A day's work: 30c."
+      "t": "Sylvara Nightbloom, downtime: Work for pay (24 vs DC 12: great). A day's work: 30c."
     },
     {
       "section": "Downtime and renown",
-      "t": "Sylvara Nightbloom, downtime: Earn reputation (14 vs DC 12: success). 1 reputation mark with Argent Dawn."
+      "t": "Sylvara Nightbloom, downtime: Earn reputation (20 vs DC 12: success). 1 reputation mark with Argent Dawn."
     },
     {
       "section": "Downtime and renown",
@@ -2749,163 +2713,139 @@
     },
     {
       "section": "Equipping the new gear",
-      "file": "17-equip-druid.jpg"
+      "file": "17-equip-priest.jpg"
     },
     {
       "section": "Equipping the new gear",
-      "file": "18-equip-mage.jpg"
+      "file": "18-equip-rogue.jpg"
     },
     {
       "section": "Equipping the new gear",
-      "file": "19-equip-paladin.jpg"
+      "file": "19-equip-druid.jpg"
     },
     {
       "section": "Equipping the new gear",
-      "file": "20-equip-priest.jpg"
+      "file": "20-equip-mage.jpg"
     },
     {
       "section": "Equipping the new gear",
-      "file": "21-crash-Dungeon Master.jpg"
-    },
-    {
-      "section": "Equipping the new gear",
-      "file": "22-crash-Lena.jpg"
-    },
-    {
-      "section": "Equipping the new gear",
-      "file": "23-crash-Theo.jpg"
-    },
-    {
-      "section": "Equipping the new gear",
-      "file": "24-crash-Sam.jpg"
-    },
-    {
-      "section": "Equipping the new gear",
-      "file": "25-crash-Ivy.jpg"
-    },
-    {
-      "section": "Equipping the new gear",
-      "file": "26-crash-Noor.jpg"
+      "file": "21-equip-paladin.jpg"
     },
     {
       "section": "Shopping for new gear",
-      "file": "27-shops.jpg"
+      "file": "22-shops.jpg"
     },
     {
       "section": "Shopping for new gear",
-      "file": "28-shop-druid.jpg"
+      "file": "23-shop-druid.jpg"
     },
     {
       "section": "Shopping for new gear",
-      "file": "29-shop-mage.jpg"
+      "file": "24-shop-mage.jpg"
     },
     {
       "section": "Shopping for new gear",
-      "file": "30-shop-paladin.jpg"
+      "file": "25-shop-paladin.jpg"
     },
     {
       "section": "Shopping for new gear",
-      "file": "31-shop-priest.jpg"
+      "file": "26-shop-priest.jpg"
     },
     {
       "section": "Shopping for new gear",
-      "file": "32-shop-rogue.jpg"
+      "file": "27-shop-rogue.jpg"
     },
     {
       "section": "Shopping for new gear",
-      "file": "33-crash-Dungeon Master.jpg"
+      "file": "28-bags-druid.jpg"
     },
     {
       "section": "Shopping for new gear",
-      "file": "34-crash-Lena.jpg"
+      "file": "29-bags-mage.jpg"
     },
     {
       "section": "Shopping for new gear",
-      "file": "35-crash-Theo.jpg"
+      "file": "30-bags-paladin.jpg"
     },
     {
       "section": "Shopping for new gear",
-      "file": "36-crash-Sam.jpg"
+      "file": "31-bags-priest.jpg"
     },
     {
       "section": "Shopping for new gear",
-      "file": "37-crash-Ivy.jpg"
-    },
-    {
-      "section": "Shopping for new gear",
-      "file": "38-crash-Noor.jpg"
+      "file": "32-bags-rogue.jpg"
     },
     {
       "section": "Leveling up to 3, with talents in one spec",
-      "file": "39-talents-druid.jpg"
+      "file": "33-talents-druid.jpg"
     },
     {
       "section": "Leveling up to 3, with talents in one spec",
-      "file": "40-talents-mage.jpg"
+      "file": "34-talents-mage.jpg"
     },
     {
       "section": "Leveling up to 3, with talents in one spec",
-      "file": "41-talents-paladin.jpg"
+      "file": "35-talents-paladin.jpg"
     },
     {
       "section": "Leveling up to 3, with talents in one spec",
-      "file": "42-talents-priest.jpg"
+      "file": "36-talents-priest.jpg"
     },
     {
       "section": "Leveling up to 3, with talents in one spec",
-      "file": "43-talents-rogue.jpg"
+      "file": "37-talents-rogue.jpg"
     },
     {
       "section": "Fight 2 (level 3)",
-      "file": "44-encounter-Fight 2.jpg"
+      "file": "38-encounter-Fight 2.jpg"
     },
     {
       "section": "Fight 2 (level 3)",
-      "file": "45-Fight2-round1.jpg"
+      "file": "39-Fight2-round1.jpg"
     },
     {
       "section": "Fight 2 (level 3)",
-      "file": "46-Fight2-end.jpg"
+      "file": "40-Fight2-end.jpg"
     },
     {
       "section": "Fight 2 (level 3)",
-      "file": "47-Fight2-dm-end.jpg"
+      "file": "41-Fight2-dm-end.jpg"
     },
     {
       "section": "Downtime and renown",
-      "file": "48-downtime-druid.jpg"
+      "file": "42-downtime-druid.jpg"
     },
     {
       "section": "Downtime and renown",
-      "file": "49-downtime-mage.jpg"
+      "file": "43-downtime-mage.jpg"
     },
     {
       "section": "Downtime and renown",
-      "file": "50-downtime-paladin.jpg"
+      "file": "44-downtime-paladin.jpg"
     },
     {
       "section": "Downtime and renown",
-      "file": "51-downtime-priest.jpg"
+      "file": "45-downtime-priest.jpg"
     },
     {
       "section": "Downtime and renown",
-      "file": "52-downtime-rogue.jpg"
+      "file": "46-downtime-rogue.jpg"
     },
     {
       "section": "Downtime and renown",
-      "file": "53-downtime-after.jpg"
+      "file": "47-downtime-after.jpg"
     },
     {
       "section": "Handouts and an NPC",
-      "file": "54-handout.jpg"
+      "file": "48-handout.jpg"
     },
     {
       "section": "Handouts and an NPC",
-      "file": "55-npc-talking.jpg"
+      "file": "49-npc-talking.jpg"
     },
     {
       "section": "Handouts and an NPC",
-      "file": "56-people.jpg"
+      "file": "50-people.jpg"
     }
   ]
 }
