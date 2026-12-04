@@ -198,7 +198,7 @@ await part("Making the characters", async () => {
     for (const [ability, v] of Object.entries(pc.scores)) await p.locator(".fields.six label", { hasText: ability }).locator("select").selectOption(String(v));
     await p.locator("section.card", { has: p.locator("h3", { hasText: "Background" }) }).locator("select").selectOption(pc.background);
     for (const s of pc.skills) await p.locator("section.card", { has: p.locator("h3", { hasText: /^Skills/ }) }).locator("button.chip", { hasText: new RegExp(`^${s}$`) }).click();
-    for (const s of pc.expertise ?? []) await p.locator("section.card", { has: p.locator("h4", { hasText: /^Expertise/ }) }).locator("button.chip", { hasText: new RegExp(`^${s}$`) }).click();
+    for (const s of pc.expertise ?? []) await p.locator("h4", { hasText: /^Expertise/ }).locator("xpath=following-sibling::div[contains(@class,'chips')][1]").locator("button.chip", { hasText: new RegExp(`^${s}$`) }).click();
     if (pc.kitWeapon) await p.locator(".kits + .chips button.chip", { hasText: pc.kitWeapon }).click();
     say(`${pc.player} builds ${(await p.locator(".summary").textContent()).replace(/\s+/g, " ").trim()}`);
     await p.locator("button.primary", { hasText: "Create character" }).click();

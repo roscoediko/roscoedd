@@ -1,0 +1,769 @@
+{
+  "campaign": 5,
+  "party": [
+    {
+      "name": "Thalanir Moonsong",
+      "race": "Night Elf",
+      "cls": "Druid",
+      "spec": "Feral Combat",
+      "player": "Lena"
+    },
+    {
+      "name": "Pip Sparkwhistle",
+      "race": "Gnome",
+      "cls": "Mage",
+      "spec": "Fire",
+      "player": "Theo"
+    },
+    {
+      "name": "Aldric Brightwater",
+      "race": "Human",
+      "cls": "Paladin",
+      "spec": "Protection",
+      "player": "Sam"
+    },
+    {
+      "name": "Brenna Coppervein",
+      "race": "Dwarf",
+      "cls": "Priest",
+      "spec": "Holy",
+      "player": "Ivy"
+    },
+    {
+      "name": "Sylvara Nightbloom",
+      "race": "Night Elf",
+      "cls": "Rogue",
+      "spec": "Combat",
+      "player": "Noor"
+    }
+  ],
+  "results": [
+    {
+      "section": "Making the characters",
+      "name": "the first account is the DM",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Making the characters",
+      "name": "Thalanir Moonsong is created",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Making the characters",
+      "name": "Pip Sparkwhistle is created",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Making the characters",
+      "name": "Aldric Brightwater is created",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Making the characters",
+      "name": "Brenna Coppervein is created",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Making the characters",
+      "name": "ran without crashing",
+      "ok": false,
+      "detail": "locator.click: Error: strict mode violation: locator('section.card').filter({ has: locator('h4').filter({ hasText: /^Expertise/ }) }).locator('button.chip').filter({ hasText: /^Stealth$/ }) resolved to 2 elements:"
+    },
+    {
+      "section": "Checking each sheet against the rulebook (level 1)",
+      "name": "Thalanir Moonsong: HP",
+      "ok": true,
+      "detail": "app 10, rules 10"
+    },
+    {
+      "section": "Checking each sheet against the rulebook (level 1)",
+      "name": "Thalanir Moonsong: AC",
+      "ok": true,
+      "detail": "app 14, rules 14"
+    },
+    {
+      "section": "Checking each sheet against the rulebook (level 1)",
+      "name": "Thalanir Moonsong: resource",
+      "ok": true,
+      "detail": "app 13 / 13 Mana, rules 13 / 13 Mana"
+    },
+    {
+      "section": "Checking each sheet against the rulebook (level 1)",
+      "name": "Pip Sparkwhistle: HP",
+      "ok": true,
+      "detail": "app 8, rules 8"
+    },
+    {
+      "section": "Checking each sheet against the rulebook (level 1)",
+      "name": "Pip Sparkwhistle: AC",
+      "ok": true,
+      "detail": "app 12, rules 12"
+    },
+    {
+      "section": "Checking each sheet against the rulebook (level 1)",
+      "name": "Pip Sparkwhistle: resource",
+      "ok": true,
+      "detail": "app 17 / 17 Mana, rules 17 / 17 Mana"
+    },
+    {
+      "section": "Checking each sheet against the rulebook (level 1)",
+      "name": "Aldric Brightwater: HP",
+      "ok": true,
+      "detail": "app 12, rules 12"
+    },
+    {
+      "section": "Checking each sheet against the rulebook (level 1)",
+      "name": "Aldric Brightwater: AC",
+      "ok": true,
+      "detail": "app 18, rules 18"
+    },
+    {
+      "section": "Checking each sheet against the rulebook (level 1)",
+      "name": "Aldric Brightwater: resource",
+      "ok": true,
+      "detail": "app 2 / 2 Mana, rules 2 / 2 Mana"
+    },
+    {
+      "section": "Checking each sheet against the rulebook (level 1)",
+      "name": "Brenna Coppervein: HP",
+      "ok": true,
+      "detail": "app 9, rules 9"
+    },
+    {
+      "section": "Checking each sheet against the rulebook (level 1)",
+      "name": "Brenna Coppervein: AC",
+      "ok": true,
+      "detail": "app 10, rules 10"
+    },
+    {
+      "section": "Checking each sheet against the rulebook (level 1)",
+      "name": "Brenna Coppervein: resource",
+      "ok": true,
+      "detail": "app 12 / 12 Mana, rules 12 / 12 Mana"
+    },
+    {
+      "section": "Checking each sheet against the rulebook (level 1)",
+      "name": "ran without crashing",
+      "ok": false,
+      "detail": "Cannot read properties of undefined (reading 'id')"
+    },
+    {
+      "section": "Setting up the map",
+      "name": "the party is on the map",
+      "ok": false,
+      "detail": ""
+    },
+    {
+      "section": "Setting up the map",
+      "name": "ran without crashing",
+      "ok": false,
+      "detail": "Cannot read properties of undefined (reading 'find')"
+    },
+    {
+      "section": "Before the fight: pets, demons and buffs",
+      "name": "ran without crashing",
+      "ok": false,
+      "detail": "locator.click: Timeout 30000ms exceeded."
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "name": "Fight 1: the monsters join the turn order",
+      "ok": true,
+      "detail": "Kobold Laborer 1 (HP 20, AC 11), Kobold Laborer 2 (HP 20, AC 11), Kobold Laborer 3 (HP 20, AC 11), Kobold Laborer 4 (HP 20, AC 11), Kobold Laborer 5 (HP 20, AC 11), Kobold Laborer 6 (HP 20, AC 11)"
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "name": "Fight 1: monster tokens are on the map",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "name": "ran without crashing",
+      "ok": false,
+      "detail": "locator.click: Timeout 30000ms exceeded."
+    },
+    {
+      "section": "Loot",
+      "name": "Thalanir Moonsong leaves combat",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Loot",
+      "name": "Pip Sparkwhistle leaves combat",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Loot",
+      "name": "Aldric Brightwater leaves combat",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Loot",
+      "name": "Brenna Coppervein leaves combat",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Loot",
+      "name": "Sylvara Nightbloom leaves combat",
+      "ok": false,
+      "detail": ""
+    },
+    {
+      "section": "Loot",
+      "name": "ran without crashing",
+      "ok": false,
+      "detail": "Cannot read properties of undefined (reading 'id')"
+    },
+    {
+      "section": "Shopping for new gear",
+      "name": "ran without crashing",
+      "ok": false,
+      "detail": "locator.click: Timeout 30000ms exceeded."
+    },
+    {
+      "section": "Leveling up to 3, with talents in one spec",
+      "name": "Thalanir Moonsong learns Ferocity (Feral Combat)",
+      "ok": true,
+      "detail": "{\"ferocity\":1}"
+    },
+    {
+      "section": "Leveling up to 3, with talents in one spec",
+      "name": "Pip Sparkwhistle learns Improved Fireball (Fire)",
+      "ok": true,
+      "detail": "{\"improved-fireball\":1}"
+    },
+    {
+      "section": "Leveling up to 3, with talents in one spec",
+      "name": "Aldric Brightwater learns Improved Devotion Aura (Protection)",
+      "ok": true,
+      "detail": "{\"improved-devotion-aura\":1}"
+    },
+    {
+      "section": "Leveling up to 3, with talents in one spec",
+      "name": "Brenna Coppervein learns Healing Focus (Holy)",
+      "ok": true,
+      "detail": "{\"healing-focus\":1}"
+    },
+    {
+      "section": "Leveling up to 3, with talents in one spec",
+      "name": "ran without crashing",
+      "ok": false,
+      "detail": "Cannot read properties of undefined (reading 'id')"
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Fight 2: the monsters join the turn order",
+      "ok": true,
+      "detail": "Gnoll Scavenger (HP 31, AC 12), Gnoll Brute 1 (HP 43, AC 11), Gnoll Brute 2 (HP 43, AC 11), Gnoll Brute 3 (HP 43, AC 11), Gnoll Mystic (HP 27, AC 11), Gnoll Poacher (HP 29, AC 12)"
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Fight 2: monster tokens are on the map",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "ran without crashing",
+      "ok": false,
+      "detail": "locator.click: Timeout 30000ms exceeded."
+    },
+    {
+      "section": "Handouts and an NPC",
+      "name": "the DM's copy shows their private notes",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Handouts and an NPC",
+      "name": "Thalanir Moonsong sees the handout pop up",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Handouts and an NPC",
+      "name": "Pip Sparkwhistle sees the handout pop up",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Handouts and an NPC",
+      "name": "Aldric Brightwater sees the handout pop up",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Handouts and an NPC",
+      "name": "Brenna Coppervein sees the handout pop up",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Handouts and an NPC",
+      "name": "Sylvara Nightbloom sees the handout pop up",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Handouts and an NPC",
+      "name": "players never see the DM's notes",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Handouts and an NPC",
+      "name": "Thalanir Moonsong sees who they're talking to",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Handouts and an NPC",
+      "name": "Pip Sparkwhistle sees who they're talking to",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Handouts and an NPC",
+      "name": "Aldric Brightwater sees who they're talking to",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Handouts and an NPC",
+      "name": "Brenna Coppervein sees who they're talking to",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Handouts and an NPC",
+      "name": "Sylvara Nightbloom sees who they're talking to",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Handouts and an NPC",
+      "name": "Thalanir Moonsong's player still has the handout and their note",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Handouts and an NPC",
+      "name": "…and Kargath in their People list",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Browser",
+      "name": "no script errors in any browser",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "log": [
+    {
+      "section": "Making the characters",
+      "t": "Campaign 5: Thalanir Moonsong (Night Elf Druid, Feral Combat), Pip Sparkwhistle (Gnome Mage, Fire), Aldric Brightwater (Human Paladin, Protection), Brenna Coppervein (Dwarf Priest, Holy), Sylvara Nightbloom (Night Elf Rogue, Combat)."
+    },
+    {
+      "section": "Making the characters",
+      "t": "Lena builds Thalanir Moonsong: level 1 Night Elf Druid · 10 HP · AC 14 · 13 Mana"
+    },
+    {
+      "section": "Making the characters",
+      "t": "Theo builds Pip Sparkwhistle: level 1 Gnome Mage · 8 HP · AC 12 · 17 Mana"
+    },
+    {
+      "section": "Making the characters",
+      "t": "Sam builds Aldric Brightwater: level 1 Human Paladin · 12 HP · AC 18 · 2 Mana"
+    },
+    {
+      "section": "Making the characters",
+      "t": "Ivy builds Brenna Coppervein: level 1 Dwarf Priest · 9 HP · AC 10 · 12 Mana"
+    },
+    {
+      "section": "Checking each sheet against the rulebook (level 1)",
+      "t": "Thalanir Moonsong's limited features: Shadowmeld 2/2 · long rest Use"
+    },
+    {
+      "section": "Checking each sheet against the rulebook (level 1)",
+      "t": "Pip Sparkwhistle's limited features: Escape Artist 2/2 · long rest Use"
+    },
+    {
+      "section": "Checking each sheet against the rulebook (level 1)",
+      "t": "Aldric Brightwater's limited features: Heroic Inspiration 1/1 · long rest Use Perception 1/1 · long rest Use"
+    },
+    {
+      "section": "Checking each sheet against the rulebook (level 1)",
+      "t": "Brenna Coppervein's limited features: Stoneform 1/1 · short rest Use Treasure Finding 1/1 · long rest Use"
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "t": "Fight 1: the DM generates a fight in Elwynn Forest (1–3), rated Medium · 6.5 of 6.7: 6 monsters."
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "t": "Kobold Laborer 1: level 1 normal, HP 20, AC 11, attacks Pickaxe +4 1d6 + 3 bludgeoning"
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "t": "Kobold Laborer 2: level 1 normal, HP 20, AC 11, attacks Pickaxe +4 1d6 + 3 bludgeoning"
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "t": "Kobold Laborer 3: level 1 normal, HP 20, AC 11, attacks Pickaxe +4 1d6 + 3 bludgeoning"
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "t": "Kobold Laborer 4: level 1 normal, HP 20, AC 11, attacks Pickaxe +4 1d6 + 3 bludgeoning"
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "t": "Kobold Laborer 5: level 1 normal, HP 20, AC 11, attacks Pickaxe +4 1d6 + 3 bludgeoning"
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "t": "Kobold Laborer 6: level 1 normal, HP 20, AC 11, attacks Pickaxe +4 1d6 + 3 bludgeoning"
+    },
+    {
+      "section": "Leveling up to 3, with talents in one spec",
+      "t": "Thalanir Moonsong reaches level 2: What you gain Mana 13 → 15 Talent point +1 (spend it on the Talents tab) New spell: Moonfire · 1d6 New spell: Rejuvenation · 1d4 New spell: Thorns · 1d4 Hit points Roll 1d8 +2 (Stamina), or take the average (5). Roll 1d8"
+    },
+    {
+      "section": "Leveling up to 3, with talents in one spec",
+      "t": "Thalanir Moonsong takes Ferocity in Feral Combat."
+    },
+    {
+      "section": "Leveling up to 3, with talents in one spec",
+      "t": "Pip Sparkwhistle reaches level 2: What you gain Mana 17 → 19 Talent point +1 (spend it on the Talents tab) Conjured Refreshment New spell: Conjure Food / Conjure Water New spell: Fire Blast · 1d8 New spell: Frostbolt · 2d6 Hit points Roll 1d6 +2 (Stamina"
+    },
+    {
+      "section": "Leveling up to 3, with talents in one spec",
+      "t": "Pip Sparkwhistle takes Improved Fireball in Fire."
+    },
+    {
+      "section": "Leveling up to 3, with talents in one spec",
+      "t": "Aldric Brightwater reaches level 2: What you gain Mana 2 → 3 Talent point +1 (spend it on the Talents tab) Blessings New technique: Judgement New spell: Divine Protection New seal: Seal of the Crusader +1 to your weapon attack rolls. New blessing: Blessing"
+    },
+    {
+      "section": "Leveling up to 3, with talents in one spec",
+      "t": "Aldric Brightwater takes Improved Devotion Aura in Protection."
+    },
+    {
+      "section": "Leveling up to 3, with talents in one spec",
+      "t": "Brenna Coppervein reaches level 2: What you gain Mana 12 → 14 Talent point +1 (spend it on the Talents tab) New spell: Power Word: Shield · 3d6 + 2 New spell: Shadow Word: Pain · 1d6 Hit points Roll 1d6 +3 (Stamina), or take the average (4). Roll 1d6 Take"
+    },
+    {
+      "section": "Leveling up to 3, with talents in one spec",
+      "t": "Brenna Coppervein takes Healing Focus in Holy."
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "t": "Fight 2: the DM generates a fight in Elwynn Forest (1–3), rated Medium · 6.3 of 6.7: 6 monsters."
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "t": "Gnoll Scavenger: level 3 normal, HP 31, AC 12, attacks Spear +4 1d10 + 6 piercing"
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "t": "Gnoll Brute 1: level 3 normal, HP 43, AC 11, attacks Flail +4 1d10 + 6 bludgeoning"
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "t": "Gnoll Brute 2: level 3 normal, HP 43, AC 11, attacks Flail +4 1d10 + 6 bludgeoning"
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "t": "Gnoll Brute 3: level 3 normal, HP 43, AC 11, attacks Flail +4 1d10 + 6 bludgeoning"
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "t": "Gnoll Mystic: level 3 normal, HP 27, AC 11, attacks Bone staff (only when it can't cast) +4 1d6 + 3 bludgeoning"
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "t": "Gnoll Poacher: level 3 normal, HP 29, AC 12, attacks Shortbow (ranged 80/320 ft) +4 1d10 + 6 piercing"
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "t": "Thalanir Moonsong rolls initiative: 5"
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "t": "Pip Sparkwhistle rolls initiative: 19"
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "t": "Aldric Brightwater rolls initiative: 3"
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "t": "Brenna Coppervein rolls initiative: 15"
+    }
+  ],
+  "errors": [],
+  "shots": [
+    {
+      "section": "Making the characters",
+      "file": "01-crash-Dungeon Master.jpg"
+    },
+    {
+      "section": "Making the characters",
+      "file": "02-crash-Lena.jpg"
+    },
+    {
+      "section": "Making the characters",
+      "file": "03-crash-Theo.jpg"
+    },
+    {
+      "section": "Making the characters",
+      "file": "04-crash-Sam.jpg"
+    },
+    {
+      "section": "Making the characters",
+      "file": "05-crash-Ivy.jpg"
+    },
+    {
+      "section": "Making the characters",
+      "file": "06-crash-Noor.jpg"
+    },
+    {
+      "section": "Checking each sheet against the rulebook (level 1)",
+      "file": "07-sheet-druid.jpg"
+    },
+    {
+      "section": "Checking each sheet against the rulebook (level 1)",
+      "file": "08-sheet-mage.jpg"
+    },
+    {
+      "section": "Checking each sheet against the rulebook (level 1)",
+      "file": "09-sheet-paladin.jpg"
+    },
+    {
+      "section": "Checking each sheet against the rulebook (level 1)",
+      "file": "10-sheet-priest.jpg"
+    },
+    {
+      "section": "Checking each sheet against the rulebook (level 1)",
+      "file": "11-crash-Dungeon Master.jpg"
+    },
+    {
+      "section": "Checking each sheet against the rulebook (level 1)",
+      "file": "12-crash-Lena.jpg"
+    },
+    {
+      "section": "Checking each sheet against the rulebook (level 1)",
+      "file": "13-crash-Theo.jpg"
+    },
+    {
+      "section": "Checking each sheet against the rulebook (level 1)",
+      "file": "14-crash-Sam.jpg"
+    },
+    {
+      "section": "Checking each sheet against the rulebook (level 1)",
+      "file": "15-crash-Ivy.jpg"
+    },
+    {
+      "section": "Checking each sheet against the rulebook (level 1)",
+      "file": "16-crash-Noor.jpg"
+    },
+    {
+      "section": "Setting up the map",
+      "file": "17-crash-Dungeon Master.jpg"
+    },
+    {
+      "section": "Setting up the map",
+      "file": "18-crash-Lena.jpg"
+    },
+    {
+      "section": "Setting up the map",
+      "file": "19-crash-Theo.jpg"
+    },
+    {
+      "section": "Setting up the map",
+      "file": "20-crash-Sam.jpg"
+    },
+    {
+      "section": "Setting up the map",
+      "file": "21-crash-Ivy.jpg"
+    },
+    {
+      "section": "Setting up the map",
+      "file": "22-crash-Noor.jpg"
+    },
+    {
+      "section": "Before the fight: pets, demons and buffs",
+      "file": "23-crash-Dungeon Master.jpg"
+    },
+    {
+      "section": "Before the fight: pets, demons and buffs",
+      "file": "24-crash-Lena.jpg"
+    },
+    {
+      "section": "Before the fight: pets, demons and buffs",
+      "file": "25-crash-Theo.jpg"
+    },
+    {
+      "section": "Before the fight: pets, demons and buffs",
+      "file": "26-crash-Sam.jpg"
+    },
+    {
+      "section": "Before the fight: pets, demons and buffs",
+      "file": "27-crash-Ivy.jpg"
+    },
+    {
+      "section": "Before the fight: pets, demons and buffs",
+      "file": "28-crash-Noor.jpg"
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "file": "29-encounter-Fight 1.jpg"
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "file": "30-crash-Dungeon Master.jpg"
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "file": "31-crash-Lena.jpg"
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "file": "32-crash-Theo.jpg"
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "file": "33-crash-Sam.jpg"
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "file": "34-crash-Ivy.jpg"
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "file": "35-crash-Noor.jpg"
+    },
+    {
+      "section": "Loot",
+      "file": "36-crash-Dungeon Master.jpg"
+    },
+    {
+      "section": "Loot",
+      "file": "37-crash-Lena.jpg"
+    },
+    {
+      "section": "Loot",
+      "file": "38-crash-Theo.jpg"
+    },
+    {
+      "section": "Loot",
+      "file": "39-crash-Sam.jpg"
+    },
+    {
+      "section": "Loot",
+      "file": "40-crash-Ivy.jpg"
+    },
+    {
+      "section": "Loot",
+      "file": "41-crash-Noor.jpg"
+    },
+    {
+      "section": "Shopping for new gear",
+      "file": "42-crash-Dungeon Master.jpg"
+    },
+    {
+      "section": "Shopping for new gear",
+      "file": "43-crash-Lena.jpg"
+    },
+    {
+      "section": "Shopping for new gear",
+      "file": "44-crash-Theo.jpg"
+    },
+    {
+      "section": "Shopping for new gear",
+      "file": "45-crash-Sam.jpg"
+    },
+    {
+      "section": "Shopping for new gear",
+      "file": "46-crash-Ivy.jpg"
+    },
+    {
+      "section": "Shopping for new gear",
+      "file": "47-crash-Noor.jpg"
+    },
+    {
+      "section": "Leveling up to 3, with talents in one spec",
+      "file": "48-crash-Dungeon Master.jpg"
+    },
+    {
+      "section": "Leveling up to 3, with talents in one spec",
+      "file": "49-crash-Lena.jpg"
+    },
+    {
+      "section": "Leveling up to 3, with talents in one spec",
+      "file": "50-crash-Theo.jpg"
+    },
+    {
+      "section": "Leveling up to 3, with talents in one spec",
+      "file": "51-crash-Sam.jpg"
+    },
+    {
+      "section": "Leveling up to 3, with talents in one spec",
+      "file": "52-crash-Ivy.jpg"
+    },
+    {
+      "section": "Leveling up to 3, with talents in one spec",
+      "file": "53-crash-Noor.jpg"
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "file": "54-encounter-Fight 2.jpg"
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "file": "55-crash-Dungeon Master.jpg"
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "file": "56-crash-Lena.jpg"
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "file": "57-crash-Theo.jpg"
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "file": "58-crash-Sam.jpg"
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "file": "59-crash-Ivy.jpg"
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "file": "60-crash-Noor.jpg"
+    },
+    {
+      "section": "Handouts and an NPC",
+      "file": "61-handout.jpg"
+    },
+    {
+      "section": "Handouts and an NPC",
+      "file": "62-npc-talking.jpg"
+    },
+    {
+      "section": "Handouts and an NPC",
+      "file": "63-people.jpg"
+    }
+  ]
+}

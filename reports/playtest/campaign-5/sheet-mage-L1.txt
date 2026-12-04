@@ -1,0 +1,103 @@
+Heroes of Azeroth
+Map
+📜
+🔔
+Theo
+Sign out
+Pip Sparkwhistle
+Level 1 Gnome Mage
+Edit
+Combat
+Techniques
+Talents
+Rest
+Inventory
+Professions
+Sheet
+Features
+Pictures
+No portrait
+Add a portrait
+PS
+Map token
+Own token picture
+
+PNG or JPEG, up to 5 MB. Tokens are cut to a circle, so keep the face in the middle.
+
+Strength
+-1
+8
+Agility
++2
+14
+Stamina
++2
+14
+Intellect
++3
+17
+Spirit
++1
+12
+Presence
++0
+10
+Proficiency +2
+HP 8
+Mana 17
+Technique +5, DC 13
+Armor Class 12
+
+Robe or vestments 10 · Agility +2
+
+Racial traits
+
+Senses: Darkvision 60 ft
+
+Resistance: Arcane (minor)
+
+Advantage on Intellect saves (Expansive Mind)
+Proficient with tinker's tools; double proficiency on Engineering checks
+Attacks
+Quarterstaff	+1	1d6 - 1 bludgeoning	Versatile (1d8)
+Apprentice's wand	+5	1d6 Arcane	Range 60 ft, Wand
+Saving throws
+○ Strength -1
+○ Agility +2
+○ Stamina +2
+● Intellect +5 (adv.)
+● Spirit +3
+○ Presence +0
+Skills
+○ Athletics -1
+○ Acrobatics +2
+○ Sleight of Hand +2
+○ Stealth +2
+● Arcana +5
+● History +5
+● Investigation +5
+○ Nature +3
+○ Religion +3
+○ Animal Handling +1
+● Insight +3
+○ Medicine +1
+○ Perception +1
+○ Survival +1
+○ Deception +0
+○ Intimidation +0
+○ Performance +0
+○ Persuasion +0
+Coins and items
+
+30c
+
+Dagger
+Scholar's pack
+Runes of Teleportation ×2
+Manage inventory and shop
+Tinkers' Guild Inventor
+
+Patent Pending. Any gnomish or goblin engineer will hear out your ideas and lend you a corner of their workshop. Mention your patent number, and the gnomes in Tinker Town will remember your name, for better or worse.
+
+Notes
+Saved

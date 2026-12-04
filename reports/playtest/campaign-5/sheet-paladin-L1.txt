@@ -1,0 +1,96 @@
+Heroes of Azeroth
+Map
+📜
+🔔
+Sam
+Sign out
+Aldric Brightwater
+Level 1 Human Paladin
+Edit
+Combat
+Techniques
+Talents
+Rest
+Inventory
+Professions
+Sheet
+Features
+Pictures
+No portrait
+Add a portrait
+AB
+Map token
+Own token picture
+
+PNG or JPEG, up to 5 MB. Tokens are cut to a circle, so keep the face in the middle.
+
+Strength
++3
+17
+Agility
++0
+10
+Stamina
++2
+15
+Intellect
+-1
+8
+Spirit
++1
+13
+Presence
++1
+12
+Proficiency +2
+HP 12
+Mana 2
+Technique +3, DC 11
+Armor Class 18
+
+Chain mail 16 · Shield +2
+
+Racial traits
+Advantage on Presence checks to influence Alliance factions (Diplomacy)
+Reroll 1s on sword and mace damage dice
+Attacks
+Longsword	+5	1d8 + 3 slashing	Versatile (1d10), Reroll 1s on damage
+Saving throws
+○ Strength +3
+○ Agility +0
+○ Stamina +2
+○ Intellect -1
+● Spirit +3
+● Presence +3
+Skills
+● Athletics +5
+○ Acrobatics +0
+○ Sleight of Hand +0
+○ Stealth +0
+○ Arcana -1
+○ History -1
+○ Investigation -1
+○ Nature -1
+● Religion +1
+● Animal Handling +3
+○ Insight +1
+○ Medicine +1
+● Perception +3
+○ Survival +1
+○ Deception +1
+○ Intimidation +1
+○ Performance +1
+● Persuasion +3
+Coins and items
+
+20c
+
+Holy symbol
+Priest's pack
+Manage inventory and shop
+Westfall Militia
+
+Sentinel Hill. Farmers in Westfall, Redridge and Duskwood will hide you, feed you, and tell you where the Defias and the gnolls were seen last.
+
+Notes
+Saved
