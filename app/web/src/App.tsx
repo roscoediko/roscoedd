@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import type { Character, Encounter, GameData, ShopView, VttView } from "@azeroth/rules";
+import type { Character, Encounter, GameData, Quest, ShopView, VttView } from "@azeroth/rules";
 import { ShopsPage } from "./Shops";
 import { chime, setSoundsOn, soundsOn } from "./sound";
 import { MusicPlayer, playEffect, SoundBoard, type Playing } from "./Sounds";
 import { ItemIconDefs } from "./ItemIcon";
 import { ItemCard } from "./ItemInfo";
+import { QuestsPage } from "./Quests";
 import { call, connect, getToken, setToken, tableEvents, type Account, type LogLine } from "./api";
 import { MapView, ScreenView } from "./Map";
 import { HandoutView, HandoutsDialog, TalkingCard, type Handout } from "./Handouts";
@@ -39,6 +40,8 @@ export interface Ctx {
   send(msg: unknown): void;
   /** Shops: every shop for the DM; the ones open to them for a player. */
   shops: ShopView[];
+  /** Quests: every quest for the DM; the ones posted to them (and ones they took) for a player. */
+  quests: Quest[];
 }
 
 function useRoute() {
@@ -70,6 +73,9 @@ export function App() {
   const [talking, setTalking] = useState<Handout | null>(null);
   const [shops, setShops] = useState<ShopView[]>([]);
   const [shopBanner, setShopBanner] = useState<string | null>(null);
+  const [quests, setQuests] = useState<Quest[]>([]);
+  const [questBanner, setQuestBanner] = useState<string | null>(null);
+  useEffect(() => { if (!questBanner) return; const t = setTimeout(() => setQuestBanner(null), 12000); return () => clearTimeout(t); }, [questBanner]);
   // "A shop is open" goes away on its own after a while; the Inventory tab still shows the shop.
   useEffect(() => { if (!shopBanner) return; const t = setTimeout(() => setShopBanner(null), 12000); return () => clearTimeout(t); }, [shopBanner]);
   const loadShops = () => call<{ shops: ShopView[] }>("/shops").then((r) => setShops(r.shops)).catch(() => {});
@@ -130,6 +136,8 @@ export function App() {
     call<{ handouts: Handout[] }>("/handouts").then((r) => setHandouts(r.handouts)).catch(() => {});
     call<{ npc: Handout | null }>("/talking").then((r) => setTalking(r.npc)).catch(() => {});
     loadShops();
+    const loadQuests = () => call<{ quests: Quest[] }>("/quests").then((r) => setQuests(r.quests)).catch(() => {});
+    loadQuests();
     call<{ playing: Playing | null }>("/sounds").then((r) => setPlaying(r.playing)).catch(() => {});
     conn.current = connect(
       (m) => {
@@ -150,6 +158,8 @@ export function App() {
         }
         if (m.type === "talking") setTalking(m.npc);
         if (m.type === "shops") loadShops();
+        if (m.type === "quests") loadQuests();
+        if (m.type === "questPosted") { loadQuests(); setQuestBanner(m.title); if (soundsRef.current) chime("next"); }
         if (m.type === "shopOpened") { loadShops(); setShopBanner(m.name); }
         if (m.type === "handoutGone") { setHandouts((l) => l.filter((h) => h.id !== m.id)); setShowing((s) => (s?.id === m.id ? null : s)); }
         if (m.type === "ping" || m.type === "ruler") tableEvents.dispatchEvent(new CustomEvent("table", { detail: m }));
@@ -164,7 +174,7 @@ export function App() {
     () =>
       data && account
         ? {
-            data, account, accounts, characters, log, online, encounter, settings, restCall, vtt, shops,
+            data, account, accounts, characters, log, online, encounter, settings, restCall, vtt, shops, quests,
             send: (msg) => conn.current?.send(msg),
             async act(id, action) {
               try {
@@ -181,7 +191,7 @@ export function App() {
             go: (path) => { location.hash = path; },
           }
         : null,
-    [data, account, accounts, characters, log, online, encounter, settings, restCall, vtt, shops],
+    [data, account, accounts, characters, log, online, encounter, settings, restCall, vtt, shops, quests],
   );
 
   if (loadError) return <div className="center"><p className="error">{loadError}</p><button onClick={() => location.reload()}>Retry</button></div>;
@@ -202,6 +212,7 @@ export function App() {
   else if (parts[0] === "battle") page = <Battle ctx={ctx} />;
   else if (parts[0] === "map") page = <MapView ctx={ctx} />;
   else if (parts[0] === "shops") page = <ShopsPage ctx={ctx} />;
+  else if (parts[0] === "quests") page = <QuestsPage ctx={ctx} quests={quests} />;
   else if (parts[0] === "screen") page = <ScreenView ctx={ctx} />;
   else if (parts[0] === "c" && parts[1]) {
     const c = characters.find((x) => x.id === parts[1]);
@@ -217,6 +228,7 @@ export function App() {
         <a href="#/map" className={`nav-link ${parts[0] === "map" ? "on" : ""}`}>Map</a>
         {account.role === "dm" && <a href="#/battle" className={`nav-link ${parts[0] === "battle" ? "on" : ""}`}>Battle</a>}
         {account.role === "dm" && <a href="#/shops" className={`nav-link ${parts[0] === "shops" ? "on" : ""}`}>Shops</a>}
+        {account.role === "dm" && <a href="#/quests" className={`nav-link ${parts[0] === "quests" ? "on" : ""}`}>Quests</a>}
         {account.role === "dm" && <a href="#/" className={`nav-link ${!parts[0] ? "on" : ""}`}>Party</a>}
         <button className="link handouts-btn" onClick={() => {
           setHandoutList(true);
@@ -251,6 +263,16 @@ export function App() {
         );
       })()}
       {talking && <TalkingCard npc={talking} dm={account.role === "dm" && parts[0] !== "screen"} big={parts[0] === "screen"} onOpen={() => setShowing(talking)} />}
+      {questBanner && account.role !== "dm" && (() => {
+        const mine = characters.find((c) => c.owner === account.id);
+        return (
+          <div className="shop-banner quest-banner" role="status">
+            <span className="quest-mark">!</span> New quest: <strong>{questBanner}</strong>
+            {mine && <a className="button small primary" href={`#/c/${mine.id}/quests`} onClick={() => setQuestBanner(null)}>Quest log</a>}
+            <button className="ghost small" onClick={() => setQuestBanner(null)} aria-label="Dismiss">✕</button>
+          </div>
+        );
+      })()}
       <ItemCard ctx={ctx} />
       {rollReq && <RollDialog req={rollReq} onClose={() => setRollReq(null)} say={(t) => conn.current?.say(t)} />}
     </div>

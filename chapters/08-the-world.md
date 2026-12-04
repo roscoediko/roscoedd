@@ -205,6 +205,32 @@ Gear is the main reward in this game. Use these guidelines so loot keeps pace wi
 
 **Quest rewards.** A quest should offer a choice of 2–3 items (one per role) or coins. Classic players will expect this, and it lets everyone get something.
 
+## Quests (for the GM)
+
+Quests give the party a reason to go somewhere and a reward for coming back. Each one has:
+
+- **A giver and a story.** Who asks, where, and why it matters, in the giver's own voice.
+- **Objectives.** Use one of three kinds:
+  - **Kill:** for example "Kobold Vermin slain: 0/8". Every creature of that kind the party drops counts for everyone in the fight.
+  - **Collect:** for example "Gold Dust: 0/6". This counts what's in the character's bags, and the items are handed over when the quest is turned in.
+  - **Other:** for example "Speak to Marshal Dughan". You tick it off when it happens.
+- **Rewards.** Rewards go straight into the bags when the quest is turned in:
+  - Items every character gets.
+  - A "choose one of" list (one per role, as above).
+  - Coins: about one session's coin total from the table above.
+  - **Reputation marks:** 1 with the giver's faction, or 2–3 for the last quest in a chain (see Reputation Marks).
+  - Optionally a **level**, if you use milestone leveling.
+- **Level.** A quest's level colours it in the quest log against each character's level, as in Classic:
+  - Grey: 4 or more below.
+  - Green: 2–3 below.
+  - Yellow: about even.
+  - Orange: 1–2 above.
+  - Red: 3 or more above.
+
+Quests can form a **chain**, where the next one only appears once the last is done. A quest can also be **repeatable**, like a daily errand or a reputation turn-in, or a **group** quest meant for the whole party. If you'd rather approve every turn-in yourself, mark the quest so players ask you first.
+
+In the companion app, the GM writes and posts quests on the Quests page, and each player takes them from their character's Quests tab.
+
 ---
 
 ## Converting SRD Monsters

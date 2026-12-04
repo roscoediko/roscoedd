@@ -46,6 +46,8 @@ export type ServerMessage =
   | { type: "music"; playing: import("./Sounds").Playing | null }
   | { type: "sfx"; file: string; volume: number; name: string }
   | { type: "shopOpened"; id: string; name: string }
+  | { type: "quests" }
+  | { type: "questPosted"; title: string }
   | { type: "handoutGone"; id: string }
   | { type: "ping"; sceneId: string; from: string; at: { x: number; y: number } }
   | { type: "ruler"; sceneId: string; from: string; a: { x: number; y: number } | null; b: { x: number; y: number } | null };

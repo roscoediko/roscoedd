@@ -19,6 +19,7 @@
     "e2e": "node e2e/vtt.e2e.mjs",
     "e2e:maps": "node e2e/maps.e2e.mjs",
     "e2e:areas": "node e2e/areas.e2e.mjs",
-    "e2e:items": "node e2e/items.e2e.mjs"
+    "e2e:items": "node e2e/items.e2e.mjs",
+    "e2e:quests": "node e2e/quests.e2e.mjs"
   }
 }

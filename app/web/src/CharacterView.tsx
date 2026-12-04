@@ -12,6 +12,8 @@ import { AttackDialog, abilityDice, dmgExpr } from "./Attack";
 import { RestTab } from "./Rest";
 import { InventoryTab } from "./Inventory";
 import { DowntimeTab } from "./Downtime";
+import { QuestLog } from "./Quests";
+import { questComplete } from "@azeroth/rules";
 import { ShortRestDialog } from "./RestDialog";
 import { CompanionCard } from "./Companion";
 import { ClassPanel } from "./ClassPanel";
@@ -36,7 +38,10 @@ export function CharacterView({ ctx, c, tab }: { ctx: Ctx; c: Character; tab: st
   const setLevelUp = (on: boolean) => setLevelUpFor(on ? c.id : null);
   const pending = c.pendingLevels ?? 0;
   const canLevel = c.level < 20 && (pending > 0 || ctx.account.role === "dm");
-  const tabs = [["combat", "Combat"], ["abilities", cls.id === "priest" ? "Spells" : "Techniques"], ["talents", unspent ? `Talents (${unspent})` : "Talents"], ["rest", "Rest"], ["inventory", "Inventory"], ["downtime", "Downtime"], ["sheet", "Sheet"], ["features", "Features"]];
+  const questsReady = ctx.quests.filter((q) => c.quests?.[q.id]?.status === "active" && questComplete(c, q)).length;
+  const questsNew = ctx.quests.filter((q) => q.status === "posted" && !c.quests?.[q.id] && (!q.requires || c.quests?.[q.requires]?.status === "done")).length;
+  const questTab = questsReady ? `Quests (${questsReady} ?)` : questsNew ? `Quests (${questsNew} !)` : "Quests";
+  const tabs = [["combat", "Combat"], ["abilities", cls.id === "priest" ? "Spells" : "Techniques"], ["talents", unspent ? `Talents (${unspent})` : "Talents"], ["rest", "Rest"], ["inventory", "Inventory"], ["downtime", "Downtime"], ["quests", questTab], ["sheet", "Sheet"], ["features", "Features"]];
   return (
     <div className="stack">
       <div className="row between wrap">
@@ -67,6 +72,7 @@ export function CharacterView({ ctx, c, tab }: { ctx: Ctx; c: Character; tab: st
       {tab === "rest" && <RestTab ctx={ctx} c={c} sheet={sheet} />}
       {tab === "inventory" && <InventoryTab ctx={ctx} c={c} />}
       {(tab === "downtime" || tab === "professions") && <DowntimeTab ctx={ctx} c={c} />}
+      {tab === "quests" && <QuestLog ctx={ctx} c={c} quests={ctx.quests} />}
       <PartyRestPrompt ctx={ctx} c={c} sheet={sheet} />
       {tab === "sheet" && <SheetTab ctx={ctx} c={c} sheet={sheet} />}
       {tab === "features" && <Features c={c} ctx={ctx} />}
