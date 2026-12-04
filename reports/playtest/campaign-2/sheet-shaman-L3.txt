@@ -25,6 +25,10 @@ Own token picture
 
 PNG or JPEG, up to 5 MB. Tokens are cut to a circle, so keep the face in the middle.
 
+🎨 Paint a portrait
+
+🖨 Printable sheet
+
 Strength
 +2
 14
@@ -36,7 +40,7 @@ Stamina
 16
 Intellect
 -1
-8
+9
 Spirit
 +2
 15
@@ -51,7 +55,7 @@ Armor Class 16
 
 Chain shirt 13 · Agility +1 · Shield +2
 
-Wearing: Chain shirtShieldMace
+Wearing: Chain shirtShieldMaceSentry's Gauntlets of the Owl
 
 Racial traits
 
@@ -90,7 +94,7 @@ Skills
 ○ Persuasion +0
 Coins and items
 
-2g 21c
+2g 19c
 
 Totem pouch (Earth Totem)
 Bedroll
@@ -99,8 +103,7 @@ Tinderbox
 Waterskin
 Hempen rope (50 ft)
 Refreshing spring water ×4
-Frayed belt
-Bandit's Blunderbuss of Healing
+Gnawed bone
 Torch
 Leather armor
 Manage inventory and shop

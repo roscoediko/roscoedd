@@ -26,6 +26,10 @@ Own token picture
 
 PNG or JPEG, up to 5 MB. Tokens are cut to a circle, so keep the face in the middle.
 
+🎨 Paint a portrait
+
+🖨 Printable sheet
+
 Strength
 -1
 8
@@ -34,7 +38,7 @@ Agility
 12
 Stamina
 +2
-14
+15
 Intellect
 +3
 17
@@ -52,7 +56,7 @@ Armor Class 11
 
 Robe or vestments 10 · Agility +1
 
-Wearing: Robe or vestmentsDaggerLesser magic wand
+Wearing: Robe or vestmentsDaggerLesser magic wandRough Amulet of the Whale
 
 Racial traits
 
@@ -93,7 +97,7 @@ Skills
 ● Persuasion +2
 Coins and items
 
-2g 31c
+2g 29c
 
 Book of lore
 Ink
@@ -102,8 +106,7 @@ Parchment ×10
 Little bag of sand
 Small knife
 Small soul pouch
-Linen Cloth ×6
-Ridge Handaxe
+Minor Healing Potion
 Torch
 Apprentice's wand
 Manage inventory and shop
