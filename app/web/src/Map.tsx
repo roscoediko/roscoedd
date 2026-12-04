@@ -853,7 +853,7 @@ function Board({ ctx, scene: full, run, onError, screen, aligning, onAligned }: 
         {t.turnStart && (() => {
           // Feet already moved this turn, plus the move being dragged (or just dropped) now.
           const done = t.turnStart.ft ?? 0;
-          const ft = done + (drag?.id === t.id || moved[t.id] ? distanceFeet(t, at, g.feet) : 0);
+          const ft = done + (drag?.id === t.id || moved[t.id] ? distanceFeet(t, at, g.feet, t.turnStart.diag ?? 0) : 0);
           const speed = t.speed ?? 30;
           return <span className={`move-badge ${ft > speed ? "over" : ""}`} title={ft > speed ? "Further than their speed: Dash, or check with the DM" : "Moved this turn"}>{ft} / {speed} ft</span>;
         })()}

@@ -5,7 +5,7 @@ import { createReadStream, statSync } from "node:fs";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { extname } from "node:path";
 import {
-  defaultGrid, derive, distanceFeet, placeToken, spawn, upsert, exploreFrom, sceneViewers, sightActive, LAYERS, simplify, wallBetween, LIGHTS, type Pt, type Wall, sceneFor, raceSpeed, TEMPLATE_KINDS, current, overlaySize, snap, snapOverlay, TOKEN_COLORS, tokensForEncounter, vttView, freeSquares, monsterFamily, cleanAura, cleanWeather, burnKey, LIGHT_BURN, type Light,
+  defaultGrid, derive, distanceFeet, diagonals, placeToken, spawn, upsert, exploreFrom, sceneViewers, sightActive, LAYERS, simplify, wallBetween, LIGHTS, type Pt, type Wall, sceneFor, raceSpeed, TEMPLATE_KINDS, current, overlaySize, snap, snapOverlay, TOKEN_COLORS, tokensForEncounter, vttView, freeSquares, monsterFamily, cleanAura, cleanWeather, burnKey, LIGHT_BURN, type Light,
   type Character, type Encounter, type Template, type GameData, type Layer, type Scene, type Token, type VttState,
 } from "@azeroth/rules";
 import { newId, type Account, type Store } from "./store";
@@ -307,7 +307,11 @@ export function createVtt({ data, store, broadcast, pushLog, setEncounter, saveC
           const from = { x: t.x, y: t.y };
           Object.assign(t, placeToken(s, t, Number(b.x), Number(b.y)));
           // Movement this turn adds up every move (there and back counts twice).
-          if (t.turnStart) t.turnStart.ft = (t.turnStart.ft ?? 0) + distanceFeet(from, t, s.grid.feet);
+          if (t.turnStart) {
+            // Diagonals alternate 5 and 10 ft across the whole turn, not just this move.
+            t.turnStart.ft = (t.turnStart.ft ?? 0) + distanceFeet(from, t, s.grid.feet, t.turnStart.diag ?? 0);
+            t.turnStart.diag = (t.turnStart.diag ?? 0) + diagonals(from, t);
+          }
         }
         save(v);
         return { ok: true };

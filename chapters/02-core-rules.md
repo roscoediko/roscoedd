@@ -91,6 +91,12 @@ Every playable race belongs to the **Alliance** or the **Horde**.
 
 You are **in combat** from the moment initiative is rolled until no hostile creatures remain aware of you, or until a minute passes without hostilities. Several class resources (Rage, Combo Points) reset when combat ends.
 
+### Moving on a Grid
+
+On a battle map, each square is 5 feet. Moving one square up, down or sideways costs **5 feet**. Moving **diagonally alternates**: the first diagonal square costs 5 feet, the second 10 feet, the third 5 feet, the fourth 10 feet, and so on. The count carries on for your whole turn, even if you stop and move again (so after one diagonal step, your next diagonal step costs 10 feet). Measure ranges between creatures the same way.
+
+For example, with a speed of 30 feet you can move six squares in a straight line, but only four squares diagonally (5 + 10 + 5 + 10).
+
 ### Bloodied
 
 A creature is **Bloodied** while it has half its hit point maximum or fewer. The GM tells players when a creature becomes Bloodied. Some abilities, such as the warrior's Execute, only work on Bloodied targets.

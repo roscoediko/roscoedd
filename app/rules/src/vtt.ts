@@ -40,7 +40,7 @@ export interface Token {
   /** Stacking order within its layer: higher is on top. */
   z?: number;
   /** Where this creature started its turn (for "moved 20 of 30 ft"); set when its turn begins. */
-  turnStart?: { x: number; y: number; round: number; ft?: number };
+  turnStart?: { x: number; y: number; round: number; ft?: number; diag?: number };
   /** Height above the ground in feet (flying, a ledge); negative for below (a pit). */
   elevation?: number;
   /** Placed freely, not snapped to the squares (rubble, a big monster off-grid). */
@@ -362,8 +362,21 @@ export function snap(s: Scene, x: number, y: number, size = 1): { x: number; y: 
 }
 
 /** Distance in feet between two squares: every square counts 5 feet, diagonals too (Chapter 2 / 5.5E). */
-export function distanceFeet(a: { x: number; y: number }, b: { x: number; y: number }, feet = 5): number {
-  return Math.max(Math.abs(Math.round(b.x) - Math.round(a.x)), Math.abs(Math.round(b.y) - Math.round(a.y))) * feet;
+/** Diagonal squares on the shortest path from one square to another. */
+export function diagonals(a: { x: number; y: number }, b: { x: number; y: number }): number {
+  return Math.min(Math.abs(Math.round(b.x) - Math.round(a.x)), Math.abs(Math.round(b.y) - Math.round(a.y)));
+}
+
+/**
+ * Distance on the grid (Chapter 2): a square up, down or sideways is 5 ft; diagonals alternate 5 ft, then 10 ft,
+ * then 5, then 10. `diagonalsSoFar` carries the count on from earlier moves this turn (an odd count means the
+ * next diagonal costs 10).
+ */
+export function distanceFeet(a: { x: number; y: number }, b: { x: number; y: number }, feet = 5, diagonalsSoFar = 0): number {
+  const dx = Math.abs(Math.round(b.x) - Math.round(a.x)), dy = Math.abs(Math.round(b.y) - Math.round(a.y));
+  const diag = Math.min(dx, dy), straight = Math.max(dx, dy) - diag;
+  const tens = Math.floor((diagonalsSoFar + diag) / 2) - Math.floor(diagonalsSoFar / 2);
+  return (straight + diag + tens) * feet;
 }
 
 /** Free squares near a point, spiralling outwards (for dropping a group of tokens on the map). */

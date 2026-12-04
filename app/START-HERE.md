@@ -126,7 +126,7 @@ Monsters you add hidden on the Battle screen go on the GM only layer, and move t
 - Characters show live HP and Mana, Rage or Energy bars, and condition badges. Players see monsters only as Bloodied (red ring) or Down (✕). Only you see monster HP.
 - Players drag their own token, and only their own. Tokens snap to the squares.
 - **Double-tap your token** (or press **My combat page**) to open your combat page beside the map. **Tap an enemy** to target it; its name goes into the target box. The DM can double-tap a monster for its card.
-- **Ruler:** drag to measure. Every square is 5 feet, diagonals too, and everyone sees your ruler.
+- **Ruler:** drag to measure, and everyone sees your ruler. A square up, down or sideways is 5 feet; diagonals alternate 5 feet, then 10, then 5, then 10 (Chapter 2, Moving on a Grid). A token's "15 / 30 ft" keeps that count for its whole turn.
 - **Ping:** long-press the map, or use the Ping tool, to flash a spot on everyone's screen.
 - Drag the empty map to pan. Scroll or pinch to zoom, and press **Fit** to see the whole map.
 

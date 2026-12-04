@@ -506,6 +506,15 @@ describe("the tabletop", () => {
     const bot = toks.find((t: any) => t.characterId === boChar);
     expect(bot.turnStart).toMatchObject({ x: bot.x, y: bot.y });
     expect(bot.speed).toBe(30);
+    // Diagonals alternate 5 and 10 ft, and the count carries on between moves in the same turn.
+    const dx = bot.x < 15 ? 1 : -1, dy = bot.y < 5 ? 1 : -1;
+    const mine = async () => (await call("/vtt", dm)).json.vtt.scenes.find((x: any) => x.id === scene).tokens.find((t: any) => t.characterId === boChar);
+    await call("/vtt", bo, "POST", { op: "move", sceneId: scene, tokenId: bot.id, x: bot.x + dx, y: bot.y + dy });
+    expect((await mine()).turnStart).toMatchObject({ ft: 5, diag: 1 });
+    await call("/vtt", bo, "POST", { op: "move", sceneId: scene, tokenId: bot.id, x: bot.x + 2 * dx, y: bot.y + 2 * dy });
+    expect((await mine()).turnStart).toMatchObject({ ft: 15, diag: 2 });
+    await call("/vtt", bo, "POST", { op: "move", sceneId: scene, tokenId: bot.id, x: bot.x + 2 * dx, y: bot.y + dy });
+    expect((await mine()).turnStart).toMatchObject({ ft: 20, diag: 2 });
   });
   it("a player's portrait goes on the sheet and on their token; their own token picture wins", async () => {
     const png = Buffer.from("89504e470d0a1a0a0000000d4948445200000001000000010806000000", "hex");

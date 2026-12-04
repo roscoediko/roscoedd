@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { decodeExplored, encodeExplored, exploreFrom, EXPLORE_RES, type Explored, blocked, canSee, inPolygon, sightPolygon, type Viewer, type Wall, defaultGrid, distanceFeet, fogged, freeSquares, leavesReach, distance3d, placeToken, monsterSpeed, overlaySize, raceSpeed, snap, snapOverlay, templateCells, tokenFogged, tokensInTemplate, type Template, tokensForEncounter, upsert, emptyEncounter, type Scene } from "../src";
+import { decodeExplored, encodeExplored, exploreFrom, EXPLORE_RES, type Explored, blocked, canSee, inPolygon, sightPolygon, type Viewer, type Wall, defaultGrid, distanceFeet, diagonals, fogged, freeSquares, leavesReach, distance3d, placeToken, monsterSpeed, overlaySize, raceSpeed, snap, snapOverlay, templateCells, tokenFogged, tokensInTemplate, type Template, tokensForEncounter, upsert, emptyEncounter, type Scene } from "../src";
 
 const scene = (): Scene => ({ id: "s", name: "S", width: 700, height: 420, grid: defaultGrid(), tokens: [] });
 
@@ -8,9 +8,15 @@ describe("tabletop helpers", () => {
     expect(snap(scene(), 3.4, 2.6)).toEqual({ x: 3, y: 3 });
     expect(snap(scene(), 50, -4, 2)).toEqual({ x: 8, y: 0 }); // 10 × 6 squares
   });
-  it("counts every square as 5 feet, diagonals too", () => {
-    expect(distanceFeet({ x: 0, y: 0 }, { x: 3, y: 4 })).toBe(20);
-    expect(distanceFeet({ x: 0, y: 0 }, { x: 6, y: 0 }, 10)).toBe(60);
+  it("counts straight squares as 5 ft; diagonals go 5, 10, 5, 10", () => {
+    expect(distanceFeet({ x: 0, y: 0 }, { x: 6, y: 0 })).toBe(30);
+    expect(distanceFeet({ x: 0, y: 0 }, { x: 0, y: 6 }, 10)).toBe(60);
+    expect([1, 2, 3, 4].map((n) => distanceFeet({ x: 0, y: 0 }, { x: n, y: n }))).toEqual([5, 15, 20, 30]);
+    expect(distanceFeet({ x: 0, y: 0 }, { x: 3, y: 4 })).toBe(25); // 3 diagonals (5 + 10 + 5) and 1 straight
+    // The count carries on through the turn: after one diagonal, the next costs 10.
+    expect(distanceFeet({ x: 0, y: 0 }, { x: 1, y: 1 }, 5, 1)).toBe(10);
+    expect(distanceFeet({ x: 0, y: 0 }, { x: 2, y: 2 }, 5, 1)).toBe(15);
+    expect(diagonals({ x: 0, y: 0 }, { x: 3, y: -2 })).toBe(2);
   });
   it("finds free squares around a point, skipping taken ones", () => {
     const s = scene();
