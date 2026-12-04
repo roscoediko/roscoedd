@@ -344,7 +344,7 @@ await part("Ruler and pings", async () => {
   await ana.mouse.move(a.x, a.y);
   await ana.mouse.down();
   await ana.mouse.move(b.x, b.y, { steps: 8 });
-  check("the ruler measures (4 squares across, 3 down = 20 ft)", (await ana.locator(".ruler text").first().textContent()).startsWith("20 ft"));
+  check("the ruler measures (4 squares across, 3 down: diagonals 5 + 10 + 5, then 5 = 25 ft)", (await ana.locator(".ruler text").first().textContent()).startsWith("25 ft"));
   check("others see the ruler live", await until(async () => (await dm.locator(".ruler.remote text", { hasText: "Ana" }).count()) === 1));
   await ana.mouse.up();
   check("and it goes when you let go", await until(async () => (await dm.locator(".ruler.remote").count()) === 0));
