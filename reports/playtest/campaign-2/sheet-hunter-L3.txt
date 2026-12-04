@@ -12,7 +12,7 @@ Techniques
 Talents
 Rest
 Inventory
-Professions
+Downtime
 Sheet
 Features
 Pictures
@@ -91,7 +91,7 @@ Shortbow
 Rough arrow ×58
 Explorer's pack
 Torn pouch
-Bandit's Morningstar
+Ridge Lance
 Torch
 Leather armor
 Manage inventory and shop

@@ -32,8 +32,8 @@ export const PARTY2 = [
     scores: { Strength: 15, Stamina: 14, Spirit: 13, Presence: 12, Agility: 10, Intellect: 8 },
     background: "westfall-militia", skills: ["Religion", "Persuasion", "Perception"],
     // Human +2 Str +1 Sta (Str 17, Sta 15). Paladin 10 + Sta 2; +6 + 2 a level. Chain mail 16 + shield 2.
-    // Mana 7 / 9 − 6 + Spi 1.
-    want: { hp: 12, ac: 18, res: "2 / 2 Mana", hp3: 28, res3: "/ 4 Mana" },
+    // Mana 7 / 9 − 6 (minimum 3) + Spi 1.
+    want: { hp: 12, ac: 18, res: "4 / 4 Mana", hp3: 28, res3: "/ 4 Mana" },
     trees: ["Holy", "Protection", "Retribution"], role: "melee", weapon: "Longsword", spiMod: 1,
     heal: "Holy Light", spells1: [], spells3: [],
     // Banded mail 17 + shield 2.

@@ -12,7 +12,7 @@ Techniques
 Talents
 Rest
 Inventory
-Professions
+Downtime
 Sheet
 Features
 Pictures
@@ -93,7 +93,7 @@ Coins and items
 
 Scholar's pack
 Small soul pouch
-Gnawed bone
+Minor Healing Potion
 Torch
 Apprentice's wand
 Manage inventory and shop

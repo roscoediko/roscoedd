@@ -1487,7 +1487,7 @@ class Paladin(Az):
 
     def __init__(self, level, gear=0):
         super().__init__("Paladin (retribution)", level, {"str": self.primary(level), "agi": 12, "sta": 13, "int": 10, "spi": 15, "pre": 8}, gear)
-        self.init_common(("spi", "pre"), mana_base=level, mana_ability="spi")
+        self.init_common(("spi", "pre"), mana_base=max(3, level), mana_ability="spi")  # Base - 6, minimum 3
         if level >= 20:
             self.max_mana += self.scores["spi"]                     # Avatar of the Light
             self.mana = self.max_mana

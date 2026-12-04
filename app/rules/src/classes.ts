@@ -112,11 +112,11 @@ export const CLASS_RULES: Record<string, ClassRules> = {
     rankLevels: [5, 11],
     trackers: () => [],
   },
-  // Chapter 4, Paladin: Mana = Base Mana − 6 + Spirit modifier (+ Spirit score at 20th, Avatar of the Light).
+  // Chapter 4, Paladin: Mana = Base Mana − 6 (minimum 3) + Spirit modifier (+ Spirit score at 20th, Avatar of the Light).
   paladin: {
     resource: "mana",
     resourceName: "Mana",
-    maxResource: (c, cls, mod, score) => Math.max(0, tableColumn(cls, c.level, "Base Mana") - 6 + mod("spi")) + (c.level >= 20 ? score("spi") : 0),
+    maxResource: (c, cls, mod, score) => Math.max(0, Math.max(3, tableColumn(cls, c.level, "Base Mana") - 6) + mod("spi")) + (c.level >= 20 ? score("spi") : 0),
     castingAbility: "spi",
     rankLevels: [5, 11],
     trackers: () => [],

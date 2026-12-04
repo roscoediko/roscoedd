@@ -9,7 +9,9 @@ describe("paladin", () => {
   it("Mana from Spirit (Base − 6 + Spi); kit with shield; Holy Strikes from 9th", () => {
     const p = make("paladin", 9, { spi: 14, str: 16 }, { equipment: { mainHand: "longsword" } });
     expect(derive(p, data).resource.max).toBe(Number(data.classes.paladin.levels[8].columns["Base Mana"]) - 6 + 2);
-    expect(derive(make("paladin", 1, { spi: 12 }), data).resource.max).toBe(7 - 6 + 1);
+    // Levels 1-2: the base part is at least 3, so Holy Light (3 Mana) is always castable.
+    expect([1, 2, 3, 4].map((L) => derive(make("paladin", L, { spi: 12 }), data).resource.max)).toEqual([4, 4, 4, 5]);
+    expect(derive(make("paladin", 1, { spi: 8 }), data).resource.max).toBe(2); // Spirit still counts
     expect(derive(p, data).attacks[0].damage).toBe("1d8 + 3 slashing + 1d8 holy");
     expect(startingGear(data.classes.paladin, "a", "warhammer", data).equipment).toMatchObject({ shield: true, mainHand: "warhammer" });
   });

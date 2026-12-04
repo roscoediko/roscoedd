@@ -12,7 +12,7 @@ Techniques
 Talents
 Rest
 Inventory
-Professions
+Downtime
 Sheet
 Features
 Pictures
@@ -38,7 +38,7 @@ Intellect
 8
 Spirit
 +1
-12
+13
 Presence
 +0
 10
@@ -89,9 +89,8 @@ Coins and items
 
 Throwing knives ×4
 Explorer's pack
-Torn pouch
-Cloth I
-Bandit's Robe or vestments of Stamina
+Cracked claw
+Cloth I ×3
 Torch
 Chain mail
 Manage inventory and shop

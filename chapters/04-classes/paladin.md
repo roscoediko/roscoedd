@@ -22,7 +22,7 @@ Paladins are holy warriors. They fight in heavy armor and fuel their strikes wit
 
 ## The Paladin
 
-**Maximum Mana** = Base Mana (from the table) − 6 + your Spirit modifier. Seals, Blessings and heals all draw on this small pool, so a paladin chooses what to spend it on.
+**Maximum Mana** = Base Mana (from the table) − 6 (minimum 3) + your Spirit modifier. Seals, Blessings and heals all draw on this small pool, so a paladin chooses what to spend it on.
 
 | Level | Prof. Bonus | Features | Base Mana | Talent Points |
 |---|---|---|---|---|
