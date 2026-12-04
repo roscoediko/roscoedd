@@ -31,6 +31,8 @@ export interface MonsterState extends MonsterDef {
   hpCurrent: number;
   conditions: string[];
   hidden?: boolean;
+  /** Quest kill credit was given for this one: healed and dropped again, it doesn't count twice. */
+  credited?: boolean;
 }
 
 export interface LevelRow {

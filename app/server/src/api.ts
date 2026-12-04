@@ -17,7 +17,7 @@ import {
   summon, dismissCompanion, companionHp, changeShards, shift, setAspect, tamePet, mendPet, revivePet,
   setSeal, setAura, bless, placeTotem, setImbue, auraBuff, totemBuffs, totemTicks,
   type Encounter, type MonsterDef, type PremadeEncounter, shortRest, startCombat, takeDamage, toggleCondition, useAbility, useTracker,
-  cleanLoot, type Character, type GameData, type Result, unpack, repairInventory,
+  cleanLoot, scoreChoiceProblems, supportCast, type Character, type GameData, type Result, unpack, repairInventory,
   DEFIAS, planEncounterGroups, type CampaignPlan, QUEST_LIBRARY, buildLibraryQuest, libraryChain, acceptQuest, abandonQuest, cleanQuest, completeQuest, creditKill, publicQuest, requestTurnIn, setObjective, type Quest,
 } from "@azeroth/rules";
 import { newId, publicAccount, type Account, type Handout, type Sound, type Store } from "./store";
@@ -43,8 +43,16 @@ async function body(req: IncomingMessage): Promise<any> {
     raw += chunk;
     if (raw.length > 1_000_000) throw new HttpError(413, "Too much data.");
   }
-  try { return raw ? JSON.parse(raw) : {}; } catch { throw new HttpError(400, "Bad JSON."); }
+  let value: unknown;
+  try { value = raw ? JSON.parse(raw) : {}; } catch { throw new HttpError(400, "Bad JSON."); }
+  // Every route reads fields off an object: `null`, a number or a list would crash it with a TypeError.
+  if (!value || typeof value !== "object" || Array.isArray(value)) throw new HttpError(400, "Bad JSON: send an object.");
+  return value;
 }
+
+/** Login throttling: failed tries per account name and per address within a window. */
+const LOGIN_WINDOW = 15 * 60_000;
+const LOGIN_MAX = { name: 5, address: 20 };
 
 const num = (v: unknown, min: number, max: number, name: string) => {
   const n = Number(v);
@@ -290,7 +298,16 @@ export function createApp(store: Store, data: GameData, webDir: string) {
       store.saveShops([tp]);
     } else store.saveShops([]);
   }
-  const sockets = new Set<{ ws: WebSocket; account: Account }>();
+  const sockets = new Set<{ ws: WebSocket; account: Account; token: string }>();
+  /** A heal or buff cast (its cost paid) that hasn't landed yet: character id -> ability id. /support uses it up. */
+  const pendingCasts = new Map<string, string>();
+  /** Failed logins (times) per "name:<name>" and "address:<ip>", so a 4-digit PIN can't be guessed by trying them all. */
+  const failedLogins = new Map<string, number[]>();
+  const recentFails = (key: string) => {
+    const list = (failedLogins.get(key) ?? []).filter((t) => t > Date.now() - LOGIN_WINDOW);
+    if (list.length) failedLogins.set(key, list); else failedLogins.delete(key);
+    return list;
+  };
 
   const send = (ws: WebSocket, msg: unknown) => ws.readyState === ws.OPEN && ws.send(JSON.stringify(msg));
   const canSee = (acc: Account, c: Character) => acc.role === "dm" || c.owner === acc.id;
@@ -320,7 +337,9 @@ export function createApp(store: Store, data: GameData, webDir: string) {
     const prevEnc = store.getEncounter();
     const before = current(prevEnc)?.key;
     // Quest credit: every monster that just dropped counts for the party's kill objectives.
-    const fallen = e.entries.filter((x) => x.monster && x.monster.hpCurrent <= 0 && (prevEnc.entries.find((y) => y.key === x.key)?.monster?.hpCurrent ?? 0) > 0);
+    // Once per monster: one healed back up (or its HP fixed) and dropped again isn't a second kill.
+    const fallen = e.entries.filter((x) => x.monster && !x.monster.credited && x.monster.hpCurrent <= 0 && (prevEnc.entries.find((y) => y.key === x.key)?.monster?.hpCurrent ?? 0) > 0);
+    for (const x of fallen) x.monster!.credited = true;
     if (fallen.length) creditKills(fallen.map((x) => x.monster!.name), e);
     store.saveEncounter(e);
     pushEncounter(e);
@@ -435,11 +454,18 @@ export function createApp(store: Store, data: GameData, webDir: string) {
     if (!acc) throw new HttpError(401, "Please sign in.");
     return acc;
   }
-  /** The party the DM has picked for this campaign (everyone, until the DM picks). */
+  /** The party the DM has picked for this campaign (everyone, until the DM picks or if none of them is left). */
   function partyChars(): Character[] {
     const ids = store.getSettings().party;
     const all = store.characterList();
-    return ids?.length ? all.filter((c) => ids.includes(c.id)) : all;
+    const picked = ids?.length ? all.filter((c) => ids.includes(c.id)) : [];
+    return picked.length ? picked : all;
+  }
+  /** Who party quests are posted to: the picked party's players, or everyone when there's no (living) roster. */
+  function partyAudience(): Quest["to"] {
+    const ids = store.getSettings().party;
+    const picked = store.characterList().filter((c) => ids?.includes(c.id));
+    return picked.length ? [...new Set(picked.map((c) => c.owner))] : "all";
   }
   /** Kill objectives: the characters in the fight (or everyone, if no one rolled initiative) get the credit. */
   function creditKills(names: string[], e: Encounter) {
@@ -533,17 +559,31 @@ export function createApp(store: Store, data: GameData, webDir: string) {
     }
     if (path === "/api/login" && method === "POST") {
       const b = await body(req);
+      const name = String(b.name ?? "");
+      // Checked before the PIN, so even the right PIN doesn't get in while locked (or it could still be found).
+      const keys = [`name:${name.trim().toLowerCase()}`, `address:${req.socket.remoteAddress ?? "?"}`];
+      const locked = [recentFails(keys[0]), recentFails(keys[1])].map((l, i) => (l.length >= [LOGIN_MAX.name, LOGIN_MAX.address][i] ? l[0] + LOGIN_WINDOW : 0));
+      const until = Math.max(...locked);
+      if (until) throw new HttpError(429, `Too many wrong PINs. Try again in ${Math.ceil((until - Date.now()) / 60_000)} minute(s).`);
       try {
-        const { account, token } = store.login(String(b.name ?? ""), String(b.pin ?? ""));
+        const { account, token } = store.login(name, String(b.pin ?? ""));
+        failedLogins.delete(keys[0]); // the address count stays: it can't be reset by signing in to your own account
         return json(200, { token, account: publicAccount(account) });
-      } catch (e) { throw new HttpError(401, (e as Error).message); }
+      } catch (e) {
+        for (const k of keys) failedLogins.set(k, [...recentFails(k), Date.now()]);
+        if (failedLogins.size > 10_000) for (const k of [...failedLogins.keys()]) recentFails(k); // forget old misses (made-up names)
+        throw new HttpError(401, (e as Error).message);
+      }
     }
     if (path === "/api/data" && method === "GET") return json(200, data);
 
     const acc = auth(req);
     if (path === "/api/me") return json(200, { account: publicAccount(acc) });
     if (path === "/api/logout" && method === "POST") {
-      store.logout(req.headers.authorization!.replace(/^Bearer /, ""));
+      const token = req.headers.authorization!.replace(/^Bearer /, "");
+      store.logout(token);
+      // A signed-out phone stops getting the live sheet, map and log at once.
+      for (const s of sockets) if (s.token === token) { sockets.delete(s); s.ws.close(4001, "Signed out"); }
       return json(200, {});
     }
     if (path === "/api/characters" && method === "GET") {
@@ -555,6 +595,7 @@ export function createApp(store: Store, data: GameData, webDir: string) {
       const choices = sanitizeChoices(b, data);
       const gear = startingGear(data.classes[choices.classId], b.kit === "b" ? "b" : "a", typeof b.weapon === "string" ? b.weapon : undefined, data);
       const c = { ...choices, ...gear, id: newId(), owner: acc.id } as Character;
+      if (acc.role !== "dm") { const p = scoreChoiceProblems(c, data); if (p.length) throw new HttpError(400, p[0]); }
       const problems = talentProblems(data.classes[c.classId], c.level, c.talents);
       if (problems.length) throw new HttpError(400, problems[0]);
       c.state = freshState(c, data);
@@ -655,8 +696,7 @@ export function createApp(store: Store, data: GameData, webDir: string) {
       const ch = plan?.chapters.find((x) => x.id === chs[1]);
       if (!st || !plan || !ch) throw new HttpError(404, "No such chapter in this campaign.");
       const ids = st.ids[ch.id];
-      const owners = [...new Set(partyChars().map((c) => c.owner))];
-      const to: Quest["to"] = store.getSettings().party?.length ? owners : "all";
+      const to = partyAudience();
       const qs = store.getQuests().map((q) => (ids.quests.includes(q.id) && q.status === "draft" ? { ...q, status: "posted" as const, to } : q));
       store.saveQuests(qs);
       store.saveShops((store.getShops() ?? []).map((x) => (ids.shops.includes(x.id) ? { ...x, openFor: "all" as const } : x)));
@@ -695,8 +735,7 @@ export function createApp(store: Store, data: GameData, webDir: string) {
       const b = await body(req);
       const ids: string[] = (Array.isArray(b.ids) ? b.ids.map(String) : []).slice(0, 200);
       const status = b.status === "draft" ? "draft" : "posted";
-      const owners = [...new Set(partyChars().map((c) => c.owner))];
-      const to: Quest["to"] = b.to === "party" && store.getSettings().party?.length ? owners : "all";
+      const to: Quest["to"] = b.to === "party" ? partyAudience() : "all";
       const all = store.getQuests();
       const have = new Map(all.filter((q) => q.libraryId).map((q) => [q.libraryId!, q.id]));
       const seeds = [...new Set(ids.flatMap((id) => libraryChain(id).map((s) => s.id)))].map((id) => QUEST_LIBRARY.find((s) => s.id === id)!).filter(Boolean);
@@ -712,6 +751,12 @@ export function createApp(store: Store, data: GameData, webDir: string) {
         const seed = QUEST_LIBRARY.find((s) => s.id === q.libraryId)!;
         if (seed.requires && have.has(seed.requires)) q.requires = have.get(seed.requires);
       }
+      // Later steps already on the board (their earlier step was deleted, then added again) follow the new copy.
+      const newIds = new Map(added.map((q) => [q.libraryId!, q.id]));
+      for (const q of all) {
+        const seed = q.libraryId ? QUEST_LIBRARY.find((s) => s.id === q.libraryId) : undefined;
+        if (seed?.requires && newIds.has(seed.requires)) q.requires = newIds.get(seed.requires);
+      }
       store.saveQuests([...all, ...added]);
       if (added.length && status === "posted") pushLog(`${added.length} new quest${added.length > 1 ? "s are" : " is"} on the board${added.length <= 3 ? `: ${added.map((q) => q.title).join(", ")}` : ""}.`, "Table");
       for (const sock of sockets) {
@@ -724,7 +769,14 @@ export function createApp(store: Store, data: GameData, webDir: string) {
     const qd = path.match(/^\/api\/quests\/([a-f0-9]+)$/);
     if (qd && method === "DELETE") {
       if (acc.role !== "dm") throw new HttpError(403, "Only the DM can do that.");
-      store.saveQuests(store.getQuests().filter((q) => q.id !== qd[1]));
+      const all = store.getQuests();
+      const gone = all.find((q) => q.id === qd[1]);
+      // Steps that came after it now come after whatever it needed (or nothing), or nobody could ever take them.
+      store.saveQuests(all.filter((q) => q.id !== qd[1]).map((q) => {
+        if (!gone || q.requires !== gone.id) return q;
+        const { requires: _r, ...rest } = q;
+        return gone.requires ? { ...rest, requires: gone.requires } : rest;
+      }));
       pushQuests();
       return json(200, {});
     }
@@ -1023,9 +1075,10 @@ export function createApp(store: Store, data: GameData, webDir: string) {
       const b = await body(req);
       const changed = new Map<string, Character>();
       const lines = new Map<string, string[]>();
-      const get = (id: string) => changed.get(id) ?? structuredClone(store.getCharacter(id) ?? null);
+      // Ids are strings: String() on an object with a broken toString would throw.
+      const get = (id: unknown) => (typeof id !== "string" ? null : changed.get(id) ?? structuredClone(store.getCharacter(id) ?? null));
       for (const g of (Array.isArray(b.items) ? b.items : []).slice(0, 100)) {
-        const ch = get(String(g?.characterId));
+        const ch = get(g?.characterId);
         const item = normalizeInventory([g?.item], data)[0];
         if (!ch || !item) continue;
         const { uid: _uid, ...rest } = item;
@@ -1034,7 +1087,7 @@ export function createApp(store: Store, data: GameData, webDir: string) {
         lines.set(ch.id, [...(lines.get(ch.id) ?? []), `${item.qty > 1 ? `${item.qty} × ` : ""}${item.name}`]);
       }
       for (const g of (Array.isArray(b.coins) ? b.coins : []).slice(0, 20)) {
-        const ch = get(String(g?.characterId));
+        const ch = get(g?.characterId);
         const amount = Math.max(0, Math.min(10_000_000, Math.trunc(Number(g?.amount) || 0)));
         if (!ch || !amount) continue;
         ch.money += amount;
@@ -1160,20 +1213,29 @@ export function createApp(store: Store, data: GameData, webDir: string) {
       return json(200, {});
     }
     // A heal or buff from one character lands on others (anyone may be the target; the caster must be yours).
+    // It must be a heal or buff the caster knows and has just cast (paid for with useAbility): what it does, its
+    // name, its buff and its largest amount come from that ability, not from the request.
     const sup = path.match(/^\/api\/characters\/([a-f0-9]+)\/support$/);
     if (sup && method === "POST") {
       const caster = owned(acc, sup[1]);
       const b = await body(req);
-      const kind = b.kind === "temp" ? "temp" : b.kind === "buff" ? "buff" : "heal";
-      const ids: string[] = Array.isArray(b.targets) ? b.targets.map(String).slice(0, 10) : [];
-      const effects = cleanEffects(b.effects);
+      const abilityId = typeof b.abilityId === "string" ? b.abilityId : typeof b.buffId === "string" ? b.buffId : "";
+      const cast = supportCast(deriveSheet(caster, data), caster.level, abilityId);
+      if (!cast) throw new HttpError(400, `${caster.name} doesn't know a heal or buff like that.`);
+      const a = cast.known.ability;
+      if (pendingCasts.get(caster.id) !== a.id) throw new HttpError(409, `Cast ${a.name} first: it lands once each time you cast it.`);
+      pendingCasts.delete(caster.id);
+      const kind = cast.support.kind;
+      const all: string[] = Array.isArray(b.targets) ? b.targets.map(String) : [];
+      const ids = cast.support.targets === "self" ? [caster.id] : all.slice(0, cast.support.targets === "one" ? 1 : 10);
+      const amount = Math.min(cast.max ?? 0, Math.abs(Math.trunc(Number(b.amount) || 0)));
+      const effects = cast.support.effects?.(cast.known.rank, cast.known.dice);
       const out: Character[] = [];
       for (const id of ids) {
         const target = store.getCharacter(id);
         if (!target) continue;
         const r = receive(target, data, caster.name, {
-          kind, name: String(b.name ?? "spell").slice(0, 60), amount: Math.abs(Math.trunc(Number(b.amount) || 0)),
-          text: String(b.text ?? "").slice(0, 400), id: typeof b.buffId === "string" ? b.buffId.slice(0, 40) : undefined, effects,
+          kind, name: a.name, amount, text: a.text.replace(/\*/g, "").slice(0, 400), id: a.id, effects,
         });
         store.saveCharacter(r.character);
         pushCharacter(r.character);
@@ -1207,6 +1269,8 @@ export function createApp(store: Store, data: GameData, webDir: string) {
         if (a?.type === "endTurn") a.keepReaction = enc.active && enc.entries.some((x) => x.characterId === c.id);
         const r = ["buy", "sell", "buyBag"].includes(a?.type) ? trade(c, a, acc) : applyAction(c, data, a, acc);
         if (r.error) return json(409, { error: r.error, character: c });
+        // A heal or buff just paid for: it may now land on its targets once (/support).
+        if (a.type === "useAbility" && supportCast(deriveSheet(c, data), c.level, String(a.abilityId))) pendingCasts.set(c.id, String(a.abilityId));
         store.saveCharacter(r.character);
         pushCharacter(r.character);
         if (r.message) pushLog(r.message, acc.name);
@@ -1218,6 +1282,12 @@ export function createApp(store: Store, data: GameData, webDir: string) {
         const updated = { ...c, ...sanitizeChoices(b, data), ...(acc.role === "dm" ? sanitizeGear(b, data) : {}) } as Character;
         if (acc.role !== "dm") updated.talents = c.talents; // players spend points on the Talents tab
         if (acc.role !== "dm") updated.level = c.level; // players gain levels with Level up, once the DM grants one
+        // Players can't hand themselves extra increases; scores they haven't touched (older sheets) are left alone.
+        const scoresOf = (x: Character) => JSON.stringify([x.classId, x.baseScores, x.racialIncreases, x.asi]);
+        if (acc.role !== "dm" && scoresOf(updated) !== scoresOf(c)) {
+          const p = scoreChoiceProblems(updated, data);
+          if (p.length) throw new HttpError(400, p[0]);
+        }
         if (updated.classId !== c.classId) updated.talents = {};
         const problems = talentProblems(data.classes[updated.classId], updated.level, updated.talents);
         if (problems.length) throw new HttpError(400, `${problems[0]} Lower the talents first (Talents tab), then the level.`);
@@ -1228,6 +1298,14 @@ export function createApp(store: Store, data: GameData, webDir: string) {
       }
       if (!m[2] && method === "DELETE") {
         store.deleteCharacter(c.id);
+        pendingCasts.delete(c.id);
+        // Off the party roster too, so the roster never lists characters that are gone.
+        const settings = store.getSettings();
+        if (settings.party?.includes(c.id)) {
+          const next = { ...settings, party: settings.party.filter((id) => id !== c.id) };
+          store.saveSettings(next);
+          for (const s of sockets) send(s.ws, { type: "settings", settings: next });
+        }
         pushDeleted(c);
         pushLog(`${acc.name} deleted ${c.name}.`, acc.name);
         const e = store.getEncounter();
@@ -1275,10 +1353,11 @@ export function createApp(store: Store, data: GameData, webDir: string) {
   const wss = new WebSocketServer({ noServer: true });
   function upgrade(req: IncomingMessage, socket: any, head: Buffer) {
     const url = new URL(req.url ?? "/", "http://x");
-    const account = url.pathname === "/ws" ? store.byToken(url.searchParams.get("token") ?? undefined) : undefined;
+    const token = url.searchParams.get("token") ?? "";
+    const account = url.pathname === "/ws" ? store.byToken(token || undefined) : undefined;
     if (!account) return socket.destroy();
     wss.handleUpgrade(req, socket, head, (ws) => {
-      const entry = { ws, account };
+      const entry = { ws, account, token };
       sockets.add(entry);
       ws.on("close", () => sockets.delete(entry));
       ws.on("error", () => sockets.delete(entry)); // a phone going to sleep mustn't take the server down

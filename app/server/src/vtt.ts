@@ -39,6 +39,19 @@ const int = (v: unknown, min: number, max: number, fallback: number) => {
 const color = (v: unknown, fallback: string) => (typeof v === "string" && /^#[0-9a-f]{6}$/i.test(v) ? v : fallback);
 const layer = (v: unknown, fallback: Layer): Layer => (LAYERS.some((l) => l.id === v) ? (v as Layer) : fallback);
 const name = (v: unknown, fallback: string) => (typeof v === "string" && v.trim() ? v.trim().slice(0, 40) : fallback);
+/** A map position from a request: a real number (Number(null) is 0 and Number("x") is NaN, neither is a spot). */
+const coord = (v: unknown) => (typeof v === "number" || (typeof v === "string" && v.trim()) ? Number(v) : NaN);
+const isSpot = (x: unknown, y: unknown) => Number.isFinite(coord(x)) && Number.isFinite(coord(y));
+/**
+ * Make room under a cap (drawings, templates). The DM drops the oldest; a player only ever their own oldest,
+ * so a player's pen never erases the DM's notes and areas or another player's drawings.
+ */
+function makeRoom<T extends { by?: string }>(list: T[], cap: number, acc: Account, what: string) {
+  if (list.length < cap) return;
+  const i = acc.role === "dm" ? 0 : list.findIndex((x) => x.by === acc.id);
+  if (i < 0) throw new VttError(409, `This map already has ${cap} ${what}. Ask your DM to clear some.`);
+  list.splice(i, 1);
+}
 
 interface Deps {
   data: GameData;
@@ -305,7 +318,7 @@ export function createVtt({ data, store, broadcast, pushLog, setEncounter, saveC
         const s = sceneOf(v, b.sceneId);
         for (const m of (Array.isArray(b.moves) ? b.moves : []).slice(0, 100)) {
           const t = s.tokens.find((x) => x.id === m?.tokenId);
-          if (!t || (t.kind === "overlay" && t.locked)) continue;
+          if (!t || (t.kind === "overlay" && t.locked) || !isSpot(m.x, m.y)) continue;
           Object.assign(t, t.kind === "overlay" ? snapOverlay(s, Number(m.x), Number(m.y), t.w ?? 1, t.h ?? 1) : placeToken(s, t, Number(m.x), Number(m.y)));
         }
         save(v);
@@ -340,6 +353,8 @@ export function createVtt({ data, store, broadcast, pushLog, setEncounter, saveC
       case "move": {
         const s = sceneOf(v, b.sceneId);
         const t = tokenOf(s, b.tokenId);
+        // NaN would be saved as null and slip past the wall check (every comparison with NaN is false).
+        if (!isSpot(b.x, b.y)) throw new VttError(400, "Move it to a spot on the map.");
         if (!dm) {
           const c = t.characterId ? store.getCharacter(t.characterId) : undefined;
           if (!c || c.owner !== acc.id || s.id !== sceneFor(v, acc.id) || t.layer !== "objects") throw new VttError(403, "You can only move your own token.");
@@ -570,7 +585,7 @@ export function createVtt({ data, store, broadcast, pushLog, setEncounter, saveC
         if (!dm && s.id !== sceneFor(v, acc.id)) throw new VttError(403, "You're not on that map.");
         if (!TEMPLATE_KINDS.some((k) => k.id === b.kind)) throw new VttError(400, "Pick a shape.");
         s.templates ??= [];
-        if (s.templates.length >= 30) s.templates.shift();
+        makeRoom(s.templates, 30, acc, "areas");
         const t: Template = {
           id: newId(), kind: b.kind, x: Math.round(Number(b.x) * 2) / 2 || 0, y: Math.round(Number(b.y) * 2) / 2 || 0,
           size: int(b.size, 5, 500, 15), angle: Math.round(Number(b.angle) || 0) % 360, color: color(b.color, "#e67e22"), by: acc.id, byName: acc.name,
@@ -627,10 +642,10 @@ export function createVtt({ data, store, broadcast, pushLog, setEncounter, saveC
           const far = Math.max(0, Math.hypot(x - (tok.x + tok.size / 2), y - (tok.y + tok.size / 2)) - tok.size / 2) * feet;
           if (far > area.range + feet / 2) throw new VttError(400, `${area.name} reaches ${area.range} ft; that's ${Math.round(far / 5) * 5} ft away.`);
         }
-        if (paid) saveCharacter(paid);
         // A blast is over in an instant: the last one stays (to read what it did) until the next spell lands.
         s.templates = (s.templates ?? []).filter((x) => !x.area || x.area.lasting);
-        if (s.templates.length >= 30) s.templates.shift();
+        makeRoom(s.templates, 30, acc, "areas"); // before paying, so a full map doesn't cost the spell
+        if (paid) saveCharacter(paid);
         const t: Template = {
           id: newId(), kind: area.shape, x: Math.round(x * 2) / 2, y: Math.round(y * 2) / 2, size, angle, color: area.color,
           by: acc.id, byName: acc.name, label: area.name, area: { ...area, side, caster },
@@ -886,7 +901,7 @@ export function createVtt({ data, store, broadcast, pushLog, setEncounter, saveC
         const pts = points(b.points, s.width / s.grid.size + 1, s.height / s.grid.size + 1);
         if (!pts.length) throw new VttError(400, "Draw something first.");
         s.drawings ??= [];
-        if (s.drawings.length >= 300) s.drawings.shift();
+        makeRoom(s.drawings, 300, acc, "drawings");
         const d = { id: newId(), layer: dm ? layer(b.layer, "objects") : "objects" as Layer, points: pts, color: color(b.color, "#f1c40f"), width: Math.max(0.03, Math.min(2, Number(b.width) || 0.1)), by: acc.id };
         s.drawings.push(d);
         save(v);
