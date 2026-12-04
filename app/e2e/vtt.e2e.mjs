@@ -4,7 +4,7 @@
 // Prints PASS/FAIL per check and exits non-zero if anything failed.
 
 import { spawn } from "node:child_process";
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
@@ -20,9 +20,20 @@ const B = `http://localhost:${PORT}`;
 // ----------------------------------------------------------------- results
 const results = [];
 let section = "";
+// At the first failure: a screenshot of every page and what went wrong recently (in e2e/maps/out), to find flaky causes.
+const pages = new Map();
+const recent = [];
+let snapped = false;
 function check(name, ok, detail = "") {
   results.push({ section, name, ok: !!ok, detail });
   console.log(`${ok ? "PASS" : "FAIL"}  ${section} › ${name}${!ok && detail ? `  (${detail})` : ""}`);
+  if (!ok && !snapped) {
+    snapped = true;
+    const out = join(appDir, "e2e", "maps", "out");
+    mkdirSync(out, { recursive: true });
+    writeFileSync(join(out, "first-failure.txt"), `${section} › ${name} ${detail}\n\n${recent.join("\n")}\n`);
+    for (const [who, pg] of pages) pg.screenshot({ path: join(out, `first-failure-${who}.png`) }).catch(() => {});
+  }
 }
 async function part(name, fn) {
   section = name;
@@ -61,6 +72,11 @@ async function signIn(browser, name, pin, opts = { viewport: { width: 1400, heig
   const ctx = await browser.newContext(opts);
   const p = await ctx.newPage();
   p.on("pageerror", (e) => errors.push(`${name}: ${e.message}`));
+  pages.set(name + (pages.has(name) ? pages.size : ""), p);
+  const note = (t) => { recent.push(`${new Date().toISOString().slice(11, 23)} ${name}: ${t}`); if (recent.length > 60) recent.shift(); };
+  p.on("console", (m) => { if (m.type() === "error" || m.type() === "warning") note(`console ${m.type()}: ${m.text()}`); });
+  p.on("response", (r) => { if (r.status() >= 400 && r.url().includes("/api/")) note(`${r.request().method()} ${new URL(r.url()).pathname} → ${r.status()}`); });
+  p.on("requestfailed", (r) => note(`failed ${r.url()}: ${r.failure()?.errorText}`));
   p.on("dialog", (d) => d.accept());
   await p.goto(B);
   const i = p.locator("input");
@@ -137,6 +153,9 @@ await part("Maps: make, align, switch", async () => {
   await dm.locator(".dialog label", { hasText: "Squares down" }).locator("input").fill("8");
   await dm.click("text=Make the map");
   cave = await until(() => sceneNamed("Cave"), 5000);
+  // The page jumps to the new map once "Make the map" finishes: wait for that before switching back.
+  await dm.waitForSelector(".dialog", { state: "detached" });
+  await until(async () => (await dm.locator('select[aria-label="Map you\'re working on"]').inputValue()) === cave.id);
   check("a plain grid map (12 × 8)", cave && cave.width === 12 * 70 && cave.height === 8 * 70 && !cave.image);
   check("players see only the party's map", (await vtt(aTok)).scenes.map((s) => s.name).join() === "Cellar");
   // Grid alignment on the Cellar.
@@ -144,8 +163,7 @@ await part("Maps: make, align, switch", async () => {
   await dm.click("text=Map and grid");
   await dm.locator(".dialog label", { hasText: "Offset right" }).locator("input").fill("10");
   await dm.locator(".dialog label", { hasText: "Pixels per square" }).locator("input").fill("80");
-  await wait(400);
-  let s = await sceneNamed("Cellar");
+  let s = await until(async () => { const x = await sceneNamed("Cellar"); return x.grid.size === 80 && x.grid.offsetX === 10 && x; }) || await sceneNamed("Cellar");
   check("grid size and offset change", s.grid.size === 80 && s.grid.offsetX === 10, JSON.stringify(s.grid));
   const across = dm.locator(".dialog label", { hasText: "Squares across" }).locator("input");
   await across.fill("16"); await across.blur(); await wait(400);
