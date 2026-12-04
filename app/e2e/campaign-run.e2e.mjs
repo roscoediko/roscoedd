@@ -141,17 +141,31 @@ await signIn(anaPage, "Ana", "2001");
 for (const ch of DEFIAS.chapters) {
   section = ch.title;
   const before = Object.fromEntries(await Promise.all(PARTY.map(async (p) => [p.player, await getChar(p)])));
-  const start = await api(`/campaign/chapters/${ch.id}/start`, dm, "POST", {});
-  check(`the chapter starts (${start.quests} quests posted, ${start.shops} shops open)`, start.quests === ch.library.length + ch.story.length, JSON.stringify(start));
   if (ch.id === "northshire") {
+    // The first chapter is started the way a DM would: the Start chapter button on the Campaign page.
     await dmPage.goto(B + "/#/campaign"); await wait(800);
     await dmPage.screenshot({ path: join(out, "img", "01-campaign-page.png"), fullPage: true });
+    await dmPage.locator(".chapter", { hasText: ch.title }).locator("button", { hasText: "Start chapter" }).click();
+    check("the DM starts chapter 1 from the Campaign page", await until(async () => (await api("/campaigns", dm)).plan.started.includes(ch.id)));
+    check("its quests reach the players' boards", await until(async () => (await api("/quests", tok.Ana)).quests.length === ch.library.length + ch.story.length));
+  } else {
+    const start = await api(`/campaign/chapters/${ch.id}/start`, dm, "POST", {});
+    check(`the chapter starts (${start.quests} quests posted, ${start.shops} shops open)`, start.quests === ch.library.length + ch.story.length, JSON.stringify(start));
   }
   // Show the chapter's handouts to everyone, and the NPCs as the party meets them.
   const hos = (await api("/handouts", dm)).handouts;
   for (const h of hos.filter((x) => ch.handouts.some((y) => y.title === x.title) || ch.npcs.some((n) => n.name === x.title)))
     await api(`/handouts/${h.id}/show`, dm, "POST", {});
-  check("its handouts and NPCs are shown to the players", ch.handouts.every((h) => true) && (await api("/handouts", tok.Ana)).handouts.length >= hos.filter((x) => ch.npcs.some((n) => n.name === x.title)).length);
+  check("its handouts and NPCs are shown to the players", (await api("/handouts", tok.Ana)).handouts.length >= hos.filter((x) => ch.npcs.some((n) => n.name === x.title) || ch.handouts.some((y) => y.title === x.title)).length);
+  if (ch.id === "goldshire") {
+    // A player opens the handouts: Marshal Dughan's card, with his portrait.
+    await anaPage.goto(`${B}/#/`); await wait(600);
+    await anaPage.locator(".handouts-btn").first().click();
+    await anaPage.locator("button, li, a", { hasText: "Marshal Dughan" }).first().click();
+    const pic = anaPage.locator("img.npc-portrait");
+    check("a player sees Marshal Dughan's card with his portrait", await until(async () => (await pic.count()) > 0 && (await pic.first().evaluate((i) => i.naturalWidth)) > 100));
+    await anaPage.screenshot({ path: join(out, "img", "02-npc-card.png") });
+  }
 
   // Quests: take everything available, fill it, turn it in; repeat while the chapter's chains open new steps.
   const doneHere = new Set();
@@ -240,7 +254,7 @@ for (const ch of DEFIAS.chapters) {
   });
   if (ch.id === "westfall") {
     await anaPage.goto(`${B}/#/c/${chars.Ana.id}/quests`); await wait(800);
-    await anaPage.screenshot({ path: join(out, "img", "02-quest-log-westfall.png"), fullPage: true });
+    await anaPage.screenshot({ path: join(out, "img", "03-quest-log-westfall.png"), fullPage: true });
   }
 }
 
@@ -258,9 +272,9 @@ for (const p of PARTY) {
 }
 check("VanCleef's Blade dropped", Object.values(ledger).some((l) => l.items.some((i) => i.name === "VanCleef's Blade")));
 await anaPage.goto(`${B}/#/c/${chars.Ana.id}/inventory`); await wait(800);
-await anaPage.screenshot({ path: join(out, "img", "03-bram-inventory-end.png"), fullPage: true });
+await anaPage.screenshot({ path: join(out, "img", "04-bram-inventory-end.png"), fullPage: true });
 await anaPage.goto(`${B}/#/c/${chars.Ana.id}/sheet`); await wait(600);
-await anaPage.screenshot({ path: join(out, "img", "04-bram-sheet-end.png"), fullPage: true });
+await anaPage.screenshot({ path: join(out, "img", "05-bram-sheet-end.png"), fullPage: true });
 const people = (await api("/handouts", dm)).handouts.find((h) => h.title === "Edwin VanCleef");
 if (people) { await api("/talking", dm, "POST", { id: people.id }).catch(() => {}); }
 
@@ -286,7 +300,7 @@ const lines = [
   ...PARTY.map((p) => `- **${p.name}:** ${Object.values(finals[p.player].equipment.worn ?? {}).filter(Boolean).map((i) => `${i.name}${i.loot ? ` (${i.loot.quality})` : ""}`).join(", ") || "starting gear"}`),
   "", "## Checks", "",
   ...results.map((r) => `- ${r.ok ? "✅" : "❌"} ${r.section} › ${r.name}${!r.ok && r.detail ? ` (${r.detail})` : ""}`),
-  "", "## Screenshots", "", "![Campaign page](img/01-campaign-page.png)", "![Quest log in Westfall](img/02-quest-log-westfall.png)", "![Inventory at the end](img/03-bram-inventory-end.png)", "",
+  "", "## Screenshots", "", "![Campaign page](img/01-campaign-page.png)", "![An NPC card](img/02-npc-card.png)", "![Quest log in Westfall](img/03-quest-log-westfall.png)", "![Inventory at the end](img/04-bram-inventory-end.png)", "",
 ];
 writeFileSync(join(out, "defias-brotherhood-run.md"), lines.join("\n"));
 writeFileSync(join(out, "defias-brotherhood-run.json"), JSON.stringify({ results, ledger, chapterLog }, null, 1));
