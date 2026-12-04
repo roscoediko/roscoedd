@@ -9,7 +9,7 @@
 // Screenshots and results go to ../reports/playtest/campaign-N/.
 
 import { spawn } from "node:child_process";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
@@ -19,9 +19,10 @@ const require = createRequire(import.meta.url);
 const { chromium, devices } = require("playwright");
 const appDir = join(dirname(fileURLToPath(import.meta.url)), "..");
 const CAMPAIGN = Number(process.env.CAMPAIGN ?? 1);
-const outDir = join(appDir, "..", "reports", "playtest", `campaign-${CAMPAIGN}`);
+// Written to a scratch folder while running, then copied into reports/ when the session ends.
+const finalDir = join(appDir, "..", "reports", "playtest", `campaign-${CAMPAIGN}`);
+const outDir = mkdtempSync(join(tmpdir(), `campaign-${CAMPAIGN}-`));
 const imgDir = join(outDir, "img");
-rmSync(outDir, { recursive: true, force: true });
 mkdirSync(imgDir, { recursive: true });
 const campaignDir = mkdtempSync(join(tmpdir(), "session-"));
 const PORT = 4100 + Math.floor(Math.random() * 90);
@@ -910,6 +911,9 @@ async function finish() {
   for (const f of failed) console.log(`  FAIL ${f.section} › ${f.name}${f.detail ? ` (${f.detail})` : ""}`);
   await browser.close();
   await stopServer();
+  rmSync(finalDir, { recursive: true, force: true });
+  cpSync(outDir, finalDir, { recursive: true });
+  rmSync(outDir, { recursive: true, force: true });
   if (!process.env.KEEP) rmSync(campaignDir, { recursive: true, force: true });
   process.exit(0);
 }
