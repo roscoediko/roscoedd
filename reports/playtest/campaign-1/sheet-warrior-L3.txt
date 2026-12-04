@@ -88,12 +88,12 @@ Skills
 ○ Persuasion +0
 Coins and items
 
-50s 41c
+50s 39c
 
 Throwing knives ×4
 Explorer's pack
-Gnawed bone
-Worn Shortbow
+Torn hide scrap
+Sturdy War pick
 Torch
 Chain mail
 Manage inventory and shop
