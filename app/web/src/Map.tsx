@@ -969,13 +969,7 @@ function Board({ ctx, scene: full, run, onError, screen, aligning, onAligned }: 
         {(scene.templates?.length ?? 0) > 0 && dm && <button className="small ghost" onClick={() => run({ op: "clearTemplates", sceneId: scene.id })}>Clear areas</button>}
         {dm && <button className="small ghost" disabled={!undoNext} onClick={doUndo} title={undoNext ? `Undo ${undoNext} (Ctrl+Z)` : "Nothing to undo"}>↶ Undo{undoNext ? `: ${undoNext}` : ""}</button>}
         {dm && multi.length > 1 && <span className="tag">{multi.length} selected · drag one to move them all <button className="link" onClick={() => setMulti([])} aria-label="Clear selection">✕</button></span>}
-        {!dm && myTokens.length > 0 && (
-          <span className="row small height-ctl" title="Your height: flying, climbing, or down in a pit">
-            ↕ <button className="small ghost" onClick={() => run({ op: "elevate", sceneId: scene.id, tokenId: myTokens[0].id, elevation: (myTokens[0].elevation ?? 0) - 5 })} aria-label="Lower">−</button>
-            {myTokens[0].elevation ?? 0} ft
-            <button className="small ghost" onClick={() => run({ op: "elevate", sceneId: scene.id, tokenId: myTokens[0].id, elevation: (myTokens[0].elevation ?? 0) + 5 })} aria-label="Higher">+</button>
-          </span>
-        )}
+        {!dm && myTokens.length > 0 && <HeightControl t={myTokens[0]} set={(elevation) => run({ op: "elevate", sceneId: scene.id, tokenId: myTokens[0].id, elevation })} />}
         {target && <span className="tag">🎯 {target} <button className="link" onClick={() => setTarget("")} aria-label="Clear target">✕</button></span>}
       </div>}
 
@@ -1089,6 +1083,22 @@ function tokenTitle(t: TokenView) {
   if (t.status) parts.push(t.status === "down" ? "Down" : "Bloodied");
   if (t.conditions?.length) parts.push(t.conditions.map((c) => conditionInfo(c)?.name ?? c).join(", "));
   return parts.join(" · ");
+}
+
+/** Height up and down in 5 ft steps; quick taps add up even before the map catches up. */
+function HeightControl({ t, set, label }: { t: TokenView; set: (elevation: number) => unknown; label?: string }) {
+  const [draft, setDraft] = useState<number | null>(null);
+  const now = t.elevation ?? 0;
+  useEffect(() => { if (draft === now) setDraft(null); }, [now, draft]);
+  const shown = draft ?? now;
+  const go = (d: number) => { const next = shown + d; setDraft(next); set(next); };
+  return (
+    <span className="row small height-ctl" title="Height: flying, climbing, or down in a pit">
+      {label ?? "↕"} <button className="small ghost" onClick={() => go(-5)} aria-label="Lower">−</button>
+      {shown} ft
+      <button className="small ghost" onClick={() => go(5)} aria-label="Higher">+</button>
+    </span>
+  );
 }
 
 function TokenBody({ t }: { t: TokenView; size: number }) {
@@ -1335,11 +1345,7 @@ function TokenPanel({ ctx, scene, t, run, onOpen, onClose }: {
         </label>
       </div>
       <div className="row wrap">
-        <span className="row small">Height
-          <button className="small ghost" onClick={() => run({ op: "elevate", sceneId: scene.id, tokenId: t.id, elevation: (t.elevation ?? 0) - 5 })} aria-label="Lower">−</button>
-          {t.elevation ?? 0} ft
-          <button className="small ghost" onClick={() => run({ op: "elevate", sceneId: scene.id, tokenId: t.id, elevation: (t.elevation ?? 0) + 5 })} aria-label="Higher">+</button>
-        </span>
+        <HeightControl t={t} label="Height" set={(elevation) => run({ op: "elevate", sceneId: scene.id, tokenId: t.id, elevation })} />
         <label className="row small" title="Don't snap to the squares"><input type="checkbox" checked={!!t.free} onChange={(e) => patch({ free: e.target.checked })} /> Free placement</label>
       </div>
       <div className="row wrap swatches">
