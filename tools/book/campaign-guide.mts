@@ -196,7 +196,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Alegreya,Georg
 .top h1{font:800 clamp(34px,5vw,56px)/1.05 Cinzel,serif;letter-spacing:-.01em;margin:0 0 10px;color:#fff}
 .top .tag{font-size:19px;font-style:italic;color:#e6d6ae;margin:0}
 .top .verdict{font-size:17px;margin:0;color:#f4ecd8}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(7em,1fr));gap:10px;margin-top:16px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px}
 .stats div{border-top:2px solid var(--gold);padding-top:6px}.stats b{display:block;font:700 28px/1.1 Cinzel,serif;color:#fff;white-space:nowrap}.stats span{font:14px "Alegreya Sans",sans-serif;color:#d9cba8}
 .road{max-width:1240px;margin:28px auto 0;position:relative;min-height:300px}
 .road svg{position:absolute;inset:0;width:100%;height:100%}
@@ -219,7 +219,8 @@ tr:nth-child(even) td{background:var(--zebra)}
 ul,ol{padding-left:1.3em}li{margin:.25em 0}
 strong{font-weight:700}
 .foot{max-width:1240px;margin:3em auto 0;color:var(--mute);font:14px "Alegreya Sans",sans-serif;border-top:1px solid var(--line);padding-top:12px}
-@media(max-width:820px){.top .in{grid-template-columns:minmax(0,1fr)}.road{min-height:560px}main img{width:96px;height:96px}}
+.stats b{font-size:clamp(22px,3vw,28px)}
+@media(max-width:820px){.top .in{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.road{min-height:560px}main img{width:96px;height:96px}}
 @media(max-width:600px){table{font-size:13px}th,td{padding:6px 5px}}
 </style>
 <header class="band top">
@@ -243,7 +244,7 @@ strong{font-weight:700}
     const gold = getComputedStyle(document.documentElement).getPropertyValue("--gold").trim() || "#d9a841";
     let s = "";
     if (!vertical) {
-      const pad = 40, y = H - 92, step = (W - 2 * pad) / (R.length - 1), top = 30, maxH = y - top - 34;
+      const pad = Math.min(110, W * 0.09), y = H - 92, step = (W - 2 * pad) / (R.length - 1), top = 30, maxH = y - top - 34;
       s += '<path d="M' + pad + ' ' + y + R.map((_, i) => ' L' + (pad + i * step) + ' ' + y).join("") + '" stroke="' + gold + '" stroke-width="4" stroke-dasharray="2 9" stroke-linecap="round" fill="none"/>';
       R.forEach((r, i) => {
         const x = pad + i * step, n = Math.max(1, r.f.length), bw = Math.min(14, (step * 0.62) / n);

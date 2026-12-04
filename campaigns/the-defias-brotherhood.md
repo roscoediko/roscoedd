@@ -228,14 +228,14 @@ The story quests come first; the rest are side work from the Quest Library. Rewa
 
 | Quest | Level | Giver | What to do | Rewards |
 |---|---|---|---|---|
-| Silver in the Gnoll Camp (**story**) | 3 | Marshal Dughan | Search the Riverpaw raiders' camp for whatever drives them to raid Elwynn. | 25c; choice of Bandit's Leggings of Stamina / Polished Gloves of the Owl / Scout's Fist weapon (claws, knuckles) of the Falcon; +1 Stormwind |
+| Silver in the Gnoll Camp (**story**) | 3 | Marshal Dughan | Search the Riverpaw raiders' camp for whatever drives them to raid Elwynn. | 25c; choice of Bandit's Leggings of Stamina / Polished Gloves of the Owl / Scout's Fist weapon of the Falcon; +1 Stormwind |
 | A Report by Hand (**story**) | 3 | Marshal Dughan | Carry Marshal Dughan's fourth report to Stormwind Keep, and make sure someone reads it. | 25c; choice of Ridge Reinforced leather of Strength / Rough Legguards of the Whale / Worn Glaive of Strength; +1 Stormwind |
 | Trouble at Fargodeep | 2 | Foreman Ilsa Brandt | Clear 6 Kobold Laborers from the mouth of Fargodeep Mine. | 15c; choice of Minor Healing Potion ×2 / Linen bandage ×3 / Tough jerky ×5; +1 Stormwind |
 | Candle Stubs | 2 | Foreman Ilsa Brandt | Collect 8 candle stubs from Fargodeep's kobolds. | 15c; choice of Minor Healing Potion ×2 / Linen bandage ×3 / Tough jerky ×5; +1 Stormwind |
 | The Goldtooth Problem (group) | 3 | Foreman Ilsa Brandt | Defeat Goldtooth in the depths of Fargodeep and recover the mine's strongbox. | 50c; choice of Scout's Pike of the Whale / Rough Girdle of the Eagle / Sturdy Throwing axe; +2 Stormwind |
 | Ore Thieves of Jasperlode | 3 | Guard Corwin Hale | Kill 4 Kobold Geomancers and 2 Kobold Taskmasters in Jasperlode Mine. | 25c; choice of Scout's Handwraps of the Monkey / Worn Drape of the Gorilla / Polished Hand crossbow of Command; +1 Stormwind |
 | Webs in the Lower Shaft (group) | 3 | Guard Corwin Hale | Kill 5 Mine Spiders and the great spider Mother Fang. | 25c; choice of Sturdy Belt of the Monkey / Sturdy Helm of Intellect / Rough Quarterstaff of Sorcery; +1 Stormwind |
-| Riverpaw Raiders | 3 | Marshal Dughan | Kill 6 Gnoll Scavengers and 4 Gnoll Poachers raiding the eastern farms. | 25c; choice of Sturdy Belt of Stamina / Sentry's Padded leather of the Eagle / Sturdy Fist weapon (claws, knuckles) of Stamina; +1 Stormwind |
+| Riverpaw Raiders | 3 | Marshal Dughan | Kill 6 Gnoll Scavengers and 4 Gnoll Poachers raiding the eastern farms. | 25c; choice of Sturdy Belt of Stamina / Sentry's Padded leather of the Eagle / Sturdy Fist weapon of Stamina; +1 Stormwind |
 | Ragemaw the Gutter (group) | 4 | Marshal Dughan | Hunt down Ragemaw, the Riverpaw warlord, at the forest's western edge. | 1s; choice of Scout's Reinforced leather of Strength / Sturdy Chain mail of the Falcon / Rough Dagger of Healing; +2 Stormwind |
 | Lights in the Tower | 3 | Magus Orrin Vale | Kill 2 Defias Wizards near the Tower of Azora and report what they were after. | 25c; choice of Scout's Shield of the Owl / Polished Charm of the Falcon / Worn Handaxe; +1 Stormwind |
 | Pork for the Pot | 2 | Cook Ambrose Penn | Bring back 6 boar haunches from the forest's boars. | 15c; choice of Minor Healing Potion ×2 / Linen bandage ×3 / Tough jerky ×5; +1 Stormwind |
@@ -347,6 +347,8 @@ A neat, smiling young clerk with ink on his cuffs and a ready apology.
 
 **Secrets:** The Brotherhood's man inside the Keep. He buries reports from the provinces and passes news west. He's paid by a noble patron whose name he doesn't know (letters arrive under a wax seal with no device). Arrested in chapter 4's epilogue if the heroes bring VanCleef's letter to Steward Graye.
 
+![Steward Halford Graye](../app/data/campaigns/defias-brotherhood/portraits/graye.webp)
+
 #### Steward Halford Graye
 
 *Steward of the Keep · Stormwind Keep*
@@ -368,7 +370,7 @@ The story quests come first; the rest are side work from the Quest Library. Rewa
 | Letters for the Canals | 2 | Postmaster Edwina Bright | Deliver 3 letters along Stormwind's canals. | 23c; +1 Stormwind |
 | Bandages for the Cathedral (repeatable) | 3 | Sister Mireille | Bring 6 Linen bandages to the Cathedral's infirmary. | 13c; choice of Ridge Talisman of Stamina / Bandit's Choker of Spirit / Worn Spaulders of Strength; +1 Stormwind |
 | Ore for the Dwarven District (repeatable) | 3 | Forgemaster Brom Hardanvil | Bring 8 Ore I to the Dwarven District forges. | 13c; choice of Bandit's Mace of the Monkey / Worn Banded mail of Spirit / Sturdy Mace of the Wolf; +1 Stormwind |
-| Cloth for the Poor (repeatable) | 3 | Almoner Hesper Wynn | Donate 10 Cloth I to Stormwind's poor. | 13c; choice of Bandit's Fist weapon (claws, knuckles) of the Bear / Scout's Band of Intellect / Bandit's Javelin of Command; +1 Stormwind |
+| Cloth for the Poor (repeatable) | 3 | Almoner Hesper Wynn | Donate 10 Cloth I to Stormwind's poor. | 13c; choice of Bandit's Fist weapon of the Bear / Scout's Band of Intellect / Bandit's Javelin of Command; +1 Stormwind |
 | Steel and Discipline (warrior only) | 2 | Captain Harlan Bricksteel | Spar with the barracks sergeant, then kill 3 Defias Thugs. | 15c; choice of Minor Healing Potion ×2 / Linen bandage ×3 / Tough jerky ×5; +1 Stormwind |
 | The Light's Errand (paladin only) | 2 | Brother Sammuel Ward | Tend the wounded at the Cathedral and bring 3 Linen bandages. | 15c; choice of Minor Healing Potion ×2 / Linen bandage ×3 / Tough jerky ×5; +1 Stormwind |
 | Lifting a Ledger (rogue only) | 2 | Maera Ashwhisper | Lift a ledger from a Defias contact in the Trade District without being seen. | 15c; choice of Minor Healing Potion ×2 / Linen bandage ×3 / Tough jerky ×5; +1 Stormwind |
@@ -410,6 +412,8 @@ Westfall was Stormwind's breadbasket. Now the fields are dust, the farmhouses ar
 
 ### People
 
+![Gryan Stoutmantle](../app/data/campaigns/defias-brotherhood/portraits/stoutmantle.webp)
+
 #### Gryan Stoutmantle
 
 *Commander of the People's Militia · Sentinel Hill*
@@ -419,6 +423,8 @@ A big, bearded farmer in borrowed armor who leads Westfall's militia.
 **How to play:** Plain-spoken, patient, angry underneath. Talks about crops and weather when he's worried.
 
 **Secrets:** Was a mason himself, once, before he took up farming. He knew VanCleef and still can't believe what the Brotherhood has become. He wants VanCleef stopped, not hanged.
+
+![Salma Holloway](../app/data/campaigns/defias-brotherhood/portraits/salma.webp)
 
 #### Salma Holloway
 
@@ -430,6 +436,8 @@ A tireless woman who feeds two hundred people from one pot.
 
 **Secrets:** Ranger Tessa Holloway's sister-in-law: her husband (Tessa's brother) is on the Militia's night watch. A good emotional anchor: if the Defias raid Sentinel Hill, he's the one in danger.
 
+![Corporal Dennick Hale](../app/data/campaigns/defias-brotherhood/portraits/hale.webp)
+
 #### Corporal Dennick Hale
 
 *People's Militia · Sentinel Hill*
@@ -440,6 +448,8 @@ A nervous young militiaman who volunteers for every errand.
 
 **Secrets:** The Defias informer. The Brotherhood holds his younger brother Willem at Moonbrook. He'll trade everything he knows (the Moonbrook tunnel, the guards' rota) to get Willem out.
 
+![Pipwick Gearsong](../app/data/campaigns/defias-brotherhood/portraits/pipwick.webp)
+
 #### Pipwick Gearsong
 
 *Tinkerer and refugee · Sentinel Hill*
@@ -449,6 +459,8 @@ A gnome tinkerer covered in grease, who fled Gnomeregan with a toolbox and nothi
 **How to play:** Fast, excitable, technical. Names her tools.
 
 **Secrets:** Can read the guild marks on the golem cogs (a Stormwind workshop on Canal Street). Later, she can build the heroes something useful for the Deadmines' foundry: a 'gear-jammer' that stops one machine for a round.
+
+![Scholar Ernst Vale](../app/data/campaigns/defias-brotherhood/portraits/ernst.webp)
 
 #### Scholar Ernst Vale
 
@@ -579,6 +591,8 @@ Behind the Moonbrook forge, a tunnel drops into the Deadmines: the old Westfall 
 
 ### People
 
+![Edwin VanCleef](../app/data/campaigns/defias-brotherhood/portraits/vancleef.webp)
+
 #### Edwin VanCleef
 
 *Leader of the Defias Brotherhood · Aboard the ship, the Deadmines*
@@ -588,6 +602,8 @@ A master mason turned rebel king, in a red mask and a captain's coat.
 **How to play:** Educated, bitter, quietly furious. Calls the heroes 'the King's dogs' until they prove otherwise. Never begs.
 
 **Secrets:** He truly believes he's collecting a debt. He'll offer the heroes a share of the loot of Stormwind if they let the ship sail. If they spare him, he goes to the Stockade, and the Stockade riot (the sequel) is his people trying to free him.
+
+![Krogg](../app/data/campaigns/defias-brotherhood/portraits/krogg.webp)
 
 #### Krogg
 
@@ -599,6 +615,8 @@ A huge ogre in a mining helmet, carrying a pick like a war club.
 
 **Secrets:** Paid in food. Will stop fighting if offered a better meal (a cooked feast from the heroes' packs: a wonderful moment for a cook).
 
+![Fizzwick Sprocketgrind](../app/data/campaigns/defias-brotherhood/portraits/fizzwick.webp)
+
 #### Fizzwick Sprocketgrind
 
 *Goblin master engineer · The goblin foundry*
@@ -608,6 +626,8 @@ A goblin engineer with too many goggles, driving a walking lumber shredder.
 **How to play:** Fast-talking, money-minded, always negotiating.
 
 **Secrets:** A mercenary. For 2 gold (or the Defias's payroll chest, found in the tunnels) he takes his goblins and leaves. If he fights, his shredder has the Big and Clockwork features.
+
+![Captain Greyhook](../app/data/campaigns/defias-brotherhood/portraits/greyhook.webp)
 
 #### Captain Greyhook
 
