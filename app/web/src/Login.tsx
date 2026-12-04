@@ -37,6 +37,7 @@ export function Login({ onDone }: { onDone: (a: Account) => void }) {
         <button type="button" className="link" onClick={() => { setMode(mode === "login" ? "register" : "login"); setError(""); }}>
           {mode === "login" ? "New here? Create an account" : "Have an account? Sign in"}
         </button>
+        <a href="#/rules" className="link small">📖 Read the rules</a>
       </form>
     </div>
   );

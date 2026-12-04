@@ -1,3 +1,4 @@
+import { rulesLink } from "./Rules";
 import { useState } from "react";
 import { CONDITIONS, conditionInfo, derive, formatMoney, lookup, supportOf, tierFor, type Character, type KnownAbility, type Sheet } from "@azeroth/rules";
 import { call, mediaUrl, uploadPicture } from "./api";
@@ -576,6 +577,7 @@ function AbilityList({ ctx, c, sheet, compact, target, onAttack }: {
                 <div className="rule">
                   <p className="muted small">{a.meta.join(" · ")}{k.rank > 1 ? ` · Rank ${["I", "II", "III"][k.rank - 1]}` : ""}</p>
                   <Text text={a.text} />
+                  <a className="small" href={rulesLink(a.name)}>📖 In the rulebook</a>
                 </div>
               )}
             </li>

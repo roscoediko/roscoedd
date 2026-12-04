@@ -1,6 +1,7 @@
 // What is this item? Any item name in the app is an ItemLink: clicking it opens one card with its picture,
 // quality, what it does (stats or rules) and its price. The card is mounted once in App.
 
+import { rulesLink } from "./Rules";
 import { useSyncExternalStore, type ReactNode } from "react";
 import { formatMoney, itemInfo, wornGear, type InventoryItem } from "@azeroth/rules";
 import type { Ctx } from "./App";
@@ -44,6 +45,7 @@ export function ItemCard({ ctx }: { ctx: Ctx }) {
           <button className="ghost small" onClick={() => showItem(null)} aria-label="Close">✕</button>
         </div>
         <p className="item-card-detail">{info.detail}</p>
+        {!it.loot && <p className="small"><a href={rulesLink(it.name.replace(/\s*\(.*\)$/, ""))} onClick={() => showItem(null)}>📖 Look it up in the rules</a></p>}
         {info.price ? <p className="small muted">{it.loot ? `Worth ${formatMoney(info.price)} · sells for ${formatMoney(Math.floor(info.price / 4))}` : `Costs ${formatMoney(info.price)} in shops · sells for ${formatMoney(Math.floor(info.price / 4))}`}</p> : null}
       </div>
     </div>

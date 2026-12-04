@@ -2,7 +2,7 @@
 
 import type { Character, Encounter, VttView } from "@azeroth/rules";
 
-export interface Account { id: string; name: string; role: "dm" | "player" }
+export interface Account { id: string; name: string; role: "dm" | "player"; fullBook?: boolean }
 export interface LogLine { at: number; from: string; text: string }
 
 const TOKEN_KEY = "azeroth.token";

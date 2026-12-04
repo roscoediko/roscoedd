@@ -9,6 +9,8 @@ export interface Account {
   id: string;
   name: string;
   role: "dm" | "player";
+  /** The DM let this player read the DM's chapters of the rulebook (Bestiary, Monsters, campaign guides). */
+  fullBook?: boolean;
   salt: string;
   pinHash: string;
   tokens: string[];
@@ -47,8 +49,8 @@ export interface Handout {
   dmNotes?: string;
 }
 
-export type PublicAccount = Pick<Account, "id" | "name" | "role">;
-export const publicAccount = (a: Account): PublicAccount => ({ id: a.id, name: a.name, role: a.role });
+export type PublicAccount = Pick<Account, "id" | "name" | "role" | "fullBook">;
+export const publicAccount = (a: Account): PublicAccount => ({ id: a.id, name: a.name, role: a.role, ...(a.fullBook ? { fullBook: true } : {}) });
 
 function writeJson(path: string, value: unknown) {
   const tmp = `${path}.tmp`;
@@ -228,6 +230,15 @@ export class Store {
 
   accountName(id: string) {
     return this.accounts.find((a) => a.id === id)?.name ?? "?";
+  }
+
+  /** Let a player read the DM's chapters of the rulebook, or take that back. */
+  setFullBook(id: string, on: boolean): PublicAccount {
+    const a = this.accounts.find((x) => x.id === id);
+    if (!a) throw new Error("No such account.");
+    if (on) a.fullBook = true; else delete a.fullBook;
+    this.saveAccounts();
+    return publicAccount(a);
   }
 
   listAccounts(): PublicAccount[] {

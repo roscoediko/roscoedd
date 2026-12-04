@@ -22,6 +22,10 @@ import {
 } from "@azeroth/rules";
 import { newId, publicAccount, type Account, type Handout, type Sound, type Store } from "./store";
 import { createVtt, VttError } from "./vtt";
+import { bookFor, bookLoader, epub, type Book } from "./book";
+
+const REPO = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
+const defaultBook = bookLoader(join(REPO, "chapters"), join(REPO, "campaigns"));
 
 /** Campaigns planned in advance, and where their portraits live. */
 const PLANS: CampaignPlan[] = [DEFIAS];
@@ -284,7 +288,7 @@ const AUDIO_TYPES: Record<string, string> = {
   "audio/mp4": "m4a", "audio/x-m4a": "m4a", "audio/aac": "m4a", "audio/webm": "weba",
 };
 
-export function createApp(store: Store, data: GameData, webDir: string) {
+export function createApp(store: Store, data: GameData, webDir: string, loadBook: () => Book = defaultBook) {
   // New items (loot, crafting, buying) get a bag slot the moment they arrive, so nothing shifts around later.
   store.beforeSave = (c) => { c.bagCells = arrange(c, data).cells; };
   // Items saved without their catalog link (older versions, gear given by name) get it back.
@@ -595,6 +599,24 @@ export function createApp(store: Store, data: GameData, webDir: string) {
       // A signed-out phone stops getting the live sheet, map and log at once.
       for (const s of sockets) if (s.token === token) { sockets.delete(s); s.ws.close(4001, "Signed out"); }
       return json(200, {});
+    }
+    // The rulebook: the player's chapters for everyone, the DM's chapters for the DM and players the DM flags.
+    const fullBook = acc.role === "dm" || !!acc.fullBook;
+    if (path === "/api/book" && method === "GET") return json(200, bookFor(loadBook(), fullBook));
+    if (path === "/api/book.epub" && method === "GET") {
+      const file = epub(bookFor(loadBook(), fullBook));
+      res.writeHead(200, {
+        "content-type": "application/epub+zip", "content-length": file.length, "cache-control": "no-store",
+        "content-disposition": `attachment; filename="${fullBook ? "heroes-of-azeroth-complete" : "heroes-of-azeroth-players-guide"}.epub"`,
+      });
+      return res.end(file);
+    }
+    const bookFlag = path.match(/^\/api\/accounts\/([\w-]+)\/book$/);
+    if (bookFlag && method === "POST") {
+      if (acc.role !== "dm") throw new HttpError(403, "Only the DM can do that.");
+      const b = await body(req);
+      try { return json(200, { account: store.setFullBook(bookFlag[1], !!b.full) }); }
+      catch (e) { throw new HttpError(404, (e as Error).message); }
     }
     if (path === "/api/characters" && method === "GET") {
       const list = store.characterList().filter((c) => canSee(acc, c));

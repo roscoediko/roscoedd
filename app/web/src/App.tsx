@@ -11,6 +11,7 @@ import { call, connect, getToken, setToken, tableEvents, type Account, type LogL
 import { MapView, ScreenView } from "./Map";
 import { HandoutView, HandoutsDialog, TalkingCard, type Handout } from "./Handouts";
 import { Login } from "./Login";
+import { RulesPage } from "./Rules";
 import { CharacterList } from "./CharacterList";
 import { CharacterForm } from "./CharacterForm";
 import { CharacterView } from "./CharacterView";
@@ -128,7 +129,7 @@ export function App() {
     if (getToken())
       call<{ account: Account }>("/me")
         .then((r) => setAccount(r.account))
-        .catch(() => setToken(null))
+        .catch((e) => { if ((e as { status?: number }).status === 401) setToken(null); }) // offline isn't signed out
         .finally(() => setChecking(false));
   }, []);
 
@@ -219,7 +220,15 @@ export function App() {
     [data, account, accounts, characters, log, online, encounter, settings, restCall, vtt, shops, quests],
   );
 
-  if (loadError) return <div className="center"><p className="error">{loadError}</p><button onClick={() => location.reload()}>Retry</button></div>;
+  const routeParts = route.split("/").filter(Boolean);
+  // The rulebook opens without the laptop: from the copy saved on this device.
+  if (routeParts[0] === "rules" && (loadError || (!checking && !account))) return (
+    <div className="app">
+      <header className="top"><a href="#/" className="brand">Heroes of Azeroth</a><nav className="top-nav"><a href="#/rules" className="nav-link on">Rules</a></nav></header>
+      <main><RulesPage account={account} route={routeParts.slice(1)} /></main>
+    </div>
+  );
+  if (loadError) return <div className="center"><p className="error">{loadError}</p><button onClick={() => location.reload()}>Retry</button><a href="#/rules" className="button">📖 Read the rules (saved copy)</a></div>;
   if (!data || checking) return <div className="center muted">Loading…</div>;
   if (!account) return <Login onDone={(a) => setAccount(a)} />;
   if (!ctx) return null;
@@ -240,6 +249,7 @@ export function App() {
   else if (parts[0] === "quests") page = <QuestsPage ctx={ctx} quests={quests} />;
   else if (parts[0] === "campaign") page = <CampaignPage ctx={ctx} />;
   else if (parts[0] === "screen") page = <ScreenView ctx={ctx} />;
+  else if (parts[0] === "rules") page = <RulesPage account={account} accounts={account.role === "dm" ? accounts : undefined} route={parts.slice(1)} />;
   else if (parts[0] === "c" && parts[1]) {
     const c = characters.find((x) => x.id === parts[1]);
     if (!c) page = <p className="muted">Character not found. <a href="#/">Back</a></p>;
@@ -260,6 +270,7 @@ export function App() {
         {account.role === "dm" && <a href="#/campaign" className={`nav-link ${parts[0] === "campaign" ? "on" : ""}`}>Campaign</a>}
         {account.role === "dm" && <a href="#/quests" className={`nav-link ${parts[0] === "quests" ? "on" : ""}`}>Quests</a>}
         {account.role === "dm" && <a href="#/" className={`nav-link ${!parts[0] ? "on" : ""}`}>Party</a>}
+        <a href="#/rules" className={`nav-link ${parts[0] === "rules" ? "on" : ""}`}>Rules</a>
         </nav>
         <span className="top-tools">
         <button className="link handouts-btn" onClick={() => {
