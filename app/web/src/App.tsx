@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import type { Character, Encounter, GameData, VttView } from "@azeroth/rules";
+import type { Character, Encounter, GameData, ShopView, VttView } from "@azeroth/rules";
+import { ShopsPage } from "./Shops";
 import { call, connect, getToken, setToken, tableEvents, type Account, type LogLine } from "./api";
 import { MapView, ScreenView } from "./Map";
 import { HandoutView, HandoutsDialog, TalkingCard, type Handout } from "./Handouts";
@@ -32,6 +33,8 @@ export interface Ctx {
   vtt: VttView | null;
   /** Send a live message (map pings and the ruler). */
   send(msg: unknown): void;
+  /** Shops: every shop for the DM; the ones open to them for a player. */
+  shops: ShopView[];
 }
 
 function useRoute() {
@@ -61,6 +64,9 @@ export function App() {
   const [showing, setShowing] = useState<Handout | null>(null);
   const [handoutList, setHandoutList] = useState(false);
   const [talking, setTalking] = useState<Handout | null>(null);
+  const [shops, setShops] = useState<ShopView[]>([]);
+  const [shopBanner, setShopBanner] = useState<string | null>(null);
+  const loadShops = () => call<{ shops: ShopView[] }>("/shops").then((r) => setShops(r.shops)).catch(() => {});
   const [toast, setToast] = useState<string>("");
   const toastTimer = useRef<number>();
   const showToast = (msg: string) => {
@@ -96,6 +102,7 @@ export function App() {
     call<{ vtt: VttView }>("/vtt").then((r) => setVtt(r.vtt)).catch(() => {});
     call<{ handouts: Handout[] }>("/handouts").then((r) => setHandouts(r.handouts)).catch(() => {});
     call<{ npc: Handout | null }>("/talking").then((r) => setTalking(r.npc)).catch(() => {});
+    loadShops();
     conn.current = connect(
       (m) => {
         if (m.type === "character" && !knownOwners.current.has(m.character.owner)) load(); // a new player joined
@@ -112,6 +119,8 @@ export function App() {
           if (!m.quiet) setShowing(m.handout); // pops up for whoever it's for (the TV too)
         }
         if (m.type === "talking") setTalking(m.npc);
+        if (m.type === "shops") loadShops();
+        if (m.type === "shopOpened") { loadShops(); setShopBanner(m.name); }
         if (m.type === "handoutGone") { setHandouts((l) => l.filter((h) => h.id !== m.id)); setShowing((s) => (s?.id === m.id ? null : s)); }
         if (m.type === "ping" || m.type === "ruler") tableEvents.dispatchEvent(new CustomEvent("table", { detail: m }));
         if (m.type === "hello") { load(); call<{ vtt: VttView }>("/vtt").then((r) => setVtt(r.vtt)).catch(() => {}); } // catch up after a reconnect
@@ -125,7 +134,7 @@ export function App() {
     () =>
       data && account
         ? {
-            data, account, accounts, characters, log, online, encounter, settings, restCall, vtt,
+            data, account, accounts, characters, log, online, encounter, settings, restCall, vtt, shops,
             send: (msg) => conn.current?.send(msg),
             async act(id, action) {
               try {
@@ -142,7 +151,7 @@ export function App() {
             go: (path) => { location.hash = path; },
           }
         : null,
-    [data, account, accounts, characters, log, online, encounter, settings, restCall, vtt],
+    [data, account, accounts, characters, log, online, encounter, settings, restCall, vtt, shops],
   );
 
   if (loadError) return <div className="center"><p className="error">{loadError}</p><button onClick={() => location.reload()}>Retry</button></div>;
@@ -162,6 +171,7 @@ export function App() {
   if (parts[0] === "new") page = <CharacterForm ctx={ctx} />;
   else if (parts[0] === "battle") page = <Battle ctx={ctx} />;
   else if (parts[0] === "map") page = <MapView ctx={ctx} />;
+  else if (parts[0] === "shops") page = <ShopsPage ctx={ctx} />;
   else if (parts[0] === "screen") page = <ScreenView ctx={ctx} />;
   else if (parts[0] === "c" && parts[1]) {
     const c = characters.find((x) => x.id === parts[1]);
@@ -176,6 +186,7 @@ export function App() {
         <a href="#/" className="brand">Heroes of Azeroth</a>
         <a href="#/map" className={`nav-link ${parts[0] === "map" ? "on" : ""}`}>Map</a>
         {account.role === "dm" && <a href="#/battle" className={`nav-link ${parts[0] === "battle" ? "on" : ""}`}>Battle</a>}
+        {account.role === "dm" && <a href="#/shops" className={`nav-link ${parts[0] === "shops" ? "on" : ""}`}>Shops</a>}
         {account.role === "dm" && <a href="#/" className={`nav-link ${!parts[0] ? "on" : ""}`}>Party</a>}
         <button className="link handouts-btn" onClick={() => {
           setHandoutList(true);
@@ -193,6 +204,16 @@ export function App() {
         setShowing(null);
         setTimeout(() => call<{ handouts: Handout[] }>("/handouts").then((r) => setHandouts(r.handouts)).catch(() => {}), 200); // notes they just wrote
       }} />}
+      {shopBanner && account.role !== "dm" && (() => {
+        const mine = characters.find((c) => c.owner === account.id);
+        return (
+          <div className="shop-banner" role="status">
+            🛒 <strong>{shopBanner}</strong> is open.
+            {mine && <a className="button small primary" href={`#/c/${mine.id}/inventory`} onClick={() => setShopBanner(null)}>Browse</a>}
+            <button className="ghost small" onClick={() => setShopBanner(null)} aria-label="Dismiss">✕</button>
+          </div>
+        );
+      })()}
       {talking && <TalkingCard npc={talking} dm={account.role === "dm" && parts[0] !== "screen"} big={parts[0] === "screen"} onOpen={() => setShowing(talking)} />}
       {rollReq && <RollDialog req={rollReq} onClose={() => setRollReq(null)} say={(t) => conn.current?.say(t)} />}
     </div>

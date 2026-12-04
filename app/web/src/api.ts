@@ -42,6 +42,8 @@ export type ServerMessage =
   | { type: "vtt"; vtt: VttView }
   | { type: "handout"; handout: import("./Handouts").Handout; quiet?: boolean }
   | { type: "talking"; npc: import("./Handouts").Handout | null }
+  | { type: "shops" }
+  | { type: "shopOpened"; id: string; name: string }
   | { type: "handoutGone"; id: string }
   | { type: "ping"; sceneId: string; from: string; at: { x: number; y: number } }
   | { type: "ruler"; sceneId: string; from: string; a: { x: number; y: number } | null; b: { x: number; y: number } | null };

@@ -16,9 +16,13 @@ export function InventoryTab({ ctx, c }: { ctx: Ctx; c: Character }) {
   const [qty, setQty] = useState<Record<string, number>>({});
   const d = ctx.data;
   const dm = ctx.account.role === "dm";
-  const shop = shopItems(d);
+  // Shops open to this player (the DM sees every shop, open or not).
+  const shops = ctx.shops.filter((s) => dm || s.openFor);
+  const [shopId, setShopId] = useState<string | null>(null);
+  const here = shops.find((s) => s.id === shopId) ?? shops.find((s) => s.openFor) ?? shops[0];
+  const shop = here?.wares ?? [];
   const groups = [...new Set(shop.map((s) => s.group))];
-  const shopOpen = ctx.settings.shopOpen || dm;
+  const shopOpen = shops.length > 0;
   const eq = c.equipment;
   const wName = (id?: string) => d.items.weapons.find((w) => w.id === id)?.name;
   const magic = new Map(wornGear(c).map((x) => [x.slot as string, x.item]));
@@ -32,11 +36,11 @@ export function InventoryTab({ ctx, c }: { ctx: Ctx; c: Character }) {
   ];
   const [showAll, setShowAll] = useState(false);
   const shown = slots.filter((s, i) => i < 4 || s.name || showAll);
-  const list = shop.filter((s) => (search ? s.name.toLowerCase().includes(search.toLowerCase()) : s.group === group));
+  const list = shop.filter((s) => (search ? s.name.toLowerCase().includes(search.toLowerCase()) : s.group === (groups.includes(group) ? group : groups[0])));
 
   return (
     <div className="stack">
-      <Coins money={c.money} closed={!ctx.settings.shopOpen} />
+      <Coins money={c.money} closed={!shops.some((s) => s.openFor)} />
       <BagBar ctx={ctx} c={c} act={act} shopOpen={shopOpen} />
       <SlotGrid ctx={ctx} c={c} act={act} shopOpen={shopOpen} />
 
@@ -59,11 +63,20 @@ export function InventoryTab({ ctx, c }: { ctx: Ctx; c: Character }) {
         <button className="ghost small" onClick={() => setShowAll(!showAll)}>{showAll ? "Hide empty slots" : "Show all slots (head, rings, trinkets…)"}</button>
       </section>
 
-      {shopOpen ? (
+      {shopOpen && here ? (
         <section className="card">
-          <h3>Shop {dm && !ctx.settings.shopOpen && <span className="muted small">(closed to players)</span>}</h3>
+          <div className="row between wrap">
+            <h3>🛒 {here.name} {dm && !here.openFor && <span className="muted small">(closed to players)</span>}</h3>
+            {shops.length > 1 && (
+              <select value={here.id} onChange={(e) => { setShopId(e.target.value); setSearch(""); }} aria-label="Shop">
+                {shops.map((s) => <option key={s.id} value={s.id}>{s.name}{dm && !s.openFor ? " (closed)" : ""}</option>)}
+              </select>
+            )}
+          </div>
+          {here.description && <p className="muted small">{here.description}</p>}
+          {!shop.length && <p className="muted">Nothing for sale right now.</p>}
           <div className="row wrap">
-            <select value={group} onChange={(e) => { setGroup(e.target.value); setSearch(""); }}>{groups.map((g) => <option key={g}>{g}</option>)}</select>
+            <select value={groups.includes(group) ? group : groups[0]} onChange={(e) => { setGroup(e.target.value); setSearch(""); }}>{groups.map((g) => <option key={g}>{g}</option>)}</select>
             <input className="grow" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search everything" aria-label="Search the shop" />
           </div>
           <table className="shop">
@@ -78,12 +91,12 @@ export function InventoryTab({ ctx, c }: { ctx: Ctx; c: Character }) {
                     {open === s.ref && <div className="muted small show-narrow">{s.detail}</div>}
                   </td>
                   <td className="muted small hide-narrow">{s.detail}</td>
-                  <td className="num-col price">{formatMoney(s.price)}</td>
+                  <td className="num-col price">{formatMoney(s.price)}{s.stock != null && <div className={`small ${s.stock ? "muted" : "warn-text"}`}>{s.stock ? `${s.stock} left` : "Sold out"}</div>}</td>
                   <td className="num-col">
                     <input className="num tiny" type="number" min={1} value={qty[s.ref] ?? 1} onChange={(e) => setQty({ ...qty, [s.ref]: Math.max(1, Number(e.target.value) || 1) })} aria-label={`How many ${s.name}`} />
                   </td>
                   <td className="num-col">
-                    <button className="small" disabled={c.money < s.price * (qty[s.ref] ?? 1)} onClick={() => act({ type: "buy", ref: s.ref, qty: qty[s.ref] ?? 1 })}>Buy</button>
+                    <button className="small" disabled={c.money < s.price * (qty[s.ref] ?? 1) || s.stock === 0} onClick={() => act({ type: "buy", ref: s.ref, qty: qty[s.ref] ?? 1, shopId: here.id })}>Buy</button>
                   </td>
                 </tr>
               ))}
@@ -91,7 +104,7 @@ export function InventoryTab({ ctx, c }: { ctx: Ctx; c: Character }) {
           </table>
         </section>
       ) : (
-        <section className="card"><p className="muted">The shop is closed. Your DM opens it when you're near a merchant.</p></section>
+        <section className="card"><p className="muted">No shop is open. Your DM opens one when you walk into a merchant's.</p></section>
       )}
     </div>
   );
@@ -120,9 +133,12 @@ function BagBar({ ctx, c, act, shopOpen }: { ctx: Ctx; c: Character; act: Act; s
   const a = arrange(c, d);
   const bags = Array.from({ length: BAG_SLOTS }, (_, i) => c.equipment.bags?.[i] ?? null);
   const loose = c.inventory.filter((i) => bagDef(d, i));
-  const forSale = (d.items.bags ?? []).filter((b) => b.price);
+  // Bags for sale in the shops open to you, at those shops' prices.
+  const sellers = ctx.shops.filter((s) => s.openFor || ctx.account.role === "dm");
+  const wareOf = (ref: string) => sellers.flatMap((s) => s.wares.filter((w) => w.ref === ref && w.stock !== 0).map((w) => ({ w, shop: s })))[0];
+  const forSale = (d.items.bags ?? []).filter((b) => wareOf(`bag:${b.id}`));
   const [pick, setPick] = useState("");
-  const priceOf = (ref: string) => shopItems(d).find((s) => s.ref === ref)?.price ?? 0;
+  const priceOf = (ref: string) => wareOf(ref)?.w.price ?? 0;
   const free = bags.some((b) => !b);
   const warlock = c.classId === "warlock";
   return (
@@ -155,7 +171,7 @@ function BagBar({ ctx, c, act, shopOpen }: { ctx: Ctx; c: Character; act: Act; s
           <button key={b.uid} className="small" disabled={!free} title={free ? "" : "All four bag slots are full: take one off first"}
             onClick={() => act({ type: "equipBag", uid: b.uid })}>Put on {b.name}</button>
         ))}
-        {shopOpen ? (
+        {forSale.length ? (
           <>
             <select value={pick} onChange={(e) => setPick(e.target.value)} aria-label="Buy a bag">
               <option value="">Buy a bag…</option>
@@ -163,11 +179,11 @@ function BagBar({ ctx, c, act, shopOpen }: { ctx: Ctx; c: Character; act: Act; s
                 <option key={b.id} value={`bag:${b.id}`}>{b.name}: {bagSummary(b)} · {formatMoney(priceOf(`bag:${b.id}`))}</option>
               ))}
             </select>
-            <button className="primary small" disabled={!pick || c.money < priceOf(pick)} onClick={() => act({ type: "buyBag", ref: pick }).then((ok) => ok && setPick(""))}>
+            <button className="primary small" disabled={!pick || c.money < priceOf(pick)} onClick={() => act({ type: "buyBag", ref: pick, shopId: wareOf(pick)?.shop.id }).then((ok) => ok && setPick(""))}>
               {pick && c.money < priceOf(pick) ? "Not enough money" : free ? "Buy and put on" : "Buy"}
             </button>
           </>
-        ) : <span className="muted small">Bags are sold when the shop is open. Tailors make them too.</span>}
+        ) : <span className="muted small">Bags are sold in shops (general stores, tailors). Tailors make them too.</span>}
       </div>
     </section>
   );
@@ -331,9 +347,10 @@ function ItemPanel({ ctx, c, it, act, shopOpen, onMove, onClose }: { ctx: Ctx; c
         {bag && <button className="small" onClick={() => act({ type: "equipBag", uid: it.uid })}>Put on (bag slot)</button>}
         {recipe && <button className="small" title={`Learn ★ ${recipe.recipe.name} (${recipe.prof.name})`} onClick={() => act({ type: "learnRecipe", recipeId: recipe.recipe.id, uid: it.uid })}>Learn</button>}
         {onMove && <button className="ghost small" onClick={onMove}>Move</button>}
-        {info.price != null && shopOpen && (
-          <button className="ghost small" onClick={() => act({ type: "sell", uid: it.uid, qty: 1 })}>Sell 1 for {formatMoney(Math.floor(info.price / 4))}</button>
-        )}
+        {info.price != null && (() => {
+          const buyer = ctx.shops.find((s) => (s.openFor || ctx.account.role === "dm") && (s.buysAll || s.wares.some((w) => w.ref === it.ref)));
+          return buyer ? <button className="ghost small" onClick={() => act({ type: "sell", uid: it.uid, qty: 1, shopId: buyer.id })}>Sell 1 to {buyer.name} for {formatMoney(Math.floor(info.price! / 4))}</button> : null;
+        })()}
         {canDisenchant && <button className="ghost small" onClick={() => confirm(`Destroy ${it.name} for enchanting materials?`) && act({ type: "disenchant", uid: it.uid })}>Disenchant</button>}
         <button className="ghost small" onClick={() => confirm(`Drop one ${it.name}?`) && act({ type: "discard", uid: it.uid, qty: 1 })}>Drop 1</button>
         {it.qty > 1 && <button className="ghost small" onClick={() => confirm(`Drop all ${it.qty} ${it.name}?`) && act({ type: "discard", uid: it.uid, qty: it.qty })}>Drop all</button>}

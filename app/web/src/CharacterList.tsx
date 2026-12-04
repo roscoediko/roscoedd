@@ -73,7 +73,7 @@ export function CharacterList({ ctx }: { ctx: Ctx }) {
               <button onClick={() => confirm("Long rest for the whole party?") && call("/party/rest", "POST", { kind: "long" })}>Long rest (everyone)</button>
               <button onClick={() => confirm(selected.length ? `Grant a level to the ${selected.length} ticked character(s)?` : "Grant a level to the whole party? Each player gets a Level up button to take it.") && call("/party/levelup", "POST", { ids: selected })}>{selected.length ? "Grant a level (ticked)" : "Grant a level (everyone)"}</button>
               <button title="Each character gets three crafting work sessions (Chapter 5)" onClick={() => confirm(selected.length ? `A day of downtime for the ${selected.length} ticked character(s)? Each gets 3 crafting work sessions.` : "A day of downtime for the whole party? Each character gets 3 crafting work sessions.") && call("/party/downtime", "POST", { ids: selected, days: 1 })}>{selected.length ? "Downtime day (ticked)" : "Downtime day (everyone)"}</button>
-              <label className="check small"><input type="checkbox" checked={ctx.settings.shopOpen} onChange={(e) => call("/settings", "POST", { shopOpen: e.target.checked })} /> Shop open</label>
+              <a className="button small ghost" href="#/shops">🛒 Shops ({ctx.shops.filter((s) => s.openFor).length} open)</a>
               {!mine.length && <a className="button ghost" href="#/new">New character</a>}
             </span>
             {characters.some((c) => c.state.buffs?.some((b) => b.source === "food")) && (

@@ -109,7 +109,7 @@ Monsters you add hidden on the Battle screen go on the GM only layer, and move t
 - **Glowing maps:** for lava or crystals painted on a map, drop a few matching lights on them so they really light the scene.
 - **Lighting zones:** switch to **Zones** to give part of the map its own lighting. Pick ☀ daylight, 🌗 dim or 🌑 darkness, then draw the area as a lasso, rectangle or brush, for example a daylit forest with a pitch-dark cave mouth. You see dashed outlines while the Light tool is open. Later zones win where they overlap. **Erase zone** removes the top zone where you tap, and **Clear zones** removes them all.
 
-**Players' lights.** Players light what they carry, from the 💡 menu on the map: a candle (5/5 ft), a torch (20/20 ft), or a lantern (30/30 ft, or hooded to dim 5 ft). The menu only offers what's in their bags. Torches are 1c, lanterns 50c and oil 1c in the shop (Chapter 6, Light Sources); the rules for bright light, dim light and darkness are in Chapter 2. Burn time isn't tracked: you call it when a torch gutters out.
+**Players' lights.** Players light what they carry, from the 💡 menu on the map: a candle (5/5 ft), a torch (20/20 ft), or a lantern (30/30 ft, or hooded to dim 5 ft). The menu only offers what's in their bags. Torches are 1c, lanterns 50c and oil 1c at a general store (Chapter 6, Light Sources); the rules for bright light, dim light and darkness are in Chapter 2. Burn time isn't tracked: you call it when a torch gutters out.
 
 **Drawing (everyone).** Pick **✏ Draw**, then a colour and a pen width, and draw. **🧽 Rub out** removes a line you tap.
 - Players draw on the Tokens layer and can rub out their own lines.
@@ -182,14 +182,28 @@ The difficulty bands were measured in the simulator. For a party of five, Easy f
 - Not after a fight? The **Loot** button on the Battle screen opens the same window: add monsters by level, grade and type.
 
 
+## Shops
+
+Players buy from named shops you open, not from one shop that sells everything. Open the **Shops** page from the top bar (or the **🛒 Shops** link on the Party page).
+
+- **Making a shop:** pick a kind and press **+ New shop**. The kinds are general goods, blacksmith, weaponsmith, armorer, bowyer and gunsmith, tailor and leatherworker, alchemist, innkeeper, arcane goods, a trading post with everything, or an empty shop you stock yourself. Each kind starts stocked with the right goods from Chapter 6.
+- **Editing:** **Edit** a shop to rename it, give it a shopkeeper (one of your NPC cards, for their portrait), and describe it for players.
+  - **Prices:** set the whole shop dearer or cheaper (50% to 300% of the list price), or give any item its own price in copper.
+  - **Stock:** limit it ("2 left"); blank means it never runs out. Sold-out items can't be bought.
+  - **Buys anything:** on by default, as in WoW, at a quarter of the value. Untick it for a merchant who only buys what they sell.
+  - **Items:** add any from the catalog with the search box, or remove them with ✕.
+- **Opening a shop:** **Open** opens it for everyone. **Open for…** opens it for one player, for example the rogue alone at the fence's. **Close** shuts it when they leave.
+- **Players:** when a shop opens they get a "🛒 … is open" banner. **Browse** takes them to their Inventory tab with its wares, or a choice of shops if several are open. They can only buy and sell while a shop is open to them.
+- **Older campaigns:** the old one-stop shop is now a shop called **Trading post** with everything, open if your shop was open. Close it, or delete it, once you've set up your own.
+
 ## Bags and inventory
 
 Each character's **Inventory** tab shows their coins, their bags and a grid of slots (Chapter 6's Bags and Inventory rule).
 
 - **Slots.** The backpack holds 16 slots, and up to four bags add more. Goods (potions, food, arrows, materials) stack 20 to a slot. Each piece of gear takes its own slot. Equipped gear takes none.
-- **Bags.** Players buy bags at the top of the tab while the shop is open; a bought bag goes straight into a free bag slot. Bags from loot or Tailoring show a **Put on** button. Special bags only hold their own kind: quivers hold arrows, ammo pouches hold bullets, and herb and enchanting pouches hold those materials. A soul pouch raises a warlock's Soul Shard limit.
+- **Bags.** Players buy bags at the top of the tab while a shop that sells them is open (a general store or a tailor); a bought bag goes straight into a free bag slot. Bags from loot or Tailoring show a **Put on** button. Special bags only hold their own kind: quivers hold arrows, ammo pouches hold bullets, and herb and enchanting pouches hold those materials. A soul pouch raises a warlock's Soul Shard limit.
 - **Moving things.** Players drag items between slots. On a phone they press and hold first, or tap the item and press **Move**.
-- **When the bags are full.** Loot is never lost: anything that doesn't fit shows in a red "Doesn't fit" box until they make room. Buying from the shop is refused while the bags are full.
+- **When the bags are full.** Loot is never lost: anything that doesn't fit shows in a red "Doesn't fit" box until they make room. Buying is refused while the bags are full.
 
 ## Professions
 

@@ -27,3 +27,4 @@ export * from "./encounters";
 export * from "./vtt";
 export * from "./vision";
 export * from "./trace";
+export * from "./shops";

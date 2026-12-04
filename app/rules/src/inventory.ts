@@ -148,11 +148,12 @@ function removeQty(c: Character, uid: string, qty: number) {
   c.inventory = c.inventory.map((i) => (i.uid === uid ? { ...i, qty: i.qty - qty } : i)).filter((i) => i.qty > 0);
 }
 
-export function buy(orig: Character, data: GameData, ref: string, qty = 1): R {
+/** Buy from a merchant: at the list price, or at a shop's own price. */
+export function buy(orig: Character, data: GameData, ref: string, qty = 1, price?: number): R {
   const item = shopItems(data).find((s) => s.ref === ref);
   if (!item) return fail(orig, "The merchant doesn't sell that.");
   const n = Math.max(1, Math.min(99, Math.trunc(qty)));
-  const cost = item.price * n;
+  const cost = (price ?? item.price) * n;
   if (orig.money < cost) return fail(orig, `That costs ${money(cost)}; you have ${money(orig.money)}.`);
   const c = clone(orig);
   c.money -= cost;

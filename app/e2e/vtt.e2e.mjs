@@ -760,6 +760,32 @@ await part("NPCs: talking now, People, notes", async () => {
   check("the DM ends the conversation", await until(async () => (await ana.locator(".talking").count()) === 0));
 });
 
+await part("Shops", async () => {
+  // Close the old one-stop Trading post; open a general store and see it from the player's side.
+  for (const sh of (await api("/shops", dmTok)).shops) await api(`/shops/${sh.id}/open`, dmTok, "POST", { to: null });
+  await dm.goto(B + "/#/shops");
+  await dm.selectOption('select[aria-label="Kind of shop"]', "general");
+  await dm.click("text=+ New shop");
+  await dm.waitForSelector(".shop-editor");
+  await dm.fill('.shop-editor label:has-text("Name") input', "Goldshire General Goods");
+  await dm.locator('.shop-editor label:has-text("What players see") input').click();
+  check("a new general store is stocked with torches and food", await until(async () => (await api("/shops", dmTok)).shops.some((x) => x.name === "Goldshire General Goods" && x.wares.some((w) => w.name === "Torch"))));
+  await dm.locator(".shop-card", { hasText: "Goldshire General Goods" }).locator("button", { hasText: "Open" }).click();
+  check("opening it pops a banner up for players", await until(async () => (await ana.locator(".shop-banner", { hasText: "Goldshire General Goods" }).count()) === 1));
+  await ana.locator(".shop-banner a", { hasText: "Browse" }).click();
+  await ana.waitForSelector("table.shop");
+  check("…and their Inventory tab shows its wares", (await ana.locator("section h3", { hasText: "Goldshire General Goods" }).count()) === 1);
+  await ana.selectOption("section:has(table.shop) select >> nth=0", "Light");
+  const before = (await api(`/characters/${anaChar.id}`, aTok)).character.inventory.filter((i) => i.ref === "light:torch").reduce((t, i) => t + i.qty, 0);
+  await ana.locator("table.shop tr", { hasText: "Torch" }).locator("button", { hasText: "Buy" }).click();
+  check("the player buys a torch there", await until(async () => (await api(`/characters/${anaChar.id}`, aTok)).character.inventory.filter((i) => i.ref === "light:torch").reduce((t, i) => t + i.qty, 0) === before + 1));
+  await dm.locator(".shop-card", { hasText: "Goldshire General Goods" }).locator("button", { hasText: "Close" }).click();
+  check("closing it takes it off the player's screen", await until(async () => (await ana.locator("text=No shop is open").count()) === 1));
+  for (const sh of (await api("/shops", dmTok)).shops) if (sh.name === "Trading post") await api(`/shops/${sh.id}/open`, dmTok, "POST", { to: "all" });
+  await dm.goto(B + "/#/map"); await ana.goto(B + "/#/map");
+  await dm.waitForSelector(".board"); await ana.waitForSelector(".board");
+});
+
 await part("Several maps: split the party", async () => {
   await dm.click("text=Maps and players");
   await dm.locator(".wide-dialog .row", { hasText: "Bo" }).locator("select").selectOption({ label: "Cellar" });

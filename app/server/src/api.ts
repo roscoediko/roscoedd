@@ -12,7 +12,7 @@ import {
   ABILITY_IDS, addComboPoints, changeStance, deathSave, derive, endCombat, endTurn, freshState, gainResource,
   heal, longRest, setTempHp, startingGear, useItem, removeBuff, addBuff, clearBuffs, weaponAttack, normalizeInventory, setTalents, respec, talentProblems,
   advance, current, derive as deriveSheet, emptyEncounter, receive, removeEntry, startTurn, tickBuff, toggleEconomy, upsert,
-  spendHitDice, eat, lookup, tierFor, buy, sell, discard, equip, unequip, publicEncounter, spawn, CONDITIONS,
+  spendHitDice, eat, lookup, tierFor, buy, sell, newShop, openTo, shopBuys, shopItems, shopView, shopWares, discard, equip, unequip, publicEncounter, spawn, CONDITIONS,
   summon, dismissCompanion, companionHp, changeShards, shift, setAspect, tamePet, mendPet, revivePet,
   setSeal, setAura, bless, placeTotem, setImbue, auraBuff, totemBuffs, totemTicks,
   type Encounter, type MonsterDef, type PremadeEncounter, shortRest, startCombat, takeDamage, toggleCondition, useAbility, useTracker,
@@ -143,7 +143,7 @@ const check = (a: any) => ({
   natural: a.natural == null ? undefined : Math.max(1, Math.min(20, Math.trunc(Number(a.natural) || 1))),
 });
 
-function applyAction(c: Character, data: GameData, a: any, acc: Account, shopOpen = true): Result {
+function applyAction(c: Character, data: GameData, a: any, acc: Account): Result {
   const n = (v: unknown) => Math.max(-999, Math.min(999, Math.trunc(Number(v) || 0)));
   switch (a?.type) {
     case "useAbility": return useAbility(c, data, String(a.abilityId), {
@@ -177,13 +177,6 @@ function applyAction(c: Character, data: GameData, a: any, acc: Account, shopOpe
         source: a.source === "food" ? "food" : a.source === "spell" ? "spell" : "dm",
       });
     case "spendHitDice": return spendHitDice(c, data, Math.abs(n(a.count)), a.total == null ? undefined : Math.abs(n(a.total)));
-    case "buy":
-    case "sell":
-      if (!shopOpen && acc.role !== "dm") throw new HttpError(409, "The shop is closed: there's no merchant here. Ask your DM.");
-      return a.type === "buy" ? buy(c, data, String(a.ref), Math.abs(n(a.qty)) || 1) : sell(c, data, String(a.uid), Math.abs(n(a.qty)) || 1);
-    case "buyBag":
-      if (!shopOpen && acc.role !== "dm") throw new HttpError(409, "The shop is closed: there's no merchant here. Ask your DM.");
-      return buyBag(c, data, String(a.ref));
     case "equipBag": return equipBag(c, data, String(a.uid), a.slot == null ? undefined : n(a.slot));
     case "unequipBag": return unequipBag(c, data, n(a.slot));
     case "moveCell": return moveCell(c, data, n(a.from), n(a.to));
@@ -250,6 +243,12 @@ function applyAction(c: Character, data: GameData, a: any, acc: Account, shopOpe
 export function createApp(store: Store, data: GameData, webDir: string) {
   // New items (loot, crafting, buying) get a bag slot the moment they arrive, so nothing shifts around later.
   store.beforeSave = (c) => { c.bagCells = arrange(c, data).cells; };
+  // Campaigns from before shops: the old one-stop shop becomes a "Trading post" with everything, open if it was.
+  if (!store.getShops()) {
+    const tp = newShop(data, newId(), "trading-post", "Trading post");
+    tp.openFor = store.getSettings().shopOpen ? "all" : null;
+    store.saveShops([tp]);
+  }
   const sockets = new Set<{ ws: WebSocket; account: Account }>();
 
   const send = (ws: WebSocket, msg: unknown) => ws.readyState === ws.OPEN && ws.send(JSON.stringify(msg));
@@ -337,6 +336,42 @@ export function createApp(store: Store, data: GameData, webDir: string) {
     else if (a?.type === "endTurn" && current(e)?.characterId === c.id) setEncounter(advance(e));
     else if (a?.type === "endCombat" && e.entries.some((x) => x.key === c.id)) setEncounter(removeEntry(e, c.id), false);
   }
+  // ----- shops
+  const shopsFor = (acc: Account) => (store.getShops() ?? []).filter((s) => acc.role === "dm" || openTo(s, acc.id));
+  function pushShops() { for (const s of sockets) send(s.ws, { type: "shops" }); }
+  /**
+   * Buying and selling happen in a shop that's open to you: its prices, its stock, and only what it sells
+   * (or buys). The DM can buy anything at list price without a shop (handing out gear).
+   */
+  function trade(c: Character, a: any, acc: Account): Result {
+    const n = (v: unknown) => Math.max(-999, Math.min(999, Math.trunc(Number(v) || 0)));
+    const shops = shopsFor(acc);
+    const shop = a.shopId ? shops.find((s) => s.id === a.shopId)
+      : a.type === "sell" ? shops.find((s) => openTo(s, acc.id) || acc.role === "dm")
+      : shops.find((s) => (acc.role === "dm" || openTo(s, acc.id)) && s.items.some((i) => i.ref === a.ref));
+    if (a.type === "sell") {
+      const it = c.inventory.find((i) => i.uid === a.uid);
+      if (!shop && acc.role !== "dm") throw new HttpError(409, "No shop is open: your DM opens one when you're at a merchant.");
+      if (shop && it && !shopBuys(data, shop, it.ref) && acc.role !== "dm") throw new HttpError(409, `${shop.name} doesn't buy that.`);
+      return sell(c, data, String(a.uid), Math.abs(n(a.qty)) || 1);
+    }
+    if (!shop) {
+      if (acc.role !== "dm") throw new HttpError(409, "That isn't for sale in any open shop. Your DM opens a shop when you're at a merchant.");
+      return a.type === "buy" ? buy(c, data, String(a.ref), Math.abs(n(a.qty)) || 1) : buyBag(c, data, String(a.ref));
+    }
+    const ware = shopWares(data, shop).find((w) => w.ref === a.ref);
+    if (!ware) throw new HttpError(409, `${shop.name} doesn't sell that.`);
+    const qty = a.type === "buyBag" ? 1 : Math.abs(n(a.qty)) || 1;
+    if (ware.stock != null && ware.stock < qty) throw new HttpError(409, ware.stock ? `${shop.name} only has ${ware.stock} left.` : `${shop.name} is sold out of that.`);
+    const r = a.type === "buy" ? buy(c, data, ware.ref, qty, ware.price) : buyBag(c, data, ware.ref, ware.price);
+    if (!r.error && ware.stock != null) {
+      const list = store.getShops() ?? [];
+      const it = list.find((s) => s.id === shop.id)?.items.find((i) => i.ref === ware.ref);
+      if (it && it.stock != null) { it.stock = Math.max(0, it.stock - qty); store.saveShops(list); pushShops(); }
+    }
+    return r;
+  }
+
   /** A handout as one viewer sees it: players never get the DM's notes, but do get their own. */
   function handoutFor(viewer: Account, h: Handout) {
     const { dmNotes, ...rest } = h;
@@ -405,6 +440,55 @@ export function createApp(store: Store, data: GameData, webDir: string) {
       pushCharacter(c);
       pushLog(`${acc.name} created ${c.name}, level ${c.level} ${data.classes[c.classId].name}.`, acc.name);
       return json(200, { character: c });
+    }
+    // Shops: the DM keeps them and opens them; players see the ones open to them.
+    if (path === "/api/shops" && method === "GET") return json(200, { shops: shopsFor(acc).map((s) => shopView(data, s)) });
+    if (path === "/api/shops" && method === "POST") {
+      if (acc.role !== "dm") throw new HttpError(403, "Only the DM runs the shops.");
+      const b = await body(req);
+      const list = store.getShops() ?? [];
+      let shop = list.find((s) => s.id === b.id);
+      if (!shop) { shop = newShop(data, newId(), String(b.kind ?? "custom"), typeof b.name === "string" ? b.name.slice(0, 60) : undefined); list.push(shop); }
+      else {
+        const refs = new Set(shopItems(data).map((s) => s.ref));
+        if (typeof b.name === "string" && b.name.trim()) shop.name = b.name.trim().slice(0, 60);
+        if (typeof b.description === "string") shop.description = b.description.slice(0, 500);
+        if (b.keeper === null) delete shop.keeper; else if (typeof b.keeper === "string" && store.getHandouts().some((h) => h.id === b.keeper)) shop.keeper = b.keeper;
+        if (b.markup != null) shop.markup = Math.max(10, Math.min(1000, Math.round(Number(b.markup) || 100)));
+        if (typeof b.buysAll === "boolean") shop.buysAll = b.buysAll;
+        if (Array.isArray(b.items)) shop.items = b.items.filter((i: any) => refs.has(i?.ref)).slice(0, 500).map((i: any) => ({
+          ref: i.ref,
+          ...(i.price != null && i.price !== "" ? { price: Math.max(1, Math.min(10_000_000, Math.round(Number(i.price) || 1))) } : {}),
+          ...(i.stock != null && i.stock !== "" ? { stock: Math.max(0, Math.min(9999, Math.round(Number(i.stock) || 0))) } : {}),
+        }));
+      }
+      store.saveShops(list);
+      pushShops();
+      return json(200, { shop: shopView(data, shop) });
+    }
+    const sh = path.match(/^\/api\/shops\/([a-f0-9]+)(\/open)?$/);
+    if (sh) {
+      if (acc.role !== "dm") throw new HttpError(403, "Only the DM runs the shops.");
+      const list = store.getShops() ?? [];
+      const shop = list.find((s) => s.id === sh[1]);
+      if (!shop) throw new HttpError(404, "That shop is gone.");
+      if (sh[2] && method === "POST") {
+        const b = await body(req);
+        const players = new Set(store.listAccounts().filter((a) => a.role === "player").map((a) => a.id));
+        shop.openFor = b.to === "all" ? "all" : Array.isArray(b.to) && b.to.length ? b.to.map(String).filter((id: string) => players.has(id)) : null;
+        store.saveShops(list);
+        pushShops();
+        if (shop.openFor) {
+          for (const s of sockets) if (openTo(shop, s.account.id)) send(s.ws, { type: "shopOpened", id: shop.id, name: shop.name });
+          pushLog(`${shop.name} is open${shop.openFor === "all" ? "" : ` for ${shop.openFor.map((id) => store.accountName(id)).join(", ")}`}.`, acc.name);
+        } else pushLog(`${shop.name} closes.`, acc.name);
+        return json(200, { shop: shopView(data, shop) });
+      }
+      if (!sh[2] && method === "DELETE") {
+        store.saveShops(list.filter((s) => s.id !== shop.id));
+        pushShops();
+        return json(200, {});
+      }
     }
     // Handouts: the DM writes them and shows them; players see the ones shown to them.
     const forMe = (h: Handout) => acc.role === "dm" || (h.shownAt && (h.to === "all" || h.to.includes(acc.id)));
@@ -791,7 +875,7 @@ export function createApp(store: Store, data: GameData, webDir: string) {
         // With the initiative tracker running, your reaction comes back when your turn starts, not at End turn.
         const enc = store.getEncounter();
         if (a?.type === "endTurn") a.keepReaction = enc.active && enc.entries.some((x) => x.characterId === c.id);
-        const r = applyAction(c, data, a, acc, store.getSettings().shopOpen);
+        const r = ["buy", "sell", "buyBag"].includes(a?.type) ? trade(c, a, acc) : applyAction(c, data, a, acc);
         if (r.error) return json(409, { error: r.error, character: c });
         store.saveCharacter(r.character);
         pushCharacter(r.character);

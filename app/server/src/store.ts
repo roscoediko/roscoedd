@@ -167,6 +167,13 @@ export class Store {
     writeJson(this.encounterFile(), e);
   }
 
+  // ----- shops (shops.json): named merchants the DM opens; null until the campaign has any
+  getShops(): import("@azeroth/rules").Shop[] | null {
+    const f = join(this.dir, "shops.json");
+    try { return existsSync(f) ? JSON.parse(readFileSync(f, "utf8")) : null; } catch { return null; }
+  }
+  saveShops(list: import("@azeroth/rules").Shop[]) { writeJson(join(this.dir, "shops.json"), list); }
+
   // ----- saved scene setups (setups.json): a prepared map to start again in one click
   getSetups(): SceneSetup[] {
     const f = join(this.dir, "setups.json");

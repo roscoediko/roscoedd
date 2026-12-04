@@ -213,6 +213,43 @@ describe("server", () => {
   });
 });
 
+describe("shops", () => {
+  it("players buy only in shops open to them, at that shop's prices and stock; picky shops refuse goods", async () => {
+    const dm = (await call("/login", undefined, "POST", { name: "Dm", pin: "1234" })).json.token;
+    const ana = (await call("/login", undefined, "POST", { name: "Ana", pin: "5678" })).json.token;
+    const bo = (await call("/login", undefined, "POST", { name: "Bo", pin: "0000" })).json.token;
+    const anaId = (await call("/me", ana)).json.account.id;
+    // The old one-stop shop is now the Trading post; close it so only the smithy is open.
+    for (const sh of (await call("/shops", dm)).json.shops) await call(`/shops/${sh.id}/open`, dm, "POST", { to: null });
+    const mine = (await call("/characters", ana, "POST", { ...hero, name: "Shopper", kit: "b" })).json.character;
+    expect((await call("/shops", ana, "POST", { kind: "blacksmith" })).status).toBe(403);
+    const smithy = (await call("/shops", dm, "POST", { kind: "blacksmith", name: "Smithy" })).json.shop;
+    const sword = smithy.wares.find((w: any) => w.name === "Longsword");
+    expect((await call("/shops", ana)).json.shops).toEqual([]); // closed
+    expect((await call(`/characters/${mine.id}/action`, ana, "POST", { type: "buy", ref: sword.ref, shopId: smithy.id })).status).toBe(409);
+    await call("/shops", dm, "POST", { id: smithy.id, markup: 200, items: smithy.wares.map((w: any) => ({ ref: w.ref, ...(w.ref === sword.ref ? { stock: 1 } : {}) })) });
+    await call(`/shops/${smithy.id}/open`, dm, "POST", { to: [anaId] });
+    expect((await call("/shops", bo)).json.shops).toEqual([]); // open for Ana only
+    const before = (await call(`/characters/${mine.id}`, ana)).json.character.money;
+    const r = await call(`/characters/${mine.id}/action`, ana, "POST", { type: "buy", ref: sword.ref, shopId: smithy.id });
+    expect(r.status).toBe(200);
+    expect(before - r.json.character.money).toBe(sword.listPrice * 2);
+    expect((await call("/shops", ana)).json.shops[0].wares.find((w: any) => w.ref === sword.ref).stock).toBe(0);
+    expect((await call(`/characters/${mine.id}/action`, ana, "POST", { type: "buy", ref: sword.ref, shopId: smithy.id })).json.error).toMatch(/sold out/);
+    // A smithy that only buys what it sells won't take a torch.
+    await call("/shops", dm, "POST", { id: smithy.id, buysAll: false });
+    const c = (await call(`/characters/${mine.id}`, dm)).json.character;
+    await call("/loot/give", dm, "POST", { items: [{ characterId: mine.id, item: { name: "Torch", qty: 1, ref: "light:torch" } }] });
+    const torch = (await call(`/characters/${mine.id}`, ana)).json.character.inventory.find((i: any) => i.ref === "light:torch");
+    expect((await call(`/characters/${mine.id}/action`, ana, "POST", { type: "sell", uid: torch.uid, shopId: smithy.id })).json.error).toMatch(/doesn't buy/);
+    void c;
+    await call(`/shops/${smithy.id}/open`, dm, "POST", { to: null });
+    expect((await call(`/characters/${mine.id}/action`, ana, "POST", { type: "sell", uid: torch.uid })).status).toBe(409); // no shop open
+    // Reopen the Trading post for the rest of the tests.
+    for (const sh of (await call("/shops", dm)).json.shops) if (sh.name === "Trading post") await call(`/shops/${sh.id}/open`, dm, "POST", { to: "all" });
+  });
+});
+
 describe("the tabletop", () => {
   let dm = "", ana = "", bo = "", anaChar = "", boChar = "", scene = "";
   it("the DM makes a map; players see only the active one", async () => {

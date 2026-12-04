@@ -213,13 +213,13 @@ export function unequipBag(orig: Character, data: GameData, slot: number): R {
 }
 
 /** Buy a bag: it goes straight into a free bag slot (so it never needs room in the bags), or into the inventory. */
-export function buyBag(orig: Character, data: GameData, ref: string): R {
+export function buyBag(orig: Character, data: GameData, ref: string, shopPrice?: number): R {
   const def = bagDef(data, { name: "", ref });
-  const price = def?.price ? parsePrice(def.price) : null;
+  const price = shopPrice ?? (def?.price ? parsePrice(def.price) : null);
   if (!def || price == null) return fail(orig, "The merchant doesn't sell that bag.");
   if (orig.money < price) return fail(orig, `${def.name} costs ${formatMoney(price)}; you have ${formatMoney(orig.money)}.`);
   const free = (orig.equipment.bags ?? []).filter(Boolean).length < BAG_SLOTS;
-  if (!free) return buy(orig, data, ref, 1); // all four slots full: it goes in the bags, if there's room
+  if (!free) return buy(orig, data, ref, 1, price); // all four slots full: it goes in the bags, if there's room
   const c = clone(orig);
   c.money -= price;
   c.inventory.push({ uid: newUid(), name: def.name, qty: 1, ref });
