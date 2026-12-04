@@ -56,7 +56,7 @@ Armor Class 15
 
 Chain shirt 13 · Agility +2
 
-Wearing: Chain shirtHandaxeShortbowSentry's Ring of Agility
+Wearing: Chain shirtHandaxeShortbowWorn Sabatons of the Falcon
 
 Racial traits
 Regeneration: +1 HP at the start of your turn while Bloodied
@@ -93,7 +93,7 @@ Skills
 ○ Persuasion +0
 Coins and items
 
-2g 19c
+2g 22c
 
 Shortbow
 Rough arrow ×58
@@ -102,7 +102,7 @@ Mess kit
 Tinderbox
 Waterskin
 Hempen rope (50 ft)
-Cracked claw
+Fel ash
 Torch
 Leather armor
 Manage inventory and shop

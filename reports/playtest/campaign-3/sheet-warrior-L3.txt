@@ -56,7 +56,7 @@ Armor Class 19
 
 Banded mail 17 · Shield +2
 
-Wearing: Banded mailShieldLongswordThrowing knife
+Wearing: Banded mailShieldLongswordThrowing knifePolished Signet of Healing
 
 Racial traits
 Advantage on saves to avoid or end Stunned (Hardiness)
@@ -93,7 +93,7 @@ Skills
 ○ Persuasion +0
 Coins and items
 
-50s 39c
+50s 45c
 
 Throwing knives ×4
 Bedroll
@@ -101,8 +101,7 @@ Mess kit
 Tinderbox
 Waterskin
 Hempen rope (50 ft)
-Matted fur
-Rough Maul
+Cracked fel stone
 Torch
 Chain mail
 Manage inventory and shop

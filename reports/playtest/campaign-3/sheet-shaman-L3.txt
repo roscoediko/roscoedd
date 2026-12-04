@@ -31,13 +31,13 @@ PNG or JPEG, up to 5 MB. Tokens are cut to a circle, so keep the face in the mid
 
 Strength
 +2
-14
+15
 Agility
 +1
 12
 Stamina
 +3
-17
+16
 Intellect
 -1
 8
@@ -55,7 +55,7 @@ Armor Class 16
 
 Chain shirt 13 · Agility +1 · Shield +2
 
-Wearing: Chain shirtShieldMaceRough Cloak of Stamina
+Wearing: Chain shirtMaceSentry's Shield of the Bear
 
 Racial traits
 
@@ -94,7 +94,7 @@ Skills
 ○ Persuasion +0
 Coins and items
 
-2g 19c
+2g 22c
 
 Totem pouch (Earth Totem)
 Bedroll
@@ -103,7 +103,8 @@ Tinderbox
 Waterskin
 Hempen rope (50 ft)
 Refreshing spring water ×4
-Matted fur
+Scorched horn
+Shield
 Torch
 Leather armor
 Manage inventory and shop

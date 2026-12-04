@@ -38,7 +38,7 @@ Agility
 12
 Stamina
 +2
-15
+14
 Intellect
 +3
 17
@@ -47,16 +47,16 @@ Spirit
 14
 Presence
 +0
-10
+11
 Proficiency +2
 HP 23
 Mana 17
 Technique +5, DC 13
-Armor Class 11
+Armor Class 13
 
-Robe or vestments 10 · Agility +1
+Hide 12 · Agility +1
 
-Wearing: Robe or vestmentsDaggerLesser magic wandRidge Signet of the Eagle
+Wearing: DaggerLesser magic wandSentry's Hide of Command
 
 Racial traits
 
@@ -97,7 +97,7 @@ Skills
 ● Persuasion +2
 Coins and items
 
-2g 29c
+2g 32c
 
 Book of lore
 Ink
@@ -106,7 +106,8 @@ Parchment ×10
 Little bag of sand
 Small knife
 Small soul pouch
-Fist weapon (claws, knuckles)
+Linen Cloth ×4
+Robe or vestments
 Torch
 Apprentice's wand
 Manage inventory and shop
