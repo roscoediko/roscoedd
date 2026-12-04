@@ -724,3 +724,7 @@ table.renown td { padding: 6px 4px; border-bottom: 1px solid var(--line); vertic
 .recap textarea { width: 100%; font: inherit; line-height: 1.45; }
 .recap-text { white-space: pre-wrap; margin: 4px 0 0; }
 .recap-entry { border-top: 1px solid var(--line, #3a3128); padding: 10px 0; }
+/* travel */
+.flight-list { list-style: none; padding: 0; margin: 6px 0; }
+.flight-list li { padding: 6px 0; border-bottom: 1px solid var(--line, #3a3128); }
+.ware-lock { display: inline-block; max-width: 14em; text-align: right; }

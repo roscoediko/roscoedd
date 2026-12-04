@@ -4,7 +4,7 @@
 import { createReadStream, statSync } from "node:fs";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { extname } from "node:path";
-import {
+import { mountedSpeed,
   defaultGrid, builtInMonsterArt, derive, distanceFeet, diagonals, placeToken, spawn, upsert, exploreFrom, sceneViewers, sightActive, LAYERS, simplify, wallBetween, LIGHTS, type Pt, type Wall, sceneFor, raceSpeed, TEMPLATE_KINDS, current, overlaySize, snap, snapOverlay, TOKEN_COLORS, tokensForEncounter, vttView, freeSquares, monsterFamily, cleanAura, cleanWeather, burnKey, LIGHT_BURN, type Light,
   areaOfAbility, areaOfBoon, areaOfMonsterFeature, resolveArea, useAbility, continueChannel, placeTotem, takeDamage, heal, toggleCondition, boonRank, findBoon, tokensInTemplate, type AreaSpell, type AreaTarget,
   type Character, type Encounter, type Template, type GameData, type Layer, type Scene, type Token, type VttState,
@@ -77,7 +77,7 @@ export function createVtt({ data, store, broadcast, pushLog, setEncounter, saveC
       hp: c.state.hp, hpMax: s.hpMax, tempHp: c.state.tempHp,
       resource: { value: c.state.resource, max: s.resource.max, kind: s.resource.kind },
       conditions: c.state.conditions, owner: c.owner,
-      speed: raceSpeed(data.races.find((r) => r.id === c.race)?.speed),
+      speed: mountedSpeed(c) ?? raceSpeed(data.races.find((r) => r.id === c.race)?.speed), // riding: 60 or 70 ft
       image: c.tokenImage ?? c.portrait,
       darkvision: s.racial.senses.some((x) => /darkvision/i.test(x)) ? Number(s.racial.senses.find((x) => /darkvision/i.test(x))!.match(/\d+/)?.[0] ?? 60) : 0,
     };

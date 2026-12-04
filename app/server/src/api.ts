@@ -20,6 +20,7 @@ import {
   cleanLoot, scoreChoiceProblems, supportCast, type Character, type GameData, type Result, unpack, repairInventory,
   wearFromHit, wearWeapon, wearFromDeath, wearGear, repair, repairBill,
   allChosen, lootRollLine, resolveLootRoll, type LootRoll, buildRecap,
+  warePrice, wareLock, buyReward, learnRiding, buyMount, mountUp, dismount, discoverFlight, fly, bindHearth, useHearth, flightPoint, canUseFlight, RENOWN_FACTIONS,
   PLANS, PLAN_ART, MAP_COLS, MAP_ROWS, builtInMonsterArt, defaultGrid, TOKEN_COLORS, planEncounterGroups, type CampaignPlan, QUEST_LIBRARY, buildLibraryQuest, libraryChain, acceptQuest, abandonQuest, cleanQuest, completeQuest, creditKill, publicQuest, requestTurnIn, setObjective, type Quest,
 } from "@azeroth/rules";
 import { newId, publicAccount, type Account, type Handout, type Recap, type PortraitRequest, type SceneSetup, type Sound, type Store } from "./store";
@@ -288,6 +289,8 @@ function applyAction(c: Character, data: GameData, a: any, acc: Account): Result
   }
 }
 
+const TRAVEL = new Set(["mount", "dismount", "useHearth", "bindHearth", "discoverFlight", "fly"]);
+
 /** Sound files the DM can upload. */
 const AUDIO_TYPES: Record<string, string> = {
   "audio/mpeg": "mp3", "audio/mp3": "mp3", "audio/ogg": "ogg", "audio/opus": "opus", "audio/wav": "wav", "audio/x-wav": "wav", "audio/wave": "wav",
@@ -455,6 +458,33 @@ export function createApp(store: Store, data: GameData, webDir: string, loadBook
    * Buying and selling happen in a shop that's open to you: its prices, its stock, and only what it sells
    * (or buys). The DM can buy anything at list price without a shop (handing out gear).
    */
+  /** Getting around: flights from where the party is, the Hearthstone, mounts (Chapters 6 and 8). */
+  function travel(c: Character, a: any, acc: Account): Result {
+    const here = store.getSettings().location;
+    const dm = acc.role === "dm";
+    switch (a.type) {
+      case "mount": return mountUp(c, typeof a.mountId === "string" ? a.mountId : undefined);
+      case "dismount": return dismount(c);
+      case "useHearth": return useHearth(c);
+      case "bindHearth": {
+        const at = dm && typeof a.pointId === "string" ? a.pointId : here;
+        if (!at) throw new HttpError(409, "Your DM hasn't said which town the party is in yet.");
+        return bindHearth(c, at);
+      }
+      case "discoverFlight": {
+        const at = dm && typeof a.pointId === "string" ? a.pointId : here;
+        if (!at) throw new HttpError(409, "Your DM hasn't said which town the party is in yet.");
+        return discoverFlight(c, data, at);
+      }
+      case "fly": {
+        const from = dm && typeof a.from === "string" ? a.from : here;
+        if (!from) throw new HttpError(409, "Your DM hasn't said which town the party is in yet.");
+        return fly(c, data, from, String(a.to ?? ""));
+      }
+    }
+    throw new HttpError(400, "Unknown action.");
+  }
+
   function trade(c: Character, a: any, acc: Account): Result {
     const n = (v: unknown) => Math.max(-999, Math.min(999, Math.trunc(Number(v) || 0)));
     const shops = shopsFor(acc);
@@ -464,6 +494,8 @@ export function createApp(store: Store, data: GameData, webDir: string, loadBook
     if (a.type === "sell") {
       const it = c.inventory.find((i) => i.uid === a.uid);
       if (!shop && acc.role !== "dm") throw new HttpError(409, "No shop is open: your DM opens one when you're at a merchant.");
+      const refused = shop && acc.role !== "dm" ? wareLock(c, data, shop, "") : null;
+      if (refused) throw new HttpError(409, refused);
       if (shop && it && !shopBuys(data, shop, it.ref) && acc.role !== "dm") throw new HttpError(409, `${shop.name} doesn't buy that.`);
       return sell(c, data, String(a.uid), Math.abs(n(a.qty)) || 1);
     }
@@ -475,7 +507,14 @@ export function createApp(store: Store, data: GameData, webDir: string, loadBook
     if (!ware) throw new HttpError(409, `${shop.name} doesn't sell that.`);
     const qty = a.type === "buyBag" ? 1 : Math.abs(n(a.qty)) || 1;
     if (ware.stock != null && ware.stock < qty) throw new HttpError(409, ware.stock ? `${shop.name} only has ${ware.stock} left.` : `${shop.name} is sold out of that.`);
-    const r = a.type === "buy" ? buy(c, data, ware.ref, qty, ware.price) : buyBag(c, data, ware.ref, ware.price);
+    // Faction shops (Chapter 8): no trade below Neutral, rewards by standing, a discount from Honored up.
+    const lock = wareLock(c, data, shop, ware.ref);
+    if (lock) throw new HttpError(409, lock);
+    const price = warePrice(c, data, shop, ware);
+    const r = ware.ref.startsWith("rep:") ? buyReward(c, data, ware.ref, price, (x, it) => addItem(x, it))
+      : ware.ref.startsWith("ride:") ? learnRiding(c, ware.ref === "ride:2" ? 2 : 1, price)
+      : ware.ref.startsWith("mount:") ? buyMount(c, data, ware.ref.slice(6), price)
+      : a.type === "buy" ? buy(c, data, ware.ref, qty, price) : buyBag(c, data, ware.ref, price);
     if (!r.error && ware.stock != null) {
       const list = store.getShops() ?? [];
       const it = list.find((s) => s.id === shop.id)?.items.find((i) => i.ref === ware.ref);
@@ -642,7 +681,7 @@ export function createApp(store: Store, data: GameData, webDir: string, loadBook
         handouts.push(h); ids.handouts.push(h.id);
       }
       for (const sh of ch.shops) {
-        const shop = { ...newShop(data, newId(), sh.kind, sh.name), ...(sh.description ? { description: sh.description } : {}) };
+        const shop = { ...newShop(data, newId(), sh.kind, sh.name), ...(sh.description ? { description: sh.description } : {}), ...(sh.faction ? { faction: sh.faction } : {}) };
         shops.push(shop); ids.shops.push(shop.id);
       }
       for (const e of ch.encounters) {
@@ -850,6 +889,8 @@ export function createApp(store: Store, data: GameData, webDir: string, loadBook
         if (b.keeper === null) delete shop.keeper; else if (typeof b.keeper === "string" && store.getHandouts().some((h) => h.id === b.keeper)) shop.keeper = b.keeper;
         if (b.markup != null) shop.markup = Math.max(10, Math.min(1000, Math.round(Number(b.markup) || 100)));
         if (typeof b.buysAll === "boolean") shop.buysAll = b.buysAll;
+        if (b.faction === null || b.faction === "") delete shop.faction;
+        else if (typeof b.faction === "string" && RENOWN_FACTIONS.some((f) => f.id === b.faction)) shop.faction = b.faction;
         if (Array.isArray(b.items)) shop.items = b.items.filter((i: any) => refs.has(i?.ref)).slice(0, 500).map((i: any) => ({
           ref: i.ref,
           ...(i.price != null && i.price !== "" ? { price: Math.max(1, Math.min(10_000_000, Math.round(Number(i.price) || 1))) } : {}),
@@ -1265,6 +1306,48 @@ export function createApp(store: Store, data: GameData, webDir: string, loadBook
       if (b.durability !== undefined) pushLog(next.durability ? "Gear durability is on: gear wears down and needs repairs." : "Gear durability is off.", acc.name);
       return json(200, next);
     }
+    // Where the party is (a flight point): everyone in the party who can use its flight master learns it.
+    if (path === "/api/party/location" && method === "POST") {
+      if (acc.role !== "dm") throw new HttpError(403, "Only the DM moves the party.");
+      const b = await body(req);
+      const p = b.pointId ? flightPoint(String(b.pointId)) : undefined;
+      if (b.pointId && !p) throw new HttpError(400, "No such town.");
+      const next = { ...store.getSettings(), location: p?.id };
+      if (!p) delete next.location;
+      store.saveSettings(next);
+      for (const s of sockets) send(s.ws, { type: "settings", settings: next });
+      if (p) {
+        pushLog(`The party arrives at ${p.name} (${p.zone}).`, acc.name);
+        for (const ch of partyChars()) {
+          if (!canUseFlight(ch, data, p)) continue;
+          const r = discoverFlight(ch, data, p.id);
+          if (r.message) { store.saveCharacter(r.character); pushCharacter(r.character); pushLog(r.message, "Table"); }
+        }
+      }
+      return json(200, { location: p?.id ?? null });
+    }
+    // The DM flies the whole party: each hero pays their own fare; anyone who can't (unknown path, no coin) is listed.
+    if (path === "/api/party/fly" && method === "POST") {
+      if (acc.role !== "dm") throw new HttpError(403, "Only the DM moves the party.");
+      const b = await body(req);
+      const from = store.getSettings().location;
+      const to = flightPoint(String(b.to ?? ""));
+      if (!from || !to) throw new HttpError(400, "Set where the party is, and pick where it's flying.");
+      const stuck: string[] = [];
+      const flown: Character[] = [];
+      for (const ch of partyChars()) {
+        const r = fly(ch, data, from, to.id);
+        if (r.error) { stuck.push(`${ch.name}: ${r.error}`); continue; }
+        flown.push(r.character);
+      }
+      if (stuck.length && !b.force) return json(409, { error: `Not everyone can make that flight. ${stuck.join(" ")}`, stuck });
+      for (const ch of flown) { store.saveCharacter(ch); pushCharacter(ch); }
+      const next = { ...store.getSettings(), location: to.id };
+      store.saveSettings(next);
+      for (const s of sockets) send(s.ws, { type: "settings", settings: next });
+      pushLog(`The party flies to ${to.name}${flown.length ? ` (${flown.map((x) => x.name).join(", ")} paid their fares)` : ""}.`, acc.name);
+      return json(200, { flown: flown.length, stuck });
+    }
     // The DM picks which characters are this campaign's party (players may have others).
     if (path === "/api/party/roster" && method === "POST") {
       if (acc.role !== "dm") throw new HttpError(403, "Only the DM picks the party.");
@@ -1561,6 +1644,7 @@ export function createApp(store: Store, data: GameData, webDir: string, loadBook
         const ch = store.getCharacter(id);
         if (!ch) continue;
         let r = b.kind === "heal" ? heal(ch, data, amount) : takeDamage(ch, data, amount);
+        if (b.kind !== "heal" && amount > 0 && r.character.state.mounted) { const d = dismount(r.character, "took damage"); r = { ...r, character: d.character, message: `${r.message} ${d.message}` }; }
         // A hit from a monster's attack can wear a piece of the hero's gear (15%).
         if (b.kind !== "heal" && b.hit && durabilityOn() && amount > 0) {
           const w = wearFromHit(r.character, data);
@@ -1656,10 +1740,16 @@ export function createApp(store: Store, data: GameData, webDir: string, loadBook
         if (a?.type === "endTurn") a.keepReaction = enc.active && enc.entries.some((x) => x.characterId === c.id);
         if (a?.type === "wearGear" && acc.role !== "dm") throw new HttpError(403, "Only the DM can do that.");
         let r = ["buy", "sell", "buyBag"].includes(a?.type) ? trade(c, a, acc)
+          : TRAVEL.has(a?.type) ? travel(c, a, acc)
           : a?.type === "repair" ? repairAction(c, a, acc)
           : a?.type === "wearGear" ? wearGear(c, data, typeof a.slot === "string" ? a.slot : undefined, Number(a.pips) || 1)
           : applyAction(c, data, a, acc);
         if (r.error) return json(409, { error: r.error, character: c });
+        // Attacking, casting or taking damage knocks you off your mount (Chapter 6, Riding rules).
+        if (r.character.state.mounted && ["attack", "useAbility", "damage"].includes(a.type)) {
+          const d = dismount(r.character, a.type === "damage" ? "took damage" : a.type === "attack" ? "attacked" : "cast a spell");
+          r = { ...r, character: d.character, message: [r.message, d.message].filter(Boolean).join(" ") };
+        }
         const worn = wearAfter(c, r.character, a);
         if (worn.notes.length) r = { ...r, character: worn.character, message: [r.message, ...worn.notes].filter(Boolean).join(" ") };
         // A heal or buff just paid for: it may now land on its targets once (/support).

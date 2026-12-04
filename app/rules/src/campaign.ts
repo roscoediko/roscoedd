@@ -25,7 +25,7 @@ export interface PlanNpc {
   look: string;
 }
 export interface PlanHandout { id: string; title: string; text: string; dmNotes?: string }
-export interface PlanShop { id: string; kind: string; name: string; description?: string }
+export interface PlanShop { id: string; kind: string; name: string; description?: string; /** The faction it belongs to (discounts by standing, Chapter 8). */ faction?: string }
 /** A boss's own ability, written into its stat block ("{DC}" becomes its save DC). `sim` is how the balance simulator
  *  counts it: average extra damage a round, and extra hit points' worth (adds, healing, damage it avoids). */
 export interface PlanFeature { name: string; text: string; sim?: { damage?: number; hp?: number } }

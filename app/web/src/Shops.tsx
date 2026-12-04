@@ -2,7 +2,7 @@
 // Each starts from a template; the DM sets its prices, its stock and what it buys, and opens it for the party.
 
 import { useEffect, useState } from "react";
-import { formatMoney, SHOP_TEMPLATES, shopItems, type ShopView } from "@azeroth/rules";
+import { formatMoney, RENOWN_FACTIONS, SHOP_TEMPLATES, shopItems, type ShopView } from "@azeroth/rules";
 import { call, mediaUrl } from "./api";
 import { ItemLink } from "./ItemInfo";
 import type { Ctx } from "./App";
@@ -74,7 +74,11 @@ function ShopEditor({ ctx, shop, npcs, save, onDelete }: { ctx: Ctx; shop: ShopV
   const [name, setName] = useState(shop.name);
   const [desc, setDesc] = useState(shop.description ?? "");
   useEffect(() => { setName(shop.name); setDesc(shop.description ?? ""); }, [shop.id]);
-  const items = shop.wares.map((w) => ({ ref: w.ref, price: w.price !== Math.max(1, Math.round((w.listPrice * shop.markup) / 100)) ? w.price : undefined, stock: w.stock }));
+  // Riding, mounts and a quartermaster's rewards come with the shop's kind and faction: they aren't stock to edit.
+  const fixed = (ref: string) => /^(rep|ride|mount):/.test(ref);
+  const editable = shop.wares.filter((w) => !fixed(w.ref));
+  const fixedWares = shop.wares.filter((w) => fixed(w.ref));
+  const items = editable.map((w) => ({ ref: w.ref, price: w.price !== Math.max(1, Math.round((w.listPrice * shop.markup) / 100)) ? w.price : undefined, stock: w.stock }));
   const setItems = (next: typeof items) => save({ items: next });
   const catalog = shopItems(ctx.data).filter((s) => !shop.wares.some((w) => w.ref === s.ref) && search && s.name.toLowerCase().includes(search.toLowerCase())).slice(0, 12);
   return (
@@ -82,6 +86,12 @@ function ShopEditor({ ctx, shop, npcs, save, onDelete }: { ctx: Ctx; shop: ShopV
       <div className="row between wrap"><h3>Edit {shop.name}</h3><button className="small danger" onClick={onDelete}>Delete shop</button></div>
       <div className="row wrap">
         <label>Name<input value={name} onChange={(e) => setName(e.target.value)} onBlur={() => name !== shop.name && save({ name })} /></label>
+        <label>Faction
+          <select value={shop.faction ?? ""} onChange={(e) => save({ faction: e.target.value || null })} aria-label="Faction">
+            <option value="">(none)</option>
+            {RENOWN_FACTIONS.map((f) => <option key={f.id} value={f.id}>{f.name}</option>)}
+          </select>
+        </label>
         <label>Shopkeeper
           <select value={shop.keeper ?? ""} onChange={(e) => save({ keeper: e.target.value || null })}>
             <option value="">(none)</option>
@@ -89,6 +99,8 @@ function ShopEditor({ ctx, shop, npcs, save, onDelete }: { ctx: Ctx; shop: ShopV
           </select>
         </label>
       </div>
+      {shop.kind === "quartermaster" && !shop.faction && <p className="small warn-text">Pick the faction: its quartermaster's gear appears once you do.</p>}
+      <p className="small muted">A faction's merchants give 10% off at Honored, 15% at Revered and 20% at Exalted, and won't trade with anyone below Neutral (Chapter 8).</p>
       <label>What players see<input value={desc} onChange={(e) => setDesc(e.target.value)} onBlur={() => desc !== (shop.description ?? "") && save({ description: desc })} placeholder="Smoke, sparks and the ring of hammers." /></label>
       <div className="row wrap">
         <label className="small">Prices: <strong>{shop.markup}%</strong> of list
@@ -96,11 +108,17 @@ function ShopEditor({ ctx, shop, npcs, save, onDelete }: { ctx: Ctx; shop: ShopV
         </label>
         <label className="row small"><input type="checkbox" checked={shop.buysAll} onChange={(e) => save({ buysAll: e.target.checked })} /> Buys anything (at a quarter of its value)</label>
       </div>
+      {fixedWares.length > 0 && (
+        <details>
+          <summary className="small">{shop.kind === "stable" ? "Riding and mounts" : "The quartermaster's rewards"} ({fixedWares.length}): set by the shop's kind{shop.faction ? " and faction" : ""}</summary>
+          <ul className="small">{fixedWares.map((w) => <li key={w.ref}>{w.name} <span className="muted">· {w.group} · {formatMoney(w.price)}{w.standing ? ` · ${w.standing}` : ""}</span></li>)}</ul>
+        </details>
+      )}
       <div className="table-scroll">
       <table className="shop editor">
         <thead><tr><th>Item</th><th className="num-col list-col">List</th><th className="num-col">Price here</th><th className="num-col">Stock</th><th /></tr></thead>
         <tbody>
-          {shop.wares.map((w, i) => (
+          {editable.map((w, i) => (
             <tr key={w.ref}>
               <td><ItemLink item={{ name: w.name, ref: w.ref }} icon={24} /> <span className="muted small">{w.group}</span></td>
               <td className="num-col muted list-col">{formatMoney(w.listPrice)}</td>

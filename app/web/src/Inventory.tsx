@@ -5,6 +5,7 @@ import { call } from "./api";
 import { ItemIcon } from "./ItemIcon";
 import { useEffect, useRef, useState } from "react";
 import {
+  warePrice, wareLock, factionScore, factionDiscount, factionTrades, standingOf, RENOWN_FACTIONS,
   packContents, BAG_SLOTS, HOLDS_TEXT, WORN_SLOTS, DURABLE_SLOTS, durOf, repairBill, canRepairFree, arrange, bagDef, bagSummary, formatMoney, itemInfo, lookup, recipeForItem, shardLimit, shopItems, wornGear,
   type Character, type InventoryItem,
 } from "@azeroth/rules";
@@ -101,6 +102,12 @@ export function InventoryTab({ ctx, c }: { ctx: Ctx; c: Character }) {
             )}
           </div>
           {here.description && <p className="muted small">{here.description}</p>}
+          {here.faction && (() => {
+            const f = RENOWN_FACTIONS.find((x) => x.id === here.faction);
+            const score = factionScore(c, d, here.faction);
+            const off = factionDiscount(score);
+            return <p className="small faction-note">{f?.name} merchant: you're <strong>{standingOf(score)}</strong> ({score}){off ? `, ${off}% off everything here` : factionTrades(score) ? "; Honored gets 10% off" : ": they won't trade with you"}.</p>;
+          })()}
           {!shop.length && <p className="muted">Nothing for sale right now.</p>}
           <div className="row wrap">
             <select value={groups.includes(group) ? group : groups[0]} onChange={(e) => { setGroup(e.target.value); setSearch(""); }}>{groups.map((g) => <option key={g}>{g}</option>)}</select>
@@ -114,15 +121,22 @@ export function InventoryTab({ ctx, c }: { ctx: Ctx; c: Character }) {
               {list.map((s) => (
                 <tr key={s.ref}>
                   <td>
-                    <span className="row shop-item"><ItemLink item={{ name: s.name, ref: s.ref }} icon={32} /></span>
+                    <span className="row shop-item"><ItemLink item={{ name: s.name, ref: s.ref, ...(s.loot ? { loot: s.loot } : {}) }} icon={32} /></span>
+                    {s.loot && <div className="small muted show-narrow">{s.detail}</div>}
                   </td>
                   <td className="muted small hide-narrow">{s.detail}</td>
-                  <td className="num-col price">{formatMoney(s.price)}{s.stock != null && <div className={`small ${s.stock ? "muted" : "warn-text"}`}>{s.stock ? `${s.stock} left` : "Sold out"}</div>}</td>
+                  <td className="num-col price">
+                    {warePrice(c, d, here, s) !== s.price && <s className="muted small">{formatMoney(s.price)}</s>} {formatMoney(warePrice(c, d, here, s))}
+                    {s.stock != null && <div className={`small ${s.stock ? "muted" : "warn-text"}`}>{s.stock ? `${s.stock} left` : "Sold out"}</div>}
+                    {s.standing && <div className="small"><span className="tag">{s.standing}</span></div>}
+                  </td>
                   <td className="num-col">
                     <input className="num tiny" type="number" min={1} value={qty[s.ref] ?? 1} onChange={(e) => setQty({ ...qty, [s.ref]: Math.max(1, Number(e.target.value) || 1) })} aria-label={`How many ${s.name}`} />
                   </td>
                   <td className="num-col">
-                    <button className="small" disabled={c.money < s.price * (qty[s.ref] ?? 1) || s.stock === 0} onClick={() => act({ type: "buy", ref: s.ref, qty: qty[s.ref] ?? 1, shopId: here.id })}>Buy</button>
+                    {wareLock(c, d, here, s.ref) ? <span className="small warn-text ware-lock">{wareLock(c, d, here, s.ref)}</span> : (
+                      <button className="small" disabled={c.money < warePrice(c, d, here, s) * (qty[s.ref] ?? 1) || s.stock === 0} onClick={() => act({ type: "buy", ref: s.ref, qty: qty[s.ref] ?? 1, shopId: here.id })}>Buy</button>
+                    )}
                   </td>
                 </tr>
               ))}

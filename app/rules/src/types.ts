@@ -355,6 +355,8 @@ export interface Equipment {
 }
 
 export interface CombatState {
+  /** The mount being ridden (a mount id), if any. */
+  mounted?: string;
   hp: number;
   tempHp: number;
   resource: number; // current Mana, Rage or Energy
@@ -441,6 +443,8 @@ export interface Character {
   downtime?: import("./downtime").DowntimeState;
   /** Crafting work sessions available (Chapter 5): 1 from a long rest, 3 more per downtime day. Unset means 1. */
   craftSessions?: number;
+  /** Getting around (Chapters 6 and 8): riding, mounts, flight paths found, the Hearthstone. */
+  travel?: import("./travel").TravelState;
   notes: string;
   state: CombatState;
 }

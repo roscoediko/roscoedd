@@ -162,6 +162,93 @@ await part("Session recap", async () => {
   check("the next draft starts after the last recap", !(await box.inputValue()).includes("Gnoll Brute"));
   await card.locator("button", { hasText: "Cancel" }).click();
   await D.screenshot({ path: join(shots, "08-recap-journal.png") });
+  // Players read it and close it.
+  for (const p of P) { const x = p.locator(".dialog.handout button[aria-label='Close']"); if (await x.isVisible().catch(() => false)) await x.click(); }
+});
+
+await part("Reputation rewards", async () => {
+  // Garra is an orc: Honored with Orgrimmar from the start.
+  const q = (await api("/shops", dm.token, "POST", { kind: "quartermaster" })).shop;
+  await api("/shops", dm.token, "POST", { id: q.id, faction: "orgrimmar", name: "Orgrimmar Quartermaster" });
+  await api(`/shops/${q.id}/open`, dm.token, "POST", { to: "all" });
+  const G = P[1];
+  await api(`/characters/${players[1].hero.id}`, dm.token, "PUT", { ...(await api(`/characters/${players[1].hero.id}`, dm.token)).character, money: 500000 });
+  await G.goto(`${B}/#/c/${players[1].hero.id}/inventory`);
+  await until(() => G.locator("select[aria-label='Shop']").isVisible(), 8000).then(async (has) => { if (has) await G.locator("select[aria-label='Shop']").selectOption({ label: "Orgrimmar Quartermaster" }); });
+  check("the shop says where the hero stands, and the discount", await until(() => G.locator(".faction-note", { hasText: /Orgrimmar merchant: you're Honored \(8\), 10% off/ }).isVisible(), 8000));
+  const groups = await G.locator("select:has(option:text('Honored rewards'))").first().locator("option").allInnerTexts();
+  check("rewards are grouped by standing", ["Friendly rewards", "Honored rewards", "Revered rewards", "Exalted rewards"].every((g) => groups.includes(g)), groups.join());
+  await G.locator("input[aria-label='Search the shop']").fill("Signet");
+  const row = G.locator("table.shop tr", { hasText: "Warsong Signet" });
+  check("the Honored piece shows its discounted price", await until(() => row.locator("s").isVisible()));
+  await G.locator("input[aria-label='Search the shop']").fill("Kor'kron");
+  check("a Revered piece says what it needs", await until(() => G.locator("table.shop tr", { hasText: "Kor'kron Gauntlets" }).locator(".ware-lock", { hasText: "Needs Revered with Orgrimmar (you're Honored)" }).isVisible()));
+  await G.locator("input[aria-label='Search the shop']").fill("Signet");
+  await row.locator("button", { hasText: "Buy" }).click();
+  check("buying it puts the rare ring in the bags", await until(async () => (await api(`/characters/${players[1].hero.id}`, players[1].token)).character.inventory.some((i) => i.name === "Warsong Signet" && i.loot?.quality === "rare")));
+  await G.screenshot({ path: join(shots, "09-quartermaster.png") });
+  // A Stormwind merchant won't deal with the Horde.
+  const sw = (await api("/shops", dm.token, "POST", { kind: "general" })).shop;
+  await api("/shops", dm.token, "POST", { id: sw.id, faction: "stormwind", name: "Stormwind General Store" });
+  await api(`/shops/${sw.id}/open`, dm.token, "POST", { to: "all" });
+  await G.reload();
+  await until(() => G.locator("select[aria-label='Shop']").isVisible(), 8000);
+  await G.locator("select[aria-label='Shop']").selectOption({ label: "Stormwind General Store" });
+  check("a hostile faction's shop won't trade", await until(() => G.locator(".faction-note", { hasText: "won't trade with you" }).isVisible()) && await until(async () => (await G.locator("table.shop .ware-lock", { hasText: "Stormwind won't trade with you (Hostile)" }).count()) > 0));
+  await api(`/shops/${sw.id}/open`, dm.token, "POST", { to: null });
+});
+
+await part("Riding and mounts", async () => {
+  const G = P[1], id = players[1].hero.id;
+  const st = (await api("/shops", dm.token, "POST", { kind: "stable" })).shop;
+  await api("/shops", dm.token, "POST", { id: st.id, name: "Ogunaro's Stable" });
+  await api(`/shops/${st.id}/open`, dm.token, "POST", { to: "all" });
+  await api(`/characters/${id}`, dm.token, "PUT", { ...(await api(`/characters/${id}`, dm.token)).character, level: 14, money: 400000 });
+  await G.goto(`${B}/#/c/${id}/inventory`);
+  await until(() => G.locator("select[aria-label='Shop']").isVisible(), 8000);
+  await G.locator("select[aria-label='Shop']").selectOption({ label: "Ogunaro's Stable" });
+  await G.locator("input[aria-label='Search the shop']").fill("Timber Wolf");
+  check("a mount needs riding first", await until(() => G.locator("table.shop tr", { hasText: /^Timber Wolf/ }).first().locator(".ware-lock", { hasText: "Needs Apprentice Riding" }).isVisible()));
+  await G.locator("input[aria-label='Search the shop']").fill("Apprentice Riding");
+  await G.locator("table.shop tr", { hasText: "Apprentice Riding" }).locator("button", { hasText: "Buy" }).click();
+  await G.locator("input[aria-label='Search the shop']").fill("Timber Wolf");
+  const wolf = G.locator("table.shop tr", { hasText: "Timber Wolf" }).filter({ hasNotText: "Swift" });
+  await until(() => wolf.locator("button", { hasText: "Buy" }).isVisible());
+  await wolf.locator("button", { hasText: "Buy" }).click();
+  await G.locator("input[aria-label='Search the shop']").fill("Kodo");
+  check("another race's mount needs Exalted with its city", await until(() => G.locator("table.shop .ware-lock", { hasText: "Needs Exalted with Thunder Bluff" }).first().isVisible()));
+  const c = (await api(`/characters/${id}`, players[1].token)).character;
+  check("riding (20g) and a wolf (10g) are learned and bought", c.travel?.riding === 1 && c.travel?.mounts?.includes("timber-wolf") && c.money === 100000, JSON.stringify(c.travel) + c.money);
+  await G.goto(`${B}/#/c/${id}/travel`);
+  await G.locator("button", { hasText: "Ride your Timber Wolf" }).click();
+  check("the Travel tab shows the hero riding at 60 ft", await until(() => G.locator(".travel", { hasText: "You're riding your Timber Wolf (60 ft)" }).isVisible()));
+  await api(`/characters/${id}/action`, players[1].token, "POST", { type: "damage", amount: 2 });
+  check("a hit knocks them off", await until(async () => !(await api(`/characters/${id}`, players[1].token)).character.state.mounted));
+});
+
+await part("Flight paths and the Hearthstone", async () => {
+  const G = P[1], id = players[1].hero.id;
+  await D.goto(`${B}/#/campaign`);
+  const card = D.locator("section.card.party-travel");
+  check("the DM has a 'Where is the party?' card", await until(() => card.isVisible(), 8000));
+  await card.locator("select[aria-label='Where the party is']").selectOption("crossroads");
+  check("arriving teaches the party that flight master", await until(async () => (await api(`/characters/${id}`, players[1].token)).character.travel?.flights?.includes("crossroads")));
+  await G.goto(`${B}/#/c/${id}/travel`);
+  check("players see where the party is", await until(() => G.locator(".travel", { hasText: "The party is at The Crossroads" }).isVisible(), 8000));
+  const before = (await api(`/characters/${id}`, players[1].token)).character.money;
+  await G.locator(".flight-list li", { hasText: "Orgrimmar" }).locator("button", { hasText: "Fly" }).click();
+  check("flying to Orgrimmar costs 19c", await until(async () => (await api(`/characters/${id}`, players[1].token)).character.money === before - 19));
+  await G.locator("button", { hasText: "Bind it to the inn at The Crossroads" }).click();
+  check("the Hearthstone binds to the inn here", await until(() => G.locator(".travel", { hasText: "Bound to the inn at The Crossroads" }).isVisible()));
+  await G.locator("button", { hasText: "Use Hearthstone" }).click();
+  check("using it puts it on cooldown until a long rest", await until(() => G.locator(".travel .tag", { hasText: "cooling down" }).isVisible()));
+  await G.screenshot({ path: join(shots, "10-travel.png"), fullPage: true });
+  await card.locator("select[aria-label='Fly the party to']").selectOption("orgrimmar");
+  for (const x of players) await api(`/characters/${x.hero.id}`, dm.token, "PUT", { ...(await api(`/characters/${x.hero.id}`, dm.token)).character, money: 5000 });
+  await card.locator("button", { hasText: /^Fly/ }).click();
+  check("the DM flies the party: the ones who know the way pay their fares", await until(() => card.locator("p", { hasText: /Flown: \d+ hero/ }).isVisible(), 8000));
+  check("…and the party is now in Orgrimmar", (await api("/settings", dm.token)).location === "orgrimmar");
+  await D.screenshot({ path: join(shots, "11-party-travel.png") });
 });
 
 await part("No page errors", async () => { check("no uncaught errors in the browser", errors.length === 0, errors.slice(0, 3).join(" | ")); });

@@ -624,6 +624,7 @@ export function longRest(orig: Character, data: GameData): Result {
   c.state.seal = undefined; c.state.totems = {}; c.state.imbue = undefined;
   if (c.state.companion && sheet.companion) c.state.companion.hp = sheet.companion.hpMax;
   resetUses(c, data, sheet, "long");
+  if (c.travel?.hearthUsed) c.travel = { ...c.travel, hearthUsed: false }; // the Hearthstone is ready again
   return done(c, `${c.name} takes a long rest.`);
 }
 

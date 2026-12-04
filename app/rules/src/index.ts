@@ -23,6 +23,8 @@ export * from "./gear";
 export * from "./loot";
 export * from "./lootRoll";
 export * from "./recap";
+export * from "./travel";
+export * from "./factionShop";
 export * from "./professions";
 export * from "./materials";
 export * from "./bags";

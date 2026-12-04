@@ -20,8 +20,8 @@ You have a **Renown Score** with each faction you deal with. It starts at 0 (Neu
 | 0 to 2 | **Neutral** | Basic trade and quests. Most neutral factions start here. |
 | 3 to 7 | **Friendly** | Normal trade, and the faction's Friendly perk. |
 | 8 to 15 | **Honored** | 10% discount from its merchants, Honored recipes and items, and its Honored perk. |
-| 16 to 25 | **Revered** | More recipes and items, and its Revered perk. |
-| 26 or higher | **Exalted** | The best rewards (other races' mounts, the top recipes, a title) and its Exalted perk. |
+| 16 to 25 | **Revered** | 15% discount, more recipes and items, and its Revered perk. |
+| 26 or higher | **Exalted** | 20% discount, the best rewards (other races' mounts, the top recipes, a title) and its Exalted perk. |
 
 **Starting renown.**
 
@@ -48,6 +48,10 @@ Humans' **Diplomacy** trait gives 1 extra mark whenever they earn marks with an 
 **Rival factions.** Some factions hate each other so much that helping one hurts you with the other: each mark you earn with one **costs** a mark with its rival, and your score with the rival can fall below 0. The Steamwheedle Cartel (Booty Bay) and the Bloodsail Buccaneers are rivals; so are the Timbermaw furbolgs and the Deadwood and Winterfall tribes, and the Ravenholdt assassins and the Syndicate.
 
 **Ambassador.** If you reach Exalted with all four capitals of your faction, you hold the title **Ambassador of the Alliance** (or **of the Horde**): you can gain an audience with any of its leaders, and for a worthy cause they will commit troops to your aid, as the GM decides.
+
+### Quartermasters
+
+Each faction keeps a **quartermaster** who sells its own gear to those it honors: one piece unlocks at each standing. Friendly pieces are uncommon (green), Honored and Revered pieces rare (blue), and the Exalted piece epic (purple), each with the bonuses of its quality (Chapter 6). Stormwind's quartermaster sells the Lion's Crest Signet at Honored and the Blade of the Alliance at Exalted; Orgrimmar's sells the Warsong Signet and the Axe of the Warchief's Guard. A capital's stable master also sells its race's mounts to other races of the faction who are Exalted with that city (Chapter 6, Mounts).
 
 ### Faction Perks
 
@@ -259,7 +263,7 @@ Most SRD monsters work with small changes:
 
 ## Getting Around
 
-- **Flight paths.** Gryphons (Alliance), wind riders (Horde) and hippogryphs (night elves). You must visit a flight master once before you can fly to it. Costs are in Chapter 6.
+- **Flight paths.** Gryphons (Alliance), wind riders (Horde) and hippogryphs (night elves). You must visit a flight master once before you can fly to it, and you always know your home city's. A flight costs 5c plus about 1c for every few miles, never more than 1s (Chapter 6). Flight masters serve their own faction; the goblin towns (Booty Bay, Ratchet, Gadgetzan, Everlook) and a few neutral camps serve everyone. Flights stay on one continent: cross the sea by boat or zeppelin.
 - **Boats and zeppelins.** Menethil Harbor ↔ Theramore and ↔ Auberdine (Alliance); Orgrimmar ↔ Undercity and ↔ Grom'gol (Horde zeppelins); Booty Bay ↔ Ratchet (neutral goblin boat).
 - **The Deeprun Tram** links Stormwind and Ironforge.
 - **Hearthstone, Teleport, Portal, Astral Recall** (Chapter 6 and class chapters).

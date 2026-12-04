@@ -5,6 +5,7 @@
 import { tableEvents } from "./api";
 import { useEffect, useState } from "react";
 import { call, getToken } from "./api";
+import { FLIGHT_POINTS, flightCost, flightPoint, formatMoney } from "@azeroth/rules";
 import type { Ctx } from "./App";
 
 interface CampaignInfo {
@@ -36,6 +37,7 @@ export function CampaignPage({ ctx }: { ctx: Ctx }) {
           Gear durability (Chapter 6): hits, fumbles and dying wear gear down; broken gear needs repairs
         </label>
       </section>
+      <PartyTravel ctx={ctx} />
       <SessionRecap />
       <Backups />
       <ArtOnDemand />
@@ -103,6 +105,56 @@ export function CampaignPage({ ctx }: { ctx: Ctx }) {
 }
 
 /** The DM's OpenAI key (saved on this laptop only) and players' portrait requests waiting for approval. */
+/** Where the party is (a town with a flight master): arriving there teaches the party its flight path; the DM can fly everyone on. */
+function PartyTravel({ ctx }: { ctx: Ctx }) {
+  const here = flightPoint(ctx.settings.location);
+  const [to, setTo] = useState("");
+  const [msg, setMsg] = useState("");
+  const options = (filter: (p: (typeof FLIGHT_POINTS)[number]) => boolean) => (["eastern", "kalimdor"] as const).map((k) => (
+    <optgroup key={k} label={k === "eastern" ? "Eastern Kingdoms" : "Kalimdor"}>
+      {FLIGHT_POINTS.filter((p) => p.continent === k && filter(p)).map((p) => <option key={p.id} value={p.id}>{p.name} ({p.zone}{p.side !== "Neutral" ? `, ${p.side}` : ""})</option>)}
+    </optgroup>
+  ));
+  const move = async (pointId: string) => {
+    setMsg("");
+    try { await call("/party/location", "POST", { pointId: pointId || null }); setMsg(pointId ? "The party has arrived. Everyone who can use its flight master now knows it." : ""); } catch (e) { setMsg((e as Error).message); }
+  };
+  const flyAll = async (force = false) => {
+    setMsg("");
+    try {
+      const r = await call<{ flown: number; stuck: string[] }>("/party/fly", "POST", { to, force });
+      setMsg(`Flown: ${r.flown} hero${r.flown === 1 ? "" : "es"}.${r.stuck.length ? ` Left behind: ${r.stuck.join(" ")}` : ""}`);
+      setTo("");
+    } catch (e) {
+      const err = e as Error & { body?: { stuck?: string[] } };
+      if (err.body?.stuck && window.confirm(`${err.message}\n\nFly the others anyway?`)) return flyAll(true);
+      setMsg(err.message);
+    }
+  };
+  return (
+    <section className="card party-travel">
+      <h3>🗺 Where is the party?</h3>
+      <p className="small muted">Pick the town the party is in. Everyone learns its flight master (if it serves them), flights leave from here, and players bind their Hearthstones here. Riding and mounts: open a "Riding trainer and stable" shop.</p>
+      <div className="row wrap">
+        <select value={here?.id ?? ""} onChange={(e) => move(e.target.value)} aria-label="Where the party is">
+          <option value="">(somewhere on the road)</option>
+          {options(() => true)}
+        </select>
+      </div>
+      {here && (
+        <div className="row wrap">
+          <select value={to} onChange={(e) => setTo(e.target.value)} aria-label="Fly the party to">
+            <option value="">Fly the party to…</option>
+            {options((p) => flightCost(here, p) != null)}
+          </select>
+          <button className="small" disabled={!to} onClick={() => flyAll()}>Fly{to ? ` · ${formatMoney(flightCost(here, flightPoint(to)!)!)} each` : ""}</button>
+        </div>
+      )}
+      {msg && <p className="small">{msg}</p>}
+    </section>
+  );
+}
+
 interface Recap { id: string; title: string; text: string; at: number; from: number; to: number; handout?: string }
 /** The session recap: a "Previously on…" drafted from the table log, edited by the DM, shown to everyone; kept as the campaign's journal. */
 function SessionRecap() {

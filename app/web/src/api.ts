@@ -36,7 +36,7 @@ export type ServerMessage =
   | { type: "character"; character: Character }
   | { type: "deleted"; id: string }
   | { type: "encounter"; encounter: Encounter }
-  | { type: "settings"; settings: { shopOpen: boolean; party?: string[] } }
+  | { type: "settings"; settings: { shopOpen: boolean; party?: string[]; durability?: boolean; location?: string } }
   | { type: "rest"; kind: "short" | "long" }
   | ({ type: "log" } & LogLine)
   | { type: "vtt"; vtt: VttView }
