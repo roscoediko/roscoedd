@@ -284,7 +284,8 @@ function PlayerPanel({ ctx, c }: { ctx: Ctx; c: Character }) {
 
 function AddMonsters({ ctx, op }: { ctx: Ctx; op: (b: Record<string, unknown>) => Promise<boolean> }) {
   const [tab, setTab] = useState<"generate" | "bestiary" | "build" | "premade">("generate");
-  const [hidden, setHidden] = useState(false);
+  // New monsters start on the GM layer of the map (hidden from players) until the DM reveals them.
+  const [hidden, setHidden] = useState(() => { try { return localStorage.getItem("azeroth.addHidden") !== "0"; } catch { return true; } });
   const examples = useMemo(() => exampleMonsters(ctx.data.bestiary), [ctx.data]);
   const partySize = Math.max(1, ctx.characters.length);
   const [count, setCount] = useState<Record<string, number>>({});
@@ -302,7 +303,7 @@ function AddMonsters({ ctx, op }: { ctx: Ctx; op: (b: Record<string, unknown>) =
     <section className="card">
       <div className="row between wrap">
         <h3>Add monsters</h3>
-        <label className="check small"><input type="checkbox" checked={hidden} onChange={(ev) => setHidden(ev.target.checked)} /> Add hidden</label>
+        <label className="check small"><input type="checkbox" checked={hidden} onChange={(ev) => { setHidden(ev.target.checked); try { localStorage.setItem("azeroth.addHidden", ev.target.checked ? "1" : "0"); } catch { /* private mode */ } }} /> Add hidden (GM layer)</label>
       </div>
       <nav className="tabs">
         {([["generate", "Generate"], ["bestiary", "Bestiary"], ["build", "Build from the table"], ["premade", "Premade encounters"]] as const).map(([id, label]) => (

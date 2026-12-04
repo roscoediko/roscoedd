@@ -550,17 +550,24 @@ export function buildLibraryQuest(s: QuestSeed, data: GameData): Omit<Quest, "id
   const style = libraryRewardStyle(s);
   const coin = QUEST_COIN[Math.max(1, Math.min(20, s.level))];
   const money = Math.round(coin * (style === "coin" ? 1.5 : style === "finale" ? 2 : style === "dungeon" ? 3 : 1) * (s.repeatable ? 0.5 : 1));
-  const choice: QuestRewardItem[] =
-    style === "supplies" ? SUPPLIES[tierOf(s.level)]
-    : style === "gear" ? (["tank", "healer", "damage"] as Role[]).map((r) => roleGear(data, "uncommon", s.level, r, rng))
-    : style === "finale" ? (["tank", "healer", "damage"] as Role[]).map((r) => roleGear(data, "uncommon", s.level + 1, r, rng))
-    : style === "dungeon" ? (["tank", "healer", "damage"] as Role[]).map((r) => roleGear(data, "rare", s.level, r, rng))
-    : [];
+  // Every quest offers a choice of gear: one piece for each role (a tank's, a healer's, a damage-dealer's), its own
+  // pieces (seeded by the quest), green or better so each has a real bonus. Supply quests add a bundle of supplies on top.
+  const quality = style === "dungeon" ? "rare" : "uncommon";
+  const ilvl = s.level + (style === "finale" ? 1 : 0);
+  const choice: QuestRewardItem[] = [];
+  for (const r of ["tank", "healer", "damage"] as Role[]) {
+    let g = roleGear(data, quality, ilvl, r, rng);
+    // Three different kinds of item, not three rings.
+    for (let i = 0; i < 10 && choice.some((c) => c.loot?.slot === g.loot?.slot); i++) g = roleGear(data, quality, ilvl, r, rng);
+    choice.push(g);
+  }
+  const bundle = SUPPLIES[tierOf(s.level)];
+  const items: QuestRewardItem[] = style === "supplies" ? [bundle[Math.floor(rng() * bundle.length)]] : [];
   const marks = s.marks ?? (style === "dungeon" ? 3 : style === "finale" ? 2 : 1);
   return {
     title: s.title, giver: s.giver, zone: s.place ? `${s.zone}: ${s.place}` : s.zone, level: s.level, text: s.text, summary: s.summary, completion: s.completion,
     objectives: s.objectives.map((o, i) => ({ ...o, id: `o${i + 1}` })),
-    rewards: { money, items: [], choice, renown: marks ? [{ faction: "stormwind", marks }] : [] },
+    rewards: { money, items, choice, renown: marks ? [{ faction: "stormwind", marks }] : [] },
     status: "posted", to: "all", turnIn: "player",
     ...(s.repeatable ? { repeatable: true } : {}), ...(s.group ? { group: true } : {}), ...(s.classes ? { classes: s.classes } : {}),
     libraryId: s.id,

@@ -5,11 +5,12 @@ import { createReadStream, statSync } from "node:fs";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { extname } from "node:path";
 import {
-  defaultGrid, derive, distanceFeet, diagonals, placeToken, spawn, upsert, exploreFrom, sceneViewers, sightActive, LAYERS, simplify, wallBetween, LIGHTS, type Pt, type Wall, sceneFor, raceSpeed, TEMPLATE_KINDS, current, overlaySize, snap, snapOverlay, TOKEN_COLORS, tokensForEncounter, vttView, freeSquares, monsterFamily, cleanAura, cleanWeather, burnKey, LIGHT_BURN, type Light,
+  defaultGrid, builtInMonsterArt, derive, distanceFeet, diagonals, placeToken, spawn, upsert, exploreFrom, sceneViewers, sightActive, LAYERS, simplify, wallBetween, LIGHTS, type Pt, type Wall, sceneFor, raceSpeed, TEMPLATE_KINDS, current, overlaySize, snap, snapOverlay, TOKEN_COLORS, tokensForEncounter, vttView, freeSquares, monsterFamily, cleanAura, cleanWeather, burnKey, LIGHT_BURN, type Light,
   areaOfAbility, areaOfBoon, areaOfMonsterFeature, resolveArea, useAbility, continueChannel, placeTotem, takeDamage, heal, toggleCondition, boonRank, findBoon, tokensInTemplate, type AreaSpell, type AreaTarget,
   type Character, type Encounter, type Template, type GameData, type Layer, type Scene, type Token, type VttState,
 } from "@azeroth/rules";
 import { newId, type Account, type Store } from "./store";
+import { builtInArt } from "./art";
 
 /** Ops that aren't map edits (or are the players' own), so they aren't undone. */
 const NO_UNDO = new Set(["time", "fog-noop", "activate", "sendPlayer", "saveSetup", "startSetup", "deleteSetup", "door", "setLight", "draw", "erase", "addTemplate", "removeTemplate", "castArea", "pulseArea"]);
@@ -94,7 +95,7 @@ export function createVtt({ data, store, broadcast, pushLog, setEncounter, saveC
     if (used + cost > allowed)
       throw new VttError(409, `That's ${cost} ft, and you have ${Math.max(0, allowed - used)} ft of movement left this turn.${(t.turnStart.dash ?? 0) ? "" : " Take the Dash action to move farther."}`);
   }
-  const viewFor = (acc: Account) => vttView(store.getVtt(), store.getEncounter(), bars, acc.role === "dm", acc.id);
+  const viewFor = (acc: Account) => vttView(store.getVtt(), store.getEncounter(), bars, acc.role === "dm", acc.id, (name) => builtInMonsterArt(data, name, builtInArt()));
 
   // Many changes can land at once (a party rest saves every character): send one update.
   let queued = false;
@@ -163,6 +164,14 @@ export function createVtt({ data, store, broadcast, pushLog, setEncounter, saveC
     s.tokens.push(...add.map((t) => ({ ...t, id: newId() })));
     save(v);
     return add.length;
+  }
+
+  /** A monster taken out of the initiative tracker leaves the map too: one token per tracker entry. */
+  function removeEntryTokens(keys: string[]) {
+    const v = store.getVtt();
+    let n = 0;
+    for (const s of v.scenes) { const before = s.tokens.length; s.tokens = s.tokens.filter((t) => !t.entryKey || !keys.includes(t.entryKey)); n += before - s.tokens.length; }
+    if (n) save(v);
   }
 
   /** Called after the initiative tracker changes: hidden monsters live on the GM layer, revealed ones on Tokens. */
@@ -507,7 +516,7 @@ export function createVtt({ data, store, broadcast, pushLog, setEncounter, saveC
           id: newId(), name: c ? c.name : name(b.name, "Token"), ...at, size,
           layer: layer(b.layer, "objects"), kind: c ? "character" : "object",
           ...(c ? { characterId: c.id } : {}), color: color(b.color, c ? TOKEN_COLORS[1] : TOKEN_COLORS[7]),
-          ...(typeof b.image === "string" && store.assetPath(b.image) ? { image: b.image } : {}),
+          ...(typeof b.image === "string" && (store.assetPath(b.image) || /^art:[a-z0-9][a-z0-9/-]*$/.test(b.image)) ? { image: b.image } : {}),
         };
         s.tokens.push(t);
         save(v);
@@ -1086,7 +1095,7 @@ export function createVtt({ data, store, broadcast, pushLog, setEncounter, saveC
     if (changed) save(v);
   }
 
-  return { handle, serveAsset, push, onEncounter, placeEncounter, relay, forgetCharacter, passTime, resetCampaign };
+  return { handle, serveAsset, push, onEncounter, placeEncounter, removeEntryTokens, relay, forgetCharacter, passTime, resetCampaign };
 }
 
 export type Vtt = ReturnType<typeof createVtt>;

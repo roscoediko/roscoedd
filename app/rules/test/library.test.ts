@@ -52,6 +52,19 @@ describe("starting packs hold real things", () => {
   });
 });
 
+describe("quest rewards", () => {
+  it("every quest offers three pieces of gear, green or better, one per role, different from quest to quest", () => {
+    const built = QUEST_LIBRARY.map((s) => buildLibraryQuest(s, data));
+    for (const q of built) {
+      expect(q.rewards.choice, q.title).toHaveLength(3);
+      expect(q.rewards.choice!.every((c) => c.loot && c.loot.quality !== "common" && c.loot.slot), q.title).toBe(true);
+      expect(new Set(q.rewards.choice!.map((c) => c.loot!.slot)).size, q.title).toBe(3);
+    }
+    const level2 = built.filter((q) => q.level === 2).map((q) => q.rewards.choice!.map((c) => c.name).join("|"));
+    expect(new Set(level2).size).toBe(level2.length); // no two level-2 quests offer the same gear
+  });
+});
+
 describe("the quest library (Alliance, around Stormwind)", () => {
   it("has plenty of quests in every zone, every kind, with unique ids", () => {
     expect(QUEST_LIBRARY.length).toBeGreaterThanOrEqual(100);
@@ -103,7 +116,9 @@ describe("the quest library (Alliance, around Stormwind)", () => {
     for (let i = 0; i < 8; i++) c = creditKill(c, [q], "Kobold Vermin " + (i + 1))!.character;
     const r = completeQuest(c, data, q, { choice: 0 });
     expect(r.error).toBeUndefined();
-    expect(r.character.inventory.find((i) => i.name === "Minor Healing Potion")?.qty).toBe(2);
+    // The chosen gear (choice 0: the tank's piece), plus the quest's bundle of supplies.
+    expect(r.character.inventory.some((i) => i.name === q.rewards.choice![0].name && i.loot?.quality === "uncommon")).toBe(true);
+    for (const it of q.rewards.items) expect(r.character.inventory.find((i) => i.name === it.name)?.qty).toBeGreaterThanOrEqual(it.qty);
     expect(r.character.money).toBe(c.money + q.rewards.money);
   });
   it("class quests are only for their class", () => {

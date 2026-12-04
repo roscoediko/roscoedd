@@ -14,6 +14,7 @@ const isNpc = (h: Partial<Handout>) => h.kind === "npc";
 
 /** The pop-up for a handout or an NPC card. Players can keep their own notes on it; the DM sees their private notes. */
 export function HandoutView({ h, dm, onClose }: { h: Handout; dm?: boolean; onClose: () => void }) {
+  const [placed, setPlaced] = useState("");
   const [big, setBig] = useState(false);
   const [note, setNote] = useState(h.myNote ?? "");
   const [saved, setSaved] = useState(true);
@@ -39,7 +40,16 @@ export function HandoutView({ h, dm, onClose }: { h: Handout; dm?: boolean; onCl
         )}
         {big && npc && h.image && <img className="handout-img big" src={mediaUrl(h.image)} alt="" onClick={() => setBig(false)} />}
         {dm && h.dmNotes && <div className="dm-notes"><strong>Your notes (players never see these):</strong> {h.dmNotes}</div>}
-        {dm && npc && <button className="primary" onClick={() => call("/talking", "POST", { id: h.id }).then(onClose)}>💬 Talking now</button>}
+        {dm && npc && (
+          <div className="row wrap">
+            <button className="primary" onClick={() => call("/talking", "POST", { id: h.id }).then(onClose)}>💬 Talking now</button>
+            <button onClick={() => call<{ vtt: { activeScene: string | null } }>("/vtt").then((r) => {
+              if (!r.vtt.activeScene) throw new Error("Open a map first.");
+              return call("/vtt", "POST", { op: "addToken", sceneId: r.vtt.activeScene, name: h.title, ...(h.image ? { image: h.image } : {}), layer: "gm" });
+            }).then(() => setPlaced("On the map's GM layer: drag it into place, then move it to Tokens to show the players."), (e) => setPlaced((e as Error).message))}>📍 Put on the map</button>
+            {placed && <span className="small muted">{placed}</span>}
+          </div>
+        )}
         {!dm && (
           <label className="small">My notes (only you see these)
             <textarea rows={3} value={note} onChange={(e) => { setNote(e.target.value); setSaved(false); }} onBlur={saveNote} placeholder={npc ? "What did they tell us? Do we trust them?" : "Anything to remember…"} />

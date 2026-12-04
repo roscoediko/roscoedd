@@ -449,7 +449,7 @@ export interface CharacterBars {
  * The tabletop as one viewer sees it. The DM sees everything, with monster HP. Players see the active scene only,
  * without GM-layer tokens or hidden monsters, and monsters show as Bloodied or Down instead of their HP.
  */
-export function vttView(v: VttState, e: Encounter, bars: (characterId: string) => CharacterBars | undefined, dm: boolean, viewerId = ""): VttView {
+export function vttView(v: VttState, e: Encounter, bars: (characterId: string) => CharacterBars | undefined, dm: boolean, viewerId = "", art?: (monsterName: string) => string | undefined): VttView {
   const mine = dm ? v.activeScene : sceneFor(v, viewerId);
   const scenes = dm ? v.scenes : v.scenes.filter((s) => s.id === mine);
   return {
@@ -471,8 +471,9 @@ export function vttView(v: VttState, e: Encounter, bars: (characterId: string) =
           }
           const m = t.entryKey ? e.entries.find((x) => x.key === t.entryKey)?.monster : undefined;
           // A monster without its own picture uses its family's (set once for every Ghoul).
+          // Failing that, the painted token that ships with the app for that monster.
           if (t.kind === "monster" && !t.image) {
-            const fam = v.monsterImages?.[monsterFamily(m?.name ?? t.name)];
+            const fam = v.monsterImages?.[monsterFamily(m?.name ?? t.name)] ?? art?.(m?.name ?? t.name);
             if (fam) t = { ...t, image: fam };
           }
           if (!m) return t;

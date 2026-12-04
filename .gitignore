@@ -5,3 +5,8 @@ app/campaign/
 app/web/dist/
 app/e2e/maps/out/
 art/icons-full/
+art/full/
+art/jobs/
+art/paint-run.log
+art/paint-run2.log
+art/paint-run3.log

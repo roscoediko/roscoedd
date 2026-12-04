@@ -20,7 +20,7 @@ Every item has a **quality**, shown by the color of its name.
 |---|---|---|---|
 | **Poor** | Grey | — | Broken or junk. No bonuses. Sell it. |
 | **Common** | White | — | Ordinary gear from shops. No bonuses. |
-| **Uncommon** | Green | 3rd+ | A weapon gets +1 to attack and damage, **or** any item gets 1 **gear point** (see Suffixes). |
+| **Uncommon** | Green | — | A weapon gets +1 to attack and damage, **or** any item gets 1 **gear point** (see Suffixes). Every quest offers a choice of one. |
 | **Rare** | Blue | 6th+ | A weapon gets +2, a Chest item or shield gets +1 AC, **or** the item gets 2 gear points. It may also have an on-hit or on-use effect. |
 | **Epic** | Purple | 14th+ | A weapon gets +3, a Chest item or shield gets +2 AC, **or** the item gets 3 gear points. Usually has a special effect. Raid and world-boss drops. |
 | **Legendary** | Orange | 20th | Unique artifacts that drive a whole campaign arc. |

@@ -78,9 +78,9 @@ def generate(desc: str, model: str, quality: str) -> bytes:
     return generate_prompt(STYLE + "The item: " + desc + ".", model, quality)
 
 
-def generate_prompt(prompt: str, model: str, quality: str) -> bytes:
-    """One square image from a full prompt (the NPC portrait painter uses this too)."""
-    body = json.dumps({"model": model, "prompt": prompt, "size": "1024x1024", "quality": quality, "n": 1}).encode()
+def generate_prompt(prompt: str, model: str, quality: str, size: str = "1024x1024") -> bytes:
+    """One image from a full prompt (the NPC portrait painter and tools/art/paint.py use this too)."""
+    body = json.dumps({"model": model, "prompt": prompt, "size": size, "quality": quality, "n": 1}).encode()
     # In a cloud session the proxy puts the real key in; the placeholder only gets the request out the door.
     key = os.environ.get("OPENAI_API_KEY", "sk-placeholder-proxy-adds-the-key")
     req = urllib.request.Request("https://api.openai.com/v1/images/generations", data=body, method="POST",

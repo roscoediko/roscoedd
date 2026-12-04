@@ -23,6 +23,7 @@ import {
 import { newId, publicAccount, type Account, type Handout, type Sound, type Store } from "./store";
 import { createVtt, VttError } from "./vtt";
 import { bookFor, bookLoader, epub, type Book } from "./book";
+import { serveArt } from "./art";
 
 const REPO = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
 const defaultBook = bookLoader(join(REPO, "chapters"), join(REPO, "campaigns"));
@@ -1031,7 +1032,7 @@ export function createApp(store: Store, data: GameData, webDir: string, loadBook
           if (x) e = upsert(e, { ...x, init: Math.trunc(Number(b.init) || 0) });
           break;
         }
-        case "remove": e = removeEntry(e, String(b.key)); break;
+        case "remove": e = removeEntry(e, String(b.key)); vtt.removeEntryTokens([String(b.key)]); break; // its token goes too
         case "addMonsters": {
           for (const x of spawn(cleanMonster(b.def), Number(b.count) || 1, { hidden: !!b.hidden, sameInit: b.sameInit !== false })) e = upsert(e, x);
           break;
@@ -1377,6 +1378,7 @@ export function createApp(store: Store, data: GameData, webDir: string, loadBook
     try {
       const asset = path.match(/^\/media\/([a-f0-9]+\.(?:png|jpe?g|webp|gif|mp3|ogg|oga|wav|m4a|opus|weba))$/);
       if (asset) vtt.serveAsset(req, res, asset[1]);
+      else if (path.startsWith("/art/") && serveArt(res, path)) return;
       else if (path.startsWith("/api/")) await api(req, res, path);
       else serveStatic(res, path);
     } catch (e) {

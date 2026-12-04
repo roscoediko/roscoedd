@@ -58,7 +58,8 @@ export type ServerMessage =
 export const tableEvents = new EventTarget();
 
 /** A picture's address (map or token). Image tags can't send the sign-in header, so it goes in the address. */
-export const mediaUrl = (file: string) => `/media/${file}?t=${getToken() ?? ""}`;
+/** A picture's address: uploads live in the campaign ("/media"), the app's own painted art at "/art" ("art:monsters/..."). */
+export const mediaUrl = (file: string) => (file.startsWith("art:") ? `/art/${file.slice(4)}.webp` : `/media/${file}?t=${getToken() ?? ""}`);
 
 /** Upload a picture (DM); returns its file name. */
 export async function uploadPicture(file: File): Promise<string> {
