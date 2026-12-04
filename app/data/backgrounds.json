@@ -1273,7 +1273,7 @@
    "perks": [
     {
      "rank": 2,
-     "text": "You can repair damaged gear (Chapter 6) for free at any anvil."
+     "text": "You can repair mail, plate, weapons and shields (Chapter 6, Durability) for free at any anvil."
     },
     {
      "rank": 4,
@@ -2188,7 +2188,7 @@
    "perks": [
     {
      "rank": 2,
-     "text": "You can make **armor kits**."
+     "text": "You can make **armor kits**, and you can repair leather and mail armor, cloaks, gloves and boots (Chapter 6, Durability) for free at a workbench."
     },
     {
      "rank": 4,

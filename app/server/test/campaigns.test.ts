@@ -93,7 +93,7 @@ describe("campaigns", () => {
     expect(seen).toEqual(expect.arrayContaining(["Teeth in the Treeline", "Watchers in the Vines", "The Road to Goldshire"]));
     expect(seen).not.toContain("Trouble at Fargodeep"); // chapter 2
     const shops = (await call("/shops", ana)).json.shops.map((s: any) => s.name);
-    expect(shops).toEqual(["Northshire Abbey Stores"]);
+    expect(shops).toEqual(["Northshire Abbey Stores", "Godric's Armory"]);
     expect((await call("/campaigns", dm)).json.plan.started).toEqual(["northshire"]);
     // The story chain: the Road to Goldshire waits for Watchers in the Vines.
     const road = (await call("/quests", dm)).json.quests.find((q: any) => q.title === "The Road to Goldshire");

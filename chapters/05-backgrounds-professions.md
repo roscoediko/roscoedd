@@ -698,7 +698,7 @@ Potions, elixirs, flasks, oils, dyes and transmutes.
 
 Mail and plate armor, weapons, sharpening stones and weightstones, and skeleton keys.
 
-**Perks.** *Journeyman:* You can repair damaged gear (Chapter 6) for free at any anvil. *Artisan:* Choose a specialization. **Armorsmith:** ★ recipes for Rare plate, mail and shields. **Weaponsmith:** ★ recipes for Rare weapons, and at Artisan with raid materials, **Swordsmith**, **Hammersmith** or **Axesmith** epic recipes.
+**Perks.** *Journeyman:* You can repair mail, plate, weapons and shields (Chapter 6, Durability) for free at any anvil. *Artisan:* Choose a specialization. **Armorsmith:** ★ recipes for Rare plate, mail and shields. **Weaponsmith:** ★ recipes for Rare weapons, and at Artisan with raid materials, **Swordsmith**, **Hammersmith** or **Axesmith** epic recipes.
 
 | Recipe | Rank | Materials | Effect |
 |---|---|---|---|
@@ -817,7 +817,7 @@ You gather herbs from fields, swamps and graveyards.
 
 Leather and mail armor, cloaks, quivers, ammo pouches and armor kits.
 
-**Perks.** *Journeyman:* You can make **armor kits**. *Artisan:* Choose a specialization: **Dragonscale** (★ Rare mail with Fire resistance), **Elemental** (★ Rare leather with on-hit Nature, Fire or Frost effects) or **Tribal** (★ Rare leather that boosts healing and shapeshifting).
+**Perks.** *Journeyman:* You can make **armor kits**, and you can repair leather and mail armor, cloaks, gloves and boots (Chapter 6, Durability) for free at a workbench. *Artisan:* Choose a specialization: **Dragonscale** (★ Rare mail with Fire resistance), **Elemental** (★ Rare leather with on-hit Nature, Fire or Frost effects) or **Tribal** (★ Rare leather that boosts healing and shapeshifting).
 
 | Recipe | Rank | Materials | Effect |
 |---|---|---|---|

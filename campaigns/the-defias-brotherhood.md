@@ -125,6 +125,7 @@ The story quests come first; the rest are side work from the Quest Library. Rewa
 ### Shops
 
 - **Northshire Abbey Stores**: Brother Barr's stores: food, torches, a few bags. Cheap, and he'll knock a copper off for novices.
+- **Godric's Armory**: The abbey's armorer sells padded, leather and mail armor and shields to the novices, and mends dented gear between drills.
 
 ### Fights
 
@@ -324,6 +325,8 @@ The story quests come first; the rest are side work from the Quest Library. Rewa
 
 - **Goldshire General Store**: Corbett Lane's general store: food, light and bags, at fair prices.
 - **Argus Tull's Smithy**: Goldshire's smith, short of ore since the mines fell.
+- **Krighton's Armor and Shields**: Andrew Krighton outfits the Elwynn militia: leather jerkins, mail shirts, shields, and repairs while you wait.
+- **Goldshire Trade Goods**: Thread, vials, flux and spices for the crafters of Elwynn.
 - **The Lion's Pride Inn**: Bessa Farrow's inn: rooms, meals, and the best stew in Elwynn.
 
 ### Fights
@@ -479,6 +482,9 @@ The story quests come first; the rest are side work from the Quest Library. Rewa
 - **Trade District Market**: Everything a city sells.
 - **The Mage Quarter's Wandshop**: Wands, reagents and arcane goods.
 - **Canal Street Alchemist**: Potions and elixirs.
+- **Lionheart Armory**: The Trade District's finest armorers: every kind of armor and shield, fitted and repaired.
+- **Weller's Arsenal**: Swords, axes, bows and guns for every hand in the Alliance.
+- **Stormwind Trade Supplies**: Everything a crafter can't gather: vials, thread, flux, salt, spices, coal and wood.
 
 ### How the chapter ends
 
@@ -641,6 +647,7 @@ The story quests come first; the rest are side work from the Quest Library. Rewa
 
 - **Sentinel Hill Quartermaster**: The Militia's stores: a little of everything, nothing fancy.
 - **Brenna Cole's Forge**: The Militia's armorer. Repairs anything; makes mostly spears.
+- **Sentinel Hill Armory**: The Militia's spare armor: leather, mail and shields taken from Defias raiders, cleaned up and resold.
 
 ### Fights
 

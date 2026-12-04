@@ -74,7 +74,7 @@ export function AttackDialog({ ctx, c, sheet, weapon, technique, target, act, on
     }
     const ok = technique
       ? await act({ type: "useAbility", abilityId: technique.ability.id, hit, target })
-      : await act({ type: "attack", weapon: weapon?.name ?? "unarmed strike", hit, slot: weapon?.slot });
+      : await act({ type: "attack", weapon: weapon?.name ?? "unarmed strike", hit, slot: weapon?.slot, natural: nat || undefined });
     if (!ok) return onClose();
     if (!hit || noDamage) return onClose();
     setStep("damage");

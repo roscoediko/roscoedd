@@ -191,7 +191,7 @@ function MonsterAttackDialog({ ctx, name, attack, onClose }: { ctx: Ctx; name: s
     ctx.say(`${name} attacks ${t?.c.name ?? "?"} with ${attack.name}: ${v + attack.bonus} to hit (d20 ${v} ${sign(attack.bonus)}) vs AC ${t?.ac}: ${v === 20 ? "critical hit!" : v !== 1 && v + attack.bonus >= (t?.ac ?? 99) ? "hit" : "miss"}.`);
   };
   const apply = async (amount: number) => {
-    if (t) await call("/party/hp", "POST", { ids: [t.c.id], kind: "damage", amount });
+    if (t) await call("/party/hp", "POST", { ids: [t.c.id], kind: "damage", amount, hit: true, crit }); // a hit can wear their gear
     next();
   };
   const next = () => {

@@ -10,12 +10,29 @@ export const WORN_SLOTS: { id: WornSlot; label: string }[] = [
   { id: "trinket2", label: "Trinket" },
 ];
 
+/** Durability (Chapter 6): equipped items that wear down, with 5 pips each. Rings and trinkets don't wear. */
+export const MAX_DUR = 5;
+export const DURABLE_SLOTS = ["armor", "shield", "mainHand", "offHand", "ranged", "head", "back", "hands", "legs", "feet"] as const;
+const ARMOR_SLOTS = new Set(["armor", "shield", "head", "back", "hands", "legs", "feet"]);
+/** Is something in that slot? */
+export function slotFilled(c: Character, slot: string): boolean {
+  const eq = c.equipment;
+  if (slot === "armor") return !!eq.armor;
+  if (slot === "shield") return !!eq.shield;
+  if (slot === "mainHand" || slot === "offHand" || slot === "ranged") return !!eq[slot];
+  return !!eq.worn?.[slot as WornSlot];
+}
+/** Pips left on the item in a slot. */
+export const durOf = (c: Character, slot: string) => Math.max(0, Math.min(MAX_DUR, c.equipment.dur?.[slot] ?? MAX_DUR));
+export const isBroken = (c: Character, slot: string) => slotFilled(c, slot) && durOf(c, slot) === 0;
+
 /** Gear that counts: accessories, plus magic weapons and armor still in the slot they were equipped to. */
 export function wornGear(c: Character): { slot: WornSlot; item: InventoryItem }[] {
   const worn = c.equipment.worn ?? {};
   const eq = c.equipment;
   return (Object.entries(worn) as [WornSlot, InventoryItem | undefined][])
     .filter((e): e is [WornSlot, InventoryItem] => !!e[1]?.loot)
+    .filter(([slot]) => !isBroken(c, slot)) // a broken item gives no bonuses
     .filter(([slot, item]) => {
       const id = item.ref?.split(":")[1];
       if (slot === "armor") return !!id && eq.armor === id;
@@ -36,6 +53,8 @@ export interface GearBonuses {
   heal: number;
   /** Maximum hit points (Enchanting: Chest Health). */
   hpMax: number;
+  /** Broken gear (Chapter 6, Durability): −1 AC if any armor piece is broken, −1 to attack with a broken weapon. */
+  broken: { ac: number; attack: { mainHand: number; offHand: number; ranged: number }; slots: string[] };
 }
 
 export function gearBonuses(c: Character): GearBonuses {
@@ -58,7 +77,13 @@ export function gearBonuses(c: Character): GearBonuses {
     }
   }
   for (const id of ABILITY_IDS) if (scores[id]) scores[id] = Math.min(2, scores[id]!);
-  return { scores, ac: Math.min(3, ac), weapon, damage, spell: Math.min(3, spell), heal: Math.min(3, heal), hpMax };
+  const slots = DURABLE_SLOTS.filter((s) => isBroken(c, s));
+  const broken = {
+    ac: slots.some((s) => ARMOR_SLOTS.has(s)) ? 1 : 0,
+    attack: { mainHand: slots.includes("mainHand") ? 1 : 0, offHand: slots.includes("offHand") ? 1 : 0, ranged: slots.includes("ranged") ? 1 : 0 },
+    slots,
+  };
+  return { scores, ac: Math.min(3, ac), weapon, damage, spell: Math.min(3, spell), heal: Math.min(3, heal), hpMax, broken };
 }
 
 /** "+1 Strength, +1 Stamina", "+2 to attack and damage", "+1 AC"... */

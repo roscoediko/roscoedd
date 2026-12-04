@@ -1,10 +1,11 @@
 // The Inventory tab (Chapter 6): coins, the bag bar (backpack + four bag slots), the slot grid you can drag items
 // around in, what you're wearing, and the shop.
 
+import { call } from "./api";
 import { ItemIcon } from "./ItemIcon";
 import { useEffect, useRef, useState } from "react";
 import {
-  packContents, BAG_SLOTS, HOLDS_TEXT, WORN_SLOTS, arrange, bagDef, bagSummary, formatMoney, itemInfo, lookup, recipeForItem, shardLimit, shopItems, wornGear,
+  packContents, BAG_SLOTS, HOLDS_TEXT, WORN_SLOTS, DURABLE_SLOTS, durOf, repairBill, canRepairFree, arrange, bagDef, bagSummary, formatMoney, itemInfo, lookup, recipeForItem, shardLimit, shopItems, wornGear,
   type Character, type InventoryItem,
 } from "@azeroth/rules";
 import { ItemLink, ItemInfoButton } from "./ItemInfo";
@@ -27,8 +28,11 @@ export function InventoryTab({ ctx, c }: { ctx: Ctx; c: Character }) {
   const shopOpen = shops.length > 0;
   const eq = c.equipment;
   const wName = (id?: string) => d.items.weapons.find((w) => w.id === id)?.name;
-  const magic = new Map(wornGear(c).map((x) => [x.slot as string, x.item]));
-  const mItem = (slot: string) => magic.get(slot);
+  // The worn item itself (a broken one still shows, just without its bonuses).
+  const mItem = (slot: string) => (eq.worn as Record<string, InventoryItem | undefined> | undefined)?.[slot];
+  const bill = repairBill(c, d);
+  const durKey = (slot: string) => (slot === "offHand" && eq.shield ? "shield" : slot);
+  const durable = new Set<string>(DURABLE_SLOTS);
   const slots: { slot: string; label: string; name?: string; ref?: string; item?: InventoryItem }[] = [
     { slot: "armor", label: "Armor", name: d.items.armor.find((a) => a.id === eq.armor)?.name, ref: eq.armor && `armor:${eq.armor}`, item: mItem("armor") },
     { slot: "mainHand", label: "Main hand", name: wName(eq.mainHand), ref: eq.mainHand && `weapon:${eq.mainHand}`, item: mItem("mainHand") },
@@ -56,6 +60,10 @@ export function InventoryTab({ ctx, c }: { ctx: Ctx; c: Character }) {
                 <>
                   <ItemIcon item={s.item ?? { name: s.name, ref: s.ref }} size={32} />
                   <button className={`link name grow q-${s.item?.loot?.quality ?? "common"}`} onClick={() => setOpen(open === s.slot ? null : s.slot)}>{s.item?.name ?? s.name}</button>
+                  {ctx.settings.durability !== false && durable.has(durKey(s.slot)) && <Pips n={durOf(c, durKey(s.slot))} />}
+                  {dm && ctx.settings.durability !== false && durable.has(durKey(s.slot)) && durOf(c, durKey(s.slot)) > 0 && (
+                    <button className="ghost small" title="Wear this piece down a pip (acid, fire, a trap...)" onClick={() => act({ type: "wearGear", slot: durKey(s.slot) })}>−1 pip</button>
+                  )}
                   <button className="ghost small" onClick={() => act({ type: "unequip", slot: s.slot === "offHand" && eq.shield ? "shield" : s.slot })}>Take off</button>
                   {open === s.slot && <p className="rule small full">{itemInfo(d, s.item ?? { name: s.name, ref: s.ref }).detail}</p>}
                 </>
@@ -64,6 +72,22 @@ export function InventoryTab({ ctx, c }: { ctx: Ctx; c: Character }) {
           ))}
         </ul>
         <button className="ghost small" onClick={() => setShowAll(!showAll)}>{showAll ? "Hide empty slots" : "Show all slots (head, rings, trinkets…)"}</button>
+        {ctx.settings.durability !== false && bill.slots.length > 0 && (
+          <div className="repair-box">
+            <p className="small">
+              <strong>🔧 Needs repair:</strong> {bill.slots.map((x) => `${x.name} (${x.dur}/5${x.dur === 0 ? ", broken" : ""})`).join(", ")}.
+              {bill.slots.some((x) => x.dur === 0) && <span className="warn-text"> Broken gear gives no bonuses: −1 AC for armor, −1 to attack for a weapon.</span>}
+            </p>
+            <div className="row wrap">
+              <button className="primary small" disabled={c.money < bill.total || (!shopOpen && !dm)} title={!shopOpen ? "An armorer, weaponsmith or general store has to be open" : ""}
+                onClick={() => act({ type: "repair" })}>Repair everything ({formatMoney(bill.total)})</button>
+              {bill.slots.some((x) => canRepairFree(c, d, x.slot)) && <button className="small" onClick={() => act({ type: "repair", free: true })}>Repair it yourself (free)</button>}
+              {c.inventory.some((i) => i.name === "Field Repair Bot") && <button className="small" disabled={!!c.state.used["field-repair-bot"]} title="Once per long rest: everyone's gear within 10 ft"
+                onClick={() => call(`/characters/${c.id}/repair-bot`, "POST", {}).catch((e) => alert((e as Error).message))}>⚙ Field Repair Bot (whole party)</button>}
+              {!shopOpen && !dm && <span className="muted small">Repairs need an armorer, weaponsmith or general store open.</span>}
+            </div>
+          </div>
+        )}
       </section>
 
       {shopOpen && here ? (
@@ -362,5 +386,14 @@ function ItemPanel({ ctx, c, it, act, shopOpen, onMove, onClose }: { ctx: Ctx; c
       </div>
       <p className="muted small">Merchants buy at a quarter of the listed price.</p>
     </div>
+  );
+}
+
+/** Durability pips: five dots, yellow when low, red when broken. */
+function Pips({ n }: { n: number }) {
+  return (
+    <span className={`pips ${n === 0 ? "broken" : n <= 2 ? "low" : ""}`} title={n === 0 ? "Broken: no bonuses until repaired" : `Durability ${n}/5`} aria-label={`Durability ${n} of 5`}>
+      {[0, 1, 2, 3, 4].map((i) => <span key={i} className={i < n ? "pip on" : "pip"} />)}
+    </span>
   );
 }

@@ -29,6 +29,13 @@ export function CampaignPage({ ctx }: { ctx: Ctx }) {
   return (
     <div className="stack campaign-page">
       <section className="card">
+        <h3>Table rules</h3>
+        <label className="check">
+          <input type="checkbox" checked={ctx.settings.durability !== false} onChange={(e) => run(() => call("/settings", "POST", { durability: e.target.checked }), e.target.checked ? "Gear durability is on." : "Gear durability is off.")} />
+          Gear durability (Chapter 6): hits, fumbles and dying wear gear down; broken gear needs repairs
+        </label>
+      </section>
+      <section className="card">
         <div className="row between wrap">
           <h2>{active?.name ?? "Campaign"}</h2>
           <button className="small ghost" onClick={() => { const n = prompt("Rename this campaign:", active?.name ?? ""); if (n) run(() => call(`/campaigns/${info.active}/rename`, "POST", { name: n })); }}>Rename</button>

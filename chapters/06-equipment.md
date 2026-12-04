@@ -90,9 +90,31 @@ Rare and Epic items can have effects written the Classic way:
 
 Dungeon and raid armor comes in **sets** (Tier 0 from dungeons, Tier 1 and Tier 2 from raids). Wearing several pieces of a set unlocks bonuses at 2, 3 and 5 pieces. Sets appear in Chapter 8.
 
-### Durability and Repair (optional)
+### Durability and Repair
 
-When you die, or when the GM rules that a hard fight has battered your gear, one item of the GM's choice becomes **damaged**. A damaged item gives no bonuses and imposes −1 to AC (armor) or attack rolls (weapons) until repaired. Repair costs 10% of the item's price at any armorer or weaponsmith, or a skill check with Blacksmithing or Leatherworking.
+Gear wears out. Every piece of armor (chest, shield, head, cloak, gloves, legs, boots) and every weapon has **5 durability pips**. Rings and trinkets don't wear. The companion app rolls all of this for you; at a table without it, use the same rules.
+
+| What happens | Wear |
+|---|---|
+| An attack hits you and deals damage | 15% chance (a 1–3 on a d20) that one worn piece loses a pip. Roll which: chest armor counts three times, a shield twice, every other armor piece once. |
+| You roll a natural 1 on an attack | That weapon loses a pip. |
+| You die | Every equipped piece loses **2 pips**. |
+| Acid, fire, a trap, a brutal fight | The GM can take a pip from any piece. |
+
+A piece with 1 or 2 pips is **worn** (shown in yellow). At **0 pips it's broken**: it gives none of its bonuses, and you take **−1 to AC** while any of your armor is broken, or **−1 to attack rolls** with a broken weapon. It keeps its base AC or damage.
+
+**Repairs.** Any armorer, weaponsmith, blacksmith, general store or trading post repairs gear. Each missing pip costs:
+
+| Quality | Per pip, Tier I item | Tier II | Tier III | Tier IV |
+|---|---|---|---|---|
+| Common | 2c | 4c | 6c | 8c |
+| Uncommon | 10c | 20c | 30c | 40c |
+| Rare | 50c | 1s | 1s 50c | 2s |
+| Epic | 2s | 4s | 6s | 8s |
+
+The item's tier comes from its level (Zone Tiers, Chapter 5); a full repair of a Rare Tier IV chest costs 10s. **Crafters repair for free:** a Journeyman **Blacksmith** repairs mail, plate, weapons and shields at an anvil, and a Journeyman **Leatherworker** repairs leather and mail, and cloaks, gloves and boots, at a workbench. The engineer's **Field Repair Bot** repairs everyone's gear within 10 feet.
+
+The GM can switch durability off for a campaign (in the app: Campaign, Table rules).
 
 ---
 

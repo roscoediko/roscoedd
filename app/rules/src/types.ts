@@ -255,6 +255,8 @@ export interface CraftProject {
 
 /** One stack in a character's bags. `ref` links it to the rules ("food:tough-jerky", "potion-heal:minor"). */
 export interface InventoryItem {
+  /** Durability pips left (Chapter 6), when it's been worn down: 0 is broken. Missing = full. */
+  dur?: number;
   uid: string;
   name: string;
   qty: number;
@@ -348,6 +350,8 @@ export interface Equipment {
   worn?: Partial<Record<WornSlot, InventoryItem>>;
   /** The four bag slots (Chapter 6): bags being carried, which add inventory slots. */
   bags?: (InventoryItem | null)[];
+  /** Durability (Chapter 6): pips left on each equipped item that wears ("armor", "mainHand", "head"...). Missing = full (5). */
+  dur?: Partial<Record<string, number>>;
 }
 
 export interface CombatState {

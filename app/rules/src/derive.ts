@@ -244,6 +244,7 @@ export function derive(c: Character, data: GameData): Sheet {
   const stance = rules.stances?.(c.level).find((s) => s.id === c.state.stance);
   if (stance?.ac) acParts.push({ label: stance.name, value: stance.ac });
   if (fx.ac) acParts.push({ label: "Talents", value: fx.ac });
+  if (gear.broken.ac) acParts.push({ label: "Broken gear", value: -1 });
   const buffAc = (c.state?.buffs ?? []).reduce((t, b) => t + (b.effects?.ac ?? 0), 0);
   if (buffAc) acParts.push({ label: "Buffs", value: buffAc });
   // Druid forms: a form AC (or your normal AC plus a bonus, if higher), plus magic armor bonuses and form talents.
@@ -309,7 +310,7 @@ export function derive(c: Character, data: GameData): Sheet {
         slot: slot as string,
         name: (() => { const n = wornGear(c).find((g) => g.slot === slot)?.item.name ?? w.name; return slot === "offHand" ? `${n} (off hand)` : n; })(),
         // Proficiency only with weapons your class or race knows (Chapter 4 tables; Chapter 3 specializations).
-        bonus: ab + (weaponProficient(c, w) ? pb : 0) + magic + attackBuff + crusader + (ranged ? archery + fx.rangedAttack : fx.meleeAttack)
+        bonus: ab + (weaponProficient(c, w) ? pb : 0) + magic + attackBuff + crusader - gear.broken.attack[slot as "mainHand"] + (ranged ? archery + fx.rangedAttack : fx.meleeAttack)
           // Dwarf Gun Specialization (Chapter 3): +1 to attack rolls with firearms.
           + racialAttackBonus(c, w),
         damage: `${dice}${total ? (total > 0 ? ` + ${total}` : ` - ${-total}`) : ""} ${type.join(" ")}${extras.map((x) => ` + ${x}`).join("")}`.trim(),

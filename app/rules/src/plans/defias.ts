@@ -81,7 +81,8 @@ export const DEFIAS: CampaignPlan = {
         { id: "vineyard-map", title: "The Vineyard Map", text: "A sheet of rough paper, folded small and greasy from a pocket.\nIt shows the road from Northshire Abbey to Goldshire in a careful hand. Three crosses mark the bend by the old mill, the ford, and the stand of birches. Beside them: 'Wagons, Firstday and Fourthday. Two guards. Never more.'\nIn the corner, a small drawing of a red kerchief, folded into a triangle.",
           dmNotes: "The 'careful hand' is a mason's draughting script, the same hand as the orders in chapter 3. The information came from someone at the abbey gate who talks to the carters: a dead end, unless you want it." },
       ],
-      shops: [{ id: "abbey-stores", kind: "general", name: "Northshire Abbey Stores", description: "Brother Barr's stores: food, torches, a few bags. Cheap, and he'll knock a copper off for novices." }],
+      shops: [{ id: "abbey-stores", kind: "general", name: "Northshire Abbey Stores", description: "Brother Barr's stores: food, torches, a few bags. Cheap, and he'll knock a copper off for novices." },
+        { id: "abbey-armory", kind: "armorer", name: "Godric's Armory", description: "The abbey's armorer sells padded, leather and mail armor and shields to the novices, and mends dented gear between drills." }],
       encounters: [
         { id: "ns-wolves", name: "Wolves in the treeline", notes: "A test of the rules: let the heroes win, and teach flanking and opportunity attacks.", foes: [{ member: "Young Wolf", level: 1, count: 4 }] },
         { id: "ns-vermin", name: "Vineyard vermin", notes: "Kobolds in the vine rows. They flee at half their number.", foes: [{ member: "Kobold Vermin", level: 1, count: 5 }] },
@@ -145,6 +146,8 @@ export const DEFIAS: CampaignPlan = {
       shops: [
         { id: "goldshire-general", kind: "general", name: "Goldshire General Store", description: "Corbett Lane's general store: food, light and bags, at fair prices." },
         { id: "goldshire-smith", kind: "blacksmith", name: "Argus Tull's Smithy", description: "Goldshire's smith, short of ore since the mines fell." },
+        { id: "goldshire-armor", kind: "armorer", name: "Krighton's Armor and Shields", description: "Andrew Krighton outfits the Elwynn militia: leather jerkins, mail shirts, shields, and repairs while you wait." },
+        { id: "goldshire-supplies", kind: "trade-supplies", name: "Goldshire Trade Goods", description: "Thread, vials, flux and spices for the crafters of Elwynn." },
         { id: "lions-pride", kind: "innkeeper", name: "The Lion's Pride Inn", description: "Bessa Farrow's inn: rooms, meals, and the best stew in Elwynn." },
       ],
       encounters: [
@@ -193,6 +196,9 @@ export const DEFIAS: CampaignPlan = {
         { id: "sw-trade", kind: "trading-post", name: "Trade District Market", description: "Everything a city sells." },
         { id: "sw-arcane", kind: "arcane", name: "The Mage Quarter's Wandshop", description: "Wands, reagents and arcane goods." },
         { id: "sw-alchemist", kind: "alchemist", name: "Canal Street Alchemist", description: "Potions and elixirs." },
+        { id: "sw-armorer", kind: "armorer", name: "Lionheart Armory", description: "The Trade District's finest armorers: every kind of armor and shield, fitted and repaired." },
+        { id: "sw-weapons", kind: "weaponsmith", name: "Weller's Arsenal", description: "Swords, axes, bows and guns for every hand in the Alliance." },
+        { id: "sw-supplies", kind: "trade-supplies", name: "Stormwind Trade Supplies", description: "Everything a crafter can't gather: vials, thread, flux, salt, spices, coal and wood." },
       ],
       encounters: [],
       ending: "The heroes leave for Westfall with Steward Graye's blessing (and perhaps Coyle's spies on their trail). No level here: they're 4th level going in.",
@@ -254,6 +260,7 @@ export const DEFIAS: CampaignPlan = {
       shops: [
         { id: "sentinel-quartermaster", kind: "trading-post", name: "Sentinel Hill Quartermaster", description: "The Militia's stores: a little of everything, nothing fancy." },
         { id: "sentinel-smith", kind: "blacksmith", name: "Brenna Cole's Forge", description: "The Militia's armorer. Repairs anything; makes mostly spears." },
+        { id: "sentinel-armory", kind: "armorer", name: "Sentinel Hill Armory", description: "The Militia's spare armor: leather, mail and shields taken from Defias raiders, cleaned up and resold." },
       ],
       encounters: [
         { id: "wf-golems", name: "Golems in the furrows", notes: "Harvest golems stride across a burned field. Slow but heavy-hitting.", foes: [{ member: "Harvest Golem", level: 4, count: 3 }] },

@@ -18,6 +18,7 @@ import {
   setSeal, setAura, bless, placeTotem, setImbue, auraBuff, totemBuffs, totemTicks,
   type Encounter, type MonsterDef, type PremadeEncounter, shortRest, startCombat, takeDamage, toggleCondition, useAbility, useTracker,
   cleanLoot, scoreChoiceProblems, supportCast, type Character, type GameData, type Result, unpack, repairInventory,
+  wearFromHit, wearWeapon, wearFromDeath, wearGear, repair, repairBill,
   DEFIAS, DEFIAS_READ_ALOUD, DEFIAS_MAPS, DEFIAS_ENCOUNTER_MAPS, MAP_COLS, MAP_ROWS, builtInMonsterArt, defaultGrid, TOKEN_COLORS, planEncounterGroups, type CampaignPlan, QUEST_LIBRARY, buildLibraryQuest, libraryChain, acceptQuest, abandonQuest, cleanQuest, completeQuest, creditKill, publicQuest, requestTurnIn, setObjective, type Quest,
 } from "@azeroth/rules";
 import { newId, publicAccount, type Account, type Handout, type SceneSetup, type Sound, type Store } from "./store";
@@ -441,6 +442,32 @@ export function createApp(store: Store, data: GameData, webDir: string, loadBook
       if (it && it.stock != null) { it.stock = Math.max(0, it.stock - qty); store.saveShops(list); pushShops(); }
     }
     return r;
+  }
+
+  // ----- durability (Chapter 6): the app rolls wear as things happen; the DM can turn it off for a campaign
+  const durabilityOn = () => store.getSettings().durability !== false;
+  const dead = (c: Character) => c.state.deathSaves.failures >= 3;
+  /** After a change: dying wears every piece; a natural 1 on an attack wears that weapon. Returns the character and what happened. */
+  function wearAfter(before: Character, after: Character, a: any): { character: Character; notes: string[] } {
+    let c = after;
+    const notes: string[] = [];
+    if (!durabilityOn()) return { character: c, notes };
+    if (a?.type === "attack" && Number(a.natural) === 1) {
+      const slot = ["mainHand", "offHand", "ranged"].includes(a.slot) ? a.slot : "mainHand";
+      const r = wearWeapon(c, data, slot);
+      if (r) { c = r.character; notes.push(r.message!); }
+    }
+    if (!dead(before) && dead(c)) { const r = wearFromDeath(c, data); c = r.character; notes.push(r.message!); }
+    return { character: c, notes };
+  }
+  /** Repairs: at an open armorer, weaponsmith, blacksmith, general store or trading post; or free, by a crafter. */
+  function repairAction(c: Character, a: any, acc: Account): Result {
+    const slots = Array.isArray(a.slots) ? a.slots.map(String).slice(0, 12) : undefined;
+    if (a.free) return repair(c, data, { slots, free: true });
+    const fixers = ["armorer", "weaponsmith", "blacksmith", "general", "trading-post"];
+    const shop = shopsFor(acc).find((s) => fixers.includes(s.kind) && (acc.role === "dm" || openTo(s, acc.id)));
+    if (!shop && acc.role !== "dm") throw new HttpError(409, "Repairs need an armorer, weaponsmith or general store: your DM opens one when you're in town.");
+    return repair(c, data, { slots });
   }
 
   /** A handout as one viewer sees it: players never get the DM's notes, but do get their own. */
@@ -1014,10 +1041,12 @@ export function createApp(store: Store, data: GameData, webDir: string, loadBook
     if (path === "/api/settings" && method === "POST") {
       if (acc.role !== "dm") throw new HttpError(403, "Only the DM can change that.");
       const b = await body(req);
-      const next = { ...store.getSettings(), shopOpen: !!b.shopOpen };
+      const prev = store.getSettings();
+      const next = { ...prev, ...(b.shopOpen !== undefined ? { shopOpen: !!b.shopOpen } : {}), ...(b.durability !== undefined ? { durability: !!b.durability } : {}) };
       store.saveSettings(next);
       for (const s of sockets) send(s.ws, { type: "settings", settings: next });
-      pushLog(next.shopOpen ? "The shop is open." : "The shop is closed.", acc.name);
+      if (b.shopOpen !== undefined) pushLog(next.shopOpen ? "The shop is open." : "The shop is closed.", acc.name);
+      if (b.durability !== undefined) pushLog(next.durability ? "Gear durability is on: gear wears down and needs repairs." : "Gear durability is off.", acc.name);
       return json(200, next);
     }
     // The DM picks which characters are this campaign's party (players may have others).
@@ -1245,6 +1274,24 @@ export function createApp(store: Store, data: GameData, webDir: string, loadBook
       pushLog(`${c.name} reached level ${up.level}! (+${gain} HP${b.hpRoll != null && b.hpRoll !== "" ? `, rolled ${b.hpRoll}` : ", average"})`, acc.name);
       return json(200, { character: up });
     }
+    // The engineer's Field Repair Bot: everyone's gear within 10 ft (the party), once per long rest.
+    const bot = path.match(/^\/api\/characters\/([a-f0-9]+)\/repair-bot$/);
+    if (bot && method === "POST") {
+      const eng = owned(acc, bot[1]);
+      if (!eng.inventory.some((i) => /^Field Repair Bot$/i.test(i.name))) throw new HttpError(409, "You need a Field Repair Bot in your bags.");
+      if (eng.state.used["field-repair-bot"]) throw new HttpError(409, "The bot is recharging: once per long rest.");
+      let n = 0;
+      for (const p of partyChars()) {
+        const r = repair(p.id === eng.id ? eng : p, data, { bot: true });
+        if (r.error) continue;
+        store.saveCharacter(r.character); pushCharacter(r.character); n++;
+      }
+      const me = store.getCharacter(eng.id)!;
+      me.state.used = { ...me.state.used, "field-repair-bot": 1 };
+      store.saveCharacter(me); pushCharacter(me);
+      pushLog(`${eng.name}'s Field Repair Bot clanks into action: ${n ? `gear repaired for ${n} hero${n > 1 ? "es" : ""}` : "nothing needed fixing"}.`, acc.name);
+      return json(200, { repaired: n });
+    }
     // DM: damage or heal several characters at once (area attacks).
     if (path === "/api/party/hp" && method === "POST") {
       if (acc.role !== "dm") throw new HttpError(403, "Only the DM can do that.");
@@ -1254,7 +1301,12 @@ export function createApp(store: Store, data: GameData, webDir: string, loadBook
       for (const id of ids) {
         const ch = store.getCharacter(id);
         if (!ch) continue;
-        const r = b.kind === "heal" ? heal(ch, data, amount) : takeDamage(ch, data, amount);
+        let r = b.kind === "heal" ? heal(ch, data, amount) : takeDamage(ch, data, amount);
+        // A hit from a monster's attack can wear a piece of the hero's gear (15%).
+        if (b.kind !== "heal" && b.hit && durabilityOn() && amount > 0) {
+          const w = wearFromHit(r.character, data);
+          if (w) r = { ...r, character: w.character, message: `${r.message} ${w.message}` };
+        }
         store.saveCharacter(r.character);
         pushCharacter(r.character);
         if (r.message) pushLog(r.message, acc.name);
@@ -1343,8 +1395,14 @@ export function createApp(store: Store, data: GameData, webDir: string, loadBook
         // With the initiative tracker running, your reaction comes back when your turn starts, not at End turn.
         const enc = store.getEncounter();
         if (a?.type === "endTurn") a.keepReaction = enc.active && enc.entries.some((x) => x.characterId === c.id);
-        const r = ["buy", "sell", "buyBag"].includes(a?.type) ? trade(c, a, acc) : applyAction(c, data, a, acc);
+        if (a?.type === "wearGear" && acc.role !== "dm") throw new HttpError(403, "Only the DM can do that.");
+        let r = ["buy", "sell", "buyBag"].includes(a?.type) ? trade(c, a, acc)
+          : a?.type === "repair" ? repairAction(c, a, acc)
+          : a?.type === "wearGear" ? wearGear(c, data, typeof a.slot === "string" ? a.slot : undefined, Number(a.pips) || 1)
+          : applyAction(c, data, a, acc);
         if (r.error) return json(409, { error: r.error, character: c });
+        const worn = wearAfter(c, r.character, a);
+        if (worn.notes.length) r = { ...r, character: worn.character, message: [r.message, ...worn.notes].filter(Boolean).join(" ") };
         // A heal or buff just paid for: it may now land on its targets once (/support).
         if (a.type === "useAbility" && supportCast(deriveSheet(c, data), c.level, String(a.abilityId))) pendingCasts.set(c.id, String(a.abilityId));
         store.saveCharacter(r.character);

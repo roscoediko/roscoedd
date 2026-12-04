@@ -154,7 +154,8 @@ export function addItem(c: Character, item: Omit<InventoryItem, "uid">) {
   // Gear never stacks; goods stack with the same goods (plain with plain, loot with loot of the same name).
   // Conjured food and water share the real drink's ref but vanish at a long rest: bought or looted goods stay apart.
   const same = item.loot?.slot ? undefined
-    : c.inventory.find((i) => !i.loot?.slot && !!i.loot === !!item.loot && !!i.conjured === !!item.conjured
+    : item.dur != null ? undefined
+    : c.inventory.find((i) => !i.loot?.slot && i.dur == null && !!i.loot === !!item.loot && !!i.conjured === !!item.conjured
       && (item.ref && !item.loot ? i.ref === item.ref : i.name === item.name));
   if (same) same.qty += item.qty;
   else c.inventory.push({ uid: newUid(), ...item });
@@ -221,6 +222,22 @@ function slotItem(c: Character, data: GameData, slot: Slot): Omit<InventoryItem,
   return { name: name ?? id, qty: 1, ref: `${isArmor ? "armor" : wand ? "wand" : "weapon"}:${id}` };
 }
 
+/** Durability travels with the item: taken off, its pips go on the item; put on, they go on the slot. */
+function takeDur(c: Character, slot: string): number | undefined {
+  const d = c.equipment.dur?.[slot];
+  if (d == null) return undefined;
+  const dur = { ...c.equipment.dur };
+  delete dur[slot];
+  c.equipment = { ...c.equipment, dur };
+  return d;
+}
+function putDur(c: Character, slot: string, d: number | undefined) {
+  const dur = { ...(c.equipment.dur ?? {}) };
+  if (d == null || d >= 5) delete dur[slot]; else dur[slot] = d;
+  c.equipment = { ...c.equipment, dur };
+}
+const withDur = <T extends object>(it: T, d: number | undefined): T => (d == null ? (({ dur: _d, ...rest }: any) => rest)(it) : { ...it, dur: d });
+
 /** Put gear from the bags on. Whatever was in that slot goes back into the bags. */
 export function equip(orig: Character, data: GameData, uid: string, slot?: Slot | WornSlot): R {
   const it = orig.inventory.find((i) => i.uid === uid);
@@ -236,10 +253,12 @@ export function equip(orig: Character, data: GameData, uid: string, slot?: Slot 
       at = slot === a || slot === b ? slot : !worn[a] ? a : !worn[b] ? b : a;
     }
     const old = worn[at];
-    if (old) addItem(c, { ...old, qty: 1 });
+    const oldDur = takeDur(c, at);
+    if (old) addItem(c, withDur({ ...old, qty: 1 }, oldDur));
     removeQty(c, uid, 1);
-    worn[at] = { ...it, qty: 1 };
+    worn[at] = withDur({ ...it, qty: 1 }, undefined);
     c.equipment = { ...c.equipment, worn };
+    putDur(c, at, it.dur);
     return done(c, `${c.name} puts on ${it.name}.`);
   }
   const ref = it.ref ?? gearRef(data, it.name);
@@ -261,12 +280,14 @@ export function equip(orig: Character, data: GameData, uid: string, slot?: Slot 
   if (target === "shield" && c.equipment.offHand) return fail(orig, "Your off hand holds a weapon. Take it off first.");
   // Return what was there.
   const old = slotItem(c, data, target);
-  if (old) addItem(c, old);
+  const oldDur = takeDur(c, target);
+  if (old) addItem(c, withDur(old, oldDur));
   removeQty(c, uid, 1);
+  putDur(c, target, it.dur);
   if (target === "shield") c.equipment.shield = true;
   else c.equipment[target] = id;
   const worn = { ...(c.equipment.worn ?? {}) };
-  if (it.loot) worn[target] = { ...it, ref, qty: 1 };
+  if (it.loot) worn[target] = withDur({ ...it, ref, qty: 1 }, undefined);
   else delete worn[target];
   c.equipment.worn = worn;
   return done(c, `${c.name} equips ${it.loot ? it.name : it.name.replace(/s$/, "")}.`);
@@ -278,7 +299,7 @@ export function unequip(orig: Character, data: GameData, slot: Slot | WornSlot):
   if (!["mainHand", "offHand", "ranged", "armor", "shield"].includes(slot)) {
     const it = worn[slot];
     if (!it) return fail(orig, "Nothing there.");
-    addItem(c, { ...it, qty: 1 });
+    addItem(c, withDur({ ...it, qty: 1 }, takeDur(c, slot)));
     delete worn[slot];
     c.equipment.worn = worn;
     return done(c, `${c.name} takes off ${it.name}.`);
@@ -286,7 +307,7 @@ export function unequip(orig: Character, data: GameData, slot: Slot | WornSlot):
   const s = slot as Slot;
   const item = slotItem(c, data, s);
   if (!item) return fail(orig, "Nothing there.");
-  addItem(c, item);
+  addItem(c, withDur(item, takeDur(c, s)));
   if (s === "shield") c.equipment.shield = false;
   else c.equipment[s] = undefined;
   delete worn[s];

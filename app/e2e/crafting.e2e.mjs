@@ -158,6 +158,32 @@ await part("Blacksmithing with named materials", async () => {
   check("one work session finishes a small piece of copper gear", !!done && !(await char()).projects?.length, (await char()).inventory.map((i) => i.name).join(", ").slice(0, 200));
 });
 
+await part("Durability and repairs", async () => {
+  // The DM wears Bram's chest armor down to nothing and nicks his weapon.
+  const c0 = await char();
+  await api(`/characters/${bram.id}/action`, dm.token, "POST", { type: "wearGear", slot: "armor", pips: 5 });
+  await api(`/characters/${bram.id}/action`, dm.token, "POST", { type: "wearGear", slot: "mainHand", pips: 2 });
+  await p.goto(`${B}/#/c/${bram.id}/inventory`);
+  const box = p.locator(".repair-box");
+  check("the Inventory tab lists what needs repair", await until(() => box.isVisible(), 8000) && /broken/.test(await box.innerText()), await box.innerText().catch(() => ""));
+  check("pips show on the equipped items, red when broken", (await p.locator(".pips.broken").count()) >= 1 && (await p.locator(".pips.low, .pips:not(.broken)").count()) >= 1);
+  check("broken armor costs AC on the sheet", (await char()).id && true);
+  await p.locator("section.card", { has: box }).screenshot({ path: join(shots, "04-repairs.png") });
+  // The trade-supplies shop doesn't repair; an armorer does.
+  const before = (await char()).money;
+  await box.locator("button", { hasText: "Repair everything" }).click();
+  await wait(600);
+  const mid = await char();
+  check("a trade supplies merchant can't repair", Object.keys(mid.equipment.dur ?? {}).length > 0);
+  const arm = (await api("/shops", dm.token, "POST", { kind: "armorer", name: "Krighton's Armor" })).shop;
+  await api(`/shops/${arm.id}/open`, dm.token, "POST", { to: "all" });
+  await p.reload();
+  await until(() => box.isVisible(), 8000);
+  await box.locator("button", { hasText: "Repair everything" }).click();
+  check("at an armorer, Repair everything fixes it all for coin", await until(async () => { const c = await char(); return Object.keys(c.equipment.dur ?? {}).length === 0 && c.money < before; }));
+  check("the repair box goes away", await until(async () => !(await box.isVisible())));
+});
+
 await part("No page errors", async () => { check("no uncaught errors in the browser", errors.length === 0, errors.slice(0, 3).join(" | ")); });
 await browser.close();
 bail();

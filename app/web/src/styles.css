@@ -678,4 +678,10 @@ table.renown td { padding: 6px 4px; border-bottom: 1px solid var(--line); vertic
 .mat-links .need { color: var(--danger); }
 .mat-links .have .muted, .mat-links .need .muted { font-size: 12px; }
 
+.pips { display: inline-flex; gap: 2px; align-items: center; }
+.pip { width: 6px; height: 10px; border-radius: 2px; background: var(--line); }
+.pip.on { background: var(--good); }
+.pips.low .pip.on { background: var(--energy); }
+.pips.broken .pip { background: var(--danger); opacity: .6; }
+.repair-box { margin-top: 10px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel-2); }
 .read-aloud { margin: 8px 0; padding: 8px 12px; border-left: 4px solid var(--gold); background: var(--panel-2); border-radius: 0 8px 8px 0; }
