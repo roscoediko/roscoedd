@@ -46,7 +46,7 @@ const SCHOOLS = ["Frost", "Fire", "Arcane", "Shadow", "Holy", "Nature", "Physica
 const ABILITY: Record<string, AreaSpell["save"] extends infer S ? S extends { ability: infer A } ? A : never : never> = {
   strength: "str", agility: "agi", stamina: "sta", intellect: "int", spirit: "spi", presence: "pre",
 };
-const CONDITIONS = ["Frightened", "Stunned", "Taunted", "Charmed", "Prone", "Restrained", "Blinded", "Incapacitated", "Poisoned", "Paralyzed"];
+const CONDITIONS = ["Frightened", "Stunned", "Taunted", "Charmed", "Prone", "Restrained", "Blinded", "Incapacitated", "Poisoned", "Paralyzed", "Deafened"];
 const strip = (t: string) => t.replace(/\*/g, "");
 
 /** Shape and size from a header ("Self (10-ft radius)", "120 ft (20-ft-radius area)", "Self (30-ft cone)") or the text. */
@@ -71,7 +71,7 @@ function shapeOf(meta: string, text: string): Pick<AreaSpell, "shape" | "size" |
 function rest(text: string): Pick<AreaSpell, "targets" | "save" | "condition" | "only"> & { saveAbility?: string } {
   const t = strip(text);
   const save = t.match(/(?:make|makes|succeed on) an? (?:DC \d+ )?(Strength|Agility|Stamina|Intellect|Spirit|Presence) sav(?:e|ing throw)/i);
-  const cond = CONDITIONS.find((c) => new RegExp(`\\b(?:be|is|are|becomes?)\\s+(?:${c})\\b`, "i").test(t) || new RegExp(`\\bTaunted\\b`).test(t) && c === "Taunted");
+  const cond = CONDITIONS.find((c) => new RegExp(`\\b(?:be|is|are|becomes?|falls?)\\s+(?:${c})\\b`, "i").test(t) || new RegExp(`\\bTaunted\\b`).test(t) && c === "Taunted");
   const only = [...new Set([...t.matchAll(/\bEach (Undead|Demon)\b|\b(Undead) and (Demon)s?\b|\bEach (Undead)\b/g)].flatMap((m) => m.slice(1).filter(Boolean)))];
   const heals = /regains?/i.test(t);
   const hurts = /takes?\b[^.]*damage|damage/i.test(t);
@@ -95,7 +95,8 @@ export function areaOfAbility(k: KnownAbility, dc: number): AreaSpell | null {
   if (/whenever you deal/i.test(text)) return null;
   // Attacks against a few creatures (Multi-Shot, Swipe, Whirlwind) are rolled one by one, not as an area.
   if (/make (?:a|one) (?:ranged|melee)? ?(?:weapon |spell )?attack against each/i.test(text)) return null;
-  const r = rest(text);
+  // "As Fear, but it affects each creature of your choice...": Fear's Spirit save and Frightened.
+  const r = /^As Fear\b/i.test(text) ? { ...rest(text), condition: "Frightened", saveAbility: "spi" } : rest(text);
   const school = SCHOOLS.find((s) => a.meta.some((m) => m.toLowerCase().startsWith(s.toLowerCase()))) ?? (/Frost|Fire|Arcane|Shadow|Holy|Nature/.exec(text)?.[0] ?? "Physical");
   const heals = /regains?/i.test(text);
   const hurts = /takes?[^.]*damage|damage[^.]*(?:or half|on a fail)/i.test(text);
@@ -131,7 +132,9 @@ export function areaOfBoon(b: Boon, rank: number, dc: number): AreaSpell | null 
 /** A monster's area feature (a blast spell, a breath, Dynamite...). The numbers are in its text. */
 export function areaOfMonsterFeature(f: MonsterDef["features"][number]): AreaSpell | null {
   const text = strip(f.text);
-  const shape = shapeOf(text.split(":")[0], text);
+  // "each creature within 30 ft makes a Spirit save" (a roar, a stomp): around the monster. Not "within 5 ft of the target".
+  const around = text.match(/\beach (?:other )?(?:creature|enemy)[^.]{0,30}?within (\d+) f(?:ee)?t\b(?! of (?:the|its|that) target)/i);
+  const shape = shapeOf(text.split(":")[0], text) ?? (around ? { shape: "circle" as const, size: Number(around[1]), origin: "self" as const } : null);
   if (!shape) return null;
   // "within 5 ft of it": around the monster itself.
   const sh = /within \d+ f(?:ee)?t of (?:it|him|her)\b/i.test(text) ? { ...shape, origin: "self" as const } : shape;
@@ -139,14 +142,15 @@ export function areaOfMonsterFeature(f: MonsterDef["features"][number]): AreaSpe
   const dc = Number(text.match(/DC (\d+)/)?.[1] ?? 12);
   // Dice ("7 (2d6)") or a flat number ("fire damage equal to its turn damage (44)").
   const dice = text.match(/\d+ \((\d+d\d+(?: [+-] \d+)?)\)/)?.[1] ?? text.match(/(\d+d\d+(?: [+-] \d+)?)/)?.[1]
-    ?? (/damage/i.test(text) ? text.match(/\((\d+)\)/)?.[1] : undefined);
+    ?? (/damage/i.test(text) ? [...text.matchAll(/\((\d+)\)/g)].at(-1)?.[1] : undefined); // "(44) ÷ 2 (22)": the last
   // "(Agility save for half)"
   const halfSave = text.match(/\((Strength|Agility|Stamina|Intellect|Spirit|Presence) save for half\)/i);
   const school = SCHOOLS.find((s) => new RegExp(`\\b${s}\\b`, "i").test(text)) ?? "Physical";
   const heals = /regains?/i.test(text) && !/damage/i.test(text);
   return {
     name: f.name.replace(/ \((?:Slow Cast|ward)\)$/, ""), school, color: schoolColor(school), ...sh,
-    targets: heals ? "allies" : /of its choice|hostile|enem/i.test(text) ? "enemies" : "all",
+    // A roar or stomp around the monster is aimed at its foes; a bomb thrown at a point hits whoever is there.
+    targets: heals ? "allies" : /of its choice|hostile|enem/i.test(text) || (sh.origin === "self" && sh.shape === "circle") ? "enemies" : "all",
     ...(r.condition ? { condition: r.condition } : {}),
     ...(r.saveAbility ? { save: { ability: r.saveAbility as never, dc, half: /half/i.test(text) } } : halfSave ? { save: { ability: ABILITY[halfSave[1].toLowerCase()], dc, half: true } } : {}),
     ...(dice && !heals ? { dice } : {}), ...(dice && heals ? { heal: dice } : {}),

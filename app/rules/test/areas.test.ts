@@ -32,6 +32,7 @@ describe("area spells read from the rules", () => {
     expect(areas("priest", 5)["Psychic Scream"]).toMatchObject({ condition: "Frightened", save: { ability: "spi" } });
     expect(areas("warrior", 9)["Challenging Shout"]).toMatchObject({ condition: "Taunted", targets: "enemies" });
     expect(areas("warlock", 17).Inferno.condition).toBe("Stunned");
+    expect(areas("warlock", 17)["Howl of Terror"]).toMatchObject({ condition: "Frightened", save: { ability: "spi" }, origin: "self", size: 15 });
   });
   it("single targets and attack sweeps aren't areas", () => {
     const w = areas("warrior", 20), r = areas("rogue", 20), h = areas("hunter", 20), p = areas("priest", 20);
@@ -62,6 +63,15 @@ describe("area spells read from the rules", () => {
     expect(found["Abomination: Poison Cloud"]).toMatchObject({ origin: "self", lasting: true });
     expect(found["Mother Fang: Web"]).toMatchObject({ shape: "cone", condition: "Restrained" });
     expect(found["Black Whelp: Flame Breath"].dice).toMatch(/^\d+$/); // its stat block now shows the number
+    // Roars and stomps around the monster: its foes make the save.
+    expect(found["Elder Bear: Roar"]).toMatchObject({ shape: "circle", size: 30, origin: "self", targets: "enemies", condition: "Frightened", save: { ability: "spi" } });
+    expect(found["Chieftain: Ground Pound"]).toMatchObject({ size: 10, condition: "Prone", save: { ability: "str" } });
+    expect(found["Harpy Matriarch: Piercing Shriek"].condition).toBe("Deafened");
+    expect(found["High Inquisitor Valdric: Purge the Unclean"]).toMatchObject({ size: 15, save: { ability: "spi", half: true } });
+    expect(found["Greater Elemental: Surge"].dice).toBe(found["Greater Elemental: Surge"].text.match(/\((\d+)\)\.?$/)![1]); // half its turn damage
+    expect(Object.keys(found).length).toBeGreaterThanOrEqual(20);
+    // Not areas: bonuses for standing near allies, and splash around the one it hit.
+    for (const k of Object.keys(found)) expect(k).not.toMatch(/Pack Tactics|Swarm|Magma Splash|: Big/);
   });
 });
 
