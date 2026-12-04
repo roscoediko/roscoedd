@@ -1,5 +1,6 @@
 Heroes of Azeroth
 Map
+Rules
 📜
 🔔
 Jon
@@ -27,7 +28,7 @@ PNG or JPEG, up to 5 MB. Tokens are cut to a circle, so keep the face in the mid
 
 Strength
 +1
-13
+12
 Agility
 +3
 17
@@ -36,7 +37,7 @@ Stamina
 15
 Intellect
 -1
-8
+9
 Spirit
 +1
 13
@@ -51,7 +52,7 @@ Armor Class 15
 
 Chain shirt 13 · Agility +2
 
-Wearing: Chain shirtHandaxeShortbowSentry's Mantle of Strength
+Wearing: Chain shirtHandaxeShortbowRidge Circlet of the Owl
 
 Racial traits
 Regeneration: +1 HP at the start of your turn while Bloodied
@@ -97,7 +98,7 @@ Mess kit
 Tinderbox
 Waterskin
 Hempen rope (50 ft)
-Matted fur
+Battleaxe
 Torch
 Leather armor
 Manage inventory and shop

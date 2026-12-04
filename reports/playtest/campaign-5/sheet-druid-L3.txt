@@ -33,7 +33,7 @@ Agility
 15
 Stamina
 +2
-15
+14
 Intellect
 +1
 12
@@ -47,11 +47,11 @@ Proficiency +2
 HP 24
 Mana 17
 Technique +5, DC 13
-Armor Class 15
+Armor Class 17
 
-Reinforced leather 12 · Agility +2 · Quickness +1
+Reinforced leather 12 · Agility +2 · Shield +2 · Quickness +1
 
-Wearing: Reinforced leatherQuarterstaffRough Gloves of the Monkey
+Wearing: Reinforced leatherQuarterstaffBandit's Shield of Sorcery
 
 Racial traits
 
@@ -90,7 +90,7 @@ Skills
 ○ Persuasion -1
 Coins and items
 
-1g 55s 20c
+1g 55s 22c
 
 Dagger
 Sprig of mistletoe (druidic focus)
@@ -100,8 +100,7 @@ Tinderbox
 Waterskin
 Hempen rope (50 ft)
 Refreshing spring water ×4
-Cracked claw
-Gnawed bone
+Torn hide scrap
 Torch
 Leather armor
 Manage inventory and shop

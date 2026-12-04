@@ -1,5 +1,6 @@
 Heroes of Azeroth
 Map
+Rules
 📜
 🔔
 Theo
@@ -39,7 +40,7 @@ Intellect
 17
 Spirit
 +1
-13
+12
 Presence
 +0
 10
@@ -47,11 +48,11 @@ Proficiency +2
 HP 20
 Mana 21
 Technique +5, DC 13
-Armor Class 18
+Armor Class 16
 
-Frost Armor 14 · Agility +2 · Shield +2
+Frost Armor 14 · Agility +2
 
-Wearing: Robe or vestmentsQuarterstaffLesser magic wandFine Shield of the Owl
+Wearing: Robe or vestmentsQuarterstaffLesser magic wand
 
 Racial traits
 
@@ -102,7 +103,8 @@ Parchment ×10
 Little bag of sand
 Small knife
 Runes of Teleportation ×2
-Splintered tusk
+Torn hide scrap
+Rough Pike
 Torch
 Apprentice's wand
 Manage inventory and shop

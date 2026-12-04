@@ -35,8 +35,8 @@ Stamina
 +2
 14
 Intellect
-+2
-14
++1
+13
 Spirit
 +0
 11
@@ -51,7 +51,7 @@ Armor Class 16
 
 Reinforced leather 12 · Agility +3 · Quickness +1
 
-Wearing: Reinforced leatherShortswordDaggerThrowing knifeRidge Helm of the Owl
+Wearing: Reinforced leatherShortswordDaggerThrowing knife
 
 Racial traits
 
@@ -68,7 +68,7 @@ Saving throws
 ○ Strength -1
 ● Agility +5
 ○ Stamina +2
-● Intellect +4
+● Intellect +3
 ○ Spirit +0
 ○ Presence +1
 Skills
@@ -76,11 +76,11 @@ Skills
 ● Acrobatics +5
 ● Sleight of Hand +5
 ◆ Stealth +7
-○ Arcana +2
-○ History +2
-○ Investigation +2
-○ Nature +2
-○ Religion +2
+○ Arcana +1
+○ History +1
+○ Investigation +1
+○ Nature +1
+○ Religion +1
 ○ Animal Handling +0
 ● Insight +2
 ○ Medicine +0
@@ -108,6 +108,7 @@ Tinderbox
 Hempen rope (50 ft)
 Flash Powder ×2
 Splintered tusk
+Polished Warhammer of Strength
 Torch
 Leather armor
 Manage inventory and shop

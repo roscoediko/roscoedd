@@ -1,5 +1,6 @@
 Heroes of Azeroth
 Map
+Rules
 📜
 🔔
 Sign out
@@ -98,8 +99,8 @@ Tinderbox
 Waterskin
 Hempen rope (50 ft)
 Refreshing spring water ×4
-Splintered tusk
-Ridge Longbow of the Eagle
+Matted fur
+Fine Scimitar of the Whale
 Torch
 Leather armor
 Manage inventory and shop

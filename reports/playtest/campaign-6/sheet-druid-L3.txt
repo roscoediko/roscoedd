@@ -1,5 +1,6 @@
 Heroes of Azeroth
 Map
+Rules
 📜
 🔔
 Lena
@@ -100,10 +101,10 @@ Tinderbox
 Waterskin
 Hempen rope (50 ft)
 Refreshing spring water ×4
-Splintered tusk
+Broken fang
 Leather armor
 Torch
-Rough Chain shirt of Healing
+Ridge Hide of Intellect
 Manage inventory and shop
 Barrow Den Warden
 

@@ -35,7 +35,7 @@ Stamina
 16
 Intellect
 +1
-13
+12
 Spirit
 +2
 15
@@ -50,7 +50,7 @@ Armor Class 13
 
 Inner Fire 13 · Agility +0
 
-Wearing: Robe or vestmentsMaceLesser magic wandPolished Shoulderpads of the Gorilla
+Wearing: Robe or vestmentsMaceLesser magic wand
 
 Racial traits
 
@@ -102,7 +102,8 @@ Censer
 Vestments
 Waterskin
 Refreshing spring water ×4
-Matted fur
+Broken fang
+Polished Dart of Strength
 Torch
 Apprentice's wand
 Manage inventory and shop

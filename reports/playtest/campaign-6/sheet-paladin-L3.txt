@@ -1,5 +1,6 @@
 Heroes of Azeroth
 Map
+Rules
 📜
 🔔
 Sam
@@ -30,7 +31,7 @@ Strength
 17
 Agility
 +0
-11
+10
 Stamina
 +2
 15
@@ -51,7 +52,7 @@ Armor Class 19
 
 Banded mail 17 · Shield +2
 
-Wearing: Banded mailShieldLongswordRough Cloak of the Tiger
+Wearing: Banded mailShieldLongsword
 
 Racial traits
 Advantage on Presence checks to influence Alliance factions (Diplomacy)
@@ -97,7 +98,8 @@ Incense ×2
 Censer
 Vestments
 Waterskin
-Matted fur
+Broken fang
+Ridge Handaxe
 Torch
 Chain mail
 Manage inventory and shop
