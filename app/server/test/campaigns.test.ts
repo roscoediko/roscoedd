@@ -99,5 +99,31 @@ describe("campaigns", () => {
     const road = (await call("/quests", dm)).json.quests.find((q: any) => q.title === "The Road to Goldshire");
     const vines = (await call("/quests", dm)).json.quests.find((q: any) => q.title === "Watchers in the Vines");
     expect(road.requires).toBe(vines.id);
+    // Handouts with a painted picture carry it.
+    const vmap = (await call("/handouts", dm)).json.handouts.find((h: any) => h.title === "The Vineyard Map");
+    expect(vmap.image).toMatch(/^[a-f0-9]+\.webp$/);
+    // Each fight with a painted map is a saved setup: the map, its monsters hidden, where the party comes in.
+    const setups = (await call("/vtt/setups", dm)).json.setups;
+    const vermin = setups.find((x: any) => /Vineyard vermin/.test(x.name));
+    expect(vermin).toBeTruthy();
+    expect(vermin.monsters).toBeGreaterThanOrEqual(3);
+    // Starting it: the map opens, every monster joins the turn order with one linked token on the GM layer.
+    const started = (await call("/vtt", dm, "POST", { op: "startSetup", setupId: vermin.id, activate: true })).json;
+    const v = (await call("/vtt", dm)).json.vtt;
+    const scene = v.scenes.find((x: any) => x.id === started.scene.id);
+    const enc = (await call("/encounter", dm)).json.encounter;
+    const monsters = enc.entries.filter((x: any) => x.monster);
+    expect(monsters.length).toBe(vermin.monsters);
+    for (const m of monsters) {
+      const toks = scene.tokens.filter((t: any) => t.entryKey === m.key);
+      expect(toks.length, m.name).toBe(1);
+      expect(toks[0].layer).toBe("gm");
+      expect(toks[0].image, m.name).toMatch(/^art:monsters\//); // the painted token
+    }
+    expect((await call("/vtt", ana)).json.vtt.scenes[0].tokens.some((t: any) => t.kind === "monster")).toBe(false); // hidden from players
+    // Taking one out of the turn order takes its token off the map.
+    await call("/encounter", dm, "POST", { op: "remove", key: monsters[0].key });
+    const after = (await call("/vtt", dm)).json.vtt.scenes.find((x: any) => x.id === started.scene.id);
+    expect(after.tokens.some((t: any) => t.entryKey === monsters[0].key)).toBe(false);
   });
 });

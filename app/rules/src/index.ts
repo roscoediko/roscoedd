@@ -37,3 +37,4 @@ export * from "./questLibrary";
 export * from "./campaign";
 export * from "./plans/defias";
 export * from "./art";
+export * from "./plans/defias-art";

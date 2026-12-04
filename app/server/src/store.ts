@@ -163,7 +163,7 @@ export class Store {
   activeCampaign() { const c = this.campaigns(); return c.list.find((x) => x.id === c.active) ?? c.list[0]; }
 
   /** The planned campaign this one was made from, and which chapters have started. */
-  getPlanState(): { plan: string; started: string[]; ids: Record<string, { quests: string[]; handouts: string[]; shops: string[]; premades: string[] }> } | null {
+  getPlanState(): { plan: string; started: string[]; ids: Record<string, { quests: string[]; handouts: string[]; shops: string[]; premades: string[]; setups?: string[] }> } | null {
     const f = join(this.dir, "plan.json");
     return readJson(f, null);
   }

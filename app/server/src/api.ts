@@ -18,12 +18,12 @@ import {
   setSeal, setAura, bless, placeTotem, setImbue, auraBuff, totemBuffs, totemTicks,
   type Encounter, type MonsterDef, type PremadeEncounter, shortRest, startCombat, takeDamage, toggleCondition, useAbility, useTracker,
   cleanLoot, scoreChoiceProblems, supportCast, type Character, type GameData, type Result, unpack, repairInventory,
-  DEFIAS, planEncounterGroups, type CampaignPlan, QUEST_LIBRARY, buildLibraryQuest, libraryChain, acceptQuest, abandonQuest, cleanQuest, completeQuest, creditKill, publicQuest, requestTurnIn, setObjective, type Quest,
+  DEFIAS, DEFIAS_MAPS, DEFIAS_ENCOUNTER_MAPS, MAP_COLS, MAP_ROWS, builtInMonsterArt, defaultGrid, TOKEN_COLORS, planEncounterGroups, type CampaignPlan, QUEST_LIBRARY, buildLibraryQuest, libraryChain, acceptQuest, abandonQuest, cleanQuest, completeQuest, creditKill, publicQuest, requestTurnIn, setObjective, type Quest,
 } from "@azeroth/rules";
-import { newId, publicAccount, type Account, type Handout, type Sound, type Store } from "./store";
+import { newId, publicAccount, type Account, type Handout, type SceneSetup, type Sound, type Store } from "./store";
 import { createVtt, VttError } from "./vtt";
 import { bookFor, bookLoader, epub, type Book } from "./book";
-import { serveArt } from "./art";
+import { builtInArt, serveArt } from "./art";
 
 const REPO = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
 const defaultBook = bookLoader(join(REPO, "chapters"), join(REPO, "campaigns"));
@@ -500,13 +500,42 @@ export function createApp(store: Store, data: GameData, webDir: string, loadBook
    * Load a planned campaign into the (new, empty) active campaign: NPC cards with their portraits, handouts,
    * quests (drafts until their chapter starts), shops (closed) and the chapters' fights as saved encounters.
    */
+  /** A fight's battle map as a saved setup (only for plans with painted maps: the Defias Brotherhood). */
+  function planSetup(plan: CampaignPlan, e: CampaignPlan["chapters"][number]["encounters"][number], groups: { def: MonsterDef; count: number }[], mapAssets: Map<string, string>): SceneSetup | null {
+    if (plan.id !== "defias-brotherhood") return null;
+    const map = DEFIAS_MAPS.find((m) => m.id === DEFIAS_ENCOUNTER_MAPS[e.id]);
+    const file = map && join(PLAN_ASSETS, plan.id, "maps", `${map.id}.webp`);
+    if (!map || !file || !existsSync(file)) return null;
+    if (!mapAssets.has(map.id)) mapAssets.set(map.id, store.saveAsset(readFileSync(file), "webp"));
+    const size = 64; // 1536 × 1024 pixels: 24 × 16 squares of 5 feet
+    const grid = { ...defaultGrid(), size };
+    const scene = { name: `${map.title}: ${e.name}`, image: mapAssets.get(map.id)!, width: MAP_COLS * size, height: MAP_ROWS * size, grid, walls: [], lightZones: [], drawings: [] } as unknown as SceneSetup["scene"];
+    // The monsters stand around the foes' spot, nearest squares first, never on top of each other.
+    const spots: { x: number; y: number }[] = [];
+    for (let r = 0; spots.length < 60 && r < 8; r++)
+      for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) {
+        if (Math.max(Math.abs(dx), Math.abs(dy)) !== r) continue;
+        const x = map.foes.x + dx, y = map.foes.y + dy;
+        if (x >= 0 && y >= 0 && x < MAP_COLS && y < MAP_ROWS && (dx + dy) % 2 === 0) spots.push({ x, y });
+      }
+    const monsters: SceneSetup["monsters"] = [];
+    for (const g of groups) for (let i = 0; i < g.count; i++) {
+      const at = spots[monsters.length] ?? map.foes;
+      const big = /ogre|giant|shredder|golem/i.test(g.def.name) || g.def.grade === "boss" ? 2 : 1;
+      const image = builtInMonsterArt(data, g.def.name, builtInArt());
+      monsters.push({ def: g.def, x: at.x, y: at.y, size: big, color: TOKEN_COLORS[0], hidden: true, ...(image ? { image } : {}) });
+    }
+    return { id: newId(), name: `${plan.title}: ${e.name}`, savedAt: Date.now(), scene, tokens: [], monsters, partyAt: map.party };
+  }
+
   function importPlan(plan: CampaignPlan) {
     const st: NonNullable<ReturnType<Store["getPlanState"]>> = { plan: plan.id, started: [], ids: {} };
-    const handouts = store.getHandouts(), shops = store.getShops() ?? [], premades = store.getPremades(), quests = store.getQuests();
+    const handouts = store.getHandouts(), shops = store.getShops() ?? [], premades = store.getPremades(), quests = store.getQuests(), setups = store.getSetups();
+    const mapAssets = new Map<string, string>(); // one copy of each map picture, shared by the fights on it
     const questIds = new Map<string, string>();
     const portraits = join(PLAN_ASSETS, plan.id, "portraits");
     for (const ch of plan.chapters) {
-      const ids = { quests: [] as string[], handouts: [] as string[], shops: [] as string[], premades: [] as string[] };
+      const ids = { quests: [] as string[], handouts: [] as string[], shops: [] as string[], premades: [] as string[], setups: [] as string[] };
       for (const n of ch.npcs) {
         const file = join(portraits, `${n.id}.webp`);
         const image = existsSync(file) ? store.saveAsset(readFileSync(file), "webp") : undefined;
@@ -515,7 +544,10 @@ export function createApp(store: Store, data: GameData, webDir: string, loadBook
         handouts.push(h); ids.handouts.push(h.id);
       }
       for (const x of ch.handouts) {
-        const h: Handout = { id: newId(), kind: "handout", title: x.title, text: x.text, to: "all", ...(x.dmNotes ? { dmNotes: x.dmNotes } : {}) };
+        // The handout's picture (the map drawn on the vineyard scrap, the strongbox of silver), when it has one.
+        const pic = join(PLAN_ASSETS, plan.id, "handouts", `${x.id}.webp`);
+        const image = existsSync(pic) ? store.saveAsset(readFileSync(pic), "webp") : undefined;
+        const h: Handout = { id: newId(), kind: "handout", title: x.title, text: x.text, to: "all", ...(x.dmNotes ? { dmNotes: x.dmNotes } : {}), ...(image ? { image } : {}) };
         handouts.push(h); ids.handouts.push(h.id);
       }
       for (const sh of ch.shops) {
@@ -525,6 +557,10 @@ export function createApp(store: Store, data: GameData, webDir: string, loadBook
       for (const e of ch.encounters) {
         const p = { id: newId(), name: `${ch.title.split(":")[0]}: ${e.name}`, notes: e.notes, groups: planEncounterGroups(data.bestiary as never, e) };
         premades.push(p); ids.premades.push(p.id);
+        // Its battle map, as a saved setup: the painted map, its monsters waiting on the GM layer (each linked to the
+        // turn order when the DM starts it), and where the party comes in.
+        const setup = planSetup(plan, e, p.groups, mapAssets);
+        if (setup) { setups.push(setup); ids.setups.push(setup.id); }
       }
       for (const seed of [...ch.library.map((id) => QUEST_LIBRARY.find((q) => q.id === id)!), ...ch.story]) {
         const id = newId();
@@ -539,7 +575,7 @@ export function createApp(store: Store, data: GameData, webDir: string, loadBook
       const seed = [...QUEST_LIBRARY, ...plan.chapters.flatMap((c) => c.story)].find((x) => x.id === q.libraryId);
       if (seed?.requires && questIds.has(seed.requires)) q.requires = questIds.get(seed.requires);
     }
-    store.saveHandouts(handouts); store.saveShops(shops); store.savePremades(premades); store.saveQuests(quests);
+    store.saveHandouts(handouts); store.saveShops(shops); store.savePremades(premades); store.saveQuests(quests); store.saveSetups(setups);
     store.savePlanState(st);
   }
 
