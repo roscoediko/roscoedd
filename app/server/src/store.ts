@@ -1,7 +1,7 @@
 // Campaign storage: plain JSON files in a folder (default app/campaign). Backup = copy the folder.
 
 import { randomBytes, scryptSync, timingSafeEqual } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { appendFileSync, existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { basename, join } from "node:path";
 import { KEEP_AUTO, makeBackup, readBackup, writeBackup } from "./backup";
 import { emptyEncounter, emptyVtt, normalizeInventory, type Character, type Encounter, type PremadeEncounter, type VttState } from "@azeroth/rules";
@@ -52,6 +52,13 @@ export interface Handout {
 
 /** A player asks for a painted portrait; the DM approves it (it costs the DM's OpenAI key a cent or so). */
 export interface PortraitRequest { id: string; characterId: string; characterName: string; by: string; byName: string; description: string; at: number }
+
+/** One line of the table log. */
+export interface LogEntry { at: number; from: string; text: string }
+/** How many log lines a campaign keeps (older ones roll off). */
+export const LOG_KEEP = 5000;
+/** A session recap the DM wrote (from a draft the app makes out of the log): the campaign's journal. */
+export interface Recap { id: string; title: string; text: string; at: number; from: number; to: number; handout?: string }
 
 export type PublicAccount = Pick<Account, "id" | "name" | "role" | "fullBook">;
 export const publicAccount = (a: Account): PublicAccount => ({ id: a.id, name: a.name, role: a.role, ...(a.fullBook ? { fullBook: true } : {}) });
@@ -412,6 +419,33 @@ export class Store {
     mkdirSync(d, { recursive: true });
     return d;
   }
+
+  // ----- the table log (log.jsonl, one line per entry; the last LOG_KEEP kept) and the session recaps (recaps.json)
+  private logFile() { return join(this.dir, "log.jsonl"); }
+  private logCount?: { dir: string; n: number };
+  appendLog(line: LogEntry) {
+    appendFileSync(this.logFile(), JSON.stringify(line) + "\n");
+    if (this.logCount?.dir !== this.dir) this.logCount = { dir: this.dir, n: this.readLog().length };
+    else this.logCount.n++;
+    if (this.logCount.n > LOG_KEEP * 1.2) { // trim now and then, not on every line
+      const keep = this.readLog().slice(-LOG_KEEP);
+      writeFileSync(this.logFile() + ".tmp", keep.map((l) => JSON.stringify(l)).join("\n") + "\n");
+      renameSync(this.logFile() + ".tmp", this.logFile());
+      this.logCount.n = keep.length;
+    }
+  }
+  /** The log, oldest first (a damaged line is skipped, not fatal). */
+  readLog(since = 0): LogEntry[] {
+    if (!existsSync(this.logFile())) return [];
+    const out: LogEntry[] = [];
+    for (const raw of readFileSync(this.logFile(), "utf8").split("\n")) {
+      if (!raw.trim()) continue;
+      try { const l = JSON.parse(raw); if (typeof l?.text === "string" && typeof l.at === "number" && l.at >= since) out.push(l); } catch { /* skip */ }
+    }
+    return out;
+  }
+  getRecaps(): Recap[] { return readJson(join(this.dir, "recaps.json"), []); }
+  saveRecaps(l: Recap[]) { writeJson(join(this.dir, "recaps.json"), l); }
 
   // ----- painting on demand: the DM's OpenAI key (this laptop only, for every campaign), painted item icons, portrait requests
   getOpenAiKey(): string | undefined { return readJson<{ openai?: string }>(join(this.root, "secrets.json"), {}).openai || undefined; }

@@ -123,7 +123,46 @@ await part("Need / Greed / Pass", async () => {
   check("…into the winner's bags", (await bags(2)).includes("Spare Copper Ring"));
 });
 
-// (The session recap is added below.)
+await part("Session recap", async () => {
+  // A fight: two gnolls fall, one runs.
+  const def = { name: "Gnoll Brute", level: 3, grade: "normal", type: "Humanoid", hp: 20, ac: 12, attacks: [], saves: 0, dc: 13, initBonus: 0, features: [] };
+  await api("/encounter", dm.token, "POST", { op: "addMonsters", def, count: 3, hidden: false });
+  const enc = (await api("/encounter", dm.token)).encounter;
+  for (const x of enc.entries.filter((e) => e.monster).slice(0, 2)) await api("/encounter", dm.token, "POST", { op: "monster", key: x.key, hp: 0 });
+  await api("/encounter", dm.token, "POST", { op: "end" });
+  // The log is saved: a player who reloads still sees what happened.
+  await P[0].reload();
+  check("the table log survives a reload", await until(async () => (await P[0].locator("body").innerText()).includes("Need/Greed for Bracers of the Ox"), 8000));
+  await D.keyboard.press("Escape").catch(() => {});
+  await D.goto(`${B}/#/campaign`);
+  const card = D.locator("section.card.recap");
+  check("the Campaign page has Session recap", await until(() => card.isVisible(), 8000));
+  await card.locator("button", { hasText: "Write this session's recap" }).click();
+  const box = card.locator("textarea[aria-label='Recap text']");
+  check("it drafts a recap from the log", await until(() => box.isVisible()));
+  const draft = await box.inputValue();
+  check("…with the fight", /Battles: 2 × Gnoll Brute\./.test(draft), draft);
+  check("…the treasure won on rolls", /Garra the Bold won Bracers of the Ox on a roll/.test(draft) && /Moonhoof the Bold won Spare Copper Ring on a roll/.test(draft), draft);
+  check("…and none of the dice noise", !/to hit|Round \d/.test(draft));
+  await box.fill(draft + "\n\nOne gnoll fled east, toward the Crossroads.");
+  await card.locator("input[aria-label='Recap title']").fill("Previously: Bracers and Gnolls");
+  await D.screenshot({ path: join(shots, "06-recap-draft.png") });
+  await card.locator("button", { hasText: "Save and show everyone" }).click();
+  const shown = await Promise.all(P.map((p) => until(() => p.locator("text=Previously: Bracers and Gnolls").first().isVisible(), 8000)));
+  check("Save and show everyone: it pops up for every player", shown.every(Boolean));
+  check("…with the DM's own words", await until(async () => (await P[1].locator("body").innerText()).includes("One gnoll fled east")));
+  await P[1].screenshot({ path: join(shots, "07-recap-player.png") });
+  const dmView = D.locator(".dialog.handout[aria-label='Previously: Bracers and Gnolls']");
+  check("the DM sees it as the players do", await until(() => dmView.isVisible(), 8000));
+  await dmView.locator("button[aria-label='Close']").click();
+  await card.locator("summary", { hasText: "The journal (1 recap)" }).click();
+  check("it's kept in the journal", await until(() => card.locator(".recap-entry", { hasText: "Previously: Bracers and Gnolls" }).isVisible()));
+  await card.locator("button", { hasText: "Write this session's recap" }).click();
+  await until(() => box.isVisible());
+  check("the next draft starts after the last recap", !(await box.inputValue()).includes("Gnoll Brute"));
+  await card.locator("button", { hasText: "Cancel" }).click();
+  await D.screenshot({ path: join(shots, "08-recap-journal.png") });
+});
 
 await part("No page errors", async () => { check("no uncaught errors in the browser", errors.length === 0, errors.slice(0, 3).join(" | ")); });
 await browser.close();

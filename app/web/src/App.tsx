@@ -159,6 +159,11 @@ export function App() {
       loadQuests();
       call<{ art: Record<string, string> }>("/art/items").then((r) => { setPaintedIcons(r.art); setArtVersion((n) => n + 1); }).catch(() => {});
       call<{ playing: Playing | null }>("/sounds").then((r) => setPlaying(r.playing)).catch(() => {});
+      // The saved table log, so a reload or a phone joining late sees what happened (lines that arrived meanwhile stay).
+      call<{ log: LogLine[] }>("/log").then((r) => setLog((now) => {
+        const seen = new Set(r.log.map((l) => `${l.at}|${l.text}`));
+        return [...r.log, ...now.filter((l) => !seen.has(`${l.at}|${l.text}`))].slice(-200);
+      })).catch(() => {});
     };
     const campaignMoved = () => { location.hash = account.role === "dm" ? "/campaign" : "/"; location.reload(); }; // the table moved to another campaign
     // Which campaign this page loaded, so a reconnect can tell whether the DM switched campaigns while it was away.

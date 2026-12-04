@@ -22,6 +22,7 @@ export * from "./levelup";
 export * from "./gear";
 export * from "./loot";
 export * from "./lootRoll";
+export * from "./recap";
 export * from "./professions";
 export * from "./materials";
 export * from "./bags";

@@ -19,10 +19,10 @@ import {
   type Encounter, type MonsterDef, type PremadeEncounter, shortRest, startCombat, takeDamage, toggleCondition, useAbility, useTracker,
   cleanLoot, scoreChoiceProblems, supportCast, type Character, type GameData, type Result, unpack, repairInventory,
   wearFromHit, wearWeapon, wearFromDeath, wearGear, repair, repairBill,
-  allChosen, lootRollLine, resolveLootRoll, type LootRoll,
+  allChosen, lootRollLine, resolveLootRoll, type LootRoll, buildRecap,
   PLANS, PLAN_ART, MAP_COLS, MAP_ROWS, builtInMonsterArt, defaultGrid, TOKEN_COLORS, planEncounterGroups, type CampaignPlan, QUEST_LIBRARY, buildLibraryQuest, libraryChain, acceptQuest, abandonQuest, cleanQuest, completeQuest, creditKill, publicQuest, requestTurnIn, setObjective, type Quest,
 } from "@azeroth/rules";
-import { newId, publicAccount, type Account, type Handout, type PortraitRequest, type SceneSetup, type Sound, type Store } from "./store";
+import { newId, publicAccount, type Account, type Handout, type Recap, type PortraitRequest, type SceneSetup, type Sound, type Store } from "./store";
 import { createVtt, VttError } from "./vtt";
 import { bookFor, bookLoader, epub, type Book } from "./book";
 import { builtInArt, serveArt } from "./art";
@@ -329,7 +329,9 @@ export function createApp(store: Store, data: GameData, webDir: string, loadBook
     for (const s of sockets) if (canSee(s.account, c)) send(s.ws, { type: "deleted", id: c.id });
   }
   function pushLog(text: string, from: string) {
-    for (const s of sockets) send(s.ws, { type: "log", at: Date.now(), from, text });
+    const at = Date.now();
+    try { store.appendLog({ at, from, text }); } catch (e) { console.error("Couldn't save the log line:", e); }
+    for (const s of sockets) send(s.ws, { type: "log", at, from, text });
   }
   // Need / Greed / Pass rolls open right now (they end when everyone has chosen, or the DM rolls them).
   const lootRolls = new Map<string, LootRoll>();
@@ -340,6 +342,19 @@ export function createApp(store: Store, data: GameData, webDir: string, loadBook
     addItem(t, item);
     return !(t.inventory.length > before && t.inventory.length > MAX_INVENTORY);
   };
+  /** Show a recap to everyone, as a handout (made once, then shown again with the latest text). */
+  function showRecap(r: Recap, by: string) {
+    const list = store.getHandouts();
+    let h = r.handout ? list.find((x) => x.id === r.handout) : undefined;
+    if (!h) { h = { id: newId(), title: r.title, text: r.text, to: "all", kind: "handout" }; list.push(h); }
+    h.title = r.title; h.text = r.text; h.shownAt = Date.now();
+    store.saveHandouts(list);
+    const recaps = store.getRecaps();
+    const saved = recaps.find((x) => x.id === r.id);
+    if (saved && saved.handout !== h.id) { saved.handout = h.id; r.handout = h.id; store.saveRecaps(recaps); }
+    for (const s of sockets) send(s.ws, { type: "handout", handout: handoutFor(s.account, h) });
+    pushLog(`${by} reads the recap: ${r.title}`, by);
+  }
   function finishLootRoll(r: LootRoll): LootRoll {
     lootRolls.delete(r.id);
     r.result = resolveLootRoll(r, Math.random, (id) => { const c = store.getCharacter(id); return !!c && fits(c, r.item); });
@@ -871,6 +886,46 @@ export function createApp(store: Store, data: GameData, webDir: string, loadBook
     }
     // Handouts: the DM writes them and shows them; players see the ones shown to them.
     const forMe = (h: Handout) => acc.role === "dm" || (h.shownAt && (h.to === "all" || h.to.includes(acc.id)));
+    // ----- the table log (saved, so a reload or a new phone catches up) and session recaps (the DM's journal)
+    if (path === "/api/log" && method === "GET") {
+      const all = store.readLog();
+      return json(200, { log: all.slice(-200) });
+    }
+    if (path === "/api/recaps" && method === "GET") { dmOnly(); return json(200, { recaps: store.getRecaps() }); }
+    if (path === "/api/recaps/draft" && method === "GET") {
+      dmOnly();
+      const last = store.getRecaps().reduce((t, r) => Math.max(t, r.to), 0);
+      const lines = store.readLog(last + 1);
+      const campaign = store.activeCampaign().name;
+      return json(200, { text: buildRecap(lines, { campaign: campaign === "Main campaign" ? undefined : campaign }), from: lines[0]?.at ?? Date.now(), to: lines.at(-1)?.at ?? Date.now(), lines: lines.length, title: `Previously on ${campaign}…` });
+    }
+    if (path === "/api/recaps" && method === "POST") {
+      dmOnly();
+      const b = await body(req);
+      const text = String(b.text ?? "").trim().slice(0, 20_000);
+      if (!text) throw new HttpError(400, "Write the recap first.");
+      const r: Recap = { id: newId(), title: String(b.title ?? "").trim().slice(0, 120) || "Previously…", text, at: Date.now(),
+        from: Number(b.from) || 0, to: Math.min(Date.now(), Number(b.to) || Date.now()) };
+      store.saveRecaps([...store.getRecaps(), r]);
+      if (b.show) showRecap(r, acc.name);
+      return json(200, { recap: r });
+    }
+    const rc = path.match(/^\/api\/recaps\/([a-f0-9]+)(\/show)?$/);
+    if (rc) {
+      dmOnly();
+      const list = store.getRecaps();
+      const r = list.find((x) => x.id === rc[1]);
+      if (!r) throw new HttpError(404, "That recap is gone.");
+      if (rc[2] && method === "POST") { showRecap(r, acc.name); return json(200, { recap: r }); }
+      if (!rc[2] && method === "POST") {
+        const b = await body(req);
+        if (typeof b.title === "string" && b.title.trim()) r.title = b.title.trim().slice(0, 120);
+        if (typeof b.text === "string" && b.text.trim()) r.text = b.text.trim().slice(0, 20_000);
+        store.saveRecaps(list);
+        return json(200, { recap: r });
+      }
+      if (!rc[2] && method === "DELETE") { store.saveRecaps(list.filter((x) => x !== r)); return json(200, {}); }
+    }
     // ----- backups: the whole table in one file; automatic daily copies kept on this laptop
     if (path === "/api/backup" && method === "GET") {
       dmOnly();
@@ -1298,8 +1353,15 @@ export function createApp(store: Store, data: GameData, webDir: string, loadBook
             const ch = x.characterId && store.getCharacter(x.characterId);
             if (ch && ch.state.inCombat) { const r = endCombat(ch, data); store.saveCharacter(r.character); pushCharacter(r.character); }
           }
+          // Name what fell (the session recap reads this line).
+          const fallen = new Map<string, number>();
+          for (const x of e.entries) if (x.monster && x.monster.hpCurrent <= 0) {
+            const base = x.monster.name.replace(/ \d+$/, ""); // "Razormane Hunter 2" counts as a Razormane Hunter
+            fallen.set(base, (fallen.get(base) ?? 0) + 1);
+          }
           e = { ...emptyEncounter(), ...(e.timer ? { timer: e.timer } : {}) }; // the turn limit carries over to the next fight
           pushLog(`${acc.name} ends the fight.`, acc.name);
+          if (fallen.size) pushLog(`The party defeats ${[...fallen].map(([n, k]) => (k > 1 ? `${k} × ${n}` : n)).join(", ")}.`, "Table");
           break;
         }
         default: throw new HttpError(400, "Unknown tracker action.");

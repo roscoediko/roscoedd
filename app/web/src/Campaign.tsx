@@ -36,6 +36,7 @@ export function CampaignPage({ ctx }: { ctx: Ctx }) {
           Gear durability (Chapter 6): hits, fumbles and dying wear gear down; broken gear needs repairs
         </label>
       </section>
+      <SessionRecap />
       <Backups />
       <ArtOnDemand />
       <section className="card">
@@ -102,6 +103,93 @@ export function CampaignPage({ ctx }: { ctx: Ctx }) {
 }
 
 /** The DM's OpenAI key (saved on this laptop only) and players' portrait requests waiting for approval. */
+interface Recap { id: string; title: string; text: string; at: number; from: number; to: number; handout?: string }
+/** The session recap: a "Previously on…" drafted from the table log, edited by the DM, shown to everyone; kept as the campaign's journal. */
+function SessionRecap() {
+  const [recaps, setRecaps] = useState<Recap[]>([]);
+  const [draft, setDraft] = useState<{ title: string; text: string; from: number; to: number; lines: number } | null>(null);
+  const [editing, setEditing] = useState<string | null>(null);
+  const [msg, setMsg] = useState("");
+  const [busy, setBusy] = useState(false);
+  const load = () => call<{ recaps: Recap[] }>("/recaps").then((r) => setRecaps(r.recaps)).catch(() => {});
+  useEffect(() => { load(); }, []);
+  const write = async () => {
+    setMsg("");
+    try { setDraft(await call("/recaps/draft")); } catch (e) { setMsg((e as Error).message); }
+  };
+  const save = async (show: boolean) => {
+    if (!draft) return;
+    setBusy(true);
+    try {
+      await call("/recaps", "POST", { title: draft.title, text: draft.text, from: draft.from, to: draft.to, show });
+      setDraft(null);
+      setMsg(show ? "Saved to the journal and shown to everyone." : "Saved to the journal.");
+      load();
+    } catch (e) { setMsg((e as Error).message); } finally { setBusy(false); }
+  };
+  const act = async (fn: () => Promise<unknown>, done: string) => {
+    setBusy(true);
+    try { await fn(); setMsg(done); load(); } catch (e) { setMsg((e as Error).message); } finally { setBusy(false); }
+  };
+  const day = (t: number) => new Date(t).toLocaleDateString([], { dateStyle: "medium" });
+  return (
+    <section className="card recap">
+      <h3>📜 Session recap</h3>
+      <p className="small muted">At the end of the night, the app drafts a "Previously on…" from the table log since your last recap: where the party went, who they met, the fights, quests, treasure, levels and close calls. Edit it, then show it at the start of the next session. Every recap is kept here as the campaign's journal.</p>
+      {!draft ? (
+        <button className="primary small" onClick={write}>✍ Write this session's recap</button>
+      ) : (
+        <div className="stack recap-draft">
+          <p className="small muted">Drafted from {draft.lines} log line{draft.lines === 1 ? "" : "s"}{draft.lines ? `, ${day(draft.from)}` : ""}. Change anything you like.</p>
+          <input value={draft.title} onChange={(e) => setDraft({ ...draft, title: e.target.value })} aria-label="Recap title" />
+          <textarea rows={10} value={draft.text} onChange={(e) => setDraft({ ...draft, text: e.target.value })} aria-label="Recap text" />
+          <div className="row wrap">
+            <button className="primary small" disabled={busy || !draft.text.trim()} onClick={() => save(true)}>Save and show everyone</button>
+            <button className="small" disabled={busy || !draft.text.trim()} onClick={() => save(false)}>Save to the journal</button>
+            <button className="small ghost" onClick={() => setDraft(null)}>Cancel</button>
+          </div>
+        </div>
+      )}
+      {recaps.length > 0 && (
+        <details>
+          <summary className="small">The journal ({recaps.length} recap{recaps.length === 1 ? "" : "s"})</summary>
+          {[...recaps].reverse().map((r) => (
+            <div key={r.id} className="recap-entry">
+              {editing === r.id ? (
+                <RecapEditor r={r} busy={busy} onSave={(title, text) => act(async () => { await call(`/recaps/${r.id}`, "POST", { title, text }); setEditing(null); }, "Recap saved.")} onCancel={() => setEditing(null)} />
+              ) : (
+                <>
+                  <div className="row between wrap">
+                    <strong>{r.title} <span className="muted small">· {day(r.at)}</span></strong>
+                    <span className="row">
+                      <button className="small ghost" disabled={busy} onClick={() => act(() => call(`/recaps/${r.id}/show`, "POST"), "Shown to everyone.")}>Show</button>
+                      <button className="small ghost" disabled={busy} onClick={() => setEditing(r.id)}>Edit</button>
+                      <button className="small ghost" disabled={busy} onClick={() => window.confirm(`Delete "${r.title}" from the journal?`) && act(() => call(`/recaps/${r.id}`, "DELETE"), "Deleted.")}>Delete</button>
+                    </span>
+                  </div>
+                  <p className="small recap-text">{r.text}</p>
+                </>
+              )}
+            </div>
+          ))}
+        </details>
+      )}
+      {msg && <p className="small">{msg}</p>}
+    </section>
+  );
+}
+function RecapEditor({ r, busy, onSave, onCancel }: { r: Recap; busy: boolean; onSave: (title: string, text: string) => void; onCancel: () => void }) {
+  const [title, setTitle] = useState(r.title);
+  const [text, setText] = useState(r.text);
+  return (
+    <div className="stack">
+      <input value={title} onChange={(e) => setTitle(e.target.value)} aria-label="Recap title" />
+      <textarea rows={8} value={text} onChange={(e) => setText(e.target.value)} aria-label="Recap text" />
+      <div className="row"><button className="primary small" disabled={busy || !text.trim()} onClick={() => onSave(title, text)}>Save</button><button className="small ghost" onClick={onCancel}>Cancel</button></div>
+    </div>
+  );
+}
+
 /** Backups: the whole table in one file the DM keeps somewhere safe, put back on this laptop or a new one. */
 function Backups() {
   const [kept, setKept] = useState<{ name: string; size: number; at: number }[]>([]);
