@@ -2,7 +2,7 @@
 """Paint the item icons with OpenAI's image API.
 
 Reads the list in art/ITEM_ICONS.md (the `name` | description tables), asks the API for each icon in one shared
-style, shrinks it to 256 x 256 and saves app/web/src/icons/<name>.png, where the app picks it up in place of the
+style, shrinks it to 256 x 256 and saves app/web/src/icons/<name>.webp (small enough for phones), where the app picks it up in place of the
 drawn icon. Icons that already exist are skipped unless --force. The full-size originals go to art/icons-full/
 (not committed).
 
@@ -59,8 +59,9 @@ def save_icon(png_bytes: bytes, name: str, size: int = 256) -> Path:
     left, top = (img.width - side) // 2, (img.height - side) // 2
     img = img.crop((left, top, left + side, top + side)).resize((size, size), Image.LANCZOS)
     OUT.mkdir(parents=True, exist_ok=True)
-    path = OUT / f"{name}.png"
-    img.save(path, optimize=True)
+    path = OUT / f"{name}.webp"
+    img.save(path, "WEBP", quality=88, method=6)
+    (OUT / f"{name}.png").unlink(missing_ok=True)
     return path
 
 
@@ -115,7 +116,7 @@ def main():
         if unknown:
             raise SystemExit(f"Not in the list: {', '.join(unknown)}")
         icons = [(n, d) for n, d in icons if n in want]
-    todo = [(n, d) for n, d in icons if a.force or not (OUT / f"{n}.png").exists()]
+    todo = [(n, d) for n, d in icons if a.force or not ((OUT / f"{n}.webp").exists() or (OUT / f"{n}.png").exists())]
     print(f"{len(icons)} icons listed, {len(todo)} to make ({a.model}, {a.quality}).")
     if a.list:
         for n, d in todo:
