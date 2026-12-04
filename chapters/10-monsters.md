@@ -83,13 +83,13 @@ The zones from Chapter 8, with their locations and the monster families that bel
 | Elwynn Forest | 1–3 | forest, farmland, cave | Kobolds, Wolves, Defias Brotherhood, Gnolls, Murlocs, Boars, Bears, Spiders |
 | Dun Morogh | 1–3 | snow, mountains, cave | Troggs, Trolls, Wolves, Bears, Kobolds, Yetis and Wendigos |
 | Teldrassil | 1–3 | forest, cave | Furbolgs, Spiders, Big Cats, Wolves |
-| Durotar | 1–3 | desert, coast, cave | Scorpids, Boars, Quilboar, Harpies, Murlocs |
+| Durotar | 1–3 | desert, coast, cave | Scorpids, Boars, Quilboar, Harpies, Murlocs, The Burning Blade |
 | Tirisfal Glades | 1–3 | undead, farmland, forest | The Scourge, Scarlet Crusade, Spiders, Wolves, Murlocs |
 | Mulgore | 1–3 | grassland, mountains | Wolves, Quilboar, Gnolls, Harpies, Boars, Big Cats |
 | Westfall | 4–7 | farmland, coast, cave | Defias Brotherhood, Gnolls, Murlocs, Boars, Kobolds |
 | Loch Modan | 4–7 | mountains, cave, coast | Troggs, Kobolds, Bears, Boars, Murlocs |
 | Darkshore | 4–7 | coast, forest, ruins | Furbolgs, Highborne Spirits, Murlocs, Bears, Spiders |
-| The Barrens | 4–7 | grassland, desert | Quilboar, Centaurs, Harpies, Raptors, Hyenas, Boars, Scorpids, Big Cats |
+| The Barrens | 4–7 | grassland, desert | Quilboar, Centaurs, Harpies, Raptors, Hyenas, Boars, Scorpids, Big Cats, The Burning Blade |
 | Silverpine Forest | 4–7 | forest, coast, undead | Wolves, Gnolls, Murlocs, The Scourge, Spiders |
 | Redridge Mountains | 5–9 | mountains, forest, farmland | Gnolls, Murlocs, Kobolds, Spiders, Boars, Bears |
 | Stonetalon Mountains | 5–9 | mountains, forest | Venture Company, Harpies, Spiders, Elementals |
@@ -566,6 +566,24 @@ Each family lists its **locations**, its **levels**, its creature **type**, its 
 | Prince Raze | rare | 10–20 | Demon | | *Whip of fel* (fire). **Corruption.** When he hits, the target makes a Spirit save or can't regain hit points until the end of its next turn. |
 
 **Hooks:** Trees with green-black sap, and a smell of sulfur. · A summoning circle, half drawn. · Satyrs dance around a corrupted moonwell.
+
+### The Burning Blade
+
+*Orcs who never let go of the demons' gift. They hide in caves and under Orgrimmar, burn fel candles, and plot to give the Horde back to the Legion.*
+
+**Locations:** cave, desert, grassland, volcanic · **Levels:** 1–10 · **Allies:** The Burning Legion
+
+| Monster | Role | Levels | Type | Where | Abilities |
+|---|---|---|---|---|---|
+| Burning Blade Acolyte | minion | 1–6 | Humanoid | | *Ritual knife* (piercing). **Last Offering.** When it drops, one ally within 30 ft gains temporary hit points equal to a quarter of its turn damage. |
+| Vile Familiar | minion | 1–6 | Demon | | *Firebolt* (fire, ranged). **Bound Servant.** When the cultist who called it drops, it vanishes at the end of its next turn. |
+| Burning Blade Cultist | skirmisher | 2–8 | Humanoid | | *Curved dagger* (slashing). **Searing Cut.** A hit against a Bloodied creature deals extra fire damage equal to a quarter of its turn damage. |
+| Burning Blade Felsworn | brute | 3–10 | Humanoid | | *Fel-etched axe* (slashing). **Blood Oath.** While Bloodied, its hits deal extra fire damage equal to a quarter of its turn damage. |
+| Searing Blade Warlock | caster | 4–10 | Humanoid | | *Staff* (bludgeoning). **Shadow Bolt** (bolt, shadow). **Call Familiar.** Once per fight, as a bonus action, a Vile Familiar appears within 10 ft of it. |
+| Burning Blade Enforcer | leader | 4–10 | Humanoid | | *Spiked mace* (bludgeoning). **Hold the Circle.** Reaction: when a creature within 5 ft attacks one of its allies, it makes one weapon attack against that creature. |
+| Gazz'uz | rare | 3–8 | Humanoid | cave | *Fel-forged dagger* (shadow). **Demon's Bargain.** The first time he is Bloodied, a Vile Familiar appears beside him and he regains hit points equal to his turn damage. |
+
+**Hooks:** Green candlelight at the back of a cave that should be empty. · A grunt off duty wears a curved dagger he didn't buy in the Drag. · Chanting under the floor of an Orgrimmar storeroom.
 
 ### Furbolgs
 

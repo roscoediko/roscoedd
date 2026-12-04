@@ -137,7 +137,7 @@ ${pageRules}
     <h1 class="cover-title">Heroes<br><span>of</span><br>Azeroth</h1>
     <div class="cover-rule"></div>
     <div class="cover-sub">The fifth edition (2024) rules, rebuilt for the races, classes, talents, professions and monsters of Azeroth before the Burning Crusade</div>
-    <div class="cover-bottom">Levels 1–20 · Nine classes · Eight races · Thirty-three monster families</div>
+    <div class="cover-bottom">Levels 1–20 · Nine classes · Eight races · Thirty-four monster families</div>
   </div>
 </section>
 <section class="front">

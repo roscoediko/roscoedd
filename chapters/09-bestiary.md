@@ -119,7 +119,7 @@ These guidelines come from the simulations. A **day** means three fights and a b
 
 **Mixing it up.** A Classic pull is rarely four identical monsters. Mix one or two **casters** (who use Slow Casts the party can interrupt), a **healer**, and melee brutes. Casters and healers make interrupts and crowd control matter.
 
-**Ready-made monsters.** Chapter 10 has 33 monster families sorted by location, each with brutes, casters, healers and leaders built on this table, and a step-by-step encounter builder based on these numbers.
+**Ready-made monsters.** Chapter 10 has 34 monster families sorted by location, each with brutes, casters, healers and leaders built on this table, and a step-by-step encounter builder based on these numbers.
 
 ---
 

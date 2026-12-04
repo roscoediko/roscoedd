@@ -14,7 +14,7 @@
 10. ✅ Chapter 9: Bestiary (level-based monster table, grades, encounter building, boss template, SRD conversion)
 10b. ✅ Chapter 8: The World (reputation marks, zones, dungeons, raids, tier sets, loot guidelines, monster conversion, travel, optional PvP)
 11. ✅ Structured class data and the companion app (`app/`): character sheets, combat tracker, level-up, loot, professions, bags, encounter generator
-11b. ✅ Chapter 10: Monsters of Azeroth (33 families, roles, simulator-calibrated encounter budget)
+11b. ✅ Chapter 10: Monsters of Azeroth (34 families, roles, simulator-calibrated encounter budget)
 12. ◐ Publish: ✅ rulebook PDF (`tools/book/`); ⬜ Homebrewery version
 
 ## Open Design Questions

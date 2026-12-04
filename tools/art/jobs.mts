@@ -58,7 +58,7 @@ const addItem = (name: string, ref?: string) => {
 for (const s of shopItems(d)) addItem(s.name.replace(/ \(\d+\)$/, ""), s.ref);
 for (const c of catalog(d)) addItem(c.name, c.ref);
 for (const m of MATERIALS) addItem(m.name, `mat:${m.id}`);
-for (const p of d.professions) for (const r of p.recipes) if (!isGearRecipe(r) && !/^(Chest|Weapon|Cloak|Boots|Bracers or Gloves):/.test(r.name)) for (const o of recipeOutputs(d, r)) addItem(o.name, o.ref);
+for (const p of d.professions) for (const r of p.recipes) if (!isGearRecipe(r) && !/^(Chest|Weapon|Cloak|Boots|Gloves|Bracers or Gloves):/.test(r.name)) for (const o of recipeOutputs(d, r)) addItem(o.name, o.ref);
 for (const cls of Object.values(d.classes)) for (const kit of ["a"] as const) for (const it of startingGear(cls as any, kit, undefined, d).inventory) addItem(it.name, it.ref);
 for (const ch of DEFIAS.chapters) for (const e of ch.encounters) for (const foe of e.foes) for (const dr of foe.drops ?? []) addItem(dr.name, dr.ref);
 const icons: Job[] = [...items.entries()].map(([slug, it]) => ({

@@ -33,4 +33,4 @@ What changes is how characters work. A warrior here doesn't feel like a D&D figh
 - **Chapter 7: Ability Index.** Keywords, abilities by role, and every class ability in one place.
 - **Chapter 8: The World of Azeroth.** Reputation, zones and dungeons, loot, travel, and the GM's view of the world.
 - **Chapter 9: Bestiary.** How to build any monster by level, monster grades, bosses, and converting SRD monsters.
-- **Chapter 10: Monsters of Azeroth.** Thirty-three monster families by location, and a step-by-step encounter builder.
+- **Chapter 10: Monsters of Azeroth.** Thirty-four monster families by location, and a step-by-step encounter builder.

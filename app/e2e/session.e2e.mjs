@@ -327,6 +327,11 @@ async function generateFight(level, label) {
   // Wait for all of them ("Added N monsters to the fight").
   const added = Number((await until(async () => (await dm.locator(".encgen").innerText()).match(/Added (\d+) monsters/)?.[1], 8000)) || 1);
   const ms = await until(async () => { const m = await monsters(); return m.length >= added && m; }, 8000) || await monsters();
+  // New monsters wait on the GM layer: the DM reveals them as the fight starts.
+  const reveal = dm.locator("button", { hasText: "Reveal all monsters" });
+  check(`${label}: new monsters start hidden (GM layer), with a Reveal all button`, await until(() => reveal.isVisible(), 4000) && (await monsters()).every((m) => m.monster.hidden));
+  await reveal.click();
+  check(`${label}: Reveal all shows them to the players`, await until(async () => (await monsters()).every((m) => !m.monster.hidden), 6000));
   say(`${label}: the DM generates a fight in ${zone}, rated ${rating || "?"}: ${ms.length} monsters.`);
   check(`${label}: the monsters join the turn order`, ms.length > 0, ms.map((m) => `${m.name} (HP ${m.monster.hp}, AC ${m.monster.ac})`).join(", "));
   for (const m of ms) say(`${m.name}: level ${m.monster.level} ${m.monster.grade}, HP ${m.monster.hp}, AC ${m.monster.ac}, attacks ${m.monster.attacks.map((a) => `${a.name} +${a.bonus} ${a.damage}`).join("; ")}`);

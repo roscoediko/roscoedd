@@ -60,6 +60,10 @@ export function Battle({ ctx }: { ctx: Ctx }) {
             }}>End fight</button>
           )}
           <button className="ghost" onClick={() => setLoot({ sources: lootSources(entries), party: entries.filter((x) => x.characterId).map((x) => x.characterId!) })}>Loot</button>
+          {entries.some((x) => x.monster?.hidden && x.monster.hpCurrent > 0) && (
+            <button className="primary" title="Move every hidden monster from the GM layer onto the map for the players"
+              onClick={async () => { for (const x of entries.filter((y) => y.monster?.hidden)) await op({ op: "monster", key: x.key, hidden: false }); }}>👁 Reveal all monsters</button>
+          )}
         </div>
         {loot && <LootDialog ctx={ctx} initial={loot.sources} partyIds={loot.party} onClose={() => setLoot(null)} />}
         {error && <p className="error">{error}</p>}
