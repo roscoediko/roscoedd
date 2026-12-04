@@ -25,12 +25,16 @@ Own token picture
 
 PNG or JPEG, up to 5 MB. Tokens are cut to a circle, so keep the face in the middle.
 
+🎨 Paint a portrait
+
+🖨 Printable sheet
+
 Strength
 +2
 14
 Agility
 +1
-12
+13
 Stamina
 +3
 16
@@ -38,20 +42,20 @@ Intellect
 -1
 8
 Spirit
-+3
-16
++2
+15
 Presence
 +0
 10
 Proficiency +2
 HP 30
-Mana 17
-Technique +5, DC 13
+Mana 16
+Technique +4, DC 12
 Armor Class 16
 
 Chain shirt 13 · Agility +1 · Shield +2
 
-Wearing: Chain shirtShieldMaceSentry's Ring of the Wolf
+Wearing: Chain shirtShieldMaceFine Cloak of the Tiger
 
 Racial traits
 
@@ -67,7 +71,7 @@ Saving throws
 ○ Agility +1
 ● Stamina +5
 ○ Intellect -1
-● Spirit +5
+● Spirit +4
 ○ Presence +0
 Skills
 ○ Athletics +2
@@ -79,11 +83,11 @@ Skills
 ○ Investigation -1
 ● Nature +1
 ● Religion +1
-○ Animal Handling +3
-● Insight +5
-● Medicine +5
-● Perception +5
-○ Survival +3
+○ Animal Handling +2
+● Insight +4
+● Medicine +4
+● Perception +4
+○ Survival +2
 ○ Deception +0
 ○ Intimidation +0
 ○ Performance +0
@@ -99,7 +103,7 @@ Tinderbox
 Waterskin
 Hempen rope (50 ft)
 Refreshing spring water ×4
-Broken fang
+Minor Healing Potion
 Torch
 Leather armor
 Manage inventory and shop

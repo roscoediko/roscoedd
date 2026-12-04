@@ -26,6 +26,10 @@ Own token picture
 
 PNG or JPEG, up to 5 MB. Tokens are cut to a circle, so keep the face in the middle.
 
+🎨 Paint a portrait
+
+🖨 Printable sheet
+
 Strength
 +1
 12
@@ -33,8 +37,8 @@ Agility
 +3
 17
 Stamina
-+3
-16
++2
+15
 Intellect
 -1
 8
@@ -45,14 +49,14 @@ Presence
 +0
 10
 Proficiency +2
-HP 27
+HP 24
 Mana 9
 Technique +5, DC 13
 Armor Class 15
 
 Chain shirt 13 · Agility +2
 
-Wearing: Chain shirtHandaxeShortbowRough Talisman of Stamina
+Wearing: Chain shirtHandaxeShortbow
 
 Racial traits
 Regeneration: +1 HP at the start of your turn while Bloodied
@@ -60,11 +64,11 @@ Beast Slaying: +1d4 damage to a Beast once per turn; advantage tracking Beasts
 Reroll 1s on bow and thrown damage dice
 Attacks
 Handaxe	+3	1d6 + 1 slashing	Light, Thrown (20/60), Reroll 1s on damage
-Shortbow	+6	1d6 + 3 piercing	Ammunition (80/320), Two-Handed, Rough arrow (59), Reroll 1s on damage
+Shortbow	+6	1d6 + 3 piercing	Ammunition (80/320), Two-Handed, Rough arrow (58), Reroll 1s on damage
 Saving throws
 ○ Strength +1
 ● Agility +5
-○ Stamina +3
+○ Stamina +2
 ○ Intellect -1
 ● Spirit +3
 ○ Presence +0
@@ -92,13 +96,14 @@ Coins and items
 2g 20c
 
 Shortbow
-Rough arrow ×59
+Rough arrow ×58
 Bedroll
 Mess kit
 Tinderbox
 Waterskin
 Hempen rope (50 ft)
-Glaive
+Torn hide scrap
+Scout's Throwing axe of Intellect
 Torch
 Leather armor
 Manage inventory and shop

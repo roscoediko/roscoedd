@@ -26,6 +26,10 @@ Own token picture
 
 PNG or JPEG, up to 5 MB. Tokens are cut to a circle, so keep the face in the middle.
 
+🎨 Paint a portrait
+
+🖨 Printable sheet
+
 Strength
 +3
 17
@@ -37,10 +41,10 @@ Stamina
 15
 Intellect
 -1
-9
+8
 Spirit
 +1
-12
+13
 Presence
 +0
 10
@@ -52,7 +56,7 @@ Armor Class 19
 
 Banded mail 17 · Shield +2
 
-Wearing: Banded mailLongswordThrowing knifeRough Shield of Intellect
+Wearing: Banded mailShieldLongswordThrowing knifeWorn Pants of the Wolf
 
 Racial traits
 Advantage on saves to avoid or end Stunned (Hardiness)
@@ -89,7 +93,7 @@ Skills
 ○ Persuasion +0
 Coins and items
 
-50s 40c
+50s 42c
 
 Throwing knives ×4
 Bedroll
@@ -97,8 +101,7 @@ Mess kit
 Tinderbox
 Waterskin
 Hempen rope (50 ft)
-Torn hide scrap ×2
-Shield
+Splintered tusk
 Torch
 Chain mail
 Manage inventory and shop
