@@ -12,7 +12,7 @@ Techniques
 Talents
 Rest
 Inventory
-Professions
+Downtime
 Sheet
 Features
 Pictures
@@ -89,8 +89,8 @@ Coins and items
 
 Throwing knives ×4
 Explorer's pack
-Broken fang
-Sentry's Longsword
+Torn pouch
+Ridge Hand cannon of Healing
 Torch
 Chain mail
 Manage inventory and shop

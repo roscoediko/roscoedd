@@ -12,7 +12,7 @@ Techniques
 Talents
 Rest
 Inventory
-Professions
+Downtime
 Sheet
 Features
 Pictures
@@ -32,7 +32,7 @@ Agility
 12
 Stamina
 +2
-15
+14
 Intellect
 +3
 17
@@ -89,11 +89,11 @@ Skills
 ● Persuasion +2
 Coins and items
 
-2g 30c
+2g 31c
 
 Scholar's pack
 Small soul pouch
-Broken fang
+Scout's Sling
 Torch
 Apprentice's wand
 Manage inventory and shop

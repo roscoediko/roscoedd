@@ -141,7 +141,7 @@ async function signUp(browser, name, pin, opts) {
   const ctx = await browser.newContext(opts ?? { viewport: { width: 1360, height: 900 } });
   const p = await ctx.newPage();
   p.on("pageerror", (e) => errors.push(`${name}: ${e.message}`));
-  p.on("dialog", (d) => d.accept());
+  p.on("dialog", (d) => d.accept(d.type() === "prompt" ? d.defaultValue() : undefined));
   await p.goto(B);
   await p.locator("button.link").click();
   const i = p.locator("form input");
@@ -403,6 +403,7 @@ async function attackWindow(pc, m, opts = {}) {
 
 const resOf = async (pc) => (await getChar(pc)).state.resource;
 const turnStarts = {}; // player → { res, hp } at the end of their last turn, for start-of-turn checks
+const regenSeen = {}; // player → how many Troll Regeneration lines their table log showed
 
 async function playerTurn(pc, round, label) {
   const p = P[pc.player];
@@ -433,7 +434,12 @@ async function playerTurn(pc, round, label) {
       const want = last.spent ? (pc.classId === "shaman" || pc.classId === "priest" ? Math.max(1, Math.floor(full / 2)) : 0) : full;
       same(`${label}: ${pc.name}'s Mana at the start of the turn (${last.spent ? "spent Mana last turn" : "didn't spend Mana"})`, c.state.resource, Math.min(sheetMax, last.res + want));
     }
-    if (pc.race === "Troll" && last.hp > 0 && last.hp <= last.hpMax / 2) same(`${label}: ${pc.name} regenerates 1 HP while Bloodied`, c.state.hp, Math.min(last.hpMax, last.hp + 1));
+    // Troll Regeneration: the table log says so as the turn starts (allies may have healed them meanwhile).
+    if (pc.race === "Troll" && last.hp > 0 && last.hp <= last.hpMax / 2) {
+      const n = (await p.locator("text=/regenerates 1 HP \\(Troll Regeneration\\)/").count());
+      check(`${label}: ${pc.name} regenerates 1 HP at the start of the turn while Bloodied`, n > (regenSeen[pc.player] ?? 0), `${n} in the table log`);
+      regenSeen[pc.player] = n;
+    }
   }
   if (c.state.hp <= 0) {
     await d.locator("button", { hasText: "Roll death save" }).click();
