@@ -1,5 +1,6 @@
 Heroes of Azeroth
 Map
+Rules
 📜
 🔔
 Noor
@@ -24,6 +25,10 @@ Map token
 Own token picture
 
 PNG or JPEG, up to 5 MB. Tokens are cut to a circle, so keep the face in the middle.
+
+🎨 Paint a portrait
+
+🖨 Printable sheet
 
 Strength
 -1
@@ -92,7 +97,7 @@ Skills
 ○ Persuasion +1
 Coins and items
 
-1g 55s 20c
+1g 55s 19c
 
 Daggers ×2
 Throwing knives ×6
@@ -107,8 +112,8 @@ Candle ×5
 Tinderbox
 Hempen rope (50 ft)
 Flash Powder ×2
-Splintered tusk
-Polished Warhammer of Strength
+Broken fang
+Bandit's Morningstar
 Torch
 Leather armor
 Manage inventory and shop

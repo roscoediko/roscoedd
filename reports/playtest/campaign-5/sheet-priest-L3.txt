@@ -1,5 +1,6 @@
 Heroes of Azeroth
 Map
+Rules
 📜
 🔔
 Sign out
@@ -24,6 +25,10 @@ Own token picture
 
 PNG or JPEG, up to 5 MB. Tokens are cut to a circle, so keep the face in the middle.
 
+🎨 Paint a portrait
+
+🖨 Printable sheet
+
 Strength
 +2
 14
@@ -35,7 +40,7 @@ Stamina
 16
 Intellect
 +1
-12
+13
 Spirit
 +2
 15
@@ -50,7 +55,7 @@ Armor Class 13
 
 Inner Fire 13 · Agility +0
 
-Wearing: Robe or vestmentsMaceLesser magic wand
+Wearing: Robe or vestmentsMaceLesser magic wandScout's Cape of the Gorilla
 
 Racial traits
 
@@ -90,7 +95,7 @@ Skills
 ○ Persuasion -1
 Coins and items
 
-1g 50s 30c
+1g 50s 29c
 
 Holy symbol
 Blanket
@@ -102,8 +107,7 @@ Censer
 Vestments
 Waterskin
 Refreshing spring water ×4
-Broken fang
-Polished Dart of Strength
+Matted fur
 Torch
 Apprentice's wand
 Manage inventory and shop

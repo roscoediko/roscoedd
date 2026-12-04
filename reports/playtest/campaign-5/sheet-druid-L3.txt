@@ -1,5 +1,6 @@
 Heroes of Azeroth
 Map
+Rules
 📜
 🔔
 Lena
@@ -25,9 +26,13 @@ Own token picture
 
 PNG or JPEG, up to 5 MB. Tokens are cut to a circle, so keep the face in the middle.
 
+🎨 Paint a portrait
+
+🖨 Printable sheet
+
 Strength
 +0
-10
+11
 Agility
 +2
 15
@@ -47,11 +52,11 @@ Proficiency +2
 HP 24
 Mana 17
 Technique +5, DC 13
-Armor Class 17
+Armor Class 15
 
-Reinforced leather 12 · Agility +2 · Shield +2 · Quickness +1
+Reinforced leather 12 · Agility +2 · Quickness +1
 
-Wearing: Reinforced leatherQuarterstaffBandit's Shield of Sorcery
+Wearing: Reinforced leatherQuarterstaffBandit's Amulet of the Tiger
 
 Racial traits
 
@@ -90,7 +95,7 @@ Skills
 ○ Persuasion -1
 Coins and items
 
-1g 55s 22c
+1g 55s 19c
 
 Dagger
 Sprig of mistletoe (druidic focus)
@@ -101,6 +106,7 @@ Waterskin
 Hempen rope (50 ft)
 Refreshing spring water ×4
 Torn hide scrap
+Cracked claw
 Torch
 Leather armor
 Manage inventory and shop
