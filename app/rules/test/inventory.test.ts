@@ -1,8 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { buy, derive, equip, itemInfo, parsePrice, sell, startingGear, unequip } from "../src";
+import { MAX_INVENTORY, buy, derive, equip, itemInfo, normalizeInventory, parsePrice, sell, startingGear, unequip } from "../src";
 import { data, make } from "./fixtures";
 
 describe("inventory", () => {
+  it("keeps a packrat's 270 different stacks; only a request past the sanity limit is cut", () => {
+    const many = Array.from({ length: 270 }, (_, i) => ({ name: `Trophy ${i}`, qty: 1 }));
+    expect(normalizeInventory(many)).toHaveLength(270);
+    expect(normalizeInventory(Array.from({ length: MAX_INVENTORY + 5 }, (_, i) => `Trophy ${i}`))).toHaveLength(MAX_INVENTORY);
+    expect(normalizeInventory(Array.from({ length: MAX_INVENTORY + 5 }, (_, i) => `Trophy ${i}`), undefined, Infinity)).toHaveLength(MAX_INVENTORY + 5);
+  });
   it("reads Chapter 6 prices", () => {
     expect([parsePrice("7g 50s"), parsePrice("25c"), parsePrice("Raid drop")]).toEqual([75000, 25, null]);
   });

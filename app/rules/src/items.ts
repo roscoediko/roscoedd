@@ -49,8 +49,14 @@ export function wellFedEffects(text: string): BuffEffects {
 
 export const newUid = () => Math.random().toString(36).slice(2, 10);
 
-/** Accepts old saves (plain strings like "4 rations of water") and new item stacks. */
-export function normalizeInventory(raw: unknown, data?: GameData): InventoryItem[] {
+/** Most separate stacks one character may carry: a sanity limit on what a request may send, not a bag size. */
+export const MAX_INVENTORY = 1000;
+
+/**
+ * Accepts old saves (plain strings like "4 rations of water") and new item stacks. `limit` caps what a request
+ * may send; loading a saved character passes Infinity so a big inventory is never cut on restart.
+ */
+export function normalizeInventory(raw: unknown, data?: GameData, limit = MAX_INVENTORY): InventoryItem[] {
   if (!Array.isArray(raw)) return [];
   return raw
     .map((x): InventoryItem | null => {
@@ -78,7 +84,7 @@ export function normalizeInventory(raw: unknown, data?: GameData): InventoryItem
       return null;
     })
     .filter((x): x is InventoryItem => !!x && x.qty > 0)
-    .slice(0, 200);
+    .slice(0, limit);
 }
 
 /** Starting-kit items that are really food or drink ("rations of water"). */

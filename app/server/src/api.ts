@@ -11,7 +11,7 @@ import {
   applyLevelUp, addItem, WORN_SLOTS, formatMoney,
   chooseProfession, advanceProfession, gather, smelt, craft, startProject, workProject, abandonProject, learnRecipe, disenchant, recipeForItem, grantNode, giveDowntime, doDowntime, addRenown,
   ABILITY_IDS, addComboPoints, changeStance, deathSave, derive, endCombat, endTurn, freshState, gainResource,
-  heal, longRest, setTempHp, startingGear, useItem, removeBuff, addBuff, clearBuffs, weaponAttack, normalizeInventory, setTalents, respec, talentProblems,
+  heal, longRest, setTempHp, startingGear, useItem, removeBuff, addBuff, clearBuffs, weaponAttack, normalizeInventory, MAX_INVENTORY, setTalents, respec, talentProblems,
   advance, current, derive as deriveSheet, emptyEncounter, receive, removeEntry, startTurn, tickBuff, toggleEconomy, upsert,
   spendHitDice, eat, lookup, tierFor, buy, sell, newShop, openTo, shopBuys, shopItems, shopView, shopWares, discard, equip, unequip, publicEncounter, spawn, CONDITIONS,
   summon, dismissCompanion, companionHp, changeShards, shift, setAspect, tamePet, mendPet, revivePet,
@@ -511,6 +511,16 @@ export function createApp(store: Store, data: GameData, webDir: string) {
     store.savePlanState(st);
   }
 
+  /** Move the whole table: the map undo history, music and "talking now" stay with the old campaign. */
+  function switchCampaign(id: string) {
+    store.switchTo(id);
+    vtt.resetCampaign();
+    for (const s of sockets) { send(s.ws, { type: "music", playing: null }); send(s.ws, { type: "talking", npc: null }); }
+  }
+
+  // Character routes read the request body first and only then look the character up: the body can take a
+  // while to arrive, and a copy taken before it would undo the DM's loot or damage, bring back a deleted
+  // character, or save it into another campaign after a switch.
   function owned(acc: Account, id: string): Character {
     const c = store.getCharacter(id);
     if (!c || !canSee(acc, c)) throw new HttpError(404, "Character not found.");
@@ -631,7 +641,7 @@ export function createApp(store: Store, data: GameData, webDir: string) {
       const plan = typeof b.plan === "string" ? PLANS.find((x) => x.id === b.plan) : undefined;
       if (b.plan && !plan) throw new HttpError(404, "No such planned campaign.");
       const id = store.createCampaign(String(b.name ?? plan?.title ?? "New campaign"), plan?.id);
-      store.switchTo(id);
+      switchCampaign(id);
       if (plan) importPlan(plan);
       pushLog(`${acc.name} starts a new campaign: ${store.activeCampaign().name}.`, "Table");
       for (const sock of sockets) send(sock.ws, { type: "campaign" });
@@ -642,7 +652,7 @@ export function createApp(store: Store, data: GameData, webDir: string) {
       if (acc.role !== "dm") throw new HttpError(403, "Only the DM switches campaigns.");
       const b = await body(req);
       if (cs[2] === "rename") { store.renameCampaign(cs[1], String(b.name ?? "")); for (const sock of sockets) send(sock.ws, { type: "campaigns" }); return json(200, {}); }
-      try { store.switchTo(cs[1]); } catch (e) { throw new HttpError(404, (e as Error).message); }
+      try { switchCampaign(cs[1]); } catch (e) { throw new HttpError(404, (e as Error).message); }
       for (const c of store.characterList()) if (repairInventory(c, data)) store.saveCharacter(c);
       for (const sock of sockets) send(sock.ws, { type: "campaign" });
       return json(200, {});
@@ -731,8 +741,8 @@ export function createApp(store: Store, data: GameData, webDir: string) {
     // A character's quests: accept, abandon, tick an objective, turn in (or ask the DM to sign it off).
     const cq = path.match(/^\/api\/characters\/([a-f0-9]+)\/quest$/);
     if (cq && method === "POST") {
-      const c = owned(acc, cq[1]);
       const b = await body(req);
+      const c = owned(acc, cq[1]);
       const q = store.getQuests().find((x) => x.id === b.questId);
       const owner = store.listAccounts().find((a) => a.id === c.owner);
       if (!q || (acc.role !== "dm" && !questFor(acc, q) && !c.quests?.[q.id])) throw new HttpError(404, "That quest isn't on your board.");
@@ -1023,13 +1033,17 @@ export function createApp(store: Store, data: GameData, webDir: string) {
       const b = await body(req);
       const changed = new Map<string, Character>();
       const lines = new Map<string, string[]>();
+      const full = new Set<string>();
       const get = (id: string) => changed.get(id) ?? structuredClone(store.getCharacter(id) ?? null);
       for (const g of (Array.isArray(b.items) ? b.items : []).slice(0, 100)) {
         const ch = get(String(g?.characterId));
         const item = normalizeInventory([g?.item], data)[0];
         if (!ch || !item) continue;
         const { uid: _uid, ...rest } = item;
+        const stacks = ch.inventory.length;
         addItem(ch, rest);
+        // Past the limit a saved inventory would be cut on the next edit: refuse a new stack instead.
+        if (ch.inventory.length > stacks && ch.inventory.length > MAX_INVENTORY) { ch.inventory.pop(); full.add(ch.name); continue; }
         changed.set(ch.id, ch);
         lines.set(ch.id, [...(lines.get(ch.id) ?? []), `${item.qty > 1 ? `${item.qty} × ` : ""}${item.name}`]);
       }
@@ -1046,7 +1060,7 @@ export function createApp(store: Store, data: GameData, webDir: string) {
         pushCharacter(ch);
         pushLog(`Loot: ${ch.name} gets ${lines.get(ch.id)!.join(", ")}.`, acc.name);
       }
-      return json(200, { characters: changed.size });
+      return json(200, { characters: changed.size, ...(full.size ? { error: `${[...full].join(", ")} can't carry that many different items; some loot wasn't given.` } : {}) });
     }
     // DM: grant a level to the party (or to the ticked characters). Players then take it with Level up.
     if (path === "/api/party/downtime" && method === "POST") {
@@ -1085,8 +1099,8 @@ export function createApp(store: Store, data: GameData, webDir: string) {
     // A character's pictures: portrait (sheet) and token. Owner or DM; null removes one.
     const pic = path.match(/^\/api\/characters\/([a-f0-9]+)\/pictures$/);
     if (pic && method === "POST") {
-      const c = owned(acc, pic[1]);
       const b = await body(req);
+      const c = owned(acc, pic[1]);
       const next = { ...c };
       for (const key of ["portrait", "tokenImage"] as const) {
         if (b[key] === null) delete next[key];
@@ -1102,9 +1116,9 @@ export function createApp(store: Store, data: GameData, webDir: string) {
     // Take a level: the hit die roll (or the average) and any Ability Score Improvement.
     const lu = path.match(/^\/api\/characters\/([a-f0-9]+)\/levelup$/);
     if (lu && method === "POST") {
+      const b = await body(req);
       const c = owned(acc, lu[1]);
       if (acc.role !== "dm" && !(c.pendingLevels ?? 0)) throw new HttpError(403, "Your DM hasn't granted a level yet.");
-      const b = await body(req);
       let up: Character;
       try {
         up = applyLevelUp(c, data, { hpRoll: b.hpRoll == null || b.hpRoll === "" ? undefined : Number(b.hpRoll), asi: b.asi && typeof b.asi === "object" ? b.asi : undefined });
@@ -1136,8 +1150,8 @@ export function createApp(store: Store, data: GameData, webDir: string) {
     // Paladin Blessings: one creature (1 Mana), or everyone with a Greater Blessing (18th level, 4 Mana).
     const bl = path.match(/^\/api\/characters\/([a-f0-9]+)\/bless$/);
     if (bl && method === "POST") {
-      const pal = owned(acc, bl[1]);
       const b = await body(req);
+      const pal = owned(acc, bl[1]);
       const greater = !!b.greater;
       const targets: string[] = greater ? partyChars().map((x) => x.id) : (Array.isArray(b.targets) ? b.targets.map(String).slice(0, 1) : []);
       if (!targets.length) throw new HttpError(400, "Pick who to bless.");
@@ -1162,8 +1176,8 @@ export function createApp(store: Store, data: GameData, webDir: string) {
     // A heal or buff from one character lands on others (anyone may be the target; the caster must be yours).
     const sup = path.match(/^\/api\/characters\/([a-f0-9]+)\/support$/);
     if (sup && method === "POST") {
-      const caster = owned(acc, sup[1]);
       const b = await body(req);
+      const caster = owned(acc, sup[1]);
       const kind = b.kind === "temp" ? "temp" : b.kind === "buff" ? "buff" : "heal";
       const ids: string[] = Array.isArray(b.targets) ? b.targets.map(String).slice(0, 10) : [];
       const effects = cleanEffects(b.effects);
@@ -1199,9 +1213,10 @@ export function createApp(store: Store, data: GameData, webDir: string) {
     }
     const m = path.match(/^\/api\/characters\/([a-f0-9]+)(\/action)?$/);
     if (m) {
+      const b = m[2] && method === "POST" || !m[2] && method === "PUT" ? await body(req) : undefined;
       const c = owned(acc, m[1]);
       if (m[2] && method === "POST") {
-        const a = await body(req);
+        const a = b;
         // With the initiative tracker running, your reaction comes back when your turn starts, not at End turn.
         const enc = store.getEncounter();
         if (a?.type === "endTurn") a.keepReaction = enc.active && enc.entries.some((x) => x.characterId === c.id);
@@ -1214,7 +1229,6 @@ export function createApp(store: Store, data: GameData, webDir: string) {
         return json(200, { character: r.character, message: r.message });
       }
       if (!m[2] && method === "PUT") {
-        const b = await body(req);
         const updated = { ...c, ...sanitizeChoices(b, data), ...(acc.role === "dm" ? sanitizeGear(b, data) : {}) } as Character;
         if (acc.role !== "dm") updated.talents = c.talents; // players spend points on the Talents tab
         if (acc.role !== "dm") updated.level = c.level; // players gain levels with Level up, once the DM grants one

@@ -201,6 +201,11 @@ export function createVtt({ data, store, broadcast, pushLog, setEncounter, saveC
   const undo: UndoEntry[] = [];
   let justSnapped: UndoEntry | null = null;
   const undoState = () => ({ next: undo.at(-1)?.label ?? null });
+  /** The table moved to another campaign: the old one's map history must not be undone into the new one. */
+  function resetCampaign() {
+    undo.length = 0;
+    justSnapped = null;
+  }
 
   /** Roll an area spell on everyone it covers and apply it: characters' HP and conditions, monsters' on the tracker. */
   function rollArea(s: Scene, t: Template, casterToken?: string) {
@@ -1037,7 +1042,7 @@ export function createVtt({ data, store, broadcast, pushLog, setEncounter, saveC
     if (changed) save(v);
   }
 
-  return { handle, serveAsset, push, onEncounter, placeEncounter, relay, forgetCharacter, passTime };
+  return { handle, serveAsset, push, onEncounter, placeEncounter, relay, forgetCharacter, passTime, resetCampaign };
 }
 
 export type Vtt = ReturnType<typeof createVtt>;
