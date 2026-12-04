@@ -29,3 +29,4 @@ export * from "./vision";
 export * from "./trace";
 export * from "./shops";
 export * from "./downtime";
+export * from "./renown";

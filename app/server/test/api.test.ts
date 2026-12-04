@@ -172,6 +172,10 @@ describe("server", () => {
     const worked = (await act({ type: "downtime", activity: "work", total: 13, nat: 11 })).json.character;
     expect(worked.downtime.days).toBe(0);
     expect((await act({ type: "downtime", activity: "work", total: 13, nat: 11 })).status).toBe(409); // no days left
+    // Renown: the DM awards marks; players can't.
+    expect((await act({ type: "renown", faction: "argent-dawn", marks: 2 })).status).toBe(403);
+    const rep = (await act({ type: "renown", faction: "argent-dawn", marks: 3 }, dm)).json.character;
+    expect(rep.renown["argent-dawn"]).toBe(3);
     expect((await act({ type: "learnRecipe", recipeId: "flask-of-the-titans" })).status).toBe(400);
     expect((await act({ type: "teachRecipe", recipeId: "flask-of-the-titans" })).status).toBe(403);
   });

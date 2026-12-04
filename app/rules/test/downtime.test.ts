@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { bandOf, doDowntime, giveDowntime, petTrickLimit, type Character } from "../src";
+import { addRenown, bandOf, doDowntime, giveDowntime, perksAt, petTrickLimit, renownOf, RENOWN_FACTIONS, standingOf, startingRenown, type Character } from "../src";
 import { data, make } from "./fixtures";
 
 const withDays = (c: Character, days: number) => giveDowntime(c, days).character;
@@ -30,10 +30,10 @@ describe("downtime (Chapter 5)", () => {
   it("reputation: 1 mark, 2 on a great success, once per faction per 5 days", () => {
     let c = withDays(make("rogue", 2, {}), 10);
     c = doDowntime(c, data, "reputation", { faction: "Stormwind" }, roll(13)).character;
-    expect(c.downtime!.reputation).toEqual({ Stormwind: 1 });
+    expect(renownOf(c, data).stormwind).toBe(9); // a human starts Honored (8) with Stormwind
     expect(doDowntime(c, data, "reputation", { faction: "Stormwind" }, roll(25)).error).toMatch(/5 downtime days/);
     c = doDowntime(c, data, "reputation", { faction: "Ironforge" }, roll(25)).character;
-    expect(c.downtime!.reputation).toEqual({ Stormwind: 1, Ironforge: 2 });
+    expect([renownOf(c, data).stormwind, renownOf(c, data).ironforge]).toEqual([9, 5]); // Ironforge from Friendly (3)
     c = doDowntime(c, data, "work", {}, roll(12)).character; // 5 days since Stormwind now
     expect(doDowntime(c, data, "reputation", { faction: "Stormwind" }, roll(13)).error).toBeUndefined();
   });
@@ -55,7 +55,7 @@ describe("downtime (Chapter 5)", () => {
     const c = withDays(make("warrior", 2, {}, { money: 100 }), 5);
     expect(doDowntime(c, data, "arena", {}, roll(13)).character.money).toBe(100 - 10 + 30);
     const great = doDowntime(c, data, "arena", {}, roll(25)).character;
-    expect([great.money, great.downtime!.reputation]).toEqual([100 - 10 + 60, { "Steamwheedle Cartel": 1 }]);
+    expect([great.money, renownOf(great, data).steamwheedle, renownOf(great, data).bloodsail]).toEqual([100 - 10 + 60, 1, -1]); // rivals
     const out = doDowntime(c, data, "arena", {}, roll(2)).character;
     expect(out.state.buffs.some((b) => b.name === "Bruised")).toBe(true);
     expect(out.state.hitDiceSpent).toBe(1);
@@ -92,5 +92,27 @@ describe("downtime (Chapter 5)", () => {
     for (let i = 0; i < 10; i++) c = doDowntime(c, data, "learn", { text: "Thalassian" }).character;
     expect(c.money).toBe(1000);
     expect(c.downtime!.log.at(-1)!.text).toMatch(/proficient with Thalassian/);
+  });
+});
+
+describe("renown (Chapter 8)", () => {
+  it("starts from race and class: own city Honored, faction cities Friendly, the other side Hostile, the class order Friendly", () => {
+    const r = startingRenown({ race: "tauren", classId: "shaman" }, data);
+    expect([r["thunder-bluff"], r.orgrimmar, r.stormwind, r["earthen-ring"]]).toEqual([8, 3, -4, 3]);
+    expect(startingRenown({ race: "gnome", classId: "mage" }, data)).toMatchObject({ gnomeregan: 8, ironforge: 3, undercity: -4, "kirin-tor": 3 });
+    expect(startingRenown({ race: "night-elf", classId: "druid" }, data)["cenarion-circle"]).toBe(3);
+  });
+  it("standings and perks by score", () => {
+    expect([-12, -5, -1, 0, 3, 8, 16, 26].map(standingOf)).toEqual(["Hated", "Hostile", "Unfriendly", "Neutral", "Friendly", "Honored", "Revered", "Exalted"]);
+    const ironforge = RENOWN_FACTIONS.find((f) => f.id === "ironforge")!;
+    expect(perksAt(ironforge, 8)).toEqual([ironforge.perks[0], ironforge.perks[1]]);
+  });
+  it("marks add up; a new standing is announced; rivals lose what you gain", () => {
+    let c = make("warrior", 1, {});
+    let r = addRenown(c, data, "steamwheedle", 3);
+    expect(r.message).toMatch(/Friendly, new standing/);
+    c = r.character;
+    expect([renownOf(c, data).steamwheedle, renownOf(c, data).bloodsail]).toEqual([3, -3]);
+    expect(addRenown(c, data, "nobody", 1).error).toBeTruthy();
   });
 });

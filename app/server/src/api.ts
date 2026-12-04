@@ -8,7 +8,7 @@ import { WebSocketServer, type WebSocket } from "ws";
 import {
   arrange, buyBag, equipBag, unequipBag, moveCell,
   applyLevelUp, addItem, WORN_SLOTS, formatMoney,
-  chooseProfession, advanceProfession, gather, smelt, craft, startProject, workProject, abandonProject, learnRecipe, disenchant, recipeForItem, grantNode, giveDowntime, doDowntime,
+  chooseProfession, advanceProfession, gather, smelt, craft, startProject, workProject, abandonProject, learnRecipe, disenchant, recipeForItem, grantNode, giveDowntime, doDowntime, addRenown,
   ABILITY_IDS, addComboPoints, changeStance, deathSave, derive, endCombat, endTurn, freshState, gainResource,
   heal, longRest, setTempHp, startingGear, useItem, removeBuff, addBuff, clearBuffs, weaponAttack, normalizeInventory, setTalents, respec, talentProblems,
   advance, current, derive as deriveSheet, emptyEncounter, receive, removeEntry, startTurn, tickBuff, toggleEconomy, upsert,
@@ -215,6 +215,10 @@ function applyAction(c: Character, data: GameData, a: any, acc: Account): Result
     case "grantDowntime":
       if (acc.role !== "dm") throw new HttpError(403, "Only the DM can grant downtime.");
       return giveDowntime(c, a.days == null ? 1 : n(a.days));
+    case "renown":
+      // The DM awards (or takes away) reputation marks with a faction (Chapter 8).
+      if (acc.role !== "dm") throw new HttpError(403, "Only the DM awards reputation.");
+      return addRenown(c, data, String(a.faction), n(a.marks));
     case "downtime": {
       // A downtime activity (Chapter 5); the check is rolled on the player's screen.
       const o = a.options && typeof a.options === "object" ? a.options : {};

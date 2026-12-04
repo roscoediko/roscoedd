@@ -6,34 +6,33 @@ This chapter is for the whole table, but mostly for the GM. It covers reputation
 
 ## Reputation
 
-Every faction in Azeroth has an opinion of you. Reputation decides who will trade with you, which recipes and mounts you can buy, and whether guards attack you on sight.
+Every faction in Azeroth has an opinion of you. Reputation decides who will trade with you, which recipes and mounts you can buy, what favors you can ask, and whether guards attack you on sight.
 
-### Standing
+### Renown Score and Standing
 
-| Standing | Meaning |
-|---|---|
-| **Hated** | Attacked on sight. |
-| **Hostile** | Attacked on sight. Opposing-faction cities start here. |
-| **Unfriendly** | No trade, no quests. |
-| **Neutral** | Basic trade and quests. Most neutral factions start here. |
-| **Friendly** | Normal trade. Your faction's other races start here. |
-| **Honored** | 10% discount. Honored recipes and items. Your own race starts here. |
-| **Revered** | More recipes and items, plus faction-specific rewards. |
-| **Exalted** | The best rewards: other races' mounts, the top recipes, a title. |
+You have a **Renown Score** with each faction you deal with. It starts at 0 (Neutral) unless your race or class says otherwise, and it rises as you earn **reputation marks**: each mark adds 1. Your score sets your **standing**:
+
+| Renown Score | Standing | Meaning |
+|---|---|---|
+| −10 or lower | **Hated** | Attacked on sight. |
+| −9 to −4 | **Hostile** | Attacked on sight. Opposing-faction cities start at −4. |
+| −3 to −1 | **Unfriendly** | No trade, no quests. |
+| 0 to 2 | **Neutral** | Basic trade and quests. Most neutral factions start here. |
+| 3 to 7 | **Friendly** | Normal trade, and the faction's Friendly perk. |
+| 8 to 15 | **Honored** | 10% discount from its merchants, Honored recipes and items, and its Honored perk. |
+| 16 to 25 | **Revered** | More recipes and items, and its Revered perk. |
+| 26 or higher | **Exalted** | The best rewards (other races' mounts, the top recipes, a title) and its Exalted perk. |
+
+**Starting renown.**
+
+- **Your own race's city:** 8 (Honored). Humans: Stormwind; dwarves: Ironforge; night elves: Darnassus; gnomes: Gnomeregan Exiles; orcs: Orgrimmar; Forsaken: Undercity; tauren: Thunder Bluff; trolls: Darkspear Trolls.
+- **Your faction's other cities:** 3 (Friendly).
+- **The other faction's cities:** −4 (Hostile).
+- **Your class's order:** druids start at 3 with the Cenarion Circle, shamans at 3 with the Earthen Ring, and mages at 3 with the Kirin Tor.
 
 ### Reputation Marks
 
-Like practice marks, reputation uses marks instead of Classic's 42,000 points. Earn the listed number of marks with a faction to move up one standing.
-
-| From → To | Marks needed |
-|---|---|
-| Hostile → Unfriendly → Neutral | 3 each |
-| Neutral → Friendly | 3 |
-| Friendly → Honored | 5 |
-| Honored → Revered | 8 |
-| Revered → Exalted | 10 |
-
-**Earning marks.**
+Like practice marks, reputation uses marks instead of Classic's 42,000 points.
 
 | Deed | Marks |
 |---|---|
@@ -41,9 +40,36 @@ Like practice marks, reputation uses marks instead of Classic's 42,000 points. E
 | Clearing a dungeon tied to the faction | 1 |
 | A major deed (killing a faction enemy's leader, saving an outpost, a quest chain finale) | 2–3 |
 | Turning in tokens or items (scourgestones, Timbermaw beads, Dark Iron residue): each batch of 10 | 1 |
+| Errands in downtime (Chapter 5, Earn Reputation) | 1–2 |
 | Killing members of an enemy faction (for example, Bloodsail pirates for Booty Bay's enemies) | **lose** 1 per encounter with the opposing faction |
 
 Humans' **Diplomacy** trait gives 1 extra mark whenever they earn marks with an Alliance faction (once per session).
+
+**Rival factions.** Some factions hate each other so much that helping one hurts you with the other: each mark you earn with one **costs** a mark with its rival, and your score with the rival can fall below 0. The Steamwheedle Cartel (Booty Bay) and the Bloodsail Buccaneers are rivals; so are the Timbermaw furbolgs and the Deadwood and Winterfall tribes, and the Ravenholdt assassins and the Syndicate.
+
+**Ambassador.** If you reach Exalted with all four capitals of your faction, you hold the title **Ambassador of the Alliance** (or **of the Horde**): you can gain an audience with any of its leaders, and for a worthy cause they will commit troops to your aid, as the GM decides.
+
+### Faction Perks
+
+Each faction gives a perk at each standing from Friendly up, on top of the general rewards above. **Friendly** perks offer a teacher (Chapter 5, Learn a Language or Tool). **Honored** perks help a profession: "work sessions count double" means each crafting work session you spend on that profession counts as two. **Revered** perks are a boon you can request before a quest on the faction's behalf; it lasts until the quest ends, and you can request it again only after your Renown Score with the faction rises. **Exalted** perks call on the faction's people to help you for one adventure, again once per rise in your score.
+
+| Faction | Friendly (3+) | Honored (8+) | Revered (16+) | Exalted (26+) |
+|---|---|---|---|---|
+| **Stormwind** | Learn Common, or Weaver's tools | Tailoring work sessions count double | A Blessing of the Light: once, add 1d4 to a saving throw | A squad of Stormwind soldiers, or an SI:7 agent |
+| **Ironforge** | Learn Dwarvish, or Smith's or Mason's tools | Blacksmithing work sessions count double | A dwarven relic weapon or armor on loan (return it, or lose 1d4 renown) | A squad of Ironforge mountaineers |
+| **Darnassus** | Learn Darnassian, or the herbalism kit | Herbalism: one extra material on a success | A blessing of Elune: once, advantage on a Spirit saving throw | A Sentinel captain and three scouts |
+| **Gnomeregan Exiles** | Learn Gnomish, or Tinker's tools | Engineering work sessions count double | A prototype gadget: once, cast any Rank I spell of your choice (the GM picks the side effect) | A gnomish battle-tank crew of three |
+| **Orgrimmar** | Learn Orcish, or Leatherworker's tools | Leatherworking work sessions count double | A blessing of the ancestors: once, add 1d4 to an attack roll | A wolf-rider squad of four grunts |
+| **Undercity** | Learn Gutterspeak, or Alchemist's supplies | Alchemy work sessions count double | An apothecary's draught: once, an extra potion of your tier in a fight | Two deathguards and a dark ranger |
+| **Thunder Bluff** | Learn Taur-ahe, or the herbalism kit | Herbalism: one extra material on a success | Charm of An'she: once, advantage on a Stamina saving throw | A tauren brave war party of four |
+| **Darkspear Trolls** | Learn Zandali, or Religion | Fishing: one extra fish on a success | A charm of the loa: once, regain 1d8 + level hit points as a bonus action | A shadow hunter and three headhunters |
+| **Steamwheedle Cartel** | Learn Goblin, or Alchemist's supplies | Auction House: no deposit, and sales get +10% | A goblin contraption: once, a free Engineering explosive of your tier | A cartel captain and six bruisers |
+| **Argent Dawn** | Advantage on saves against Charmed from Undead | A long rest at Light's Hope: one free Rank I heal (as Lesser Heal) within 7 days | Immunity to disease from the Scourge | An Argent crusader and four squires |
+| **Cenarion Circle** | Learn Druidic, or Nature | A long rest in a Circle sanctuary ends one poison or disease | Advantage on saves against spells for one quest | A druid of the claw and three wardens |
+| **Earthen Ring** | Learn Kalimag (Elemental) | Untainted elementals are Friendly to you | Once, summon a minor elemental to fight for 1 minute (as a totem with 5 × level HP and your spell attack, 1d8 damage) | An Earthen Ring farseer |
+| **Kirin Tor** | Learn any language a mage could teach | A favor: an archmage identifies a magic item or answers one Arcana question | A favor: a portal to any capital you've visited | An archmage's aid for one adventure |
+| **Thorium Brotherhood** | Learn Smith's tools | Fire resistance recipes; Blacksmithing at Thorium Point counts double | A fire-proofed cloak: minor resistance to Fire for one quest | Two Thorium smiths who craft for you at no fee |
+| **Timbermaw Hold** | Safe passage through the Timbermaw tunnels | Furbolg traders and ★ recipes | A furbolg guide for one quest | A Timbermaw war band of four |
 
 ### Factions
 
@@ -52,7 +78,9 @@ Humans' **Diplomacy** trait gives 1 extra mark whenever they earn marks with an 
 | Stormwind, Ironforge, Darnassus, Gnomeregan Exiles | Alliance | Racial mounts at Exalted (horse, ram, nightsaber, mechanostrider) |
 | Orgrimmar, Undercity, Thunder Bluff, Darkspear Trolls | Horde | Racial mounts at Exalted (wolf, skeletal horse, kodo, raptor) |
 | **Steamwheedle Cartel** (Booty Bay, Gadgetzan, Ratchet, Everlook) | Neutral | Goblin vendors, neutral auction houses, Engineering ★ recipes |
-| **Bloodsail Buccaneers** | Neutral (pirates) | A pirate's welcome; opposes Booty Bay |
+| **Bloodsail Buccaneers** | Neutral (pirates) | A pirate's welcome; Booty Bay's rival |
+| **Earthen Ring** | Neutral (shamans) | Elemental lore, totem quests, shrines of the elements |
+| **Kirin Tor** | Neutral (mages) | Arcane favors, portals, the ruins and shield of Dalaran |
 | **Argent Dawn** | Neutral | Shoulder enchants (Honored), Argent Dawn trinkets, Naxxramas attunement (Revered) |
 | **Cenarion Circle** | Neutral | ★ Alchemy, Leatherworking and Tailoring recipes, druid items, Ahn'Qiraj quests |
 | **Thorium Brotherhood** | Neutral | ★ Blacksmithing, Leatherworking and Tailoring fire-resistance recipes; Dark Iron crafting |

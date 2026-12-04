@@ -901,7 +901,7 @@ If you spend at least one night of your downtime at an **inn**, you start the ne
 
 **Spar.** You drill at the barracks with a weapons master. If you have Weapon Mastery, you swap one of your weapon kinds for another. You can also make an Athletics or Acrobatics check: on a **great success** you're **Sharp**, and once during the next session you can add **1d4** to an attack roll.
 
-**Learn a language or tool.** You study with a teacher for **10 downtime days** (they needn't be in a row) at **1 silver a day**. When you finish, you're proficient with one tool or speak one language. A teacher must be available: orcs teach Orcish in Orgrimmar, dwarves teach smithing in Ironforge.
+**Learn a language or tool.** You study with a teacher for **10 downtime days** (they needn't be in a row) at **1 silver a day**. When you finish, you're proficient with one tool or speak one language. A teacher must be available: a faction you're at least Friendly with will provide one for its language or tools (Chapter 8, Faction Perks), such as Orcish in Orgrimmar or smithing in Ironforge.
 
 **Work for pay.** You work a trade, guard a caravan or labor at the docks. Use a profession or a background skill.
 

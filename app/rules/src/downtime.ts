@@ -6,6 +6,7 @@
 import type { Character, GameData } from "./types";
 import { addBuff } from "./actions";
 import { grantNode, LIMITED_GATHER } from "./professions";
+import { addRenown, RENOWN_FACTIONS } from "./renown";
 
 export type Band = "setback" | "failure" | "success" | "great";
 export const BAND_NAMES: Record<Band, string> = { setback: "Setback", failure: "Failure", success: "Success", great: "Great success" };
@@ -35,8 +36,6 @@ export interface DowntimeState {
   log: DowntimeEntry[];
   /** Days studied so far, by language or tool. */
   learning?: Record<string, number>;
-  /** Reputation marks earned in downtime, by faction (Chapter 8). */
-  reputation?: Record<string, number>;
   /** Pet tricks a hunter's pet knows. */
   petTricks?: string[];
   /** When each faction was last worked for, in downtime days spent (once per faction per 5 days). */
@@ -86,10 +85,8 @@ export const PET_TRICKS: { id: string; name: string; text: string }[] = [
 /** A pet can know 1 trick, plus 1 at 5th, 10th and 15th hunter level. */
 export const petTrickLimit = (level: number) => 1 + (level >= 5 ? 1 : 0) + (level >= 10 ? 1 : 0) + (level >= 15 ? 1 : 0);
 
-export const FACTIONS = [
-  "Stormwind", "Ironforge", "Darnassus", "Gnomeregan Exiles", "Orgrimmar", "Undercity", "Thunder Bluff", "Darkspear Trolls",
-  "Steamwheedle Cartel", "Argent Dawn", "Cenarion Circle", "Thorium Brotherhood", "Timbermaw Hold", "Hydraxian Waterlords",
-];
+/** Factions you can run errands for (Chapter 8). */
+export const FACTIONS = RENOWN_FACTIONS.map((f) => f.name);
 
 export const CAROUSING_TROUBLE = [
   "You wake up with a terrible hangover: disadvantage on your first check of the next session.",
@@ -246,7 +243,7 @@ export function doDowntime(orig: Character, data: GameData, id: string, opts: Do
     }
     case "reputation": {
       const marks = band === "great" ? 2 : band === "success" ? 1 : 0;
-      d.reputation = { ...(d.reputation ?? {}), [opts.faction!]: (d.reputation?.[opts.faction!] ?? 0) + marks };
+      if (marks) char = addRenown(char, data, opts.faction!, marks).character;
       d.repWorked = { ...(d.repWorked ?? {}), [opts.faction!]: (d.spent ?? 0) };
       text = band === "setback" ? `The errand goes badly: no marks, and ${opts.faction}'s quest-givers are cool to you until your next session ends.`
         : marks ? `${marks} reputation mark${marks > 1 ? "s" : ""} with ${opts.faction}.` : `No marks with ${opts.faction} this time.`;
@@ -286,7 +283,7 @@ export function doDowntime(orig: Character, data: GameData, id: string, opts: Do
         char.money += prize;
         coin += prize;
         text = `You win the bout: ${money(prize)}.`;
-        if (band === "great") { d.reputation = { ...(d.reputation ?? {}), "Steamwheedle Cartel": (d.reputation?.["Steamwheedle Cartel"] ?? 0) + 1 }; text += " And 1 reputation mark with the Steamwheedle Cartel."; }
+        if (band === "great") { char = addRenown(char, data, "steamwheedle", 1).character; text += " And 1 reputation mark with the Steamwheedle Cartel."; }
       }
       break;
     }

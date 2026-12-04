@@ -202,8 +202,8 @@ ${col(box("Professions", table(["Zone tier (levels)", "DC"], [["I (1–4)", "10"
 <li><b>Gathering:</b> once per long rest in the wild, or at each node you place. Skinning: once per fight.</li>
 <li><b>Crafting gear:</b> one session per long rest; <b>3 per downtime day</b>.</li>
 <li>Practice marks: max 1 per profession per day; 5 to train.</li></ul>`),
-  box("Reputation marks", table(["From → to", "Marks"], [["Hostile → Unfriendly → Neutral", "3 each"], ["Neutral → Friendly", "3"], ["Friendly → Honored", "5"], ["Honored → Revered", "8"], ["Revered → Exalted", "10"]], "num") +
-  `<p>Honored: 10% discount. Exalted: other races' mounts, top recipes, a title.</p>`))}
+  box("Renown (Chapter 8)", table(["Renown Score", "Standing"], [["−10 or lower", "Hated"], ["−9 to −4", "Hostile"], ["−3 to −1", "Unfriendly"], ["0 to 2", "Neutral"], ["3 to 7", "Friendly"], ["8 to 15", "Honored"], ["16 to 25", "Revered"], ["26+", "Exalted"]], "num") +
+  `<p>Each reputation mark adds 1. Start: own city 8, faction cities 3, the other faction −4; druid, shaman, mage orders 3. Honored: 10% discount. Each standing from Friendly gives the faction's perk.</p>`))}
 ${col(box("Loot per session", table(["Level", "Typical drops"], [
   ["1–2", "Grey and white items, coins"], ["3–5", "1 green per character every 1–2 sessions"], ["6–9", "Greens from quests; 1 blue per dungeon boss"],
   ["10–13", "1–2 greens per character; 1 blue per boss; ★ recipes"], ["14–19", "Blues from dungeons; occasional world-drop epic"], ["20", "Tier 0 from dungeons; epics from raids"]]) +

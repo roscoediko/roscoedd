@@ -425,6 +425,8 @@ export interface Character {
   projects?: CraftProject[];
   /** Where each item sits in the bags: one entry per slot (backpack first, then each bag), holding an item uid. */
   bagCells?: (string | null)[];
+  /** Renown Scores by faction id (Chapter 8); factions not listed use the starting renown. */
+  renown?: Record<string, number>;
   /** Downtime (Chapter 5): days to spend, what was done, reputation, pet tricks, studies. */
   downtime?: import("./downtime").DowntimeState;
   /** Crafting work sessions available (Chapter 5): 1 from a long rest, 3 more per downtime day. Unset means 1. */
