@@ -27,3 +27,22 @@ export function chime(kind: "turn" | "next" = "turn") {
     });
   } catch { /* no audio here */ }
 }
+
+/** Ask (once) to show notifications, so a turn alert reaches a phone that's on another app. Needs https (Tailscale). */
+export function askNotify() {
+  try { if (typeof Notification !== "undefined" && Notification.permission === "default") void Notification.requestPermission(); } catch { /* not here */ }
+}
+
+/** It's your turn (or you're next): a chime and a buzz (unless alerts are off), and a notification when the app isn't on screen. */
+export function alertTurn(text: string, yourTurn: boolean) {
+  if (!soundsOn()) return;
+  chime(yourTurn ? "turn" : "next");
+  try { navigator.vibrate?.(yourTurn ? [200, 100, 200] : 120); } catch { /* no buzz here */ }
+  try {
+    if (!yourTurn || !document.hidden || typeof Notification === "undefined" || Notification.permission !== "granted") return;
+    const opts = { body: "Heroes of Azeroth", tag: "turn", renotify: true } as NotificationOptions;
+    // Phones show notifications through the service worker; desktops can make one directly.
+    if (navigator.serviceWorker?.controller) void navigator.serviceWorker.ready.then((r) => r.showNotification(text, opts));
+    else new Notification(text, opts);
+  } catch { /* notifications not available */ }
+}

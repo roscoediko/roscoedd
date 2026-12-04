@@ -251,6 +251,27 @@ await part("Flight paths and the Hearthstone", async () => {
   await D.screenshot({ path: join(shots, "11-party-travel.png") });
 });
 
+await part("Your-turn alerts", async () => {
+  const [Z, , M] = P;
+  for (const p of [Z, M]) { await p.goto(`${B}/#/`); await p.evaluate(() => { window.__buzz = []; navigator.vibrate = (x) => { window.__buzz.push(x); return true; }; }); }
+  await api(`/characters/${players[0].hero.id}/action`, players[0].token, "POST", { type: "startCombat", initiative: 20 });
+  await api(`/characters/${players[2].hero.id}/action`, players[2].token, "POST", { type: "startCombat", initiative: 15 });
+  await api("/encounter", dm.token, "POST", { op: "addMonster", name: "Gnoll Lookout", init: 10 });
+  const enc = (await api("/encounter", dm.token)).encounter;
+  check("(the fight is on, Zuni first)", enc.active && enc.entries[enc.turn]?.characterId === players[0].hero.id, JSON.stringify({ active: enc.active, turn: enc.turn }));
+  const zb = Z.locator(".turn-banner.turn", { hasText: "Your turn, Zuni the Bold!" });
+  check("it's Zuni's turn: a banner that stays", await until(() => zb.isVisible(), 8000));
+  check("…the phone buzzes", (await Z.evaluate(() => window.__buzz.length)) > 0);
+  check("…and the tab's title says so", /^⚔ Your turn!/.test(await Z.title()));
+  check("Moonhoof is told they're up next", await until(() => M.locator(".turn-banner.next", { hasText: "Moonhoof the Bold" }).isVisible(), 8000));
+  await Z.screenshot({ path: join(shots, "12-your-turn.png") });
+  await api(`/characters/${players[0].hero.id}/action`, players[0].token, "POST", { type: "endTurn" });
+  check("when Zuni ends their turn it's Moonhoof's", await until(() => M.locator(".turn-banner.turn", { hasText: "Your turn, Moonhoof the Bold!" }).isVisible(), 8000));
+  check("…and Zuni's banner and title go back", await until(async () => !(await zb.isVisible()) && !/^⚔/.test(await Z.title())));
+  await api("/encounter", dm.token, "POST", { op: "end" });
+  check("ending the fight clears the alerts", await until(async () => (await M.locator(".turn-banner").count()) === 0));
+});
+
 await part("No page errors", async () => { check("no uncaught errors in the browser", errors.length === 0, errors.slice(0, 3).join(" | ")); });
 await browser.close();
 bail();

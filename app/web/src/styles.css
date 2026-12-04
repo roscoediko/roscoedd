@@ -728,3 +728,10 @@ table.renown td { padding: 6px 4px; border-bottom: 1px solid var(--line); vertic
 .flight-list { list-style: none; padding: 0; margin: 6px 0; }
 .flight-list li { padding: 6px 0; border-bottom: 1px solid var(--line, #3a3128); }
 .ware-lock { display: inline-block; max-width: 14em; text-align: right; }
+/* your turn */
+.turn-banner { position: fixed; left: 50%; top: calc(var(--top-h, 49px) + 8px); transform: translateX(-50%); z-index: 61; width: min(460px, calc(100% - 32px));
+  display: flex; align-items: center; gap: 8px; padding: 12px 14px; border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,.5); }
+.turn-banner > span { flex: 1; }
+.turn-banner.turn { background: #3a2a08; border: 2px solid var(--gold); color: #ffe9b0; animation: turn-pulse 1.6s ease-in-out 3; }
+.turn-banner.next { background: #262019; border: 1px solid var(--line, #3a3128); color: var(--text, #eee); }
+@keyframes turn-pulse { 50% { box-shadow: 0 0 0 6px rgba(224, 170, 62, .35), 0 8px 24px rgba(0,0,0,.5); } }

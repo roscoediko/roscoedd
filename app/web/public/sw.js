@@ -43,3 +43,12 @@ self.addEventListener("fetch", (e) => {
     return hit || net;
   }));
 });
+
+// A turn alert was tapped: bring the app to the front (or open it).
+self.addEventListener("notificationclick", (e) => {
+  e.notification.close();
+  e.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((list) => {
+    const open = list.find((c) => "focus" in c);
+    return open ? open.focus() : self.clients.openWindow("/");
+  }));
+});

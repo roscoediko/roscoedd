@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Character, Encounter, GameData, Quest, ShopView, VttView } from "@azeroth/rules";
 import { ShopsPage } from "./Shops";
-import { chime, setSoundsOn, soundsOn } from "./sound";
+import { alertTurn, askNotify, chime, setSoundsOn, soundsOn } from "./sound";
 import { MusicPlayer, playEffect, SoundBoard, type Playing } from "./Sounds";
 import { ItemIconDefs } from "./ItemIcon";
 import { ItemCard } from "./ItemInfo";
@@ -98,8 +98,10 @@ export function App() {
   soundsRef.current = sounds;
   const [playing, setPlaying] = useState<Playing | null>(null);
   const [soundBoard, setSoundBoard] = useState(false);
-  // In a fight, tell players when they're up next and when it's their turn (once each, with a chime).
+  // In a fight, tell players when they're up next and when it's their turn (once each): a banner that stays for
+  // the turn, a chime, a buzz, and a notification if the phone is on another app (when they've allowed it).
   const nudged = useRef("");
+  const [turnAlert, setTurnAlert] = useState<{ kind: "turn" | "next"; id: string; name: string } | null>(null);
   useEffect(() => {
     if (!encounter?.active || !account || account.role === "dm" || encounter.turn < 0) return;
     const n = encounter.entries.length;
@@ -107,14 +109,25 @@ export function App() {
     const next = encounter.entries[(encounter.turn + 1) % n];
     const mine = (key?: string) => characters.find((c) => c.id === key && c.owner === account.id);
     // Whose turn it is counts too: before the first round starts, someone joining with a higher initiative takes turn 0.
-    const stamp = `${encounter.round}:${encounter.turn}:${now?.key}`;
-    if (nudged.current === stamp) return;
-    nudged.current = stamp;
+    // Who's next counts as well: a hero who joins right after the current one is told they're up next.
     const me = mine(now?.characterId);
     const soon = n > 1 ? mine(next?.characterId) : undefined;
-    if (me) { showToast(`⚔ Your turn, ${me.name}!`); chime("turn"); }
-    else if (soon) { showToast(`⏳ ${soon.name}, you're up next: plan your move.`); chime("next"); }
-  }, [encounter?.round, encounter?.turn, encounter?.active, encounter?.entries[encounter.turn]?.key]);
+    const stamp = `${encounter.round}:${encounter.turn}:${me ? `turn:${me.id}` : soon ? `next:${soon.id}` : `-:${now?.key}`}`;
+    if (nudged.current === stamp) return;
+    nudged.current = stamp;
+    if (me) { setTurnAlert({ kind: "turn", id: me.id, name: me.name }); alertTurn(`⚔ Your turn, ${me.name}!`, true); }
+    else if (soon) { setTurnAlert({ kind: "next", id: soon.id, name: soon.name }); alertTurn(`⏳ ${soon.name}, you're up next`, false); }
+    else setTurnAlert(null);
+  }, [encounter?.round, encounter?.turn, encounter?.active, encounter?.entries[encounter.turn]?.key, encounter?.entries[(encounter.turn + 1) % Math.max(1, encounter.entries.length)]?.key, characters.length]);
+  // The fight ended: no more turn alerts.
+  useEffect(() => { if (!encounter?.active) setTurnAlert(null); }, [encounter?.active]);
+  // While it's your turn the tab's title says so (a phone on another tab or app still shows it).
+  useEffect(() => {
+    if (turnAlert?.kind !== "turn") return;
+    const was = document.title;
+    document.title = `⚔ Your turn! · ${was.replace(/^⚔ Your turn! · /, "")}`;
+    return () => { document.title = was; };
+  }, [turnAlert?.kind, turnAlert?.id]);
   const conn = useRef<ReturnType<typeof connect> | null>(null);
   const knownOwners = useRef(new Set<string>());
   const route = useRoute();
@@ -289,7 +302,7 @@ export function App() {
           if (account.role === "dm") call<{ handouts: Handout[] }>("/handouts").then((r) => setHandouts(r.handouts)).catch(() => {});
         }} title="Handouts" aria-label="Handouts">📜{handouts.filter((h) => h.shownAt || account.role === "dm").length ? <sup>{handouts.filter((h) => h.shownAt || account.role === "dm").length}</sup> : null}</button>
         {account.role === "dm" && <button className="link handouts-btn" onClick={() => setSoundBoard(true)} title="Music and sounds" aria-label="Music and sounds">🎵</button>}
-        <button className="link handouts-btn" onClick={() => { setSoundsOn(!sounds); setSounds(!sounds); if (!sounds) chime("next"); }}
+        <button className="link handouts-btn" onClick={() => { setSoundsOn(!sounds); setSounds(!sounds); if (!sounds) { chime("next"); askNotify(); } }}
           title={sounds ? "Sounds on (tap to mute)" : "Sounds off (tap to turn on)"} aria-label={sounds ? "Mute sounds" : "Turn sounds on"}>{sounds ? "🔔" : "🔕"}</button>
         <span className={`dot ${online ? "on" : "off"}`} title={online ? "Connected" : "Reconnecting…"} />
         <span className="who">{account.name}{account.role === "dm" ? " (DM)" : ""}</span>
@@ -299,6 +312,13 @@ export function App() {
       {!online && <div className="banner">Lost the connection to the laptop. Reconnecting…</div>}
       <ItemIconDefs />
       <main key={`art${artVersion}`}>{page}</main>
+      {turnAlert && account.role !== "dm" && parts[0] !== "screen" && (
+        <div className={`turn-banner ${turnAlert.kind}`} role="alert">
+          <span>{turnAlert.kind === "turn" ? <>⚔ <strong>Your turn, {turnAlert.name}!</strong></> : <>⏳ <strong>{turnAlert.name}</strong>, you're up next: plan your move.</>}</span>
+          {turnAlert.kind === "turn" && parts[1] !== turnAlert.id && <a className="button small primary" href={`#/c/${turnAlert.id}/combat`}>My sheet</a>}
+          <button className="ghost small" aria-label="Dismiss" onClick={() => setTurnAlert(null)}>✕</button>
+        </div>
+      )}
       {toast && <div className="toast" role="alert"><span>{toast}</span><button className="link toast-x" onClick={() => setToast("")} aria-label="Dismiss">✕</button></div>}
       <MusicPlayer playing={playing} on={sounds} />
       {soundBoard && account.role === "dm" && <SoundBoard playing={playing} onClose={() => setSoundBoard(false)} />}
