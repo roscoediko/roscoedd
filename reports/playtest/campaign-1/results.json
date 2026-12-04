@@ -1,0 +1,1782 @@
+{
+  "campaign": 1,
+  "party": [
+    {
+      "name": "Durgha Bloodfist",
+      "race": "Orc",
+      "cls": "Warrior",
+      "spec": "Arms",
+      "player": "Maya"
+    },
+    {
+      "name": "Zal'tik",
+      "race": "Troll",
+      "cls": "Hunter",
+      "spec": "Beast Mastery",
+      "player": "Jon"
+    },
+    {
+      "name": "Halona Windtotem",
+      "race": "Tauren",
+      "cls": "Shaman",
+      "spec": "Elemental",
+      "player": "Rosa"
+    },
+    {
+      "name": "Edric Vane",
+      "race": "Undead",
+      "cls": "Warlock",
+      "spec": "Affliction",
+      "player": "Kai"
+    }
+  ],
+  "results": [
+    {
+      "section": "Making the characters",
+      "name": "the first account is the DM",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Making the characters",
+      "name": "Durgha Bloodfist is created",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Making the characters",
+      "name": "Zal'tik is created",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Making the characters",
+      "name": "Halona Windtotem is created",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Making the characters",
+      "name": "Edric Vane is created",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Checking each sheet against the rulebook (level 1)",
+      "name": "Durgha Bloodfist: HP",
+      "ok": true,
+      "detail": "app 12, rules 12"
+    },
+    {
+      "section": "Checking each sheet against the rulebook (level 1)",
+      "name": "Durgha Bloodfist: AC",
+      "ok": true,
+      "detail": "app 18, rules 18"
+    },
+    {
+      "section": "Checking each sheet against the rulebook (level 1)",
+      "name": "Durgha Bloodfist: resource",
+      "ok": true,
+      "detail": "app 0 / 6 Rage, rules 0 / 6 Rage"
+    },
+    {
+      "section": "Checking each sheet against the rulebook (level 1)",
+      "name": "Zal'tik: HP",
+      "ok": true,
+      "detail": "app 10, rules 10"
+    },
+    {
+      "section": "Checking each sheet against the rulebook (level 1)",
+      "name": "Zal'tik: AC",
+      "ok": true,
+      "detail": "app 14, rules 14"
+    },
+    {
+      "section": "Checking each sheet against the rulebook (level 1)",
+      "name": "Zal'tik: resource",
+      "ok": true,
+      "detail": "app 7 / 7 Mana, rules 7 / 7 Mana"
+    },
+    {
+      "section": "Checking each sheet against the rulebook (level 1)",
+      "name": "Halona Windtotem: HP",
+      "ok": true,
+      "detail": "app 12, rules 12"
+    },
+    {
+      "section": "Checking each sheet against the rulebook (level 1)",
+      "name": "Halona Windtotem: AC",
+      "ok": true,
+      "detail": "app 14, rules 14"
+    },
+    {
+      "section": "Checking each sheet against the rulebook (level 1)",
+      "name": "Halona Windtotem: resource",
+      "ok": true,
+      "detail": "app 12 / 12 Mana, rules 12 / 12 Mana"
+    },
+    {
+      "section": "Checking each sheet against the rulebook (level 1)",
+      "name": "Edric Vane: HP",
+      "ok": true,
+      "detail": "app 8, rules 8"
+    },
+    {
+      "section": "Checking each sheet against the rulebook (level 1)",
+      "name": "Edric Vane: AC",
+      "ok": true,
+      "detail": "app 11, rules 11"
+    },
+    {
+      "section": "Checking each sheet against the rulebook (level 1)",
+      "name": "Edric Vane: resource",
+      "ok": true,
+      "detail": "app 13 / 13 Mana, rules 13 / 13 Mana"
+    },
+    {
+      "section": "Setting up the map",
+      "name": "the party is on the map",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Setting up the map",
+      "name": "every player sees the map and the whole party",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Before the fight: pets, demons and buffs",
+      "name": "Zal'tik tames a wolf",
+      "ok": true,
+      "detail": "{\"id\":\"wolf\",\"hp\":11,\"name\":\"Grrlok\"}"
+    },
+    {
+      "section": "Before the fight: pets, demons and buffs",
+      "name": "Edric Vane summons the Imp",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Before the fight: pets, demons and buffs",
+      "name": "Edric Vane: Blood Pact raises max HP by 3",
+      "ok": true,
+      "detail": "app 3, rules 3"
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "name": "Fight 1: the monsters join the turn order",
+      "ok": true,
+      "detail": "Scorpid Worker 1 (HP 14, AC 14), Scorpid Worker 2 (HP 14, AC 14), Scorpid Worker 3 (HP 14, AC 14), Scorpid Worker 4 (HP 14, AC 14), Scorpid Worker 5 (HP 14, AC 14)"
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "name": "Fight 1: monster tokens are on the map",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "name": "Fight 1: everyone is in the turn order",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "name": "Fight 1: the order runs from highest initiative down",
+      "ok": true,
+      "detail": "Zal'tik 20, Scorpid Worker 1 13, Scorpid Worker 2 13, Scorpid Worker 3 13, Scorpid Worker 4 13, Scorpid Worker 5 13, Edric Vane 8, Durgha Bloodfist 5, Halona Windtotem 2"
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "name": "Fight 1: Durgha Bloodfist gains 1 Rage for rolling initiative",
+      "ok": true,
+      "detail": "app 1, rules 1"
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "name": "Zal'tik moves 2 squares diagonally on the map",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "name": "Zal'tik: the map counts 15 ft for two diagonal squares (5 + 10)",
+      "ok": true,
+      "detail": "app 15, rules 15"
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "name": "Scorpid Worker 1 takes 7 (14 → 7 HP)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "name": "Scorpid Worker 1 takes 6 (7 → 1 HP)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "name": "Fight 1: Scorpid Worker 1 hits Durgha Bloodfist for 14; it lands on their sheet",
+      "ok": true,
+      "detail": "12 → 0"
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "name": "Fight 1: Durgha Bloodfist gains 1 Rage from being damaged",
+      "ok": true,
+      "detail": "app 2, rules 2"
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "name": "Fight 1: Scorpid Worker 2 hits Halona Windtotem for 9; it lands on their sheet",
+      "ok": true,
+      "detail": "12 → 3"
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "name": "Fight 1: Scorpid Worker 3 hits Edric Vane for 9; it lands on their sheet",
+      "ok": true,
+      "detail": "8 → 0"
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "name": "Fight 1: Scorpid Worker 5 hits Halona Windtotem for 7; it lands on their sheet",
+      "ok": true,
+      "detail": "3 → 0"
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "name": "Fight 1: Zal'tik's Mana at the start of the turn (didn't spend Mana)",
+      "ok": true,
+      "detail": "app 7, rules 7"
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "name": "Scorpid Worker 1 takes 4 (1 → 0 HP)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "name": "Fight 1: Scorpid Worker 3 hits Durgha Bloodfist for 12; it lands on their sheet",
+      "ok": true,
+      "detail": "1 → 0"
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "name": "Fight 1: Durgha Bloodfist gains 1 Rage from being damaged",
+      "ok": true,
+      "detail": "app 3, rules 3"
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "name": "Fight 1: Zal'tik's Mana at the start of the turn (didn't spend Mana)",
+      "ok": true,
+      "detail": "app 7, rules 7"
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "name": "Scorpid Worker 2 takes 8 (14 → 6 HP)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "name": "Fight 1: Scorpid Worker 2 hits Zal'tik for 8; it lands on their sheet",
+      "ok": true,
+      "detail": "10 → 2"
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "name": "Fight 1: Scorpid Worker 3 hits Zal'tik for 7; it lands on their sheet",
+      "ok": true,
+      "detail": "2 → 0"
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "name": "Fight 1: Zal'tik's Mana at the start of the turn (didn't spend Mana)",
+      "ok": true,
+      "detail": "app 7, rules 7"
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "name": "Fight 1: Zal'tik's Mana at the start of the turn (didn't spend Mana)",
+      "ok": true,
+      "detail": "app 7, rules 7"
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "name": "Fight 1: Zal'tik's Mana at the start of the turn (didn't spend Mana)",
+      "ok": true,
+      "detail": "app 7, rules 7"
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "name": "Fight 1: players never get monster HP",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "name": "Fight 1: players see the fallen monsters as Down",
+      "ok": true,
+      "detail": "1 down"
+    },
+    {
+      "section": "Loot",
+      "name": "Durgha Bloodfist leaves combat",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Loot",
+      "name": "Zal'tik leaves combat",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Loot",
+      "name": "Halona Windtotem leaves combat",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Loot",
+      "name": "Edric Vane leaves combat",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Loot",
+      "name": "Durgha Bloodfist's Rage drops to 0 when combat ends",
+      "ok": true,
+      "detail": "app 0, rules 0"
+    },
+    {
+      "section": "Loot",
+      "name": "Durgha Bloodfist gets the Splintered tusk",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Loot",
+      "name": "Zal'tik gets the Torn hide scrap",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Loot",
+      "name": "Halona Windtotem gets the Splintered tusk",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Loot",
+      "name": "Edric Vane gets the Polished Helm of the Falcon",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Loot",
+      "name": "Durgha Bloodfist gets the Sentry's Heavy mail of Healing",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Loot",
+      "name": "Zal'tik gets the Scout's Hide of Healing",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Loot",
+      "name": "Halona Windtotem gets the Scout's Cap of Spirit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Loot",
+      "name": "the coins are split between the party (within a copper or two of rounding)",
+      "ok": true,
+      "detail": "0c of 3c"
+    },
+    {
+      "section": "Loot",
+      "name": "the DM clears the fallen monsters off the map (5)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Equipping the new gear",
+      "name": "Edric Vane puts on the Polished Helm of the Falcon (head)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Equipping the new gear",
+      "name": "Edric Vane's Intellect goes up by 1 from the Polished Helm of the Falcon",
+      "ok": true,
+      "detail": "app 1, rules 1"
+    },
+    {
+      "section": "Equipping the new gear",
+      "name": "Durgha Bloodfist puts on the Sentry's Heavy mail of Healing (chest)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Equipping the new gear",
+      "name": "Zal'tik puts on the Scout's Hide of Healing (chest)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Equipping the new gear",
+      "name": "Halona Windtotem puts on the Scout's Cap of Spirit (head)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Equipping the new gear",
+      "name": "Halona Windtotem's Spirit goes up by 1 from the Scout's Cap of Spirit",
+      "ok": true,
+      "detail": "app 1, rules 1"
+    },
+    {
+      "section": "Shopping for new gear",
+      "name": "Durgha Bloodfist gets a share of the 10 gold reward",
+      "ok": true,
+      "detail": "app 25000, rules 25000"
+    },
+    {
+      "section": "Shopping for new gear",
+      "name": "Zal'tik gets a share of the 10 gold reward",
+      "ok": true,
+      "detail": "app 25000, rules 25000"
+    },
+    {
+      "section": "Shopping for new gear",
+      "name": "Halona Windtotem gets a share of the 10 gold reward",
+      "ok": true,
+      "detail": "app 25000, rules 25000"
+    },
+    {
+      "section": "Shopping for new gear",
+      "name": "Edric Vane gets a share of the 10 gold reward",
+      "ok": true,
+      "detail": "app 25000, rules 25000"
+    },
+    {
+      "section": "Shopping for new gear",
+      "name": "a new campaign starts with no shops (the DM makes them)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Shopping for new gear",
+      "name": "three shops are open",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Shopping for new gear",
+      "name": "Durgha Bloodfist sees the shops open",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Shopping for new gear",
+      "name": "Zal'tik sees the shops open",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Shopping for new gear",
+      "name": "Halona Windtotem sees the shops open",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Shopping for new gear",
+      "name": "Edric Vane sees the shops open",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Shopping for new gear",
+      "name": "Durgha Bloodfist buys a torch for 1c",
+      "ok": true,
+      "detail": "app 1, rules 1"
+    },
+    {
+      "section": "Shopping for new gear",
+      "name": "Durgha Bloodfist buys a Banded mail for its Chapter 6 price",
+      "ok": true,
+      "detail": "app 20000, rules 20000"
+    },
+    {
+      "section": "Shopping for new gear",
+      "name": "Durgha Bloodfist puts on the Banded mail",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Shopping for new gear",
+      "name": "Durgha Bloodfist's AC in the Banded mail",
+      "ok": true,
+      "detail": "app 19, rules 19"
+    },
+    {
+      "section": "Shopping for new gear",
+      "name": "Zal'tik buys a torch for 1c",
+      "ok": true,
+      "detail": "app 1, rules 1"
+    },
+    {
+      "section": "Shopping for new gear",
+      "name": "Zal'tik buys a Chain shirt for its Chapter 6 price",
+      "ok": true,
+      "detail": "app 5000, rules 5000"
+    },
+    {
+      "section": "Shopping for new gear",
+      "name": "Zal'tik puts on the Chain shirt",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Shopping for new gear",
+      "name": "ran without crashing",
+      "ok": false,
+      "detail": "locator.textContent: Error: strict mode violation: locator('.ac-pill') resolved to 2 elements:"
+    },
+    {
+      "section": "Leveling up to 3, with talents in one spec",
+      "name": "Durgha Bloodfist learns Improved Heroic Strike (Arms)",
+      "ok": true,
+      "detail": "{\"improved-heroic-strike\":1}"
+    },
+    {
+      "section": "Leveling up to 3, with talents in one spec",
+      "name": "Zal'tik learns Improved Aspect of the Hawk (Beast Mastery)",
+      "ok": true,
+      "detail": "{\"improved-aspect-of-the-hawk\":1}"
+    },
+    {
+      "section": "Leveling up to 3, with talents in one spec",
+      "name": "Halona Windtotem learns Convection (Elemental)",
+      "ok": true,
+      "detail": "{\"convection\":1}"
+    },
+    {
+      "section": "Leveling up to 3, with talents in one spec",
+      "name": "Edric Vane learns Suppression (Affliction)",
+      "ok": true,
+      "detail": "{\"suppression\":1}"
+    },
+    {
+      "section": "Leveling up to 3, with talents in one spec",
+      "name": "Durgha Bloodfist learns Improved Heroic Strike (Arms)",
+      "ok": true,
+      "detail": "{\"improved-heroic-strike\":2}"
+    },
+    {
+      "section": "Leveling up to 3, with talents in one spec",
+      "name": "Zal'tik learns Improved Aspect of the Hawk (Beast Mastery)",
+      "ok": true,
+      "detail": "{\"improved-aspect-of-the-hawk\":2}"
+    },
+    {
+      "section": "Leveling up to 3, with talents in one spec",
+      "name": "Halona Windtotem learns Concussion (Elemental)",
+      "ok": true,
+      "detail": "{\"convection\":1,\"concussion\":1}"
+    },
+    {
+      "section": "Leveling up to 3, with talents in one spec",
+      "name": "Edric Vane learns Improved Corruption (Affliction)",
+      "ok": true,
+      "detail": "{\"suppression\":1,\"improved-corruption\":1}"
+    },
+    {
+      "section": "Leveling up to 3, with talents in one spec",
+      "name": "Durgha Bloodfist: level 3 HP (average each level)",
+      "ok": true,
+      "detail": "app 28, rules 28"
+    },
+    {
+      "section": "Leveling up to 3, with talents in one spec",
+      "name": "Durgha Bloodfist: level 3 Rage maximum",
+      "ok": true,
+      "detail": "app 0 / 6 Rage, rules …/ 6 Rage"
+    },
+    {
+      "section": "Leveling up to 3, with talents in one spec",
+      "name": "Zal'tik: level 3 HP (average each level)",
+      "ok": true,
+      "detail": "app 24, rules 24"
+    },
+    {
+      "section": "Leveling up to 3, with talents in one spec",
+      "name": "Zal'tik: level 3 Mana maximum",
+      "ok": true,
+      "detail": "app 7 / 9 Mana, rules …/ 9 Mana"
+    },
+    {
+      "section": "Leveling up to 3, with talents in one spec",
+      "name": "Halona Windtotem: level 3 HP (average each level)",
+      "ok": true,
+      "detail": "app 30, rules 30"
+    },
+    {
+      "section": "Leveling up to 3, with talents in one spec",
+      "name": "Halona Windtotem: level 3 Mana maximum",
+      "ok": false,
+      "detail": "app 12 / 17 Mana, rules …/ 16 Mana"
+    },
+    {
+      "section": "Leveling up to 3, with talents in one spec",
+      "name": "Edric Vane: level 3 HP (average each level)",
+      "ok": true,
+      "detail": "app 23, rules 23"
+    },
+    {
+      "section": "Leveling up to 3, with talents in one spec",
+      "name": "Edric Vane: level 3 Mana maximum",
+      "ok": false,
+      "detail": "app 13 / 18 Mana, rules …/ 17 Mana"
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Fight 2: the monsters join the turn order",
+      "ok": true,
+      "detail": "Razormane Thornweaver (HP 27, AC 11)"
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Fight 2: monster tokens are on the map",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Fight 2: everyone is in the turn order",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Fight 2: the order runs from highest initiative down",
+      "ok": true,
+      "detail": "Zal'tik 21, Razormane Hunter 20, Halona Windtotem 18, Durgha Bloodfist 15, Razormane Quilboar 1 12, Razormane Quilboar 2 12, Edric Vane 5, Razormane Thornweaver 5"
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Fight 2: Durgha Bloodfist gains 1 Rage for rolling initiative",
+      "ok": true,
+      "detail": "app 1, rules 1"
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Fight 2: Zal'tik's Arcane Shot costs 2 Mana",
+      "ok": true,
+      "detail": "app 2, rules 2"
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Razormane Hunter takes 10 (29 → 19 HP)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Razormane Hunter takes 4 (19 → 15 HP)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Fight 2: Razormane Hunter hits Halona Windtotem for 8; it lands on their sheet",
+      "ok": true,
+      "detail": "30 → 22"
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Fight 2: Halona Windtotem's Earth Shock costs 2 Mana",
+      "ok": true,
+      "detail": "app 2, rules 2"
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Razormane Hunter takes 2 (15 → 13 HP)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Fight 2: Durgha Bloodfist's Rage after a hit with Heroic Strike",
+      "ok": true,
+      "detail": "app 1, rules 1"
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Razormane Hunter takes 26 (13 → 0 HP)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Fight 2: Razormane Quilboar 2 hits Durgha Bloodfist for 10; it lands on their sheet",
+      "ok": true,
+      "detail": "28 → 18"
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Fight 2: Durgha Bloodfist gains 1 Rage from being damaged",
+      "ok": true,
+      "detail": "app 2, rules 2"
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Fight 2: Edric Vane's Immolate costs 3 Mana",
+      "ok": true,
+      "detail": "app 3, rules 3"
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Razormane Quilboar 1 takes 8 (43 → 35 HP)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Fight 2: Zal'tik's Mana at the start of the turn (spent Mana last turn)",
+      "ok": true,
+      "detail": "app 7, rules 7"
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Razormane Quilboar 1 takes 7 (35 → 28 HP)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Fight 2: Halona Windtotem's Mana at the start of the turn (spent Mana last turn)",
+      "ok": true,
+      "detail": "app 16, rules 16"
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Fight 2: Halona Windtotem's Lightning Bolt costs 3 Mana",
+      "ok": true,
+      "detail": "app 3, rules 3"
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Razormane Quilboar 1 takes 10 (28 → 18 HP)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Fight 2: Durgha Bloodfist's Rage after a miss",
+      "ok": true,
+      "detail": "app 2, rules 2"
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Fight 2: Razormane Quilboar 2 hits Halona Windtotem for 13; it lands on their sheet",
+      "ok": true,
+      "detail": "22 → 9"
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Fight 2: Edric Vane's Mana at the start of the turn (spent Mana last turn)",
+      "ok": true,
+      "detail": "app 15, rules 15"
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Fight 2: Edric Vane's Immolate costs 3 Mana",
+      "ok": true,
+      "detail": "app 3, rules 3"
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Razormane Quilboar 1 takes 5 (18 → 13 HP)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Razormane Quilboar 1 takes 11 (13 → 2 HP)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Fight 2: Zal'tik's Mana at the start of the turn (didn't spend Mana)",
+      "ok": true,
+      "detail": "app 8, rules 8"
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Fight 2: Zal'tik's Arcane Shot costs 2 Mana",
+      "ok": true,
+      "detail": "app 2, rules 2"
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Razormane Quilboar 1 takes 6 (2 → 0 HP)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Razormane Quilboar 2 takes 9 (43 → 34 HP)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Fight 2: Halona Windtotem's Mana at the start of the turn (spent Mana last turn)",
+      "ok": true,
+      "detail": "app 14, rules 14"
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Halona Windtotem's Healing Wave heals Halona Windtotem for 12",
+      "ok": true,
+      "detail": "9 → 21 (max 30)"
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Fight 2: Durgha Bloodfist's Rage after a hit with Heroic Strike",
+      "ok": true,
+      "detail": "app 2, rules 2"
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Razormane Quilboar 2 takes 11 (34 → 23 HP)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Fight 2: Edric Vane's Mana at the start of the turn (spent Mana last turn)",
+      "ok": true,
+      "detail": "app 12, rules 12"
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Fight 2: Edric Vane's Immolate costs 3 Mana",
+      "ok": true,
+      "detail": "app 3, rules 3"
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Razormane Quilboar 2 takes 6 (23 → 17 HP)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Fight 2: Zal'tik's Mana at the start of the turn (spent Mana last turn)",
+      "ok": true,
+      "detail": "app 6, rules 6"
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Razormane Quilboar 2 takes 8 (17 → 9 HP)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Razormane Quilboar 2 takes 7 (9 → 2 HP)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Fight 2: Halona Windtotem's Mana at the start of the turn (spent Mana last turn)",
+      "ok": true,
+      "detail": "app 12, rules 12"
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Fight 2: Halona Windtotem's Earth Shock costs 2 Mana",
+      "ok": true,
+      "detail": "app 2, rules 2"
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Razormane Quilboar 2 takes 1 (2 → 1 HP)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Fight 2: Durgha Bloodfist's Rage after a hit with Heroic Strike",
+      "ok": true,
+      "detail": "app 2, rules 2"
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Razormane Quilboar 2 takes 21 (1 → 0 HP)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Fight 2: Edric Vane's Mana at the start of the turn (spent Mana last turn)",
+      "ok": true,
+      "detail": "app 9, rules 9"
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Fight 2: Edric Vane's Immolate costs 3 Mana",
+      "ok": true,
+      "detail": "app 3, rules 3"
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Razormane Thornweaver takes 11 (27 → 16 HP)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Razormane Thornweaver takes 8 (16 → 8 HP)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Fight 2: Zal'tik's Mana at the start of the turn (didn't spend Mana)",
+      "ok": true,
+      "detail": "app 7, rules 7"
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Fight 2: Zal'tik's Arcane Shot costs 2 Mana",
+      "ok": true,
+      "detail": "app 2, rules 2"
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Razormane Thornweaver takes 8 (8 → 0 HP)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Fight 2: players never get monster HP",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "Fight 2: players see the fallen monsters as Down",
+      "ok": true,
+      "detail": "4 down"
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "name": "the DM clears the fallen monsters off the map (4)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Handouts and an NPC",
+      "name": "the DM's copy shows their private notes",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Handouts and an NPC",
+      "name": "Durgha Bloodfist sees the handout pop up",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Handouts and an NPC",
+      "name": "Zal'tik sees the handout pop up",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Handouts and an NPC",
+      "name": "Halona Windtotem sees the handout pop up",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Handouts and an NPC",
+      "name": "Edric Vane sees the handout pop up",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Handouts and an NPC",
+      "name": "players never see the DM's notes",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Handouts and an NPC",
+      "name": "Durgha Bloodfist sees who they're talking to",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Handouts and an NPC",
+      "name": "Zal'tik sees who they're talking to",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Handouts and an NPC",
+      "name": "Halona Windtotem sees who they're talking to",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Handouts and an NPC",
+      "name": "Edric Vane sees who they're talking to",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Handouts and an NPC",
+      "name": "Durgha Bloodfist's player still has the handout and their note",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Handouts and an NPC",
+      "name": "…and Kargath in their People list",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "Browser",
+      "name": "no script errors in any browser",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "log": [
+    {
+      "section": "Making the characters",
+      "t": "Campaign 1: Durgha Bloodfist (Orc Warrior, Arms), Zal'tik (Troll Hunter, Beast Mastery), Halona Windtotem (Tauren Shaman, Elemental), Edric Vane (Undead Warlock, Affliction)."
+    },
+    {
+      "section": "Making the characters",
+      "t": "Maya builds Durgha Bloodfist: level 1 Orc Warrior · 12 HP · AC 18 · 6 Rage"
+    },
+    {
+      "section": "Making the characters",
+      "t": "Jon builds Zal'tik: level 1 Troll Hunter · 10 HP · AC 14 · 7 Mana"
+    },
+    {
+      "section": "Making the characters",
+      "t": "Rosa builds Halona Windtotem: level 1 Tauren Shaman · 12 HP · AC 14 · 12 Mana"
+    },
+    {
+      "section": "Making the characters",
+      "t": "Kai builds Edric Vane: level 1 Undead (Forsaken) Warlock · 8 HP · AC 11 · 13 Mana"
+    },
+    {
+      "section": "Checking each sheet against the rulebook (level 1)",
+      "t": "Durgha Bloodfist's limited features: Grit 1/1 · short rest Use Blood Fury 1/1 · short rest Use"
+    },
+    {
+      "section": "Checking each sheet against the rulebook (level 1)",
+      "t": "Zal'tik's limited features: Berserking 1/1 · short rest Use"
+    },
+    {
+      "section": "Checking each sheet against the rulebook (level 1)",
+      "t": "Halona Windtotem's limited features: War Stomp 1/1 · short rest Use"
+    },
+    {
+      "section": "Checking each sheet against the rulebook (level 1)",
+      "t": "Edric Vane's limited features: Will of the Forsaken 1/1 · short rest Use Cannibalize 1/1 · short rest Use"
+    },
+    {
+      "section": "Before the fight: pets, demons and buffs",
+      "t": "Zal'tik tames Grrlok: Grrlok, Wolf Ferocious pet. Eats: Meat. 11 / 11 HP AC 15 Damage Heal Bite or Claw +5 · 1d8 + 1 slashing Show abilities Mend Pet (2 Mana) Dismiss Tame a different beast Beast family… Bat (Cunning) Bear"
+    },
+    {
+      "section": "Before the fight: pets, demons and buffs",
+      "t": "Edric Vane summons the Imp: Imp Soul Shards 0/10 +1 −1 Tiny Demon. A cackling fire-spitter that stays at the back and complains. 5 / 5 HP AC 14 Damage Heal Firebolt +5 · 1d10 + 2 fire Show abilities Resummon Imp Dismiss"
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "t": "Fight 1: the DM generates a fight in Durotar (1–3): "
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "t": "Scorpid Worker 1: level 1 normal, HP 14, AC 14, attacks Pincer +4 1d6 + 3 slashing"
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "t": "Scorpid Worker 2: level 1 normal, HP 14, AC 14, attacks Pincer +4 1d6 + 3 slashing"
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "t": "Scorpid Worker 3: level 1 normal, HP 14, AC 14, attacks Pincer +4 1d6 + 3 slashing"
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "t": "Scorpid Worker 4: level 1 normal, HP 14, AC 14, attacks Pincer +4 1d6 + 3 slashing"
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "t": "Scorpid Worker 5: level 1 normal, HP 14, AC 14, attacks Pincer +4 1d6 + 3 slashing"
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "t": "Durgha Bloodfist rolls initiative: 5"
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "t": "Zal'tik rolls initiative: 20"
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "t": "Halona Windtotem rolls initiative: 2"
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "t": "Edric Vane rolls initiative: 8"
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "t": "Turn order: Zal'tik 20, Scorpid Worker 1 13, Scorpid Worker 2 13, Scorpid Worker 3 13, Scorpid Worker 4 13, Scorpid Worker 5 13, Edric Vane 8, Durgha Bloodfist 5, Halona Windtotem 2"
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "t": "Zal'tik hits Scorpid Worker 1: 25 vs AC 14, 7 damage (1d6 + 3)."
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "t": "Zal'tik's Bite or Claw hits Scorpid Worker 1: 18 vs AC 14, 6 damage (1d8 + 1)."
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "t": "Scorpid Worker 1 hits Durgha Bloodfist: 24 to hit, 14 damage (12 → 0 HP)."
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "t": "Durgha Bloodfist drops to 0 HP!"
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "t": "Scorpid Worker 2 hits Halona Windtotem: 22 to hit, 9 damage (12 → 3 HP)."
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "t": "Scorpid Worker 3 hits Edric Vane: 12 to hit, 9 damage (8 → 0 HP)."
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "t": "Edric Vane drops to 0 HP!"
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "t": "Scorpid Worker 4 attacks Halona Windtotem: 6, miss."
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "t": "Scorpid Worker 5 hits Halona Windtotem: 20 to hit, 7 damage (3 → 0 HP)."
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "t": "Halona Windtotem drops to 0 HP!"
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "t": "Edric Vane is down and rolls a death save: 3."
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "t": "Durgha Bloodfist is down and rolls a death save: 20."
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "t": "Halona Windtotem is down and rolls a death save: 12."
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "t": "Zal'tik attacks Scorpid Worker 1: 13 vs AC 14, miss."
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "t": "Zal'tik's Bite or Claw hits Scorpid Worker 1: 20 vs AC 14, 4 damage (1d8 + 1)."
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "t": "Scorpid Worker 1 is down."
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "t": "Scorpid Worker 2 attacks Zal'tik: 12, miss."
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "t": "Scorpid Worker 3 hits Durgha Bloodfist: 24 to hit, 12 damage (1 → 0 HP)."
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "t": "Durgha Bloodfist drops to 0 HP!"
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "t": "Scorpid Worker 4 attacks Zal'tik: 9, miss."
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "t": "Scorpid Worker 5 attacks Zal'tik: 7, miss."
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "t": "Edric Vane is down and rolls a death save: 9."
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "t": "Durgha Bloodfist is down and rolls a death save: 4."
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "t": "Halona Windtotem is down and rolls a death save: 6."
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "t": "Zal'tik attacks Scorpid Worker 2: 11 vs AC 14, miss."
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "t": "Zal'tik's Bite or Claw hits Scorpid Worker 2: 15 vs AC 14, 8 damage (1d8 + 1)."
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "t": "Scorpid Worker 2 hits Zal'tik: 15 to hit, 8 damage (10 → 2 HP)."
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "t": "Scorpid Worker 3 hits Zal'tik: 14 to hit, 7 damage (2 → 0 HP)."
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "t": "Zal'tik drops to 0 HP!"
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "t": "Edric Vane is down and rolls a death save: 13."
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "t": "Durgha Bloodfist is down and rolls a death save: 1."
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "t": "Halona Windtotem is down and rolls a death save: 4."
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "t": "Zal'tik is down and rolls a death save: 15."
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "t": "Edric Vane is down and rolls a death save: 2."
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "t": "Durgha Bloodfist is down and rolls a death save: 3."
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "t": "Halona Windtotem is down and rolls a death save: 1."
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "t": "Zal'tik is down and rolls a death save: 6."
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "t": "Edric Vane is down and rolls a death save: 3."
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "t": "Durgha Bloodfist is down and rolls a death save: 11."
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "t": "Halona Windtotem is down and rolls a death save: 3."
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "t": "Zal'tik is down and rolls a death save: 18."
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "t": "Edric Vane is down and rolls a death save: 14."
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "t": "Durgha Bloodfist is down and rolls a death save: 10."
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "t": "Halona Windtotem is down and rolls a death save: 12."
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "t": "The DM calls it after round 6; the rest flee."
+    },
+    {
+      "section": "Loot",
+      "t": "The loot: Splintered tusk → Durgha Bloodfist; Torn hide scrap → Zal'tik; Splintered tusk → Halona Windtotem; Polished Helm of the Falcon → Edric Vane; Sentry's Heavy mail of Healing → Durgha Bloodfist; Scout's Hide of Healing → Zal'tik; Scout's Cap of Spirit → Halona Windtotem; 3c in coins."
+    },
+    {
+      "section": "Equipping the new gear",
+      "t": "Splintered tusk isn't something to wear (no slot)."
+    },
+    {
+      "section": "Equipping the new gear",
+      "t": "Torn hide scrap isn't something to wear (no slot)."
+    },
+    {
+      "section": "Equipping the new gear",
+      "t": "Splintered tusk isn't something to wear (no slot)."
+    },
+    {
+      "section": "Equipping the new gear",
+      "t": "Edric Vane wears Polished Helm of the Falcon (uncommon head, +1 int): AC 11 → 11."
+    },
+    {
+      "section": "Equipping the new gear",
+      "t": "Durgha Bloodfist wears Sentry's Heavy mail of Healing (uncommon chest): AC 18 → 18."
+    },
+    {
+      "section": "Equipping the new gear",
+      "t": "Zal'tik wears Scout's Hide of Healing (uncommon chest): AC 14 → 14."
+    },
+    {
+      "section": "Equipping the new gear",
+      "t": "Halona Windtotem wears Scout's Cap of Spirit (uncommon head, +1 spi): AC 14 → 14."
+    },
+    {
+      "section": "Shopping for new gear",
+      "t": "Durgha Bloodfist buys and puts on a Banded mail (200s)."
+    },
+    {
+      "section": "Leveling up to 3, with talents in one spec",
+      "t": "Durgha Bloodfist reaches level 2: What you gain Talent point +1 (spend it on the Talents tab) New technique: Hamstring New technique: Thunder Clap · 1d8 Hit points Roll 1d10 +2 (Stamina), or take the average (6). Roll 1d10 Take 6 Use my roll Roll or take"
+    },
+    {
+      "section": "Leveling up to 3, with talents in one spec",
+      "t": "Durgha Bloodfist takes Improved Heroic Strike in Arms."
+    },
+    {
+      "section": "Leveling up to 3, with talents in one spec",
+      "t": "Zal'tik reaches level 2: What you gain Mana 7 → 8 Talent point +1 (spend it on the Talents tab) Aspects New technique: Arcane Shot · 1d6 New technique: Serpent Sting · 1d6 New technique: Hunter's Mark · 1d4 Hit points Roll 1d8 +2 (Stamina), or t"
+    },
+    {
+      "section": "Leveling up to 3, with talents in one spec",
+      "t": "Zal'tik takes Improved Aspect of the Hawk in Beast Mastery."
+    },
+    {
+      "section": "Leveling up to 3, with talents in one spec",
+      "t": "Halona Windtotem reaches level 2: What you gain Mana 13 → 15 Talent point +1 (spend it on the Talents tab) Shocks New spell: Earth Shock · 1d8 New totem: Earthbind Totem Hostile creatures within 20 ft of the totem have their speed halved. Hit points Roll"
+    },
+    {
+      "section": "Leveling up to 3, with talents in one spec",
+      "t": "Halona Windtotem takes Convection in Elemental."
+    },
+    {
+      "section": "Leveling up to 3, with talents in one spec",
+      "t": "Edric Vane reaches level 2: What you gain Mana 14 → 16 Talent point +1 (spend it on the Talents tab) New spell: Corruption · 1d6 New spell: Curse of Weakness · 1d4 New spell: Life Tap New spell: Immolate · 1d8 Hit points Roll 1d6 +2 (Stamina), or t"
+    },
+    {
+      "section": "Leveling up to 3, with talents in one spec",
+      "t": "Edric Vane takes Suppression in Affliction."
+    },
+    {
+      "section": "Leveling up to 3, with talents in one spec",
+      "t": "Durgha Bloodfist reaches level 3: What you gain Talent point +1 (spend it on the Talents tab) New technique: Bloodrage New technique: Sunder Armor Hit points Roll 1d10 +2 (Stamina), or take the average (6). Roll 1d10 Take 6 Use my roll Roll or take the a"
+    },
+    {
+      "section": "Leveling up to 3, with talents in one spec",
+      "t": "Durgha Bloodfist takes Improved Heroic Strike in Arms."
+    },
+    {
+      "section": "Leveling up to 3, with talents in one spec",
+      "t": "Zal'tik reaches level 3: What you gain Mana 8 → 9 Talent point +1 (spend it on the Talents tab) New technique: Concussive Shot Hit points Roll 1d8 +2 (Stamina), or take the average (5). Roll 1d8 Take 5 Use my roll Roll or take the average first"
+    },
+    {
+      "section": "Leveling up to 3, with talents in one spec",
+      "t": "Zal'tik takes Improved Aspect of the Hawk in Beast Mastery."
+    },
+    {
+      "section": "Leveling up to 3, with talents in one spec",
+      "t": "Halona Windtotem reaches level 3: What you gain Mana 15 → 17 Talent point +1 (spend it on the Talents tab) New spell: Lightning Shield · 1d6 New totem: Stoneclaw Totem The totem has 5 × your level hit points. At the start of each of your turns, each host"
+    },
+    {
+      "section": "Leveling up to 3, with talents in one spec",
+      "t": "Halona Windtotem takes Concussion in Elemental."
+    },
+    {
+      "section": "Leveling up to 3, with talents in one spec",
+      "t": "Edric Vane reaches level 3: What you gain Mana 16 → 18 Talent point +1 (spend it on the Talents tab) New spell: Curse of Agony · 1d4 New spell: Fear Hit points Roll 1d6 +2 (Stamina), or take the average (4). Roll 1d6 Take 4 Use my roll Roll or take"
+    },
+    {
+      "section": "Leveling up to 3, with talents in one spec",
+      "t": "Edric Vane takes Improved Corruption in Affliction."
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "t": "Fight 2: the DM generates a fight in The Barrens (4–7): "
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "t": "Razormane Thornweaver: level 3 normal, HP 27, AC 11, attacks Staff (only when it can't cast) +4 1d6 + 3 bludgeoning"
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "t": "Durgha Bloodfist rolls initiative: 15"
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "t": "Zal'tik rolls initiative: 21"
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "t": "Halona Windtotem rolls initiative: 18"
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "t": "Edric Vane rolls initiative: 5"
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "t": "Turn order: Zal'tik 21, Razormane Hunter 20, Halona Windtotem 18, Durgha Bloodfist 15, Razormane Quilboar 1 12, Razormane Quilboar 2 12, Edric Vane 5, Razormane Thornweaver 5"
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "t": "Zal'tik hits Razormane Hunter: 16 vs AC 12, 10 damage (1d6 + 3 + 1d6)."
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "t": "Zal'tik's Bite or Claw hits Razormane Hunter: 14 vs AC 12, 4 damage (1d8 + 1)."
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "t": "Razormane Hunter hits Halona Windtotem: 14 to hit, 8 damage (30 → 22 HP)."
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "t": "Halona Windtotem hits Razormane Hunter: 19 vs AC 12, 2 damage (1d8)."
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "t": "Durgha Bloodfist hits Razormane Hunter: 25 (natural 20) vs AC 12, 26 damage (2d8 + 3 + 2d8 + 2 (critical), with Heroic Strike)."
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "t": "Razormane Hunter is down."
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "t": "Razormane Quilboar 1 attacks Durgha Bloodfist: 8, miss."
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "t": "Razormane Quilboar 2 hits Durgha Bloodfist: 20 to hit, 10 damage (28 → 18 HP)."
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "t": "Edric Vane hits Razormane Quilboar 1: 14 vs AC 11, 8 damage (1d8 + 4)."
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "t": "Edric Vane's Firebolt attacks Razormane Quilboar 1: 7 vs AC 11, miss."
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "t": "Razormane Thornweaver attacks Durgha Bloodfist: 10, miss."
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "t": "Zal'tik hits Razormane Quilboar 1: 21 vs AC 11, 7 damage (1d6 + 3)."
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "t": "Zal'tik's Bite or Claw attacks Razormane Quilboar 1: 10 vs AC 11, miss."
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "t": "Halona Windtotem hits Razormane Quilboar 1: 15 vs AC 11, 10 damage (2d8)."
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "t": "Durgha Bloodfist attacks Razormane Quilboar 1: 9 vs AC 11, miss."
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "t": "Razormane Quilboar 1 attacks Durgha Bloodfist: 10, miss."
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "t": "Razormane Quilboar 2 hits Halona Windtotem: 20 to hit, 13 damage (22 → 9 HP)."
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "t": "Edric Vane hits Razormane Quilboar 1: 25 vs AC 11, 5 damage (1d8 + 4)."
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "t": "Edric Vane's Firebolt hits Razormane Quilboar 1: 23 vs AC 11, 11 damage (1d10 + 2)."
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "t": "Razormane Thornweaver attacks Halona Windtotem: 9, miss."
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "t": "Zal'tik hits Razormane Quilboar 1: 24 vs AC 11, 6 damage (1d6 + 3 + 1d6)."
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "t": "Razormane Quilboar 1 is down."
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "t": "Zal'tik's Bite or Claw hits Razormane Quilboar 2: 18 vs AC 11, 9 damage (1d8 + 1)."
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "t": "Halona Windtotem casts Healing Wave on Halona Windtotem: +12 HP (9 → 21); Mana 14 → 11."
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "t": "Durgha Bloodfist hits Razormane Quilboar 2: 13 vs AC 11, 11 damage (1d8 + 3 + 1d8 + 2, with Heroic Strike)."
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "t": "Razormane Quilboar 2 attacks Edric Vane: 8, miss."
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "t": "Edric Vane hits Razormane Quilboar 2: 23 vs AC 11, 6 damage (1d8 + 4)."
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "t": "Edric Vane's Firebolt attacks Razormane Quilboar 2: 7 vs AC 11, miss."
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "t": "Razormane Thornweaver attacks Durgha Bloodfist: 14, miss."
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "t": "Zal'tik hits Razormane Quilboar 2: 18 vs AC 11, 8 damage (1d6 + 3)."
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "t": "Zal'tik's Bite or Claw hits Razormane Quilboar 2: 17 vs AC 11, 7 damage (1d8 + 1)."
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "t": "Halona Windtotem hits Razormane Quilboar 2: 12 vs AC 11, 1 damage (1d8)."
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "t": "Durgha Bloodfist hits Razormane Quilboar 2: 22 vs AC 11, 21 damage (1d8 + 3 + 1d8 + 2, with Heroic Strike)."
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "t": "Razormane Quilboar 2 is down."
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "t": "Edric Vane hits Razormane Thornweaver: 12 vs AC 11, 11 damage (1d8 + 4)."
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "t": "Edric Vane's Firebolt hits Razormane Thornweaver: 19 vs AC 11, 8 damage (1d10 + 2)."
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "t": "Razormane Thornweaver attacks Durgha Bloodfist: 12, miss."
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "t": "Zal'tik hits Razormane Thornweaver: 15 vs AC 11, 8 damage (1d6 + 3 + 1d6)."
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "t": "Razormane Thornweaver is down."
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "t": "All the monsters are down in round 5."
+    }
+  ],
+  "errors": [],
+  "shots": [
+    {
+      "section": "Checking each sheet against the rulebook (level 1)",
+      "file": "01-sheet-warrior.jpg"
+    },
+    {
+      "section": "Checking each sheet against the rulebook (level 1)",
+      "file": "02-sheet-hunter.jpg"
+    },
+    {
+      "section": "Checking each sheet against the rulebook (level 1)",
+      "file": "03-sheet-shaman.jpg"
+    },
+    {
+      "section": "Checking each sheet against the rulebook (level 1)",
+      "file": "04-sheet-warlock.jpg"
+    },
+    {
+      "section": "Setting up the map",
+      "file": "05-map-party.jpg"
+    },
+    {
+      "section": "Before the fight: pets, demons and buffs",
+      "file": "06-prep-warrior.jpg"
+    },
+    {
+      "section": "Before the fight: pets, demons and buffs",
+      "file": "07-prep-hunter.jpg"
+    },
+    {
+      "section": "Before the fight: pets, demons and buffs",
+      "file": "08-prep-shaman.jpg"
+    },
+    {
+      "section": "Before the fight: pets, demons and buffs",
+      "file": "09-prep-warlock.jpg"
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "file": "10-encounter-Fight 1.jpg"
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "file": "11-Fight1-round1.jpg"
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "file": "12-Fight1-end.jpg"
+    },
+    {
+      "section": "Fight 1 (level 1)",
+      "file": "13-Fight1-dm-end.jpg"
+    },
+    {
+      "section": "Loot",
+      "file": "14-loot.jpg"
+    },
+    {
+      "section": "Equipping the new gear",
+      "file": "15-equip-warlock.jpg"
+    },
+    {
+      "section": "Equipping the new gear",
+      "file": "16-equip-warrior.jpg"
+    },
+    {
+      "section": "Equipping the new gear",
+      "file": "17-equip-hunter.jpg"
+    },
+    {
+      "section": "Equipping the new gear",
+      "file": "18-equip-shaman.jpg"
+    },
+    {
+      "section": "Shopping for new gear",
+      "file": "19-shops.jpg"
+    },
+    {
+      "section": "Shopping for new gear",
+      "file": "20-shop-warrior.jpg"
+    },
+    {
+      "section": "Shopping for new gear",
+      "file": "21-shop-hunter.jpg"
+    },
+    {
+      "section": "Shopping for new gear",
+      "file": "22-crash-Dungeon Master.jpg"
+    },
+    {
+      "section": "Shopping for new gear",
+      "file": "23-crash-Maya.jpg"
+    },
+    {
+      "section": "Shopping for new gear",
+      "file": "24-crash-Jon.jpg"
+    },
+    {
+      "section": "Shopping for new gear",
+      "file": "25-crash-Rosa.jpg"
+    },
+    {
+      "section": "Shopping for new gear",
+      "file": "26-crash-Kai.jpg"
+    },
+    {
+      "section": "Leveling up to 3, with talents in one spec",
+      "file": "27-talents-warrior.jpg"
+    },
+    {
+      "section": "Leveling up to 3, with talents in one spec",
+      "file": "28-talents-hunter.jpg"
+    },
+    {
+      "section": "Leveling up to 3, with talents in one spec",
+      "file": "29-talents-shaman.jpg"
+    },
+    {
+      "section": "Leveling up to 3, with talents in one spec",
+      "file": "30-talents-warlock.jpg"
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "file": "31-encounter-Fight 2.jpg"
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "file": "32-Fight2-round1.jpg"
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "file": "33-Fight2-end.jpg"
+    },
+    {
+      "section": "Fight 2 (level 3)",
+      "file": "34-Fight2-dm-end.jpg"
+    },
+    {
+      "section": "Handouts and an NPC",
+      "file": "35-handout.jpg"
+    },
+    {
+      "section": "Handouts and an NPC",
+      "file": "36-npc-talking.jpg"
+    },
+    {
+      "section": "Handouts and an NPC",
+      "file": "37-people.jpg"
+    }
+  ]
+}

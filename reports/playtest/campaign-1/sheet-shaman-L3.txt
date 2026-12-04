@@ -1,0 +1,101 @@
+Heroes of Azeroth
+Map
+📜
+🔔
+Sign out
+Halona Windtotem
+Level 3 Tauren Shaman · Elemental 2
+Edit
+Combat
+Techniques
+Talents
+Rest
+Inventory
+Professions
+Sheet
+Features
+Pictures
+No portrait
+Add a portrait
+HW
+Map token
+Own token picture
+
+PNG or JPEG, up to 5 MB. Tokens are cut to a circle, so keep the face in the middle.
+
+Strength
++2
+14
+Agility
++1
+12
+Stamina
++3
+16
+Intellect
+-1
+8
+Spirit
++3
+16
+Presence
++0
+10
+Proficiency +2
+HP 30
+Mana 17
+Technique +5, DC 13
+Armor Class 14
+
+Leather armor 11 · Agility +1 · Shield +2
+
+Racial traits
+
+Resistance: Nature (minor)
+
+War Stomp save DC 13
+Counts as Large for carrying; advantage to end Grappled (Powerful Build)
+Advantage on Herbalism gathering checks (Cultivation)
+Attacks
+Mace	+4	1d6 + 2 bludgeoning	
+Saving throws
+○ Strength +2
+○ Agility +1
+● Stamina +5
+○ Intellect -1
+● Spirit +5
+○ Presence +0
+Skills
+○ Athletics +2
+○ Acrobatics +1
+○ Sleight of Hand +1
+○ Stealth +1
+○ Arcana -1
+○ History -1
+○ Investigation -1
+● Nature +1
+● Religion +1
+○ Animal Handling +3
+● Insight +5
+● Medicine +5
+● Perception +5
+○ Survival +3
+○ Deception +0
+○ Intimidation +0
+○ Performance +0
+○ Persuasion +0
+Coins and items
+
+2g 50s 20c
+
+Totem pouch (Earth Totem)
+Explorer's pack
+Refreshing spring water ×4
+Splintered tusk
+Manage inventory and shop
+Seer of Elder Rise
+
+Elders' Ear. The seers of Thunder Bluff will hear your dreams and omens. You know the sacred places of Mulgore and the Barrens and the courtesies of every tauren tribe.
+
+Notes
+Saved

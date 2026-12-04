@@ -96,7 +96,7 @@ const HORDE = [
     spells1: [], spells3: [],
   },
   {
-    player: "Jon", pin: "1002", name: "Zal'tik", staMod: 2, race: "Troll", cls: "Hunter", classId: "hunter",
+    player: "Jon", pin: "1002", name: "Zal'tik", manaAb: ["spi", 1], staMod: 2, race: "Troll", cls: "Hunter", classId: "hunter",
     scores: { Agility: 15, Stamina: 14, Spirit: 13, Strength: 12, Presence: 10, Intellect: 8 },
     background: "echo-isles-headhunter", skills: ["Perception", "Survival", "Nature"],
     // Troll +2 Agi +1 Sta. Hunter 8 + Sta (+2); +5 + 2 a level. Leather 11 + 3. Mana 6 / 8 + Spi 1.
@@ -107,7 +107,7 @@ const HORDE = [
     buy: { item: "Chain shirt", price: 5000, ac: 15 },
   },
   {
-    player: "Rosa", pin: "1003", name: "Halona Windtotem", staMod: 3, race: "Tauren", cls: "Shaman", classId: "shaman", phone: true,
+    player: "Rosa", pin: "1003", name: "Halona Windtotem", manaAb: ["spi", 2], staMod: 3, race: "Tauren", cls: "Shaman", classId: "shaman", phone: true,
     scores: { Spirit: 15, Stamina: 14, Strength: 13, Agility: 12, Presence: 10, Intellect: 8 },
     background: "seer-of-elder-rise", skills: ["Medicine", "Perception"],
     // Tauren +2 Sta +1 Str, Endurance +1 HP a level. Shaman 8 + Sta (+3) + 1; +5 + 3 + 1 a level.
@@ -119,7 +119,7 @@ const HORDE = [
     buy: { item: "Chain shirt", price: 5000, ac: 16 },
   },
   {
-    player: "Kai", pin: "1004", name: "Edric Vane", staMod: 2, race: "Undead", cls: "Warlock", classId: "warlock",
+    player: "Kai", pin: "1004", name: "Edric Vane", manaAb: ["int", 3], staMod: 2, race: "Undead", cls: "Warlock", classId: "warlock",
     scores: { Intellect: 15, Stamina: 14, Spirit: 13, Agility: 12, Presence: 10, Strength: 8 },
     background: "risen-noble-of-lordaeron", skills: ["Arcana", "Deception"],
     // Undead +2 Int +1 Spi. Warlock 6 + Sta (+2); +4 + 2 a level. Robe 10 + 1. Mana 10 / 14 + Int 3.
@@ -217,7 +217,7 @@ await part("Checking each sheet against the rulebook (level 1)", async () => {
     await go(p, `/c/${chars[pc.player].id}/combat`);
     const b = await bars(pc, p);
     same(`${pc.name}: HP`, b.hpMax, pc.want.hp);
-    same(`${pc.name}: AC`, (await p.locator(".ac-pill").textContent()).replace("AC ", ""), pc.want.ac);
+    same(`${pc.name}: AC`, (await p.locator(".ac-pill").first().textContent()).replace("AC ", ""), pc.want.ac);
     same(`${pc.name}: resource`, b.res, pc.want.res);
     const limited = (await p.locator("details", { hasText: "Limited features" }).innerText().catch(() => "")).replace(/\s+/g, " ");
     say(`${pc.name}'s limited features: ${limited.replace("Limited features", "").trim() || "(none)"}`);
@@ -300,7 +300,7 @@ await part("Before the fight: pets, demons and buffs", async () => {
       await row.locator("button").last().click();
       const after = await until(async () => { const b = await bars(pc, d); return b.resNow !== before.resNow && b; }, 3000);
       check(`${pc.name} casts ${pc.preBuff} before the fight`, !!after, after ? `${before.res} → ${after.res}` : "no change");
-      if (pc.preBuffAc) same(`${pc.name}'s AC under ${pc.preBuff}`, (await d.locator(".ac-pill").textContent()).replace("AC ", ""), pc.preBuffAc);
+      if (pc.preBuffAc) same(`${pc.name}'s AC under ${pc.preBuff}`, (await d.locator(".ac-pill").first().textContent()).replace("AC ", ""), pc.preBuffAc);
     }
     await shot(P[pc.player], `prep-${pc.classId}`);
   }
@@ -775,7 +775,7 @@ await part("Shopping for new gear", async () => {
     const c2 = await until(async () => { const c = await getChar(pc); return JSON.stringify(c.equipment) !== JSON.stringify(c1.equipment) && c; });
     check(`${pc.name} puts on the ${pc.buy.item}`, !!c2);
     await go(p, `/c/${c0.id}/combat`);
-    if (pc.buy.ac) same(`${pc.name}'s AC in the ${pc.buy.item}`, (await p.locator(".ac-pill").textContent()).replace("AC ", ""), pc.buy.ac);
+    if (pc.buy.ac) same(`${pc.name}'s AC in the ${pc.buy.item}`, (await p.locator(".ac-pill").first().textContent()).replace("AC ", ""), pc.buy.ac);
     if (pc.buy.attack) check(`${pc.name}'s wand now deals ${pc.buy.attack}`, (await p.locator(".attack", { hasText: pc.buy.item }).innerText()).includes(pc.buy.attack), await p.locator(".card", { hasText: "Weapon attacks" }).innerText());
     say(`${pc.name} buys and puts on a ${pc.buy.item} (${pc.buy.price / 100}s).`);
   }
@@ -833,7 +833,16 @@ await part("Leveling up to 3, with talents in one spec", async () => {
     const staNow = Number((await p.locator("main, .app").first().innerText()).match(/Stamina\s+([+-]\d+)\s+\d+/)?.[1]);
     const gearSta = (staNow - (pc.staMod ?? staNow)) * 3;
     same(`${pc.name}: level 3 HP (average each level${gearSta ? `, +${gearSta} from Stamina on their gear` : ""})`, b.hpMax, pc.want.hp3 + pact + gearSta);
-    check(`${pc.name}: level 3 ${pc.want.res3.split(" ").pop()} maximum`, b.res.endsWith(pc.want.res3), `app ${b.res}, rules …${pc.want.res3}`);
+    // Gear with the Mana ability (Spirit or Intellect) adds its modifier change to the maximum.
+    let want3 = pc.want.res3;
+    if (pc.manaAb) {
+      const sheetText = await (async () => { await go(p, `/c/${chars[pc.player].id}/sheet`); return (await p.locator("main, .app").first().innerText()); })();
+      const name = { spi: "Spirit", int: "Intellect" }[pc.manaAb[0]];
+      const modNow = Number(sheetText.match(new RegExp(`${name}\\s+([+-]\\d+)\\s+\\d+`))?.[1]);
+      const n0 = Number(pc.want.res3.match(/\d+/)[0]) + (modNow - pc.manaAb[1]);
+      want3 = pc.want.res3.replace(/\d+/, String(n0));
+    }
+    check(`${pc.name}: level 3 ${pc.want.res3.split(" ").pop()} maximum${want3 !== pc.want.res3 ? " (with gear)" : ""}`, b.res.endsWith(want3), `app ${b.res}, rules …${want3}`);
     await go(p, `/c/${chars[pc.player].id}/sheet`);
     writeFileSync(join(outDir, `sheet-${pc.classId}-L3.txt`), (await p.locator("main, .app").first().innerText()));
     await go(p, `/c/${chars[pc.player].id}/talents`);
