@@ -406,13 +406,25 @@ ACTIONS = ["Bonus Action", "Reaction", "Slow Cast", "Action", "Channeled"]
 
 
 def ranks_from_text(text):
-    """Dice by rank: first bold dice, then 'Rank II: X. Rank III: Y.'"""
+    """Dice by rank: first bold dice, then 'Rank II: X. Rank III: Y.' or the compact '*(II X, III Y)*' (druid)."""
     first = re.search(r"\*\*([^*]*\d[^*]*)\*\*", text)
     r2 = re.search(r"Rank II: ([^.*]+)", text)
     r3 = re.search(r"Rank III: ([^.*]+)", text)
-    if not (first or r2 or r3):
+    compact = re.search(r"\*\((?:II ([^,)]+))?(?:,\s*)?(?:III ([^)]+))?\)\*", text)
+    if compact and not (r2 or r3) and (compact.group(1) or compact.group(2)):
+        two, three = compact.group(1), compact.group(2)
+    else:
+        two, three = r2.group(1) if r2 else None, r3.group(1) if r3 else None
+    if not (first or two or three):
         return None
-    return [first.group(1) if first else None, r2.group(1).strip() if r2 else None, r3.group(1).strip() if r3 else None]
+    out = [first.group(1) if first else None, two.strip() if two else None, three.strip() if three else None]
+    # A rider after the dice belongs in the text: "1d8, on every ranged hit against it ..." -> "1d8".
+    out = [re.sub(r",\s+[a-z].*$", "", v) if v else v for v in out]
+    # Per-Combo-Point dice keep their multiplier at every rank: "1d8 per point", "d6s" (Rupture), "1d8" (Ferocious
+    # Bite's "(II 1d8, III 1d10 per point)") all mean that die per Combo Point.
+    if out[0] and out[0].endswith("per Combo Point"):
+        out = [out[0]] + [re.sub(r"^(\d*)d(\d+).*$", lambda m: f"{m.group(1) or 1}d{m.group(2)} per Combo Point", v) if v else v for v in out[1:]]
+    return out
 
 
 def per_rest(text, meta=""):
@@ -640,7 +652,7 @@ def parse_class(cid):
     levels = []
     for r in rows[1:]:
         lv = int(re.match(ORD, r[0]).group(1))
-        feats = [f.strip() for f in r[2].split(",") if f.strip() and f.strip() != "—"]
+        feats = [f.strip() for f in re.split(r",(?![^(]*\))", r[2]) if f.strip() and f.strip() != "—"]  # not inside "(Bear, Cat)"
         extra = {head[k]: r[k] for k in range(3, len(head))}
         levels.append({"level": lv, "proficiencyBonus": int(r[1]), "features": feats, "columns": extra})
     learn = learned(text)

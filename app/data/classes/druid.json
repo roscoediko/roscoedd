@@ -126,8 +126,7 @@
    "level": 9,
    "proficiencyBonus": 4,
    "features": [
-    "Rank II Techniques (Bear",
-    "Cat)"
+    "Rank II Techniques (Bear, Cat)"
    ],
    "columns": {
     "Base Mana": "26",
@@ -192,8 +191,7 @@
    "level": 15,
    "proficiencyBonus": 5,
    "features": [
-    "Rank III Techniques (Bear",
-    "Cat)"
+    "Rank III Techniques (Bear, Cat)"
    ],
    "columns": {
     "Base Mana": "38",
@@ -533,8 +531,8 @@
    "perRest": null,
    "ranks": [
     "1d6",
-    null,
-    null
+    "2d6",
+    "3d6"
    ],
    "level": 1
   },
@@ -604,8 +602,8 @@
    "perRest": null,
    "ranks": [
     "1d6 per Combo Point",
-    null,
-    null
+    "1d8 per Combo Point",
+    "1d10 per Combo Point"
    ],
    "level": 1
   },
@@ -699,8 +697,8 @@
    "perRest": null,
    "ranks": [
     "3d6",
-    null,
-    null
+    "6d6",
+    "9d6"
    ],
    "level": 9
   },
@@ -726,8 +724,8 @@
    "perRest": null,
    "ranks": [
     "1d4 per Combo Point",
-    null,
-    null
+    "1d6 per Combo Point",
+    "1d8 per Combo Point"
    ],
    "level": 1
   },
@@ -753,8 +751,8 @@
    "perRest": null,
    "ranks": [
     "2d6",
-    null,
-    null
+    "4d6",
+    "6d6"
    ],
    "level": 6
   },
@@ -812,8 +810,8 @@
    "perRest": null,
    "ranks": [
     "1d4",
-    null,
-    null
+    "2d4",
+    "3d4"
    ],
    "level": 3
   },
@@ -1170,7 +1168,7 @@
    "ranks": [
     "2d6",
     null,
-    null
+    "3d6"
    ],
    "level": 10
   },
@@ -1354,8 +1352,8 @@
    "perRest": null,
    "ranks": [
     "1d4",
-    null,
-    null
+    "2d4",
+    "3d4"
    ],
    "level": 2
   }

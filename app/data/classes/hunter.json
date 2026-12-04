@@ -867,7 +867,7 @@
    "ranks": [
     "1d4",
     "1d6",
-    "1d8, on every ranged hit against it instead of once per turn"
+    "1d8"
    ],
    "level": 2
   },

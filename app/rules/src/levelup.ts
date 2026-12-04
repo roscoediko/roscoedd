@@ -47,7 +47,11 @@ export function levelUpPreview(c: Character, data: GameData): LevelUpPreview | n
     .map((name) => {
       const base = name.replace(/\s*\([^)]*\)\s*$/, "").trim().toLowerCase();
       const f = cls.features.find((x) => x.name.toLowerCase() === base) ?? cls.features.find((x) => x.name.toLowerCase().startsWith(base));
-      return { name, text: f?.text ?? "" };
+      // "Rank II Techniques (Bear, Cat)" has no feature section: the rank-ups are listed under it in the window.
+      const rank = name.match(/^Rank (II|III) (Spells|Techniques|Poisons)/i);
+      const forms = name.match(/\(([^)]*)\)/)?.[1];
+      const rankText = rank ? `Your ${rank[2].toLowerCase()}${forms ? ` (${forms})` : ""} rise to Rank ${rank[1]}: stronger dice, and sometimes a higher cost (Chapter 2).` : "";
+      return { name, text: f?.text ?? rankText };
     });
   const before = new Map(now.abilities.map((k) => [k.ability.id, k]));
   const newAbilities = then.abilities.filter((k) => !before.has(k.ability.id));

@@ -171,7 +171,11 @@ export function knownAbilities(c: Character, data: GameData, fx?: TalentEffects)
     if (cost != null && e.bonusActionSpellCost && a.kind === "spell" && a.action === "Bonus Action") cost = Math.max(1, cost - e.bonusActionSpellCost);
     if (cost != null && cost > 0 && a.school && e.schoolCost[a.school]) cost = Math.max(1, cost + e.schoolCost[a.school]);
     if (cost != null && cost > 0 && a.type && e.typeCost[a.type]) cost = Math.max(1, cost + e.typeCost[a.type]);
+    // Warrior 18th level, Commanding Presence: Battle Shout and Demoralizing Shout cost no Rage.
+    if (c.classId === "warrior" && c.level >= 18 && (a.id === "battle-shout" || a.id === "demoralizing-shout")) cost = 0;
     let dice = withModifiers(atRank(a.ranks, rank), a.text, mods);
+    // Hunter 17th level, Deadly Aim: Hunter's Mark deals 2d8 instead of 1d8.
+    if (c.classId === "hunter" && c.level >= 17 && a.id === "hunter-s-mark") dice = "2d8";
     if (a.id === "judgement") {
       const seal = findBoon(c, data, "seal", c.state?.seal);
       const jd = seal?.judgementDice?.[Math.min(rank, seal.judgementDice.length) - 1] ?? null;

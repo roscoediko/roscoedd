@@ -584,8 +584,8 @@
    "perRest": null,
    "ranks": [
     "1d4 per Combo Point",
-    "1d8 per point",
-    "1d10 per point"
+    "1d8 per Combo Point",
+    "1d10 per Combo Point"
    ],
    "level": 1
   },
@@ -655,8 +655,8 @@
    "perRest": null,
    "ranks": [
     "1d4 per Combo Point",
-    "d6s",
-    "d8s"
+    "1d6 per Combo Point",
+    "1d8 per Combo Point"
    ],
    "level": 7
   },
