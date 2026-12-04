@@ -68,6 +68,12 @@ describe("area spells on the map", () => {
     // Two in the middle of the storm, one far away.
     for (const [g, at] of [[ghouls[0], [10, 10]], [ghouls[1], [11, 11]], [ghouls[2], [30, 30]]] as const)
       expect((await call("/vtt", dm, "POST", { op: "move", sceneId: scene, tokenId: g.id, x: at[0], y: at[1] })).status).toBe(200);
+    // Bo's warrior is in the storm too: no friendly fire.
+    const war = (await call("/characters", bo, "POST", { ...hero, name: "Durgha" })).json.character;
+    await call("/vtt", dm, "POST", { op: "addToken", sceneId: scene, characterId: war.id });
+    const wt = (await toks()).find((t: any) => t.characterId === war.id);
+    await call("/vtt", dm, "POST", { op: "move", sceneId: scene, tokenId: wt.id, x: 12, y: 10 });
+    const warHp = (await call(`/characters/${war.id}`, bo)).json.character.state.hp;
     const manaBefore = (await call(`/characters/${mage.id}`, ana)).json.character.state.resource;
 
     expect((await call("/vtt", bo, "POST", { op: "castArea", sceneId: scene, source: { kind: "ability", characterId: mage.id, id: "blizzard" }, x: 11, y: 11 })).status).toBe(403); // not Bo's mage
@@ -86,6 +92,8 @@ describe("area spells on the map", () => {
     expect(hurt[0]).toBe(hurt[1]); // one roll for everyone (no save)
     expect(after[ghouls[2].entryKey]).toBe(200); // outside
     expect(r.json.template.result).toHaveLength(2);
+    expect(r.json.template.result.join(" ")).not.toMatch(/Durgha/);
+    expect((await call(`/characters/${war.id}`, bo)).json.character.state.hp).toBe(warHp);
     expect((await call(`/characters/${mage.id}`, ana)).json.character.state.resource).toBeLessThan(manaBefore);
     // Channel it again next turn: it rolls again on whoever is still in it.
     const p = await call("/vtt", ana, "POST", { op: "pulseArea", sceneId: scene, templateId: r.json.template.id });
@@ -104,6 +112,9 @@ describe("area spells on the map", () => {
     // The DM throws a goblin's Dynamite at the mage: she makes her Agility save.
     const g = ghouls[2];
     const before = (await call(`/characters/${mage.id}`, ana)).json.character.state.hp;
+    // Another ghoul stands beside her, in the blast: monsters don't hurt each other either.
+    await call("/vtt", dm, "POST", { op: "move", sceneId: scene, tokenId: ghouls[0].id, x: 1, y: 3 });
+    const pal = (await hp())[ghouls[0].entryKey];
     expect((await call("/vtt", ana, "POST", { op: "castArea", sceneId: scene, source: { kind: "monster", entryKey: g.entryKey, feature: "Dynamite (Slow Cast)" }, x: 2.5, y: 2.5 })).status).toBe(403);
     const boom = await call("/vtt", dm, "POST", { op: "castArea", sceneId: scene, source: { kind: "monster", entryKey: g.entryKey, feature: "Dynamite (Slow Cast)" }, x: 2.5, y: 2.5 });
     expect(boom.status).toBe(200);
@@ -115,5 +126,6 @@ describe("area spells on the map", () => {
     expect(labels).toEqual(["Blizzard", "Dynamite"]);
     // The thrower itself isn't caught in its own blast.
     expect(boom.json.template.result.join(" ")).not.toMatch(/Ghoul/);
+    expect((await hp())[ghouls[0].entryKey]).toBe(pal);
   });
 });

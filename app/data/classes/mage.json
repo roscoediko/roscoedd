@@ -252,7 +252,7 @@
    "levels": [
     1
    ],
-   "text": "You have a pool of Mana (see Mana in Chapter 2). Your maximum is your Base Mana plus your Intellect modifier. You recover Mana through Spirit Regeneration in combat, by drinking during a short rest, and fully on a long rest."
+   "text": "You have a pool of Mana (see Mana in Chapter 2). Your maximum is your Base Mana plus 2 plus your Intellect modifier. You recover Mana through Spirit Regeneration in combat, by drinking during a short rest, and fully on a long rest."
   },
   {
    "id": "spellcasting",

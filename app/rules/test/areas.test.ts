@@ -13,7 +13,7 @@ function areas(cls: string, level: number) {
 describe("area spells read from the rules", () => {
   it("mage: Blizzard is a placed 20-ft circle that lasts; Frost Nova and Arcane Explosion surround the caster; Cone of Cold is a cone", () => {
     const m = areas("mage", 9);
-    expect(m.Blizzard).toMatchObject({ shape: "circle", size: 20, origin: "point", range: 120, targets: "all", lasting: true, school: "Frost", color: "#5ab4ff" });
+    expect(m.Blizzard).toMatchObject({ shape: "circle", size: 20, origin: "point", range: 120, targets: "enemies", lasting: true, school: "Frost", color: "#5ab4ff" });
     expect(m["Frost Nova"]).toMatchObject({ shape: "circle", size: 10, origin: "self", targets: "enemies", save: { ability: "agi" } });
     expect(m["Arcane Explosion"]).toMatchObject({ size: 10, origin: "self", save: { ability: "agi", half: true } });
     expect(m["Cone of Cold"]).toMatchObject({ shape: "cone", size: 30, origin: "self", save: { ability: "sta" } });
@@ -91,10 +91,13 @@ describe("resolving an area", () => {
       { id: "g2", name: "Ghoul 2", save: { d20: 3, total: 4, ok: false }, damage: 8 },
     ]);
   });
-  it("Blizzard (every creature) catches allies too; Holy Nova heals allies and hurts enemies; Holy Wrath skips the living", () => {
-    const bl: AreaSpell = { name: "Blizzard", school: "Frost", color: "", shape: "circle", size: 20, origin: "point", targets: "all", dice: "2d4", lasting: true, text: "" };
+  it("no friendly fire: Blizzard spares the party (and the caster's side); Holy Nova heals allies and hurts enemies; Holy Wrath skips the living", () => {
+    const bl: AreaSpell = { name: "Blizzard", school: "Frost", color: "", shape: "circle", size: 20, origin: "point", targets: "enemies", dice: "2d4", lasting: true, text: "" };
     const r = resolveArea(bl, "party", [{ id: "g", name: "Ghoul", side: "monsters", saveBonus: 0 }, { id: "d", name: "Durgha", side: "party", saveBonus: 2 }], () => 0.99);
-    expect(r.outcomes.map((o) => [o.name, o.damage])).toEqual([["Ghoul", 8], ["Durgha", 8]]);
+    expect(r.outcomes.map((o) => [o.name, o.damage])).toEqual([["Ghoul", 8]]);
+    // A monster's bomb spares the other monsters in it.
+    const bomb = resolveArea({ ...bl, name: "Bomb" }, "monsters", [{ id: "g", name: "Ghoul", side: "monsters", saveBonus: 0 }, { id: "d", name: "Durgha", side: "party", saveBonus: 2 }], () => 0.99);
+    expect(bomb.outcomes.map((o) => o.name)).toEqual(["Durgha"]);
     const nova: AreaSpell = { ...bl, name: "Holy Nova", targets: "enemies", dice: "1d8", heal: "1d8", save: undefined };
     const n = resolveArea(nova, "party", [{ id: "g", name: "Ghoul", side: "monsters", saveBonus: 0 }, { id: "d", name: "Durgha", side: "party", saveBonus: 2 }], () => 0.5);
     expect(n.outcomes).toEqual([{ id: "g", name: "Ghoul", damage: 5 }, { id: "d", name: "Durgha", heal: 5 }]);

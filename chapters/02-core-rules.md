@@ -97,6 +97,10 @@ On a battle map, each square is 5 feet. Moving one square up, down or sideways c
 
 For example, with a speed of 30 feet you can move six squares in a straight line, but only four squares diagonally (5 + 10 + 5 + 10).
 
+### Areas Spare Your Allies
+
+There is no friendly fire. A spell or ability that covers an area (Blizzard, Flamestrike, Consecration, a totem, a monster's bomb or breath) only affects the caster's **foes**: the caster and their allies can stand in it unharmed and make no save. Where an area spell also heals (Holy Nova), allies in it are healed. When a rule says "each creature in the area", read it as "each enemy in the area". Monsters follow the same rule: a kobold's dynamite never hurts another kobold.
+
 ### Bloodied
 
 A creature is **Bloodied** while it has half its hit point maximum or fewer. The GM tells players when a creature becomes Bloodied. Some abilities, such as the warrior's Execute, only work on Bloodied targets.

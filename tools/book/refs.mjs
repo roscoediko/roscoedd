@@ -81,6 +81,7 @@ function quickRef() {
 <h1>Quick Reference <small>Heroes of Azeroth · for players</small></h1>
 ${box("Your turn", `<ul>
 <li><b>Move</b> up to your speed, split around your action. On a grid: 5 ft a square; <b>diagonals 5, 10, 5, 10…</b> for the whole turn.</li>
+<li><b>Areas spare allies:</b> no friendly fire. Area spells and abilities only affect the caster's foes (monsters too).</li>
 <li><b>One action:</b> Attack, cast a spell, <b>Shoot</b> a wand, Dash, Disengage, Dodge, Help, Hide, Ready, Use an object.</li>
 <li><b>One bonus action</b> if something gives you one (potions, many techniques).</li>
 <li><b>One reaction</b> per round (opportunity attack, Kick, Pummel, Shield Block…).</li></ul>`)}

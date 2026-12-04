@@ -20,8 +20,8 @@ export interface AreaSpell {
   /** Centred on the caster, or placed at a point within range. */
   origin: "self" | "point";
   range?: number;
-  /** Who it touches: enemies only ("of your choice", "hostile"), everyone in it, or allies (healing). */
-  targets: "enemies" | "all" | "allies";
+  /** Who it touches: the caster's foes, or allies (healing). No friendly fire: an area never harms the caster's side. */
+  targets: "enemies" | "allies";
   save?: { ability: "str" | "agi" | "sta" | "int" | "spi" | "pre"; dc: number; half: boolean };
   /** Damage dice, rolled once for everyone caught. */
   dice?: string;
@@ -75,7 +75,7 @@ function rest(text: string): Pick<AreaSpell, "targets" | "save" | "condition" | 
   const only = [...new Set([...t.matchAll(/\bEach (Undead|Demon)\b|\b(Undead) and (Demon)s?\b|\bEach (Undead)\b/g)].flatMap((m) => m.slice(1).filter(Boolean)))];
   const heals = /regains?/i.test(t);
   const hurts = /takes?\b[^.]*damage|damage/i.test(t);
-  const targets: AreaSpell["targets"] = heals && !hurts ? "allies" : /of your choice|hostile|enem/i.test(t) || only.length || cond === "Taunted" || heals ? "enemies" : "all";
+  const targets: AreaSpell["targets"] = heals && !hurts ? "allies" : "enemies";
   return {
     targets,
     ...(cond ? { condition: cond } : {}),
@@ -149,8 +149,8 @@ export function areaOfMonsterFeature(f: MonsterDef["features"][number]): AreaSpe
   const heals = /regains?/i.test(text) && !/damage/i.test(text);
   return {
     name: f.name.replace(/ \((?:Slow Cast|ward)\)$/, ""), school, color: schoolColor(school), ...sh,
-    // A roar or stomp around the monster is aimed at its foes; a bomb thrown at a point hits whoever is there.
-    targets: heals ? "allies" : /of its choice|hostile|enem/i.test(text) || (sh.origin === "self" && sh.shape === "circle") ? "enemies" : "all",
+    // No friendly fire: a monster's blast or roar only touches its foes.
+    targets: heals ? "allies" : "enemies",
     ...(r.condition ? { condition: r.condition } : {}),
     ...(r.saveAbility ? { save: { ability: r.saveAbility as never, dc, half: /half/i.test(text) } } : halfSave ? { save: { ability: ABILITY[halfSave[1].toLowerCase()], dc, half: true } } : {}),
     ...(dice && !heals ? { dice } : {}), ...(dice && heals ? { heal: dice } : {}),
@@ -171,10 +171,10 @@ export function resolveArea(a: AreaSpell, caster: "party" | "monsters", caught: 
   const heal = a.heal ? rollDice(a.heal, rng).total : undefined;
   const outcomes: AreaOutcome[] = [];
   for (const t of caught) {
+    // No friendly fire (Chapter 2, Areas Spare Allies): allies caught in it are only ever healed.
     const ally = t.side === caster;
-    const hit = a.targets === "all" || (a.targets === "enemies" ? !ally : ally);
-    if (ally && heal != null) { outcomes.push({ id: t.id, name: t.name, heal }); continue; }
-    if (!hit || (a.targets === "allies")) continue;
+    if (ally) { if (heal != null) outcomes.push({ id: t.id, name: t.name, heal }); continue; }
+    if (a.targets === "allies") continue;
     if (a.only?.length && !a.only.some((x) => (t.type ?? "").toLowerCase().includes(x.toLowerCase()))) continue;
     const o: AreaOutcome = { id: t.id, name: t.name };
     let ok = false;

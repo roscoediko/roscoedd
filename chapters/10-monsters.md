@@ -51,6 +51,8 @@ Casters and healers use these spells. A spell's row names its school. All of the
 
 Save DCs are the monster's DC from the table.
 
+Areas only touch the monster's foes (Chapter 2, Areas Spare Your Allies): a Blast, breath or roar never harms the monster or its allies.
+
 ---
 
 ## Locations

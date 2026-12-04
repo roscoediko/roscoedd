@@ -526,5 +526,5 @@ table.renown td { padding: 6px 4px; border-bottom: 1px solid var(--line); vertic
 .cast-range circle { fill: none; stroke: #f3e9d2; stroke-opacity: 0.55; stroke-width: 3; stroke-dasharray: 10 8; }
 .cast-caught circle { fill: none; stroke-width: 4; }
 .cast-caught circle.foe { stroke: #ff4d4d; }
-.cast-caught circle.ally { stroke: #ffd75a; stroke-dasharray: 6 4; }
+.cast-caught circle.ally { stroke: #6fd36b; stroke-dasharray: 6 4; } /* safe: no friendly fire */
 .area-result { border-left: 3px solid var(--line, #6b5a40); padding-left: 8px; margin: 6px 0; }

@@ -1133,7 +1133,7 @@ function Board({ ctx, scene: full, run, onError, screen, aligning, onAligned }: 
             <span className="small">
               {casting.area.origin === "self" && !castTok ? `${casting.who} isn't on this map.`
                 : outOfRange ? `Out of range (${Math.round((ghost?.far ?? 0) / 5) * 5} ft).`
-                : ghost ? `${caughtNow.length} caught${alliesCaught.length && casting.area.targets === "all" ? ` · ⚠ ${alliesCaught.length} of your side too` : alliesCaught.length && casting.area.targets === "enemies" ? ` (${alliesCaught.length} ally unharmed)` : ""}. Click to cast · Esc to cancel.`
+                : ghost ? `${casting.area.targets === "allies" ? `${alliesCaught.length} healed` : `${caughtNow.length - alliesCaught.length} caught`}${alliesCaught.length && casting.area.targets !== "allies" ? ` · ${alliesCaught.length} ${alliesCaught.length > 1 ? "allies" : "ally"} ${casting.area.heal ? "healed" : "safe"}` : ""}. Click to cast · Esc to cancel.`
                 : casting.area.origin === "self" ? "Point where it goes, then click." : "Move over the map, then click where it lands."}
             </span>
           </span>

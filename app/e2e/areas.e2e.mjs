@@ -182,9 +182,13 @@ await part("Frost Nova goes around the caster", async () => {
   await wait(200);
   check("the ghost sits on the mage, whatever the pointer does (1 caught: the ghoul beside her)", /1 caught/.test(await ana.locator(".cast-banner").innerText()));
   await ana.mouse.click(p.x, p.y);
-  const after = await until(async () => { const x = await hp(); return x[ghouls[2].entryKey] < before[ghouls[2].entryKey] ? x : false; });
-  check("the ghoul next to her takes it", !!after);
-  check("the ghouls far away don't", after && after[ghouls[0].entryKey] === before[ghouls[0].entryKey]);
+  // Frost Nova's save negates it, so check who was caught and rolled for, not just HP.
+  const nova = await until(async () => (await vttOf()).templates?.find((t) => t.label === "Frost Nova"));
+  const lines = nova?.result ?? [];
+  check("the ghoul next to her is caught and rolls its save", lines.length === 1 && new RegExp(`^${ghouls[2].name} \\(save \\d+: (made it|failed)\\)`).test(lines[0]), lines.join(" | "));
+  const after = await hp();
+  check("it takes damage unless it saved", /made it/.test(lines[0] ?? "") ? after[ghouls[2].entryKey] === before[ghouls[2].entryKey] : after[ghouls[2].entryKey] < before[ghouls[2].entryKey]);
+  check("the ghouls far away don't", after[ghouls[0].entryKey] === before[ghouls[0].entryKey] && after[ghouls[1].entryKey] === before[ghouls[1].entryKey]);
 });
 
 await part("Escape puts the spell away", async () => {
