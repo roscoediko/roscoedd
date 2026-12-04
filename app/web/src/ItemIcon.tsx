@@ -14,10 +14,43 @@ export type IconKind =
   | "bag" | "quiver" | "pouch" | "soulbag" | "herbbag"
   | "herb" | "ore" | "bar" | "hide" | "cloth" | "dust"
   | "pack" | "tools" | "scroll" | "rune" | "key" | "symbol" | "totem" | "mistletoe" | "sack"
-  | "apple" | "pie" | "fruit" | "egg" | "soup" | "milk" | "juice";
+  | "apple" | "pie" | "fruit" | "egg" | "soup" | "milk" | "juice"
+  | "bedroll" | "rope" | "tinderbox" | "messkit" | "crowbar" | "pitons" | "bell" | "almsbox" | "incense" | "censer" | "book" | "ink";
 
 /** Kinds painted later: until their picture exists they borrow the nearest drawing. */
-const DRAWN_AS: Partial<Record<IconKind, IconKind>> = { apple: "bread", pie: "bread", fruit: "bread", egg: "bread", soup: "bread", milk: "water", juice: "water" };
+const DRAWN_AS: Partial<Record<IconKind, IconKind>> = {
+  apple: "bread", pie: "bread", fruit: "bread", egg: "bread", soup: "bread", milk: "water", juice: "water",
+  bedroll: "pack", rope: "tools", tinderbox: "tools", messkit: "tools", crowbar: "tools", pitons: "tools", bell: "trinket",
+  almsbox: "symbol", incense: "candle", censer: "lantern", book: "scroll", ink: "oil",
+};
+
+/** What's inside the starting packs (and the like), by name. */
+function kitKind(n: string): IconKind | null {
+  if (/bedroll|blanket/.test(n)) return "bedroll";
+  if (/rope|^string/.test(n)) return "rope";
+  if (/tinderbox/.test(n)) return "tinderbox";
+  if (/mess kit/.test(n)) return "messkit";
+  if (/crowbar/.test(n)) return "crowbar";
+  if (/piton/.test(n)) return "pitons";
+  if (/\bbell\b/.test(n)) return "bell";
+  if (/alms box/.test(n)) return "almsbox";
+  if (/incense/.test(n)) return "incense";
+  if (/censer/.test(n)) return "censer";
+  if (/book/.test(n)) return "book";
+  if (/^ink\b/.test(n)) return "ink";
+  if (/parchment/.test(n)) return "scroll";
+  if (/vestments/.test(n)) return "robe";
+  if (/bag of sand|ball bearings/.test(n)) return "pouch";
+  if (/small knife/.test(n)) return "dagger";
+  if (/hammer \(tool\)/.test(n)) return "hammer";
+  return null;
+}
+/** Weapons and armor by name, for gear saved without its catalog link ("Chain mail", "Throwing knives"). */
+function gearByName(n: string): IconKind | null {
+  const slug = n.replace(/['’]/g, "").trim().replace(/\s+/g, "-");
+  const one = slug.replace(/ves$/, "fe").replace(/s$/, "");
+  return W[slug] ?? W[one] ?? A[slug] ?? A[one] ?? null;
+}
 
 /** Food and drink by what they are ("Shiny red apple", "Mutton chop", "Ice cold milk"), not just "food". */
 function mealKind(n: string): IconKind | null {
@@ -88,6 +121,8 @@ export function iconKind(item: Pick<InventoryItem, "name" | "ref" | "loot">): Ic
   if (slot === "mainHand" || slot === "offHand") return /dagger|knife|dirk/.test(n) ? "dagger" : /axe/.test(n) ? "axe" : /mace|hammer/.test(n) ? "mace" : /staff/.test(n) ? "staff" : "sword";
   if (slot && SLOT[slot]) return SLOT[slot]!;
   // Everything else, by name.
+  const byName = gearByName(n) ?? kitKind(n);
+  if (byName) return byName;
   if (/potion|elixir|draught/.test(n)) return /mana/.test(n) ? "potion-mana" : "potion-heal";
   if (/torch/.test(n)) return "torch";
   if (/lantern/.test(n)) return "lantern";

@@ -4,6 +4,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import {
+  QUEST_LIBRARY, buildLibraryQuest, type QuestSeed,
   RENOWN_FACTIONS, formatMoney, questColor, questComplete, questCounts, renownOf, shopItems, standingOf,
   type Character, type Quest, type QuestObjective, type QuestRewardItem,
 } from "@azeroth/rules";
@@ -167,6 +168,7 @@ const blank = (): Partial<Quest> => ({
 export function QuestsPage({ ctx, quests }: { ctx: Ctx; quests: Quest[] }) {
   const [editing, setEditing] = useState<Partial<Quest> | null>(null);
   const [msg, setMsg] = useState("");
+  const [view, setView] = useState<"mine" | "library">("mine");
   if (ctx.account.role !== "dm") return <p className="muted">Only the DM writes quests. Your quests are on your character's Quests tab.</p>;
   const save = async (q: Partial<Quest>, status?: Quest["status"]) => {
     try {
@@ -181,10 +183,17 @@ export function QuestsPage({ ctx, quests }: { ctx: Ctx; quests: Quest[] }) {
       <section className="card">
         <div className="row between wrap">
           <h2>Quests</h2>
-          <button className="primary" onClick={() => { setEditing(blank()); setMsg(""); }}>New quest</button>
+          <span className="row wrap">
+            <span className="seg">
+              <button className={view === "mine" ? "on" : ""} onClick={() => setView("mine")}>Campaign quests ({quests.length})</button>
+              <button className={view === "library" ? "on" : ""} onClick={() => setView("library")}>Quest library ({QUEST_LIBRARY.length})</button>
+            </span>
+            <button className="primary" onClick={() => { setEditing(blank()); setMsg(""); setView("mine"); }}>New quest</button>
+          </span>
         </div>
-        {!quests.length && <p className="muted">No quests yet. Write one, then post it: players see it on their Quests tab and take it there.</p>}
-        <ul className="plain quest-admin">
+        {view === "library" && <QuestLibrary ctx={ctx} quests={quests} onEdit={(q) => { setEditing(q); setView("mine"); }} />}
+        {view === "mine" && !quests.length && <p className="muted">No quests yet. Write one, then post it: players see it on their Quests tab and take it there.</p>}
+        {view === "mine" && <ul className="plain quest-admin">
           {quests.map((q) => (
             <li key={q.id} className="row between wrap">
               <button className="link" onClick={() => { setEditing(q); setMsg(""); }}>[{q.level}] {q.title}</button>
@@ -195,7 +204,7 @@ export function QuestsPage({ ctx, quests }: { ctx: Ctx; quests: Quest[] }) {
               </span>
             </li>
           ))}
-        </ul>
+        </ul>}
       </section>
       {editing && <QuestEditor key={editing.id ?? "new"} ctx={ctx} q={editing} quests={quests} onSave={save} onClose={() => setEditing(null)} msg={msg} />}
     </div>
@@ -372,6 +381,102 @@ function RewardItems({ ctx, label, items, onChange }: { ctx: Ctx; label: string;
           }}>Add it</button>
         </div>
       </details>
+    </div>
+  );
+}
+
+// ================================================================= the Quest Library (ready-made quests)
+
+const TYPE_NAMES: Record<string, string> = { kill: "Kill", drop: "Drops", gather: "Gather", craft: "Craft", travel: "Travel", reputation: "Reputation", chain: "Story", class: "Class", dungeon: "Dungeon" };
+
+function QuestLibrary({ ctx, quests, onEdit }: { ctx: Ctx; quests: Quest[]; onEdit: (q: Quest) => void }) {
+  const roster = ctx.settings.party ?? [];
+  const party = ctx.characters.filter((c) => (roster.length ? roster.includes(c.id) : c.owner !== ctx.account.id));
+  const levels = party.map((c) => c.level);
+  const lo = levels.length ? Math.min(...levels) : 1, hi = levels.length ? Math.max(...levels) : 3;
+  const classes = new Set(party.map((c) => c.classId));
+  const [zone, setZone] = useState("all");
+  const [type, setType] = useState("all");
+  const [fits, setFits] = useState(true);
+  const [search, setSearch] = useState("");
+  const [picked, setPicked] = useState<string[]>([]);
+  const [open, setOpen] = useState<string | null>(null);
+  const [msg, setMsg] = useState("");
+  const added = new Set(quests.map((q) => q.libraryId).filter(Boolean));
+  const zones = [...new Set(QUEST_LIBRARY.map((q) => q.zone))];
+  const fit = (s: QuestSeed) => s.level >= lo - 1 && s.level <= hi + 2 && (!s.classes || s.classes.some((c) => classes.has(c)));
+  const list = QUEST_LIBRARY.filter((s) => (zone === "all" || s.zone === zone) && (type === "all" || s.type === type) && (!fits || fit(s))
+    && (!search || `${s.title} ${s.giver} ${s.place} ${s.summary}`.toLowerCase().includes(search.toLowerCase())));
+  const activate = async (ids: string[], status: "posted" | "draft") => {
+    try {
+      const r = await call<{ added: number }>("/quests/library", "POST", { ids, status, to: "party" });
+      setMsg(r.added ? `${r.added} quest${r.added > 1 ? "s" : ""} ${status === "posted" ? "posted to the board" : "added as drafts"}${roster.length ? " for the party" : ""}. (A story brings all its steps; later steps appear as earlier ones are done.)` : "Those are already in your campaign.");
+      setPicked([]);
+    } catch (e) { setMsg((e as Error).message); }
+  };
+  return (
+    <div className="stack quest-library">
+      <p className="small muted">
+        Ready-made Alliance quests around Stormwind. Kill quests name the zone's own creatures, so they count in fights; gather and craft quests count the bags.
+        Rewards are set by level: coins, a choice of supplies or green gear (tank, healer, damage), and Stormwind reputation.
+        {party.length ? ` The party: ${party.map((c) => `${c.name} (${c.level})`).join(", ")}.` : " Pick your party on the Party page to filter by their levels and classes."}
+      </p>
+      <div className="row wrap">
+        <select value={zone} onChange={(e) => setZone(e.target.value)} aria-label="Zone"><option value="all">Every zone</option>{zones.map((z) => <option key={z}>{z}</option>)}</select>
+        <select value={type} onChange={(e) => setType(e.target.value)} aria-label="Type"><option value="all">Every kind</option>{Object.entries(TYPE_NAMES).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>
+        <label className="check"><input type="checkbox" checked={fits} onChange={(e) => setFits(e.target.checked)} /> Fits the party (levels {Math.max(1, lo - 1)}–{hi + 2}{classes.size ? ", their classes" : ""})</label>
+        <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search titles, givers, places" aria-label="Search the library" />
+      </div>
+      <div className="row wrap">
+        <span className="small">{list.length} quests{picked.length ? `, ${picked.length} picked` : ""}</span>
+        <button className="small" onClick={() => setPicked(list.filter((s) => !added.has(s.id)).map((s) => s.id))}>Pick all shown</button>
+        {picked.length > 0 && <button className="small ghost" onClick={() => setPicked([])}>Clear</button>}
+        <button className="primary small" disabled={!picked.length} onClick={() => activate(picked, "posted")}>Activate picked{roster.length ? " (party)" : ""}</button>
+        <button className="small" disabled={!picked.length} onClick={() => activate(picked, "draft")}>Add picked as drafts</button>
+      </div>
+      {msg && <p className="small">{msg}</p>}
+      {zones.filter((z) => list.some((s) => s.zone === z)).map((z) => (
+        <div key={z}>
+          <h4>{z}</h4>
+          <ul className="plain library-list">
+            {list.filter((s) => s.zone === z).map((s) => {
+              const q = open === s.id ? buildLibraryQuest(s, ctx.data) : null;
+              const mine = quests.find((x) => x.libraryId === s.id);
+              return (
+                <li key={s.id} className={`library-row ${added.has(s.id) ? "added" : ""}`}>
+                  <div className="row between wrap">
+                    <label className="check grow">
+                      <input type="checkbox" disabled={added.has(s.id)} checked={picked.includes(s.id)} onChange={(e) => setPicked(e.target.checked ? [...picked, s.id] : picked.filter((x) => x !== s.id))} aria-label={`Pick ${s.title}`} />
+                      <span className={`qc-${questColor(s.level, Math.round((lo + hi) / 2))}`}>[{s.level}] {s.title}</span>
+                    </label>
+                    <span className="row small">
+                      <span className="tag">{TYPE_NAMES[s.type]}</span>
+                      {s.chain && <span className="tag" title="Part of a story">{s.chain}</span>}
+                      {s.group && <span className="tag">Group</span>}
+                      {s.repeatable && <span className="tag">Repeatable</span>}
+                      {s.classes && <span className="tag">{s.classes.join(", ")}</span>}
+                      {added.has(s.id) ? <span className="tag status-posted">In campaign</span> : <button className="small" onClick={() => activate([s.id], "posted")}>Activate</button>}
+                      <button className="ghost small" onClick={() => setOpen(open === s.id ? null : s.id)}>{open === s.id ? "Hide" : "Preview"}</button>
+                      {mine && <button className="ghost small" onClick={() => onEdit(mine)}>Edit</button>}
+                    </span>
+                  </div>
+                  <p className="small muted">{s.giver}, {s.place}: {s.summary}</p>
+                  {q && (
+                    <div className="quest-detail parchment">
+                      <h3>{q.title}</h3>
+                      <p className="quest-meta">From {q.giver} · {q.zone} · Level {q.level}</p>
+                      <div className="quest-text">{paras(q.text)}</div>
+                      <h4>Objectives</h4>
+                      <ul className="plain">{q.objectives.map((o) => <li key={o.id}>{o.text}: 0/{o.need}{o.kind === "kill" ? " (counts in fights)" : o.kind === "collect" ? " (counts the bags)" : ""}</li>)}</ul>
+                      <Rewards ctx={ctx} q={{ ...q, id: s.id, createdAt: 0 }} choice={null} rep={{}} />
+                    </div>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      ))}
     </div>
   );
 }

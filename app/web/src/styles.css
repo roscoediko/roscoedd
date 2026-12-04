@@ -573,3 +573,8 @@ table.renown td { padding: 6px 4px; border-bottom: 1px solid var(--line); vertic
 .quest-admin li { border-top: 1px solid var(--line); padding: 6px 0; }
 .tag.status-posted { background: #2f5a1c; } .tag.status-draft { background: #4a4030; } .tag.status-closed { background: #3a2a2a; }
 .reward-choice { flex-direction: row !important; } .reward-choice input[type=radio] { width: auto; margin: 0 2px 0 0; flex: none; }
+.quest-library .library-row { border-top: 1px solid var(--line); padding: 6px 0; }
+.quest-library .library-row.added { opacity: .65; }
+.quest-library .library-row p { margin: 2px 0 0 28px; }
+.quest-library .quest-detail { margin: 8px 0 4px 28px; }
+.party-pick { color: var(--gold); }

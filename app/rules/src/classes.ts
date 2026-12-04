@@ -2,7 +2,7 @@
 // Each value cites the chapter rule it implements. Everything else (abilities, costs, ranks, text)
 // comes from app/data, generated from chapters/.
 
-import { normalizeInventory } from "./items";
+import { normalizeInventory, unpackNames } from "./items";
 import type { AbilityId, Character, ClassData, GameData } from "./types";
 
 export type ResourceKind = "rage" | "energy" | "mana";
@@ -184,7 +184,7 @@ export function startingGear(cls: ClassData, kit: "a" | "b", weapon?: string, da
     const m = n.match(/(\d+) (rough arrows|light shot)/i);
     return m ? `${m[1]} ${m[2].toLowerCase().startsWith("rough") ? "Rough arrow" : "Light shot"}` : n.replace(/\s*\(or [^)]*\)/, "");
   });
-  const inventory = normalizeInventory(ammoNames, data);
+  const inventory = normalizeInventory(unpackNames(ammoNames), data);
   return { equipment, money: k.a.money, inventory };
 }
 

@@ -59,6 +59,10 @@ export interface Quest {
   minLevel?: number;
   /** A group or elite quest: shown with a tag. */
   group?: boolean;
+  /** Only these classes can take it (class quests). */
+  classes?: string[];
+  /** The Quest Library entry it was made from. */
+  libraryId?: string;
   /** The DM's notes: never sent to players. */
   dmNotes?: string;
   createdAt: number;
@@ -116,6 +120,7 @@ export function cannotAccept(c: Character, q: Quest): string | null {
   if (p?.status === "active") return "You're already on that quest.";
   if (p?.status === "done" && !q.repeatable) return "You've already done that quest.";
   if (q.minLevel && c.level < q.minLevel) return `That quest needs level ${q.minLevel}.`;
+  if (q.classes?.length && !q.classes.includes(c.classId)) return "That's a quest for another class.";
   if (q.requires && c.quests?.[q.requires]?.status !== "done") return "Finish the quest before it first.";
   return null;
 }
@@ -288,6 +293,8 @@ export function cleanQuest(raw: any, id: string, prev?: Quest): Quest {
     ...(typeof raw?.requires === "string" && raw.requires && raw.requires !== id ? { requires: raw.requires.slice(0, 40) } : {}),
     ...(raw?.minLevel ? { minLevel: int(raw.minLevel, 1, 20, 1) } : {}),
     ...(raw?.group ? { group: true } : {}),
+    ...(Array.isArray(raw?.classes) && raw.classes.length ? { classes: raw.classes.map(String).slice(0, 9) } : {}),
+    ...(typeof raw?.libraryId === "string" ? { libraryId: raw.libraryId.slice(0, 60) } : {}),
     dmNotes: str(raw?.dmNotes, 2000) || undefined,
     createdAt: prev?.createdAt ?? Date.now(),
   };

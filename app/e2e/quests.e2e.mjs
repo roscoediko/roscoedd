@@ -209,6 +209,40 @@ await part("Turning it in", async () => {
   check("the DM sees she's done it", /1 done/.test(await dm.locator(".quest-admin").innerText()));
 });
 
+await part("Starting kit: packs opened, gear with its own pictures", async () => {
+  // A new warrior: the Explorer's pack comes as its contents, and every piece of gear in the bags has its own picture.
+  const w = (await api("/characters", aTok, "POST", { name: "Bram", race: "human", classId: "warrior", level: 1, background: "alliance-footman-horde-grunt", racialIncreases: {},
+    baseScores: { str: 15, sta: 14, agi: 13, spi: 10, pre: 12, int: 8 }, skills: ["Athletics", "Perception"], expertise: [], kit: "a", weapon: "longsword" })).character;
+  check("no closed pack in the bags", !w.inventory.some((i) => /pack$/i.test(i.name)), w.inventory.map((i) => i.name).join(", "));
+  await go(p, `/c/${w.id}/inventory`);
+  const pics = await p.locator(".slots [data-cell] image").evaluateAll((els) => els.map((e) => (e.getAttribute("href") || "").split("/").pop()));
+  const labels = await p.locator(".slots [data-cell][aria-label]:not([aria-label='Empty slot'])").evaluateAll((els) => els.map((e) => e.getAttribute("aria-label")));
+  check("bedroll, mess kit, tinderbox, waterskin and rope are in the bags", ["Bedroll", "Mess kit", "Tinderbox", "Waterskin", "Hempen rope (50 ft)"].every((n) => labels.some((l) => l.startsWith(n))), labels.join(", "));
+  check("each shows its own painting (no generic sack)", pics.length === labels.length && !pics.some((x) => /^sack/.test(x)), pics.join(", "));
+  await p.screenshot({ path: join(shots, "bags-kit.png") });
+});
+
+await part("The party and the Quest Library", async () => {
+  await go(dm, "/");
+  await dm.locator(`input[aria-label='Anwen is in the party']`).click();
+  check("the DM picks the party", await until(async () => (await api("/settings", dmTok)).party?.length === 1));
+  await go(dm, "/quests");
+  await dm.locator("button", { hasText: /^Quest library/ }).click();
+  const lib = dm.locator(".quest-library");
+  check("the library lists quests that fit the party", await until(async () => (await lib.locator(".library-row").count()) > 10));
+  await lib.locator("select[aria-label='Zone']").selectOption("Westfall");
+  await lib.locator("input[aria-label='Search the library']").fill("Volunteers");
+  const row = lib.locator(".library-row", { hasText: "Volunteers Wanted" });
+  await row.locator("button", { hasText: "Preview" }).click();
+  check("a preview shows the story, objectives and rewards", /Sentinel Hill/.test(await row.innerText()) && (await row.locator(".reward-tile .item-link").count()) === 3);
+  await row.locator("button", { hasText: "Activate" }).click();
+  check("activating a story step posts the whole story", await until(async () => (await api("/quests", dmTok)).quests.filter((q) => q.libraryId?.startsWith("wf-")).length >= 7));
+  check("the player sees the new quests", await until(() => p.locator(".quest-banner").isVisible(), 5000));
+  await go(p, `/c/${ana.id}/quests`);
+  check("Volunteers Wanted is available; the rest of the story waits", await until(async () => /Volunteers Wanted/.test(await p.locator(".quest-list").innerText())) && !/The Overseers/.test(await p.locator(".quest-list").innerText()));
+  await dm.screenshot({ path: join(shots, "quest-library.png"), fullPage: true });
+});
+
 check("no page errors", errors.length === 0, errors.join(" | "));
 await browser.close();
 await stopServer();

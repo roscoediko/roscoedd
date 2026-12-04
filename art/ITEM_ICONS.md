@@ -155,6 +155,18 @@ If you get 3 × 3 sheets, I can cut them into single files for you; just tell me
 | `symbol` | A golden holy symbol (a radiant sun) |
 | `totem` | A small carved wooden totem with painted markings |
 | `mistletoe` | A sprig of mistletoe with white berries |
+| `bedroll` | A rolled bedroll tied with leather straps |
+| `rope` | A coil of hempen rope |
+| `tinderbox` | A small tin tinderbox with flint and steel |
+| `messkit` | A nested tin cup, pot and plate with a spoon |
+| `crowbar` | An iron crowbar |
+| `pitons` | A handful of iron climbing pitons on a ring |
+| `bell` | A small brass hand bell |
+| `almsbox` | A small locked wooden alms box with a coin slot |
+| `incense` | Blocks of incense with a thin curl of smoke |
+| `censer` | A brass censer on a chain, smoking gently |
+| `book` | A thick leather-bound book with brass corners |
+| `ink` | A glass ink bottle with a quill pen |
 
 ## Later, if you like
 

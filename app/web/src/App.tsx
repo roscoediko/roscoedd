@@ -25,7 +25,7 @@ export interface Ctx {
   online: boolean;
   /** The initiative tracker (everyone sees it; the DM runs it). */
   encounter: Encounter | null;
-  settings: { shopOpen: boolean };
+  settings: { shopOpen: boolean; party?: string[] };
   /** Set when the DM calls a party short rest: the player's sheet opens the rest window. */
   restCall: number;
   /** Run an action on the server; returns an error message or null. */
@@ -64,7 +64,7 @@ export function App() {
   const [online, setOnline] = useState(true);
   const [rollReq, setRollReq] = useState<RollRequest | null>(null);
   const [encounter, setEncounter] = useState<Encounter | null>(null);
-  const [settings, setSettings] = useState({ shopOpen: true });
+  const [settings, setSettings] = useState<{ shopOpen: boolean; party?: string[] }>({ shopOpen: true });
   const [restCall, setRestCall] = useState(0);
   const [vtt, setVtt] = useState<VttView | null>(null);
   const [handouts, setHandouts] = useState<Handout[]>([]);
@@ -131,7 +131,7 @@ export function App() {
       });
     load();
     call<{ encounter: Encounter }>("/encounter").then((r) => setEncounter(r.encounter)).catch(() => {});
-    call<{ shopOpen: boolean }>("/settings").then(setSettings).catch(() => {});
+    call<{ shopOpen: boolean; party?: string[] }>("/settings").then(setSettings).catch(() => {});
     call<{ vtt: VttView }>("/vtt").then((r) => setVtt(r.vtt)).catch(() => {});
     call<{ handouts: Handout[] }>("/handouts").then((r) => setHandouts(r.handouts)).catch(() => {});
     call<{ npc: Handout | null }>("/talking").then((r) => setTalking(r.npc)).catch(() => {});

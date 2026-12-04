@@ -386,7 +386,7 @@ export function recipeOutputs(data: GameData, r: RecipeDef): { name: string; ref
     const firstWords = parts[0].split(" ");
     const lastWords = parts[parts.length - 1].split(" ");
     // "Fire / Frost / Arcane Protection Potion": the name is shared at the end ("Fire Protection Potion").
-    if (firstWords.length === 1 && lastWords.length > 1)
+    if (firstWords.length === 1 && lastWords.length > 1 && !lastWords.slice(1).join(" ").toLowerCase().includes(parts[0].toLowerCase()))
       return parts.map((x) => ({ name: x.split(" ").length === 1 ? `${x} ${lastWords.slice(1).join(" ")}` : x }));
     // "Lesser Mana Oil / Brilliant": the name is shared at the start.
     return parts.map((x, n) => ({ name: n > 0 && x.split(" ").length === 1 && firstWords.length > 1 ? `${firstWords.slice(0, -1).join(" ")} ${x}` : x }));

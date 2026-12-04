@@ -139,12 +139,12 @@ export class Store {
   private settingsFile() { return join(this.dir, "settings.json"); }
 
   /** Campaign settings the DM controls (the shop is open unless the DM closes it). */
-  getSettings(): { shopOpen: boolean } {
+  getSettings(): { shopOpen: boolean; party?: string[] } {
     try { return { shopOpen: true, ...(existsSync(this.settingsFile()) ? JSON.parse(readFileSync(this.settingsFile(), "utf8")) : {}) }; }
     catch { return { shopOpen: true }; }
   }
 
-  saveSettings(s: { shopOpen: boolean }) {
+  saveSettings(s: { shopOpen: boolean; party?: string[] }) {
     writeJson(this.settingsFile(), s);
   }
 

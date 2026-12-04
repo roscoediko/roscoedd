@@ -53,6 +53,8 @@ interface Deps {
 }
 
 export function createVtt({ data, store, broadcast, pushLog, setEncounter, saveCharacter }: Deps) {
+  /** The DM's party for this campaign (everyone, until the DM picks). */
+  const party = () => { const ids = store.getSettings().party; const all = store.characterList(); return ids?.length ? all.filter((c) => ids.includes(c.id)) : all; };
   const bars = (id: string) => {
     const c = store.getCharacter(id);
     if (!c) return undefined;
@@ -409,7 +411,7 @@ export function createVtt({ data, store, broadcast, pushLog, setEncounter, saveC
         // Move everyone: the party's map changes and nobody stays behind.
         v.activeScene = s.id;
         v.playerScenes = {};
-        addCharacterTokens(s, store.characterList());
+        addCharacterTokens(s, party());
         save(v);
         pushLog(`Everyone moves to ${s.name}.`, acc.name);
         return { ok: true };
@@ -516,7 +518,7 @@ export function createVtt({ data, store, broadcast, pushLog, setEncounter, saveC
       case "addParty": {
         dmOnly();
         const s = sceneOf(v, b.sceneId);
-        const missing = store.characterList().filter((c) => !s.tokens.some((t) => t.characterId === c.id));
+        const missing = party().filter((c) => !s.tokens.some((t) => t.characterId === c.id));
         const spots = freeSquares(s, b.x == null ? { x: s.width / s.grid.size / 2, y: s.height / s.grid.size / 2 } : { x: Number(b.x), y: Number(b.y) }, missing.length);
         missing.forEach((c, i) => s.tokens.push({ id: newId(), name: c.name, ...spots[i], size: 1, layer: "objects", kind: "character", characterId: c.id, color: TOKEN_COLORS[1 + (i % 6)] }));
         save(v);
@@ -852,7 +854,7 @@ export function createVtt({ data, store, broadcast, pushLog, setEncounter, saveC
         if (b.activate) {
           v.activeScene = s.id;
           v.playerScenes = {};
-          addCharacterTokens(s, store.characterList(), copy.partyAt);
+          addCharacterTokens(s, party(), copy.partyAt);
         }
         store.saveVtt(v);
         if (copy.monsters.length) setEncounter(enc);

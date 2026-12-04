@@ -4,7 +4,7 @@
 import { ItemIcon } from "./ItemIcon";
 import { useEffect, useRef, useState } from "react";
 import {
-  BAG_SLOTS, HOLDS_TEXT, WORN_SLOTS, arrange, bagDef, bagSummary, formatMoney, itemInfo, lookup, recipeForItem, shardLimit, shopItems, wornGear,
+  packContents, BAG_SLOTS, HOLDS_TEXT, WORN_SLOTS, arrange, bagDef, bagSummary, formatMoney, itemInfo, lookup, recipeForItem, shardLimit, shopItems, wornGear,
   type Character, type InventoryItem,
 } from "@azeroth/rules";
 import { ItemLink, ItemInfoButton } from "./ItemInfo";
@@ -356,6 +356,7 @@ function ItemPanel({ ctx, c, it, act, shopOpen, onMove, onClose }: { ctx: Ctx; c
           return buyer ? <button className="ghost small" onClick={() => act({ type: "sell", uid: it.uid, qty: 1, shopId: buyer.id })}>Sell 1 to {buyer.name} for {formatMoney(Math.floor(info.price! / 4))}</button> : null;
         })()}
         {canDisenchant && <button className="ghost small" onClick={() => confirm(`Destroy ${it.name} for enchanting materials?`) && act({ type: "disenchant", uid: it.uid })}>Disenchant</button>}
+        {packContents(it.name) && <button className="small" onClick={() => act({ type: "unpack", uid: it.uid })} title={packContents(it.name)!.map(([q, n]) => (q > 1 ? `${q} ${n}` : n)).join(", ")}>Unpack</button>}
         <button className="ghost small" onClick={() => confirm(`Drop one ${it.name}?`) && act({ type: "discard", uid: it.uid, qty: 1 })}>Drop 1</button>
         {it.qty > 1 && <button className="ghost small" onClick={() => confirm(`Drop all ${it.qty} ${it.name}?`) && act({ type: "discard", uid: it.uid, qty: it.qty })}>Drop all</button>}
       </div>

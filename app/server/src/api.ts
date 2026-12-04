@@ -16,8 +16,8 @@ import {
   summon, dismissCompanion, companionHp, changeShards, shift, setAspect, tamePet, mendPet, revivePet,
   setSeal, setAura, bless, placeTotem, setImbue, auraBuff, totemBuffs, totemTicks,
   type Encounter, type MonsterDef, type PremadeEncounter, shortRest, startCombat, takeDamage, toggleCondition, useAbility, useTracker,
-  type Character, type GameData, type Result,
-  acceptQuest, abandonQuest, cleanQuest, completeQuest, creditKill, publicQuest, requestTurnIn, setObjective, type Quest,
+  type Character, type GameData, type Result, unpack, repairInventory,
+  QUEST_LIBRARY, buildLibraryQuest, libraryChain, acceptQuest, abandonQuest, cleanQuest, completeQuest, creditKill, publicQuest, requestTurnIn, setObjective, type Quest,
 } from "@azeroth/rules";
 import { newId, publicAccount, type Account, type Handout, type Sound, type Store } from "./store";
 import { createVtt, VttError } from "./vtt";
@@ -166,6 +166,7 @@ function applyAction(c: Character, data: GameData, a: any, acc: Account): Result
     case "totem": return placeTotem(c, data, String(a.id));
     case "imbue": return setImbue(c, data, String(a.id));
     case "useItem": return useItem(c, data, String(a.uid));
+    case "unpack": return unpack(c, data, String(a.uid));
     case "tickBuff": return tickBuff(c, data, String(a.buffId), Math.abs(n(a.amount)));
     case "economy": return toggleEconomy(c, a.slot === "bonus" ? "bonus" : a.slot === "reaction" ? "reaction" : "action");
     case "setTalents": return setTalents(c, data, cleanTalents(a.talents), { allowRemove: acc.role === "dm" });
@@ -269,6 +270,8 @@ const AUDIO_TYPES: Record<string, string> = {
 export function createApp(store: Store, data: GameData, webDir: string) {
   // New items (loot, crafting, buying) get a bag slot the moment they arrive, so nothing shifts around later.
   store.beforeSave = (c) => { c.bagCells = arrange(c, data).cells; };
+  // Items saved without their catalog link (older versions, gear given by name) get it back.
+  for (const c of store.characterList()) if (repairInventory(c, data)) store.saveCharacter(c);
   // Campaigns from before shops: the old one-stop shop becomes a "Trading post" with everything, open if it was.
   // A brand-new campaign starts with no shops: the DM makes them.
   if (!store.getShops()) {
@@ -324,7 +327,7 @@ export function createApp(store: Store, data: GameData, webDir: string) {
   }
   /** Put (or take off) one character's party buff on everyone else. */
   function syncPartyBuffs(source: Character, prefix: string, buffs: { buff: import("@azeroth/rules").Buff; self: boolean }[]) {
-    for (const ch of store.characterList()) {
+    for (const ch of partyChars()) {
       const keep = ch.state.buffs.filter((b) => !b.id.startsWith(prefix));
       const add = buffs.filter((x) => x.self || ch.id !== source.id).map((x) => x.buff);
       const before = JSON.stringify(ch.state.buffs);
@@ -348,7 +351,7 @@ export function createApp(store: Store, data: GameData, webDir: string) {
     if (c.classId === "shaman" && a?.type === "endTurn") {
       const { heal: h, mana } = totemTicks(c, data);
       if (h || mana) {
-        for (const ch of store.characterList()) {
+        for (const ch of partyChars()) {
           if (!ch.state.buffs.some((b) => b.id === `totem:${c.id}:Water`)) continue;
           const s2 = deriveSheet(ch, data);
           const next = structuredClone(ch);
@@ -423,12 +426,18 @@ export function createApp(store: Store, data: GameData, webDir: string) {
     if (!acc) throw new HttpError(401, "Please sign in.");
     return acc;
   }
+  /** The party the DM has picked for this campaign (everyone, until the DM picks). */
+  function partyChars(): Character[] {
+    const ids = store.getSettings().party;
+    const all = store.characterList();
+    return ids?.length ? all.filter((c) => ids.includes(c.id)) : all;
+  }
   /** Kill objectives: the characters in the fight (or everyone, if no one rolled initiative) get the credit. */
   function creditKills(names: string[], e: Encounter) {
     const quests = store.getQuests();
     if (!quests.length) return;
     const inFight = e.entries.map((x) => x.characterId).filter(Boolean) as string[];
-    const who = inFight.length ? inFight : store.characterList().map((c) => c.id);
+    const who = inFight.length ? inFight : partyChars().map((c) => c.id);
     for (const id of who) {
       let c = store.getCharacter(id);
       if (!c || !c.quests) continue;
@@ -566,6 +575,38 @@ export function createApp(store: Store, data: GameData, webDir: string) {
       if (nowPosted) pushLog(`A new quest is on the board: ${q.title}${q.giver ? ` (from ${q.giver})` : ""}.`, "Table");
       pushQuests(nowPosted ? q : undefined);
       return json(200, { quest: q });
+    }
+    // The Quest Library: activate ready-made quests (a chain comes with all its steps, in order).
+    if (path === "/api/quests/library" && method === "POST") {
+      if (acc.role !== "dm") throw new HttpError(403, "Only the DM adds quests.");
+      const b = await body(req);
+      const ids: string[] = (Array.isArray(b.ids) ? b.ids.map(String) : []).slice(0, 200);
+      const status = b.status === "draft" ? "draft" : "posted";
+      const owners = [...new Set(partyChars().map((c) => c.owner))];
+      const to: Quest["to"] = b.to === "party" && store.getSettings().party?.length ? owners : "all";
+      const all = store.getQuests();
+      const have = new Map(all.filter((q) => q.libraryId).map((q) => [q.libraryId!, q.id]));
+      const seeds = [...new Set(ids.flatMap((id) => libraryChain(id).map((s) => s.id)))].map((id) => QUEST_LIBRARY.find((s) => s.id === id)!).filter(Boolean);
+      const added: Quest[] = [];
+      for (const s of seeds) {
+        if (have.has(s.id)) continue;
+        const id = newId();
+        have.set(s.id, id);
+        added.push(cleanQuest({ ...buildLibraryQuest(s, data), status, to }, id));
+      }
+      // Chains: each step requires the campaign's copy of the step before it.
+      for (const q of added) {
+        const seed = QUEST_LIBRARY.find((s) => s.id === q.libraryId)!;
+        if (seed.requires && have.has(seed.requires)) q.requires = have.get(seed.requires);
+      }
+      store.saveQuests([...all, ...added]);
+      if (added.length && status === "posted") pushLog(`${added.length} new quest${added.length > 1 ? "s are" : " is"} on the board${added.length <= 3 ? `: ${added.map((q) => q.title).join(", ")}` : ""}.`, "Table");
+      for (const sock of sockets) {
+        send(sock.ws, { type: "quests" });
+        if (added.length && status === "posted" && sock.account.role !== "dm" && added.some((q) => questFor(sock.account, q)))
+          send(sock.ws, { type: "questPosted", title: added.length === 1 ? added[0].title : `${added.length} new quests` });
+      }
+      return json(200, { added: added.length, quests: added });
     }
     const qd = path.match(/^\/api\/quests\/([a-f0-9]+)$/);
     if (qd && method === "DELETE") {
@@ -743,6 +784,17 @@ export function createApp(store: Store, data: GameData, webDir: string) {
       pushLog(next.shopOpen ? "The shop is open." : "The shop is closed.", acc.name);
       return json(200, next);
     }
+    // The DM picks which characters are this campaign's party (players may have others).
+    if (path === "/api/party/roster" && method === "POST") {
+      if (acc.role !== "dm") throw new HttpError(403, "Only the DM picks the party.");
+      const b = await body(req);
+      const ids = (Array.isArray(b.ids) ? b.ids.map(String) : []).filter((id: string) => store.getCharacter(id)).slice(0, 12);
+      const next = { ...store.getSettings(), party: ids };
+      store.saveSettings(next);
+      for (const s of sockets) send(s.ws, { type: "settings", settings: next });
+      pushLog(ids.length ? `The party: ${ids.map((id: string) => store.getCharacter(id)!.name).join(", ")}.` : "No party picked: everyone counts.", acc.name);
+      return json(200, next);
+    }
     if (path === "/api/encounter" && method === "GET") return json(200, { encounter: encounterFor(acc, store.getEncounter()) });
     // Premade encounters (DM only).
     if (path === "/api/premades") {
@@ -834,7 +886,7 @@ export function createApp(store: Store, data: GameData, webDir: string) {
     if (path === "/api/party/rest" && method === "POST") {
       if (acc.role !== "dm") throw new HttpError(403, "Only the DM can do that.");
       const b = await body(req);
-      for (const ch of store.characterList()) {
+      for (const ch of partyChars()) {
         let r;
         if (b.kind === "long") r = longRest(ch, data);
         else {
@@ -891,7 +943,7 @@ export function createApp(store: Store, data: GameData, webDir: string) {
       const ids: string[] | null = Array.isArray(b.ids) && b.ids.length ? b.ids.map(String).slice(0, 20) : null;
       const days = Math.max(1, Math.min(30, Math.trunc(Number(b.days) || 1)));
       const names: string[] = [];
-      for (const ch of store.characterList()) {
+      for (const ch of partyChars()) {
         if (ids && !ids.includes(ch.id)) continue;
         const up = giveDowntime(ch, days).character;
         store.saveCharacter(up);
@@ -906,7 +958,7 @@ export function createApp(store: Store, data: GameData, webDir: string) {
       const b = await body(req);
       const ids: string[] | null = Array.isArray(b.ids) && b.ids.length ? b.ids.map(String).slice(0, 20) : null;
       const names: string[] = [];
-      for (const ch of store.characterList()) {
+      for (const ch of partyChars()) {
         if (ids && !ids.includes(ch.id)) continue;
         if (ch.level + (ch.pendingLevels ?? 0) >= 20) continue;
         const up = { ...ch, pendingLevels: (ch.pendingLevels ?? 0) + 1 };
@@ -974,7 +1026,7 @@ export function createApp(store: Store, data: GameData, webDir: string) {
       const pal = owned(acc, bl[1]);
       const b = await body(req);
       const greater = !!b.greater;
-      const targets: string[] = greater ? store.characterList().map((x) => x.id) : (Array.isArray(b.targets) ? b.targets.map(String).slice(0, 1) : []);
+      const targets: string[] = greater ? partyChars().map((x) => x.id) : (Array.isArray(b.targets) ? b.targets.map(String).slice(0, 1) : []);
       if (!targets.length) throw new HttpError(400, "Pick who to bless.");
       // You can keep Blessings on Spirit modifier + 1 creatures (Greater Blessings aren't limited from 17th, Aura Mastery).
       const limit = Math.max(1, deriveSheet(pal, data).mods.spi + 1);
@@ -1021,7 +1073,7 @@ export function createApp(store: Store, data: GameData, webDir: string) {
     if (path === "/api/party/clear-food" && method === "POST") {
       if (acc.role !== "dm") throw new HttpError(403, "Only the DM can do that.");
       let n = 0;
-      for (const ch of store.characterList()) {
+      for (const ch of partyChars()) {
         const r = clearBuffs(ch, "food");
         if (r.character !== ch) {
           store.saveCharacter(r.character);

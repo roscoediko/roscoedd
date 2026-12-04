@@ -41,5 +41,7 @@ describe("every item says what it is", () => {
     const r = data.professions.find((p) => p.id === "alchemy")!.recipes.find((x) => /^Fire \/ Frost/.test(x.name))!;
     expect(recipeOutputs(data, r).map((o) => o.name)).toEqual(["Fire Protection Potion", "Frost Protection Potion", "Shadow Protection Potion", "Nature Protection Potion", "Arcane Protection Potion"]);
     expect(itemInfo(data, { name: "Frost Protection Potion" }).detail).toMatch(/Alchemy.*absorbed/);
+    const av = data.professions.find((p) => p.id === "first-aid")!.recipes.find((x) => /^Anti-Venom/.test(x.name))!;
+    expect(recipeOutputs(data, av).map((o) => o.name)).toEqual(["Anti-Venom", "Powerful Anti-Venom"]);
   });
 });

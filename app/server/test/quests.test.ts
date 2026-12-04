@@ -116,4 +116,35 @@ describe("quests", () => {
     expect((await call(`/quests/${made.id}`, ana, "DELETE")).status).toBe(403);
     expect((await call(`/quests/${made.id}`, dm, "DELETE")).status).toBe(200);
   });
+
+  it("the DM picks the party; library quests activate for it (a story brings every step, chained)", async () => {
+    const dm = (await call("/login", undefined, "POST", { name: "Dm", pin: "1234" })).json.token;
+    const ana = (await call("/login", undefined, "POST", { name: "Ana", pin: "5678" })).json.token;
+    const bo = (await call("/login", undefined, "POST", { name: "Bo", pin: "0000" })).json.token;
+    const anaId = (await call("/me", ana)).json.account.id;
+    const war = (await call("/characters", ana)).json.characters[0];
+    const bob = (await call("/characters", bo)).json.characters[0];
+    expect((await call("/party/roster", ana, "POST", { ids: [war.id] })).status).toBe(403);
+    expect((await call("/party/roster", dm, "POST", { ids: [war.id, "nope"] })).json.party).toEqual([war.id]);
+    // Party-wide actions use the party: a level for "everyone" goes to Durgha, not to Bob's other character.
+    const bobLevels = (await call(`/characters/${bob.id}`, bo)).json.character.pendingLevels ?? 0;
+    await call("/party/levelup", dm, "POST", {});
+    expect((await call(`/characters/${bob.id}`, bo)).json.character.pendingLevels ?? 0).toBe(bobLevels);
+    expect((await call(`/characters/${war.id}`, ana)).json.character.pendingLevels).toBeGreaterThan(0);
+
+    expect((await call("/quests/library", ana, "POST", { ids: ["wf-cipher"] })).status).toBe(403);
+    const r = (await call("/quests/library", dm, "POST", { ids: ["wf-cipher"], to: "party" })).json;
+    expect(r.added).toBe(7); // the whole Defias story, Volunteers Wanted to the Deadmines
+    const qs = (await call("/quests", dm)).json.quests.filter((q: any) => q.libraryId);
+    const byLib = Object.fromEntries(qs.map((q: any) => [q.libraryId, q]));
+    expect(byLib["wf-red-bandanas"].requires).toBe(byLib["wf-volunteers"].id);
+    expect(byLib["wf-deadmines-2"].requires).toBe(byLib["wf-deadmines-1"].id);
+    expect(byLib["wf-volunteers"].to).toEqual([anaId]);
+    expect(byLib["wf-deadmines-2"].rewards.choice.every((i: any) => i.loot.quality === "rare")).toBe(true);
+    expect((await call("/quests", bo)).json.quests.some((q: any) => q.libraryId)).toBe(false); // not in the party
+    expect((await call("/quests/library", dm, "POST", { ids: ["wf-volunteers"] })).json.added).toBe(0); // already in
+    // Durgha takes the first step; the second only opens once it's done.
+    expect((await call(`/characters/${war.id}/quest`, ana, "POST", { op: "accept", questId: byLib["wf-red-bandanas"].id })).json.error).toMatch(/Finish the quest before/);
+    expect((await call(`/characters/${war.id}/quest`, ana, "POST", { op: "accept", questId: byLib["wf-volunteers"].id })).status).toBe(200);
+  });
 });

@@ -582,7 +582,9 @@ await part("Walls, doors, light and darkvision", async () => {
   await wait(500);
   check("darkness: the human sees nothing without light", !(await seesStatue(aTok)));
   check("…the dwarf's darkvision (60 ft) reaches it", await seesStatue(bTok));
-  check("nothing to light without a torch in your bags", (await ana.locator('select[aria-label="My light"] option:not([disabled])').count()) === 1);
+  // Her Burglar's pack opened into its contents, candles included: those she can light, but no torch yet.
+  check("no torch in her bags, so no torch to light", (await ana.locator('select[aria-label="My light"] option[value=torch]').count()) === 0);
+  check("…but the candles from her burglar's pack are there to light", (await ana.locator('select[aria-label="My light"] option[value=candle]').count()) === 1);
   check("…and the server agrees", (await api("/vtt", aTok, "POST", { op: "setLight", sceneId: cave.id, tokenId: tokA.id, preset: "torch" })).status === 409);
   await api("/loot/give", dmTok, "POST", { items: [{ characterId: anaChar.id, item: { name: "Torch", qty: 3, ref: "light:torch" } }, { characterId: anaChar.id, item: { name: "Lantern", qty: 1, ref: "light:lantern" } }] });
   await until(async () => (await ana.locator('select[aria-label="My light"] option[value=torch]').count()) === 1);

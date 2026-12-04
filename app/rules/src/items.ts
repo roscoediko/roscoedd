@@ -1,7 +1,7 @@
 // Consumables and buffs (Chapter 5 Cooking and First Aid, Chapter 6 Food and Drink and Potions).
 
 import { gearRef } from "./inventory";
-import type { BuffEffects, GameData, InventoryItem, LootProps, Scores } from "./types";
+import type { BuffEffects, Character, GameData, InventoryItem, LootProps, Scores } from "./types";
 
 export type ItemKind = "food" | "drink" | "cooked" | "potion-heal" | "potion-mana" | "bandage" | "other";
 
@@ -82,14 +82,17 @@ export function normalizeInventory(raw: unknown, data?: GameData): InventoryItem
 }
 
 /** Starting-kit items that are really food or drink ("rations of water"). */
-function guessRef(name: string, data: GameData): string | undefined {
+export function guessRef(name: string, data: GameData): string | undefined {
   const exact = catalog(data).find((c) => c.name.toLowerCase() === name.toLowerCase());
   if (exact) return exact.ref;
   const gear = gearRef(data, name);
   if (gear) return gear;
   const ammo = (data.items.ammo ?? []).find((a) => a.name.toLowerCase() === name.toLowerCase().replace(/s$/, ""));
   if (ammo) return `ammo:${ammo.id}`;
-  if (/water/i.test(name)) return `drink:${data.items.drink.find((d) => d.tier === 1)?.id}`;
+  // Crafting materials by name ("Herbs I", "Ore II").
+  const m = name.trim().match(/^(Herbs|Ore|Bars|Leather|Cloth|Dust|Meat|Fish) (IV|III|II|I)$/i);
+  if (m) return `mat:${({ herbs: "herb", ore: "ore", bars: "bar", leather: "leather", cloth: "cloth", dust: "dust", meat: "meat", fish: "fish" } as Record<string, string>)[m[1].toLowerCase()]}:${["", "I", "II", "III", "IV"].indexOf(m[2].toUpperCase())}`;
+  if (/water/i.test(name) && !/waterskin/i.test(name)) return `drink:${data.items.drink.find((d) => d.tier === 1)?.id}`;
   if (/ration/i.test(name)) return `food:${data.items.food.find((f) => f.tier === 1)?.id}`;
   // Bags by name ("Small soul pouch" in the warlock's kit is the Soul pouch).
   const bag = (data.items.bags ?? []).find((b) => [name.toLowerCase(), name.toLowerCase().replace(/^small /, "")].includes(b.name.toLowerCase()));
@@ -132,4 +135,39 @@ export function cleanLoot(raw: unknown): LootProps {
       ...(Object.keys(es).length ? { scores: es } : {}) };
   }
   return out;
+}
+
+// ----------------------------------------------------------------- packs (Chapter 4 starting kits)
+/** What's in each pack. A starting kit hands out the contents, not a closed pack. */
+export const PACK_CONTENTS: Record<string, [number, string][]> = {
+  "explorer's pack": [[1, "Bedroll"], [1, "Mess kit"], [1, "Tinderbox"], [1, "Waterskin"], [1, "Hempen rope (50 ft)"]],
+  "burglar's pack": [[1, "Crowbar"], [1, "Hammer (tool)"], [10, "Piton"], [1, "Ball bearings"], [1, "String (10 ft)"], [1, "Bell"], [5, "Candle"], [1, "Tinderbox"], [1, "Hempen rope (50 ft)"]],
+  "priest's pack": [[1, "Blanket"], [10, "Candle"], [1, "Tinderbox"], [1, "Alms box"], [2, "Incense"], [1, "Censer"], [1, "Vestments"], [1, "Waterskin"]],
+  "scholar's pack": [[1, "Book of lore"], [1, "Ink"], [1, "Ink pen"], [10, "Parchment"], [1, "Little bag of sand"], [1, "Small knife"]],
+};
+export const packContents = (name: string) => PACK_CONTENTS[name.toLowerCase().replace(/^an? /, "").replace(/’/g, "'")];
+
+/** Kit item names with every pack opened up into what's inside ("Explorer's pack" -> "Bedroll", "Mess kit"...). */
+export function unpackNames(names: string[]): string[] {
+  const out: string[] = [];
+  for (const n of names) {
+    const inside = packContents(n.replace(/^\d+\s+/, ""));
+    if (!inside) { out.push(n); continue; }
+    for (const [qty, item] of inside) out.push(qty > 1 ? `${qty} ${item}` : item);
+  }
+  return out;
+}
+
+/**
+ * Items saved without a catalog link (gear given by name, or from an older version of the app) get it back,
+ * so they show the right picture and can be equipped, eaten or sold like any other.
+ */
+export function repairInventory(c: Character, data: GameData): boolean {
+  let changed = false;
+  for (const it of c.inventory) {
+    if (it.ref || it.loot) continue;
+    const ref = guessRef(it.name, data);
+    if (ref) { it.ref = ref; changed = true; }
+  }
+  return changed;
 }

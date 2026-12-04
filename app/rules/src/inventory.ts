@@ -1,6 +1,6 @@
 // Bags, gear and shopping (Chapter 6): buy at the listed price, sell at a quarter, equip and unequip.
 
-import { catalog, newUid } from "./items";
+import { catalog, guessRef, newUid, normalizeInventory, packContents } from "./items";
 import { lootSummary } from "./gear";
 import { materialInfo, recipeOutputs, parseMaterials, RANK_NAMES } from "./professions";
 import { arrange, bagDef } from "./bags";
@@ -69,7 +69,8 @@ const armorDetail = (a: GameData["items"]["armor"][number]) =>
 /** What any item is: rules for consumables, stats for gear, price if it has one. */
 export function itemInfo(data: GameData, item: { name: string; ref?: string; conjured?: boolean; loot?: InventoryItem["loot"] }): { detail: string; price: number | null; slot?: "weapon" | "armor" | "shield" | "wand" | "gear" } {
   if (item.loot) return lootInfo(data, item as InventoryItem);
-  const ref = item.ref ?? gearRef(data, item.name);
+  // No catalog link? Look the name up the way a starting kit does ("Tough jerky", "Herbs I", "Chain mail").
+  const ref = item.ref ?? gearRef(data, item.name) ?? guessRef(item.name, data);
   const mat = ref ? materialInfo(ref) : null;
   if (mat) return { detail: mat.detail, price: mat.price };
   const am = ref?.match(/^ammo:(.+)$/);
@@ -298,6 +299,28 @@ const GEAR_NOTES: { match: RegExp; detail: string; price?: string }[] = [
   { match: /^holy symbol$/i, detail: "An emblem of the Light (an amulet, a tabard badge or a small reliquary). A focus for your prayers; it has no rules of its own.", price: "5s" },
   { match: /mistletoe/i, detail: "A sprig of mistletoe: a druid's focus, a sign of the Cenarion way. It has no rules of its own." },
   { match: /totem pouch|^earth totem$/i, detail: "A pouch holding your Earth Totem, the focus a shaman calls totems through. Part of your kit; it has no rules of its own." },
+  { match: /^bedroll$/i, detail: "A rolled blanket and sleeping pad for nights on the road.", price: "1s" },
+  { match: /^blanket$/i, detail: "A thick wool blanket.", price: "5c" },
+  { match: /^mess kit$/i, detail: "A tin cup, a small pot and a plate that nest together, with a spoon.", price: "2c" },
+  { match: /^tinderbox$/i, detail: "Flint, steel and tinder. Lights a torch, lantern, candle or campfire: an action for a torch, about a minute for a fire.", price: "5c" },
+  { match: /^waterskin$/i, detail: "A leather skin that holds a day's water.", price: "2c" },
+  { match: /hempen rope/i, detail: "50 feet of hempen rope. Bursting it takes a DC 17 Strength check; cutting it takes a few moments with a blade.", price: "1s" },
+  { match: /^crowbar$/i, detail: "Using it gives advantage on Strength checks where leverage helps (forcing a door, prying open a crate).", price: "2s" },
+  { match: /^hammer \(tool\)$/i, detail: "A small hammer for driving pitons and nails. Not a weapon.", price: "1s" },
+  { match: /^pitons?$/i, detail: "Iron spikes to hammer into rock or wood: anchors for a rope, or a wedge to hold a door shut.", price: "5c" },
+  { match: /^ball bearings$/i, detail: "A pouch of a thousand tiny steel balls. As an action, scatter them over a 10-foot square: anyone who moves through it makes a DC 10 Agility save or falls Prone (moving at half speed avoids it).", price: "1s" },
+  { match: /^string/i, detail: "Ten feet of strong twine: a tripwire, a snare, a way to tie a bell to a door.", price: "1c" },
+  { match: /^bell$/i, detail: "A small brass bell. Tie it to a door or a tripwire and you'll hear when someone comes.", price: "1s" },
+  { match: /^alms box$/i, detail: "A small locked box for donations to the Light.", price: "5s" },
+  { match: /^incense$/i, detail: "A block of sweet incense, burned at prayers and rites.", price: "1c" },
+  { match: /^censer$/i, detail: "A brass censer on a chain, for burning incense at services.", price: "1s" },
+  { match: /^vestments$/i, detail: "Clean ceremonial robes for leading prayers. Not armor.", price: "1s" },
+  { match: /^book of lore$/i, detail: "A well-thumbed history of the Eastern Kingdoms. Reading the right chapter can remind you of a name, a place or an old war.", price: "25s" },
+  { match: /^ink$/i, detail: "A one-ounce bottle of black ink.", price: "10s" },
+  { match: /^ink pen$/i, detail: "A wooden pen with a steel nib.", price: "2c" },
+  { match: /^parchment$/i, detail: "A sheet of good parchment for letters, maps and notes.", price: "1s" },
+  { match: /^little bag of sand$/i, detail: "Fine sand to dry wet ink.", price: "1c" },
+  { match: /^small knife$/i, detail: "A small knife for cutting quills and string. Too small to fight with.", price: "2c" },
   { match: /^flash powder$/i, detail: "Reagent: the rogue's Vanish uses one.", price: "25c" },
   { match: /^blinding powder$/i, detail: "Reagent: the rogue's Blind uses one.", price: "25c" },
   { match: /poison reagent/i, detail: "Reagent: one dose for the rogue's Poisons.", price: "5s" },
@@ -334,4 +357,17 @@ function craftedInfo(data: GameData, name: string): ReturnType<typeof itemInfo> 
   if (made) return { detail: made, price: null };
   const used = idx.used.get(k);
   return used ? { detail: used, price: null } : null;
+}
+
+/** Open a pack in the bags: it becomes what's inside (an Explorer's pack: bedroll, mess kit, tinderbox...). */
+export function unpack(orig: Character, data: GameData, uid: string): R {
+  const it = orig.inventory.find((i) => i.uid === uid);
+  const inside = it && packContents(it.name);
+  if (!it || !inside) return fail(orig, "That isn't a pack.");
+  const c = clone(orig);
+  const pack = c.inventory.find((i) => i.uid === uid)!;
+  pack.qty -= 1;
+  c.inventory = c.inventory.filter((i) => i.qty > 0);
+  for (const x of normalizeInventory(inside.map(([q, n]) => (q > 1 ? `${q} ${n}` : n)), data)) { const { uid: _u, ...rest } = x; addItem(c, rest); }
+  return done(c, `${c.name} unpacks the ${it.name}: ${inside.map(([q, n]) => (q > 1 ? `${q} ${n}` : n)).join(", ")}.`);
 }

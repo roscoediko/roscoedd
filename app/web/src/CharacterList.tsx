@@ -11,6 +11,11 @@ export function CharacterList({ ctx }: { ctx: Ctx }) {
   const owner = (id: string) => accounts.find((a) => a.id === id)?.name ?? "";
   const mine = characters.filter((c) => c.owner === account.id);
   const others = dm ? characters.filter((c) => c.owner !== account.id) : [];
+  // The DM's party for this campaign; characters outside it are kept but set aside.
+  const roster = ctx.settings.party ?? [];
+  const inParty = (c: Character) => !roster.length || roster.includes(c.id);
+  const setRoster = (ids: string[]) => call("/party/roster", "POST", { ids }).catch((e) => setError((e as Error).message));
+  const toggleParty = (c: Character) => setRoster(roster.includes(c.id) ? roster.filter((x) => x !== c.id) : [...(roster.length ? roster : []), c.id]);
   const [selected, setSelected] = useState<string[]>([]);
   const [groupAmount, setGroupAmount] = useState("");
   const [error, setError] = useState("");
@@ -35,6 +40,11 @@ export function CharacterList({ ctx }: { ctx: Ctx }) {
           <span className="row">
             {(c.pendingLevels ?? 0) > 0 && <span className="tag levelup">Level up!</span>}
             {c.state.inCombat && <span className="tag warn">{isTurn ? "Their turn" : "In combat"}</span>}
+            {dm && (
+              <label className="check small party-pick" title="This character plays in this campaign (quests, rests, loot and the map use the party)">
+                <input type="checkbox" checked={roster.includes(c.id)} onChange={() => toggleParty(c)} aria-label={`${c.name} is in the party`} /> In party
+              </label>
+            )}
             {dm && (
               <label className="check small" title="Select for group damage or healing">
                 <input type="checkbox" checked={selected.includes(c.id)} onChange={(e) => setSelected(e.target.checked ? [...selected, c.id] : selected.filter((x) => x !== c.id))} />
@@ -93,7 +103,14 @@ export function CharacterList({ ctx }: { ctx: Ctx }) {
             </div>
           )}
           {error && <p className="error">{error}</p>}
-          {others.length ? <div className="grid">{others.map(card)}</div> : <p className="muted">Players' characters show up here as they make them.</p>}
+          {!roster.length && others.length > 0 && <p className="muted small">Tick "In party" on the characters playing in this campaign: quests, rests, loot and the map then use just them.</p>}
+          {others.filter(inParty).length ? <div className="grid">{others.filter(inParty).map(card)}</div> : others.length ? null : <p className="muted">Players' characters show up here as they make them.</p>}
+          {roster.length > 0 && others.some((c) => !inParty(c)) && (
+            <details className="not-in-party">
+              <summary className="muted">Not in this campaign ({others.filter((c) => !inParty(c)).length})</summary>
+              <div className="grid">{others.filter((c) => !inParty(c)).map(card)}</div>
+            </details>
+          )}
         </>
       )}
       <LogPanel ctx={ctx} />
