@@ -36,6 +36,10 @@ const data = loadGameData({
 });
 
 const store = new Store(campaignDir);
+// A copy of the whole table once a day (backups/auto-<date>.zip, the last 7 kept): at start, then checked every 10 minutes.
+const daily = () => { try { const made = store.autoBackup(); if (made) console.log(`Saved today's backup: backups/${made}`); } catch (e) { console.error("Couldn't save today's backup:", e); } };
+daily();
+setInterval(daily, 10 * 60_000).unref();
 // AZEROTH_FAKE_PAINT (browser tests only): paint with a stock picture instead of calling OpenAI.
 const fakePaint = process.env.AZEROTH_FAKE_PAINT ? () => async (_p: string, o: { size: string }) =>
   readFileSync(join(appDir, o.size === "1536x1024" ? "data/campaigns/defias-brotherhood/maps/northshire-vineyard.webp" : "data/art/monsters/kobolds/kobold-vermin.webp")) : undefined;

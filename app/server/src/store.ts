@@ -3,6 +3,7 @@
 import { randomBytes, scryptSync, timingSafeEqual } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { basename, join } from "node:path";
+import { KEEP_AUTO, makeBackup, readBackup, writeBackup } from "./backup";
 import { emptyEncounter, emptyVtt, normalizeInventory, type Character, type Encounter, type PremadeEncounter, type VttState } from "@azeroth/rules";
 
 export interface Account {
@@ -81,6 +82,7 @@ function readJson<T>(path: string, missing: T, corrupt: T = missing): T {
   catch (e) { quarantine(path, e); return corrupt; }
 }
 
+const stamp = (d: Date) => d.toISOString().slice(0, 19).replace(/[T:]/g, "-");
 const hashPin = (pin: string, salt: string) => scryptSync(pin, salt, 32).toString("hex");
 export const newId = () => randomBytes(8).toString("hex");
 
@@ -101,11 +103,67 @@ export class Store {
   constructor(private root: string) {
     this.accountsFile = join(root, "accounts.json");
     mkdirSync(root, { recursive: true });
+    this.dir = this.charDir = root;
+    this.load();
+  }
+  /** Read everything from the folder (at start, and after a backup is put back). */
+  private load() {
+    const root = this.root;
     this.accounts = readJson<Account[]>(this.accountsFile, []);
     const active = this.registry().active;
     this.dir = active && active !== "main" && existsSync(join(root, "campaigns", active)) ? join(root, "campaigns", active) : root;
     this.charDir = join(this.dir, "characters");
     this.characters = this.readCharacters(this.charDir);
+    this.vttCache = undefined;
+    this.playing = null;
+    this.talking = null;
+  }
+
+  // ----- backups: the whole table in one zip; automatic copies in backups/ (one a day, the last week kept)
+  private backupDir() { const d = join(this.root, "backups"); mkdirSync(d, { recursive: true }); return d; }
+  /** A backup of the whole table, as a zip file. */
+  backup(): Buffer {
+    const c = this.campaigns();
+    return makeBackup(this.root, { campaigns: c.list.map((x) => x.name), accounts: this.accounts.length });
+  }
+  /**
+   * Put a backup back. The table as it was is saved first (backups/before-restore-…zip), so a restore can be undone.
+   * `keep`: the DM doing it stays signed in, if the backup has an account with their name.
+   */
+  restore(buf: Buffer, keep?: { name: string; token: string }): { manifest: Record<string, unknown>; signedIn: boolean; undo: string } {
+    const { manifest, files } = readBackup(buf); // throws before anything is touched if it isn't a good backup
+    const undo = `before-restore-${stamp(new Date())}.zip`;
+    writeFileSync(join(this.backupDir(), undo), this.backup());
+    writeBackup(this.root, files);
+    this.load();
+    let signedIn = false;
+    if (keep) {
+      const a = this.accounts.find((x) => x.name.toLowerCase() === keep.name.toLowerCase());
+      if (a) { a.tokens = [...a.tokens.slice(-9), keep.token]; this.saveAccounts(); signedIn = true; }
+    }
+    return { manifest, signedIn, undo };
+  }
+  /** Today's automatic copy, if there isn't one yet; only the last week's are kept. Returns its name when it made one. */
+  autoBackup(now = new Date()): string | null {
+    if (!existsSync(this.accountsFile)) return null; // nothing to keep yet
+    const name = `auto-${now.toISOString().slice(0, 10)}.zip`;
+    const d = this.backupDir();
+    if (existsSync(join(d, name))) return null;
+    writeFileSync(join(d, name), this.backup());
+    for (const old of readdirSync(d).filter((f) => /^auto-\d{4}-\d{2}-\d{2}\.zip$/.test(f)).sort().reverse().slice(KEEP_AUTO)) rmSync(join(d, old), { force: true });
+    return name;
+  }
+  /** The backups kept on this laptop, newest first. */
+  listBackups(): { name: string; size: number; at: number }[] {
+    const d = this.backupDir();
+    return readdirSync(d).filter((f) => /^[a-z0-9-]+\.zip$/.test(f))
+      .map((f) => { const st = statSync(join(d, f)); return { name: f, size: st.size, at: st.mtimeMs }; })
+      .sort((a, b) => b.at - a.at);
+  }
+  backupFile(name: string): string | undefined {
+    if (!/^[a-z0-9-]+\.zip$/.test(name)) return undefined;
+    const f = join(this.backupDir(), name);
+    return existsSync(f) ? f : undefined;
   }
 
   // ----- separate campaigns (campaigns.json): logins are shared; everything else belongs to one campaign

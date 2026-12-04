@@ -4,7 +4,7 @@
 
 import { tableEvents } from "./api";
 import { useEffect, useState } from "react";
-import { call } from "./api";
+import { call, getToken } from "./api";
 import type { Ctx } from "./App";
 
 interface CampaignInfo {
@@ -36,6 +36,7 @@ export function CampaignPage({ ctx }: { ctx: Ctx }) {
           Gear durability (Chapter 6): hits, fumbles and dying wear gear down; broken gear needs repairs
         </label>
       </section>
+      <Backups />
       <ArtOnDemand />
       <section className="card">
         <div className="row between wrap">
@@ -101,6 +102,73 @@ export function CampaignPage({ ctx }: { ctx: Ctx }) {
 }
 
 /** The DM's OpenAI key (saved on this laptop only) and players' portrait requests waiting for approval. */
+/** Backups: the whole table in one file the DM keeps somewhere safe, put back on this laptop or a new one. */
+function Backups() {
+  const [kept, setKept] = useState<{ name: string; size: number; at: number }[]>([]);
+  const [msg, setMsg] = useState("");
+  const [busy, setBusy] = useState("");
+  const load = () => call<{ backups: typeof kept }>("/backups").then((r) => setKept(r.backups)).catch(() => {});
+  useEffect(() => { load(); }, []);
+  const save = async (path: string, fallback: string) => {
+    setBusy("download"); setMsg("");
+    try {
+      const res = await fetch(`/api${path}`, { headers: { authorization: `Bearer ${getToken()}` } });
+      if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error ?? `Error ${res.status}`);
+      const url = URL.createObjectURL(await res.blob());
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = res.headers.get("content-disposition")?.match(/filename="([^"]+)"/)?.[1] ?? fallback;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 10_000);
+      setMsg("Saved. Keep it somewhere other than this laptop: a USB stick, cloud drive or email to yourself.");
+    } catch (e) { setMsg((e as Error).message); } finally { setBusy(""); }
+  };
+  const restore = async (file: File | null, from?: string, label?: string) => {
+    if (!file && !from) return;
+    if (!window.confirm(`Put back ${label ?? file?.name}? Everything at the table now (every campaign, character and map) is replaced by the backup. A copy of the table as it is now is kept first, so you can undo it.`)) return;
+    setBusy("restore"); setMsg("");
+    try {
+      const res = await fetch(`/api/backup/restore${from ? `?from=${encodeURIComponent(from)}` : ""}`, { method: "POST", headers: { "content-type": "application/zip", authorization: `Bearer ${getToken()}` }, body: file ?? undefined });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(json.error ?? `Error ${res.status}`);
+      setMsg(json.signedIn ? "Backup put back. Reloading…" : "Backup put back. Sign in with a name and PIN from that backup.");
+      setTimeout(() => window.location.reload(), 1200);
+    } catch (e) { setMsg((e as Error).message); setBusy(""); }
+  };
+  const when = (t: number) => new Date(t).toLocaleString([], { dateStyle: "medium", timeStyle: "short" });
+  const size = (n: number) => (n > 1024 ** 2 ? `${(n / 1024 ** 2).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1024))} KB`);
+  const label = (n: string) => (n.startsWith("auto-") ? "Daily copy" : n.startsWith("before-restore-") ? "Before a restore" : "Copy");
+  return (
+    <section className="card backups">
+      <h3>💾 Backups</h3>
+      <p className="small muted">One file holds the whole table: every campaign, character, map, handout, picture and sound (not your OpenAI key). Download one after each session and keep it off this laptop. To move to a new laptop, install the app there, sign up, then put the backup back.</p>
+      <div className="row wrap">
+        <button className="primary small" disabled={!!busy} onClick={() => save("/backup", "heroes-of-azeroth-backup.zip")}>{busy === "download" ? "Preparing…" : "⬇ Download a backup"}</button>
+        <label className={`button small ${busy ? "disabled" : ""}`}>
+          ⬆ Put back a backup…
+          <input type="file" accept=".zip,application/zip" hidden disabled={!!busy} aria-label="Backup file" onChange={(e) => { const f = e.target.files?.[0] ?? null; e.target.value = ""; restore(f); }} />
+        </label>
+      </div>
+      {kept.length > 0 && (
+        <details>
+          <summary className="small">Copies kept on this laptop ({kept.length})</summary>
+          <p className="small muted">The app saves a copy every day it runs (the last 7 are kept), and one before every restore.</p>
+          {kept.map((b) => (
+            <div key={b.name} className="row between wrap backup-row">
+              <span className="small"><strong>{label(b.name)}</strong> · {when(b.at)} · {size(b.size)}</span>
+              <span className="row">
+                <button className="small ghost" disabled={!!busy} onClick={() => save(`/backups/${b.name}`, b.name)}>Download</button>
+                <button className="small ghost" disabled={!!busy} onClick={() => restore(null, b.name, `the ${label(b.name).toLowerCase()} from ${when(b.at)}`)}>Put back</button>
+              </span>
+            </div>
+          ))}
+        </details>
+      )}
+      {msg && <p className="small">{msg}</p>}
+    </section>
+  );
+}
+
 function ArtOnDemand() {
   const [status, setStatus] = useState<{ hasKey: boolean; portraitCap: number } | null>(null);
   const [requests, setRequests] = useState<{ id: string; characterName: string; byName: string; description: string }[]>([]);

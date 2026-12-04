@@ -25,6 +25,7 @@ import { newId, publicAccount, type Account, type Handout, type PortraitRequest,
 import { createVtt, VttError } from "./vtt";
 import { bookFor, bookLoader, epub, type Book } from "./book";
 import { builtInArt, serveArt } from "./art";
+import { BackupError } from "./backup";
 import { ICON_STYLE, MAP_STYLE, PORTRAIT_STYLE, PaintError, imageExt, openAiPainter, type Painter } from "./paint";
 
 const REPO = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
@@ -846,6 +847,48 @@ export function createApp(store: Store, data: GameData, webDir: string, loadBook
     }
     // Handouts: the DM writes them and shows them; players see the ones shown to them.
     const forMe = (h: Handout) => acc.role === "dm" || (h.shownAt && (h.to === "all" || h.to.includes(acc.id)));
+    // ----- backups: the whole table in one file; automatic daily copies kept on this laptop
+    if (path === "/api/backup" && method === "GET") {
+      dmOnly();
+      const buf = store.backup();
+      res.writeHead(200, { "content-type": "application/zip", "content-length": buf.length, "cache-control": "no-store",
+        "content-disposition": `attachment; filename="heroes-of-azeroth-backup-${new Date().toISOString().slice(0, 10)}.zip"` });
+      res.end(buf);
+      return;
+    }
+    if (path === "/api/backups" && method === "GET") { dmOnly(); return json(200, { backups: store.listBackups() }); }
+    const kept = path.match(/^\/api\/backups\/([a-z0-9-]+\.zip)$/);
+    if (kept && method === "GET") {
+      dmOnly();
+      const f = store.backupFile(kept[1]);
+      if (!f) throw new HttpError(404, "That backup is gone.");
+      res.writeHead(200, { "content-type": "application/zip", "content-length": statSync(f).size, "content-disposition": `attachment; filename="${kept[1]}"` });
+      res.end(readFileSync(f));
+      return;
+    }
+    if (path === "/api/backup/restore" && method === "POST") {
+      dmOnly();
+      const from = new URL(req.url ?? "/", "http://x").searchParams.get("from");
+      let buf: Buffer;
+      if (from) {
+        const f = store.backupFile(from);
+        if (!f) throw new HttpError(404, "That backup is gone.");
+        buf = readFileSync(f);
+      } else {
+        const chunks: Buffer[] = [];
+        let n = 0;
+        for await (const c of req) { n += (c as Buffer).length; if (n > 2 * 1024 ** 3) throw new HttpError(413, "That file is too big to be a backup."); chunks.push(c as Buffer); }
+        if (!n) throw new HttpError(400, "Choose a backup file.");
+        buf = Buffer.concat(chunks);
+      }
+      const token = req.headers.authorization?.replace(/^Bearer /, "") ?? "";
+      let r;
+      try { r = store.restore(buf, { name: acc.name, token }); } catch (e) { if (e instanceof BackupError) throw new HttpError(400, e.message); throw e; }
+      vtt.resetCampaign();
+      for (const sock of sockets) { send(sock.ws, { type: "music", playing: null }); send(sock.ws, { type: "talking", npc: null }); send(sock.ws, { type: "campaign" }); }
+      if (r.signedIn) pushLog(`${acc.name} put back a backup from ${new Date(Number(r.manifest.at) || Date.now()).toLocaleString()}.`, "Table");
+      return json(200, { signedIn: r.signedIn, undo: r.undo, at: r.manifest.at });
+    }
     // ----- separate campaigns, and campaigns planned in advance (The Defias Brotherhood)
     if (path === "/api/campaigns" && method === "GET") {
       const c = store.campaigns();

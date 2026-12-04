@@ -108,7 +108,7 @@ details { border-top: 1px solid var(--line); padding: 6px 0; } summary { cursor:
 .effects { border-color: var(--gold); }
 .effect { border-top: 1px solid var(--line); padding: 6px 0; } .effect:first-of-type { border-top: none; }
 .effect.buff strong { color: #8fd68f; } .effect.condition strong { color: #ff9a8a; }
-button.small { min-height: 30px; padding: 4px 10px; font-size: .85rem; }
+button.small, label.button.small { min-height: 30px; padding: 4px 10px; font-size: .85rem; }
 .attack { border-top: 1px solid var(--line); padding: 6px 0; }
 .bags { list-style: none; padding: 0; margin: 0; } .bags li { border-top: 1px solid var(--line); padding: 6px 0; gap: 8px; }
 .coins input { width: 6em; } .coin.gold { color: #e8c35a; } .coin.silver { color: #c9ccd1; } .coin.copper { color: #d08a52; }
