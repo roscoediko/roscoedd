@@ -3,6 +3,7 @@ import type { Character, Encounter, GameData, ShopView, VttView } from "@azeroth
 import { ShopsPage } from "./Shops";
 import { chime, setSoundsOn, soundsOn } from "./sound";
 import { MusicPlayer, playEffect, SoundBoard, type Playing } from "./Sounds";
+import { ItemIconDefs } from "./ItemIcon";
 import { call, connect, getToken, setToken, tableEvents, type Account, type LogLine } from "./api";
 import { MapView, ScreenView } from "./Map";
 import { HandoutView, HandoutsDialog, TalkingCard, type Handout } from "./Handouts";
@@ -226,6 +227,7 @@ export function App() {
         <button className="link" onClick={logout}>Sign out</button>
       </header>
       {!online && <div className="banner">Lost the connection to the laptop. Reconnecting…</div>}
+      <ItemIconDefs />
       <main>{page}</main>
       {toast && <div className="toast" role="alert" onClick={() => setToast("")}>{toast}</div>}
       <MusicPlayer playing={playing} on={sounds} />

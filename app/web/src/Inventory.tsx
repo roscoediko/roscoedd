@@ -1,6 +1,7 @@
 // The Inventory tab (Chapter 6): coins, the bag bar (backpack + four bag slots), the slot grid you can drag items
 // around in, what you're wearing, and the shop.
 
+import { ItemIcon } from "./ItemIcon";
 import { useEffect, useRef, useState } from "react";
 import {
   BAG_SLOTS, HOLDS_TEXT, WORN_SLOTS, arrange, bagDef, bagSummary, formatMoney, itemInfo, lookup, recipeForItem, shardLimit, shopItems, wornGear,
@@ -52,6 +53,7 @@ export function InventoryTab({ ctx, c }: { ctx: Ctx; c: Character }) {
               <span className="label">{s.label}</span>
               {s.name ? (
                 <>
+                  <ItemIcon item={s.item ?? { name: s.name, ref: s.ref }} size={32} />
                   <button className={`link name grow q-${s.item?.loot?.quality ?? "common"}`} onClick={() => setOpen(open === s.slot ? null : s.slot)}>{s.item?.name ?? s.name}</button>
                   <button className="ghost small" onClick={() => act({ type: "unequip", slot: s.slot === "offHand" && eq.shield ? "shield" : s.slot })}>Take off</button>
                   {open === s.slot && <p className="rule small full">{itemInfo(d, s.item ?? { name: s.name, ref: s.ref }).detail}</p>}
@@ -87,7 +89,7 @@ export function InventoryTab({ ctx, c }: { ctx: Ctx; c: Character }) {
               {list.map((s) => (
                 <tr key={s.ref}>
                   <td>
-                    <button className="link name" onClick={() => setOpen(open === s.ref ? null : s.ref)}>{s.name}</button>
+                    <span className="row shop-item"><ItemIcon item={{ name: s.name, ref: s.ref }} size={32} /><button className="link name" onClick={() => setOpen(open === s.ref ? null : s.ref)}>{s.name}</button></span>
                     {open === s.ref && <div className="muted small show-narrow">{s.detail}</div>}
                   </td>
                   <td className="muted small hide-narrow">{s.detail}</td>
@@ -288,7 +290,8 @@ function SlotGrid({ ctx, c, act, shopOpen }: { ctx: Ctx; c: Character; act: Act;
                 <div key={cell} data-cell={cell} className={cls} role="button" tabIndex={0} aria-label={it ? `${it.name}${a.counts[cell] > 1 ? `, ${a.counts[cell]}` : ""}` : "Empty slot"}
                   onPointerDown={(e) => onDown(e, cell)} onPointerMove={onMove} onContextMenu={(e) => e.preventDefault()} onPointerUp={(e) => onUp(e, cell)} onPointerCancel={cancel}
                   onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), tap(cell))}>
-                  {it && <span className="slot-name">{short(it.name)}</span>}
+                  {it && <ItemIcon item={it} size={64} />}
+                  {it && <span className="slot-label">{short(it.name)}</span>}
                   {it && a.counts[cell] > 1 && <span className="slot-qty">{a.counts[cell]}</span>}
                 </div>
               );
@@ -316,7 +319,7 @@ function SlotGrid({ ctx, c, act, shopOpen }: { ctx: Ctx; c: Character; act: Act;
       <p className="muted small">Drag items to rearrange them (on a phone, press and hold first). Goods stack 20 to a slot; each piece of gear takes its own slot.</p>
       {drag && dragItem && (
         <div className={`slot drag-ghost filled q-${dragItem.loot?.quality ?? "common"}`} style={{ left: drag.x, top: drag.y }}>
-          <span className="slot-name">{short(dragItem.name)}</span>
+          <ItemIcon item={dragItem} size={64} />
         </div>
       )}
     </section>
@@ -336,7 +339,7 @@ function ItemPanel({ ctx, c, it, act, shopOpen, onMove, onClose }: { ctx: Ctx; c
   return (
     <div className="rule item-panel">
       <div className="row between">
-        <strong className={`q-${it.loot?.quality ?? "common"}`}>{it.name}{it.qty > 1 ? ` ×${it.qty}` : ""}</strong>
+        <span className="row"><ItemIcon item={it} size={40} /><strong className={`q-${it.loot?.quality ?? "common"}`}>{it.name}{it.qty > 1 ? ` ×${it.qty}` : ""}</strong></span>
         <button className="ghost small" onClick={onClose} aria-label="Close">✕</button>
       </div>
       <p className="small">{info.detail}</p>

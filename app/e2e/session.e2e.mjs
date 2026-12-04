@@ -444,6 +444,7 @@ async function playerTurn(pc, round, label) {
   if (!targets.length) return;
   const m = targets[0];
   const before = await bars(pc, d);
+  const resStart = c.state.resource;
   let spent = false;
 
   if (round === 1 && label === "Fight 1") {
@@ -480,7 +481,7 @@ async function playerTurn(pc, round, label) {
       const r1 = await resOf(pc);
       say(`${pc.name} casts ${pc.heal} on ${hurt.x.name}: +${healed} HP (${hp0} → ${after?.state.hp}); Mana ${r0} → ${r1}.`);
       await d.locator("button", { hasText: "End turn" }).click();
-      turnStarts[pc.player] = { res: r1, spent: true, hp: (await getChar(pc)).state.hp, hpMax: before.hpMax };
+      turnStarts[pc.player] = { res: r1, spent: r1 < resStart, hp: (await getChar(pc)).state.hp, hpMax: before.hpMax };
       await wait(300);
       return;
     }
@@ -537,7 +538,7 @@ async function playerTurn(pc, round, label) {
   }
   await d.locator("button", { hasText: "End turn" }).click();
   const cEnd = await getChar(pc);
-  turnStarts[pc.player] = { res: cEnd.state.resource, spent: spent || cEnd.state.manaSpentThisTurn, hp: cEnd.state.hp, hpMax: before.hpMax };
+  turnStarts[pc.player] = { res: cEnd.state.resource, spent: cEnd.state.resource < resStart, hp: cEnd.state.hp, hpMax: before.hpMax };
   await wait(300);
 }
 
@@ -619,6 +620,18 @@ await part("Fight 1 (level 1)", async () => {
 if (STOP === "fight") await finish();
 
 // ================================================================= loot and gear
+/** After a fight, the DM clears the fallen monsters' tokens off the map. */
+async function clearDead() {
+  await go(dm, "/map");
+  await dm.locator("button", { hasText: "Add ▾" }).click();
+  const clear = dm.locator(".menu button", { hasText: /^Clear \d+ monster token/ });
+  if (await clear.count()) {
+    const label = await clear.textContent();
+    await clear.click();
+    check(`the DM clears the fallen monsters off the map (${label.match(/\d+/)[0]})`, await until(async () => !(await vtt()).scenes[0].tokens.some((t) => t.kind === "monster")));
+  } else await dm.locator("button", { hasText: "Add ▾" }).click();
+}
+
 await part("Loot", async () => {
   await go(dm, "/battle");
   await dm.locator("button", { hasText: "End fight" }).click();
@@ -628,7 +641,8 @@ await part("Loot", async () => {
   if (w) same(`${w.name}'s Rage drops to 0 when combat ends`, (await getChar(w)).state.resource, 0);
   const loot = dm.locator(".dialog.loot");
   // One extra piece for each player from the quick-add buttons, so everyone gets something to wear.
-  for (const pc of PARTY) await loot.locator("button", { hasText: /^Uncommon$/ }).first().click().catch(() => {});
+  await loot.locator("summary", { hasText: "Add an item" }).click();
+  for (const pc of PARTY) await loot.locator("button", { hasText: /^Uncommon$/ }).first().click();
   const rows = loot.locator("select[aria-label^='Who gets']");
   const n = await rows.count();
   const items = [];
@@ -642,12 +656,14 @@ await part("Loot", async () => {
   await shot(dm, "loot");
   const money0 = Object.fromEntries(await Promise.all(PARTY.map(async (pc) => [pc.player, (await getChar(pc)).money])));
   await loot.locator("button.primary.big", { hasText: "Give out" }).click();
-  await wait(800);
+  await until(async () => (await loot.innerText()).includes("Handed out"));
+  await loot.locator("button[aria-label=Close]").click();
   say(`The loot: ${items.map((x) => `${x.name} → ${x.pc.name}`).join("; ")}; ${coins}c in coins.`);
   for (const it of items) check(`${it.pc.name} gets the ${it.name}`, await until(async () => (await getChar(it.pc)).inventory.some((i) => i.name === it.name)));
   const gained = (await Promise.all(PARTY.map(async (pc) => (await getChar(pc)).money - money0[pc.player]))).reduce((a, b) => a + b, 0);
   check("the coins are split between the party (within a copper or two of rounding)", Math.abs(gained - coins) <= PARTY.length, `${gained}c of ${coins}c`);
   globalThis.lootItems = items;
+  await clearDead();
 });
 
 await part("Equipping the new gear", async () => {
@@ -691,11 +707,12 @@ await part("Shopping for new gear", async () => {
   await loot.locator("input[aria-label='Coins in copper']").fill("100000");
   const money0 = Object.fromEntries(await Promise.all(PARTY.map(async (pc) => [pc.player, (await getChar(pc)).money])));
   await loot.locator("button.primary.big", { hasText: "Give out" }).click();
+  await until(async () => (await loot.innerText()).includes("Handed out"));
+  await loot.locator("button[aria-label=Close]").click();
   for (const pc of PARTY) {
     const got = await until(async () => { const m = (await getChar(pc)).money - money0[pc.player]; return m > 0 && m; });
     same(`${pc.name} gets a share of the 10 gold reward`, got, Math.floor(100000 / PARTY.length));
   }
-  if (await dm.locator(".dialog.loot").count()) await dm.locator(".dialog.loot button[aria-label=Close]").click().catch(() => {});
   // Three shops open in town: an armorer, arcane goods and a general store.
   await go(dm, "/shops");
   for (const kind of ["armorer", "arcane", "general"]) {
@@ -740,6 +757,10 @@ await part("Shopping for new gear", async () => {
     if (pc.buy.ac) same(`${pc.name}'s AC in the ${pc.buy.item}`, (await p.locator(".ac-pill").textContent()).replace("AC ", ""), pc.buy.ac);
     if (pc.buy.attack) check(`${pc.name}'s wand now deals ${pc.buy.attack}`, (await p.locator(".attack", { hasText: pc.buy.item }).innerText()).includes(pc.buy.attack), await p.locator(".card", { hasText: "Weapon attacks" }).innerText());
     say(`${pc.name} buys and puts on a ${pc.buy.item} (${pc.buy.price / 100}s).`);
+  }
+  for (const pc of PARTY) {
+    await go(P[pc.player], `/c/${chars[pc.player].id}/inventory`);
+    await shot(P[pc.player], `bags-${pc.classId}`, { fullPage: true });
   }
   await go(dm, "/shops");
   for (let i = 0; i < 3; i++) await dm.locator(".shop-card button", { hasText: "Close" }).first().click().catch(() => {});
@@ -803,7 +824,8 @@ await part("Fight 2 (level 3)", async () => {
   await fight("Fight 2", 5);
   await go(dm, "/battle");
   await dm.locator("button", { hasText: "End fight" }).click();
-  if (await dm.locator(".dialog.loot").count()) await dm.locator(".dialog.loot button[aria-label=Close]").click();
+  if (await until(async () => (await dm.locator(".dialog.loot").count()) > 0, 3000)) await dm.locator(".dialog.loot button[aria-label=Close]").click();
+  await clearDead();
 });
 
 // ================================================================= handouts and NPCs
@@ -814,6 +836,11 @@ await part("Handouts and an NPC", async () => {
   await dm.locator(".handout-editor textarea").first().fill("Scrawled in charcoal: the Razormane hoard lies past the third bend, under the fallen tree.");
   await dm.locator(".handout-editor textarea").nth(1).fill("True: 40 silver and a quest item.");
   await dm.locator(".handout-editor button", { hasText: "Save and show" }).click();
+  // The DM sees it pop up too, with their private notes: close it.
+  if (await until(async () => (await dm.locator(".handout h3", { hasText: "A bloodstained map" }).count()) > 0, 3000)) {
+    check("the DM's copy shows their private notes", (await dm.locator(".handout").innerText()).includes("40 silver"));
+    await dm.locator(".handout button[aria-label=Close]").click();
+  }
   for (const pc of PARTY) check(`${pc.name} sees the handout pop up`, await until(async () => (await P[pc.player].locator(".handout h3", { hasText: "A bloodstained map" }).count()) === 1));
   check("players never see the DM's notes", !(await P[PARTY[0].player].locator(".handout").innerText()).includes("40 silver"));
   await shot(P[PARTY[0].player], "handout");
