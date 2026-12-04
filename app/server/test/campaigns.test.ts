@@ -126,4 +126,31 @@ describe("campaigns", () => {
     const after = (await call("/vtt", dm)).json.vtt.scenes.find((x: any) => x.id === started.scene.id);
     expect(after.tokens.some((t: any) => t.entryKey === monsters[0].key)).toBe(false);
   });
+  it("the Burning Blade imports the same way: Horde quests hidden, Valley shops, painted maps, handouts and villain tokens", async () => {
+    const dm = (await call("/login", undefined, "POST", { name: "Dm", pin: "1234" })).json.token;
+    const ana = (await call("/login", undefined, "POST", { name: "Ana", pin: "5678" })).json.token;
+    await call("/campaigns", dm, "POST", { plan: "burning-blade" });
+    const c = (await call("/campaigns", dm)).json;
+    expect(c.plan.title).toBe("The Burning Blade");
+    expect(c.plan.chapters.length).toBe(5);
+    const qs = (await call("/quests", dm)).json.quests;
+    expect(qs.length).toBeGreaterThan(60);
+    expect(qs.every((q: any) => q.status === "draft")).toBe(true);
+    expect((await call("/quests", ana)).json.quests).toEqual([]);
+    const ho = (await call("/handouts", dm)).json.handouts;
+    const papers = ho.filter((h: any) => h.kind !== "npc");
+    expect(papers.length).toBe(7);
+    expect(papers.every((h: any) => /^[a-f0-9]+\.webp$/.test(h.image ?? "")), papers.map((h: any) => h.title).join()).toBe(true);
+    const setups = (await call("/vtt/setups", dm)).json.setups;
+    expect(setups.length).toBe(20); // every fight has a painted map
+    const finale = setups.find((x: any) => /Zharvok/.test(x.name));
+    const started = (await call("/vtt", dm, "POST", { op: "startSetup", setupId: finale.id, activate: true })).json;
+    const scene = (await call("/vtt", dm)).json.vtt.scenes.find((x: any) => x.id === started.scene.id);
+    const boss = scene.tokens.find((t: any) => /Zharvok/.test(t.name ?? ""));
+    expect(boss?.image).toMatch(/^art:burning-blade\/zharvok-emberhand/);
+    expect(scene.tokens.filter((t: any) => t.kind === "monster").every((t: any) => t.layer === "gm" && t.image)).toBe(true);
+    const r = (await call(`/campaign/chapters/${c.plan.chapters[0].id}/start`, dm, "POST", {})).json;
+    expect(r.quests).toBeGreaterThan(0);
+    expect((await call("/shops", ana)).json.shops.length).toBeGreaterThanOrEqual(2);
+  });
 });
