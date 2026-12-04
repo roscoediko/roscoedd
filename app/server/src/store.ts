@@ -1,8 +1,8 @@
 // Campaign storage: plain JSON files in a folder (default app/campaign). Backup = copy the folder.
 
 import { randomBytes, scryptSync, timingSafeEqual } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { basename, join } from "node:path";
 import { emptyEncounter, emptyVtt, normalizeInventory, type Character, type Encounter, type PremadeEncounter, type VttState } from "@azeroth/rules";
 
 export interface Account {
@@ -56,11 +56,33 @@ function writeJson(path: string, value: unknown) {
   renameSync(tmp, path); // atomic: a crash never leaves half a file
 }
 
+/** Move an unreadable file aside (name.corrupt-1, -2, ...) so nothing overwrites it, and say so in the log. */
+function quarantine(path: string, err: unknown): string {
+  let n = 1;
+  while (existsSync(`${path}.corrupt-${n}`)) n++;
+  const to = `${path}.corrupt-${n}`;
+  try { renameSync(path, to); } catch { /* leave it where it is; we still won't trust it */ }
+  console.warn(`Warning: ${path} could not be read (${(err as Error)?.message ?? err}). It was moved to ${basename(to)}; fix it by hand to get that data back.`);
+  return to;
+}
+
+/**
+ * Read a JSON file. A missing file gives `missing`; a damaged one (a crash mid-write, a hand edit) is moved aside
+ * and gives `corrupt`, so a damaged file never reads as "empty" and is then saved over.
+ */
+function readJson<T>(path: string, missing: T, corrupt: T = missing): T {
+  if (!existsSync(path)) return missing;
+  try { return JSON.parse(readFileSync(path, "utf8")); }
+  catch (e) { quarantine(path, e); return corrupt; }
+}
+
 const hashPin = (pin: string, salt: string) => scryptSync(pin, salt, 32).toString("hex");
 export const newId = () => randomBytes(8).toString("hex");
 
 /** A sound the DM uploaded: music loops for everyone; an effect plays once. */
 export interface Sound { id: string; name: string; file: string; kind: "music" | "effect"; volume: number }
+
+type Registry = { active: string; mainName?: string; list: { id: string; name: string; createdAt: number; plan?: string }[] };
 
 export class Store {
   private accounts: Account[] = [];
@@ -74,18 +96,31 @@ export class Store {
   constructor(private root: string) {
     this.accountsFile = join(root, "accounts.json");
     mkdirSync(root, { recursive: true });
-    if (existsSync(this.accountsFile)) this.accounts = JSON.parse(readFileSync(this.accountsFile, "utf8"));
+    this.accounts = readJson<Account[]>(this.accountsFile, []);
     const active = this.registry().active;
     this.dir = active && active !== "main" && existsSync(join(root, "campaigns", active)) ? join(root, "campaigns", active) : root;
     this.charDir = join(this.dir, "characters");
-    this.loadCharacters();
+    this.characters = this.readCharacters(this.charDir);
   }
 
   // ----- separate campaigns (campaigns.json): logins are shared; everything else belongs to one campaign
   private registryFile() { return join(this.root, "campaigns.json"); }
-  private registry(): { active: string; mainName?: string; list: { id: string; name: string; createdAt: number; plan?: string }[] } {
-    try { return { active: "main", list: [], ...(existsSync(this.registryFile()) ? JSON.parse(readFileSync(this.registryFile(), "utf8")) : {}) }; }
-    catch { return { active: "main", list: [] }; }
+  private registry(): Registry {
+    const r = readJson<Partial<Registry> | null>(this.registryFile(), {}, null);
+    return r ? { active: "main", list: [], ...r } : this.rebuildRegistry();
+  }
+  /** The list of campaigns was damaged: rebuild it from the campaigns/<id> folders rather than lose them. */
+  private rebuildRegistry(): Registry {
+    const base = join(this.root, "campaigns");
+    const ids = existsSync(base) ? readdirSync(base).filter((id) => /^[a-z0-9]+$/.test(id) && statSync(join(base, id)).isDirectory()) : [];
+    const list = ids.map((id) => {
+      const plan = readJson<{ plan?: string } | null>(join(base, id, "plan.json"), null);
+      return { id, name: `Recovered campaign ${id.slice(0, 6)}`, createdAt: statSync(join(base, id)).mtimeMs, ...(plan?.plan ? { plan: plan.plan } : {}) };
+    }).sort((a, b) => a.createdAt - b.createdAt);
+    const r: Registry = { active: "main", list };
+    writeJson(this.registryFile(), r);
+    console.warn(`Rebuilt campaigns.json from ${list.length} campaign folder(s); the table is on the Main campaign. Rename them on the Campaign page.`);
+    return r;
   }
   campaigns() {
     const r = this.registry();
@@ -110,33 +145,44 @@ export class Store {
   switchTo(id: string) {
     const r = this.registry();
     if (id !== "main" && !r.list.some((x) => x.id === id)) throw new Error("No such campaign.");
+    // Load the new campaign before committing to it: if that fails, the table stays where it was.
+    const dir = id === "main" ? this.root : join(this.root, "campaigns", id);
+    const characters = this.readCharacters(join(dir, "characters"));
     r.active = id;
     writeJson(this.registryFile(), r);
-    this.dir = id === "main" ? this.root : join(this.root, "campaigns", id);
-    this.charDir = join(this.dir, "characters");
+    this.dir = dir;
+    this.charDir = join(dir, "characters");
+    this.characters = characters;
     this.vttCache = undefined;
-    this.loadCharacters();
+    // Music and the NPC being talked to belong to the old campaign (their files live in its assets).
+    this.playing = null;
+    this.talking = null;
   }
   activeCampaign() { const c = this.campaigns(); return c.list.find((x) => x.id === c.active) ?? c.list[0]; }
 
   /** The planned campaign this one was made from, and which chapters have started. */
   getPlanState(): { plan: string; started: string[]; ids: Record<string, { quests: string[]; handouts: string[]; shops: string[]; premades: string[] }> } | null {
     const f = join(this.dir, "plan.json");
-    try { return existsSync(f) ? JSON.parse(readFileSync(f, "utf8")) : null; } catch { return null; }
+    return readJson(f, null);
   }
   savePlanState(s: NonNullable<ReturnType<Store["getPlanState"]>>) { writeJson(join(this.dir, "plan.json"), s); }
 
-  private loadCharacters() {
-    this.characters.clear();
-    mkdirSync(this.charDir, { recursive: true });
-    for (const f of readdirSync(this.charDir).filter((f) => f.endsWith(".json"))) {
-      const c = JSON.parse(readFileSync(join(this.charDir, f), "utf8")) as Character;
+  private readCharacters(charDir: string): Map<string, Character> {
+    const out = new Map<string, Character>();
+    mkdirSync(charDir, { recursive: true });
+    for (const f of readdirSync(charDir).filter((f) => f.endsWith(".json"))) {
+      const path = join(charDir, f);
+      // One damaged sheet is set aside; it doesn't stop the server or the rest of the table.
+      const c = readJson<Character | null>(path, null);
+      if (!c) continue;
+      if (typeof c.id !== "string" || !c.state || typeof c.state !== "object") { quarantine(path, new Error("not a character sheet")); continue; }
       c.money ??= 0; // characters saved before coins, items and buffs existed
-      c.inventory = normalizeInventory(c.inventory);
+      c.inventory = normalizeInventory(c.inventory, undefined, Infinity); // never cut what's already saved
       c.state.buffs ??= [];
       c.state.potionUsed ??= false;
-      this.characters.set(c.id, c);
+      out.set(c.id, c);
     }
+    return out;
   }
 
   private saveAccounts() {
@@ -196,8 +242,7 @@ export class Store {
 
   /** Campaign settings the DM controls (the shop is open unless the DM closes it). */
   getSettings(): { shopOpen: boolean; party?: string[] } {
-    try { return { shopOpen: true, ...(existsSync(this.settingsFile()) ? JSON.parse(readFileSync(this.settingsFile(), "utf8")) : {}) }; }
-    catch { return { shopOpen: true }; }
+    return { shopOpen: true, ...readJson(this.settingsFile(), {}) };
   }
 
   saveSettings(s: { shopOpen: boolean; party?: string[] }) {
@@ -207,8 +252,7 @@ export class Store {
   private premadeFile() { return join(this.dir, "premade-encounters.json"); }
 
   getPremades(): PremadeEncounter[] {
-    try { return existsSync(this.premadeFile()) ? JSON.parse(readFileSync(this.premadeFile(), "utf8")) : []; }
-    catch { return []; }
+    return readJson(this.premadeFile(), []);
   }
 
   savePremades(list: PremadeEncounter[]) {
@@ -218,8 +262,7 @@ export class Store {
   private encounterFile() { return join(this.dir, "encounter.json"); }
 
   getEncounter(): Encounter {
-    try { return existsSync(this.encounterFile()) ? JSON.parse(readFileSync(this.encounterFile(), "utf8")) : emptyEncounter(); }
-    catch { return emptyEncounter(); }
+    return readJson<Encounter | null>(this.encounterFile(), null) ?? emptyEncounter();
   }
 
   saveEncounter(e: Encounter) {
@@ -229,42 +272,45 @@ export class Store {
   // ----- shops (shops.json): named merchants the DM opens; null until the campaign has any
   getShops(): import("@azeroth/rules").Shop[] | null {
     const f = join(this.dir, "shops.json");
-    try { return existsSync(f) ? JSON.parse(readFileSync(f, "utf8")) : null; } catch { return null; }
+    // A damaged file becomes "no shops" (saved at once), never "missing": missing means an old campaign that gets a Trading post.
+    const list = readJson<import("@azeroth/rules").Shop[] | null | false>(f, null, false);
+    if (list === false) { this.saveShops([]); return []; }
+    return list;
   }
   saveShops(list: import("@azeroth/rules").Shop[]) { writeJson(join(this.dir, "shops.json"), list); }
 
   // ----- saved scene setups (setups.json): a prepared map to start again in one click
   getSetups(): SceneSetup[] {
     const f = join(this.dir, "setups.json");
-    try { return existsSync(f) ? JSON.parse(readFileSync(f, "utf8")) : []; } catch { return []; }
+    return readJson(f, []);
   }
   saveSetups(list: SceneSetup[]) { writeJson(join(this.dir, "setups.json"), list); }
 
   // ----- quests the DM writes (quests.json); each character's progress lives on the character
   getQuests(): import("@azeroth/rules").Quest[] {
     const f = join(this.dir, "quests.json");
-    try { return existsSync(f) ? JSON.parse(readFileSync(f, "utf8")) : []; } catch { return []; }
+    return readJson(f, []);
   }
   saveQuests(list: import("@azeroth/rules").Quest[]) { writeJson(join(this.dir, "quests.json"), list); }
 
   // ----- handouts (letters, wanted posters, riddles) in handouts.json
   getHandouts(): Handout[] {
     const f = join(this.dir, "handouts.json");
-    try { return existsSync(f) ? JSON.parse(readFileSync(f, "utf8")) : []; } catch { return []; }
+    return readJson(f, []);
   }
   saveHandouts(list: Handout[]) { writeJson(join(this.dir, "handouts.json"), list); }
 
   /** Players' private notes on handouts and NPCs: account id → handout id → text. */
   getNotes(): Record<string, Record<string, string>> {
     const f = join(this.dir, "handout-notes.json");
-    try { return existsSync(f) ? JSON.parse(readFileSync(f, "utf8")) : {}; } catch { return {}; }
+    return readJson(f, {});
   }
   saveNotes(n: Record<string, Record<string, string>>) { writeJson(join(this.dir, "handout-notes.json"), n); }
 
   // ----- sounds (sounds.json): the DM's music and sound effects, uploaded from their own files
   getSounds(): Sound[] {
     const f = join(this.dir, "sounds.json");
-    try { return existsSync(f) ? JSON.parse(readFileSync(f, "utf8")) : []; } catch { return []; }
+    return readJson(f, []);
   }
   saveSounds(list: Sound[]) { writeJson(join(this.dir, "sounds.json"), list); }
   /** The music playing now, for everyone (kept while the server runs). */
@@ -279,8 +325,7 @@ export class Store {
 
   getVtt(): VttState {
     if (!this.vttCache) {
-      try { this.vttCache = existsSync(this.vttFile()) ? JSON.parse(readFileSync(this.vttFile(), "utf8")) : emptyVtt(); }
-      catch { this.vttCache = emptyVtt(); }
+      this.vttCache = readJson<VttState | null>(this.vttFile(), null) ?? emptyVtt();
     }
     return structuredClone(this.vttCache!);
   }
