@@ -1,0 +1,105 @@
+Heroes of Azeroth
+Map
+📜
+🔔
+Kai
+Sign out
+Edric Vane
+Level 3 Undead (Forsaken) Warlock · Destruction 2
+Edit
+Combat
+Techniques
+Talents
+Rest
+Inventory
+Professions
+Sheet
+Features
+Pictures
+No portrait
+Add a portrait
+EV
+Map token
+Own token picture
+
+PNG or JPEG, up to 5 MB. Tokens are cut to a circle, so keep the face in the middle.
+
+Strength
+-1
+8
+Agility
++1
+12
+Stamina
++2
+14
+Intellect
++3
+17
+Spirit
++2
+14
+Presence
++0
+10
+Proficiency +2
+HP 23
+Mana 17
+Technique +5, DC 13
+Armor Class 11
+
+Robe or vestments 10 · Agility +1
+
+Racial traits
+
+Senses: Darkvision 60 ft
+
+Resistance: Shadow (minor)
+
+Holds breath for 1 hour
+Not affected by effects that target only Undead
+Attacks
+Dagger	+3	1d4 + 1 piercing	Finesse, Light, Thrown (20/60)
+Lesser magic wand	+5	1d8 Arcane	Range 60 ft, Wand
+Saving throws
+○ Strength -1
+○ Agility +1
+○ Stamina +2
+● Intellect +5
+● Spirit +4
+○ Presence +0
+Skills
+○ Athletics -1
+○ Acrobatics +1
+○ Sleight of Hand +1
+○ Stealth +1
+● Arcana +5
+● History +5
+○ Investigation +3
+○ Nature +3
+○ Religion +3
+○ Animal Handling +2
+○ Insight +2
+○ Medicine +2
+○ Perception +2
+○ Survival +2
+● Deception +2
+○ Intimidation +0
+○ Performance +0
+● Persuasion +2
+Coins and items
+
+2g 29c
+
+Scholar's pack
+Small soul pouch
+Bandit's Rapier
+Torch
+Apprentice's wand
+Manage inventory and shop
+Risen Noble of Lordaeron
+
+Echoes of a Life. You know the halls, cellars and secret passages of Lordaeron's ruined capital and the old noble estates. Some living people in Southshore and Stormwind remember your face, and they won't like what you've become.
+
+Notes
+Saved

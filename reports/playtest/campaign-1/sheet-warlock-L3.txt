@@ -32,10 +32,10 @@ Agility
 12
 Stamina
 +2
-14
+15
 Intellect
-+4
-18
++3
+17
 Spirit
 +2
 14
@@ -44,8 +44,8 @@ Presence
 10
 Proficiency +2
 HP 23
-Mana 18
-Technique +6, DC 14
+Mana 17
+Technique +5, DC 13
 Armor Class 11
 
 Robe or vestments 10 · Agility +1
@@ -60,12 +60,12 @@ Holds breath for 1 hour
 Not affected by effects that target only Undead
 Attacks
 Dagger	+3	1d4 + 1 piercing	Finesse, Light, Thrown (20/60)
-Apprentice's wand	+6	1d6 Arcane	Range 60 ft, Wand
+Lesser magic wand	+5	1d8 Arcane	Range 60 ft, Wand
 Saving throws
 ○ Strength -1
 ○ Agility +1
 ○ Stamina +2
-● Intellect +6
+● Intellect +5
 ● Spirit +4
 ○ Presence +0
 Skills
@@ -73,11 +73,11 @@ Skills
 ○ Acrobatics +1
 ○ Sleight of Hand +1
 ○ Stealth +1
-● Arcana +6
-● History +6
-○ Investigation +4
-○ Nature +4
-○ Religion +4
+● Arcana +5
+● History +5
+○ Investigation +3
+○ Nature +3
+○ Religion +3
 ○ Animal Handling +2
 ○ Insight +2
 ○ Medicine +2
@@ -89,10 +89,13 @@ Skills
 ● Persuasion +2
 Coins and items
 
-2g 50s 30c
+2g 30c
 
 Scholar's pack
 Small soul pouch
+Broken fang
+Torch
+Apprentice's wand
 Manage inventory and shop
 Risen Noble of Lordaeron
 

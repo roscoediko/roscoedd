@@ -314,18 +314,20 @@ async function generateFight(level, label) {
   // A Horde party starts in Durotar; the second party in Elwynn Forest (then the zone for their level).
   const zoneSel = dm.locator(".encgen label", { hasText: "Zone" }).locator("select");
   const zones = await zoneSel.locator("option").allTextContents();
-  const want = (CAMPAIGN <= 3 ? (level <= 1 ? "Durotar" : "The Barrens") : (level <= 1 ? "Elwynn Forest" : "Westfall"));
+  const want = CAMPAIGN <= 3 ? "Durotar" : "Elwynn Forest"; // the starting zones cover levels 1-3
   await zoneSel.selectOption({ label: zones.find((z) => z.startsWith(want)) ?? zones[1] });
   const zone = await dm.locator(".encgen label", { hasText: "Zone" }).locator("select option:checked").textContent();
   await dm.locator(".encgen label", { hasText: "Party level" }).locator("input").fill(String(level));
   await dm.locator(".encgen label", { hasText: "Party size" }).locator("input").fill(String(PARTY.length));
   await dm.locator(".encgen button", { hasText: /Generate encounter|New encounter/ }).click();
   await dm.waitForSelector(".encgen button:has-text('Add to initiative')");
-  const text = (await dm.locator(".encgen").innerText()).replace(/\s+/g, " ");
-  say(`${label}: the DM generates a fight in ${zone}: ${text.slice(text.indexOf("Difficulty"), text.indexOf("Difficulty") + 40) || ""}`);
+  const rating = (await dm.locator(".encgen").innerText()).match(/(Easy|Medium|Hard|Deadly) · [\d.]+ of [\d.]+/)?.[0] ?? "";
   await shot(dm, `encounter-${label}`);
   await dm.locator(".encgen button", { hasText: "Add to initiative" }).click();
-  const ms = await until(async () => { const m = await monsters(); return m.length && m; });
+  // Wait for all of them ("Added N monsters to the fight").
+  const added = Number((await until(async () => (await dm.locator(".encgen").innerText()).match(/Added (\d+) monsters/)?.[1], 8000)) || 1);
+  const ms = await until(async () => { const m = await monsters(); return m.length >= added && m; }, 8000) || await monsters();
+  say(`${label}: the DM generates a fight in ${zone}, rated ${rating || "?"}: ${ms.length} monsters.`);
   check(`${label}: the monsters join the turn order`, ms.length > 0, ms.map((m) => `${m.name} (HP ${m.monster.hp}, AC ${m.monster.ac})`).join(", "));
   for (const m of ms) say(`${m.name}: level ${m.monster.level} ${m.monster.grade}, HP ${m.monster.hp}, AC ${m.monster.ac}, attacks ${m.monster.attacks.map((a) => `${a.name} +${a.bonus} ${a.damage}`).join("; ")}`);
   // Monsters on the map: placed by the app, then the DM sets them at the cave mouth.
@@ -437,7 +439,9 @@ async function playerTurn(pc, round, label) {
     await d.locator("button", { hasText: "Roll death save" }).click();
     const t = await rollDice(p);
     say(`${pc.name} is down and rolls a death save: ${t}.`);
+    const cDown = await getChar(pc);
     await d.locator("button", { hasText: "End turn" }).click();
+    turnStarts[pc.player] = { res: cDown.state.resource, spent: false, hp: cDown.state.hp, hpMax: (last?.hpMax ?? 0) };
     await wait(300);
     return;
   }

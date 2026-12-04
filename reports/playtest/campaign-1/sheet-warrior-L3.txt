@@ -85,14 +85,14 @@ Skills
 ○ Persuasion +0
 Coins and items
 
-50s 39c
+50s 41c
 
 Throwing knives ×4
 Explorer's pack
-Splintered tusk
-Chain mail
+Broken fang
+Sentry's Longsword
 Torch
-Sentry's Heavy mail of Healing
+Chain mail
 Manage inventory and shop
 Wolf Rider of Durotar
 

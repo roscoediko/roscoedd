@@ -1,0 +1,101 @@
+Heroes of Azeroth
+Map
+📜
+🔔
+Maya
+Sign out
+Durgha Bloodfist
+Level 3 Orc Warrior · Protection 2
+Edit
+Combat
+Techniques
+Talents
+Rest
+Inventory
+Professions
+Sheet
+Features
+Pictures
+No portrait
+Add a portrait
+DB
+Map token
+Own token picture
+
+PNG or JPEG, up to 5 MB. Tokens are cut to a circle, so keep the face in the middle.
+
+Strength
++3
+17
+Agility
++1
+13
+Stamina
++2
+15
+Intellect
+-1
+8
+Spirit
++1
+13
+Presence
++0
+10
+Proficiency +2
+HP 28
+Rage 6
+Technique +5, DC 13
+Armor Class 19
+
+Banded mail 17 · Shield +2
+
+Racial traits
+Advantage on saves to avoid or end Stunned (Hardiness)
+Reroll 1s on axe damage dice
+Your pet or demon gets +1 damage (Command)
+Attacks
+Longsword	+5	1d8 + 3 slashing	Versatile (1d10)
+Throwing knife	+5	1d4 + 3 piercing	Finesse, Light, Thrown (20/60)
+Saving throws
+● Strength +5
+○ Agility +1
+● Stamina +4
+○ Intellect -1
+○ Spirit +1
+○ Presence +0
+Skills
+● Athletics +5
+○ Acrobatics +1
+○ Sleight of Hand +1
+○ Stealth +1
+○ Arcana -1
+○ History -1
+○ Investigation -1
+○ Nature -1
+○ Religion -1
+● Animal Handling +3
+○ Insight +1
+○ Medicine +1
+○ Perception +1
+● Survival +3
+○ Deception +0
+● Intimidation +2
+○ Performance +0
+○ Persuasion +0
+Coins and items
+
+50s 39c
+
+Throwing knives ×4
+Explorer's pack
+Splintered tusk
+Torch
+Chain mail
+Manage inventory and shop
+Wolf Rider of Durotar
+
+Wolf-Kin. Horde wolf handlers and kennel masters welcome you and share news. Wild wolves are wary of you, but rarely hostile until you provoke them.
+
+Notes
+Saved
