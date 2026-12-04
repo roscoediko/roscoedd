@@ -136,6 +136,12 @@ The **📜** button in the top bar holds handouts: letters, wanted posters, maps
 - **You** press **+ New handout**, give it a title, the text and (optionally) a picture, and choose **Everyone** or particular players. **Save and show** pops it up on their screens straight away. **Save for later** keeps it ready to show when the moment comes.
 - **Players** get it as a pop-up. Tap the picture to enlarge it. They can reopen anything they've been shown from their own 📜 list.
 - You can **Show again**, **Edit** or **Delete** any handout. Shown to everyone, it also pops up on the big screen.
+- **Your notes** on a handout are never sent to players.
+
+**NPCs (People).** In the 📜 window, the **👤 People** tab holds the people the party meets.
+- **Making one:** **+ New NPC** takes a name, a title or role ("Marshal of Goldshire"), a portrait, what the players know, and your private notes. Players never see your notes.
+- **💬 Talking now:** when the party talks to someone, this puts their portrait and name in a corner of every screen they're for, and large on the big screen. It also adds them to those players' People list. Tap the portrait to open their card, and **✕ End** stops it.
+- **Players** can review everyone they've met in their own **People we've met** list. Each card has a **My notes** box that only that player sees, for example "Lying about the night watch."
 
 ## Character pictures
 

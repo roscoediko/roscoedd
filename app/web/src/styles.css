@@ -440,3 +440,19 @@ ul.chips { list-style: none; padding: 0; } ul.chips .chip { display: inline-flex
 .handout-text { white-space: pre-wrap; font-family: Georgia, serif; font-size: 1.05rem; line-height: 1.55; background: #f3e6c8; color: #2b1d0e; padding: 16px 18px; border-radius: 6px; box-shadow: inset 0 0 30px rgba(120,80,30,.35); }
 .handout-list li { padding: 6px 0; border-bottom: 1px solid var(--line); }
 .handout-thumb { height: 48px; border-radius: 4px; }
+
+/* NPCs */
+.npc-card { display: grid; grid-template-columns: minmax(120px, 220px) 1fr; gap: 14px; align-items: start; }
+@media (max-width: 560px) { .npc-card { grid-template-columns: 1fr; } }
+.npc-portrait { width: 100%; border-radius: 10px; border: 3px solid var(--gold); object-fit: cover; aspect-ratio: 3 / 4; cursor: zoom-in; }
+.npc-role { color: var(--gold); }
+.npc-text { white-space: pre-wrap; line-height: 1.5; }
+.npc-mini { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; vertical-align: middle; border: 1px solid var(--gold); }
+.dm-notes { background: #2a1f33; border: 1px dashed #8a6bb0; border-radius: 8px; padding: 8px 10px; font-size: .9rem; }
+.talking { position: fixed; left: 14px; bottom: 14px; z-index: 45; display: flex; align-items: center; gap: 10px; background: rgba(22,18,13,.94); border: 1px solid var(--gold); border-radius: 14px; padding: 8px 12px 8px 8px; box-shadow: 0 8px 30px rgba(0,0,0,.6); max-width: min(420px, calc(100% - 28px)); }
+.talking-face { padding: 0; width: 72px; height: 72px; min-height: 0; border-radius: 50%; overflow: hidden; border: 2px solid var(--gold); flex: none; background: var(--panel-2); font-size: 2rem; }
+.talking-face img { width: 100%; height: 100%; object-fit: cover; }
+.talking-text { display: flex; flex-direction: column; min-width: 0; }
+.talking.big { left: 24px; bottom: 24px; padding: 12px 20px 12px 12px; }
+.talking.big .talking-face { width: 140px; height: 140px; }
+.talking.big .talking-text strong { font-size: 1.6rem; }

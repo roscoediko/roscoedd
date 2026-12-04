@@ -479,6 +479,25 @@ describe("the tabletop", () => {
     await call(`/handouts/${h.id}`, dm, "DELETE");
     expect((await call("/handouts", bo)).json.handouts).toEqual([]);
   });
+  it("NPC cards: the DM's notes stay private; talking now adds them to People; players keep their own notes", async () => {
+    const npc = (await call("/handouts", dm, "POST", { kind: "npc", title: "Hollis Dunn", role: "Foreman", text: "Soft voice, new boots.", dmNotes: "Sells the harvest schedule to the Defias" })).json.handout;
+    expect(npc).toMatchObject({ kind: "npc", role: "Foreman", dmNotes: "Sells the harvest schedule to the Defias" });
+    expect((await call("/talking", ana, "POST", { id: npc.id })).status).toBe(403);
+    await call("/talking", dm, "POST", { id: npc.id });
+    const seen = (await call("/handouts", ana)).json.handouts.find((h: any) => h.id === npc.id);
+    expect(seen).toMatchObject({ title: "Hollis Dunn", role: "Foreman" });
+    expect(seen.dmNotes).toBeUndefined();
+    expect((await call("/talking", bo)).json.npc).toMatchObject({ title: "Hollis Dunn" });
+    expect((await call("/talking", bo)).json.npc.dmNotes).toBeUndefined();
+    await call(`/handouts/${npc.id}/note`, ana, "POST", { text: "He's lying about the night watch." });
+    expect((await call("/handouts", ana)).json.handouts.find((h: any) => h.id === npc.id).myNote).toBe("He's lying about the night watch.");
+    expect((await call("/handouts", bo)).json.handouts.find((h: any) => h.id === npc.id).myNote).toBeUndefined();
+    await call("/talking", dm, "POST", { id: null });
+    expect((await call("/talking", ana)).json.npc).toBeNull();
+    // Someone who wasn't shown it can't write notes on it.
+    const secret = (await call("/handouts", dm, "POST", { title: "Secret" })).json.handout;
+    expect((await call(`/handouts/${secret.id}/note`, ana, "POST", { text: "x" })).status).toBe(404);
+  });
   it("drawings: players draw on the Tokens layer and rub out only their own; GM-layer drawings stay secret", async () => {
     const d = (await call("/vtt", bo, "POST", { op: "draw", sceneId: scene, points: [{ x: 1, y: 1 }, { x: 2, y: 2 }, { x: 3, y: 1 }], color: "#ff0000", width: 0.1, layer: "gm" })).json.drawing;
     expect(d.layer).toBe("objects");

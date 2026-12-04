@@ -39,6 +39,12 @@ export interface Handout {
   to: "all" | string[];
   /** When it was last shown (players only see shown handouts). */
   shownAt?: number;
+  /** An NPC card (a person the party meets) rather than a document. */
+  kind?: "handout" | "npc";
+  /** An NPC's title or role ("Marshal of Goldshire"). */
+  role?: string;
+  /** The DM's own notes: never sent to players. */
+  dmNotes?: string;
 }
 
 export type PublicAccount = Pick<Account, "id" | "name" | "role">;
@@ -174,6 +180,16 @@ export class Store {
     try { return existsSync(f) ? JSON.parse(readFileSync(f, "utf8")) : []; } catch { return []; }
   }
   saveHandouts(list: Handout[]) { writeJson(join(this.dir, "handouts.json"), list); }
+
+  /** Players' private notes on handouts and NPCs: account id → handout id → text. */
+  getNotes(): Record<string, Record<string, string>> {
+    const f = join(this.dir, "handout-notes.json");
+    try { return existsSync(f) ? JSON.parse(readFileSync(f, "utf8")) : {}; } catch { return {}; }
+  }
+  saveNotes(n: Record<string, Record<string, string>>) { writeJson(join(this.dir, "handout-notes.json"), n); }
+
+  /** The NPC the party is talking to right now (shown in a corner of every screen it's for). */
+  talking: string | null = null;
 
   // ----- the tabletop: scenes and tokens in vtt.json, pictures in assets/
   private vttFile() { return join(this.dir, "vtt.json"); }

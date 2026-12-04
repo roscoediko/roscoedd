@@ -337,6 +337,12 @@ export function createApp(store: Store, data: GameData, webDir: string) {
     else if (a?.type === "endTurn" && current(e)?.characterId === c.id) setEncounter(advance(e));
     else if (a?.type === "endCombat" && e.entries.some((x) => x.key === c.id)) setEncounter(removeEntry(e, c.id), false);
   }
+  /** A handout as one viewer sees it: players never get the DM's notes, but do get their own. */
+  function handoutFor(viewer: Account, h: Handout) {
+    const { dmNotes, ...rest } = h;
+    const myNote = store.getNotes()[viewer.id]?.[h.id];
+    return viewer.role === "dm" ? { ...h, ...(myNote ? { myNote } : {}) } : { ...rest, ...(myNote ? { myNote } : {}) };
+  }
   const partyList = () => store.characterList().map((c) => {
     const s = deriveSheet(c, data);
     return { id: c.id, name: c.name, classId: c.classId, level: c.level, hp: c.state.hp, hpMax: s.hpMax, tempHp: c.state.tempHp, owner: c.owner };
@@ -402,7 +408,39 @@ export function createApp(store: Store, data: GameData, webDir: string) {
     }
     // Handouts: the DM writes them and shows them; players see the ones shown to them.
     const forMe = (h: Handout) => acc.role === "dm" || (h.shownAt && (h.to === "all" || h.to.includes(acc.id)));
-    if (path === "/api/handouts" && method === "GET") return json(200, { handouts: store.getHandouts().filter(forMe) });
+    if (path === "/api/handouts" && method === "GET") return json(200, { handouts: store.getHandouts().filter(forMe).map((h) => handoutFor(acc, h)) });
+    if (path === "/api/talking" && method === "GET") {
+      const h = store.talking ? store.getHandouts().find((x) => x.id === store.talking) : undefined;
+      return json(200, { npc: h && forMe(h) ? handoutFor(acc, h) : null });
+    }
+    if (path === "/api/talking" && method === "POST") {
+      // Talking now: the NPC's portrait in a corner of every screen it's for (it joins their People list too).
+      if (acc.role !== "dm") throw new HttpError(403, "Only the DM can do that.");
+      const b = await body(req);
+      const list = store.getHandouts();
+      const h = b.id ? list.find((x) => x.id === b.id) : undefined;
+      if (b.id && !h) throw new HttpError(404, "That NPC is gone.");
+      store.talking = h?.id ?? null;
+      if (h && !h.shownAt) { h.shownAt = Date.now(); store.saveHandouts(list); }
+      for (const s of sockets) {
+        const show = h && (s.account.role === "dm" || h.to === "all" || h.to.includes(s.account.id));
+        send(s.ws, { type: "talking", npc: show ? handoutFor(s.account, h) : null });
+        if (show) send(s.ws, { type: "handout", handout: handoutFor(s.account, h), quiet: true });
+      }
+      if (h) pushLog(`The party is talking to ${h.title}${h.role ? `, ${h.role}` : ""}.`, acc.name);
+      return json(200, {});
+    }
+    const note = path.match(/^\/api\/handouts\/([a-f0-9]+)\/note$/);
+    if (note && method === "POST") {
+      // A player's own notes on a handout or NPC they've been shown.
+      const h = store.getHandouts().find((x) => x.id === note[1]);
+      if (!h || !forMe(h)) throw new HttpError(404, "That handout isn't yours to see.");
+      const b = await body(req);
+      const all = store.getNotes();
+      all[acc.id] = { ...(all[acc.id] ?? {}), [h.id]: String(b.text ?? "").slice(0, 5000) };
+      store.saveNotes(all);
+      return json(200, { note: all[acc.id][h.id] });
+    }
     if (path === "/api/handouts" && method === "POST") {
       if (acc.role !== "dm") throw new HttpError(403, "Only the DM writes handouts.");
       const b = await body(req);
@@ -413,12 +451,17 @@ export function createApp(store: Store, data: GameData, webDir: string) {
         id: old?.id ?? newId(),
         title: String(b.title ?? "").trim().slice(0, 80) || "Handout",
         text: String(b.text ?? "").slice(0, 5000),
+        ...(b.kind === "npc" ? { kind: "npc" as const } : {}),
+        ...(typeof b.role === "string" && b.role.trim() ? { role: b.role.trim().slice(0, 80) } : {}),
+        ...(typeof b.dmNotes === "string" && b.dmNotes.trim() ? { dmNotes: b.dmNotes.slice(0, 5000) } : {}),
         ...(typeof b.image === "string" && store.assetPath(b.image) ? { image: b.image } : {}),
         to: Array.isArray(b.to) ? b.to.map(String).filter((id: string) => players.has(id)) : "all",
         ...(old?.shownAt ? { shownAt: old.shownAt } : {}),
       };
       if (Array.isArray(h.to) && !h.to.length) throw new HttpError(400, "Pick who gets it (or everyone).");
       store.saveHandouts([...list.filter((x) => x.id !== h.id), h]);
+      // The DM's list updates at once (players hear nothing until it's shown).
+      for (const s of sockets) if (s.account.role === "dm") send(s.ws, { type: "handout", handout: handoutFor(s.account, h), quiet: true });
       return json(200, { handout: h });
     }
     const ho = path.match(/^\/api\/handouts\/([a-f0-9]+)(\/show)?$/);
@@ -430,13 +473,14 @@ export function createApp(store: Store, data: GameData, webDir: string) {
       if (ho[2] && method === "POST") {
         h.shownAt = Date.now();
         store.saveHandouts(list);
-        for (const s of sockets) if (s.account.role === "dm" || h.to === "all" || h.to.includes(s.account.id)) send(s.ws, { type: "handout", handout: h });
+        for (const s of sockets) if (s.account.role === "dm" || h.to === "all" || h.to.includes(s.account.id)) send(s.ws, { type: "handout", handout: handoutFor(s.account, h) });
         const names = h.to === "all" ? "everyone" : h.to.map((id) => store.accountName(id)).join(", ");
         pushLog(`${acc.name} shows a handout to ${names}: ${h.title}.`, acc.name);
         return json(200, { handout: h });
       }
       if (!ho[2] && method === "DELETE") {
         store.saveHandouts(list.filter((x) => x.id !== h.id));
+        if (store.talking === h.id) { store.talking = null; for (const s of sockets) send(s.ws, { type: "talking", npc: null }); }
         for (const s of sockets) send(s.ws, { type: "handoutGone", id: h.id });
         return json(200, {});
       }

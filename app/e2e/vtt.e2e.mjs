@@ -717,6 +717,49 @@ await part("Handouts", async () => {
   if (await dm.locator(".wide-dialog").count()) await dm.locator(".wide-dialog button[aria-label=Close]").click();
 });
 
+await part("NPCs: talking now, People, notes", async () => {
+  const face = await makePng(dm, "hollis.png", 240, 320, "g.fillStyle='#3b4a5a';g.fillRect(0,0,w,h);g.fillStyle='#d9b38c';g.beginPath();g.arc(120,120,70,0,7);g.fill();g.fillStyle='#6b3a1a';g.fillRect(40,210,160,110)");
+  await dm.click(".top .handouts-btn");
+  await dm.locator(".wide-dialog .seg button", { hasText: "People" }).click();
+  await dm.click("text=+ New NPC");
+  await dm.fill('.handout-editor input[placeholder="Marshal Dughan"]', "Hollis Dunn");
+  await dm.fill('.handout-editor input[placeholder="Marshal of Goldshire"]', "Foreman of the Weller vineyard");
+  await dm.fill('.handout-editor textarea >> nth=0', "A tall man with a soft voice and very new boots.");
+  await dm.fill('.handout-editor textarea >> nth=1', "Sells the harvest schedule to the Defias.");
+  await dm.setInputFiles('.handout-editor label:has-text("Add a portrait") input', face);
+  await until(async () => (await dm.locator(".handout-thumb").count()) === 1);
+  await dm.click(".handout-editor >> text=Save for later");
+  check("nobody sees an NPC until they're shown", await until(async () => (await api("/handouts", aTok)).handouts.every((h) => h.title !== "Hollis Dunn")));
+  await dm.locator(".handout-list li", { hasText: "Hollis Dunn" }).locator("button", { hasText: "Talking now" }).click();
+  check("talking now: the portrait shows on the players' screens", await until(async () => (await ana.locator(".talking", { hasText: "Hollis Dunn" }).count()) === 1 && (await bo.locator(".talking .talking-face img").count()) === 1));
+  check("…with their title", (await ana.locator(".talking").textContent()).includes("Foreman"));
+  await ana.goto(B + "/#/map"); await ana.waitForSelector(".talking"); await wait(500);
+  await ana.screenshot({ path: join(appDir, "e2e", "maps", "out", "npc-talking.png") });
+  check("…and never the DM's notes", !(JSON.stringify(await api("/handouts", aTok)).includes("harvest schedule")));
+  await ana.locator(".talking-face").click();
+  check("tapping the portrait opens their card", await until(async () => (await ana.locator(".handout.npc .npc-portrait").count()) === 1));
+  await ana.fill(".handout.npc textarea", "Lying about the night watch. Check his boots.");
+  await ana.locator(".handout.npc button[aria-label=Close]").click();
+  await wait(600);
+  await ana.click(".top .handouts-btn");
+  await ana.locator(".wide-dialog .seg button", { hasText: "People" }).click();
+  check("he's in the player's People list", await until(async () => (await ana.locator(".handout-list li", { hasText: "Hollis Dunn" }).count()) === 1));
+  await ana.locator(".handout-list button", { hasText: "Hollis Dunn" }).click();
+  check("…and their own notes are still there", await until(async () => (await ana.locator(".handout.npc textarea").inputValue()) === "Lying about the night watch. Check his boots."));
+  await ana.screenshot({ path: join(appDir, "e2e", "maps", "out", "npc-card.png") });
+  await ana.locator(".handout.npc button[aria-label=Close]").click();
+  await ana.locator(".wide-dialog button[aria-label=Close]").click();
+  check("the DM sees their own notes on the card", await (async () => {
+    await dm.locator(".handout-list button", { hasText: "Hollis Dunn" }).click();
+    const ok = await until(async () => (await dm.locator(".dm-notes", { hasText: "harvest schedule" }).count()) === 1);
+    await dm.locator(".handout.npc button[aria-label=Close]").click();
+    return ok;
+  })());
+  await dm.locator(".wide-dialog button[aria-label=Close]").click();
+  await dm.locator(".talking button", { hasText: "End" }).click();
+  check("the DM ends the conversation", await until(async () => (await ana.locator(".talking").count()) === 0));
+});
+
 await part("Several maps: split the party", async () => {
   await dm.click("text=Maps and players");
   await dm.locator(".wide-dialog .row", { hasText: "Bo" }).locator("select").selectOption({ label: "Cellar" });

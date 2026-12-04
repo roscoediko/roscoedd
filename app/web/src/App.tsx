@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import type { Character, Encounter, GameData, VttView } from "@azeroth/rules";
 import { call, connect, getToken, setToken, tableEvents, type Account, type LogLine } from "./api";
 import { MapView, ScreenView } from "./Map";
-import { HandoutView, HandoutsDialog, type Handout } from "./Handouts";
+import { HandoutView, HandoutsDialog, TalkingCard, type Handout } from "./Handouts";
 import { Login } from "./Login";
 import { CharacterList } from "./CharacterList";
 import { CharacterForm } from "./CharacterForm";
@@ -60,6 +60,7 @@ export function App() {
   const [handouts, setHandouts] = useState<Handout[]>([]);
   const [showing, setShowing] = useState<Handout | null>(null);
   const [handoutList, setHandoutList] = useState(false);
+  const [talking, setTalking] = useState<Handout | null>(null);
   const [toast, setToast] = useState<string>("");
   const toastTimer = useRef<number>();
   const showToast = (msg: string) => {
@@ -94,6 +95,7 @@ export function App() {
     call<{ shopOpen: boolean }>("/settings").then(setSettings).catch(() => {});
     call<{ vtt: VttView }>("/vtt").then((r) => setVtt(r.vtt)).catch(() => {});
     call<{ handouts: Handout[] }>("/handouts").then((r) => setHandouts(r.handouts)).catch(() => {});
+    call<{ npc: Handout | null }>("/talking").then((r) => setTalking(r.npc)).catch(() => {});
     conn.current = connect(
       (m) => {
         if (m.type === "character" && !knownOwners.current.has(m.character.owner)) load(); // a new player joined
@@ -107,8 +109,9 @@ export function App() {
         if (m.type === "vtt") setVtt(m.vtt);
         if (m.type === "handout") {
           setHandouts((l) => [...l.filter((h) => h.id !== m.handout.id), m.handout]);
-          setShowing(m.handout); // pops up for whoever it's for (the TV too)
+          if (!m.quiet) setShowing(m.handout); // pops up for whoever it's for (the TV too)
         }
+        if (m.type === "talking") setTalking(m.npc);
         if (m.type === "handoutGone") { setHandouts((l) => l.filter((h) => h.id !== m.id)); setShowing((s) => (s?.id === m.id ? null : s)); }
         if (m.type === "ping" || m.type === "ruler") tableEvents.dispatchEvent(new CustomEvent("table", { detail: m }));
         if (m.type === "hello") { load(); call<{ vtt: VttView }>("/vtt").then((r) => setVtt(r.vtt)).catch(() => {}); } // catch up after a reconnect
@@ -186,7 +189,11 @@ export function App() {
       <main>{page}</main>
       {toast && <div className="toast" role="alert" onClick={() => setToast("")}>{toast}</div>}
       {handoutList && <HandoutsDialog ctx={ctx} handouts={handouts} onOpen={(h) => setShowing(h)} onClose={() => setHandoutList(false)} />}
-      {showing && <HandoutView h={showing} onClose={() => setShowing(null)} />}
+      {showing && <HandoutView h={handouts.find((h) => h.id === showing.id) ?? showing} dm={account.role === "dm"} onClose={() => {
+        setShowing(null);
+        setTimeout(() => call<{ handouts: Handout[] }>("/handouts").then((r) => setHandouts(r.handouts)).catch(() => {}), 200); // notes they just wrote
+      }} />}
+      {talking && <TalkingCard npc={talking} dm={account.role === "dm" && parts[0] !== "screen"} big={parts[0] === "screen"} onOpen={() => setShowing(talking)} />}
       {rollReq && <RollDialog req={rollReq} onClose={() => setRollReq(null)} say={(t) => conn.current?.say(t)} />}
     </div>
   );
