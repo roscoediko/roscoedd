@@ -177,7 +177,8 @@ export function makeGear(data: GameData, quality: Quality, level: number, rng: R
     const a = shield ? data.items.armor.find((x) => x.id === "shield") : pick(rng, data.items.armor.filter((x) => x.type !== "Shield"));
     if (a) {
       const base: LootProps = { quality, slot: shield ? "shield" : "chest", value };
-      const piece = shield ? "Shield" : a.name;
+      // "Robe or vestments" in the armor table; on a dropped item, just "Robe".
+      const piece = shield ? "Shield" : a.name.replace(/ or .*$/, "");
       if (points >= 2 && rng() < 0.5) return { name: `${adj} ${piece}`, qty: 1, ref: `armor:${a.id}`, loot: { ...base, ac: points - 1 } };
       const s = suffix(rng, points);
       return { name: `${adj} ${piece} ${s.name}`, qty: 1, ref: `armor:${a.id}`, loot: { ...base, ...s.props } };

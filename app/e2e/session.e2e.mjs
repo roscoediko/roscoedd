@@ -681,7 +681,7 @@ await part("Equipping the new gear", async () => {
     const scores0 = await p.locator(".scores, .ability-scores").first().innerText().catch(() => "");
     const ac0 = Number((await p.locator("text=/Armor Class \\d+/").first().textContent()).match(/\d+/)[0]);
     await go(p, `/c/${c0.id}/inventory`);
-    const slot = p.locator(".slot.filled", { hasText: it.name.split(" ")[0] }).first();
+    const slot = p.locator(`.slot.filled[aria-label^="${it.name}"]`).first();
     await slot.click();
     const btn = p.locator(".item-panel button", { hasText: /^(Wear|Equip)$/ }).first();
     if (!(await btn.count())) { check(`${pc.name} can put on the ${it.name}`, false, await p.locator(".item-panel").innerText().catch(() => "no panel")); continue; }
@@ -693,23 +693,23 @@ await part("Equipping the new gear", async () => {
     const scoreText = Object.entries(item.loot.scores ?? {}).map(([k, v]) => `+${v} ${k}`).join(", ");
     say(`${pc.name} wears ${it.name} (${item.loot.quality} ${item.loot.slot}${scoreText ? `, ${scoreText}` : ""}${item.loot.armor ? `, armor +${item.loot.armor}` : ""}): AC ${ac0} → ${ac1}.`);
     if (item.loot.armor) same(`${pc.name}'s AC goes up by the item's armor`, ac1 - ac0, item.loot.armor);
-    if (ac1 < ac0) {
-      // Worse armor than what they had: back to the old one (it went into the bags).
-      const oldName = (await getChar(pc)).inventory.find((i) => i.ref === `armor:${c0.equipment.armor}`)?.name;
-      say(`${it.name} is worse than ${pc.name}'s ${oldName} (AC ${ac0} → ${ac1}), so they swap back.`);
-      await go(p, `/c/${c0.id}/inventory`);
-      await p.locator(".slot.filled", { hasText: oldName.split(" ")[0] }).first().click();
-      await p.locator(".item-panel button", { hasText: /^(Wear|Equip)$/ }).first().click();
-      const back = await until(async () => (await getChar(pc)).equipment.armor === c0.equipment.armor);
-      check(`${pc.name} puts the ${oldName} back on`, !!back);
-      await go(p, `/c/${c0.id}/sheet`);
-      same(`${pc.name}'s AC is back`, Number((await p.locator("text=/Armor Class \\d+/").first().textContent()).match(/\d+/)[0]), ac0);
-    }
     for (const [ab, v] of Object.entries(item.loot.scores ?? {})) {
       const name = { str: "Strength", agi: "Agility", sta: "Stamina", int: "Intellect", spi: "Spirit", pre: "Presence" }[ab];
       const before = Number(scores0.match(new RegExp(`${name}\\s+[+-]\\d+\\s+(\\d+)`))?.[1]);
       const after = Number((await p.locator(".scores, .ability-scores").first().innerText().catch(() => "")).match(new RegExp(`${name}\\s+[+-]\\d+\\s+(\\d+)`))?.[1]);
       if (before && after) same(`${pc.name}'s ${name} goes up by ${v} from the ${it.name}`, after - before, Math.min(v, 20 - before));
+    }
+    if (ac1 < ac0) {
+      // Worse armor than what they had: back to the old one (it went into the bags).
+      const oldName = (await getChar(pc)).inventory.find((i) => i.ref === `armor:${c0.equipment.armor}`)?.name;
+      say(`${it.name} is worse than ${pc.name}'s ${oldName} (AC ${ac0} → ${ac1}), so they swap back.`);
+      await go(p, `/c/${c0.id}/inventory`);
+      await p.locator(`.slot.filled[aria-label^="${oldName}"]`).first().click();
+      await p.locator(".item-panel button", { hasText: /^(Wear|Equip)$/ }).first().click();
+      const back = await until(async () => (await getChar(pc)).equipment.armor === c0.equipment.armor);
+      check(`${pc.name} puts the ${oldName} back on`, !!back);
+      await go(p, `/c/${c0.id}/sheet`);
+      same(`${pc.name}'s AC is back`, Number((await p.locator("text=/Armor Class \\d+/").first().textContent()).match(/\d+/)[0]), ac0);
     }
     await shot(p, `equip-${pc.classId}`);
   }
@@ -770,7 +770,7 @@ await part("Shopping for new gear", async () => {
     const item = c1?.inventory.find((i) => i.name === pc.buy.item);
     if (!item) { check(`${pc.name} has the ${pc.buy.item} in their bags`, false); continue; }
     await go(p, `/c/${c0.id}/inventory`);
-    await p.locator(".slot.filled", { hasText: pc.buy.item.split(" ")[0] }).first().click();
+    await p.locator(`.slot.filled[aria-label^="${pc.buy.item}"]`).first().click();
     await p.locator(".item-panel button", { hasText: /^(Wear|Equip)$/ }).first().click();
     const c2 = await until(async () => { const c = await getChar(pc); return JSON.stringify(c.equipment) !== JSON.stringify(c1.equipment) && c; });
     check(`${pc.name} puts on the ${pc.buy.item}`, !!c2);
