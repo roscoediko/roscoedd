@@ -96,13 +96,14 @@ function ShopEditor({ ctx, shop, npcs, save, onDelete }: { ctx: Ctx; shop: ShopV
         </label>
         <label className="row small"><input type="checkbox" checked={shop.buysAll} onChange={(e) => save({ buysAll: e.target.checked })} /> Buys anything (at a quarter of its value)</label>
       </div>
-      <table className="shop">
-        <thead><tr><th>Item</th><th className="num-col">List</th><th className="num-col">Price here</th><th className="num-col">Stock</th><th /></tr></thead>
+      <div className="table-scroll">
+      <table className="shop editor">
+        <thead><tr><th>Item</th><th className="num-col list-col">List</th><th className="num-col">Price here</th><th className="num-col">Stock</th><th /></tr></thead>
         <tbody>
           {shop.wares.map((w, i) => (
             <tr key={w.ref}>
               <td><ItemLink item={{ name: w.name, ref: w.ref }} icon={24} /> <span className="muted small">{w.group}</span></td>
-              <td className="num-col muted">{formatMoney(w.listPrice)}</td>
+              <td className="num-col muted list-col">{formatMoney(w.listPrice)}</td>
               <td className="num-col">
                 <input className="num" type="number" min={1} placeholder={String(w.price)} value={items[i].price ?? ""} aria-label={`Price of ${w.name} in copper`}
                   onChange={(e) => setItems(items.map((x, j) => (j === i ? { ...x, price: e.target.value === "" ? undefined : Number(e.target.value) } : x)))} title="In copper (100c = 1s); blank uses the shop's markup" />
@@ -116,6 +117,7 @@ function ShopEditor({ ctx, shop, npcs, save, onDelete }: { ctx: Ctx; shop: ShopV
           ))}
         </tbody>
       </table>
+      </div>
       <div className="stack">
         <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Add an item: search the catalog (torch, longsword, potion…)" aria-label="Add an item" />
         {catalog.map((s) => (

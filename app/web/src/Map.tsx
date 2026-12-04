@@ -444,7 +444,12 @@ function Board({ ctx, scene: full, run, onError, screen, aligning, onAligned }: 
   const caughtNow = ghost ? tokensInTemplate(scene, ghost, scene.tokens).filter((t) => t.id !== castTok?.id && t.layer !== "gm") : [];
   const castSide = casting?.source.kind === "monster" ? "monster" : "character";
   const alliesCaught = caughtNow.filter((t) => t.kind === castSide);
-  useEffect(() => { if (casting) { setDrawer(null); setTool("move"); setSelTemplate(null); } else setCastAt(null); }, [casting]);
+  // A touch screen has no hover, so the first tap (or a drag) only aims and shows who'd be caught; a second tap on
+  // the same spot, or the banner's Cast button, casts. Otherwise one tap to look would spend the spell at once.
+  const touchAim = useRef<Pt | null>(null); // where (on screen) the last touch aimed
+  const [aimedByTouch, setAimedByTouch] = useState(false);
+  const noHover = typeof matchMedia === "function" && matchMedia("(hover: none)").matches;
+  useEffect(() => { touchAim.current = null; setAimedByTouch(false); if (casting) { setDrawer(null); setTool("move"); setSelTemplate(null); } else setCastAt(null); }, [casting]);
   const dropCast = (at: Pt) => {
     const gh = ghostAt(at);
     if (!casting || !gh) { if (casting?.area.origin === "self") onError(`${casting.who} needs a token on this map.`); return; }
@@ -639,7 +644,17 @@ function Board({ ctx, scene: full, run, onError, screen, aligning, onAligned }: 
     pointers.current.delete(e.pointerId);
     const gs = gesture.current;
     if (!gs) return;
-    if (gs.kind === "cast") { gesture.current = null; dropCast(toSquares(e.clientX, e.clientY)); return; }
+    if (gs.kind === "cast") {
+      gesture.current = null;
+      const at = toSquares(e.clientX, e.clientY);
+      if (e.pointerType === "mouse") { dropCast(at); return; }
+      const prev = touchAim.current;
+      if (!gs.moved && prev && Math.hypot(e.clientX - prev.x, e.clientY - prev.y) <= 24) { dropCast(at); return; }
+      touchAim.current = { x: e.clientX, y: e.clientY };
+      setCastAt(at);
+      setAimedByTouch(true);
+      return;
+    }
     if (gs.kind === "pinch") { if (pointers.current.size === 0) gesture.current = null; return; }
     gesture.current = null;
     clearTimeout(gs.pressTimer);
@@ -1124,24 +1139,28 @@ function Board({ ctx, scene: full, run, onError, screen, aligning, onAligned }: 
           })}
         </div>
         <WeatherLayer weather={scene.weather} />
+        {/* Over the board's bottom edge, so it never hides the tools, the zoom or where the spell is aimed from. */}
+        {casting && (
+          <div className="cast-banner" role="status" style={{ ["--ac" as string]: casting.area.color }}
+            onPointerDown={(e) => e.stopPropagation()} onPointerMove={(e) => e.stopPropagation()} onPointerUp={(e) => e.stopPropagation()}>
+            <span className="swatch" aria-hidden />
+            <span className="grow">
+              <strong>{casting.who}: {casting.area.name}</strong> <span className="small">· {areaSummary(casting.area)}</span><br />
+              <span className="small">
+                {casting.area.origin === "self" && !castTok ? `${casting.who} isn't on this map.`
+                  : outOfRange ? `Out of range (${Math.round((ghost?.far ?? 0) / 5) * 5} ft).`
+                  : ghost ? `${casting.area.targets === "allies" ? `${alliesCaught.length} healed` : `${caughtNow.length - alliesCaught.length} caught`}${alliesCaught.length && casting.area.targets !== "allies" ? ` · ${alliesCaught.length} ${alliesCaught.length > 1 ? "allies" : "ally"} ${casting.area.heal ? "healed" : "safe"}` : ""}. ${aimedByTouch ? "Tap again or Cast to cast." : "Click to cast · Esc to cancel."}`
+                  : noHover ? "Tap or drag on the map to aim; nothing is cast yet."
+                  : casting.area.origin === "self" ? "Point where it goes, then click." : "Move over the map, then click where it lands."}
+              </span>
+            </span>
+            {aimedByTouch && castAt && <button className="small primary" disabled={outOfRange} onClick={() => dropCast(castAt)}>Cast</button>}
+            <button className="small ghost" onClick={() => startCast(null)}>Cancel</button>
+          </div>
+        )}
       </div>
 
       {warning && <div className="map-warning" role="status">⚠ {warning}</div>}
-      {casting && (
-        <div className="cast-banner" role="status" style={{ ["--ac" as string]: casting.area.color }}>
-          <span className="swatch" aria-hidden />
-          <span className="grow">
-            <strong>{casting.who}: {casting.area.name}</strong> <span className="small">· {areaSummary(casting.area)}</span><br />
-            <span className="small">
-              {casting.area.origin === "self" && !castTok ? `${casting.who} isn't on this map.`
-                : outOfRange ? `Out of range (${Math.round((ghost?.far ?? 0) / 5) * 5} ft).`
-                : ghost ? `${casting.area.targets === "allies" ? `${alliesCaught.length} healed` : `${caughtNow.length - alliesCaught.length} caught`}${alliesCaught.length && casting.area.targets !== "allies" ? ` · ${alliesCaught.length} ${alliesCaught.length > 1 ? "allies" : "ally"} ${casting.area.heal ? "healed" : "safe"}` : ""}. Click to cast · Esc to cancel.`
-                : casting.area.origin === "self" ? "Point where it goes, then click." : "Move over the map, then click where it lands."}
-            </span>
-          </span>
-          <button className="small ghost" onClick={() => startCast(null)}>Cancel</button>
-        </div>
-      )}
       {auto && dm && (
         <div className="align-panel card auto-walls">
           <strong>✨ Auto-walls from the picture</strong>

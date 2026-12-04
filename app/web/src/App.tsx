@@ -101,17 +101,27 @@ export function App() {
     const now = encounter.entries[encounter.turn];
     const next = encounter.entries[(encounter.turn + 1) % n];
     const mine = (key?: string) => characters.find((c) => c.id === key && c.owner === account.id);
-    const stamp = `${encounter.round}:${encounter.turn}`;
+    // Whose turn it is counts too: before the first round starts, someone joining with a higher initiative takes turn 0.
+    const stamp = `${encounter.round}:${encounter.turn}:${now?.key}`;
     if (nudged.current === stamp) return;
     nudged.current = stamp;
     const me = mine(now?.characterId);
     const soon = n > 1 ? mine(next?.characterId) : undefined;
     if (me) { showToast(`⚔ Your turn, ${me.name}!`); chime("turn"); }
     else if (soon) { showToast(`⏳ ${soon.name}, you're up next: plan your move.`); chime("next"); }
-  }, [encounter?.round, encounter?.turn, encounter?.active]);
+  }, [encounter?.round, encounter?.turn, encounter?.active, encounter?.entries[encounter.turn]?.key]);
   const conn = useRef<ReturnType<typeof connect> | null>(null);
   const knownOwners = useRef(new Set<string>());
   const route = useRoute();
+  // The header wraps to two rows on a phone (the DM's page links), so the sticky bars under it read its real height.
+  const topRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const el = topRef.current;
+    if (!el || typeof ResizeObserver === "undefined") return;
+    const ro = new ResizeObserver(() => document.documentElement.style.setProperty("--top-h", `${el.offsetHeight}px`));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [account, data, checking]);
 
   useEffect(() => {
     call<GameData>("/data").then(setData).catch(() => setLoadError("Can't reach the laptop. Check the Wi-Fi and try again."));
@@ -130,16 +140,27 @@ export function App() {
         setAccounts(r.accounts);
         knownOwners.current = new Set(r.accounts.map((a) => a.id));
       });
-    load();
-    call<{ encounter: Encounter }>("/encounter").then((r) => setEncounter(r.encounter)).catch(() => {});
-    call<{ shopOpen: boolean; party?: string[] }>("/settings").then(setSettings).catch(() => {});
-    call<{ vtt: VttView }>("/vtt").then((r) => setVtt(r.vtt)).catch(() => {});
-    call<{ handouts: Handout[] }>("/handouts").then((r) => setHandouts(r.handouts)).catch(() => {});
-    call<{ npc: Handout | null }>("/talking").then((r) => setTalking(r.npc)).catch(() => {});
-    loadShops();
     const loadQuests = () => call<{ quests: Quest[] }>("/quests").then((r) => setQuests(r.quests)).catch(() => {});
-    loadQuests();
-    call<{ playing: Playing | null }>("/sounds").then((r) => setPlaying(r.playing)).catch(() => {});
+    // Everything the table shows. Loaded at sign-in and again after every reconnect: the server doesn't replay what
+    // was sent while a phone slept, so without this the tracker, quests, shops and handouts would stay stale.
+    const loadAll = () => {
+      load();
+      call<{ encounter: Encounter }>("/encounter").then((r) => setEncounter(r.encounter)).catch(() => {});
+      call<{ shopOpen: boolean; party?: string[] }>("/settings").then(setSettings).catch(() => {});
+      call<{ vtt: VttView }>("/vtt").then((r) => setVtt(r.vtt)).catch(() => {});
+      call<{ handouts: Handout[] }>("/handouts").then((r) => setHandouts(r.handouts)).catch(() => {});
+      call<{ npc: Handout | null }>("/talking").then((r) => setTalking(r.npc)).catch(() => {});
+      loadShops();
+      loadQuests();
+      call<{ playing: Playing | null }>("/sounds").then((r) => setPlaying(r.playing)).catch(() => {});
+    };
+    const campaignMoved = () => { location.hash = account.role === "dm" ? "/campaign" : "/"; location.reload(); }; // the table moved to another campaign
+    // Which campaign this page loaded, so a reconnect can tell whether the DM switched campaigns while it was away.
+    let campaign: string | null = null;
+    const loadCampaign = () => call<{ active: string }>("/campaigns").then((r) => r.active).catch(() => null);
+    loadCampaign().then((id) => { campaign ??= id; });
+    loadAll();
+    let hellos = 0;
     conn.current = connect(
       (m) => {
         if (m.type === "character" && !knownOwners.current.has(m.character.owner)) load(); // a new player joined
@@ -160,12 +181,14 @@ export function App() {
         if (m.type === "talking") setTalking(m.npc);
         if (m.type === "shops") loadShops();
         if (m.type === "quests") loadQuests();
-        if (m.type === "campaign") { location.hash = account.role === "dm" ? "/campaign" : "/"; location.reload(); } // the table moved to another campaign
+        if (m.type === "campaign") campaignMoved();
         if (m.type === "questPosted") { loadQuests(); setQuestBanner(m.title); if (soundsRef.current) chime("next"); }
         if (m.type === "shopOpened") { loadShops(); setShopBanner(m.name); }
         if (m.type === "handoutGone") { setHandouts((l) => l.filter((h) => h.id !== m.id)); setShowing((s) => (s?.id === m.id ? null : s)); }
         if (m.type === "ping" || m.type === "ruler") tableEvents.dispatchEvent(new CustomEvent("table", { detail: m }));
-        if (m.type === "hello") { load(); call<{ vtt: VttView }>("/vtt").then((r) => setVtt(r.vtt)).catch(() => {}); } // catch up after a reconnect
+        if (m.type === "hello" && hellos++ > 0) { // a reconnect (the first hello is the sign-in, already loaded): catch up
+          loadCampaign().then((id) => { if (id && campaign && id !== campaign) campaignMoved(); else { campaign ??= id; loadAll(); } });
+        }
       },
       setOnline,
     );
@@ -226,14 +249,19 @@ export function App() {
 
   return (
     <div className={parts[0] === "map" ? "app app-map" : parts[0] === "screen" ? "app app-map app-screen" : "app"}>
-      <header className="top">
+      <header className={account.role === "dm" ? "top top-dm" : "top"} ref={topRef}>
         <a href="#/" className="brand">Heroes of Azeroth</a>
+        {/* The page links and the icon buttons are separate groups, so on a phone the links wrap to a row of their
+            own instead of pushing Handouts, the sounds and Sign out off the screen. */}
+        <nav className="top-nav">
         <a href="#/map" className={`nav-link ${parts[0] === "map" ? "on" : ""}`}>Map</a>
         {account.role === "dm" && <a href="#/battle" className={`nav-link ${parts[0] === "battle" ? "on" : ""}`}>Battle</a>}
         {account.role === "dm" && <a href="#/shops" className={`nav-link ${parts[0] === "shops" ? "on" : ""}`}>Shops</a>}
         {account.role === "dm" && <a href="#/campaign" className={`nav-link ${parts[0] === "campaign" ? "on" : ""}`}>Campaign</a>}
         {account.role === "dm" && <a href="#/quests" className={`nav-link ${parts[0] === "quests" ? "on" : ""}`}>Quests</a>}
         {account.role === "dm" && <a href="#/" className={`nav-link ${!parts[0] ? "on" : ""}`}>Party</a>}
+        </nav>
+        <span className="top-tools">
         <button className="link handouts-btn" onClick={() => {
           setHandoutList(true);
           if (account.role === "dm") call<{ handouts: Handout[] }>("/handouts").then((r) => setHandouts(r.handouts)).catch(() => {});
@@ -243,12 +271,13 @@ export function App() {
           title={sounds ? "Sounds on (tap to mute)" : "Sounds off (tap to turn on)"} aria-label={sounds ? "Mute sounds" : "Turn sounds on"}>{sounds ? "🔔" : "🔕"}</button>
         <span className={`dot ${online ? "on" : "off"}`} title={online ? "Connected" : "Reconnecting…"} />
         <span className="who">{account.name}{account.role === "dm" ? " (DM)" : ""}</span>
-        <button className="link" onClick={logout}>Sign out</button>
+        <button className="link sign-out" onClick={logout}>Sign out</button>
+        </span>
       </header>
       {!online && <div className="banner">Lost the connection to the laptop. Reconnecting…</div>}
       <ItemIconDefs />
       <main>{page}</main>
-      {toast && <div className="toast" role="alert" onClick={() => setToast("")}>{toast}</div>}
+      {toast && <div className="toast" role="alert"><span>{toast}</span><button className="link toast-x" onClick={() => setToast("")} aria-label="Dismiss">✕</button></div>}
       <MusicPlayer playing={playing} on={sounds} />
       {soundBoard && account.role === "dm" && <SoundBoard playing={playing} onClose={() => setSoundBoard(false)} />}
       {handoutList && <HandoutsDialog ctx={ctx} handouts={handouts} onOpen={(h) => setShowing(h)} onClose={() => setHandoutList(false)} />}

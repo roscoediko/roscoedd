@@ -682,7 +682,8 @@ function SheetTab({ ctx, c, sheet }: { ctx: Ctx; c: Character; sheet: Sheet }) {
       {sheet.attacks.length > 0 && (
         <section className="card">
           <h3>Attacks</h3>
-          <table>
+          <div className="table-scroll">
+          <table className="attacks">
             <tbody>
               {sheet.attacks.map((a, i) => (
                 <tr key={i}>
@@ -694,6 +695,7 @@ function SheetTab({ ctx, c, sheet }: { ctx: Ctx; c: Character; sheet: Sheet }) {
               ))}
             </tbody>
           </table>
+          </div>
         </section>
       )}
 

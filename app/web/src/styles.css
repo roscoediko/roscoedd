@@ -10,8 +10,17 @@ h2 { font-size: 1.4rem; } h3 { font-size: 1.1rem; } h4 { font-size: 1rem; margin
 p { margin: .3em 0; }
 a { color: var(--gold); }
 .app { max-width: 960px; margin: 0 auto; padding: 0 16px 48px; }
-.top { display: flex; align-items: center; gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--line); margin-bottom: 16px; position: sticky; top: 0; background: var(--bg); z-index: 5; }
+.top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 12px 0; border-bottom: 1px solid var(--line); margin-bottom: 16px; position: sticky; top: 0; background: var(--bg); z-index: 5; }
 .brand { font-family: Georgia, serif; font-weight: 700; text-decoration: none; margin-right: auto; }
+/* The page links and the icon buttons: the icons + Sign out never shrink or wrap apart (the header wraps instead of
+   growing wider than the screen). On a narrow screen the DM's six links take one row of their own under them. */
+.top-nav { display: flex; align-items: center; gap: 10px; }
+.top-tools { display: flex; align-items: center; gap: 10px; flex: none; }
+@media (max-width: 700px) {
+  .top-tools { gap: 4px; }
+  .top-dm .top-nav { order: 3; flex-basis: 100%; gap: 2px; overflow-x: auto; scrollbar-width: none; }
+  .top-dm .nav-link { font-size: .9rem; padding: 6px 6px; white-space: nowrap; }
+}
 .who { color: var(--muted); font-size: .9rem; }
 .dot { width: 9px; height: 9px; border-radius: 50%; } .dot.on { background: var(--good); } .dot.off { background: var(--danger); }
 .banner { background: #5a2a1a; padding: 8px 12px; border-radius: 8px; margin-bottom: 12px; }
@@ -123,7 +132,7 @@ button.small { min-height: 30px; padding: 4px 10px; font-size: .85rem; }
 .talent .rank { font-weight: 700; color: var(--gold); }
 .good-tag { color: #8fd68f; border-color: #3f6b3f; }
 /* compact combat page */
-.sticky-bar { position: sticky; top: 49px; z-index: 4; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; box-shadow: 0 6px 16px rgba(0,0,0,.45); }
+.sticky-bar { position: sticky; top: var(--top-h, 49px); z-index: 4; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; box-shadow: 0 6px 16px rgba(0,0,0,.45); }
 .sticky-bar .bar { margin: 2px 0; }
 .bar.slim { height: 22px; } .bar.slim span { line-height: 20px; font-size: .8rem; }
 .economy { display: inline-flex; gap: 4px; }
@@ -145,17 +154,21 @@ details.card { border-top: 1px solid var(--line); }
 .char-link { text-decoration: none; color: inherit; }
 .char-card.their-turn { border-color: #8fd68f; } .char-card.selected { border-color: var(--gold); }
 .quick-hp input { width: 4.5em; }
-.group-bar { position: sticky; top: 49px; z-index: 4; }
+.group-bar { position: sticky; top: var(--top-h, 49px); z-index: 4; }
 .order { list-style: none; margin: 6px 0; padding: 0; }
 .order li { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 8px; }
 .order li.now { background: #3a5a1f; color: #d9f5c9; font-weight: 600; }
 .order .init { min-width: 2.2em; text-align: center; font-weight: 700; color: var(--gold); }
 .order li.now .init { color: #d9f5c9; }
-.toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 60; width: min(440px, calc(100% - 32px));
+/* At the top, under the header, and taps go through it to what's below (only its ✕ takes them): at the bottom it
+   covered the Attack button and the dice just as the player's turn began, and the first tap only closed it. */
+.toast { position: fixed; left: 50%; top: calc(var(--top-h, 49px) + 8px); transform: translateX(-50%); z-index: 60; width: min(440px, calc(100% - 32px));
+  pointer-events: none; display: flex; align-items: center; gap: 8px;
   background: #5e1d16; border: 1px solid var(--danger); color: #ffe1dc; padding: 12px 14px; border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,.5); }
 .ac-pill { font-weight: 700; border: 2px solid #9aa3ad; color: #dfe4ea; border-radius: 8px 8px 14px 14px; padding: 2px 8px; font-size: .85rem; white-space: nowrap; }
 .full { flex-basis: 100%; margin: 4px 0 0; }
 /* shop table */
+.table-scroll { overflow-x: auto; max-width: 100%; }
 table.shop { width: 100%; border-collapse: collapse; margin-top: 8px; }
 table.shop th { text-align: left; font-weight: 600; color: var(--muted); font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; padding: 6px; border-bottom: 1px solid var(--line); }
 table.shop td { padding: 6px; border-top: 1px solid var(--line); vertical-align: middle; }
@@ -290,7 +303,7 @@ ul.chips { list-style: none; padding: 0; } ul.chips .chip { display: inline-flex
 .seg button { border: none; border-radius: 0; min-height: 36px; padding: 6px 10px; background: var(--panel); }
 .seg button + button { border-left: 1px solid var(--line); }
 .seg button.on { background: var(--gold); color: #1a140c; font-weight: 600; }
-.board { position: relative; height: calc(100vh - 210px); min-height: 320px; overflow: hidden; background: #0b0907; border: 1px solid var(--line); border-radius: 10px; touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; }
+.board { position: relative; height: calc(100vh - 210px); min-height: 320px; overflow: hidden; background: #0b0907; border: 1px solid var(--line); border-radius: 10px; touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; isolation: isolate; }
 .board.tool-ruler { cursor: crosshair; } .board.tool-ping { cursor: cell; }
 .world { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; }
 .map-img { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
@@ -520,8 +533,10 @@ table.renown td { padding: 6px 4px; border-bottom: 1px solid var(--line); vertic
 /* Casting an area spell on the map */
 .place-area { display: inline-flex; align-items: center; gap: 6px; border-color: var(--ac); }
 .place-area .swatch, .cast-banner .swatch { width: 12px; height: 12px; border-radius: 50%; background: var(--ac); box-shadow: 0 0 6px var(--ac); flex: none; }
-.cast-banner { position: absolute; left: 50%; top: 56px; transform: translateX(-50%); z-index: 30; display: flex; gap: 10px; align-items: center;
-  max-width: min(560px, calc(100% - 32px)); padding: 8px 12px; border-radius: 10px; background: rgba(15, 12, 8, 0.92); color: #f3e9d2; border: 1px solid var(--ac); }
+/* Sits on the board's bottom edge, centred with left/right + width:fit-content (left:50% alone made it shrink to half
+   the width, one word per line). The board is its own stacking layer, so the sticky header still goes over it. */
+.cast-banner { position: absolute; left: 10px; right: 10px; bottom: 10px; margin: 0 auto; width: fit-content; z-index: 25; display: flex; gap: 10px; align-items: center;
+  max-width: 560px; cursor: default; padding: 8px 12px; border-radius: 10px; background: rgba(15, 12, 8, 0.92); color: #f3e9d2; border: 1px solid var(--ac); }
 .cast-range, .cast-caught { position: absolute; left: 0; top: 0; pointer-events: none; }
 .cast-range circle { fill: none; stroke: #f3e9d2; stroke-opacity: 0.55; stroke-width: 3; stroke-dasharray: 10 8; }
 .cast-caught circle { fill: none; stroke-width: 4; }
@@ -582,3 +597,28 @@ table.renown td { padding: 6px 4px; border-bottom: 1px solid var(--line); vertic
 .campaign-page .chapters { padding-left: 20px; }
 .campaign-page .chapter { margin: 8px 0; }
 .campaign-page .chapter.started > .row strong { color: var(--gold); }
+
+/* Phones and tablets: finger-sized tap targets (about 40px), so the header icons, Sign out, the small buttons, item
+   names and checkboxes can be hit first time. A mouse keeps the compact sizes. */
+.toast .toast-x { pointer-events: auto; color: inherit; min-width: 32px; min-height: 32px; justify-content: center; flex: none; margin-left: auto; }
+.toast > span { flex: 1; }
+@media (pointer: coarse) {
+  .top .handouts-btn, .top .sign-out { min-height: 44px; min-width: 40px; justify-content: center; }
+  .top .nav-link { min-height: 40px; display: inline-flex; align-items: center; }
+  button.small, .button.small { min-height: 40px; }
+  button.link { min-height: 36px; }
+  .tag.roll { min-height: 32px; padding: 4px 8px; }
+  input[type=checkbox], input[type=radio] { width: 22px; height: 22px; min-height: 0; flex: none; }
+  label.check { min-height: 40px; }
+}
+@media (max-width: 560px) {
+  /* the shop editor drops its List column (the item's card still shows it) and narrows the boxes, so the remove buttons fit */
+  table.shop.editor .list-col { display: none; }
+  table.shop.editor input.num { width: 4.5em; }
+  table.shop.editor input.tiny { width: 3.2em; }
+  table.shop.editor td { padding: 6px 3px; }
+  /* the sheet's weapon table: long property lists wrap instead of pushing the page sideways */
+  table.attacks td { padding: 4px 3px; }
+  table.attacks td:last-child { overflow-wrap: anywhere; }
+  table.attacks button { padding: 6px 8px; }
+}
