@@ -13,6 +13,7 @@ Talents
 Rest
 Inventory
 Downtime
+Quests
 Sheet
 Features
 Pictures
@@ -49,6 +50,8 @@ Technique +5, DC 13
 Armor Class 11
 
 Robe or vestments 10 · Agility +1
+
+Wearing: Robe or vestmentsDaggerApprentice's wand
 
 Racial traits
 

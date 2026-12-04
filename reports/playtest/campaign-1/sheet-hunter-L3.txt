@@ -13,6 +13,7 @@ Talents
 Rest
 Inventory
 Downtime
+Quests
 Sheet
 Features
 Pictures
@@ -50,6 +51,8 @@ Armor Class 15
 
 Chain shirt 13 · Agility +2
 
+Wearing: Chain shirtHandaxeShortbowPolished Sandals of Stamina
+
 Racial traits
 Regeneration: +1 HP at the start of your turn while Bloodied
 Beast Slaying: +1d4 damage to a Beast once per turn; advantage tracking Beasts
@@ -85,12 +88,12 @@ Skills
 ○ Persuasion +0
 Coins and items
 
-2g 21c
+2g 20c
 
 Shortbow
 Rough arrow ×58
 Explorer's pack
-Gnawed bone
+Minor Healing Potion
 Torch
 Leather armor
 Manage inventory and shop

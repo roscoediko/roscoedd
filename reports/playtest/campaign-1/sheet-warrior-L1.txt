@@ -13,6 +13,7 @@ Talents
 Rest
 Inventory
 Downtime
+Quests
 Sheet
 Features
 Pictures
@@ -49,6 +50,8 @@ Technique +5, DC 13
 Armor Class 18
 
 Chain mail 16 · Shield +2
+
+Wearing: Chain mailShieldLongswordThrowing knife
 
 Racial traits
 Advantage on saves to avoid or end Stunned (Hardiness)

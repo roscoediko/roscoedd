@@ -13,6 +13,7 @@ Talents
 Rest
 Inventory
 Downtime
+Quests
 Sheet
 Features
 Pictures
@@ -49,6 +50,8 @@ Technique +5, DC 13
 Armor Class 14
 
 Leather armor 11 · Agility +3
+
+Wearing: Leather armorHandaxeShortbow
 
 Racial traits
 Regeneration: +1 HP at the start of your turn while Bloodied

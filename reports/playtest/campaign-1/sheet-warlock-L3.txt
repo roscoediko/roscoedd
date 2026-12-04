@@ -13,6 +13,7 @@ Talents
 Rest
 Inventory
 Downtime
+Quests
 Sheet
 Features
 Pictures
@@ -26,7 +27,7 @@ PNG or JPEG, up to 5 MB. Tokens are cut to a circle, so keep the face in the mid
 
 Strength
 -1
-8
+9
 Agility
 +1
 12
@@ -49,6 +50,8 @@ Technique +5, DC 13
 Armor Class 11
 
 Robe or vestments 10 · Agility +1
+
+Wearing: Robe or vestmentsDaggerLesser magic wandSturdy Talisman of the Bear
 
 Racial traits
 
@@ -89,11 +92,11 @@ Skills
 ● Persuasion +2
 Coins and items
 
-2g 31c
+2g 30c
 
 Scholar's pack
 Small soul pouch
-Scout's Sling
+Matted fur
 Torch
 Apprentice's wand
 Manage inventory and shop
