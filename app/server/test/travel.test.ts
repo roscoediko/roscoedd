@@ -149,6 +149,16 @@ describe("reputation rewards and travel in the app", () => {
     expect((await act(bo, tauren.id, { type: "useHearth" })).status).toBe(200);
   });
 
+  it("spending Mana on anything (a paladin's Seal here) knocks a mounted hero off, whichever route it came through", async () => {
+    const pal = (await call("/characters", bo, "POST", { ...hero("Brightmane", "human"), classId: "paladin" })).json.character;
+    const full = store.getCharacter(pal.id)!;
+    store.saveCharacter({ ...full, level: 14, travel: { riding: 1, mounts: ["brown-horse"] }, state: { ...full.state, mounted: "brown-horse", resource: 30 } });
+    const r = await act(bo, pal.id, { type: "seal", id: "righteousness" });
+    expect(r.status, r.json.error).toBe(200);
+    expect(r.json.character.state.resource).toBeLessThan(30); // it cost Mana…
+    expect(r.json.character.state.mounted).toBeUndefined(); // …so they're off the horse
+  });
+
   it("players can't hand themselves travel by editing their sheet", async () => {
     const c = (await call(`/characters/${garr.id}`, ana)).json.character;
     await call(`/characters/${garr.id}`, ana, "PUT", { ...c, travel: { riding: 2, mounts: ["swift-timber-wolf"], flights: ["gadgetzan"] } });

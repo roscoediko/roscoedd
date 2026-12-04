@@ -1,7 +1,7 @@
 // Backups: the whole table (every campaign, character, map, picture and sound) in one zip file the DM can keep
 // anywhere, and put back on this laptop or another. The DM's OpenAI key is never in a backup.
 
-import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, normalize, sep } from "node:path";
 import { inflateRawSync } from "node:zlib";
 import { zip } from "./book";
@@ -10,10 +10,13 @@ export const MANIFEST = "azeroth-backup.json";
 /** Automatic copies kept (one a day). */
 export const KEEP_AUTO = 7;
 
-/** What a backup leaves out: the OpenAI key, the backups themselves, and half-written or damaged files. */
+/** What a backup leaves out: the OpenAI key, the backups themselves, and half-written files. (Damaged files the app
+ *  set aside, name.corrupt-N, go in: the DM may still want to fix one by hand.) */
 export function skipped(rel: string): boolean {
-  return rel === "secrets.json" || rel === "backups" || rel.startsWith("backups/") || /\.tmp$/.test(rel) || /\.corrupt-\d+$/.test(rel);
+  return rel === "secrets.json" || rel === "backups" || rel.startsWith("backups/") || rel.startsWith(".restore-") || /\.tmp$/.test(rel);
 }
+/** The most a backup may unpack to (a zip can claim to expand enormously). */
+const MAX_UNPACKED = 4 * 1024 ** 3;
 
 function walk(root: string, rel = ""): string[] {
   const out: string[] = [];
@@ -42,6 +45,13 @@ export class BackupError extends Error {}
 
 /** Read a zip file (stored or deflated entries, as made above or by any ordinary zip tool). */
 export function unzip(buf: Buffer): Map<string, Buffer> {
+  try { return unzipRaw(buf); } catch (e) {
+    if (e instanceof BackupError) throw e;
+    throw new BackupError("The zip file is damaged or cut short.");
+  }
+}
+function unzipRaw(buf: Buffer): Map<string, Buffer> {
+  let unpacked = 0;
   let end = -1;
   for (let i = buf.length - 22; i >= Math.max(0, buf.length - 65_557); i--) if (buf.readUInt32LE(i) === 0x06054b50) { end = i; break; }
   if (end < 0) throw new BackupError("That isn't a zip file.");
@@ -57,17 +67,19 @@ export function unzip(buf: Buffer): Map<string, Buffer> {
     if (name.endsWith("/")) continue; // a folder
     const start = local + 30 + buf.readUInt16LE(local + 26) + buf.readUInt16LE(local + 28);
     const body = buf.subarray(start, start + size);
-    if (method === 0) out.set(name, Buffer.from(body));
-    else if (method === 8) out.set(name, inflateRawSync(body));
-    else throw new BackupError(`The zip uses a kind of compression this app can't read (${name}).`);
+    const room = MAX_UNPACKED - unpacked;
+    if (room <= 0) throw new BackupError("That zip unpacks to more than a backup ever could.");
+    const data = method === 0 ? Buffer.from(body) : method === 8 ? inflateRawSync(body, { maxOutputLength: room }) : null;
+    if (data) { unpacked += data.length; out.set(name, data); }
+    if (!data) throw new BackupError(`The zip uses a kind of compression this app can't read (${name}).`);
   }
   return out;
 }
 
 /** A path from inside a zip, made safe: no absolute paths, no "..", nothing we'd never write. */
 function safe(name: string): string | null {
-  const n = normalize(name.replace(/\\/g, "/")).split(sep).join("/");
-  if (!n || n.startsWith("/") || n.startsWith("..") || n.includes("/../") || /^[a-z]:/i.test(n)) return null;
+  const n = normalize(name.replace(/\\/g, "/")).split(sep).join("/").replace(/\/+$/, "");
+  if (!n || n === "." || n.startsWith("/") || n.startsWith("..") || n.includes("/../") || /^[a-z]:/i.test(n)) return null;
   return skipped(n) || n === MANIFEST ? null : n;
 }
 
@@ -82,16 +94,32 @@ export function readBackup(buf: Buffer): { manifest: Record<string, unknown>; fi
   const files = new Map<string, Buffer>();
   for (const [name, data] of all) { const s = safe(name); if (s) files.set(s, data); }
   if (!files.has("accounts.json")) throw new BackupError("The backup has no accounts in it.");
+  // A name can't be both a file and a folder ("characters" and "characters/x.json"): check before touching anything.
+  for (const name of files.keys()) {
+    const parts = name.split("/");
+    for (let i = 1; i < parts.length; i++) if (files.has(parts.slice(0, i).join("/"))) throw new BackupError(`The backup is damaged: "${parts.slice(0, i).join("/")}" is both a file and a folder.`);
+  }
   try { JSON.parse(files.get("accounts.json")!.toString("utf8")); } catch { throw new BackupError("The backup's accounts file is damaged."); }
   return { manifest, files };
 }
 
-/** Replace the table's folder with a backup's files (keeping the OpenAI key and the backups folder). */
+/**
+ * Replace the table's folder with a backup's files (keeping the OpenAI key and the backups folder). Everything is
+ * written to a staging folder first; only when that worked is the old table moved out and the new one moved in.
+ */
 export function writeBackup(root: string, files: Map<string, Buffer>) {
-  for (const name of readdirSync(root)) if (name !== "secrets.json" && name !== "backups") rmSync(join(root, name), { recursive: true, force: true });
-  for (const [name, data] of files) {
-    const f = join(root, name);
-    mkdirSync(dirname(f), { recursive: true });
-    writeFileSync(f, data);
+  const stage = join(root, `.restore-${Date.now()}`);
+  try {
+    for (const [name, data] of files) {
+      const f = join(stage, name);
+      mkdirSync(dirname(f), { recursive: true });
+      writeFileSync(f, data);
+    }
+  } catch (e) {
+    rmSync(stage, { recursive: true, force: true });
+    throw new BackupError(`Couldn't unpack the backup (${(e as Error).message}). Nothing was changed.`);
   }
+  for (const name of readdirSync(root)) if (name !== "secrets.json" && name !== "backups" && join(root, name) !== stage) rmSync(join(root, name), { recursive: true, force: true });
+  for (const name of readdirSync(stage)) renameSync(join(stage, name), join(root, name));
+  rmSync(stage, { recursive: true, force: true });
 }

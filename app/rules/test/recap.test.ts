@@ -43,6 +43,17 @@ describe("session recap", () => {
     ].join("\n\n"));
     expect(text).not.toMatch(/to hit|Round 2/);
   });
+  it("a fight that ends with nothing defeated doesn't lend its name to the next one", () => {
+    const f = recapFacts(L('Dm starts "The Kraal".', "Dm ends the fight.", "Dm ends the fight.", "The party defeats 2 × Gnoll."));
+    expect(f.fights).toEqual([{ name: undefined, foes: "2 × Gnoll" }]);
+  });
+  it("several quests posted at once are all listed", () => {
+    expect(recapFacts(L("3 new quests are on the board: Skull Rock, Lazy Peons, Sarkoth.")).newQuests).toEqual(["Skull Rock", "Lazy Peons", "Sarkoth"]);
+  });
+  it("a pet dropping to 0 HP isn't a hero's close call", () => {
+    const f = recapFacts(L("Wolf drops to 0 HP.", "Imp drops to 0 HP and returns to the Twisting Nether.", "Zuni drops to 0 HP."), ["Zuni"]);
+    expect([...f.fell.keys()]).toEqual(["Zuni"]);
+  });
   it("a death is told as a death", () => {
     expect(buildRecap(L("Vex drops to 0 HP.", "Vex rolls 3 on a death save and dies."))).toMatch(/Vex died\./);
   });

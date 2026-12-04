@@ -122,6 +122,7 @@ export class Store {
     this.charDir = join(this.dir, "characters");
     this.characters = this.readCharacters(this.charDir);
     this.vttCache = undefined;
+    this.logCount = undefined; // a restore may have brought a different log
     this.playing = null;
     this.talking = null;
   }

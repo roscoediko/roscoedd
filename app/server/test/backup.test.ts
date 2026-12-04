@@ -10,6 +10,7 @@ import { createApp } from "../src/api";
 import { Store } from "../src/store";
 import { unzip, KEEP_AUTO } from "../src/backup";
 import { zip } from "../src/book";
+import { WebSocket } from "ws";
 
 const dataDir = join(dirname(fileURLToPath(import.meta.url)), "../../data");
 const read = (p: string) => JSON.parse(readFileSync(join(dataDir, p), "utf8"));
@@ -28,6 +29,7 @@ beforeAll(async () => {
   store = new Store(dir);
   const app = createApp(store, data, join(dir, "no-web"));
   server = createServer(app.handle);
+  server.on("upgrade", app.upgrade);
   await new Promise<void>((r) => server.listen(0, r));
   base = `http://localhost:${(server.address() as any).port}`;
   dm = (await call("/register", undefined, "POST", { name: "Dm", pin: "1234" })).json.token;
@@ -105,6 +107,15 @@ describe("backups", () => {
     expect((await restore(saved, dm)).status).toBe(200);
   });
 
+  it("after a restore, everyone else's live connection is closed (they reconnect with the restored logins)", async () => {
+    const saved = (await download("/backup", dm)).buf;
+    const ws = new WebSocket(base.replace("http", "ws") + `/ws?token=${ana}`);
+    await new Promise((res, rej) => { ws.on("open", res); ws.on("error", rej); });
+    const closed = new Promise<boolean>((res) => { ws.on("close", () => res(true)); setTimeout(() => res(false), 4000); });
+    expect((await restore(saved, dm)).status).toBe(200);
+    expect(await closed).toBe(true);
+  });
+
   it("a file that isn't a backup is refused and nothing changes", async () => {
     const names = () => readdirSync(dir).sort();
     const was = names();
@@ -129,6 +140,37 @@ describe("backups", () => {
     expect((await restore(evil, dm)).status).toBe(200);
     expect(existsSync(join(dir, "..", "escaped.txt"))).toBe(false);
     expect(JSON.parse(readFileSync(join(dir, "secrets.json"), "utf8")).openai).toBe("sk-test-secretsecretsecret");
+  });
+
+  it("damaged files the app set aside survive a restore (they're in the backup)", async () => {
+    writeFileSync(join(dir, "characters", "deadbeef.json.corrupt-1"), "{ half a sheet");
+    const saved = (await download("/backup", dm)).buf;
+    expect([...unzip(saved).keys()]).toContain("characters/deadbeef.json.corrupt-1");
+    expect((await restore(saved, dm)).status).toBe(200);
+    expect(existsSync(join(dir, "characters", "deadbeef.json.corrupt-1"))).toBe(true);
+  });
+
+  it("a broken backup (a name that's both a file and a folder) is refused before anything is touched", async () => {
+    const before = readdirSync(join(dir, "characters")).sort();
+    const bad = zip([
+      { name: "azeroth-backup.json", data: Buffer.from('{"app":"heroes-of-azeroth","version":1}') },
+      { name: "accounts.json", data: readFileSync(join(dir, "accounts.json")) },
+      { name: "characters", data: Buffer.from("x") },
+      { name: "characters/h.json", data: Buffer.from("{}") },
+    ]);
+    const r = await restore(bad, dm);
+    expect(r.status).toBe(400);
+    expect(r.json.error).toMatch(/both a file and a folder/);
+    expect(readdirSync(join(dir, "characters")).sort()).toEqual(before);
+    expect((await call("/characters", ana)).status).toBe(200);
+  });
+
+  it("a zip cut short is a plain error, not a crash", async () => {
+    const good = (await download("/backup", dm)).buf;
+    const cut = Buffer.concat([good.subarray(0, 200), good.subarray(good.length - 22)]);
+    const r = await restore(cut, dm);
+    expect(r.status).toBe(400);
+    expect(r.json.error).toMatch(/damaged|zip|backup/i);
   });
 
   it("an automatic copy is saved once a day, and only the last week's are kept", () => {

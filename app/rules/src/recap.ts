@@ -9,13 +9,14 @@ const uniq = (xs: string[]) => [...new Set(xs)];
 const times = (n: number) => (n === 1 ? "once" : n === 2 ? "twice" : `${n} times`);
 
 /** What happened, sorted out of the log (also used by the tests). */
-export function recapFacts(lines: RecapLine[]) {
+export function recapFacts(lines: RecapLine[], heroes?: string[]) {
   const f = {
     chapters: [] as string[], places: [] as string[], people: [] as string[], documents: [] as string[],
     fights: [] as { name?: string; foes: string }[], newQuests: [] as string[], questsDone: [] as string[],
     treasure: [] as string[], levels: [] as string[], fell: new Map<string, number>(), died: [] as string[], rests: 0,
   };
-  let fight: string | undefined;
+  let fight: string | undefined, closing: string | undefined;
+  const isHero = (n: string) => !heroes || heroes.includes(n);
   for (const { text } of lines) {
     let m: RegExpMatchArray | null;
     if ((m = text.match(/^(.+) begins\.$/))) f.chapters.push(m[1]);
@@ -23,22 +24,24 @@ export function recapFacts(lines: RecapLine[]) {
     else if ((m = text.match(/^The party is talking to (.+)\.$/))) f.people.push(m[1]);
     else if ((m = text.match(/ shows a handout to .+?: (.+)\.$/))) f.documents.push(m[1]);
     else if ((m = text.match(/ starts "(.+)"\.$/))) fight = m[1];
-    else if ((m = text.match(/^The party defeats (.+)\.$/))) { f.fights.push({ name: fight, foes: m[1] }); fight = undefined; }
+    else if (/ ends the fight\.$/.test(text)) { closing = fight; fight = undefined; } // the defeats line follows straight after
+    else if ((m = text.match(/^The party defeats (.+)\.$/))) { f.fights.push({ name: closing ?? fight, foes: m[1] }); closing = fight = undefined; }
+    else if ((m = text.match(/^\d+ new quests are on the board: (.+)\.$/))) f.newQuests.push(...m[1].split(", "));
     else if ((m = text.match(/^A new quest is on the board: (.+?)(?: \(from .+\))?\.$/))) f.newQuests.push(m[1]);
     else if ((m = text.match(/^(.+?) completes (.+?)! Reward/))) f.questsDone.push(`${m[1]} completed ${m[2]}`);
     else if ((m = text.match(/^Loot: (.+?) gets (.+)\.$/))) f.treasure.push(`${m[1]} got ${m[2]}`);
     else if ((m = text.match(/^Need\/Greed for (.+?): .*\. (.+?) wins it!$/))) f.treasure.push(`${m[2]} won ${m[1]} on a roll`);
     else if ((m = text.match(/^(.+?) reached level (\d+)!/))) f.levels.push(`${m[1]} reached level ${m[2]}`);
     else if ((m = text.match(/^(.+?) rolls \d+ on a death save and dies\.$/))) f.died.push(m[1]);
-    else if ((m = text.match(/^(.+?) drops to 0 HP\b/)) || (m = text.match(/^(.+?) takes \d+ .*and drops to 0 HP/))) f.fell.set(m[1], (f.fell.get(m[1]) ?? 0) + 1);
+    else if (((m = text.match(/^(.+?) drops to 0 HP\b/)) || (m = text.match(/^(.+?) takes \d+ .*and drops to 0 HP/))) && isHero(m[1])) f.fell.set(m[1], (f.fell.get(m[1]) ?? 0) + 1);
     else if (/the party takes a long rest/.test(text)) f.rests++;
   }
   return f;
 }
 
 /** A first draft of the recap, in plain sentences the DM can edit. */
-export function buildRecap(lines: RecapLine[], opts: { campaign?: string } = {}): string {
-  const f = recapFacts(lines);
+export function buildRecap(lines: RecapLine[], opts: { campaign?: string; heroes?: string[] } = {}): string {
+  const f = recapFacts(lines, opts.heroes);
   const out: string[] = [`Previously${opts.campaign ? ` on ${opts.campaign}` : ""}…`];
   const story: string[] = [];
   if (f.chapters.length) story.push(`${list(uniq(f.chapters))} began.`);

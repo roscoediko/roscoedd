@@ -183,6 +183,7 @@ function Logins({ ctx }: { ctx: Ctx }) {
 function PartyTravel({ ctx }: { ctx: Ctx }) {
   const here = flightPoint(ctx.settings.location);
   const [to, setTo] = useState("");
+  useEffect(() => { setTo(""); }, [here?.id]); // a new starting town: pick the destination again
   const [msg, setMsg] = useState("");
   const options = (filter: (p: (typeof FLIGHT_POINTS)[number]) => boolean) => (["eastern", "kalimdor"] as const).map((k) => (
     <optgroup key={k} label={k === "eastern" ? "Eastern Kingdoms" : "Kalimdor"}>
@@ -221,7 +222,7 @@ function PartyTravel({ ctx }: { ctx: Ctx }) {
             <option value="">Fly the party to…</option>
             {options((p) => flightCost(here, p) != null)}
           </select>
-          <button className="small" disabled={!to} onClick={() => flyAll()}>Fly{to ? ` · ${formatMoney(flightCost(here, flightPoint(to)!)!)} each` : ""}</button>
+          <button className="small" disabled={!to || flightCost(here, flightPoint(to)!) == null} onClick={() => flyAll()}>Fly{to && flightCost(here, flightPoint(to)!) != null ? ` · ${formatMoney(flightCost(here, flightPoint(to)!)!)} each` : ""}</button>
         </div>
       )}
       {msg && <p className="small">{msg}</p>}

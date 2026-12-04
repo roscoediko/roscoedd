@@ -20,7 +20,7 @@ import {
   cleanLoot, scoreChoiceProblems, supportCast, type Character, type GameData, type Result, unpack, repairInventory,
   wearFromHit, wearWeapon, wearFromDeath, wearGear, repair, repairBill,
   allChosen, lootRollLine, resolveLootRoll, type LootRoll, buildRecap,
-  warePrice, wareLock, buyReward, learnRiding, buyMount, mountUp, dismount, discoverFlight, fly, bindHearth, useHearth, flightPoint, canUseFlight, RENOWN_FACTIONS,
+  warePrice, wareLock, buyReward, mountDef, learnRiding, buyMount, mountUp, dismount, discoverFlight, fly, bindHearth, useHearth, flightPoint, canUseFlight, RENOWN_FACTIONS,
   PLANS, PLAN_ART, MAP_COLS, MAP_ROWS, builtInMonsterArt, defaultGrid, TOKEN_COLORS, planEncounterGroups, type CampaignPlan, QUEST_LIBRARY, buildLibraryQuest, libraryChain, acceptQuest, abandonQuest, cleanQuest, completeQuest, creditKill, publicQuest, requestTurnIn, setObjective, type Quest,
 } from "@azeroth/rules";
 import { newId, publicAccount, type Account, type Handout, type Recap, type PortraitRequest, type SceneSetup, type Sound, type Store } from "./store";
@@ -311,7 +311,17 @@ const AUDIO_TYPES: Record<string, string> = {
 export function createApp(store: Store, data: GameData, webDir: string, loadBook: () => Book = defaultBook, painterFor: (key: string) => Painter = openAiPainter,
   joinInfo: () => JoinInfo = () => ({ wifi: [], vpn: [] })) {
   // New items (loot, crafting, buying) get a bag slot the moment they arrive, so nothing shifts around later.
-  store.beforeSave = (c) => { c.bagCells = arrange(c, data).cells; };
+  store.beforeSave = (c) => {
+    c.bagCells = arrange(c, data).cells;
+    // Taking damage or spending Mana, Rage or Energy (casting, abilities, totems...) knocks a hero off their mount,
+    // whichever route it came through (the sheet, the map, a party heal or blessing).
+    const prev = c.state.mounted ? store.getCharacter(c.id) : undefined;
+    if (prev?.state.mounted && (c.state.hp < prev.state.hp || c.state.resource < prev.state.resource)) {
+      const m = c.state.mounted;
+      c.state.mounted = undefined;
+      queueMicrotask(() => pushLog(`${c.name} is knocked from their ${mountDef(m)?.name ?? "mount"}.`, "Table"));
+    }
+  };
   // Items saved without their catalog link (older versions, gear given by name) get it back.
   for (const c of store.characterList()) if (repairInventory(c, data)) store.saveCharacter(c);
   // Campaigns from before shops: the old one-stop shop becomes a "Trading post" with everything, open if it was.
@@ -388,6 +398,7 @@ export function createApp(store: Store, data: GameData, webDir: string, loadBook
     pushLog(`${by} reads the recap: ${r.title}`, by);
   }
   function finishLootRoll(r: LootRoll): LootRoll {
+    if (r.result || !lootRolls.has(r.id)) return r; // already rolled: never twice
     lootRolls.delete(r.id);
     r.result = resolveLootRoll(r, Math.random, (id) => { const c = store.getCharacter(id); return !!c && fits(c, r.item); });
     if (r.result.winner) {
@@ -534,7 +545,7 @@ export function createApp(store: Store, data: GameData, webDir: string, loadBook
     }
     const ware = shopWares(data, shop).find((w) => w.ref === a.ref);
     if (!ware) throw new HttpError(409, `${shop.name} doesn't sell that.`);
-    const qty = a.type === "buyBag" ? 1 : Math.abs(n(a.qty)) || 1;
+    const qty = a.type === "buyBag" || /^(rep|ride|mount):/.test(String(a.ref)) ? 1 : Math.min(99, Math.abs(n(a.qty)) || 1);
     if (ware.stock != null && ware.stock < qty) throw new HttpError(409, ware.stock ? `${shop.name} only has ${ware.stock} left.` : `${shop.name} is sold out of that.`);
     // Faction shops (Chapter 8): no trade below Neutral, rewards by standing, a discount from Honored up.
     const lock = wareLock(c, data, shop, ware.ref);
@@ -963,9 +974,15 @@ export function createApp(store: Store, data: GameData, webDir: string, loadBook
     }
     // The journal: every recap the DM has shown, for everyone to read back (the DM sees all of them).
     if (path === "/api/journal" && method === "GET") {
-      const shown = new Set(store.getHandouts().filter((h) => h.shownAt).map((h) => h.id));
-      const list = store.getRecaps().filter((r) => acc.role === "dm" || (r.handout && shown.has(r.handout)));
-      return json(200, { campaign: store.activeCampaign().name, entries: list.map((r) => ({ id: r.id, title: r.title, text: r.text, at: r.at, shown: !!(r.handout && shown.has(r.handout)) })).reverse() });
+      // Players read what was read out (the shown handout), not later edits the DM hasn't shown yet.
+      const hs = new Map(store.getHandouts().filter((h) => h.shownAt).map((h) => [h.id, h]));
+      const entries = store.getRecaps().flatMap((r) => {
+        const h = r.handout ? hs.get(r.handout) : undefined;
+        if (acc.role === "dm") return [{ id: r.id, title: r.title, text: r.text, at: r.at, shown: !!h }];
+        if (!h || !(h.to === "all" || h.to.includes(acc.id))) return [];
+        return [{ id: r.id, title: h.title, text: h.text, at: r.at, shown: true }];
+      }).reverse();
+      return json(200, { campaign: store.activeCampaign().name, entries });
     }
     if (path === "/api/recaps" && method === "GET") { dmOnly(); return json(200, { recaps: store.getRecaps() }); }
     if (path === "/api/recaps/draft" && method === "GET") {
@@ -973,7 +990,7 @@ export function createApp(store: Store, data: GameData, webDir: string, loadBook
       const last = store.getRecaps().reduce((t, r) => Math.max(t, r.to), 0);
       const lines = store.readLog(last + 1);
       const campaign = store.activeCampaign().name;
-      return json(200, { text: buildRecap(lines, { campaign: campaign === "Main campaign" ? undefined : campaign }), from: lines[0]?.at ?? Date.now(), to: lines.at(-1)?.at ?? Date.now(), lines: lines.length, title: `Previously on ${campaign}…` });
+      return json(200, { text: buildRecap(lines, { campaign: campaign === "Main campaign" ? undefined : campaign, heroes: store.characterList().map((c) => c.name) }), from: lines[0]?.at ?? Date.now(), to: lines.at(-1)?.at ?? Date.now(), lines: lines.length, title: `Previously on ${campaign}…` });
     }
     if (path === "/api/recaps" && method === "POST") {
       dmOnly();
@@ -1080,7 +1097,7 @@ export function createApp(store: Store, data: GameData, webDir: string, loadBook
       } else {
         const chunks: Buffer[] = [];
         let n = 0;
-        for await (const c of req) { n += (c as Buffer).length; if (n > 2 * 1024 ** 3) throw new HttpError(413, "That file is too big to be a backup."); chunks.push(c as Buffer); }
+        for await (const c of req) { n += (c as Buffer).length; if (n > 1024 ** 3) throw new HttpError(413, "That file is too big to be a backup (1 GB at most)."); chunks.push(c as Buffer); }
         if (!n) throw new HttpError(400, "Choose a backup file.");
         buf = Buffer.concat(chunks);
       }
@@ -1089,6 +1106,8 @@ export function createApp(store: Store, data: GameData, webDir: string, loadBook
       try { r = store.restore(buf, { name: acc.name, token }); } catch (e) { if (e instanceof BackupError) throw new HttpError(400, e.message); throw e; }
       vtt.resetCampaign();
       lootRolls.clear();
+      // Everyone else reconnects with the restored logins (an account the backup doesn't have is signed out).
+      for (const sock of [...sockets]) if (sock.token !== token) { sockets.delete(sock); try { sock.ws.close(); } catch { /* gone */ } }
       for (const sock of sockets) { send(sock.ws, { type: "music", playing: null }); send(sock.ws, { type: "talking", npc: null }); send(sock.ws, { type: "campaign" }); }
       if (r.signedIn) pushLog(`${acc.name} put back a backup from ${new Date(Number(r.manifest.at) || Date.now()).toLocaleString()}.`, "Table");
       return json(200, { signedIn: r.signedIn, undo: r.undo, at: r.manifest.at });
@@ -1578,16 +1597,20 @@ export function createApp(store: Store, data: GameData, webDir: string, loadBook
     }
     const lr = path.match(/^\/api\/loot\/rolls\/([a-f0-9]+)(\/finish)?$/);
     if (lr && method === "POST") {
-      const r = lootRolls.get(lr[1]);
-      if (!r) throw new HttpError(404, "That roll is over.");
+      if (!lootRolls.has(lr[1])) throw new HttpError(404, "That roll is over.");
       if (lr[2]) {
+        const r = lootRolls.get(lr[1])!;
         if (acc.role !== "dm") throw new HttpError(403, "Only the DM can roll it now.");
         return json(200, { roll: finishLootRoll(r) });
       }
       const b = await body(req);
+      // Look again now the body is in: another choice (or the DM) may have finished the roll meanwhile.
+      const r = lootRolls.get(lr[1]);
+      if (!r || r.result) throw new HttpError(404, "That roll is over.");
       const hero = r.heroes.find((h) => h.id === b.characterId);
       if (!hero) throw new HttpError(404, "That hero isn't rolling for this.");
-      if (acc.role !== "dm" && hero.owner !== acc.id) throw new HttpError(403, "Choose for your own hero.");
+      const owner = store.getCharacter(hero.id)?.owner ?? hero.owner; // a hero handed to another player since
+      if (acc.role !== "dm" && owner !== acc.id) throw new HttpError(403, "Choose for your own hero.");
       if (b.choice !== "need" && b.choice !== "greed" && b.choice !== "pass") throw new HttpError(400, "Need, Greed or Pass?");
       r.choices[hero.id] = b.choice;
       if (allChosen(r)) return json(200, { roll: finishLootRoll(r) });

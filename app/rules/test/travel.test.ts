@@ -89,6 +89,35 @@ describe("riding and mounts", () => {
   });
 });
 
+describe("found by the review", () => {
+  it("riding learned free as a paladin doesn't survive switching class; class mounts follow the class", () => {
+    let c = { ...makeChar({ race: "human", classId: "paladin", level: 20 }), money: 0 };
+    c = learnRiding(c, 1).character;
+    c = learnRiding(c, 2).character;
+    expect(travelOf(c).riding).toBe(2);
+    const w = { ...c, classId: "warrior" };
+    expect(travelOf(w).riding).toBeUndefined();
+    expect(travelOf(w).mounts).toEqual([]);
+    expect(mountUp(w).error).toMatch(/haven't learned to ride/);
+    expect(learnRiding(w, 1).error).toMatch(/costs 20g/); // they can learn it again, paying this time
+    const paid = learnRiding({ ...w, money: 20 * 10000 }, 1).character;
+    expect(travelOf(paid).riding).toBe(1);
+  });
+  it("a long rest takes you out of the saddle", () => {
+    const c = mountUp(buyMount(learnRiding(orc(), 1).character, data, "timber-wolf").character).character;
+    expect(c.state.mounted).toBe("timber-wolf");
+    expect(longRest(c, data).character.state.mounted).toBeUndefined();
+  });
+  it("a quartermaster's piece needs room in the bags, like any purchase", () => {
+    let c = orc();
+    const honored = FACTION_REWARDS.find((r) => r.faction === "orgrimmar" && r.standing === "Friendly")!;
+    for (let i = 0; i < 40; i++) addItem(c, { name: `Junk Ring ${i}`, qty: 1, loot: { quality: "poor", slot: "ring", value: 1 } });
+    const r = buyReward(c, data, rewardRef(honored), undefined, (x, it) => addItem(x, it));
+    expect(r.error).toMatch(/bags are full/);
+    expect(r.character.money).toBe(c.money);
+  });
+});
+
 describe("reputation rewards", () => {
   it("discounts: 10% Honored, 15% Revered, 20% Exalted; no trade below Neutral", () => {
     expect([2, 8, 16, 26].map(factionDiscount)).toEqual([0, 10, 15, 20]);

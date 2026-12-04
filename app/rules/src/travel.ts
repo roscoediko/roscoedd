@@ -60,6 +60,8 @@ export interface TravelState {
   hearth?: string;
   /** Used since the last long rest. */
   hearthUsed?: boolean;
+  /** Riding was learned free as a warlock or paladin: it only counts while the hero is one. */
+  freeRiding?: boolean;
 }
 
 export interface MountDef { id: string; name: string; race?: string; cls?: string; epic?: boolean; price: number }
@@ -86,6 +88,7 @@ const RACE_CITY: Record<string, string> = { human: "stormwind", dwarf: "ironforg
 const RACE_NAME: Record<string, string> = { human: "Stormwind", dwarf: "Ironforge", "night-elf": "Darnassus", gnome: "Gnomeregan Exiles", orc: "Orgrimmar", undead: "Undercity", tauren: "Thunder Bluff", troll: "Darkspear Trolls" };
 
 type R = { character: Character; error?: string; message?: string };
+const classFree = (c: Pick<Character, "classId">) => c.classId === "warlock" || c.classId === "paladin";
 const fail = (c: Character, error: string): R => ({ character: c, error });
 const done = (c: Character, message: string): R => {
   c.state.log = [...c.state.log.slice(-49), { at: Date.now(), text: message }];
@@ -101,7 +104,10 @@ const sideOf = (c: Character, data: GameData) => data.races.find((r) => r.id ===
 export function travelOf(c: Character): Required<Pick<TravelState, "mounts" | "flights">> & TravelState {
   const t = c.travel ?? {};
   const home = HOME_FP[c.race];
-  return { ...t, mounts: t.mounts ?? [], flights: [...new Set([...(home ? [home] : []), ...(t.flights ?? [])])] };
+  // A class mount is only yours while you're of that class; riding learned free as one goes with it.
+  const mounts = (t.mounts ?? []).filter((id) => { const m = mountDef(id); return !m?.cls || m.cls === c.classId; });
+  const riding = t.freeRiding && !classFree(c) ? undefined : t.riding;
+  return { ...t, riding, mounts, flights: [...new Set([...(home ? [home] : []), ...(t.flights ?? [])])] };
 }
 /** Can this character use that flight master (their side's, or a neutral one)? */
 export const canUseFlight = (c: Character, data: GameData, p: FlightPoint) => p.side === "Neutral" || p.side === sideOf(c, data);
@@ -172,7 +178,6 @@ export function ridingLock(c: Character, rank: 1 | 2): string | null {
   if (have < rank - 1) return `Learn ${RIDING[rank - 2].name} first.`;
   return null;
 }
-const classFree = (c: Character) => c.classId === "warlock" || c.classId === "paladin";
 export function learnRiding(orig: Character, rank: 1 | 2, price?: number): R {
   const lock = ridingLock(orig, rank);
   if (lock) return fail(orig, lock);
@@ -182,7 +187,7 @@ export function learnRiding(orig: Character, rank: 1 | 2, price?: number): R {
   const c = structuredClone(orig);
   c.money -= cost;
   const t = travelOf(c);
-  c.travel = { ...t, riding: rank };
+  c.travel = { ...t, riding: rank, freeRiding: cost === 0 && classFree(c) ? true : undefined };
   // Warlocks and paladins learn their class mount with it.
   const free = MOUNTS.find((m) => m.cls === c.classId && !!m.epic === (rank === 2));
   if (free && !t.mounts.includes(free.id)) c.travel.mounts = [...t.mounts, free.id];

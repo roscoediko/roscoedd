@@ -113,7 +113,9 @@ export function App() {
     return () => clearTimeout(t);
   }, [turnAlert?.kind, turnAlert?.id]);
   useEffect(() => {
-    if (!encounter?.active || !account || account.role === "dm" || encounter.turn < 0) return;
+    if (!encounter?.active || !account || account.role === "dm") return;
+    if (encounter.turn < 0) { setTurnAlert(null); return; } // a hidden monster is acting: not your turn
+
     const n = encounter.entries.length;
     const now = encounter.entries[encounter.turn];
     const next = encounter.entries[(encounter.turn + 1) % n];
@@ -130,7 +132,7 @@ export function App() {
     else setTurnAlert(null);
   }, [encounter?.round, encounter?.turn, encounter?.active, encounter?.entries[encounter.turn]?.key, encounter?.entries[(encounter.turn + 1) % Math.max(1, encounter.entries.length)]?.key, characters.length]);
   // The fight ended: no more turn alerts.
-  useEffect(() => { if (!encounter?.active) setTurnAlert(null); }, [encounter?.active]);
+  useEffect(() => { if (!encounter?.active) { setTurnAlert(null); nudged.current = ""; } }, [encounter?.active]); // a new fight alerts afresh
   // While it's your turn the tab's title says so (a phone on another tab or app still shows it).
   useEffect(() => {
     if (turnAlert?.kind !== "turn") return;

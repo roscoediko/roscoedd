@@ -4,6 +4,7 @@
 
 import { RENOWN_FACTIONS, renownOf, standingOf } from "./renown";
 import type { Character, GameData, LootProps, Scores } from "./types";
+import { arrange } from "./bags";
 
 export const REWARD_STANDINGS = ["Friendly", "Honored", "Revered", "Exalted"] as const;
 export type RewardStanding = (typeof REWARD_STANDINGS)[number];
@@ -99,6 +100,10 @@ export function buyReward(orig: Character, data: GameData, ref: string, price?: 
   const c = structuredClone(orig);
   c.money -= cost;
   addItem?.(c, { name: r.name, qty: 1, loot: structuredClone(r.loot) });
+  // Like any purchase: it has to fit in the bags.
+  const over = (x: Character) => arrange(x, data).overflow.reduce((t, o) => t + o.cells, 0);
+  if (addItem && over(c) > over(orig)) return { character: orig, error: "Your bags are full. Make room, or buy a bag first." };
+  if (addItem) c.bagCells = arrange(c, data).cells;
   const message = `${c.name} buys ${r.name} from the quartermaster.`;
   c.state.log = [...c.state.log.slice(-49), { at: Date.now(), text: message }];
   return { character: c, message };

@@ -61,6 +61,13 @@ export function LootDialog({ ctx, initial, partyIds, onClose }: { ctx: Ctx; init
   useEffect(() => {
     const on = (e: Event) => {
       const m = (e as CustomEvent).detail;
+      if (m?.type === "hello") { // reconnected: a roll may have ended while we were away
+        void call<{ rolls: LootRoll[] }>("/loot/rolls").then((r) => {
+          const open = new Set(r.rolls.map((x) => x.id));
+          setRolling((x) => Object.fromEntries(Object.entries(x).filter(([, id]) => open.has(id))));
+        }).catch(() => {});
+        return;
+      }
       if (m?.type !== "lootRollDone") return;
       const lootId = Object.keys(rolling).find((k) => rolling[k] === m.roll.id);
       if (!lootId) return;

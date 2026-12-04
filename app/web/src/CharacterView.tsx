@@ -66,7 +66,7 @@ export function CharacterView({ ctx, c, tab }: { ctx: Ctx; c: Character; tab: st
         </button>
       )}
       {levelUp && <LevelUpDialog ctx={ctx} c={c} onClose={() => setLevelUp(false)} />}
-      <nav className="tabs">
+      <nav className="tabs sheet-tabs">
         {tabs.map(([id, label]) => <a key={id} href={`#/c/${c.id}/${id}`} className={tab === id ? "on" : ""}>{label}</a>)}
       </nav>
       {tab === "combat" && <Combat ctx={ctx} c={c} sheet={sheet} />}

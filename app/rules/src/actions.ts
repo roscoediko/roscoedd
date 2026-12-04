@@ -625,6 +625,7 @@ export function longRest(orig: Character, data: GameData): Result {
   if (c.state.companion && sheet.companion) c.state.companion.hp = sheet.companion.hpMax;
   resetUses(c, data, sheet, "long");
   if (c.travel?.hearthUsed) c.travel = { ...c.travel, hearthUsed: false }; // the Hearthstone is ready again
+  c.state.mounted = undefined; // you don't sleep in the saddle
   return done(c, `${c.name} takes a long rest.`);
 }
 

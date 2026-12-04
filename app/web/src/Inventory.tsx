@@ -131,11 +131,11 @@ export function InventoryTab({ ctx, c }: { ctx: Ctx; c: Character }) {
                     {s.standing && <div className="small"><span className="tag">{s.standing}</span></div>}
                   </td>
                   <td className="num-col">
-                    <input className="num tiny" type="number" min={1} value={qty[s.ref] ?? 1} onChange={(e) => setQty({ ...qty, [s.ref]: Math.max(1, Number(e.target.value) || 1) })} aria-label={`How many ${s.name}`} />
+{/^(rep|ride|mount):/.test(s.ref) ? <span className="muted small">1</span> : <input className="num tiny" type="number" min={1} max={99} value={qty[s.ref] ?? 1} onChange={(e) => setQty({ ...qty, [s.ref]: Math.max(1, Number(e.target.value) || 1) })} aria-label={`How many ${s.name}`} />}
                   </td>
                   <td className="num-col">
                     {wareLock(c, d, here, s.ref) ? <span className="small warn-text ware-lock">{wareLock(c, d, here, s.ref)}</span> : (
-                      <button className="small" disabled={c.money < warePrice(c, d, here, s) * (qty[s.ref] ?? 1) || s.stock === 0} onClick={() => act({ type: "buy", ref: s.ref, qty: qty[s.ref] ?? 1, shopId: here.id })}>Buy</button>
+                      <button className="small" disabled={c.money < warePrice(c, d, here, s) * (/^(rep|ride|mount):/.test(s.ref) ? 1 : qty[s.ref] ?? 1) || s.stock === 0} onClick={() => act({ type: "buy", ref: s.ref, qty: qty[s.ref] ?? 1, shopId: here.id })}>Buy</button>
                     )}
                   </td>
                 </tr>
@@ -175,7 +175,8 @@ function BagBar({ ctx, c, act, shopOpen }: { ctx: Ctx; c: Character; act: Act; s
   const loose = c.inventory.filter((i) => bagDef(d, i));
   // Bags for sale in the shops open to you, at those shops' prices.
   const sellers = ctx.shops.filter((s) => s.openFor || ctx.account.role === "dm");
-  const wareOf = (ref: string) => sellers.flatMap((s) => s.wares.filter((w) => w.ref === ref && w.stock !== 0).map((w) => ({ w, shop: s })))[0];
+  // The first open shop that will sell it to this hero (faction shops refuse below Neutral), at their price there.
+  const wareOf = (ref: string) => sellers.flatMap((s) => s.wares.filter((w) => w.ref === ref && w.stock !== 0 && !wareLock(c, d, s, ref)).map((w) => ({ w: { ...w, price: warePrice(c, d, s, w) }, shop: s })))[0];
   const forSale = (d.items.bags ?? []).filter((b) => wareOf(`bag:${b.id}`));
   const [pick, setPick] = useState("");
   const priceOf = (ref: string) => wareOf(ref)?.w.price ?? 0;

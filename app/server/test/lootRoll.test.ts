@@ -1,6 +1,6 @@
 // Need / Greed / Pass: the DM puts an item up, players choose for their own heroes, the app rolls and hands it over.
 import { existsSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
-import { createServer, type Server } from "node:http";
+import { createServer, request as httpRequest, type Server } from "node:http";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -81,6 +81,23 @@ describe("Need / Greed / Pass", () => {
     expect(await bags(garr.id, ana)).not.toContain("Bracers of the Ox");
     expect((await call("/loot/rolls", dm)).json.rolls.some((x: any) => x.id === r.id)).toBe(false);
     expect((await call(`/loot/rolls/${r.id}`, ana, "POST", { characterId: garr.id, choice: "need" })).status).toBe(404);
+  });
+
+  it("choices that were still arriving when the roll finished don't roll it again (no duplicate items)", async () => {
+    const r = (await call("/loot/rolls", dm, "POST", { item: { name: "Dupe Gem", qty: 1 }, characterIds: [garr.id] })).json.roll;
+    // Three requests start, their bodies held back (headers sent, body not yet)…
+    const held = [0, 1, 2].map(() => {
+      const body = JSON.stringify({ characterId: garr.id, choice: "need" });
+      const req = httpRequest(`${base}/api/loot/rolls/${r.id}`, { method: "POST", headers: { authorization: `Bearer ${ana}`, "content-type": "application/json", "content-length": Buffer.byteLength(body) } });
+      const done = new Promise<number>((res) => req.on("response", (x) => { x.resume(); res(x.statusCode ?? 0); }));
+      req.flushHeaders();
+      return { release: () => req.end(body), done };
+    });
+    await new Promise((res) => setTimeout(res, 100));
+    expect((await call(`/loot/rolls/${r.id}`, ana, "POST", { characterId: garr.id, choice: "need" })).status).toBe(200); // finishes it
+    held.forEach((h) => h.release());
+    expect(await Promise.all(held.map((h) => h.done))).toEqual([404, 404, 404]);
+    expect((await bags(garr.id, ana)).filter((n: string) => n === "Dupe Gem").length).toBe(1);
   });
 
   it("the DM can roll it now (for a player who's away); unchosen heroes pass; if all pass no one gets it", async () => {

@@ -274,6 +274,13 @@ await part("Your-turn alerts", async () => {
   check("when Zuni ends their turn it's Moonhoof's", await until(() => M.locator(".turn-alert.turn", { hasText: "Your turn, Moonhoof the Bold!" }).isVisible(), 8000));
   check("…and Zuni's banner and title go back", await until(async () => !(await zb.isVisible()) && !/^⚔/.test(await Z.title())));
   check("Moonhoof's banner steps aside after a few seconds; the title still says it's their turn", await until(async () => (await M.locator(".turn-alert").count()) === 0, 11000) && /^⚔ Your turn!/.test(await M.title()));
+  // A hidden monster acts next: players see no one's turn, so Moonhoof's "your turn" must not linger.
+  const hiddenDef = { name: "Lurking Gnoll", level: 3, grade: "normal", type: "Humanoid", hp: 20, ac: 12, attacks: [], saves: 0, dc: 13, initBonus: 0, features: [] };
+  await api("/encounter", dm.token, "POST", { op: "addMonsters", def: hiddenDef, count: 1, hidden: true });
+  const lurk = (await api("/encounter", dm.token)).encounter.entries.find((e) => e.name.startsWith("Lurking Gnoll"));
+  await api("/encounter", dm.token, "POST", { op: "setInit", key: lurk.key, init: 12 });
+  await api(`/characters/${players[2].hero.id}/action`, players[2].token, "POST", { type: "endTurn" });
+  check("when a hidden monster acts, the last player's 'your turn' goes away", await until(async () => !/^⚔/.test(await M.title()), 6000));
   await api("/encounter", dm.token, "POST", { op: "end" });
   check("ending the fight clears the alerts", await until(async () => (await M.locator(".turn-alert").count()) === 0));
 });
@@ -314,6 +321,7 @@ await part("Session zero", async () => {
   check("…and the table's rules are on it (durability as set)", /Gear durability:\s*on/.test(await sheet.innerText()));
   await D.emulateMedia({ media: "print" });
   check("printing hides the app around it", !(await D.locator(".top").isVisible()) && !(await D.locator(".print-actions").isVisible()));
+  check("…and prints the sheet itself: QR code, address, steps and rules", await sheet.locator(".js-qr svg").isVisible() && await sheet.locator(".js-url").isVisible() && await sheet.locator(".js-steps").isVisible() && await sheet.locator(".js-rules").isVisible());
   await D.pdf({ path: join(shots, "join-sheet.pdf"), format: "A4", printBackground: true });
   await D.emulateMedia({ media: "screen" });
   await D.screenshot({ path: join(shots, "15-join-sheet.png"), fullPage: true });

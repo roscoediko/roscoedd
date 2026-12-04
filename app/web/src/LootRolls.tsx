@@ -33,7 +33,7 @@ export function LootRolls({ ctx }: { ctx: Ctx }) {
   };
   const rollNow = async (r: LootRoll) => {
     setBusy(r.id);
-    try { await call(`/loot/rolls/${r.id}/finish`, "POST", {}); } finally { setBusy(""); }
+    try { await call(`/loot/rolls/${r.id}/finish`, "POST", {}); } catch (e) { ctx.say(`Couldn't roll it: ${(e as Error).message}`); } finally { setBusy(""); }
   };
   // Players see rolls their heroes are in; the DM sees every one.
   const mine = (r: LootRoll) => r.heroes.filter((h) => h.owner === ctx.account.id);

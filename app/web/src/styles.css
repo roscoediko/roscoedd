@@ -162,7 +162,7 @@ details.card { border-top: 1px solid var(--line); }
 .order li.now .init { color: #d9f5c9; }
 /* At the top, under the header, and taps go through it to what's below (only its ✕ takes them): at the bottom it
    covered the Attack button and the dice just as the player's turn began, and the first tap only closed it. */
-.toast { position: fixed; left: 50%; top: calc(var(--top-h, 49px) + 8px); transform: translateX(-50%); z-index: 60; width: min(440px, calc(100% - 32px));
+.toast { position: fixed; left: 50%; top: calc(var(--top-h, 49px) + 8px); transform: translateX(-50%); z-index: 62; width: min(440px, calc(100% - 32px));
   pointer-events: none; display: flex; align-items: center; gap: 8px;
   background: #5e1d16; border: 1px solid var(--danger); color: #ffe1dc; padding: 12px 14px; border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,.5); }
 .ac-pill { font-weight: 700; border: 2px solid #9aa3ad; color: #dfe4ea; border-radius: 8px 8px 14px 14px; padding: 2px 8px; font-size: .85rem; white-space: nowrap; }
@@ -709,7 +709,8 @@ table.renown td { padding: 6px 4px; border-bottom: 1px solid var(--line); vertic
   body.printing .top, body.printing .tabs, body.printing .char-head, body.printing .no-print, body.printing .toast, body.printing .banner, body.printing .shop-banner { display: none !important; }
   body.printing, body.printing html { background: #fff !important; }
   body.printing .print-sheet { padding: 0; border-radius: 0; }
-  body.printing main > div > *:not(.print-sheet) { display: none !important; }
+  body.printing main > div:not(.join-sheet) > *:not(.print-sheet) { display: none !important; }
+  body.printing .loot-rolls, body.printing .turn-alert, body.printing .talking, body.printing .music-chip { display: none !important; }
   @page { margin: 12mm; }
 }
 /* Need / Greed / Pass */
@@ -737,9 +738,9 @@ table.renown td { padding: 6px 4px; border-bottom: 1px solid var(--line); vertic
 @keyframes turn-pulse { 50% { box-shadow: 0 0 0 6px rgba(224, 170, 62, .35), 0 8px 24px rgba(0,0,0,.5); } }
 /* On a phone the sheet's tabs wrap into a grid, so every tab shows (no hidden ones off to the side). */
 @media (max-width: 560px) {
-  nav.tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; overflow: visible; border-bottom: none; }
-  nav.tabs a { padding: 9px 4px; text-align: center; white-space: normal; overflow-wrap: anywhere; line-height: 1.2; border: 1px solid var(--line); border-radius: 8px; font-size: .9rem; }
-  nav.tabs a.on { background: var(--panel-2); border-color: var(--gold); }
+  nav.sheet-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; overflow: visible; border-bottom: none; }
+  nav.sheet-tabs a { padding: 9px 4px; text-align: center; white-space: normal; overflow-wrap: anywhere; line-height: 1.2; border: 1px solid var(--line); border-radius: 8px; font-size: .9rem; }
+  nav.sheet-tabs a.on { background: var(--panel-2); border-color: var(--gold); }
 }
 /* The DM's page links wrap onto a second line on a phone rather than hiding off to the side. */
 @media (max-width: 560px) { .top-dm .top-nav { flex-wrap: wrap; overflow-x: visible; row-gap: 2px; } }
