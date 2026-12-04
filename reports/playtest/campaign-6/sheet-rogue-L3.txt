@@ -1,0 +1,109 @@
+Heroes of Azeroth
+Map
+📜
+🔔
+Noor
+Sign out
+Sylvara Nightbloom
+Level 3 Night Elf Rogue · Subtlety 2
+Edit
+Combat
+Techniques
+Talents
+Rest
+Inventory
+Professions
+Sheet
+Features
+Pictures
+No portrait
+Add a portrait
+SN
+Map token
+Own token picture
+
+PNG or JPEG, up to 5 MB. Tokens are cut to a circle, so keep the face in the middle.
+
+Strength
+-1
+8
+Agility
++3
+17
+Stamina
++2
+14
+Intellect
++1
+13
+Spirit
++0
+11
+Presence
++1
+12
+Proficiency +2
+HP 24
+Energy 10
+Technique +5, DC 13
+Armor Class 16
+
+Reinforced leather 12 · Agility +3 · Quickness +1
+
+Racial traits
+
+Senses: Darkvision 60 ft
+
+Resistance: Nature (minor)
+
+Advantage on death saves (Wisp Spirit)
+Attacks
+Shortsword	+5	1d6 + 3 piercing	Finesse, Light
+Dagger (off hand)	+5	1d4 piercing	Finesse, Light, Thrown (20/60)
+Throwing knife	+5	1d4 + 3 piercing	Finesse, Light, Thrown (20/60)
+Saving throws
+○ Strength -1
+● Agility +5
+○ Stamina +2
+● Intellect +3
+○ Spirit +0
+○ Presence +1
+Skills
+○ Athletics -1
+● Acrobatics +5
+● Sleight of Hand +5
+◆ Stealth +7
+○ Arcana +1
+○ History +1
+○ Investigation +1
+○ Nature +1
+○ Religion +1
+○ Animal Handling +0
+● Insight +2
+○ Medicine +0
+◆ Perception +4
+○ Survival +0
+● Deception +3
+○ Intimidation +1
+○ Performance +1
+○ Persuasion +1
+Coins and items
+
+1g 55s 20c
+
+Daggers ×2
+Throwing knives ×6
+Thieves' tools
+Burglar's pack
+Flash Powder ×2
+Minor Healing Potion
+Sentry's Rapier of Strength
+Torch
+Leather armor
+Manage inventory and shop
+Sentinel Recruit
+
+Sentinel's Watch. Sentinel outposts (Astranaar, Auberdine, Feathermoon Stronghold) give you shelter. Their scouts share what they've seen in the forest.
+
+Notes
+Saved

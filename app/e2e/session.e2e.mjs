@@ -874,6 +874,76 @@ await part("Fight 2 (level 3)", async () => {
   await clearDead();
 });
 
+// ================================================================= downtime and renown
+const HOME_CITY = { Human: "Stormwind", Dwarf: "Ironforge", "Night Elf": "Darnassus", Gnome: "Gnomeregan Exiles", Orc: "Orgrimmar", Undead: "Undercity", Tauren: "Thunder Bluff", Troll: "Darkspear Trolls" };
+const ORDER = { Druid: "Cenarion Circle", Shaman: "Earthen Ring", Mage: "Kirin Tor" };
+await part("Downtime and renown", async () => {
+  await go(dm, "/");
+  await dm.locator("button", { hasText: "Downtime (everyone)" }).click(); // the prompt is answered with its default, 5
+  for (const pc of PARTY) same(`${pc.name} gets 5 downtime days`, await until(async () => (await getChar(pc)).downtime?.days) || 0, 5);
+  for (const pc of PARTY) {
+    const p = P[pc.player];
+    const id = chars[pc.player].id;
+    await go(p, `/c/${id}/downtime`);
+    await p.waitForSelector("table.renown");
+    // Chapter 8: Honored (8) with your own race's city; your class's order Friendly (3).
+    const home = p.locator("table.renown tr", { hasText: HOME_CITY[pc.race] });
+    check(`${pc.name} starts Honored (8) with ${HOME_CITY[pc.race]}`, (await home.innerText()).replace(/\s+/g, " ").includes("Honored 8"), await home.innerText());
+    if (ORDER[pc.cls]) {
+      const ord = p.locator("table.renown tr", { hasText: ORDER[pc.cls] });
+      check(`${pc.name} starts Friendly (3) with the ${ORDER[pc.cls]}`, (await ord.innerText()).replace(/\s+/g, " ").includes("Friendly 3"), await ord.innerText());
+    }
+    await shot(p, `downtime-${pc.classId}`, { fullPage: true });
+    const doIt = async (name, setup) => {
+      const card = p.locator(".activity", { has: p.locator(".activity-head strong", { hasText: new RegExp(`^${name}$`) }) });
+      await card.locator(".activity-head").click();
+      if (setup) await setup(card);
+      const c0 = await getChar(pc);
+      const btn = card.locator("button.primary");
+      const rolls = /^Roll/.test(await btn.innerText());
+      await btn.click();
+      if (rolls) await rollDice(p);
+      const c1 = await until(async () => { const c = await getChar(pc); return (c.downtime?.log.length ?? 0) > (c0.downtime?.log.length ?? 0) && c; });
+      if (!c1) { check(`${pc.name}: ${name} is done`, false, (await p.locator("p.error").first().textContent().catch(() => "")) || "nothing happened"); return null; }
+      const e = c1.downtime.log.at(-1);
+      say(`${pc.name}, downtime: ${name}${e.roll ? ` (${e.roll.total} vs DC ${e.roll.dc}: ${e.roll.band})` : ""}. ${e.text}`);
+      return { c0, c1, e };
+    };
+    // Work for pay (Chapter 5): 0, 2c, 5c or 10c × level by result.
+    let r = await doIt("Work for pay");
+    if (r) {
+      same(`${pc.name}: a day's work spends 1 day`, r.c0.downtime.days - r.c1.downtime.days, 1);
+      same(`${pc.name}: wages for a ${r.e.roll.band}`, r.c1.money - r.c0.money, { setback: 0, failure: 2, success: 5, great: 10 }[r.e.roll.band] * 3);
+    }
+    // Errands for a faction: 1 mark on a success, 2 on a great one.
+    const faction = "Argent Dawn";
+    r = await doIt("Earn reputation", (card) => card.locator("select[aria-label=Faction]").selectOption(faction));
+    if (r) {
+      same(`${pc.name}: errands take 2 days`, r.c0.downtime.days - r.c1.downtime.days, 2);
+      same(`${pc.name}: renown with the ${faction} for a ${r.e.roll.band}`, (r.c1.renown?.["argent-dawn"] ?? 0) - (r.c0.renown?.["argent-dawn"] ?? 0), { setback: 0, failure: 0, success: 1, great: 2 }[r.e.roll.band]);
+    }
+    // Something for their class.
+    if (pc.pet) {
+      r = await doIt("Train your pet", (card) => card.locator("select[aria-label=Trick]").selectOption("dash"));
+      if (r) check(`${pc.name}'s pet learns Dash on a success (DC 12)`, ["success", "great"].includes(r.e.roll.band) ? r.c1.downtime.petTricks?.includes("dash") : !r.c1.downtime.petTricks?.includes("dash"), r.e.roll.band);
+    } else if (["Priest", "Paladin", "Shaman", "Druid"].includes(pc.cls)) {
+      r = await doIt("Commune");
+      if (r) check(`${pc.name}: communing on a great success Blesses them`, (r.e.roll.band === "great") === r.c1.state.buffs.some((b) => b.name === "Blessed"), r.e.roll.band);
+    } else {
+      r = await doIt("Stay at an inn");
+      if (r) check(`${pc.name} is Rested after a night at the inn`, r.c1.state.buffs.some((b) => b.name === "Rested"));
+    }
+  }
+  // The DM awards a mark for a quest: the score and standing update for the player.
+  const pc = PARTY[0];
+  await go(dm, `/c/${chars[pc.player].id}/downtime`);
+  const row = dm.locator("table.renown tr", { hasText: HOME_CITY[pc.race] });
+  const before = (await getChar(pc)).renown?.[Object.keys((await getChar(pc)).renown ?? {}).find((k) => k) ?? ""] ;
+  await row.locator("button[aria-label^=Raise]").click();
+  check(`the DM awards ${pc.name} a mark with ${HOME_CITY[pc.race]} (8 → 9)`, await until(async () => (await P[pc.player].locator("table.renown tr", { hasText: HOME_CITY[pc.race] }).innerText()).replace(/\s+/g, " ").includes("Honored 9")));
+  await shot(P[pc.player], "downtime-after", { fullPage: true });
+});
+
 // ================================================================= handouts and NPCs
 await part("Handouts and an NPC", async () => {
   await dm.locator("button[aria-label=Handouts]").click();

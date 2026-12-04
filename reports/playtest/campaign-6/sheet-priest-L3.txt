@@ -1,0 +1,105 @@
+Heroes of Azeroth
+Map
+📜
+🔔
+Sign out
+Brenna Coppervein
+Level 3 Dwarf Priest · Shadow 2
+Edit
+Combat
+Spells
+Talents
+Rest
+Inventory
+Professions
+Sheet
+Features
+Pictures
+No portrait
+Add a portrait
+BC
+Map token
+Own token picture
+
+PNG or JPEG, up to 5 MB. Tokens are cut to a circle, so keep the face in the middle.
+
+Strength
++2
+14
+Agility
++0
+10
+Stamina
++3
+16
+Intellect
++1
+12
+Spirit
++2
+15
+Presence
+-1
+8
+Proficiency +2
+HP 23
+Mana 16
+Spell attack +4, DC 12
+Armor Class 13
+
+Inner Fire 13 · Agility +0
+
+Racial traits
+
+Senses: Darkvision 60 ft
+
+Resistance: Frost (minor)
+
++1 to hit with firearms (Gun Specialization)
+Attacks
+Mace	+4	1d6 + 3 bludgeoning	
+Lesser magic wand	+4	1d8 Arcane	Range 60 ft, Wand
+Saving throws
+○ Strength +2
+○ Agility +0
+○ Stamina +3
+○ Intellect +1
+● Spirit +4
+● Presence +1
+Skills
+● Athletics +4
+○ Acrobatics +0
+○ Sleight of Hand +0
+○ Stealth +0
+○ Arcana +1
+● History +3
+○ Investigation +1
+○ Nature +1
+● Religion +3
+○ Animal Handling +2
+○ Insight +2
+● Medicine +4
+○ Perception +2
+○ Survival +2
+○ Deception -1
+○ Intimidation -1
+○ Performance -1
+○ Persuasion -1
+Coins and items
+
+1g 50s 30c
+
+Holy symbol
+Priest's pack
+Refreshing spring water ×4
+Cracked claw
+Bandit's Glaive
+Torch
+Apprentice's wand
+Manage inventory and shop
+Great Forge Hand
+
+Anvil Rights. Any dwarven smithy lets you use its forge. Dwarven smiths will look over your weapons and armor and tell you honestly what they're worth and who made them.
+
+Notes
+Saved

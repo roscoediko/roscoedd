@@ -72,7 +72,10 @@ export function CharacterList({ ctx }: { ctx: Ctx }) {
               <button onClick={() => confirm("Short rest for the whole party? Features and Mana come back (each character drinks from their bags); players spend Hit Dice and eat on their Rest tab.") && call("/party/rest", "POST", { kind: "short" })}>Short rest (everyone)</button>
               <button onClick={() => confirm("Long rest for the whole party?") && call("/party/rest", "POST", { kind: "long" })}>Long rest (everyone)</button>
               <button onClick={() => confirm(selected.length ? `Grant a level to the ${selected.length} ticked character(s)?` : "Grant a level to the whole party? Each player gets a Level up button to take it.") && call("/party/levelup", "POST", { ids: selected })}>{selected.length ? "Grant a level (ticked)" : "Grant a level (everyone)"}</button>
-              <button title="Each character gets three crafting work sessions (Chapter 5)" onClick={() => confirm(selected.length ? `A day of downtime for the ${selected.length} ticked character(s)? Each gets 3 crafting work sessions.` : "A day of downtime for the whole party? Each character gets 3 crafting work sessions.") && call("/party/downtime", "POST", { ids: selected, days: 1 })}>{selected.length ? "Downtime day (ticked)" : "Downtime day (everyone)"}</button>
+              <button title="Downtime days to spend on the Downtime tab (Chapter 5)" onClick={() => {
+                const n = Number(prompt(`Downtime days for ${selected.length ? `the ${selected.length} ticked character(s)` : "the whole party"}? (A week in town is 5.)`, "5"));
+                if (n > 0) call("/party/downtime", "POST", { ids: selected, days: Math.min(30, Math.trunc(n)) });
+              }}>{selected.length ? "Downtime (ticked)" : "Downtime (everyone)"}</button>
               <a className="button small ghost" href="#/shops">🛒 Shops ({ctx.shops.filter((s) => s.openFor).length} open)</a>
               {!mine.length && <a className="button ghost" href="#/new">New character</a>}
             </span>
