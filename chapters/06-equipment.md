@@ -277,7 +277,7 @@ Some abilities need a reagent. Class reagent vendors in every capital sell them.
 
 ## Bags and Inventory
 
-If you use the optional **Bags and Inventory** rule (Chapter 2), your backpack holds 16 slots, and you can carry up to **four bags** for more space. Stackable goods (ammunition, potions, reagents, food, drink, trade goods) stack 20 per slot.
+If you use the optional **Bags and Inventory** rule (Chapter 2), your backpack holds 16 slots, and you can carry up to **four bags** for more space. Stackable goods (ammunition, throwing knives, darts and throwing axes, potions, reagents, food, drink, trade goods) stack 20 per slot.
 
 | Bag | Slots | Price |
 |---|---|---|

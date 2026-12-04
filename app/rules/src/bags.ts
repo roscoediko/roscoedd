@@ -33,9 +33,12 @@ export function bagDef(data: GameData, item: { name: string; ref?: string }): Ba
   return bags.find((b) => norm(b.name) === n);
 }
 
-/** Gear takes a slot per piece; everything else stacks 20 per slot. */
+/** Throwing weapons sold by the handful: they stack like ammunition. */
+export const STACKING_THROWN = new Set(["weapon:throwing-knife", "weapon:dart", "weapon:throwing-axe"]);
+/** Gear takes a slot per piece; everything else (ammunition and throwing knives included) stacks 20 per slot. */
 export function stacks(data: GameData, item: InventoryItem): boolean {
   if (item.loot?.slot) return false;
+  if (STACKING_THROWN.has(item.ref ?? "")) return true;
   if (/^(weapon|armor|wand):/.test(item.ref ?? "") || item.ref === "light:lantern") return false;
   return !bagDef(data, item);
 }

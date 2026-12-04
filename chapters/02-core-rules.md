@@ -262,7 +262,7 @@ Azeroth uses **copper, silver and gold at 100:1**. 100 copper = 1 silver, and 10
 
 ## Bags and Inventory (optional)
 
-Instead of tracking weight, track **slots**. Your backpack holds 16 items. Bags add slots (a Small Brown Pouch adds 6, a Linen Bag 6, a Woolen Bag 8, and so on). Stackable goods such as arrows, potions, reagents and food stack in groups of 20 per slot. Equipped gear doesn't use slots.
+Instead of tracking weight, track **slots**. Your backpack holds 16 items. Bags add slots (a Small Brown Pouch adds 6, a Linen Bag 6, a Woolen Bag 8, and so on). Stackable goods such as arrows, throwing knives, potions, reagents and food stack in groups of 20 per slot. Equipped gear doesn't use slots.
 
 ## Professions (summary)
 

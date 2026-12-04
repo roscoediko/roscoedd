@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { addItem, arrange, bagDef, buy, buyBag, cellsFor, equipBag, material, moveCell, shardLimit, unequipBag, type Character } from "../src";
+import { addItem, equip, arrange, bagDef, buy, buyBag, cellsFor, equipBag, material, moveCell, shardLimit, unequipBag, type Character } from "../src";
 import { data, make } from "./fixtures";
 
 const empty = (): Character => ({ ...make("hunter", 5, {}), inventory: [], money: 100000 });
@@ -13,6 +13,24 @@ describe("bags", () => {
     expect(a.used).toBe(3 + 2);
     expect(a.counts.slice(0, 3)).toEqual([20, 20, 5]);
     expect(cellsFor(data, c.inventory[1])).toBe(2);
+  });
+  it("throwing knives and arrows stack 20 per slot; a magic throwing knife and other weapons don't", () => {
+    const c = give(give(give(give(empty(), "Throwing Knife", 25, "weapon:throwing-knife"), "Rough arrow", 45, "ammo:rough-arrow"), "Dart", 3, "weapon:dart"), "Javelin", 2, "weapon:javelin");
+    give(c, "Throwing Knife", 5, "weapon:throwing-knife");
+    expect(c.inventory.find((i) => i.ref === "weapon:throwing-knife")?.qty).toBe(30);
+    const knives = c.inventory.find((i) => i.ref === "weapon:throwing-knife")!;
+    expect(cellsFor(data, knives)).toBe(2);
+    expect(cellsFor(data, c.inventory.find((i) => i.ref === "ammo:rough-arrow")!)).toBe(3);
+    expect(cellsFor(data, c.inventory.find((i) => i.ref === "weapon:dart")!)).toBe(1);
+    expect(cellsFor(data, c.inventory.find((i) => i.ref === "weapon:javelin")!)).toBe(2);
+    expect(cellsFor(data, { uid: "x", name: "Keen Throwing Knife", qty: 2, ref: "weapon:throwing-knife", loot: { slot: "ranged" } as any })).toBe(2);
+    const a = arrange(c, data);
+    expect(a.used).toBe(2 + 3 + 1 + 2);
+    expect(a.overflow.length).toBe(0);
+    // Wielding one knife leaves the rest of the stack in the bag.
+    const r = equip(c, data, knives.uid);
+    expect(r.error).toBeUndefined();
+    expect(r.character.inventory.find((i) => i.ref === "weapon:throwing-knife")?.qty).toBe(29);
   });
   it("finds bags by ref and by name, including crafted ones", () => {
     expect(bagDef(data, { name: "x", ref: "bag:woolen-bag" })?.slots).toBe(8);
