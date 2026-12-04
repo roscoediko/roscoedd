@@ -194,7 +194,8 @@ await part("Frost Nova goes around the caster", async () => {
   const lines = nova?.result ?? [];
   check("the ghoul next to her is caught and rolls its save", lines.length === 1 && new RegExp(`^${ghouls[2].name} \\(save \\d+: (made it|failed)\\)`).test(lines[0]), lines.join(" | "));
   const after = await hp();
-  check("it takes damage unless it saved", /made it/.test(lines[0] ?? "") ? after[ghouls[2].entryKey] === before[ghouls[2].entryKey] : after[ghouls[2].entryKey] < before[ghouls[2].entryKey]);
+  // Frost Nova's damage lands either way (the save only stops the freeze, Chapter 3: "takes 1d6 Frost damage and must succeed…").
+  check("it takes the damage whether or not it saved", after[ghouls[2].entryKey] < before[ghouls[2].entryKey], `${before[ghouls[2].entryKey]} → ${after[ghouls[2].entryKey]} (${lines[0]})`);
   check("the ghouls far away don't", after[ghouls[0].entryKey] === before[ghouls[0].entryKey] && after[ghouls[1].entryKey] === before[ghouls[1].entryKey]);
 });
 
