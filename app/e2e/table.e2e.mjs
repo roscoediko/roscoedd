@@ -59,7 +59,7 @@ await part("Backups", async () => {
   const card = D.locator("section.card.backups");
   check("the Campaign page has Backups", await until(() => card.isVisible(), 8000));
   const [dl] = await Promise.all([D.waitForEvent("download"), card.locator("button", { hasText: "Download a backup" }).click()]);
-  const file = join(shots, "backup.zip");
+  const file = join(campaign, "..", `table-e2e-backup-${PORT}.zip`);
   await dl.saveAs(file);
   check("Download a backup saves a zip named for today", /^heroes-of-azeroth-backup-\d{4}-\d{2}-\d{2}\.zip$/.test(dl.suggestedFilename()) && statSync(file).size > 1000, dl.suggestedFilename());
   const zipped = readFileSync(file);
@@ -76,7 +76,7 @@ await part("Backups", async () => {
   await D.locator("summary", { hasText: "Copies kept on this laptop" }).click();
   check("a 'Before a restore' copy is kept to undo it", await until(() => D.locator(".backup-row", { hasText: "Before a restore" }).isVisible()));
   await D.screenshot({ path: join(shots, "02-backups-kept.png") });
-  const bad = join(shots, "not-a-backup.zip");
+  const bad = join(campaign, "..", `table-e2e-bad-${PORT}.zip`);
   require("node:fs").writeFileSync(bad, "hello");
   await D.locator("input[aria-label='Backup file']").setInputFiles(bad);
   check("a file that isn't a backup is refused with a clear message", await until(() => D.locator("section.card.backups p", { hasText: /isn't a zip|backup/ }).last().isVisible()));
