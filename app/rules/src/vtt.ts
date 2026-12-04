@@ -1,6 +1,7 @@
 // The virtual tabletop: scenes (a map image with a grid), and tokens on layers.
 // Pure data and helpers; the server stores and checks it, and the web app draws it.
 
+import type { AreaSpell } from "./areas";
 import type { Encounter } from "./encounter";
 import { blocked, canSee, distToSegment, inPolygon, type Light, type Lighting, type LightSource, type Pt, type Viewer, type Vision, type Wall } from "./vision";
 
@@ -223,6 +224,12 @@ export interface Template {
   /** Who placed it (account id and name). */
   by: string;
   byName: string;
+  /** A spell's name on the map ("Blizzard"). */
+  label?: string;
+  /** A spell cast with it: rolled on everyone caught when it lands (and again each time a lasting one pulses). */
+  area?: AreaSpell & { side: "party" | "monsters"; caster: string };
+  /** What the last roll did, one line per creature. */
+  result?: string[];
 }
 
 /**

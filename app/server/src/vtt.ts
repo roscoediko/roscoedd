@@ -6,12 +6,13 @@ import type { IncomingMessage, ServerResponse } from "node:http";
 import { extname } from "node:path";
 import {
   defaultGrid, derive, distanceFeet, diagonals, placeToken, spawn, upsert, exploreFrom, sceneViewers, sightActive, LAYERS, simplify, wallBetween, LIGHTS, type Pt, type Wall, sceneFor, raceSpeed, TEMPLATE_KINDS, current, overlaySize, snap, snapOverlay, TOKEN_COLORS, tokensForEncounter, vttView, freeSquares, monsterFamily, cleanAura, cleanWeather, burnKey, LIGHT_BURN, type Light,
+  areaOfAbility, areaOfBoon, areaOfMonsterFeature, resolveArea, useAbility, placeTotem, takeDamage, heal, toggleCondition, boonRank, findBoon, tokensInTemplate, type AreaSpell, type AreaTarget,
   type Character, type Encounter, type Template, type GameData, type Layer, type Scene, type Token, type VttState,
 } from "@azeroth/rules";
 import { newId, type Account, type Store } from "./store";
 
 /** Ops that aren't map edits (or are the players' own), so they aren't undone. */
-const NO_UNDO = new Set(["time", "fog-noop", "activate", "sendPlayer", "saveSetup", "startSetup", "deleteSetup", "door", "setLight", "draw", "erase", "addTemplate", "removeTemplate"]);
+const NO_UNDO = new Set(["time", "fog-noop", "activate", "sendPlayer", "saveSetup", "startSetup", "deleteSetup", "door", "setLight", "draw", "erase", "addTemplate", "removeTemplate", "castArea", "pulseArea"]);
 const UNDO_LABEL: Record<string, string> = {
   move: "moving a token", moveMany: "moving tokens", addToken: "adding a token", updateToken: "changing a token", removeToken: "removing a token",
   addWalls: "adding walls", removeWall: "removing a wall", clearWalls: "clearing walls", fog: "fog", addLight: "placing a light",
@@ -198,6 +199,48 @@ export function createVtt({ data, store, broadcast, pushLog, setEncounter, saveC
   const undo: UndoEntry[] = [];
   let justSnapped: UndoEntry | null = null;
   const undoState = () => ({ next: undo.at(-1)?.label ?? null });
+
+  /** Roll an area spell on everyone it covers and apply it: characters' HP and conditions, monsters' on the tracker. */
+  function rollArea(s: Scene, t: Template, casterToken?: string) {
+    const a = t.area!;
+    const e = store.getEncounter();
+    const caught = tokensInTemplate(s, t, s.tokens).filter((k) => k.id !== casterToken && k.layer !== "gm");
+    const targets: (AreaTarget & { ch?: Character })[] = [];
+    for (const k of caught) {
+      if (k.characterId) {
+        const ch = store.getCharacter(k.characterId);
+        if (ch) targets.push({ id: ch.id, name: ch.name, side: "party", saveBonus: a.save ? derive(ch, data).saves[a.save.ability].bonus : 0, ch });
+      } else if (k.entryKey) {
+        const m = e.entries.find((x) => x.key === k.entryKey)?.monster;
+        if (m && m.hpCurrent > 0) targets.push({ id: k.entryKey, name: m.name, side: "monsters", type: m.type, saveBonus: m.saves });
+      }
+    }
+    const r = resolveArea(a, a.side, targets);
+    const lines: string[] = [];
+    let monstersHit = false;
+    for (const o of r.outcomes) {
+      const tg = targets.find((x) => x.id === o.id)!;
+      const save = o.save ? ` (save ${o.save.total}: ${o.save.ok ? "made it" : "failed"})` : "";
+      if (tg.ch) {
+        let ch = tg.ch;
+        if (o.heal) ch = heal(ch, data, o.heal).character;
+        if (o.damage) ch = takeDamage(ch, data, o.damage).character;
+        if (o.condition && !ch.state.conditions.includes(o.condition)) ch = toggleCondition(ch, o.condition).character;
+        saveCharacter(ch);
+      } else {
+        const m = e.entries.find((x) => x.key === o.id)!.monster!;
+        if (o.heal) m.hpCurrent = Math.min(m.hp, m.hpCurrent + o.heal);
+        if (o.damage) m.hpCurrent = Math.max(0, m.hpCurrent - o.damage);
+        if (o.condition && !m.conditions.includes(o.condition)) m.conditions = [...m.conditions, o.condition];
+        monstersHit = true;
+      }
+      lines.push(`${o.name}${save}: ${[o.heal && `heals ${o.heal}`, o.damage != null && `${o.damage} damage`, o.condition].filter(Boolean).join(", ") || "no effect"}`);
+    }
+    if (monstersHit) setEncounter(e);
+    t.result = lines.length ? lines : ["Nobody was caught in it."];
+    const head = `${a.name}${r.damage != null ? ` (${r.damage}${a.save ? `, DC ${a.save.dc} ${a.save.ability.toUpperCase()} save${a.save.half ? " for half" : ""}` : ""})` : ""}`;
+    pushLog(`${head}: ${t.result.join("; ")}`, t.byName);
+  }
 
   async function handle(acc: Account, req: IncomingMessage, path: string, method: string, body: () => Promise<any>): Promise<unknown | undefined> {
     if (path === "/api/vtt" && method === "GET") return { vtt: viewFor(acc) };
@@ -531,6 +574,78 @@ export function createVtt({ data, store, broadcast, pushLog, setEncounter, saveC
           size: int(b.size, 5, 500, 15), angle: Math.round(Number(b.angle) || 0) % 360, color: color(b.color, "#e67e22"), by: acc.id, byName: acc.name,
         };
         s.templates.push(t);
+        save(v);
+        return { template: t };
+      }
+      // ----- area spells: drop Blizzard (a totem, a monster's Dynamite) on the map; it rolls on everyone caught.
+      case "castArea": {
+        const s = sceneOf(v, b.sceneId);
+        if (!dm && s.id !== sceneFor(v, acc.id)) throw new VttError(403, "You're not on that map.");
+        const src = b.source ?? {};
+        const e = store.getEncounter();
+        let area: AreaSpell | null = null, side: "party" | "monsters", caster: string, casterName: string;
+        let tok: Token | undefined, paid: Character | undefined, paidMsg: string | undefined;
+        if (src.kind === "monster") {
+          dmOnly();
+          const entry = e.entries.find((x) => x.key === src.entryKey && x.monster);
+          if (!entry?.monster) throw new VttError(404, "That monster isn't in the fight.");
+          const f = entry.monster.features.find((x) => x.name === src.feature);
+          area = f ? areaOfMonsterFeature(f) : null;
+          if (area?.save && !/DC \d+/.test(f!.text)) area.save.dc = entry.monster.dc; // "(Agility save for half)": its own save DC
+          side = "monsters"; caster = entry.key; casterName = entry.monster.name;
+          tok = s.tokens.find((t) => t.entryKey === entry.key);
+        } else {
+          const c = store.getCharacter(String(src.characterId));
+          if (!c) throw new VttError(404, "That character is gone.");
+          if (!dm && c.owner !== acc.id) throw new VttError(403, "That isn't your character.");
+          const sheet = derive(c, data);
+          if (src.kind === "totem") {
+            const boon = findBoon(c, data, "totem", String(src.id));
+            area = boon && boon.level <= c.level ? areaOfBoon(boon, boonRank(c.level), sheet.dc) : null;
+            if (area) { const r = placeTotem(c, data, boon!.id); if (r.error) throw new VttError(409, r.error); paid = r.character; paidMsg = r.message; }
+          } else {
+            const k = sheet.abilities.find((x) => x.ability.id === src.id);
+            area = k ? areaOfAbility(k, sheet.dc) : null;
+            if (area) { const r = useAbility(c, data, k!.ability.id, {}); if (r.error) throw new VttError(409, r.error); paid = r.character; paidMsg = r.message; }
+          }
+          side = "party"; caster = c.id; casterName = c.name;
+          tok = s.tokens.find((t) => t.characterId === c.id);
+        }
+        if (!area) throw new VttError(400, "That isn't an area spell.");
+        // Where it lands: around the caster, or at the point picked (within range of the caster).
+        const feet = s.grid.feet || 5;
+        let x = Number(b.x) || 0, y = Number(b.y) || 0, size = area.size;
+        const angle = Math.round(Number(b.angle) || 0) % 360;
+        if (area.origin === "self") {
+          if (!tok) throw new VttError(400, `${casterName} needs a token on this map.`);
+          const cx = tok.x + tok.size / 2, cy = tok.y + tok.size / 2;
+          if (area.shape === "circle" || area.shape === "square") { x = cx; y = cy; size = area.size + (tok.size * feet) / 2; }
+          else { const a = (angle * Math.PI) / 180; x = cx + Math.cos(a) * tok.size / 2; y = cy + Math.sin(a) * tok.size / 2; }
+        } else if (tok && area.range) {
+          const far = Math.max(0, Math.hypot(x - (tok.x + tok.size / 2), y - (tok.y + tok.size / 2)) - tok.size / 2) * feet;
+          if (far > area.range + feet / 2) throw new VttError(400, `${area.name} reaches ${area.range} ft; that's ${Math.round(far / 5) * 5} ft away.`);
+        }
+        if (paid) saveCharacter(paid);
+        s.templates ??= [];
+        if (s.templates.length >= 30) s.templates.shift();
+        const t: Template = {
+          id: newId(), kind: area.shape, x: Math.round(x * 2) / 2, y: Math.round(y * 2) / 2, size, angle, color: area.color,
+          by: acc.id, byName: acc.name, label: area.name, area: { ...area, side, caster },
+        };
+        s.templates.push(t);
+        if (paidMsg) pushLog(paidMsg, casterName);
+        // A totem goes off at the start of the shaman's turns (Pulse); everything else lands now.
+        if (src.kind !== "totem") rollArea(s, t, tok?.id);
+        save(v);
+        return { template: t };
+      }
+      case "pulseArea": {
+        const s = sceneOf(v, b.sceneId);
+        const t = (s.templates ?? []).find((x) => x.id === b.templateId);
+        if (!t?.area) throw new VttError(404, "That area is gone.");
+        if (!dm && t.by !== acc.id) throw new VttError(403, "Only whoever cast it (or the DM) can do that.");
+        const tok = s.tokens.find((k) => k.characterId === t.area!.caster || k.entryKey === t.area!.caster);
+        rollArea(s, t, tok?.id);
         save(v);
         return { template: t };
       }
