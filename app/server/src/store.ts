@@ -184,6 +184,13 @@ export class Store {
   }
   saveSetups(list: SceneSetup[]) { writeJson(join(this.dir, "setups.json"), list); }
 
+  // ----- quests the DM writes (quests.json); each character's progress lives on the character
+  getQuests(): import("@azeroth/rules").Quest[] {
+    const f = join(this.dir, "quests.json");
+    try { return existsSync(f) ? JSON.parse(readFileSync(f, "utf8")) : []; } catch { return []; }
+  }
+  saveQuests(list: import("@azeroth/rules").Quest[]) { writeJson(join(this.dir, "quests.json"), list); }
+
   // ----- handouts (letters, wanted posters, riddles) in handouts.json
   getHandouts(): Handout[] {
     const f = join(this.dir, "handouts.json");

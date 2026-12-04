@@ -31,3 +31,4 @@ export * from "./shops";
 export * from "./downtime";
 export * from "./renown";
 export * from "./areas";
+export * from "./quests";

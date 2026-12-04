@@ -17,6 +17,7 @@ import {
   setSeal, setAura, bless, placeTotem, setImbue, auraBuff, totemBuffs, totemTicks,
   type Encounter, type MonsterDef, type PremadeEncounter, shortRest, startCombat, takeDamage, toggleCondition, useAbility, useTracker,
   type Character, type GameData, type Result,
+  acceptQuest, abandonQuest, cleanQuest, completeQuest, creditKill, publicQuest, requestTurnIn, setObjective, type Quest,
 } from "@azeroth/rules";
 import { newId, publicAccount, type Account, type Handout, type Sound, type Store } from "./store";
 import { createVtt, VttError } from "./vtt";
@@ -304,7 +305,11 @@ export function createApp(store: Store, data: GameData, webDir: string) {
     for (const s of sockets) send(s.ws, { type: "encounter", encounter: encounterFor(s.account, e) });
   }
   function setEncounter(e: Encounter, announce = true, placeTokens = false) {
-    const before = current(store.getEncounter())?.key;
+    const prevEnc = store.getEncounter();
+    const before = current(prevEnc)?.key;
+    // Quest credit: every monster that just dropped counts for the party's kill objectives.
+    const fallen = e.entries.filter((x) => x.monster && x.monster.hpCurrent <= 0 && (prevEnc.entries.find((y) => y.key === x.key)?.monster?.hpCurrent ?? 0) > 0);
+    if (fallen.length) creditKills(fallen.map((x) => x.monster!.name), e);
     store.saveEncounter(e);
     pushEncounter(e);
     vtt.onEncounter(e, placeTokens);
@@ -418,6 +423,29 @@ export function createApp(store: Store, data: GameData, webDir: string) {
     if (!acc) throw new HttpError(401, "Please sign in.");
     return acc;
   }
+  /** Kill objectives: the characters in the fight (or everyone, if no one rolled initiative) get the credit. */
+  function creditKills(names: string[], e: Encounter) {
+    const quests = store.getQuests();
+    if (!quests.length) return;
+    const inFight = e.entries.map((x) => x.characterId).filter(Boolean) as string[];
+    const who = inFight.length ? inFight : store.characterList().map((c) => c.id);
+    for (const id of who) {
+      let c = store.getCharacter(id);
+      if (!c || !c.quests) continue;
+      const lines: string[] = [];
+      for (const n of names) { const r = creditKill(c, quests, n); if (r) { c = r.character; lines.push(r.message!); } }
+      if (lines.length) { store.saveCharacter(c); pushCharacter(c); pushLog(`Quest progress: ${lines.join(" · ")}`, "Table"); }
+    }
+  }
+  /** Who may see a quest: the DM, or players it's posted to. */
+  const questFor = (acc: Pick<Account, "id" | "role">, q: Quest) => acc.role === "dm" || (q.status !== "draft" && (q.to === "all" || q.to.includes(acc.id)));
+  function pushQuests(posted?: Quest) {
+    for (const s of sockets) {
+      send(s.ws, { type: "quests" });
+      if (posted && s.account.role !== "dm" && questFor(s.account, posted)) send(s.ws, { type: "questPosted", title: posted.title });
+    }
+  }
+
   function owned(acc: Account, id: string): Character {
     const c = store.getCharacter(id);
     if (!c || !canSee(acc, c)) throw new HttpError(404, "Character not found.");
@@ -521,6 +549,54 @@ export function createApp(store: Store, data: GameData, webDir: string) {
     }
     // Handouts: the DM writes them and shows them; players see the ones shown to them.
     const forMe = (h: Handout) => acc.role === "dm" || (h.shownAt && (h.to === "all" || h.to.includes(acc.id)));
+    // ----- quests: the DM's quest board; players see the ones posted to them
+    if (path === "/api/quests" && method === "GET") {
+      const mine = store.characterList().filter((c) => acc.role === "dm" || c.owner === acc.id);
+      const list = store.getQuests().filter((q) => questFor(acc, q) || mine.some((c) => c.quests?.[q.id]));
+      return json(200, { quests: acc.role === "dm" ? list : list.map(publicQuest) });
+    }
+    if (path === "/api/quests" && method === "POST") {
+      if (acc.role !== "dm") throw new HttpError(403, "Only the DM writes quests.");
+      const b = await body(req);
+      const all = store.getQuests();
+      const prev = typeof b.id === "string" ? all.find((q) => q.id === b.id) : undefined;
+      const q = cleanQuest(b, prev?.id ?? newId(), prev);
+      store.saveQuests(prev ? all.map((x) => (x.id === q.id ? q : x)) : [...all, q]);
+      const nowPosted = q.status === "posted" && prev?.status !== "posted";
+      if (nowPosted) pushLog(`A new quest is on the board: ${q.title}${q.giver ? ` (from ${q.giver})` : ""}.`, "Table");
+      pushQuests(nowPosted ? q : undefined);
+      return json(200, { quest: q });
+    }
+    const qd = path.match(/^\/api\/quests\/([a-f0-9]+)$/);
+    if (qd && method === "DELETE") {
+      if (acc.role !== "dm") throw new HttpError(403, "Only the DM can do that.");
+      store.saveQuests(store.getQuests().filter((q) => q.id !== qd[1]));
+      pushQuests();
+      return json(200, {});
+    }
+    // A character's quests: accept, abandon, tick an objective, turn in (or ask the DM to sign it off).
+    const cq = path.match(/^\/api\/characters\/([a-f0-9]+)\/quest$/);
+    if (cq && method === "POST") {
+      const c = owned(acc, cq[1]);
+      const b = await body(req);
+      const q = store.getQuests().find((x) => x.id === b.questId);
+      const owner = store.listAccounts().find((a) => a.id === c.owner);
+      if (!q || (acc.role !== "dm" && !questFor(acc, q) && !c.quests?.[q.id])) throw new HttpError(404, "That quest isn't on your board.");
+      if (b.op === "accept" && acc.role === "dm" && owner && !questFor(owner, q)) throw new HttpError(409, "That quest isn't posted to this player.");
+      const choice = b.choice == null ? undefined : Math.trunc(Number(b.choice));
+      const r =
+        b.op === "accept" ? acceptQuest(c, q)
+        : b.op === "abandon" ? abandonQuest(c, q)
+        : b.op === "objective" ? setObjective(c, q, String(b.objectiveId), Number(b.value) || 0)
+        : b.op === "turnIn" ? (q.turnIn === "dm" && acc.role !== "dm" ? requestTurnIn(c, q, choice) : completeQuest(c, data, q, { choice, force: acc.role === "dm" && !!b.force }))
+        : null;
+      if (!r) throw new HttpError(400, "Unknown quest action.");
+      if (r.error) return json(409, { error: r.error });
+      store.saveCharacter(r.character);
+      pushCharacter(r.character);
+      if (r.message && b.op !== "objective") pushLog(r.message, acc.name);
+      return json(200, { character: r.character, message: r.message });
+    }
     if (path === "/api/handouts" && method === "GET") return json(200, { handouts: store.getHandouts().filter(forMe).map((h) => handoutFor(acc, h)) });
     if (path === "/api/talking" && method === "GET") {
       const h = store.talking ? store.getHandouts().find((x) => x.id === store.talking) : undefined;
