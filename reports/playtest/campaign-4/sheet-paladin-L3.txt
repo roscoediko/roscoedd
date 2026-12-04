@@ -1,5 +1,6 @@
 Heroes of Azeroth
 Map
+Rules
 📜
 🔔
 Sam
@@ -24,6 +25,10 @@ Map token
 Own token picture
 
 PNG or JPEG, up to 5 MB. Tokens are cut to a circle, so keep the face in the middle.
+
+🎨 Paint a portrait
+
+🖨 Printable sheet
 
 Strength
 +3
@@ -97,8 +102,8 @@ Incense ×2
 Censer
 Vestments
 Waterskin
-Torn hide scrap
-Scout's Reinforced leather of Stamina
+Splintered tusk
+Rough Dagger of the Monkey
 Torch
 Chain mail
 Manage inventory and shop

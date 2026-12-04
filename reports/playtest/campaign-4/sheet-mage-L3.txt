@@ -1,5 +1,6 @@
 Heroes of Azeroth
 Map
+Rules
 📜
 🔔
 Theo
@@ -25,12 +26,16 @@ Own token picture
 
 PNG or JPEG, up to 5 MB. Tokens are cut to a circle, so keep the face in the middle.
 
+🎨 Paint a portrait
+
+🖨 Printable sheet
+
 Strength
 -1
 8
 Agility
 +2
-14
+15
 Stamina
 +2
 14
@@ -47,11 +52,11 @@ Proficiency +2
 HP 20
 Mana 21
 Technique +5, DC 13
-Armor Class 15
+Armor Class 17
 
-Frost Armor 13 · Agility +2
+Heavy mail 15 · Agility +2
 
-Wearing: Robe or vestmentsQuarterstaffLesser magic wand
+Wearing: QuarterstaffLesser magic wandPolished Heavy mail of the Wolf
 
 Racial traits
 
@@ -102,8 +107,8 @@ Parchment ×10
 Little bag of sand
 Small knife
 Runes of Teleportation ×2
-Torn hide scrap
-Scout's Hand crossbow of the Gorilla
+Splintered tusk
+Robe or vestments
 Torch
 Apprentice's wand
 Manage inventory and shop

@@ -1,5 +1,6 @@
 Heroes of Azeroth
 Map
+Rules
 📜
 🔔
 Noor
@@ -25,15 +26,19 @@ Own token picture
 
 PNG or JPEG, up to 5 MB. Tokens are cut to a circle, so keep the face in the middle.
 
+🎨 Paint a portrait
+
+🖨 Printable sheet
+
 Strength
 -1
 8
 Agility
-+4
-18
++3
+17
 Stamina
 +2
-14
+15
 Intellect
 +1
 13
@@ -46,12 +51,12 @@ Presence
 Proficiency +2
 HP 24
 Energy 10
-Technique +6, DC 14
-Armor Class 17
+Technique +5, DC 13
+Armor Class 16
 
-Reinforced leather 12 · Agility +4 · Quickness +1
+Reinforced leather 12 · Agility +3 · Quickness +1
 
-Wearing: Reinforced leatherShortswordDaggerThrowing knifeScout's Gloves of the Falcon
+Wearing: Reinforced leatherShortswordDaggerThrowing knifeBandit's Hood of Stamina
 
 Racial traits
 
@@ -61,21 +66,21 @@ Resistance: Nature (minor)
 
 Advantage on death saves (Wisp Spirit)
 Attacks
-Shortsword	+6	1d6 + 4 piercing	Finesse, Light
-Dagger (off hand)	+6	1d4 piercing	Finesse, Light, Thrown (20/60)
-Throwing knife	+6	1d4 + 4 piercing	Finesse, Light, Thrown (20/60)
+Shortsword	+5	1d6 + 3 piercing	Finesse, Light
+Dagger (off hand)	+5	1d4 piercing	Finesse, Light, Thrown (20/60)
+Throwing knife	+5	1d4 + 3 piercing	Finesse, Light, Thrown (20/60)
 Saving throws
 ○ Strength -1
-● Agility +6
+● Agility +5
 ○ Stamina +2
 ● Intellect +3
 ○ Spirit +0
 ○ Presence +1
 Skills
 ○ Athletics -1
-● Acrobatics +6
-● Sleight of Hand +6
-◆ Stealth +8
+● Acrobatics +5
+● Sleight of Hand +5
+◆ Stealth +7
 ○ Arcana +1
 ○ History +1
 ○ Investigation +1
@@ -107,7 +112,7 @@ Candle ×5
 Tinderbox
 Hempen rope (50 ft)
 Flash Powder ×2
-Minor Healing Potion
+Torn hide scrap
 Torch
 Leather armor
 Manage inventory and shop
