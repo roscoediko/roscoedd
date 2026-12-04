@@ -348,6 +348,35 @@ describe("the tabletop", () => {
     expect(now.find((t: any) => t.id === b.id)).toMatchObject({ x: 4, y: 3 });
     expect(now.find((t: any) => t.id === a.id)).toMatchObject({ x: 1, y: 8 });
   });
+  it("auras, family pictures and the turn clock", async () => {
+    const toks = (await call("/vtt", dm)).json.vtt.scenes.find((s: any) => s.id === scene).tokens;
+    const a = toks.find((t: any) => t.characterId === anaChar), b = toks.find((t: any) => t.characterId === boChar);
+    // Players set their own aura only; everyone sees it.
+    expect((await call("/vtt", ana, "POST", { op: "aura", sceneId: scene, tokenId: a.id, aura: { radius: 10, color: "#f1c40f", label: "Devotion Aura" } })).status).toBe(200);
+    expect((await call("/vtt", ana, "POST", { op: "aura", sceneId: scene, tokenId: b.id, aura: { radius: 10 } })).status).toBe(403);
+    expect((await call("/vtt", bo)).json.vtt.scenes[0].tokens.find((t: any) => t.id === a.id).aura).toEqual({ radius: 10, color: "#f1c40f", label: "Devotion Aura" });
+    await call("/vtt", ana, "POST", { op: "aura", sceneId: scene, tokenId: a.id, aura: null });
+    expect((await call("/vtt", bo)).json.vtt.scenes[0].tokens.find((t: any) => t.id === a.id).aura).toBeUndefined();
+    // A picture for every Golem (the DM only).
+    const png = Buffer.from("89504e470d0a1a0a0000000d4948445200000001000000010806000000", "hex");
+    const file = (await (await fetch(base + "/api/vtt/asset", { method: "POST", headers: { authorization: `Bearer ${dm}`, "content-type": "image/png" }, body: png })).json()).file;
+    expect((await call("/vtt", ana, "POST", { op: "monsterImage", name: "Golem 1", image: file })).status).toBe(403);
+    await call("/vtt", dm, "POST", { op: "monsterImage", name: "Golem 1", image: file });
+    const golems = (await call("/vtt", ana)).json.vtt.scenes[0].tokens.filter((t: any) => t.name.startsWith("Golem"));
+    expect(golems.length).toBeGreaterThan(0);
+    expect(golems.every((t: any) => t.image === file)).toBe(true);
+    expect((await call("/vtt", dm)).json.vtt.monsterImages).toEqual({ golem: file });
+    // The turn clock: a limit the DM sets; each turn starts it again; everyone gets the laptop's time.
+    expect((await call("/encounter", ana, "POST", { op: "timer", seconds: 60 })).status).toBe(403);
+    await call("/encounter", dm, "POST", { op: "timer", seconds: 60 });
+    const e1 = (await call("/encounter", ana)).json.encounter;
+    expect(e1).toMatchObject({ timer: 60 });
+    expect(e1.now).toBeGreaterThan(0);
+    await call("/encounter", dm, "POST", { op: "next" });
+    expect((await call("/encounter", ana)).json.encounter.turnAt).toBeGreaterThanOrEqual(e1.turnAt ?? 0);
+    await call("/encounter", dm, "POST", { op: "timer", seconds: 0 });
+    expect((await call("/encounter", ana)).json.encounter.timer).toBeUndefined();
+  });
   it("several maps: move everyone, or send one player to another map", async () => {
     const other = (await call("/vtt", dm, "POST", { op: "createScene", name: "Upstairs", cols: 10, rows: 10 })).json.scene.id;
     const anaId = (await call("/me", ana)).json.account.id;

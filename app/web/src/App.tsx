@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Character, Encounter, GameData, ShopView, VttView } from "@azeroth/rules";
 import { ShopsPage } from "./Shops";
+import { chime, setSoundsOn, soundsOn } from "./sound";
 import { call, connect, getToken, setToken, tableEvents, type Account, type LogLine } from "./api";
 import { MapView, ScreenView } from "./Map";
 import { HandoutView, HandoutsDialog, TalkingCard, type Handout } from "./Handouts";
@@ -75,6 +76,23 @@ export function App() {
     toastTimer.current = window.setTimeout(() => setToast(""), 4500);
   };
   const [loadError, setLoadError] = useState("");
+  const [sounds, setSounds] = useState(soundsOn());
+  // In a fight, tell players when they're up next and when it's their turn (once each, with a chime).
+  const nudged = useRef("");
+  useEffect(() => {
+    if (!encounter?.active || !account || account.role === "dm" || encounter.turn < 0) return;
+    const n = encounter.entries.length;
+    const now = encounter.entries[encounter.turn];
+    const next = encounter.entries[(encounter.turn + 1) % n];
+    const mine = (key?: string) => characters.find((c) => c.id === key && c.owner === account.id);
+    const stamp = `${encounter.round}:${encounter.turn}`;
+    if (nudged.current === stamp) return;
+    nudged.current = stamp;
+    const me = mine(now?.characterId);
+    const soon = n > 1 ? mine(next?.characterId) : undefined;
+    if (me) { showToast(`⚔ Your turn, ${me.name}!`); chime("turn"); }
+    else if (soon) { showToast(`⏳ ${soon.name}, you're up next: plan your move.`); chime("next"); }
+  }, [encounter?.round, encounter?.turn, encounter?.active]);
   const conn = useRef<ReturnType<typeof connect> | null>(null);
   const knownOwners = useRef(new Set<string>());
   const route = useRoute();
@@ -192,6 +210,8 @@ export function App() {
           setHandoutList(true);
           if (account.role === "dm") call<{ handouts: Handout[] }>("/handouts").then((r) => setHandouts(r.handouts)).catch(() => {});
         }} title="Handouts" aria-label="Handouts">📜{handouts.filter((h) => h.shownAt || account.role === "dm").length ? <sup>{handouts.filter((h) => h.shownAt || account.role === "dm").length}</sup> : null}</button>
+        <button className="link handouts-btn" onClick={() => { setSoundsOn(!sounds); setSounds(!sounds); if (!sounds) chime("next"); }}
+          title={sounds ? "Sounds on (tap to mute)" : "Sounds off (tap to turn on)"} aria-label={sounds ? "Mute sounds" : "Turn sounds on"}>{sounds ? "🔔" : "🔕"}</button>
         <span className={`dot ${online ? "on" : "off"}`} title={online ? "Connected" : "Reconnecting…"} />
         <span className="who">{account.name}{account.role === "dm" ? " (DM)" : ""}</span>
         <button className="link" onClick={logout}>Sign out</button>

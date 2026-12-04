@@ -469,3 +469,14 @@ ul.chips { list-style: none; padding: 0; } ul.chips .chip { display: inline-flex
 .elev-badge.down { background: #3a2a1a; border-color: #b08a5a; }
 .select-box { position: absolute; border: 2px dashed var(--gold); background: rgba(217,164,65,.12); pointer-events: none; z-index: 40; }
 .height-ctl { gap: 2px; }
+
+.turn-clock { margin-left: 6px; font-variant-numeric: tabular-nums; font-size: .85em; opacity: .85; }
+.turn-clock.soon { color: var(--gold); opacity: 1; }
+.turn-clock.over { color: #ff6b6b; opacity: 1; font-weight: 700; animation: clock-pulse 1s ease-in-out infinite; }
+@keyframes clock-pulse { 50% { opacity: .45; } }
+
+.aura { position: absolute; border-radius: 50%; border: 2px dashed var(--ac); background: radial-gradient(circle, transparent 35%, color-mix(in srgb, var(--ac) 18%, transparent) 100%); pointer-events: none; z-index: 1; }
+.aura-label { position: absolute; top: 2%; left: 50%; transform: translateX(-50%); color: var(--ac); text-shadow: 0 1px 2px #000; white-space: nowrap; font-weight: 600; }
+.token .tconds i { border-width: 2px; }
+.swatch.mini { width: 16px; height: 16px; min-width: 0; padding: 0; }
+.aura-name { width: 11em; }

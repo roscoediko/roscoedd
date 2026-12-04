@@ -47,6 +47,25 @@ export interface Token {
   free?: boolean;
   /** A light it carries (a torch, a lantern) or gives off (a brazier). */
   light?: Light;
+  /** An aura around it (a paladin's aura, a totem, a spell): feet out from its edge, a colour and a name. */
+  aura?: Aura;
+}
+
+export interface Aura { radius: number; color: string; label?: string }
+
+/** Aura sizes and colours to pick from. */
+export const AURA_SIZES = [5, 10, 15, 20, 30, 40, 60];
+export const AURA_COLORS = ["#f1c40f", "#3498db", "#2ecc71", "#e74c3c", "#9b59b6", "#ecf0f1", "#e67e22"];
+
+/** A clean aura from a request, or undefined for none. */
+export function cleanAura(a: unknown): Aura | undefined {
+  if (!a || typeof a !== "object") return undefined;
+  const x = a as Record<string, unknown>;
+  const radius = Math.max(0, Math.min(120, Math.round((Number(x.radius) || 0) / 5) * 5));
+  if (!radius) return undefined;
+  const color = typeof x.color === "string" && /^#[0-9a-f]{6}$/i.test(x.color) ? x.color.toLowerCase() : AURA_COLORS[0];
+  const label = typeof x.label === "string" && x.label.trim() ? x.label.trim().slice(0, 30) : undefined;
+  return { radius, color, ...(label ? { label } : {}) };
 }
 
 /** Overlays sit on quarter squares and may hang off the edge, but always keep part of themselves on the map. */
@@ -254,7 +273,12 @@ export interface VttState {
   scenes: Scene[];
   /** Players the DM moved to another map (account id → scene id), for splitting the party. */
   playerScenes?: Record<string, string>;
+  /** Pictures for monster families, by name ("ghoul" for Ghoul 1, Ghoul 2…): every token of that name uses it. */
+  monsterImages?: Record<string, string>;
 }
+
+/** The family a monster token belongs to, for its picture: "Ghoul 2" → "ghoul". */
+export const monsterFamily = (name: string) => name.replace(/\s*#?\d+$/, "").trim().toLowerCase();
 
 /** The map one player is looking at. */
 export const sceneFor = (v: VttState, accountId: string): string | null => {
@@ -294,6 +318,8 @@ export interface VttView {
   playerScenes?: Record<string, string>;
   /** The DM gets every scene; players get only the active one. */
   scenes: SceneView[];
+  /** DM only: the family pictures. */
+  monsterImages?: Record<string, string>;
 }
 
 export const emptyVtt = (): VttState => ({ activeScene: null, scenes: [] });
@@ -383,7 +409,7 @@ export function vttView(v: VttState, e: Encounter, bars: (characterId: string) =
   const scenes = dm ? v.scenes : v.scenes.filter((s) => s.id === mine);
   return {
     activeScene: mine,
-    ...(dm ? { playerScenes: v.playerScenes ?? {} } : {}),
+    ...(dm ? { playerScenes: v.playerScenes ?? {}, monsterImages: v.monsterImages ?? {} } : {}),
     scenes: scenes.map((s) => ({
       ...s,
       // Players get the pen drawings they can see, and walls without the DM's locks.
@@ -399,6 +425,11 @@ export function vttView(v: VttState, e: Encounter, bars: (characterId: string) =
             return b ? { ...t, hp: b.hp, hpMax: b.hpMax, tempHp: b.tempHp, resource: b.resource, conditions: b.conditions, owner: b.owner, speed: b.speed, darkvision: b.darkvision, image: t.image ?? b.image } : t;
           }
           const m = t.entryKey ? e.entries.find((x) => x.key === t.entryKey)?.monster : undefined;
+          // A monster without its own picture uses its family's (set once for every Ghoul).
+          if (t.kind === "monster" && !t.image) {
+            const fam = v.monsterImages?.[monsterFamily(m?.name ?? t.name)];
+            if (fam) t = { ...t, image: fam };
+          }
           if (!m) return t;
           const status = m.hpCurrent <= 0 ? "down" as const : m.hpCurrent <= m.hp / 2 ? "bloodied" as const : undefined;
           const speed = monsterSpeed(m);

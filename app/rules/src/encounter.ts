@@ -18,6 +18,12 @@ export interface Encounter {
   /** Someone has taken a turn: before that, the order just follows initiative from the top. */
   started?: boolean;
   entries: EncounterEntry[];
+  /** When the current turn began (ms since 1970, the laptop's clock), for the turn clock. */
+  turnAt?: number;
+  /** The DM's turn limit in seconds; the clock goes red after it. Missing or 0: no limit. */
+  timer?: number;
+  /** The laptop's clock when this was sent, so phones with a wrong clock still count right. */
+  now?: number;
 }
 
 export const emptyEncounter = (): Encounter => ({ active: false, round: 1, turn: 0, entries: [] });
@@ -29,7 +35,8 @@ export function upsert(e: Encounter, entry: EncounterEntry): Encounter {
   const current = e.entries[e.turn]?.key;
   const entries = sorted([...e.entries.filter((x) => x.key !== entry.key), entry]);
   const turn = e.active && e.started && current ? Math.max(0, entries.findIndex((x) => x.key === current)) : 0;
-  return { active: true, started: e.active && e.started, round: e.active ? e.round : 1, turn, entries };
+  return { active: true, started: e.active && e.started, round: e.active ? e.round : 1, turn, entries,
+    turnAt: e.active && e.turnAt ? e.turnAt : Date.now(), ...(e.timer ? { timer: e.timer } : {}) };
 }
 
 export function removeEntry(e: Encounter, key: string): Encounter {
@@ -47,7 +54,7 @@ export function advance(e: Encounter, dir: 1 | -1 = 1): Encounter {
   let round = e.round;
   if (turn >= e.entries.length) { turn = 0; round += 1; }
   if (turn < 0) { turn = e.entries.length - 1; round = Math.max(1, round - 1); }
-  return { ...e, turn, round, started: true };
+  return { ...e, turn, round, started: true, turnAt: Date.now() };
 }
 
 export const current = (e: Encounter) => (e.active ? e.entries[e.turn] : undefined);

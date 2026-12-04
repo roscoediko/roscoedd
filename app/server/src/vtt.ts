@@ -5,7 +5,7 @@ import { createReadStream, statSync } from "node:fs";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { extname } from "node:path";
 import {
-  defaultGrid, derive, distanceFeet, placeToken, spawn, upsert, exploreFrom, sceneViewers, sightActive, LAYERS, simplify, wallBetween, LIGHTS, type Pt, type Wall, sceneFor, raceSpeed, TEMPLATE_KINDS, current, overlaySize, snap, snapOverlay, TOKEN_COLORS, tokensForEncounter, vttView, freeSquares,
+  defaultGrid, derive, distanceFeet, placeToken, spawn, upsert, exploreFrom, sceneViewers, sightActive, LAYERS, simplify, wallBetween, LIGHTS, type Pt, type Wall, sceneFor, raceSpeed, TEMPLATE_KINDS, current, overlaySize, snap, snapOverlay, TOKEN_COLORS, tokensForEncounter, vttView, freeSquares, monsterFamily, cleanAura,
   type Character, type Encounter, type Template, type GameData, type Layer, type Scene, type Token, type VttState,
 } from "@azeroth/rules";
 import { newId, type Account, type Store } from "./store";
@@ -17,7 +17,7 @@ const UNDO_LABEL: Record<string, string> = {
   addWalls: "adding walls", removeWall: "removing a wall", clearWalls: "clearing walls", fog: "fog", addLight: "placing a light",
   addZone: "a lighting zone", removeZone: "removing a zone", clearZones: "clearing zones", updateScene: "map and grid", vision: "vision settings",
   placeEncounter: "placing the fight", addParty: "placing the party", clearMonsters: "clearing monsters", clearTemplates: "clearing areas",
-  clearDrawings: "clearing drawings", elevate: "a token's height", forgetExplored: "forgetting explored areas", deleteScene: "deleting a map",
+  clearDrawings: "clearing drawings", elevate: "a token's height", aura: "an aura", forgetExplored: "forgetting explored areas", deleteScene: "deleting a map",
 };
 
 export class VttError extends Error {
@@ -249,6 +249,19 @@ export function createVtt({ data, store, broadcast, pushLog, setEncounter }: Dep
         save(v);
         return { ok: true };
       }
+      case "aura": {
+        // An aura: the DM on anything, players on their own token.
+        const s = sceneOf(v, b.sceneId);
+        const t = tokenOf(s, b.tokenId);
+        if (!dm) {
+          const c = t.characterId ? store.getCharacter(t.characterId) : undefined;
+          if (!c || c.owner !== acc.id) throw new VttError(403, "You can only set your own aura.");
+        }
+        const a = cleanAura(b.aura);
+        if (a) t.aura = a; else delete t.aura;
+        save(v);
+        return { ok: true };
+      }
       case "elevate": {
         // Height: the DM for anything, players for their own token.
         const s = sceneOf(v, b.sceneId);
@@ -383,6 +396,17 @@ export function createVtt({ data, store, broadcast, pushLog, setEncounter }: Dep
         s.tokens.push(t);
         save(v);
         return { token: t };
+      }
+      case "monsterImage": {
+        // A picture for a whole family of monsters (every Ghoul), or none.
+        dmOnly();
+        const fam = monsterFamily(String(b.name ?? ""));
+        if (!fam) throw new VttError(400, "Which monsters?");
+        v.monsterImages ??= {};
+        if (typeof b.image === "string" && store.assetPath(b.image)) v.monsterImages[fam] = b.image;
+        else delete v.monsterImages[fam];
+        save(v);
+        return { ok: true, family: fam };
       }
       case "updateToken": {
         dmOnly();

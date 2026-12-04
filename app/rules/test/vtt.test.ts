@@ -175,3 +175,36 @@ describe("explored areas", () => {
     expect([...decodeExplored(encodeExplored(cells, 7, 1), 7, 1)]).toEqual([...cells]);
   });
 });
+
+describe("batch B: family pictures, auras, the turn clock", async () => {
+  const { monsterFamily, cleanAura, vttView, advance } = await import("../src");
+  it("monster families come from the name", () => {
+    expect(monsterFamily("Ghoul 2")).toBe("ghoul");
+    expect(monsterFamily("Defias Thug #12")).toBe("defias thug");
+    expect(monsterFamily("Hogger")).toBe("hogger");
+  });
+  it("a monster without its own picture uses its family's", () => {
+    const s = scene();
+    s.tokens.push({ id: "a", name: "Ghoul 1", x: 0, y: 0, size: 1, layer: "objects", kind: "monster", color: "#000000" });
+    s.tokens.push({ id: "b", name: "Ghoul 2", x: 1, y: 0, size: 1, layer: "objects", kind: "monster", color: "#000000", image: "own.png" });
+    const v = { activeScene: "s", scenes: [s], monsterImages: { ghoul: "ghoul.png" } };
+    const toks = vttView(v, emptyEncounter(), () => undefined, true).scenes[0].tokens;
+    expect(toks.map((t) => t.image)).toEqual(["ghoul.png", "own.png"]);
+    expect(vttView(v, emptyEncounter(), () => undefined, false, "p").monsterImages).toBeUndefined();
+  });
+  it("auras are tidied: 5 ft steps, a real colour, none at 0", () => {
+    expect(cleanAura({ radius: 12, color: "#ABCDEF", label: "  Devotion Aura " })).toEqual({ radius: 10, color: "#abcdef", label: "Devotion Aura" });
+    expect(cleanAura({ radius: 10, color: "red" })?.color).toMatch(/^#/);
+    expect(cleanAura({ radius: 0 })).toBeUndefined();
+    expect(cleanAura(null)).toBeUndefined();
+  });
+  it("each turn starts the clock", () => {
+    let e = upsert(emptyEncounter(), { key: "a", name: "A", init: 15 });
+    expect(e.turnAt).toBeGreaterThan(0);
+    e = upsert({ ...e, timer: 60 }, { key: "b", name: "B", init: 10 });
+    expect(e.timer).toBe(60);
+    const before = e.turnAt!;
+    e = advance({ ...e, turnAt: before - 5000 });
+    expect(e.turnAt!).toBeGreaterThanOrEqual(before);
+  });
+});

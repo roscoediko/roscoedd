@@ -270,7 +270,7 @@ export function createApp(store: Store, data: GameData, webDir: string) {
   });
 
   // ----- initiative tracker
-  const encounterFor = (acc: Account, e: Encounter) => (acc.role === "dm" ? e : publicEncounter(e));
+  const encounterFor = (acc: Account, e: Encounter) => ({ ...(acc.role === "dm" ? e : publicEncounter(e)), now: Date.now() });
   function pushEncounter(e: Encounter) {
     for (const s of sockets) send(s.ws, { type: "encounter", encounter: encounterFor(s.account, e) });
   }
@@ -650,13 +650,19 @@ export function createApp(store: Store, data: GameData, webDir: string) {
           break;
         }
         case "next": e = advance(e, 1); break;
+        // The turn clock: a limit in seconds (0 = none); "restart" starts this turn's clock again.
+        case "timer": {
+          if (b.seconds != null) { const t = Math.max(0, Math.min(600, Math.round(Number(b.seconds) || 0))); if (t) e.timer = t; else delete e.timer; }
+          if (b.restart) e.turnAt = Date.now();
+          break;
+        }
         case "prev": e = advance(e, -1); break;
         case "end": {
           for (const x of e.entries) {
             const ch = x.characterId && store.getCharacter(x.characterId);
             if (ch && ch.state.inCombat) { const r = endCombat(ch, data); store.saveCharacter(r.character); pushCharacter(r.character); }
           }
-          e = emptyEncounter();
+          e = { ...emptyEncounter(), ...(e.timer ? { timer: e.timer } : {}) }; // the turn limit carries over to the next fight
           pushLog(`${acc.name} ends the fight.`, acc.name);
           break;
         }

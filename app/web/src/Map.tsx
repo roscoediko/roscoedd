@@ -4,7 +4,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
-  conditionInfo, derive, distance3d, distanceFeet, fogged, inArea, LIGHTS, lightPreset, simplify, tokenSeen, distToSegment, LAYERS, leavesReach, sceneSquares, templateCells, TEMPLATE_KINDS, tokenFogged, tokensInTemplate, TOKEN_COLORS,
+  AURA_COLORS, AURA_SIZES, conditionInfo, derive, distance3d, monsterFamily, distanceFeet, fogged, inArea, LIGHTS, lightPreset, simplify, tokenSeen, distToSegment, LAYERS, leavesReach, sceneSquares, templateCells, TEMPLATE_KINDS, tokenFogged, tokensInTemplate, TOKEN_COLORS,
   type Layer, type SceneView, type Template, type TemplateKind, type TokenView,
 } from "@azeroth/rules";
 import { call, mediaUrl, tableEvents, uploadPicture } from "./api";
@@ -765,9 +765,27 @@ function Board({ ctx, scene: full, run, onError, screen, aligning, onAligned }: 
   const drawerToken = scene.tokens.find((t) => t.id === drawer);
   const myTokens = scene.tokens.filter(mine);
 
-  const renderToken = (t: TokenView) => {
+  /** Where a token is drawn now: under the finger while dragged (with its group), else where it was dropped. */
+  const tokenAt = (t: TokenView): Pt => {
     const lead = drag && multi.length > 1 && multi.includes(drag.id) && multi.includes(t.id) && drag.id !== t.id ? scene.tokens.find((x) => x.id === drag.id) : undefined;
-    const at = drag?.id === t.id ? drag.at : lead ? { x: t.x + drag!.at.x - lead.x, y: t.y + drag!.at.y - lead.y } : moved[t.id] ?? t;
+    return drag?.id === t.id ? drag.at : lead ? { x: t.x + drag!.at.x - lead.x, y: t.y + drag!.at.y - lead.y } : moved[t.id] ?? t;
+  };
+  // Auras: a soft ring reaching out from the token's edge, under every token.
+  const renderAura = (t: TokenView) => {
+    const a = t.aura!;
+    const at = tokenAt(t);
+    const reach = a.radius / g.feet;
+    const c = toPx({ x: at.x + t.size / 2, y: at.y + t.size / 2 });
+    const r = (t.size / 2 + reach) * g.size;
+    return (
+      <div key={`aura-${t.id}`} className="aura" style={{ left: c.x - r, top: c.y - r, width: r * 2, height: r * 2, ["--ac" as string]: a.color, borderWidth: Math.max(1.5, 2 / view.z) }}
+        title={`${a.label ?? "Aura"}: ${a.radius} ft`}>
+        {a.label && <span className="aura-label" style={{ fontSize: Math.max(9, g.size * 0.22) }}>{a.label}</span>}
+      </div>
+    );
+  };
+  const renderToken = (t: TokenView) => {
+    const at = tokenAt(t);
     const p = toPx(at);
     if (t.kind === "light") {
       // A placed light (only the DM sees the marker; everyone sees its light).
@@ -970,6 +988,7 @@ function Board({ ctx, scene: full, run, onError, screen, aligning, onAligned }: 
         {dm && <button className="small ghost" disabled={!undoNext} onClick={doUndo} title={undoNext ? `Undo ${undoNext} (Ctrl+Z)` : "Nothing to undo"}>↶ Undo{undoNext ? `: ${undoNext}` : ""}</button>}
         {dm && multi.length > 1 && <span className="tag">{multi.length} selected · drag one to move them all <button className="link" onClick={() => setMulti([])} aria-label="Clear selection">✕</button></span>}
         {!dm && myTokens.length > 0 && <HeightControl t={myTokens[0]} set={(elevation) => run({ op: "elevate", sceneId: scene.id, tokenId: myTokens[0].id, elevation })} />}
+        {!dm && myTokens.length > 0 && <AuraControl t={myTokens[0]} set={(aura) => run({ op: "aura", sceneId: scene.id, tokenId: myTokens[0].id, aura })} />}
         {target && <span className="tag">🎯 {target} <button className="link" onClick={() => setTarget("")} aria-label="Clear target">✕</button></span>}
       </div>}
 
@@ -982,6 +1001,7 @@ function Board({ ctx, scene: full, run, onError, screen, aligning, onAligned }: 
           {tokens.filter((t) => t.layer === "map").map((t) => renderToken(t))}
           <DrawingsLayer scene={scene} drawings={(scene.drawings ?? []).filter((d) => d.layer === "map")} />
           {g.show && <GridLines scene={scene} />}
+          {tokens.filter((t) => t.layer !== "map" && t.aura).map(renderAura)}
           {tokens.filter((t) => t.layer !== "map").map((t) => renderToken(t))}
           <DrawingsLayer scene={scene} drawings={(scene.drawings ?? []).filter((d) => d.layer !== "map")} />
 
@@ -1085,6 +1105,25 @@ function tokenTitle(t: TokenView) {
   return parts.join(" · ");
 }
 
+/** An aura round a token: how far it reaches, its colour and a name (Devotion Aura, a totem, Consecration). */
+function AuraControl({ t, set }: { t: TokenView; set: (aura: Record<string, unknown> | null) => unknown }) {
+  const a = t.aura;
+  const [label, setLabel] = useState(a?.label ?? "");
+  useEffect(() => setLabel(t.aura?.label ?? ""), [t.id, t.aura?.label]);
+  return (
+    <span className="row wrap small aura-ctl">
+      <label className="row small">Aura
+        <select value={a?.radius ?? 0} onChange={(e) => set(Number(e.target.value) ? { ...(a ?? {}), color: a?.color ?? AURA_COLORS[0], label: label || undefined, radius: Number(e.target.value) } : null)} aria-label="Aura size">
+          <option value={0}>None</option>
+          {AURA_SIZES.map((r) => <option key={r} value={r}>{r} ft</option>)}
+        </select>
+      </label>
+      {a && AURA_COLORS.map((col) => <button key={col} className={`swatch mini ${a.color === col ? "on" : ""}`} style={{ background: col }} onClick={() => set({ ...a, color: col })} aria-label={`Aura colour ${col}`} />)}
+      {a && <input className="aura-name" value={label} placeholder="Name (Devotion Aura)" onChange={(e) => setLabel(e.target.value)} onBlur={() => label !== (a.label ?? "") && set({ ...a, label })} aria-label="Aura name" />}
+    </span>
+  );
+}
+
 /** Height up and down in 5 ft steps; quick taps add up even before the map catches up. */
 function HeightControl({ t, set, label }: { t: TokenView; set: (elevation: number) => unknown; label?: string }) {
   const [draft, setDraft] = useState<number | null>(null);
@@ -1101,7 +1140,22 @@ function HeightControl({ t, set, label }: { t: TokenView; set: (elevation: numbe
   );
 }
 
-function TokenBody({ t }: { t: TokenView; size: number }) {
+/** Ring colours for conditions, so a glance at the map shows who's poisoned or stunned (buffs are blue). */
+const RING: Record<string, string> = {
+  poisoned: "#4caf50", stunned: "#ffeb3b", paralyzed: "#fdd835", frightened: "#9c27b0", charmed: "#ff6fb5",
+  restrained: "#8d6e63", grappled: "#a1887f", prone: "#9e9e9e", blinded: "#212121", deafened: "#607d8b",
+  incapacitated: "#ff9800", unconscious: "#b71c1c", invisible: "#e0f7fa", taunted: "#ff5722", "locked-out": "#7e57c2", exhaustion: "#795548",
+  stealthed: "#263238",
+};
+const ringColor = (c: string) => RING[c] ?? "#42a5f5"; // armours and other buffs
+/** Concentric rings, one per condition (the first four). */
+function statusRings(conds: string[] | undefined, px: number): string | undefined {
+  if (!conds?.length) return undefined;
+  const w = Math.max(2, px * 0.05);
+  return [...conds.slice(0, 4).map((c, i) => `0 0 0 ${w * (i + 1)}px ${ringColor(c)}`), "0 2px 6px rgba(0,0,0,.6)"].join(", ");
+}
+
+function TokenBody({ t, size }: { t: TokenView; size: number }) {
   const hpPct = t.hp != null && t.hpMax ? Math.max(0, Math.min(100, (t.hp / t.hpMax) * 100)) : null;
   const resPct = t.resource && t.resource.max ? Math.max(0, Math.min(100, (t.resource.value / t.resource.max) * 100)) : null;
   return (
@@ -1112,12 +1166,12 @@ function TokenBody({ t }: { t: TokenView; size: number }) {
           {resPct != null && <i className={`tbar ${t.resource!.kind}`}><b style={{ width: `${resPct}%` }} /></i>}
         </div>
       )}
-      <div className="tface">
+      <div className="tface" style={t.conditions?.length ? { boxShadow: statusRings(t.conditions, size) } : undefined}>
         {t.image ? <img src={mediaUrl(t.image)} alt="" draggable={false} /> : <span>{initials(t.name)}</span>}
         {t.status === "down" && <em className="down-x">✕</em>}
       </div>
       {t.conditions && t.conditions.length > 0 && (
-        <div className="tconds">{t.conditions.slice(0, 4).map((c) => <i key={c} title={conditionInfo(c)?.name ?? c}>{(conditionInfo(c)?.name ?? c).slice(0, 2)}</i>)}</div>
+        <div className="tconds">{t.conditions.slice(0, 4).map((c) => <i key={c} title={conditionInfo(c)?.name ?? c} style={{ borderColor: ringColor(c) }}>{(conditionInfo(c)?.name ?? c).slice(0, 2)}</i>)}</div>
       )}
       <div className="tname">{t.name}</div>
     </>
@@ -1279,12 +1333,34 @@ function InitiativeStrip({ ctx, scene, onFocus, controls }: { ctx: Ctx; scene: S
         const status = (x as { status?: string }).status ?? (x.monster ? (x.monster.hpCurrent <= 0 ? "down" : x.monster.hpCurrent <= x.monster.hp / 2 ? "bloodied" : "") : "");
         return (
           <button key={x.key} className={`init-chip ${i === e.turn ? "now" : ""} ${status}`} onClick={() => t && onFocus(t)} title={t ? "Show on the map" : "Not on this map"}>
-            <b>{x.init}</b> {x.name}
+            <b>{x.init}</b> {x.name}{i === e.turn && e.turnAt ? <TurnClock e={e} /> : null}
           </button>
         );
       })}
       {dm && <button className="small" onClick={() => call("/encounter", "POST", { op: "next" })}>Next turn ▶</button>}
+      {dm && (
+        <select className="small" value={e.timer ?? 0} onChange={(ev) => call("/encounter", "POST", { op: "timer", seconds: Number(ev.target.value) })} aria-label="Turn limit" title="The clock goes red after this">
+          <option value={0}>⏱ No limit</option>
+          {[30, 60, 90, 120, 180].map((s) => <option key={s} value={s}>⏱ {s < 60 ? `${s} s` : `${s / 60} min`}</option>)}
+        </select>
+      )}
     </div>
+  );
+}
+
+/** How long this turn has run (by the laptop's clock), red once past the DM's limit. */
+function TurnClock({ e }: { e: NonNullable<Ctx["encounter"]> }) {
+  const [, tick] = useState(0);
+  useEffect(() => { const id = setInterval(() => tick((n) => n + 1), 1000); return () => clearInterval(id); }, []);
+  // The laptop's clock can differ from this phone's: count from when the update arrived.
+  const skew = useMemo(() => (e.now ? e.now - Date.now() : 0), [e.now, e.turnAt]);
+  const secs = Math.max(0, Math.floor((Date.now() + skew - (e.turnAt ?? 0)) / 1000));
+  const over = !!e.timer && secs > e.timer;
+  const left = e.timer ? e.timer - secs : null;
+  return (
+    <span className={`turn-clock ${over ? "over" : left != null && left <= 10 ? "soon" : ""}`} title={e.timer ? `Turn limit ${e.timer} s` : "This turn so far"}>
+      {Math.floor(secs / 60)}:{String(secs % 60).padStart(2, "0")}
+    </span>
   );
 }
 
@@ -1312,6 +1388,10 @@ function Drawer({ ctx, t, target, onClose }: { ctx: Ctx; t: TokenView; target: s
 function TokenPanel({ ctx, scene, t, run, onOpen, onClose }: {
   ctx: Ctx; scene: SceneView; t: TokenView; run: (b: Record<string, unknown>) => Promise<boolean>; onOpen: () => void; onClose: () => void;
 }) {
+  // Its family's picture (every Ghoul): the token shows it unless it has its own.
+  const fam = t.kind === "monster" ? monsterFamily(t.name) : "";
+  const famName = t.name.replace(/\s*#?\d+$/, "").trim();
+  const famImage = fam ? ctx.vtt?.monsterImages?.[fam] : undefined;
   const [name, setName] = useState(t.name);
   useEffect(() => setName(t.name), [t.id, t.name]);
   const patch = (p: Record<string, unknown>) => run({ op: "updateToken", sceneId: scene.id, tokenId: t.id, patch: p });
@@ -1346,6 +1426,7 @@ function TokenPanel({ ctx, scene, t, run, onOpen, onClose }: {
       </div>
       <div className="row wrap">
         <HeightControl t={t} label="Height" set={(elevation) => run({ op: "elevate", sceneId: scene.id, tokenId: t.id, elevation })} />
+        <AuraControl t={t} set={(aura) => run({ op: "aura", sceneId: scene.id, tokenId: t.id, aura })} />
         <label className="row small" title="Don't snap to the squares"><input type="checkbox" checked={!!t.free} onChange={(e) => patch({ free: e.target.checked })} /> Free placement</label>
       </div>
       <div className="row wrap swatches">
@@ -1360,7 +1441,19 @@ function TokenPanel({ ctx, scene, t, run, onOpen, onClose }: {
             try { await patch({ image: await uploadPicture(f) }); } finally { setBusy(false); }
           }} />
         </label>
-        {t.image && <button className="small ghost" onClick={() => patch({ image: null })}>Remove picture</button>}
+        {t.image && t.image !== famImage && <button className="small ghost" onClick={() => patch({ image: null })}>Remove picture</button>}
+        {t.kind === "monster" && fam && (
+          <label className="button small" title={`Every ${famName} on every map uses it, unless it has its own`}>{famImage ? `Change picture for every ${famName}` : `Picture for every ${famName}`}
+            <input type="file" accept="image/*" hidden onChange={async (e) => {
+              const f = e.target.files?.[0];
+              if (!f) return;
+              setBusy(true);
+              try { await run({ op: "monsterImage", name: fam, image: await uploadPicture(f) }); } finally { setBusy(false); }
+            }} />
+          </label>
+        )}
+        {t.kind === "monster" && t.image && t.image !== famImage && fam && <button className="small" onClick={() => run({ op: "monsterImage", name: fam, image: t.image })}>Use it for every {famName}</button>}
+        {famImage && <button className="small ghost" onClick={() => run({ op: "monsterImage", name: fam, image: null })}>No picture for every {famName}</button>}
         {(t.kind !== "object") && <button className="small" onClick={onOpen}>{t.kind === "monster" ? "Monster card" : "Combat page"}</button>}
         <button className="small danger" onClick={() => confirm(`Remove ${t.name} from the map?`) && run({ op: "removeToken", sceneId: scene.id, tokenId: t.id }).then(onClose)}>Remove</button>
       </div>

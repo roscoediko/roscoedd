@@ -4,7 +4,7 @@
 // Prints PASS/FAIL per check and exits non-zero if anything failed.
 
 import { spawn } from "node:child_process";
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
@@ -842,6 +842,44 @@ await part("Shortcuts, groups, height and undo", async () => {
   await ana.locator(".height-ctl button[aria-label=Lower]").click();
   await ana.locator(".height-ctl button[aria-label=Lower]").click();
   check("…and lands again", await until(async () => (await ana.locator(".elev-badge").count()) === 0));
+});
+
+await part("Turn clock, nudges, auras, family pictures, rings", async () => {
+  const enc = async () => (await api("/encounter", dmTok)).encounter;
+  check("a fight is on", (await enc()).active === true);
+  await dm.selectOption('select[aria-label="Turn limit"]', "30");
+  check("the DM sets a turn limit; the clock shows for everyone", await until(async () => (await ana.locator(".init-chip.now .turn-clock").count()) === 1 && (await dm.locator(".init-chip.now .turn-clock").count()) === 1));
+  // Step the turns until Ana is next: she gets a heads-up, then her turn.
+  for (let i = 0; i < 12; i++) {
+    const e = await enc();
+    if (e.entries[(e.turn + 1) % e.entries.length].characterId === anaChar.id) break;
+    await api("/encounter", dmTok, "POST", { op: "next" });
+  }
+  await api("/encounter", dmTok, "POST", { op: "next" });
+  await api("/encounter", dmTok, "POST", { op: "prev" });
+  check("the player hears they're up next", await until(async () => (await ana.locator(".toast", { hasText: "up next" }).count()) === 1));
+  await api("/encounter", dmTok, "POST", { op: "next" });
+  check("…then that it's their turn", await until(async () => (await ana.locator(".toast", { hasText: "Your turn" }).count()) === 1));
+  await dm.selectOption('select[aria-label="Turn limit"]', "0");
+  // A player puts up an aura round their own token.
+  await ana.selectOption('.aura-ctl select[aria-label="Aura size"]', "10");
+  check("a player's aura shows round their token", await until(async () => (await ana.locator(".aura").count()) === 1
+    && (await sceneNamed("Cellar")).tokens.find((t) => t.characterId === anaChar.id)?.aura?.radius === 10));
+  const aura = await ana.locator(".aura").boundingBox(), tok = await ana.locator(".token", { hasText: "Ana Human" }).boundingBox();
+  check("…5 squares across for a 10 ft aura on a 1-square token", Math.abs(aura.width / tok.width - 5) < 0.4, `${(aura.width / tok.width).toFixed(2)}`);
+  await ana.selectOption('.aura-ctl select[aria-label="Aura size"]', "0");
+  check("…and comes down", await until(async () => (await ana.locator(".aura").count()) === 0));
+  // A picture for every Rat.
+  const png = readFileSync(join(appDir, "e2e", "maps", "cave-pool.png"));
+  const file = (await (await fetch(B + "/api/vtt/asset", { method: "POST", headers: { authorization: `Bearer ${dmTok}`, "content-type": "image/png" }, body: png })).json()).file;
+  await api("/vtt", dmTok, "POST", { op: "monsterImage", name: "Rat", image: file });
+  check("one picture for the whole family", await until(async () => (await dm.locator(".token.monster", { hasText: "Rat" }).locator(".tface img").count()) >= 1));
+  await api("/vtt", dmTok, "POST", { op: "monsterImage", name: "Rat", image: null });
+  // A poisoned monster wears a green ring.
+  const rat = (await enc()).entries.find((x) => x.monster && x.name.startsWith("Rat"));
+  await api("/encounter", dmTok, "POST", { op: "monster", key: rat.key, condition: "poisoned" });
+  check("conditions show as coloured rings", await until(async () => ((await dm.locator(".token.monster", { hasText: "Rat" }).locator(".tface").getAttribute("style")) ?? "").includes("76, 175, 80")));
+  await api("/encounter", dmTok, "POST", { op: "monster", key: rat.key, condition: "poisoned" });
 });
 
 await part("Big screen", async () => {
