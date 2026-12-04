@@ -672,3 +672,5 @@ table.renown td { padding: 6px 4px; border-bottom: 1px solid var(--line); vertic
   .rules-text h1, .rules-text h2, .rules-text h3, .rules-text h4 { scroll-margin-top: calc(var(--top-h, 60px) + 90px); }
   .rules-text img { max-width: 45%; }
 }
+.move-confirm { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 40; max-width: min(420px, calc(100vw - 32px)); box-shadow: 0 8px 30px rgba(0,0,0,.5); border-color: var(--gold); }
+.move-confirm p { margin: 0 0 6px; }

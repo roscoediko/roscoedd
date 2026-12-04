@@ -561,6 +561,26 @@ describe("the tabletop", () => {
     expect((await mine()).turnStart).toMatchObject({ ft: 15, diag: 2 });
     await call("/vtt", bo, "POST", { op: "move", sceneId: scene, tokenId: bot.id, x: bot.x + 2 * dx, y: bot.y + dy });
     expect((await mine()).turnStart).toMatchObject({ ft: 20, diag: 2 });
+    // Up to their speed: 10 ft are left, so a 15-ft move is refused (and the token stays put).
+    const before = await mine();
+    const far = await call("/vtt", bo, "POST", { op: "move", sceneId: scene, tokenId: bot.id, x: before.x - 3 * dx, y: before.y });
+    expect(far.status).toBe(409);
+    expect(far.json.error).toMatch(/15 ft, and you have 10 ft of movement left.*Dash/);
+    expect(await mine()).toMatchObject({ x: before.x, y: before.y });
+    // The Dash action adds their speed again for the rest of the turn.
+    expect((await call("/vtt", ana, "POST", { op: "dash", sceneId: scene, tokenId: bot.id })).status).toBe(403);
+    expect((await call("/vtt", bo, "POST", { op: "dash", sceneId: scene, tokenId: bot.id })).status).toBe(200);
+    expect((await mine()).turnStart.dash).toBe(1);
+    expect((await call("/vtt", bo, "POST", { op: "move", sceneId: scene, tokenId: bot.id, x: before.x - 3 * dx, y: before.y })).status).toBe(200);
+    expect((await mine()).turnStart.ft).toBe(35);
+    // Someone else in the fight can't move before their turn comes; the DM can always move anyone.
+    await call(`/characters/${anaChar}/action`, ana, "POST", { type: "startCombat", initiative: 2 });
+    const ant = (await call("/vtt", dm)).json.vtt.scenes.find((x: any) => x.id === scene).tokens.find((t: any) => t.characterId === anaChar);
+    const wait = await call("/vtt", ana, "POST", { op: "move", sceneId: scene, tokenId: ant.id, x: ant.x === 0 ? 1 : ant.x - 1, y: ant.y });
+    expect(wait.status).toBe(409);
+    expect(wait.json.error).toMatch(/isn't your turn/);
+    expect((await call("/vtt", dm, "POST", { op: "move", sceneId: scene, tokenId: ant.id, x: ant.x === 0 ? 1 : ant.x - 1, y: ant.y })).status).toBe(200);
+    await call("/encounter", dm, "POST", { op: "end" }); // out of the fight, players move freely again
   });
   it("a player's portrait goes on the sheet and on their token; their own token picture wins", async () => {
     const png = Buffer.from("89504e470d0a1a0a0000000d4948445200000001000000010806000000", "hex");

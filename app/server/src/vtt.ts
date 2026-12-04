@@ -81,6 +81,19 @@ export function createVtt({ data, store, broadcast, pushLog, setEncounter, saveC
       darkvision: s.racial.senses.some((x) => /darkvision/i.test(x)) ? Number(s.racial.senses.find((x) => /darkvision/i.test(x))!.match(/\d+/)?.[0] ?? 60) : 0,
     };
   };
+  /** In a fight a player moves on their own turn, up to their speed (more after a Dash). Out of a fight, anywhere. */
+  function movementCheck(s: Scene, t: Token, from: { x: number; y: number }, to: { x: number; y: number }) {
+    const e = store.getEncounter();
+    if (!t.characterId || !e.active || !e.entries.some((x) => x.characterId === t.characterId)) return;
+    if (to.x === from.x && to.y === from.y) return;
+    if (!t.turnStart) throw new VttError(409, "It isn't your turn: you can move when your turn comes.");
+    const speed = bars(t.characterId)?.speed ?? 30;
+    const allowed = speed * (1 + (t.turnStart.dash ?? 0));
+    const used = t.turnStart.ft ?? 0;
+    const cost = distanceFeet(from, to, s.grid.feet, t.turnStart.diag ?? 0);
+    if (used + cost > allowed)
+      throw new VttError(409, `That's ${cost} ft, and you have ${Math.max(0, allowed - used)} ft of movement left this turn.${(t.turnStart.dash ?? 0) ? "" : " Take the Dash action to move farther."}`);
+  }
   const viewFor = (acc: Account) => vttView(store.getVtt(), store.getEncounter(), bars, acc.role === "dm", acc.id);
 
   // Many changes can land at once (a party rest saves every character): send one update.
@@ -356,6 +369,20 @@ export function createVtt({ data, store, broadcast, pushLog, setEncounter, saveC
         save(v);
         return { ok: true };
       }
+      case "dash": {
+        // A player takes the Dash action on their turn: their speed counts again for the rest of the turn.
+        const s = sceneOf(v, b.sceneId);
+        const t = tokenOf(s, b.tokenId);
+        if (!dm) {
+          const c = t.characterId ? store.getCharacter(t.characterId) : undefined;
+          if (!c || c.owner !== acc.id) throw new VttError(403, "You can only Dash with your own token.");
+        }
+        if (!t.turnStart) throw new VttError(409, "You can Dash on your turn.");
+        if ((t.turnStart.dash ?? 0) >= 2) throw new VttError(409, "That's already two Dashes this turn.");
+        t.turnStart.dash = (t.turnStart.dash ?? 0) + 1;
+        save(v);
+        return { ok: true };
+      }
       case "move": {
         const s = sceneOf(v, b.sceneId);
         const t = tokenOf(s, b.tokenId);
@@ -371,7 +398,9 @@ export function createVtt({ data, store, broadcast, pushLog, setEncounter, saveC
           Object.assign(t, snapOverlay(s, Number(b.x), Number(b.y), t.w ?? 1, t.h ?? 1));
         } else {
           const from = { x: t.x, y: t.y };
-          Object.assign(t, placeToken(s, t, Number(b.x), Number(b.y)));
+          const to = placeToken(s, t, Number(b.x), Number(b.y));
+          if (!dm) movementCheck(s, t, from, to);
+          Object.assign(t, to);
           // Movement this turn adds up every move (there and back counts twice).
           if (t.turnStart) {
             // Diagonals alternate 5 and 10 ft across the whole turn, not just this move.

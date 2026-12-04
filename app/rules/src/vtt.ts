@@ -41,7 +41,7 @@ export interface Token {
   /** Stacking order within its layer: higher is on top. */
   z?: number;
   /** Where this creature started its turn (for "moved 20 of 30 ft"); set when its turn begins. */
-  turnStart?: { x: number; y: number; round: number; ft?: number; diag?: number };
+  turnStart?: { x: number; y: number; round: number; ft?: number; diag?: number; /** Dash actions taken this turn: each adds the creature's speed. */ dash?: number };
   /** Height above the ground in feet (flying, a ledge); negative for below (a pit). */
   elevation?: number;
   /** Placed freely, not snapped to the squares (rubble, a big monster off-grid). */

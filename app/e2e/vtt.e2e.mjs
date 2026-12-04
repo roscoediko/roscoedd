@@ -97,6 +97,10 @@ async function drag(page, a, b, steps = 8) {
   await page.mouse.down();
   await page.mouse.move(b.x, b.y, { steps });
   await page.mouse.up();
+  // A player moving on their own turn in a fight confirms the move.
+  await page.waitForSelector(".move-confirm", { timeout: 400 }).catch(() => {});
+  const ok = page.locator(".move-confirm button.primary").first();
+  if (await ok.count()) await ok.click();
   await wait(350);
 }
 const tool = (page, label) => page.locator(".map-tools .seg button", { hasText: label }).first().click();
@@ -488,8 +492,24 @@ await part("Movement this turn and opportunity attacks", async () => {
   main = await sceneNamed("Cellar");
   const me2 = main.tokens.find((t) => t.characterId === anaChar.id);
   const far = await at(ana, main, Math.min(15, me2.x + 6.5) , me2.y + 0.5);
-  await drag(ana, await at(ana, main, me2.x + 0.5, me2.y + 0.5), far);
-  check("every move this turn adds up (15 + 30 = 45 ft), and past their speed it turns red", await until(async () => (await ana.locator(".move-badge.over").textContent()) === "45 / 30 ft"), await ana.locator(".move-badge").textContent());
+  const from2 = await at(ana, main, me2.x + 0.5, me2.y + 0.5);
+  await ana.mouse.move(from2.x, from2.y); await ana.mouse.down(); await ana.mouse.move(far.x, far.y, { steps: 8 }); await ana.mouse.up();
+  // Past their speed: the move waits, and the map offers the Dash action instead.
+  check("a move past their speed asks first and offers the Dash", await until(async () => /farther than the 15 ft you have left/.test(await ana.locator(".move-confirm").innerText()) && (await ana.locator(".move-confirm button", { hasText: "Dash and move" }).count()) === 1));
+  check("…with no plain Move button", (await ana.locator(".move-confirm button", { hasText: /^Move$/ }).count()) === 0);
+  await ana.locator(".move-confirm button", { hasText: "Dash and move" }).click();
+  check("every move this turn adds up (15 + 30 = 45 ft) against their doubled speed after the Dash", await until(async () => (await ana.locator(".move-badge").textContent()) === "45 / 60 ft"), await ana.locator(".move-badge").textContent());
+  check("the token really moved", await until(async () => (await sceneNamed("Cellar")).tokens.find((t) => t.characterId === anaChar.id).x !== me2.x));
+  // Cancel puts the token back where it was.
+  main = await sceneNamed("Cellar");
+  const me3 = main.tokens.find((t) => t.characterId === anaChar.id);
+  const a3 = await at(ana, main, me3.x + 0.5, me3.y + 0.5), b3 = await at(ana, main, me3.x + 0.5, me3.y + 1.5);
+  await ana.mouse.move(a3.x, a3.y); await ana.mouse.down(); await ana.mouse.move(b3.x, b3.y, { steps: 6 }); await ana.mouse.up();
+  await until(() => ana.locator(".move-confirm").isVisible());
+  await ana.locator(".move-confirm button", { hasText: "Cancel" }).click();
+  await wait(400);
+  const me4 = (await sceneNamed("Cellar")).tokens.find((t) => t.characterId === anaChar.id);
+  check("Cancel leaves the token where it was", me4.x === me3.x && me4.y === me3.y && (await ana.locator(".move-badge").textContent()) === "45 / 60 ft");
 });
 
 await part("Fog of war: all four ways to draw it", async () => {

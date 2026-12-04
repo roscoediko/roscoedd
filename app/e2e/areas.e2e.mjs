@@ -97,6 +97,10 @@ async function drag(page, a, b, steps = 8) {
   await page.mouse.down();
   await page.mouse.move(b.x, b.y, { steps });
   await page.mouse.up();
+  // A player moving on their own turn in a fight confirms the move.
+  await page.waitForSelector(".move-confirm", { timeout: 400 }).catch(() => {});
+  const ok = page.locator(".move-confirm button.primary").first();
+  if (await ok.count()) await ok.click();
   await wait(350);
 }
 const tool = (page, label) => page.locator(".map-tools .seg button", { hasText: label }).first().click();

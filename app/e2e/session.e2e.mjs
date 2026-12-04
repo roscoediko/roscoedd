@@ -403,7 +403,6 @@ async function attackWindow(pc, m, opts = {}) {
 
 const resOf = async (pc) => (await getChar(pc)).state.resource;
 const turnStarts = {}; // player → { res, hp } at the end of their last turn, for start-of-turn checks
-const regenSeen = {}; // player → how many Troll Regeneration lines their table log showed
 
 async function playerTurn(pc, round, label) {
   const p = P[pc.player];
@@ -412,10 +411,18 @@ async function playerTurn(pc, round, label) {
     if (await p.locator(".drawer").count()) await p.locator(".drawer button[aria-label=Close]").first().click();
     await p.locator("button", { hasText: "Fit" }).first().click().catch(() => {});
     await wait(200);
+    // On a phone the token can sit below the bottom of the screen: bring it into view before dragging it.
+    await p.locator(".token", { hasText: pc.name }).first().scrollIntoViewIfNeeded().catch(() => {});
+    await p.evaluate(() => window.scrollBy(0, 150)).catch(() => {});
+    await wait(150);
     const s = (await vtt(tokens[pc.player])).scenes[0];
     const t = s.tokens.find((x) => x.characterId === chars[pc.player].id);
     const a = await at(p, s, t.x + 0.5, t.y + 0.5), b = await at(p, s, t.x + 2.5, t.y - 1.5);
     await p.mouse.move(a.x, a.y); await p.mouse.down(); await p.mouse.move(b.x, b.y, { steps: 8 }); await p.mouse.up();
+    // On their turn in a fight, the move waits for the player to confirm it, showing what's left of their speed.
+    const ask = await until(() => p.locator(".move-confirm").isVisible(), 3000);
+    check(`${pc.name}: the map asks to confirm the move`, ask && /Move .* 15 ft\?/.test(await p.locator(".move-confirm").innerText()), ask ? (await p.locator(".move-confirm").innerText()).slice(0, 120) : "no prompt");
+    if (ask) await p.locator(".move-confirm button", { hasText: /^Move$/ }).click();
     const moved = await until(async () => { const x = (await vtt(tokens[pc.player])).scenes[0].tokens.find((y) => y.id === t.id); return x.x === t.x + 2 && x.y === t.y - 2 && x; });
     check(`${pc.name} moves 2 squares diagonally on the map`, !!moved, moved ? "" : await shot(p, `move-fail-${pc.classId}`));
     const ft = await until(async () => (await p.locator(".token", { hasText: pc.name }).locator(".move-badge").first().textContent()) || false, 2000);
@@ -436,9 +443,9 @@ async function playerTurn(pc, round, label) {
     }
     // Troll Regeneration: the table log says so as the turn starts (allies may have healed them meanwhile).
     if (pc.race === "Troll" && last.hp > 0 && last.hp <= last.hpMax / 2) {
-      const n = (await p.locator("text=/regenerates 1 HP \\(Troll Regeneration\\)/").count());
-      check(`${label}: ${pc.name} regenerates 1 HP at the start of the turn while Bloodied`, n > (regenSeen[pc.player] ?? 0), `${n} in the table log`);
-      regenSeen[pc.player] = n;
+      // The character's own log since their last turn ended (the on-screen log keeps only recent lines, so counting it misleads).
+      const line = c.state.log.find((l) => l.at >= last.at - 1000 && /regenerates 1 HP \(Troll Regeneration\)/.test(l.text));
+      check(`${label}: ${pc.name} regenerates 1 HP at the start of the turn while Bloodied`, !!line, (c.state.log.slice(-4).map((l) => l.text).join(" | ")).slice(0, 200));
     }
   }
   if (c.state.hp <= 0) {
@@ -447,7 +454,7 @@ async function playerTurn(pc, round, label) {
     say(`${pc.name} is down and rolls a death save: ${t}.`);
     const cDown = await getChar(pc);
     await d.locator("button", { hasText: "End turn" }).click();
-    turnStarts[pc.player] = { res: cDown.state.resource, spent: false, hp: cDown.state.hp, hpMax: (last?.hpMax ?? 0) };
+    turnStarts[pc.player] = { at: Date.now(), res: cDown.state.resource, spent: false, hp: cDown.state.hp, hpMax: (last?.hpMax ?? 0) };
     await wait(300);
     return;
   }
@@ -493,7 +500,7 @@ async function playerTurn(pc, round, label) {
       say(`${pc.name} casts ${pc.heal} on ${hurt.x.name}: +${healed} HP (${hp0} → ${after?.state.hp}); Mana ${r0} → ${r1}.`);
       const hpEnd = (await getChar(pc)).state.hp;
       await d.locator("button", { hasText: "End turn" }).click();
-      turnStarts[pc.player] = { res: r1, spent: r1 < resStart, hp: hpEnd, hpMax: before.hpMax };
+      turnStarts[pc.player] = { at: Date.now(), res: r1, spent: r1 < resStart, hp: hpEnd, hpMax: before.hpMax };
       await wait(300);
       return;
     }
@@ -551,7 +558,7 @@ async function playerTurn(pc, round, label) {
   // Read before ending the turn: the app gives Spirit Regeneration as the turn ends.
   const cEnd = await getChar(pc);
   await d.locator("button", { hasText: "End turn" }).click();
-  turnStarts[pc.player] = { res: cEnd.state.resource, spent: cEnd.state.resource < resStart, hp: cEnd.state.hp, hpMax: before.hpMax };
+  turnStarts[pc.player] = { at: Date.now(), res: cEnd.state.resource, spent: cEnd.state.resource < resStart, hp: cEnd.state.hp, hpMax: before.hpMax };
   await wait(300);
 }
 

@@ -289,6 +289,9 @@ function Board({ ctx, scene: full, run, onError, screen, aligning, onAligned }: 
   const casting = usePendingCast();
   const [castAt, setCastAt] = useState<Pt | null>(null);
   const [warning, setWarning] = useState("");
+  /** A player's move on their turn, waiting for them to confirm it. */
+  const [confirmMove, setConfirmMove] = useState<{ id: string; name: string; cost: number; used: number; speed: number; dash: number; commit: () => unknown } | null>(null);
+  const cancelMove = (id: string) => { setConfirmMove(null); setMoved((m) => { const n = { ...m }; delete n[id]; return n; }); };
   // The DM's group selection (Shift-click tokens, or Shift-drag a box), moved together.
   const [multi, setMulti] = useState<string[]>([]);
   const [boxSel, setBoxSel] = useState<{ a: Pt; b: Pt } | null>(null);
@@ -747,18 +750,25 @@ function Board({ ctx, scene: full, run, onError, screen, aligning, onAligned }: 
           : t.free ? { x: Math.max(0, Math.min(sq.cols - t.size, f(drag.at.x))), y: Math.max(0, Math.min(sq.rows - t.size, f(drag.at.y))) }
           : { x: Math.max(0, Math.min(sq.cols - t.size, Math.round(drag.at.x))), y: Math.max(0, Math.min(sq.rows - t.size, Math.round(drag.at.y))) };
         setMoved((m) => ({ ...m, [t.id]: to }));
-        // Leaving an enemy's reach: they may make an opportunity attack.
-        if (t.kind === "character" || t.kind === "monster") {
-          const from = moved[t.id] ?? t;
-          const threats = leavesReach(t, from, to, scene.tokens);
-          if (threats.length) {
-            const text = `${t.name} moves out of ${threats.map((x) => x.name).join(" and ")}'s reach: opportunity attack?`;
-            setWarning(text);
-            setTimeout(() => setWarning((w) => (w === text ? "" : w)), 6000);
-            ctx.say(text);
+        const from = moved[t.id] ?? t;
+        const commit = () => {
+          // Leaving an enemy's reach: they may make an opportunity attack.
+          if (t.kind === "character" || t.kind === "monster") {
+            const threats = leavesReach(t, from, to, scene.tokens);
+            if (threats.length) {
+              const text = `${t.name} moves out of ${threats.map((x) => x.name).join(" and ")}'s reach: opportunity attack?`;
+              setWarning(text);
+              setTimeout(() => setWarning((w) => (w === text ? "" : w)), 6000);
+              ctx.say(text);
+            }
           }
-        }
-        op({ op: "move", sceneId: scene.id, tokenId: t.id, ...to }).catch((err) => { onError((err as Error).message); setMoved((m) => { const n = { ...m }; delete n[t.id]; return n; }); });
+          return op({ op: "move", sceneId: scene.id, tokenId: t.id, ...to }).catch((err) => { onError((err as Error).message); setMoved((m) => { const n = { ...m }; delete n[t.id]; return n; }); });
+        };
+        // A player's own turn in a fight: confirm the move, up to their speed (or Dash for more).
+        if (!dm && t.kind === "character" && t.turnStart && (to.x !== t.x || to.y !== t.y)) {
+          const cost = distanceFeet(t, to, g.feet, t.turnStart.diag ?? 0);
+          setConfirmMove({ id: t.id, name: t.name, cost, used: t.turnStart.ft ?? 0, speed: t.speed ?? 30, dash: t.turnStart.dash ?? 0, commit });
+        } else commit();
       }
       setDrag(null);
       return;
@@ -912,7 +922,8 @@ function Board({ ctx, scene: full, run, onError, screen, aligning, onAligned }: 
           const done = t.turnStart.ft ?? 0;
           const ft = done + (drag?.id === t.id || moved[t.id] ? distanceFeet(t, at, g.feet, t.turnStart.diag ?? 0) : 0);
           const speed = t.speed ?? 30;
-          return <span className={`move-badge ${ft > speed ? "over" : ""}`} title={ft > speed ? "Further than their speed: Dash, or check with the DM" : "Moved this turn"}>{ft} / {speed} ft</span>;
+          const allowed = speed * (1 + (t.turnStart.dash ?? 0));
+          return <span className={`move-badge ${ft > allowed ? "over" : ""}`} title={ft > allowed ? "Further than their speed: Dash, or check with the DM" : t.turnStart.dash ? "Moved this turn (Dashed)" : "Moved this turn"}>{ft} / {allowed} ft</span>;
         })()}
       </div>
     );
@@ -1161,6 +1172,28 @@ function Board({ ctx, scene: full, run, onError, screen, aligning, onAligned }: 
       </div>
 
       {warning && <div className="map-warning" role="status">⚠ {warning}</div>}
+      {confirmMove && (() => {
+        const m = confirmMove;
+        const allowed = m.speed * (1 + m.dash), left = Math.max(0, allowed - m.used);
+        const fits = m.cost <= left, dashFits = !fits && m.dash < 2 && m.cost <= left + m.speed;
+        return (
+          <div className="move-confirm card" role="dialog" aria-label="Confirm move">
+            <p><strong>Move {m.name} {m.cost} ft?</strong></p>
+            <p className="small muted">{fits
+              ? `${left - m.cost} of ${allowed} ft left this turn after this move.`
+              : `That's farther than the ${left} ft you have left this turn.${dashFits ? ` Dash to add ${m.speed} ft (it takes your action).` : ""}`}</p>
+            <div className="row">
+              {fits && <button className="primary" onClick={() => { setConfirmMove(null); m.commit(); }}>Move</button>}
+              {dashFits && <button className="primary" onClick={async () => {
+                setConfirmMove(null);
+                try { await op({ op: "dash", sceneId: scene.id, tokenId: m.id }); ctx.say(`${m.name} takes the Dash action.`); m.commit(); }
+                catch (err) { onError((err as Error).message); cancelMove(m.id); }
+              }}>Dash and move</button>}
+              <button onClick={() => cancelMove(m.id)}>Cancel</button>
+            </div>
+          </div>
+        );
+      })()}
       {auto && dm && (
         <div className="align-panel card auto-walls">
           <strong>✨ Auto-walls from the picture</strong>
