@@ -14,6 +14,19 @@ export interface PlanMap {
 
 export const MAP_COLS = 24, MAP_ROWS = 16;
 
+/** A planned campaign's art: battle maps (and which fight uses which), handout pictures, villain looks, read-aloud text. */
+export interface PlanArt {
+  maps: PlanMap[];
+  /** Fight id → map id. */
+  encounterMaps: Record<string, string>;
+  /** Handout id → what its picture shows. */
+  handouts: Record<string, string>;
+  /** Named villain (slug of its name) → its look, for its token. */
+  villains: Record<string, string>;
+  /** Chapter id or fight id → text to read aloud. */
+  readAloud: Record<string, string>;
+}
+
 export const DEFIAS_MAPS: PlanMap[] = [
   { id: "northshire-treeline", title: "The Northshire treeline", party: { x: 4, y: 12 }, foes: { x: 18, y: 4 },
     scene: "a sunlit forest edge in a green northern valley: a dirt path curving from the lower left, a meadow of tall grass and wildflowers, a line of tall pines and oaks across the top with deep shade beneath, a fallen log, a few boulders, a wolf den hollow under roots in the upper right with gnawed bones" },
@@ -115,3 +128,6 @@ export const DEFIAS_READ_ALOUD: Record<string, string> = {
   "dm-cove": "The tunnel ends in a cavern so large it has its own weather. In the dark water floats a warship, fully rigged, cannon ports open. Pirates on the deck shout the alarm.",
   "dm-vancleef": "On the quarterdeck stands a masked figure in a long coat, a cutlass in each hand. \"So you're the ones who've been tearing up my Brotherhood,\" says Edwin VanCleef. \"Stormwind's lords sent you, I suppose. They always send someone else.\"",
 };
+
+/** The Defias Brotherhood's pictures and boxed text, in the shape every plan's art takes. */
+export const DEFIAS_ART: PlanArt = { maps: DEFIAS_MAPS, encounterMaps: DEFIAS_ENCOUNTER_MAPS, handouts: DEFIAS_HANDOUT_ART, villains: DEFIAS_VILLAINS, readAloud: DEFIAS_READ_ALOUD };

@@ -9,7 +9,7 @@ import { createRequire } from "node:module";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { marked } from "marked";
-import { DEFIAS, DEFIAS_ENCOUNTER_MAPS, DEFIAS_MAPS, DEFIAS_READ_ALOUD, QUEST_LIBRARY, buildLibraryQuest, formatMoney, planEncounterGroups, ratePlanEncounter, RENOWN_FACTIONS, type CampaignPlan, type QuestSeed } from "../../app/rules/src/index.ts";
+import { PLANS, PLAN_ART, QUEST_LIBRARY, questSide, buildLibraryQuest, formatMoney, planEncounterGroups, ratePlanEncounter, RENOWN_FACTIONS, type CampaignPlan, type QuestSeed } from "../../app/rules/src/index.ts";
 import { data } from "../../app/rules/test/fixtures.ts";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -40,6 +40,7 @@ function planPic(plan: CampaignPlan, kind: "handouts" | "maps", id: string): str
 
 export function guideMarkdown(plan: CampaignPlan, portraitPath: (npcId: string) => string | null): string {
   const sim = simResults(plan);
+  const art = PLAN_ART[plan.id];
   const L: string[] = [];
   const p = (s = "") => L.push(s);
   p(`# ${plan.title}`); p();
@@ -56,13 +57,14 @@ export function guideMarkdown(plan: CampaignPlan, portraitPath: (npcId: string) 
   p("- **Pick the party:** on the Party page, tick **In party** for the heroes playing. Quests then post to them, and rests and loot go to them.");
   p("- **Start each chapter** when the party gets there (Campaign page): its quests go on the board and its shops open. Show its NPCs and handouts from 📜 **Handouts** as the heroes meet them; NPC cards carry their portrait, and your notes stay hidden.");
   p("- **Run its fights** from the **Battle** screen: each chapter's fights are saved encounters, and bosses drop their named treasure into the loot window alongside the random loot.");
-  p("- **More to do:** the **Quest library** (Quests page) has over a hundred more quests around Stormwind, filtered to the party's levels.");
+  const horde = plan.chapters.some((ch) => ch.story.some((q) => questSide(q) === "Horde"));
+  p(`- **More to do:** the **Quest library** (Quests page) has over a hundred more quests ${horde ? "around Orgrimmar, Thunder Bluff and the Barrens" : "around Stormwind"}, filtered to the party's levels.`);
   p();
 
   for (const ch of plan.chapters) {
     p(`## ${ch.title}`); p(); p(`*${ch.levels}*`); p();
     p(ch.overview); p();
-    if (DEFIAS_READ_ALOUD[ch.id]) { p(`> **Read aloud:** *${DEFIAS_READ_ALOUD[ch.id]}*`); p(); }
+    if (art?.readAloud[ch.id]) { p(`> **Read aloud:** *${art.readAloud[ch.id]}*`); p(); }
     p("### Scenes"); p();
     for (const s of ch.scenes) { p(`**${s.title}.** ${s.text}`); p(); }
     if (ch.npcs.length) {
@@ -131,10 +133,10 @@ export function guideMarkdown(plan: CampaignPlan, portraitPath: (npcId: string) 
       p();
       for (const e of ch.encounters) {
         p(`#### ${e.name}`); p();
-        const mapId = DEFIAS_ENCOUNTER_MAPS[e.id];
+        const mapId = art?.encounterMaps[e.id];
         const pic = mapId ? planPic(plan, "maps", mapId) : null;
-        if (pic) { p(`![Battle map: ${DEFIAS_MAPS.find((m) => m.id === mapId)?.title}](${pic})`); p(); }
-        if (DEFIAS_READ_ALOUD[e.id]) { p(`> **Read aloud:** *${DEFIAS_READ_ALOUD[e.id]}*`); p(); }
+        if (pic) { p(`![Battle map: ${art?.maps.find((m) => m.id === mapId)?.title}](${pic})`); p(); }
+        if (art?.readAloud[e.id]) { p(`> **Read aloud:** *${art.readAloud[e.id]}*`); p(); }
         p(e.notes); p();
         for (const f of e.foes) for (const x of f.features ?? []) {
           const dc = planEncounterGroups(b, { ...e, foes: [f] })[0].def.dc;
@@ -160,7 +162,8 @@ export function guideMarkdown(plan: CampaignPlan, portraitPath: (npcId: string) 
 
 // ----------------------------------------------------------------- write it
 if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split("/").pop()!)) {
-  const plan = DEFIAS;
+  // npx tsx campaign-guide.mts [plan id]: one plan, or every plan.
+  for (const plan of PLANS.filter((x) => !process.argv[2] || x.id === process.argv[2])) {
   const name = slug(plan.title);
   const portraits = join(ROOT, "app", "data", "campaigns", plan.id, "portraits");
   mkdirSync(join(ROOT, "campaigns"), { recursive: true });
@@ -183,6 +186,7 @@ if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split("/").pop()
   await browser.close();
   writeFileSync(join(HERE, "dist", `${name}-page.html`), guidePage(plan, html));
   console.log(`wrote campaigns/${name}.md and tools/book/dist/${name}.pdf (+ ${name}-page.html)`);
+  }
 }
 
 /** The published page: the guide with its road map on top, portraits inlined, every table scrollable on a phone. */

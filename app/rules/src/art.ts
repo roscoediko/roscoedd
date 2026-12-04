@@ -28,6 +28,7 @@ export function builtInMonsterArt(data: GameData, name: string, available?: Set<
   const base = name.replace(/\s*#?\d+$/, "").trim();
   const hit = idx.exact.get(base.toLowerCase()) ?? idx.variant.find((v) => v.re.test(base))?.path;
   if (hit && (!available || available.has(hit))) return `art:${hit}`;
-  if (available) for (const dir of ["defias"]) if (available.has(`${dir}/${slug(base)}`)) return `art:${dir}/${slug(base)}`;
+  // A campaign's named villain: art/<campaign>/<name>.webp ("defias/edwin-vancleef").
+  if (available) for (const key of available) if (!key.startsWith("monsters/") && key.endsWith(`/${slug(base)}`) && key.split("/").length === 2) return `art:${key}`;
   return hit && !available ? `art:${hit}` : undefined;
 }

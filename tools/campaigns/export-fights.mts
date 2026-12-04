@@ -1,13 +1,15 @@
 // Exports a planned campaign's fights for the balance simulator (tools/sim/campaign_check.py): each monster's
 // stat block (as the app builds it) and its role. Usage: npx tsx export-fights.mts > fights.json
-import { DEFIAS, planEncounterGroups, ratePlanEncounter, roll } from "../../app/rules/src/index.ts";
+import { PLANS, planEncounterGroups, ratePlanEncounter, roll } from "../../app/rules/src/index.ts";
 import { data } from "../../app/rules/test/fixtures.ts";
 
 const b = (data as any).bestiary;
 const avg = (dice: string) => { let t = 0; for (let i = 0; i < 400; i++) t += roll(dice.replace(/ [a-z]+$/i, ""), Math.random).total; return t / 400; };
 const roleOf = (member?: string) => { for (const f of b.families) { const m = f.members.find((x: any) => x.name === member); if (m) return m.role; } return "rare"; };
 const out = [];
-for (const ch of DEFIAS.chapters) for (const e of ch.encounters) {
+// npx tsx export-fights.mts [plan id] (default: the Defias Brotherhood)
+const plan = PLANS.find((p) => p.id === (process.argv[2] ?? "defias-brotherhood"))!;
+for (const ch of plan.chapters) for (const e of ch.encounters) {
   // The party: the level of the fight's regular foes (a named boss can be a level above them).
   const level = Math.max(1, ...(e.foes.some((f) => f.member) ? e.foes.filter((f) => f.member) : e.foes).map((f) => f.level));
   const groups = planEncounterGroups(b, e);

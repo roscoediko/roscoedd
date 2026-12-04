@@ -19,7 +19,7 @@ import {
   type Encounter, type MonsterDef, type PremadeEncounter, shortRest, startCombat, takeDamage, toggleCondition, useAbility, useTracker,
   cleanLoot, scoreChoiceProblems, supportCast, type Character, type GameData, type Result, unpack, repairInventory,
   wearFromHit, wearWeapon, wearFromDeath, wearGear, repair, repairBill,
-  DEFIAS, DEFIAS_READ_ALOUD, DEFIAS_MAPS, DEFIAS_ENCOUNTER_MAPS, MAP_COLS, MAP_ROWS, builtInMonsterArt, defaultGrid, TOKEN_COLORS, planEncounterGroups, type CampaignPlan, QUEST_LIBRARY, buildLibraryQuest, libraryChain, acceptQuest, abandonQuest, cleanQuest, completeQuest, creditKill, publicQuest, requestTurnIn, setObjective, type Quest,
+  PLANS, PLAN_ART, MAP_COLS, MAP_ROWS, builtInMonsterArt, defaultGrid, TOKEN_COLORS, planEncounterGroups, type CampaignPlan, QUEST_LIBRARY, buildLibraryQuest, libraryChain, acceptQuest, abandonQuest, cleanQuest, completeQuest, creditKill, publicQuest, requestTurnIn, setObjective, type Quest,
 } from "@azeroth/rules";
 import { newId, publicAccount, type Account, type Handout, type PortraitRequest, type SceneSetup, type Sound, type Store } from "./store";
 import { createVtt, VttError } from "./vtt";
@@ -31,7 +31,7 @@ const REPO = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
 const defaultBook = bookLoader(join(REPO, "chapters"), join(REPO, "campaigns"));
 
 /** Campaigns planned in advance, and where their portraits live. */
-const PLANS: CampaignPlan[] = [DEFIAS];
+// Planned campaigns (and their art) come from the rules package's registry.
 const PLAN_ASSETS = resolve(dirname(fileURLToPath(import.meta.url)), "../../data/campaigns");
 
 class HttpError extends Error {
@@ -554,8 +554,8 @@ export function createApp(store: Store, data: GameData, webDir: string, loadBook
    */
   /** A fight's battle map as a saved setup (only for plans with painted maps: the Defias Brotherhood). */
   function planSetup(plan: CampaignPlan, e: CampaignPlan["chapters"][number]["encounters"][number], groups: { def: MonsterDef; count: number }[], mapAssets: Map<string, string>): SceneSetup | null {
-    if (plan.id !== "defias-brotherhood") return null;
-    const map = DEFIAS_MAPS.find((m) => m.id === DEFIAS_ENCOUNTER_MAPS[e.id]);
+    const art = PLAN_ART[plan.id];
+    const map = art?.maps.find((m) => m.id === art.encounterMaps[e.id]);
     const file = map && join(PLAN_ASSETS, plan.id, "maps", `${map.id}.webp`);
     if (!map || !file || !existsSync(file)) return null;
     if (!mapAssets.has(map.id)) mapAssets.set(map.id, store.saveAsset(readFileSync(file), "webp"));
@@ -607,7 +607,7 @@ export function createApp(store: Store, data: GameData, webDir: string, loadBook
         shops.push(shop); ids.shops.push(shop.id);
       }
       for (const e of ch.encounters) {
-        const aloud = plan.id === "defias-brotherhood" ? DEFIAS_READ_ALOUD[e.id] : undefined;
+        const aloud = PLAN_ART[plan.id]?.readAloud[e.id];
         const p = { id: newId(), name: `${ch.title.split(":")[0]}: ${e.name}`, notes: aloud ? `Read aloud: "${aloud}"\n\n${e.notes}` : e.notes, groups: planEncounterGroups(data.bestiary as never, e) };
         premades.push(p); ids.premades.push(p.id);
         // Its battle map, as a saved setup: the painted map, its monsters waiting on the GM layer (each linked to the
@@ -853,7 +853,7 @@ export function createApp(store: Store, data: GameData, webDir: string, loadBook
       const p = plan && PLANS.find((x) => x.id === plan.plan);
       return json(200, {
         ...c, plans: PLANS.map((x) => ({ id: x.id, title: x.title, tagline: x.tagline, levels: x.levels, sessions: x.sessions })),
-        ...(p && acc.role === "dm" ? { plan: { id: p.id, title: p.title, started: plan!.started, chapters: p.chapters.map((ch) => ({ id: ch.id, title: ch.title, levels: ch.levels, overview: ch.overview, ...(p.id === "defias-brotherhood" && DEFIAS_READ_ALOUD[ch.id] ? { readAloud: DEFIAS_READ_ALOUD[ch.id] } : {}),
+        ...(p && acc.role === "dm" ? { plan: { id: p.id, title: p.title, started: plan!.started, chapters: p.chapters.map((ch) => ({ id: ch.id, title: ch.title, levels: ch.levels, overview: ch.overview, ...(PLAN_ART[p.id]?.readAloud[ch.id] ? { readAloud: PLAN_ART[p.id].readAloud[ch.id] } : {}),
           quests: plan!.ids[ch.id]?.quests.length ?? 0, npcs: ch.npcs.map((n) => n.name), handouts: ch.handouts.map((h) => h.title), shops: ch.shops.map((x) => x.name), fights: ch.encounters.map((e) => e.name), ending: ch.ending })) } } : {}),
       });
     }
