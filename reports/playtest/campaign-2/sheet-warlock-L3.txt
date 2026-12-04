@@ -1,5 +1,6 @@
 Heroes of Azeroth
 Map
+Rules
 📜
 🔔
 Kai
@@ -27,7 +28,7 @@ PNG or JPEG, up to 5 MB. Tokens are cut to a circle, so keep the face in the mid
 
 Strength
 -1
-9
+8
 Agility
 +1
 12
@@ -51,7 +52,7 @@ Armor Class 11
 
 Robe or vestments 10 · Agility +1
 
-Wearing: Robe or vestmentsDaggerLesser magic wandScout's Spaulders of Strength
+Wearing: Robe or vestmentsDaggerLesser magic wand
 
 Racial traits
 
@@ -92,7 +93,7 @@ Skills
 ● Persuasion +2
 Coins and items
 
-2g 30c
+2g 31c
 
 Book of lore
 Ink
@@ -101,6 +102,8 @@ Parchment ×10
 Little bag of sand
 Small knife
 Small soul pouch
+Linen Cloth ×6
+Ridge Handaxe
 Torch
 Apprentice's wand
 Manage inventory and shop

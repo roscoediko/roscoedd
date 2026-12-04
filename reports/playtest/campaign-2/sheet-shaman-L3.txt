@@ -1,5 +1,6 @@
 Heroes of Azeroth
 Map
+Rules
 📜
 🔔
 Sign out
@@ -29,7 +30,7 @@ Strength
 14
 Agility
 +1
-13
+12
 Stamina
 +3
 16
@@ -50,7 +51,7 @@ Armor Class 16
 
 Chain shirt 13 · Agility +1 · Shield +2
 
-Wearing: Chain shirtMaceScout's Shield of the Falcon
+Wearing: Chain shirtShieldMace
 
 Racial traits
 
@@ -89,7 +90,7 @@ Skills
 ○ Persuasion +0
 Coins and items
 
-2g 20c
+2g 21c
 
 Totem pouch (Earth Totem)
 Bedroll
@@ -98,8 +99,8 @@ Tinderbox
 Waterskin
 Hempen rope (50 ft)
 Refreshing spring water ×4
-Cloth I
-Shield
+Frayed belt
+Bandit's Blunderbuss of Healing
 Torch
 Leather armor
 Manage inventory and shop

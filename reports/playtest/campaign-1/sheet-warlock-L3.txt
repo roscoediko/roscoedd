@@ -1,5 +1,6 @@
 Heroes of Azeroth
 Map
+Rules
 📜
 🔔
 Kai
@@ -101,7 +102,8 @@ Parchment ×10
 Little bag of sand
 Small knife
 Small soul pouch
-Ridge Heavy crossbow of Intellect
+Gnawed bone
+Rough Longsword of the Falcon
 Torch
 Apprentice's wand
 Manage inventory and shop

@@ -1,5 +1,6 @@
 Heroes of Azeroth
 Map
+Rules
 📜
 🔔
 Maya
@@ -32,8 +33,8 @@ Agility
 +1
 13
 Stamina
-+3
-16
++2
+15
 Intellect
 -1
 8
@@ -44,14 +45,14 @@ Presence
 +0
 10
 Proficiency +2
-HP 31
+HP 28
 Rage 6
 Technique +5, DC 13
 Armor Class 19
 
 Banded mail 17 · Shield +2
 
-Wearing: Banded mailShieldLongswordThrowing knifePolished Girdle of the Monkey
+Wearing: Banded mailShieldLongswordThrowing knife
 
 Racial traits
 Advantage on saves to avoid or end Stunned (Hardiness)
@@ -63,7 +64,7 @@ Throwing knife	+5	1d4 + 3 piercing	Finesse, Light, Thrown (20/60)
 Saving throws
 ● Strength +5
 ○ Agility +1
-● Stamina +5
+● Stamina +4
 ○ Intellect -1
 ○ Spirit +1
 ○ Presence +0
@@ -88,7 +89,7 @@ Skills
 ○ Persuasion +0
 Coins and items
 
-50s 40c
+50s 42c
 
 Throwing knives ×4
 Bedroll
@@ -96,7 +97,8 @@ Mess kit
 Tinderbox
 Waterskin
 Hempen rope (50 ft)
-Gnawed bone
+Splintered tusk
+Rough Shortbow of Stamina
 Torch
 Chain mail
 Manage inventory and shop

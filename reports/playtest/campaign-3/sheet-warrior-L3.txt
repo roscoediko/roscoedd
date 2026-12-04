@@ -26,12 +26,16 @@ Own token picture
 
 PNG or JPEG, up to 5 MB. Tokens are cut to a circle, so keep the face in the middle.
 
+🎨 Paint a portrait
+
+🖨 Printable sheet
+
 Strength
 +3
 17
 Agility
-+2
-14
++1
+13
 Stamina
 +2
 15
@@ -52,7 +56,7 @@ Armor Class 19
 
 Banded mail 17 · Shield +2
 
-Wearing: Banded mailShieldLongswordThrowing knifeSturdy Talisman of Agility
+Wearing: Banded mailShieldLongswordThrowing knife
 
 Racial traits
 Advantage on saves to avoid or end Stunned (Hardiness)
@@ -63,16 +67,16 @@ Longsword	+5	1d8 + 3 slashing	Versatile (1d10)
 Throwing knife	+5	1d4 + 3 piercing	Finesse, Light, Thrown (20/60)
 Saving throws
 ● Strength +5
-○ Agility +2
+○ Agility +1
 ● Stamina +4
 ○ Intellect -1
 ○ Spirit +1
 ○ Presence +0
 Skills
 ● Athletics +5
-○ Acrobatics +2
-○ Sleight of Hand +2
-○ Stealth +2
+○ Acrobatics +1
+○ Sleight of Hand +1
+○ Stealth +1
 ○ Arcana -1
 ○ History -1
 ○ Investigation -1
@@ -89,7 +93,7 @@ Skills
 ○ Persuasion +0
 Coins and items
 
-50s 41c
+50s 39c
 
 Throwing knives ×4
 Bedroll
@@ -98,7 +102,7 @@ Tinderbox
 Waterskin
 Hempen rope (50 ft)
 Matted fur
-Cracked claw
+Rough Maul
 Torch
 Chain mail
 Manage inventory and shop

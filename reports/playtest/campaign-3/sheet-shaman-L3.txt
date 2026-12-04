@@ -25,6 +25,10 @@ Own token picture
 
 PNG or JPEG, up to 5 MB. Tokens are cut to a circle, so keep the face in the middle.
 
+🎨 Paint a portrait
+
+🖨 Printable sheet
+
 Strength
 +2
 14
@@ -33,7 +37,7 @@ Agility
 12
 Stamina
 +3
-16
+17
 Intellect
 -1
 8
@@ -51,7 +55,7 @@ Armor Class 16
 
 Chain shirt 13 · Agility +1 · Shield +2
 
-Wearing: Chain shirtShieldMace
+Wearing: Chain shirtShieldMaceRough Cloak of Stamina
 
 Racial traits
 
@@ -90,7 +94,7 @@ Skills
 ○ Persuasion +0
 Coins and items
 
-2g 20c
+2g 19c
 
 Totem pouch (Earth Totem)
 Bedroll
@@ -100,7 +104,6 @@ Waterskin
 Hempen rope (50 ft)
 Refreshing spring water ×4
 Matted fur
-Fine Scimitar of the Whale
 Torch
 Leather armor
 Manage inventory and shop

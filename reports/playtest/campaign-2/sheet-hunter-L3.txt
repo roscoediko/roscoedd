@@ -1,5 +1,6 @@
 Heroes of Azeroth
 Map
+Rules
 📜
 🔔
 Jon
@@ -32,8 +33,8 @@ Agility
 +3
 17
 Stamina
-+2
-15
++3
+16
 Intellect
 -1
 8
@@ -44,14 +45,14 @@ Presence
 +0
 10
 Proficiency +2
-HP 24
+HP 27
 Mana 9
 Technique +5, DC 13
-Armor Class 17
+Armor Class 15
 
-Chain shirt 13 · Agility +2 · Shield +2
+Chain shirt 13 · Agility +2
 
-Wearing: Chain shirtHandaxeShortbowSentry's Shield of Sorcery
+Wearing: Chain shirtHandaxeShortbowBandit's Signet of the Eagle
 
 Racial traits
 Regeneration: +1 HP at the start of your turn while Bloodied
@@ -59,11 +60,11 @@ Beast Slaying: +1d4 damage to a Beast once per turn; advantage tracking Beasts
 Reroll 1s on bow and thrown damage dice
 Attacks
 Handaxe	+3	1d6 + 1 slashing	Light, Thrown (20/60), Reroll 1s on damage
-Shortbow	+6	1d6 + 3 piercing	Ammunition (80/320), Two-Handed, Rough arrow (58), Reroll 1s on damage
+Shortbow	+6	1d6 + 3 piercing	Ammunition (80/320), Two-Handed, Rough arrow (59), Reroll 1s on damage
 Saving throws
 ○ Strength +1
 ● Agility +5
-○ Stamina +2
+○ Stamina +3
 ○ Intellect -1
 ● Spirit +3
 ○ Presence +0
@@ -88,10 +89,10 @@ Skills
 ○ Persuasion +0
 Coins and items
 
-2g 20c
+2g 21c
 
 Shortbow
-Rough arrow ×58
+Rough arrow ×59
 Bedroll
 Mess kit
 Tinderbox
