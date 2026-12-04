@@ -164,6 +164,9 @@ await part("A mage casts Blizzard from her sheet", async () => {
   await ana.screenshot({ path: join(shots, "areas-blizzard-cast.png") });
   // Next turn she keeps channelling.
   const before = (await hp())[ghouls[0].entryKey];
+  // A channel goes on once a round: the DM moves the fight on to the next round first.
+  const enc0 = (await api("/encounter", dmTok)).encounter;
+  for (let i = 0; i < Math.max(1, enc0.entries.length); i++) await api("/encounter", dmTok, "POST", { op: "next" });
   await ana.locator(".area-result button", { hasText: "Continue" }).click();
   check("Continue rolls it again on whoever's still in it", await until(async () => (await hp())[ghouls[0].entryKey] < before));
   await go(ana, `/c/${mage.id}/combat`);

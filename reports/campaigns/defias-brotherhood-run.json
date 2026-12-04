@@ -214,7 +214,7 @@
    "section": "The end of the campaign",
    "name": "Bram Ironsworn wears at least 4 magic items by the end",
    "ok": true,
-   "detail": "Ridge Ring mail of Strength, Fang-Silk Gloves, Battleworn Girdle of Stamina, Bandit's Shield of the Owl, Ragemaw's Hide Cloak, Bandit's Leggings of Stamina, Goldtooth's Candle-Lantern, Ridge Talisman of Stamina, VanCleef's Blade, Polished Band of the Eagle, Murk-Eye's Pearl, The Collector's Signet, Thick Pauldrons of the Whale, Sprocketgrind Goggles"
+   "detail": "Glimmering Scale mail, Fang-Silk Gloves, Sturdy Belt of the Monkey, Bandit's Shield of the Owl, Fine Cape of Healing, Bandit's Leggings of Stamina, Sentry's Pauldrons of Strength, Ridge Talisman of Stamina, VanCleef's Blade, Fine Talisman of the Bear, Polished Band of the Eagle, Murk-Eye's Pearl, The Collector's Signet, Sprocketgrind Goggles"
   },
   {
    "section": "The end of the campaign",
@@ -226,7 +226,7 @@
    "section": "The end of the campaign",
    "name": "Hilda Stonebrew wears at least 4 magic items by the end",
    "ok": true,
-   "detail": "Sentry's Charm of Intellect, Cape of the Brotherhood, Polished Charm of the Falcon, Sentry's Handwraps of the Boar, Rough Girdle of the Eagle, Mercenary's Amulet of the Whale, Durable Hood of the Bear, Sentry's Leggings of Intellect, Bandit's Wristguards of Spirit, Sturdy Spaulders of Healing, Scout's Band of Intellect, Worn Band of the Gorilla, Rough Sabatons of the Bear"
+   "detail": "Durable Talisman of Spirit, Cape of the Brotherhood, Polished Charm of the Falcon, Polished Gloves of the Owl, Rough Girdle of the Eagle, Sturdy Helm of Intellect, Rough Legguards of the Whale, Mercenary's Amulet of the Whale, Scout's Band of Intellect, Brigade Wristguards of the Owl, Worn Band of the Gorilla, Ranger's Mantle of Healing, Ridge Sandals of the Gorilla, Durable Mace"
   },
   {
    "section": "The end of the campaign",
@@ -238,7 +238,7 @@
    "section": "The end of the campaign",
    "name": "Pip Cogspark wears at least 4 magic items by the end",
    "ok": true,
-   "detail": "Sturdy Gauntlets of Healing, Rough Mantle of the Tiger, Rough Quarterstaff of Sorcery, Sturdy Idol of the Tiger, Hedge-Mage's Wand, Mercenary's Legguards of Agility, Rough Cloak of the Monkey, Raider's Hood of the Tiger, Bandit's Ring of Agility, Brigade Choker of Strength, Mason's Signet"
+   "detail": "Rough Mantle of the Tiger, Rough Quarterstaff of Sorcery, Ragemaw's Hide Cloak, Brigade Leggings of Command, Raider's Hood of the Tiger, Bandit's Ring of Agility, Rough Gauntlets of the Monkey, Brigade Choker of Strength, Mason's Signet"
   },
   {
    "section": "The end of the campaign",
@@ -250,7 +250,7 @@
    "section": "The end of the campaign",
    "name": "Lyra Shadowleaf wears at least 4 magic items by the end",
    "ok": true,
-   "detail": "Rough Reinforced leather of Agility, Rough Mantle of the Tiger, Sentry's Greatsword of Sorcery, Mercenary's Legguards of Agility, Rough Cloak of the Monkey, Fine Bracers of the Whale, Raider's Hood of the Tiger, Bandit's Ring of Agility, Rough Gauntlets of the Monkey, Raider's Choker of Intellect"
+   "detail": "Rough Reinforced leather of Agility, Rough Mantle of the Tiger, Bandit's Cloak of the Falcon, Rough Dagger of Healing, Mercenary's Legguards of Agility, Rough Gauntlets of the Monkey, Raider's Hood of the Tiger, Bandit's Ring of Agility, Sturdy Bracers of the Tiger, Brigade Choker of Strength"
   },
   {
    "section": "The end of the campaign",
@@ -269,7 +269,7 @@
   "Ana": {
    "items": [
     {
-     "name": "Broken fang",
+     "name": "Torn hide scrap",
      "quality": "poor",
      "from": "Teeth in the Treeline"
     },
@@ -279,13 +279,13 @@
      "from": "quest: Teeth in the Treeline"
     },
     {
-     "name": "Padded leather",
-     "quality": "common",
+     "name": "Bent spoon",
+     "quality": "poor",
      "from": "Rats with Candles"
     },
     {
-     "name": "Moth-eaten gloves",
-     "quality": "poor",
+     "name": "Cloth I",
+     "quality": "common",
      "from": "Rats with Candles"
     },
     {
@@ -299,7 +299,7 @@
      "from": "quest: Clean Linen"
     },
     {
-     "name": "Frayed belt",
+     "name": "Torn pouch",
      "quality": "poor",
      "from": "Red Kerchiefs"
     },
@@ -309,7 +309,7 @@
      "from": "quest: Red Kerchiefs"
     },
     {
-     "name": "Cloth I",
+     "name": "Minor Healing Potion",
      "quality": "common",
      "from": "Watchers in the Vines"
     },
@@ -324,18 +324,13 @@
      "from": "quest: The Road to Goldshire"
     },
     {
-     "name": "Torn hide scrap",
+     "name": "Matted fur",
      "quality": "poor",
      "from": "Chapter 1: Wolves in the treeline"
     },
     {
-     "name": "Minor Healing Potion",
-     "quality": "common",
-     "from": "Chapter 1: Vineyard vermin"
-    },
-    {
-     "name": "Cloth I",
-     "quality": "common",
+     "name": "Frayed belt",
+     "quality": "poor",
      "from": "Chapter 1: Vineyard vermin"
     },
     {
@@ -349,12 +344,12 @@
      "from": "Chapter 1: Watchers in the vines"
     },
     {
-     "name": "Dull whetstone",
+     "name": "Cracked pottery",
      "quality": "poor",
      "from": "Trouble at Fargodeep"
     },
     {
-     "name": "Minor Healing Potion",
+     "name": "Cloth I",
      "quality": "common",
      "from": "Trouble at Fargodeep"
     },
@@ -364,8 +359,8 @@
      "from": "quest: Trouble at Fargodeep"
     },
     {
-     "name": "Dull whetstone",
-     "quality": "poor",
+     "name": "Cloth I",
+     "quality": "common",
      "from": "Ore Thieves of Jasperlode"
     },
     {
@@ -374,12 +369,7 @@
      "from": "quest: Ore Thieves of Jasperlode"
     },
     {
-     "name": "Cracked pottery",
-     "quality": "poor",
-     "from": "Riverpaw Raiders"
-    },
-    {
-     "name": "Bent spoon",
+     "name": "Frayed belt",
      "quality": "poor",
      "from": "Riverpaw Raiders"
     },
@@ -389,7 +379,7 @@
      "from": "quest: Riverpaw Raiders"
     },
     {
-     "name": "Chipped dagger",
+     "name": "Torn pouch",
      "quality": "poor",
      "from": "Lights in the Tower"
     },
@@ -399,7 +389,7 @@
      "from": "quest: Lights in the Tower"
     },
     {
-     "name": "Gnawed bone",
+     "name": "Matted fur",
      "quality": "poor",
      "from": "Pork for the Pot"
     },
@@ -429,7 +419,7 @@
      "from": "quest: Crystal Lake Catch"
     },
     {
-     "name": "Bent spoon",
+     "name": "Moth-eaten gloves",
      "quality": "poor",
      "from": "Gurgles at the Shore"
     },
@@ -439,7 +429,7 @@
      "from": "quest: Gurgles at the Shore"
     },
     {
-     "name": "Scout's Shield of the Monkey",
+     "name": "Fine Cape of Healing",
      "quality": "uncommon",
      "from": "The Grey Wolf of Eastvale"
     },
@@ -449,7 +439,7 @@
      "from": "quest: The Grey Wolf of Eastvale"
     },
     {
-     "name": "Matted fur",
+     "name": "Splintered tusk",
      "quality": "poor",
      "from": "Honey and Claws"
     },
@@ -464,23 +454,18 @@
      "from": "quest: Pumpkins and Pride"
     },
     {
-     "name": "Frayed belt",
+     "name": "Moth-eaten gloves",
      "quality": "poor",
      "from": "Patrol the Goldshire Road"
     },
     {
-     "name": "Cloth I",
-     "quality": "common",
-     "from": "Patrol the Goldshire Road"
-    },
-    {
-     "name": "Dull whetstone",
+     "name": "Frayed belt",
      "quality": "poor",
      "from": "Silver in the Gnoll Camp"
     },
     {
-     "name": "Cloth I",
-     "quality": "common",
+     "name": "Frayed belt",
+     "quality": "poor",
      "from": "Silver in the Gnoll Camp"
     },
     {
@@ -489,7 +474,12 @@
      "from": "quest: Silver in the Gnoll Camp"
     },
     {
-     "name": "Cracked pottery",
+     "name": "Dull whetstone",
+     "quality": "poor",
+     "from": "Candle Stubs"
+    },
+    {
+     "name": "Chipped dagger",
      "quality": "poor",
      "from": "Candle Stubs"
     },
@@ -499,12 +489,7 @@
      "from": "quest: Candle Stubs"
     },
     {
-     "name": "Minor Healing Potion",
-     "quality": "common",
-     "from": "Webs in the Lower Shaft"
-    },
-    {
-     "name": "Torn hide scrap",
+     "name": "Matted fur",
      "quality": "poor",
      "from": "Webs in the Lower Shaft"
     },
@@ -514,7 +499,7 @@
      "from": "quest: Webs in the Lower Shaft"
     },
     {
-     "name": "Bandit's Leather armor of Sorcery",
+     "name": "Sentry's Pauldrons of Strength",
      "quality": "uncommon",
      "from": "Ragemaw the Gutter"
     },
@@ -534,8 +519,8 @@
      "from": "quest: A Report by Hand"
     },
     {
-     "name": "Dull whetstone",
-     "quality": "poor",
+     "name": "Ridge Heavy mail of the Gorilla",
+     "quality": "uncommon",
      "from": "The Goldtooth Problem"
     },
     {
@@ -544,17 +529,22 @@
      "from": "quest: The Goldtooth Problem"
     },
     {
-     "name": "Cracked pottery",
+     "name": "Dull whetstone",
      "quality": "poor",
      "from": "Chapter 2: Fargodeep mouth"
     },
     {
-     "name": "Goldtooth's Candle-Lantern",
-     "quality": "uncommon",
+     "name": "Minor Healing Potion",
+     "quality": "common",
      "from": "Chapter 2: Goldtooth's hoard"
     },
     {
-     "name": "Dull whetstone",
+     "name": "Cloth I",
+     "quality": "common",
+     "from": "Chapter 2: Goldtooth's hoard"
+    },
+    {
+     "name": "Chipped dagger",
      "quality": "poor",
      "from": "Chapter 2: Riverpaw raiders"
     },
@@ -564,18 +554,18 @@
      "from": "Chapter 2: Riverpaw raiders"
     },
     {
-     "name": "Ragemaw's Hide Cloak",
+     "name": "Cracked pottery",
+     "quality": "poor",
+     "from": "Chapter 2: Ragemaw's camp"
+    },
+    {
+     "name": "Rough Sling of Stamina",
      "quality": "uncommon",
      "from": "Chapter 2: Ragemaw's camp"
     },
     {
      "name": "Hedge-Mage's Wand",
      "quality": "uncommon",
-     "from": "Chapter 2: Night at the tower"
-    },
-    {
-     "name": "Cloth I",
-     "quality": "common",
      "from": "Chapter 2: Night at the tower"
     },
     {
@@ -614,8 +604,8 @@
      "from": "quest: Steel and Discipline"
     },
     {
-     "name": "Cloth I",
-     "quality": "common",
+     "name": "Torn pouch",
+     "quality": "poor",
      "from": "A Matter of Focus"
     },
     {
@@ -624,8 +614,8 @@
      "from": "quest: See Westfall for Yourselves"
     },
     {
-     "name": "Dull whetstone",
-     "quality": "poor",
+     "name": "Sturdy Shield of the Owl",
+     "quality": "uncommon",
      "from": "Volunteers Wanted"
     },
     {
@@ -634,12 +624,7 @@
      "from": "quest: Volunteers Wanted"
     },
     {
-     "name": "Cracked claw",
-     "quality": "poor",
-     "from": "Goretusk Flanks"
-    },
-    {
-     "name": "Gnawed bone",
+     "name": "Torn hide scrap",
      "quality": "poor",
      "from": "Goretusk Flanks"
     },
@@ -649,13 +634,8 @@
      "from": "quest: Goretusk Flanks"
     },
     {
-     "name": "Lesser Healing Potion",
-     "quality": "common",
-     "from": "Rusted Harvesters"
-    },
-    {
-     "name": "Lesser Healing Potion",
-     "quality": "common",
+     "name": "Bent gear",
+     "quality": "poor",
      "from": "Rusted Harvesters"
     },
     {
@@ -664,12 +644,12 @@
      "from": "quest: Rusted Harvesters"
     },
     {
-     "name": "Polished Handwraps of Intellect",
-     "quality": "uncommon",
+     "name": "Torn pouch",
+     "quality": "poor",
      "from": "Longshore Raids"
     },
     {
-     "name": "Bent spoon",
+     "name": "Torn pouch",
      "quality": "poor",
      "from": "Longshore Raids"
     },
@@ -679,7 +659,12 @@
      "from": "quest: Longshore Raids"
     },
     {
-     "name": "Moth-eaten gloves",
+     "name": "Frayed belt",
+     "quality": "poor",
+     "from": "Riverpaw in the Hills"
+    },
+    {
+     "name": "Chipped dagger",
      "quality": "poor",
      "from": "Riverpaw in the Hills"
     },
@@ -689,13 +674,13 @@
      "from": "quest: Riverpaw in the Hills"
     },
     {
-     "name": "Bent spoon",
+     "name": "Chipped dagger",
      "quality": "poor",
      "from": "Kobolds in the Jangolode"
     },
     {
-     "name": "Lesser Healing Potion",
-     "quality": "common",
+     "name": "Cracked pottery",
+     "quality": "poor",
      "from": "Kobolds in the Jangolode"
     },
     {
@@ -714,11 +699,6 @@
      "from": "Hungry Dogs"
     },
     {
-     "name": "Gnawed bone",
-     "quality": "poor",
-     "from": "Hungry Dogs"
-    },
-    {
      "name": "Fine Scale mail of the Monkey",
      "quality": "uncommon",
      "from": "quest: Hungry Dogs"
@@ -729,7 +709,7 @@
      "from": "quest: Edges for the Militia"
     },
     {
-     "name": "Torn pouch",
+     "name": "Frayed belt",
      "quality": "poor",
      "from": "The Collector"
     },
@@ -739,8 +719,8 @@
      "from": "quest: The Collector"
     },
     {
-     "name": "Lesser Healing Potion",
-     "quality": "common",
+     "name": "Torn pouch",
+     "quality": "poor",
      "from": "Highway Robbery"
     },
     {
@@ -749,12 +729,12 @@
      "from": "quest: Highway Robbery"
     },
     {
-     "name": "Moth-eaten gloves",
+     "name": "Torn pouch",
      "quality": "poor",
      "from": "Militia Bounty"
     },
     {
-     "name": "Dull whetstone",
+     "name": "Chipped dagger",
      "quality": "poor",
      "from": "Light the Beacon"
     },
@@ -774,8 +754,8 @@
      "from": "quest: Pie for the Sentinels"
     },
     {
-     "name": "Rough Club",
-     "quality": "uncommon",
+     "name": "Bent gear",
+     "quality": "poor",
      "from": "Gears and Springs"
     },
     {
@@ -784,8 +764,8 @@
      "from": "quest: Gears and Springs"
     },
     {
-     "name": "Glimmering Amulet of the Whale",
-     "quality": "uncommon",
+     "name": "Frayed belt",
+     "quality": "poor",
      "from": "The Old One of the Shore"
     },
     {
@@ -794,17 +774,7 @@
      "from": "quest: The Old One of the Shore"
     },
     {
-     "name": "Frayed belt",
-     "quality": "poor",
-     "from": "Red Bandanas"
-    },
-    {
-     "name": "Frayed belt",
-     "quality": "poor",
-     "from": "Red Bandanas"
-    },
-    {
-     "name": "Chipped dagger",
+     "name": "Dull whetstone",
      "quality": "poor",
      "from": "Red Bandanas"
     },
@@ -819,8 +789,8 @@
      "from": "quest: Spiced for Strength"
     },
     {
-     "name": "Cloth II",
-     "quality": "common",
+     "name": "Moth-eaten gloves",
+     "quality": "poor",
      "from": "Willem"
     },
     {
@@ -829,8 +799,8 @@
      "from": "quest: Willem"
     },
     {
-     "name": "Chipped dagger",
-     "quality": "poor",
+     "name": "Cloth II",
+     "quality": "common",
      "from": "The Overseers"
     },
     {
@@ -849,12 +819,12 @@
      "from": "quest: Moonbrook's Secret"
     },
     {
-     "name": "Lesser Healing Potion",
-     "quality": "common",
+     "name": "Bent gear",
+     "quality": "poor",
      "from": "Chapter 3: Golems in the furrows"
     },
     {
-     "name": "Cracked pottery",
+     "name": "Dull whetstone",
      "quality": "poor",
      "from": "Chapter 3: Footpads on the road"
     },
@@ -874,28 +844,28 @@
      "from": "Chapter 3: The Collector's quarry"
     },
     {
-     "name": "Chipped dagger",
+     "name": "Bent spoon",
      "quality": "poor",
      "from": "Chapter 3: Moonbrook overseers"
     },
     {
-     "name": "Cloth II",
-     "quality": "common",
+     "name": "Brigade Cloak of the Bear",
+     "quality": "uncommon",
      "from": "Chapter 3: Moonbrook overseers"
     },
     {
-     "name": "Dull whetstone",
+     "name": "Chipped dagger",
      "quality": "poor",
      "from": "Chapter 3: The old town hall"
     },
     {
-     "name": "Standard Healing Potion",
-     "quality": "common",
+     "name": "Chipped dagger",
+     "quality": "poor",
      "from": "Into the Deadmines"
     },
     {
-     "name": "Frayed belt",
-     "quality": "poor",
+     "name": "Cloth II",
+     "quality": "common",
      "from": "Into the Deadmines"
     },
     {
@@ -919,23 +889,18 @@
      "from": "quest: The Letter in VanCleef's Coat"
     },
     {
-     "name": "The Brotherhood's Payroll Chest",
+     "name": "Standard Healing Potion",
      "quality": "common",
      "from": "Chapter 4: The mine tunnels"
-    },
-    {
-     "name": "Chipped dagger",
-     "quality": "poor",
-     "from": "Chapter 4: The mine tunnels"
-    },
-    {
-     "name": "Foreman's Mining Helm",
-     "quality": "uncommon",
-     "from": "Chapter 4: Krogg the foreman"
     },
     {
      "name": "Cloth II",
      "quality": "common",
+     "from": "Chapter 4: The mine tunnels"
+    },
+    {
+     "name": "Frayed belt",
+     "quality": "poor",
      "from": "Chapter 4: Krogg the foreman"
     },
     {
@@ -944,13 +909,8 @@
      "from": "Chapter 4: The goblin foundry"
     },
     {
-     "name": "Greyhook's Cutlass",
-     "quality": "rare",
-     "from": "Chapter 4: The cove and the gangplank"
-    },
-    {
-     "name": "Cloth III",
-     "quality": "common",
+     "name": "Mercenary's Pauldrons of Command",
+     "quality": "uncommon",
      "from": "Chapter 4: The cove and the gangplank"
     },
     {
@@ -959,12 +919,12 @@
      "from": "Chapter 4: Edwin VanCleef"
     },
     {
-     "name": "Battleworn Girdle of Stamina",
+     "name": "Glimmering Scale mail",
      "quality": "rare",
      "from": "Chapter 4: Edwin VanCleef"
     }
    ],
-   "coins": 9887,
+   "coins": 9811,
    "quests": 64,
    "upgrades": [
     "Bandit's Banded mail of Command (uncommon)",
@@ -972,16 +932,18 @@
     "Sturdy Belt of Stamina (uncommon)",
     "Scout's Shield of the Owl (uncommon)",
     "Rough Drape of the Eagle (uncommon)",
-    "Scout's Shield of the Monkey (uncommon)",
+    "Fine Cape of Healing (uncommon)",
     "Fine Shield of the Wolf (uncommon)",
     "Bandit's Shield of the Owl (uncommon)",
     "Bandit's Leggings of Stamina (uncommon)",
     "Sturdy Belt of the Monkey (uncommon)",
-    "Goldtooth's Candle-Lantern (uncommon)",
-    "Ragemaw's Hide Cloak (uncommon)",
+    "Sentry's Pauldrons of Strength (uncommon)",
+    "Ridge Heavy mail of the Gorilla (uncommon)",
     "Fang-Silk Gloves (uncommon)",
+    "Bandit's Banded mail of Command (uncommon)",
     "Ridge Talisman of Stamina (uncommon)",
     "Bandit's Mace of the Monkey (uncommon)",
+    "Ridge Heavy mail of the Gorilla (uncommon)",
     "Scout's Chain mail of the Bear (uncommon)",
     "Bandit's Banded mail of the Bear (uncommon)",
     "Fine Talisman of the Bear (uncommon)",
@@ -989,35 +951,31 @@
     "Fine Scale mail of the Monkey (uncommon)",
     "Raider's Scale mail of the Gorilla (uncommon)",
     "Worn Brigandine of Agility (uncommon)",
-    "Glimmering Amulet of the Whale (uncommon)",
     "Durable Scale mail of Healing (uncommon)",
     "Ridge Ring mail of Strength (uncommon)",
     "Raider's Plate of Spirit (uncommon)",
     "Murk-Eye's Pearl (uncommon)",
     "The Collector's Signet (uncommon)",
     "Bandit's Banded mail of Command (uncommon)",
+    "Ridge Heavy mail of the Gorilla (uncommon)",
     "Scout's Chain mail of the Bear (uncommon)",
-    "Goldtooth's Candle-Lantern (uncommon)",
     "Bandit's Banded mail of the Bear (uncommon)",
     "Fine Scale mail of the Monkey (uncommon)",
     "Raider's Scale mail of the Gorilla (uncommon)",
     "Worn Brigandine of Agility (uncommon)",
     "Durable Scale mail of Healing (uncommon)",
     "Ridge Ring mail of Strength (uncommon)",
-    "Thick Pauldrons of the Whale (uncommon)",
     "Battleworn Cap of Defense (rare)",
-    "Foreman's Mining Helm (uncommon)",
     "Sprocketgrind Goggles (rare)",
-    "Greyhook's Cutlass (rare)",
     "VanCleef's Blade (rare)",
-    "Battleworn Girdle of Stamina (rare)"
+    "Glimmering Scale mail (rare)"
    ]
   },
   "Bo": {
    "items": [
     {
-     "name": "Broken fang",
-     "quality": "poor",
+     "name": "Dagger",
+     "quality": "common",
      "from": "Teeth in the Treeline"
     },
     {
@@ -1026,13 +984,8 @@
      "from": "quest: Teeth in the Treeline"
     },
     {
-     "name": "Chipped dagger",
+     "name": "Cracked pottery",
      "quality": "poor",
-     "from": "Rats with Candles"
-    },
-    {
-     "name": "Cloth I",
-     "quality": "common",
      "from": "Rats with Candles"
     },
     {
@@ -1046,14 +999,19 @@
      "from": "quest: Clean Linen"
     },
     {
-     "name": "Dull whetstone",
-     "quality": "poor",
+     "name": "Cloth I",
+     "quality": "common",
      "from": "Red Kerchiefs"
     },
     {
      "name": "Linen bandage",
      "quality": "common",
      "from": "quest: Red Kerchiefs"
+    },
+    {
+     "name": "Moth-eaten gloves",
+     "quality": "poor",
+     "from": "Watchers in the Vines"
     },
     {
      "name": "Linen bandage",
@@ -1066,28 +1024,23 @@
      "from": "quest: The Road to Goldshire"
     },
     {
-     "name": "Broken fang",
+     "name": "Torn hide scrap",
      "quality": "poor",
      "from": "Chapter 1: Wolves in the treeline"
     },
     {
-     "name": "Moth-eaten gloves",
+     "name": "Dull whetstone",
      "quality": "poor",
      "from": "Chapter 1: Vineyard vermin"
     },
     {
-     "name": "Frayed belt",
+     "name": "Torn pouch",
      "quality": "poor",
      "from": "Chapter 1: Watchers in the vines"
     },
     {
-     "name": "Dull whetstone",
+     "name": "Cracked pottery",
      "quality": "poor",
-     "from": "Trouble at Fargodeep"
-    },
-    {
-     "name": "Cloth I",
-     "quality": "common",
      "from": "Trouble at Fargodeep"
     },
     {
@@ -1096,22 +1049,12 @@
      "from": "quest: Trouble at Fargodeep"
     },
     {
-     "name": "Bandit's Drape of Agility",
-     "quality": "uncommon",
-     "from": "Ore Thieves of Jasperlode"
-    },
-    {
      "name": "Worn Drape of the Gorilla",
      "quality": "uncommon",
      "from": "quest: Ore Thieves of Jasperlode"
     },
     {
-     "name": "Polished Spear",
-     "quality": "uncommon",
-     "from": "Riverpaw Raiders"
-    },
-    {
-     "name": "Bent spoon",
+     "name": "Moth-eaten gloves",
      "quality": "poor",
      "from": "Riverpaw Raiders"
     },
@@ -1121,8 +1064,8 @@
      "from": "quest: Riverpaw Raiders"
     },
     {
-     "name": "Frayed belt",
-     "quality": "poor",
+     "name": "Cloth I",
+     "quality": "common",
      "from": "Lights in the Tower"
     },
     {
@@ -1131,7 +1074,7 @@
      "from": "quest: Lights in the Tower"
     },
     {
-     "name": "Matted fur",
+     "name": "Broken fang",
      "quality": "poor",
      "from": "Pork for the Pot"
     },
@@ -1161,8 +1104,8 @@
      "from": "quest: Crystal Lake Catch"
     },
     {
-     "name": "Minor Healing Potion",
-     "quality": "common",
+     "name": "Worn Light hammer of the Tiger",
+     "quality": "uncommon",
      "from": "Gurgles at the Shore"
     },
     {
@@ -1176,11 +1119,6 @@
      "from": "quest: The Grey Wolf of Eastvale"
     },
     {
-     "name": "Cracked claw",
-     "quality": "poor",
-     "from": "Honey and Claws"
-    },
-    {
      "name": "Fine Girdle of Spirit",
      "quality": "uncommon",
      "from": "quest: Honey and Claws"
@@ -1191,12 +1129,17 @@
      "from": "quest: Pumpkins and Pride"
     },
     {
-     "name": "Moth-eaten gloves",
+     "name": "Dull whetstone",
      "quality": "poor",
      "from": "Patrol the Goldshire Road"
     },
     {
-     "name": "Minor Healing Potion",
+     "name": "Torn pouch",
+     "quality": "poor",
+     "from": "Silver in the Gnoll Camp"
+    },
+    {
+     "name": "Cloth I",
      "quality": "common",
      "from": "Silver in the Gnoll Camp"
     },
@@ -1206,8 +1149,13 @@
      "from": "quest: Silver in the Gnoll Camp"
     },
     {
-     "name": "Bent spoon",
+     "name": "Cracked pottery",
      "quality": "poor",
+     "from": "Candle Stubs"
+    },
+    {
+     "name": "Cloth I",
+     "quality": "common",
      "from": "Candle Stubs"
     },
     {
@@ -1216,12 +1164,7 @@
      "from": "quest: Candle Stubs"
     },
     {
-     "name": "Polished Choker of Command",
-     "quality": "uncommon",
-     "from": "Webs in the Lower Shaft"
-    },
-    {
-     "name": "Cracked claw",
+     "name": "Broken fang",
      "quality": "poor",
      "from": "Webs in the Lower Shaft"
     },
@@ -1251,8 +1194,8 @@
      "from": "quest: A Report by Hand"
     },
     {
-     "name": "Bandit's Wristguards of Spirit",
-     "quality": "uncommon",
+     "name": "Cloth I",
+     "quality": "common",
      "from": "The Goldtooth Problem"
     },
     {
@@ -1266,17 +1209,22 @@
      "from": "Chapter 2: Fargodeep mouth"
     },
     {
-     "name": "Sturdy Spaulders of Healing",
+     "name": "Goldtooth's Candle-Lantern",
      "quality": "uncommon",
      "from": "Chapter 2: Goldtooth's hoard"
     },
     {
-     "name": "Sentry's Handwraps of the Boar",
-     "quality": "uncommon",
+     "name": "Moth-eaten gloves",
+     "quality": "poor",
      "from": "Chapter 2: Riverpaw raiders"
     },
     {
-     "name": "Strongbox of Stormwind Silver",
+     "name": "Cracked pottery",
+     "quality": "poor",
+     "from": "Chapter 2: Ragemaw's camp"
+    },
+    {
+     "name": "Cloth I",
      "quality": "common",
      "from": "Chapter 2: Ragemaw's camp"
     },
@@ -1286,8 +1234,8 @@
      "from": "Chapter 2: Night at the tower"
     },
     {
-     "name": "Sentry's Leggings of Intellect",
-     "quality": "uncommon",
+     "name": "Cracked claw",
+     "quality": "poor",
      "from": "Chapter 2: Mother Fang's nest"
     },
     {
@@ -1306,8 +1254,8 @@
      "from": "quest: Cloth for the Poor"
     },
     {
-     "name": "Cracked pottery",
-     "quality": "poor",
+     "name": "Minor Healing Potion",
+     "quality": "common",
      "from": "Steel and Discipline"
     },
     {
@@ -1316,12 +1264,17 @@
      "from": "quest: Comfort the Grieving"
     },
     {
+     "name": "Cloth I",
+     "quality": "common",
+     "from": "A Matter of Focus"
+    },
+    {
      "name": "Fine Hood of the Gorilla",
      "quality": "uncommon",
      "from": "quest: See Westfall for Yourselves"
     },
     {
-     "name": "Bent spoon",
+     "name": "Frayed belt",
      "quality": "poor",
      "from": "Volunteers Wanted"
     },
@@ -1351,13 +1304,13 @@
      "from": "quest: Rusted Harvesters"
     },
     {
-     "name": "Lesser Healing Potion",
-     "quality": "common",
+     "name": "Cracked pottery",
+     "quality": "poor",
      "from": "Longshore Raids"
     },
     {
-     "name": "Lesser Healing Potion",
-     "quality": "common",
+     "name": "Torn pouch",
+     "quality": "poor",
      "from": "Longshore Raids"
     },
     {
@@ -1371,13 +1324,18 @@
      "from": "Riverpaw in the Hills"
     },
     {
+     "name": "Lesser Healing Potion",
+     "quality": "common",
+     "from": "Riverpaw in the Hills"
+    },
+    {
      "name": "Worn Cap of the Boar",
      "quality": "uncommon",
      "from": "quest: Riverpaw in the Hills"
     },
     {
-     "name": "Torn pouch",
-     "quality": "poor",
+     "name": "Lesser Healing Potion",
+     "quality": "common",
      "from": "Kobolds in the Jangolode"
     },
     {
@@ -1396,13 +1354,8 @@
      "from": "quest: Mouths to Feed"
     },
     {
-     "name": "Matted fur",
+     "name": "Gnawed bone",
      "quality": "poor",
-     "from": "Hungry Dogs"
-    },
-    {
-     "name": "Lesser Healing Potion",
-     "quality": "common",
      "from": "Hungry Dogs"
     },
     {
@@ -1416,8 +1369,8 @@
      "from": "quest: Edges for the Militia"
     },
     {
-     "name": "Durable Hood of the Bear",
-     "quality": "rare",
+     "name": "Durable Talisman of Spirit",
+     "quality": "uncommon",
      "from": "The Collector"
     },
     {
@@ -1426,8 +1379,8 @@
      "from": "quest: The Collector"
     },
     {
-     "name": "Cloth II",
-     "quality": "common",
+     "name": "Moth-eaten gloves",
+     "quality": "poor",
      "from": "Highway Robbery"
     },
     {
@@ -1436,12 +1389,12 @@
      "from": "quest: Highway Robbery"
     },
     {
-     "name": "Polished Hand cannon of the Monkey",
-     "quality": "uncommon",
+     "name": "Lesser Healing Potion",
+     "quality": "common",
      "from": "Militia Bounty"
     },
     {
-     "name": "Torn pouch",
+     "name": "Frayed belt",
      "quality": "poor",
      "from": "Light the Beacon"
     },
@@ -1461,8 +1414,8 @@
      "from": "quest: Pie for the Sentinels"
     },
     {
-     "name": "Scrap metal",
-     "quality": "poor",
+     "name": "Lesser Healing Potion",
+     "quality": "common",
      "from": "Gears and Springs"
     },
     {
@@ -1471,8 +1424,8 @@
      "from": "quest: Gears and Springs"
     },
     {
-     "name": "Cloth II",
-     "quality": "common",
+     "name": "Glimmering Throwing axe of Healing",
+     "quality": "rare",
      "from": "The Old One of the Shore"
     },
     {
@@ -1481,18 +1434,8 @@
      "from": "quest: The Old One of the Shore"
     },
     {
-     "name": "Rough Sabatons of the Bear",
-     "quality": "uncommon",
-     "from": "Red Bandanas"
-    },
-    {
-     "name": "Moth-eaten gloves",
+     "name": "Frayed belt",
      "quality": "poor",
-     "from": "Red Bandanas"
-    },
-    {
-     "name": "Cloth II",
-     "quality": "common",
      "from": "Red Bandanas"
     },
     {
@@ -1506,14 +1449,14 @@
      "from": "quest: Spiced for Strength"
     },
     {
+     "name": "Dull whetstone",
+     "quality": "poor",
+     "from": "Willem"
+    },
+    {
      "name": "Battleworn Sash of the Boar",
      "quality": "uncommon",
      "from": "quest: Willem"
-    },
-    {
-     "name": "Torn pouch",
-     "quality": "poor",
-     "from": "The Overseers"
     },
     {
      "name": "Ranger's Cap of the Whale",
@@ -1531,38 +1474,38 @@
      "from": "quest: Moonbrook's Secret"
     },
     {
-     "name": "Chipped dagger",
+     "name": "Cracked pottery",
      "quality": "poor",
      "from": "Chapter 3: Footpads on the road"
     },
     {
-     "name": "Chipped dagger",
-     "quality": "poor",
+     "name": "Ranger's Shield of the Monkey",
+     "quality": "uncommon",
      "from": "Chapter 3: The Old One of the Shore"
     },
     {
-     "name": "Glimmering Heavy crossbow",
-     "quality": "rare",
+     "name": "Durable Mace",
+     "quality": "uncommon",
      "from": "Chapter 3: The Collector's quarry"
+    },
+    {
+     "name": "Overseer's Cudgel",
+     "quality": "uncommon",
+     "from": "Chapter 3: Moonbrook overseers"
+    },
+    {
+     "name": "Cloth II",
+     "quality": "common",
+     "from": "Chapter 3: Moonbrook overseers"
+    },
+    {
+     "name": "Ranger's Mantle of Healing",
+     "quality": "uncommon",
+     "from": "Chapter 3: The old town hall"
     },
     {
      "name": "Cracked pottery",
      "quality": "poor",
-     "from": "Chapter 3: Moonbrook overseers"
-    },
-    {
-     "name": "Lesser Healing Potion",
-     "quality": "common",
-     "from": "Chapter 3: The old town hall"
-    },
-    {
-     "name": "Torn pouch",
-     "quality": "poor",
-     "from": "Into the Deadmines"
-    },
-    {
-     "name": "Raider's Girdle of the Falcon",
-     "quality": "uncommon",
      "from": "Into the Deadmines"
     },
     {
@@ -1586,27 +1529,22 @@
      "from": "quest: The Letter in VanCleef's Coat"
     },
     {
-     "name": "The Brotherhood's Payroll Chest",
-     "quality": "common",
-     "from": "Chapter 4: The mine tunnels"
-    },
-    {
      "name": "Cracked pottery",
      "quality": "poor",
      "from": "Chapter 4: The mine tunnels"
     },
     {
-     "name": "Standard Healing Potion",
-     "quality": "common",
+     "name": "Foreman's Mining Helm",
+     "quality": "uncommon",
      "from": "Chapter 4: Krogg the foreman"
     },
     {
-     "name": "Chipped dagger",
+     "name": "Frayed belt",
      "quality": "poor",
      "from": "Chapter 4: The goblin foundry"
     },
     {
-     "name": "Bent spoon",
+     "name": "Dull whetstone",
      "quality": "poor",
      "from": "Chapter 4: The cove and the gangplank"
     },
@@ -1621,33 +1559,37 @@
      "from": "Chapter 4: Edwin VanCleef"
     }
    ],
-   "coins": 9887,
+   "coins": 9811,
    "quests": 64,
    "upgrades": [
     "Sturdy Idol of the Gorilla (uncommon)",
-    "Bandit's Drape of Agility (uncommon)",
     "Worn Drape of the Gorilla (uncommon)",
     "Polished Charm of the Falcon (uncommon)",
     "Sentry's Gauntlets of the Owl (uncommon)",
     "Fine Girdle of Spirit (uncommon)",
     "Polished Gloves of the Owl (uncommon)",
-    "Polished Choker of Command (uncommon)",
     "Sturdy Helm of Intellect (uncommon)",
     "Rough Legguards of the Whale (uncommon)",
-    "Bandit's Wristguards of Spirit (uncommon)",
     "Rough Girdle of the Eagle (uncommon)",
-    "Sturdy Spaulders of Healing (uncommon)",
-    "Sentry's Handwraps of the Boar (uncommon)",
-    "Sentry's Leggings of Intellect (uncommon)",
-    "Scout's Band of Intellect (uncommon)",
-    "Sentry's Charm of Intellect (uncommon)",
-    "Worn Band of the Gorilla (uncommon)",
-    "Durable Hood of the Bear (rare)",
-    "Ridge Sandals of the Gorilla (uncommon)",
-    "Rough Sabatons of the Bear (uncommon)",
-    "Scout's Idol of the Gorilla (uncommon)",
+    "Goldtooth's Candle-Lantern (uncommon)",
     "Sturdy Idol of the Gorilla (uncommon)",
+    "Bandit's Choker of Spirit (uncommon)",
+    "Scout's Band of Intellect (uncommon)",
+    "Goldtooth's Candle-Lantern (uncommon)",
     "Sentry's Charm of Intellect (uncommon)",
+    "Fine Wristguards of the Eagle (uncommon)",
+    "Worn Band of the Gorilla (uncommon)",
+    "Polished Spaulders of Spirit (uncommon)",
+    "Durable Talisman of Spirit (uncommon)",
+    "Ridge Sandals of the Gorilla (uncommon)",
+    "Scout's Idol of the Gorilla (uncommon)",
+    "Brigade Wristguards of the Owl (uncommon)",
+    "Durable Mace (uncommon)",
+    "Ranger's Mantle of Healing (uncommon)",
+    "Sturdy Idol of the Gorilla (uncommon)",
+    "Goldtooth's Candle-Lantern (uncommon)",
+    "Sentry's Charm of Intellect (uncommon)",
+    "Durable Talisman of Spirit (uncommon)",
     "Mercenary's Amulet of the Whale (rare)",
     "Cape of the Brotherhood (rare)"
    ]
@@ -1655,7 +1597,7 @@
   "Cy": {
    "items": [
     {
-     "name": "Broken fang",
+     "name": "Gnawed bone",
      "quality": "poor",
      "from": "Teeth in the Treeline"
     },
@@ -1665,7 +1607,7 @@
      "from": "quest: Teeth in the Treeline"
     },
     {
-     "name": "Bent spoon",
+     "name": "Torn pouch",
      "quality": "poor",
      "from": "Rats with Candles"
     },
@@ -1680,14 +1622,14 @@
      "from": "quest: Clean Linen"
     },
     {
-     "name": "Minor Healing Potion",
-     "quality": "common",
-     "from": "Red Kerchiefs"
-    },
-    {
      "name": "Tough jerky",
      "quality": "common",
      "from": "quest: Red Kerchiefs"
+    },
+    {
+     "name": "Cloth I",
+     "quality": "common",
+     "from": "Watchers in the Vines"
     },
     {
      "name": "Tough jerky",
@@ -1700,18 +1642,23 @@
      "from": "quest: The Road to Goldshire"
     },
     {
-     "name": "Frayed belt",
+     "name": "Broken fang",
      "quality": "poor",
+     "from": "Chapter 1: Wolves in the treeline"
+    },
+    {
+     "name": "Heavy crossbow",
+     "quality": "common",
      "from": "Chapter 1: Vineyard vermin"
     },
     {
-     "name": "Red Kerchief",
-     "quality": "common",
+     "name": "Moth-eaten gloves",
+     "quality": "poor",
      "from": "Chapter 1: Watchers in the vines"
     },
     {
-     "name": "Minor Healing Potion",
-     "quality": "common",
+     "name": "Cracked pottery",
+     "quality": "poor",
      "from": "Trouble at Fargodeep"
     },
     {
@@ -1720,22 +1667,12 @@
      "from": "quest: Trouble at Fargodeep"
     },
     {
-     "name": "Cloth I",
-     "quality": "common",
-     "from": "Ore Thieves of Jasperlode"
-    },
-    {
      "name": "Polished Hand crossbow of Command",
      "quality": "uncommon",
      "from": "quest: Ore Thieves of Jasperlode"
     },
     {
-     "name": "Sturdy Gauntlets of Healing",
-     "quality": "uncommon",
-     "from": "Riverpaw Raiders"
-    },
-    {
-     "name": "Chipped dagger",
+     "name": "Bent spoon",
      "quality": "poor",
      "from": "Riverpaw Raiders"
     },
@@ -1745,14 +1682,14 @@
      "from": "quest: Riverpaw Raiders"
     },
     {
-     "name": "Cloth I",
-     "quality": "common",
-     "from": "Lights in the Tower"
-    },
-    {
      "name": "Worn Handaxe",
      "quality": "uncommon",
      "from": "quest: Lights in the Tower"
+    },
+    {
+     "name": "Matted fur",
+     "quality": "poor",
+     "from": "Pork for the Pot"
     },
     {
      "name": "Tough jerky",
@@ -1780,8 +1717,8 @@
      "from": "quest: Crystal Lake Catch"
     },
     {
-     "name": "Rough Whip",
-     "quality": "uncommon",
+     "name": "Cloth I",
+     "quality": "common",
      "from": "Gurgles at the Shore"
     },
     {
@@ -1805,13 +1742,13 @@
      "from": "quest: Pumpkins and Pride"
     },
     {
-     "name": "Leather armor",
+     "name": "Cloth I",
      "quality": "common",
      "from": "Patrol the Goldshire Road"
     },
     {
-     "name": "Frayed belt",
-     "quality": "poor",
+     "name": "Polished Chain shirt of the Gorilla",
+     "quality": "uncommon",
      "from": "Silver in the Gnoll Camp"
     },
     {
@@ -1820,7 +1757,7 @@
      "from": "quest: Silver in the Gnoll Camp"
     },
     {
-     "name": "Dull whetstone",
+     "name": "Frayed belt",
      "quality": "poor",
      "from": "Candle Stubs"
     },
@@ -1855,38 +1792,33 @@
      "from": "quest: A Report by Hand"
     },
     {
-     "name": "Cloth I",
-     "quality": "common",
-     "from": "The Goldtooth Problem"
-    },
-    {
      "name": "Sturdy Throwing axe",
      "quality": "uncommon",
      "from": "quest: The Goldtooth Problem"
     },
     {
-     "name": "Cloth I",
-     "quality": "common",
+     "name": "Torn pouch",
+     "quality": "poor",
      "from": "Chapter 2: Goldtooth's hoard"
     },
     {
-     "name": "Cracked pottery",
-     "quality": "poor",
+     "name": "Minor Healing Potion",
+     "quality": "common",
      "from": "Chapter 2: Riverpaw raiders"
     },
     {
-     "name": "Sturdy Idol of the Tiger",
+     "name": "Ragemaw's Hide Cloak",
      "quality": "uncommon",
      "from": "Chapter 2: Ragemaw's camp"
     },
     {
-     "name": "Hedge-Mage's Wand",
-     "quality": "uncommon",
+     "name": "Minor Healing Potion",
+     "quality": "common",
      "from": "Chapter 2: Night at the tower"
     },
     {
-     "name": "Torn hide scrap",
-     "quality": "poor",
+     "name": "Scout's Banded mail of the Boar",
+     "quality": "uncommon",
      "from": "Chapter 2: Mother Fang's nest"
     },
     {
@@ -1905,7 +1837,7 @@
      "from": "quest: Cloth for the Poor"
     },
     {
-     "name": "Frayed belt",
+     "name": "Cracked pottery",
      "quality": "poor",
      "from": "Steel and Discipline"
     },
@@ -1930,7 +1862,7 @@
      "from": "quest: Volunteers Wanted"
     },
     {
-     "name": "Matted fur",
+     "name": "Splintered tusk",
      "quality": "poor",
      "from": "Goretusk Flanks"
     },
@@ -1940,22 +1872,17 @@
      "from": "quest: Goretusk Flanks"
     },
     {
-     "name": "Snapped spring",
-     "quality": "poor",
-     "from": "Rusted Harvesters"
-    },
-    {
      "name": "Scout's Banded mail of the Boar",
      "quality": "uncommon",
      "from": "quest: Rusted Harvesters"
     },
     {
-     "name": "Cracked pottery",
-     "quality": "poor",
+     "name": "Lesser Healing Potion",
+     "quality": "common",
      "from": "Longshore Raids"
     },
     {
-     "name": "Cloth II",
+     "name": "Lesser Healing Potion",
      "quality": "common",
      "from": "Longshore Raids"
     },
@@ -1963,6 +1890,11 @@
      "name": "Rough Cloak of the Monkey",
      "quality": "uncommon",
      "from": "quest: Longshore Raids"
+    },
+    {
+     "name": "Torn pouch",
+     "quality": "poor",
+     "from": "Riverpaw in the Hills"
     },
     {
      "name": "Cloth II",
@@ -1975,12 +1907,12 @@
      "from": "quest: Riverpaw in the Hills"
     },
     {
-     "name": "Polished Greataxe",
-     "quality": "uncommon",
+     "name": "Torn pouch",
+     "quality": "poor",
      "from": "Kobolds in the Jangolode"
     },
     {
-     "name": "Chipped dagger",
+     "name": "Cracked pottery",
      "quality": "poor",
      "from": "Kobolds in the Jangolode"
     },
@@ -1995,7 +1927,7 @@
      "from": "quest: Mouths to Feed"
     },
     {
-     "name": "Matted fur",
+     "name": "Broken fang",
      "quality": "poor",
      "from": "Hungry Dogs"
     },
@@ -2020,13 +1952,18 @@
      "from": "quest: The Collector"
     },
     {
+     "name": "Cloth II",
+     "quality": "common",
+     "from": "Highway Robbery"
+    },
+    {
      "name": "Raider's Hood of the Tiger",
      "quality": "uncommon",
      "from": "quest: Highway Robbery"
     },
     {
-     "name": "Cloth II",
-     "quality": "common",
+     "name": "Chipped dagger",
+     "quality": "poor",
      "from": "Militia Bounty"
     },
     {
@@ -2050,9 +1987,19 @@
      "from": "quest: Pie for the Sentinels"
     },
     {
+     "name": "Snapped spring",
+     "quality": "poor",
+     "from": "Gears and Springs"
+    },
+    {
      "name": "Sturdy Whip of the Whale",
      "quality": "uncommon",
      "from": "quest: Gears and Springs"
+    },
+    {
+     "name": "Cloth II",
+     "quality": "common",
+     "from": "The Old One of the Shore"
     },
     {
      "name": "Brigade Choker of Strength",
@@ -2060,12 +2007,7 @@
      "from": "quest: The Old One of the Shore"
     },
     {
-     "name": "Cracked pottery",
-     "quality": "poor",
-     "from": "Red Bandanas"
-    },
-    {
-     "name": "Cracked pottery",
+     "name": "Dull whetstone",
      "quality": "poor",
      "from": "Red Bandanas"
     },
@@ -2080,14 +2022,14 @@
      "from": "quest: Spiced for Strength"
     },
     {
+     "name": "Moth-eaten gloves",
+     "quality": "poor",
+     "from": "Willem"
+    },
+    {
      "name": "Durable Brigandine of the Bear",
      "quality": "uncommon",
      "from": "quest: Willem"
-    },
-    {
-     "name": "Lesser Healing Potion",
-     "quality": "common",
-     "from": "The Overseers"
     },
     {
      "name": "Mercenary's Legguards of Agility",
@@ -2110,32 +2052,27 @@
      "from": "Chapter 3: Footpads on the road"
     },
     {
-     "name": "Lesser Healing Potion",
-     "quality": "common",
+     "name": "Bent spoon",
+     "quality": "poor",
      "from": "Chapter 3: The Old One of the Shore"
     },
     {
-     "name": "Cloth II",
-     "quality": "common",
+     "name": "Bent spoon",
+     "quality": "poor",
      "from": "Chapter 3: The Collector's quarry"
     },
     {
-     "name": "Overseer's Cudgel",
-     "quality": "uncommon",
+     "name": "Chipped dagger",
+     "quality": "poor",
      "from": "Chapter 3: Moonbrook overseers"
     },
     {
-     "name": "Cloth II",
-     "quality": "common",
+     "name": "Brigade Leggings of Command",
+     "quality": "uncommon",
      "from": "Chapter 3: The old town hall"
     },
     {
-     "name": "Torn pouch",
-     "quality": "poor",
-     "from": "Into the Deadmines"
-    },
-    {
-     "name": "Bent spoon",
+     "name": "Moth-eaten gloves",
      "quality": "poor",
      "from": "Into the Deadmines"
     },
@@ -2160,18 +2097,13 @@
      "from": "quest: The Letter in VanCleef's Coat"
     },
     {
-     "name": "Standard Healing Potion",
+     "name": "The Brotherhood's Payroll Chest",
      "quality": "common",
      "from": "Chapter 4: The mine tunnels"
     },
     {
-     "name": "Bent spoon",
-     "quality": "poor",
-     "from": "Chapter 4: The mine tunnels"
-    },
-    {
-     "name": "Cracked pottery",
-     "quality": "poor",
+     "name": "Cloth II",
+     "quality": "common",
      "from": "Chapter 4: Krogg the foreman"
     },
     {
@@ -2180,8 +2112,8 @@
      "from": "Chapter 4: The goblin foundry"
     },
     {
-     "name": "Torn pouch",
-     "quality": "poor",
+     "name": "Greyhook's Cutlass",
+     "quality": "rare",
      "from": "Chapter 4: The cove and the gangplank"
     },
     {
@@ -2190,29 +2122,28 @@
      "from": "Chapter 4: Edwin VanCleef"
     }
    ],
-   "coins": 9887,
+   "coins": 9811,
    "quests": 64,
    "upgrades": [
-    "Sturdy Gauntlets of Healing (uncommon)",
     "Rough Mantle of the Tiger (uncommon)",
     "Rough Quarterstaff of Sorcery (uncommon)",
-    "Sturdy Idol of the Tiger (uncommon)",
-    "Hedge-Mage's Wand (uncommon)",
+    "Ragemaw's Hide Cloak (uncommon)",
     "Fine Leggings of the Falcon (uncommon)",
-    "Rough Cloak of the Monkey (uncommon)",
     "Rough Circlet of the Falcon (uncommon)",
     "Raider's Hood of the Tiger (uncommon)",
     "Bandit's Ring of Agility (uncommon)",
+    "Rough Gauntlets of the Monkey (uncommon)",
     "Brigade Choker of Strength (uncommon)",
     "Mercenary's Legguards of Agility (uncommon)",
+    "Brigade Leggings of Command (uncommon)",
     "Mason's Signet (uncommon)"
    ]
   },
   "Di": {
    "items": [
     {
-     "name": "Cracked claw",
-     "quality": "poor",
+     "name": "Minor Healing Potion",
+     "quality": "common",
      "from": "Teeth in the Treeline"
     },
     {
@@ -2221,8 +2152,8 @@
      "from": "quest: Teeth in the Treeline"
     },
     {
-     "name": "Minor Healing Potion",
-     "quality": "common",
+     "name": "Cracked pottery",
+     "quality": "poor",
      "from": "Rats with Candles"
     },
     {
@@ -2234,11 +2165,6 @@
      "name": "Tough jerky",
      "quality": "common",
      "from": "quest: Clean Linen"
-    },
-    {
-     "name": "Cloth I",
-     "quality": "common",
-     "from": "Red Kerchiefs"
     },
     {
      "name": "Tough jerky",
@@ -2256,13 +2182,18 @@
      "from": "quest: The Road to Goldshire"
     },
     {
-     "name": "Minor Healing Potion",
+     "name": "Matted fur",
+     "quality": "poor",
+     "from": "Chapter 1: Wolves in the treeline"
+    },
+    {
+     "name": "Cloth I",
      "quality": "common",
      "from": "Chapter 1: Vineyard vermin"
     },
     {
-     "name": "Red Kerchief",
-     "quality": "common",
+     "name": "Cracked pottery",
+     "quality": "poor",
      "from": "Chapter 1: Watchers in the vines"
     },
     {
@@ -2281,11 +2212,6 @@
      "from": "quest: Ore Thieves of Jasperlode"
     },
     {
-     "name": "Torn pouch",
-     "quality": "poor",
-     "from": "Riverpaw Raiders"
-    },
-    {
      "name": "Cloth I",
      "quality": "common",
      "from": "Riverpaw Raiders"
@@ -2299,6 +2225,11 @@
      "name": "Worn Handaxe",
      "quality": "uncommon",
      "from": "quest: Lights in the Tower"
+    },
+    {
+     "name": "Gnawed bone",
+     "quality": "poor",
+     "from": "Pork for the Pot"
     },
     {
      "name": "Tough jerky",
@@ -2326,11 +2257,6 @@
      "from": "quest: Crystal Lake Catch"
     },
     {
-     "name": "Cloth I",
-     "quality": "common",
-     "from": "Gurgles at the Shore"
-    },
-    {
      "name": "Worn Throwing knife",
      "quality": "uncommon",
      "from": "quest: Gurgles at the Shore"
@@ -2351,12 +2277,7 @@
      "from": "quest: Pumpkins and Pride"
     },
     {
-     "name": "Frayed belt",
-     "quality": "poor",
-     "from": "Patrol the Goldshire Road"
-    },
-    {
-     "name": "Chipped dagger",
+     "name": "Moth-eaten gloves",
      "quality": "poor",
      "from": "Silver in the Gnoll Camp"
     },
@@ -2366,8 +2287,8 @@
      "from": "quest: Silver in the Gnoll Camp"
     },
     {
-     "name": "Cloth I",
-     "quality": "common",
+     "name": "Torn pouch",
+     "quality": "poor",
      "from": "Candle Stubs"
     },
     {
@@ -2376,8 +2297,8 @@
      "from": "quest: Candle Stubs"
     },
     {
-     "name": "Splintered tusk",
-     "quality": "poor",
+     "name": "Bandit's Cloak of the Falcon",
+     "quality": "uncommon",
      "from": "Webs in the Lower Shaft"
     },
     {
@@ -2406,23 +2327,28 @@
      "from": "quest: The Goldtooth Problem"
     },
     {
-     "name": "Bent spoon",
+     "name": "Scout's Reinforced leather of the Whale",
+     "quality": "uncommon",
+     "from": "Chapter 2: Goldtooth's hoard"
+    },
+    {
+     "name": "Cracked pottery",
      "quality": "poor",
      "from": "Chapter 2: Riverpaw raiders"
     },
     {
-     "name": "Cloth I",
+     "name": "Strongbox of Stormwind Silver",
      "quality": "common",
      "from": "Chapter 2: Ragemaw's camp"
     },
     {
-     "name": "Frayed belt",
-     "quality": "poor",
+     "name": "Cloth I",
+     "quality": "common",
      "from": "Chapter 2: Night at the tower"
     },
     {
-     "name": "Sentry's Greatsword of Sorcery",
-     "quality": "uncommon",
+     "name": "Torn hide scrap",
+     "quality": "poor",
      "from": "Chapter 2: Mother Fang's nest"
     },
     {
@@ -2461,8 +2387,8 @@
      "from": "quest: Volunteers Wanted"
     },
     {
-     "name": "Broken fang",
-     "quality": "poor",
+     "name": "Lesser Healing Potion",
+     "quality": "common",
      "from": "Goretusk Flanks"
     },
     {
@@ -2471,24 +2397,29 @@
      "from": "quest: Goretusk Flanks"
     },
     {
-     "name": "Scrap metal",
-     "quality": "poor",
-     "from": "Rusted Harvesters"
-    },
-    {
      "name": "Scout's Banded mail of the Boar",
      "quality": "uncommon",
      "from": "quest: Rusted Harvesters"
     },
     {
-     "name": "Torn pouch",
+     "name": "Dull whetstone",
      "quality": "poor",
+     "from": "Longshore Raids"
+    },
+    {
+     "name": "Cloth II",
+     "quality": "common",
      "from": "Longshore Raids"
     },
     {
      "name": "Rough Cloak of the Monkey",
      "quality": "uncommon",
      "from": "quest: Longshore Raids"
+    },
+    {
+     "name": "Fine Gloves of the Monkey",
+     "quality": "uncommon",
+     "from": "Riverpaw in the Hills"
     },
     {
      "name": "Rough War pick of the Owl",
@@ -2516,11 +2447,6 @@
      "from": "quest: Mouths to Feed"
     },
     {
-     "name": "Fine Bracers of the Whale",
-     "quality": "uncommon",
-     "from": "Hungry Dogs"
-    },
-    {
      "name": "Rough Circlet of the Falcon",
      "quality": "uncommon",
      "from": "quest: Hungry Dogs"
@@ -2541,6 +2467,11 @@
      "from": "quest: Highway Robbery"
     },
     {
+     "name": "Cloth II",
+     "quality": "common",
+     "from": "Militia Bounty"
+    },
+    {
      "name": "Brigade Lance of Spirit",
      "quality": "uncommon",
      "from": "quest: Light the Beacon"
@@ -2556,6 +2487,11 @@
      "from": "quest: Pie for the Sentinels"
     },
     {
+     "name": "Sturdy Bracers of the Tiger",
+     "quality": "uncommon",
+     "from": "Gears and Springs"
+    },
+    {
      "name": "Sturdy Whip of the Whale",
      "quality": "uncommon",
      "from": "quest: Gears and Springs"
@@ -2566,13 +2502,8 @@
      "from": "quest: The Old One of the Shore"
     },
     {
-     "name": "Cracked pottery",
-     "quality": "poor",
-     "from": "Red Bandanas"
-    },
-    {
-     "name": "Frayed belt",
-     "quality": "poor",
+     "name": "Cloth II",
+     "quality": "common",
      "from": "Red Bandanas"
     },
     {
@@ -2586,14 +2517,14 @@
      "from": "quest: Spiced for Strength"
     },
     {
+     "name": "Cloth II",
+     "quality": "common",
+     "from": "Willem"
+    },
+    {
      "name": "Durable Brigandine of the Bear",
      "quality": "uncommon",
      "from": "quest: Willem"
-    },
-    {
-     "name": "Cloth II",
-     "quality": "common",
-     "from": "The Overseers"
     },
     {
      "name": "Mercenary's Legguards of Agility",
@@ -2611,23 +2542,28 @@
      "from": "quest: Moonbrook's Secret"
     },
     {
-     "name": "Raider's Choker of Intellect",
-     "quality": "uncommon",
-     "from": "Chapter 3: The Old One of the Shore"
-    },
-    {
-     "name": "Overseer's Cudgel",
-     "quality": "uncommon",
-     "from": "Chapter 3: Moonbrook overseers"
-    },
-    {
-     "name": "Dull whetstone",
+     "name": "Torn pouch",
      "quality": "poor",
-     "from": "Into the Deadmines"
+     "from": "Chapter 3: The Old One of the Shore"
     },
     {
      "name": "Cloth II",
      "quality": "common",
+     "from": "Chapter 3: The Collector's quarry"
+    },
+    {
+     "name": "Frayed belt",
+     "quality": "poor",
+     "from": "Chapter 3: Moonbrook overseers"
+    },
+    {
+     "name": "Cloth II",
+     "quality": "common",
+     "from": "Chapter 3: The old town hall"
+    },
+    {
+     "name": "Torn pouch",
+     "quality": "poor",
      "from": "Into the Deadmines"
     },
     {
@@ -2651,22 +2587,12 @@
      "from": "quest: The Letter in VanCleef's Coat"
     },
     {
-     "name": "The Brotherhood's Payroll Chest",
-     "quality": "common",
+     "name": "Torn pouch",
+     "quality": "poor",
      "from": "Chapter 4: The mine tunnels"
     },
     {
-     "name": "Cloth II",
-     "quality": "common",
-     "from": "Chapter 4: The mine tunnels"
-    },
-    {
-     "name": "Standard Healing Potion",
-     "quality": "common",
-     "from": "Chapter 4: Krogg the foreman"
-    },
-    {
-     "name": "Standard Healing Potion",
+     "name": "Cloth III",
      "quality": "common",
      "from": "Chapter 4: The cove and the gangplank"
     },
@@ -2676,23 +2602,26 @@
      "from": "Chapter 4: Edwin VanCleef"
     }
    ],
-   "coins": 9887,
+   "coins": 9811,
    "quests": 64,
    "upgrades": [
     "Rough Reinforced leather of Agility (uncommon)",
     "Rough Mantle of the Tiger (uncommon)",
+    "Bandit's Cloak of the Falcon (uncommon)",
     "Rough Dagger of Healing (uncommon)",
-    "Sentry's Greatsword of Sorcery (uncommon)",
+    "Scout's Reinforced leather of the Whale (uncommon)",
+    "Rough Reinforced leather of Agility (uncommon)",
+    "Scout's Reinforced leather of the Whale (uncommon)",
     "Fine Leggings of the Falcon (uncommon)",
-    "Rough Cloak of the Monkey (uncommon)",
-    "Fine Bracers of the Whale (uncommon)",
+    "Fine Gloves of the Monkey (uncommon)",
     "Rough Circlet of the Falcon (uncommon)",
     "Raider's Hood of the Tiger (uncommon)",
     "Bandit's Ring of Agility (uncommon)",
     "Rough Gauntlets of the Monkey (uncommon)",
+    "Sturdy Bracers of the Tiger (uncommon)",
     "Brigade Choker of Strength (uncommon)",
     "Mercenary's Legguards of Agility (uncommon)",
-    "Raider's Choker of Intellect (uncommon)"
+    "Rough Reinforced leather of Agility (uncommon)"
    ]
   }
  },
@@ -2702,15 +2631,13 @@
    "quests": 7,
    "fights": 3,
    "treasure": [
-    "Red Kerchief",
-    "Red Kerchief",
     "Red Kerchief"
    ],
    "party": [
     {
      "name": "Bram Ironsworn",
      "level": 2,
-     "coins": 108,
+     "coins": 110,
      "greens": 1,
      "blues": 0,
      "stormwind": 16
@@ -2718,7 +2645,7 @@
     {
      "name": "Hilda Stonebrew",
      "level": 2,
-     "coins": 108,
+     "coins": 110,
      "greens": 1,
      "blues": 0,
      "stormwind": 11
@@ -2726,7 +2653,7 @@
     {
      "name": "Pip Cogspark",
      "level": 2,
-     "coins": 108,
+     "coins": 110,
      "greens": 1,
      "blues": 0,
      "stormwind": 11
@@ -2734,7 +2661,7 @@
     {
      "name": "Lyra Shadowleaf",
      "level": 2,
-     "coins": 108,
+     "coins": 110,
      "greens": 1,
      "blues": 0,
      "stormwind": 11
@@ -2750,14 +2677,13 @@
     "Ragemaw's Hide Cloak",
     "Strongbox of Stormwind Silver",
     "Hedge-Mage's Wand",
-    "Hedge-Mage's Wand",
     "Fang-Silk Gloves"
    ],
    "party": [
     {
      "name": "Bram Ironsworn",
      "level": 4,
-     "coins": 595,
+     "coins": 603,
      "greens": 18,
      "blues": 0,
      "stormwind": 39
@@ -2765,24 +2691,24 @@
     {
      "name": "Hilda Stonebrew",
      "level": 4,
-     "coins": 595,
-     "greens": 19,
+     "coins": 603,
+     "greens": 14,
      "blues": 0,
      "stormwind": 34
     },
     {
      "name": "Pip Cogspark",
      "level": 4,
-     "coins": 595,
-     "greens": 16,
+     "coins": 603,
+     "greens": 15,
      "blues": 0,
      "stormwind": 34
     },
     {
      "name": "Lyra Shadowleaf",
      "level": 4,
-     "coins": 595,
-     "greens": 13,
+     "coins": 603,
+     "greens": 14,
      "blues": 0,
      "stormwind": 34
     }
@@ -2797,7 +2723,7 @@
     {
      "name": "Bram Ironsworn",
      "level": 4,
-     "coins": 94,
+     "coins": 95,
      "greens": 22,
      "blues": 0,
      "stormwind": 46
@@ -2805,24 +2731,24 @@
     {
      "name": "Hilda Stonebrew",
      "level": 4,
-     "coins": 94,
-     "greens": 23,
+     "coins": 95,
+     "greens": 18,
      "blues": 0,
      "stormwind": 41
     },
     {
      "name": "Pip Cogspark",
      "level": 4,
-     "coins": 94,
-     "greens": 20,
+     "coins": 95,
+     "greens": 19,
      "blues": 0,
      "stormwind": 41
     },
     {
      "name": "Lyra Shadowleaf",
      "level": 4,
-     "coins": 94,
-     "greens": 17,
+     "coins": 95,
+     "greens": 18,
      "blues": 0,
      "stormwind": 41
     }
@@ -2835,38 +2761,37 @@
    "treasure": [
     "Murk-Eye's Pearl",
     "The Collector's Signet",
-    "Overseer's Cudgel",
     "Overseer's Cudgel"
    ],
    "party": [
     {
      "name": "Bram Ironsworn",
      "level": 7,
-     "coins": 3587,
-     "greens": 49,
+     "coins": 3598,
+     "greens": 48,
      "blues": 0,
      "stormwind": 72
     },
     {
      "name": "Hilda Stonebrew",
      "level": 7,
-     "coins": 3587,
-     "greens": 47,
-     "blues": 2,
+     "coins": 3598,
+     "greens": 45,
+     "blues": 1,
      "stormwind": 67
     },
     {
      "name": "Pip Cogspark",
      "level": 7,
-     "coins": 3587,
-     "greens": 44,
+     "coins": 3598,
+     "greens": 42,
      "blues": 0,
      "stormwind": 67
     },
     {
      "name": "Lyra Shadowleaf",
      "level": 7,
-     "coins": 3587,
+     "coins": 3598,
      "greens": 42,
      "blues": 0,
      "stormwind": 67
@@ -2878,8 +2803,6 @@
    "quests": 4,
    "fights": 5,
    "treasure": [
-    "The Brotherhood's Payroll Chest",
-    "The Brotherhood's Payroll Chest",
     "The Brotherhood's Payroll Chest",
     "Foreman's Mining Helm",
     "Sprocketgrind Goggles",
@@ -2893,31 +2816,31 @@
     {
      "name": "Bram Ironsworn",
      "level": 10,
-     "coins": 5353,
-     "greens": 53,
-     "blues": 5,
+     "coins": 5255,
+     "greens": 52,
+     "blues": 4,
      "stormwind": 80
     },
     {
      "name": "Hilda Stonebrew",
      "level": 10,
-     "coins": 5353,
-     "greens": 51,
-     "blues": 4,
+     "coins": 5255,
+     "greens": 49,
+     "blues": 3,
      "stormwind": 75
     },
     {
      "name": "Pip Cogspark",
      "level": 10,
-     "coins": 5353,
-     "greens": 48,
-     "blues": 1,
+     "coins": 5255,
+     "greens": 46,
+     "blues": 2,
      "stormwind": 75
     },
     {
      "name": "Lyra Shadowleaf",
      "level": 10,
-     "coins": 5353,
+     "coins": 5255,
      "greens": 45,
      "blues": 1,
      "stormwind": 75
