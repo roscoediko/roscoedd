@@ -10,7 +10,7 @@ interface CampaignInfo {
   active: string;
   list: { id: string; name: string; createdAt: number; plan?: string }[];
   plans: { id: string; title: string; tagline: string; levels: string; sessions: string }[];
-  plan?: { id: string; title: string; started: string[]; chapters: { id: string; title: string; levels: string; overview: string; quests: number; npcs: string[]; handouts: string[]; shops: string[]; fights: string[]; ending: string }[] };
+  plan?: { id: string; title: string; started: string[]; chapters: { id: string; title: string; levels: string; overview: string; readAloud?: string; quests: number; npcs: string[]; handouts: string[]; shops: string[]; fights: string[]; ending: string }[] };
 }
 
 export function CampaignPage({ ctx }: { ctx: Ctx }) {
@@ -62,6 +62,7 @@ export function CampaignPage({ ctx }: { ctx: Ctx }) {
                   <details>
                     <summary className="small muted">{ch.quests} quests · {ch.npcs.length} NPCs · {ch.handouts.length} handouts · {ch.shops.length} shops · {ch.fights.length} fights</summary>
                     <p className="small">{ch.overview}</p>
+                    {ch.readAloud && <blockquote className="read-aloud small"><strong>Read aloud:</strong> <em>{ch.readAloud}</em></blockquote>}
                     {ch.npcs.length > 0 && <p className="small"><strong>People:</strong> {ch.npcs.join(", ")}</p>}
                     {ch.handouts.length > 0 && <p className="small"><strong>Handouts:</strong> {ch.handouts.join(", ")}</p>}
                     {ch.shops.length > 0 && <p className="small"><strong>Shops:</strong> {ch.shops.join(", ")}</p>}

@@ -14,7 +14,9 @@ for (const ch of DEFIAS.chapters) for (const e of ch.encounters) {
   const monsters = groups.flatMap((g, i) => Array.from({ length: g.count }, () => {
     const a = g.def.attacks[0];
     const per = avg(a.damage);
-    return { name: g.def.name, hp: g.def.hp, ac: g.def.ac, atk: a.bonus, attacks: a.count, per, turn: per * a.count, save: g.def.saves, dc: g.def.dc, role: e.foes[i].member ? roleOf(e.foes[i].member) : "rare" };
+    // A boss's own abilities, as the simulator counts them: extra damage a round, extra hit points' worth.
+    const sim = (e.foes[i].features ?? []).reduce((t, f) => ({ damage: t.damage + (f.sim?.damage ?? 0), hp: t.hp + (f.sim?.hp ?? 0) }), { damage: 0, hp: 0 });
+    return { name: g.def.name, hp: g.def.hp + sim.hp, ac: g.def.ac, atk: a.bonus, attacks: a.count, per: per + sim.damage / a.count, turn: per * a.count + sim.damage, save: g.def.saves, dc: g.def.dc, role: e.foes[i].member ? roleOf(e.foes[i].member) : "rare", ...(sim.damage || sim.hp ? { abilities: sim } : {}) };
   }));
   out.push({ chapter: ch.title, id: e.id, name: e.name, level, rated: ratePlanEncounter(b, e, level).difficulty, monsters });
 }

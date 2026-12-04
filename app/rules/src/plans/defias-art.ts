@@ -84,3 +84,34 @@ export const DEFIAS_VILLAINS: Record<string, string> = {
   "captain-greyhook": "Captain Greyhook, a grizzled human pirate captain with a grey beard, a long coat, a tricorn hat, an iron hook for a left hand and a cutlass",
   "edwin-vancleef": "Edwin VanCleef, the masked human leader of the Defias Brotherhood: a red cloth mask over the lower face, a dark hooded leather coat with red trim, and a cutlass in each hand",
 };
+
+/** Boxed text to read aloud: as each chapter opens, and as each fight begins. Second person, present tense, short. */
+export const DEFIAS_READ_ALOUD: Record<string, string> = {
+  // Chapters
+  northshire: "Bells ring across Northshire Valley as the morning mist lifts from the vineyards. Novices hurry between the abbey's grey walls, and somewhere past the treeline a wolf howls in broad daylight. Brother Aldous meets you at the gate with a worried smile: \"You're the ones the Marshal sent? Good. We've had visitors in the vines, and they weren't here for the grapes.\"",
+  goldshire: "The road south brings you to Goldshire: a crossroads, a smithy, and the Lion's Pride Inn, loud with farmers and off-duty guards. Everyone has a story about the kobolds in Fargodeep, the gnolls in the hills, or the red-masked men seen on the Westfall road. Marshal Dughan looks like he hasn't slept in a week.",
+  stormwind: "Stormwind rises white and gold over the canals, rebuilt stone by stone after the war. The guards wear new tabards; the stonemasons who built the walls wear old coats. In the Trade District, a tavern song about unpaid wages stops when the City Watch walks past.",
+  westfall: "West of Elwynn the green gives way to gold: dry fields, empty farmhouses, and windmills turning over nothing. Harvest golems stride through the furrows with no one left to command them. At Sentinel Hill, the People's Militia flies a patched flag, and Gryan Stoutmantle sizes you up before he says a word.",
+  deadmines: "Moonbrook is a ghost town by daylight. Beneath the old smithy, a shaft drops into the Deadmines, and from somewhere far below comes the ring of hammers, the hiss of a furnace, and the creak of timbers that sound, impossibly, like a ship.",
+  // Fights
+  "ns-wolves": "The birdsong stops. Between the pines, grey shapes pace in and out of the shadows, lean and hungry, their eyes fixed on you. The biggest one lowers its head and growls.",
+  "ns-vermin": "Candlelight bobs between the vine rows, a dozen tiny flames at knee height. \"You no take candle!\" squeaks a voice, and the vines rustle as the kobolds rush you.",
+  "ns-watchers": "Dusk turns the vineyard grey. Three figures in red bandanas crouch by the press-house, one folding a scrap of paper into his coat. They see you. Knives come out.",
+  "gs-fargodeep": "The mine mouth breathes cold air and the smell of tallow. Picks scrape on stone inside, then stop. Small shapes pour out of the dark with their candles flaring.",
+  "gs-goldtooth": "At the bottom of the mine, a cavern glitters with copper ore and stolen coins. Atop the heap squats a kobold with a gold tooth and a fistful of hot candle wax, shrieking orders at his diggers.",
+  "gs-riverpaw": "Smoke rolls across the fields. A farmhouse burns, and hyena-headed gnolls loot the barn while their archers watch from the treeline. One of them points at you and barks a laugh.",
+  "gs-ragemaw": "The gnoll camp stinks of smoke and rot. Bones hang from the tent poles. From the largest tent steps Ragemaw, scarred and grinning, his guards fanning out around him.",
+  "gs-azora": "Moonlight silvers the tower's stones. A window glows violet on the library floor, and below it two robed figures murmur over a stolen book while their thug keeps watch by the gate.",
+  "gs-motherfang": "Webs choke the lower shaft, thick as sailcloth, heavy with wrapped shapes. Something large shifts in the dark above you, and a rain of dust falls from the ceiling.",
+  "wf-golems": "The burned field is quiet except for a heavy, rhythmic crunch. Harvest golems stride through the furrows, scythe-arms swinging, their old orders long forgotten. They turn toward you as one.",
+  "wf-footpads": "The road bends past a rocky outcrop. The grass moves against the wind. Red masks rise out of the ditch on both sides, and a voice calls, \"Purses on the ground, and you walk away.\"",
+  "wf-murkeye": "The tide is out, and the shore is a maze of pools and reefs. Murlocs gurgle among the driftwood huts, and from the largest one shuffles an ancient, one-eyed murloc leaning on a coral staff.",
+  "wf-ironjaw": "Stone dust hangs in the quarry air. Ironjaw stands on a cut block above his enforcers, tapping a ledger against his iron-plated jaw. \"You must be the ones who don't pay,\" he says.",
+  "wf-overseers": "Moonbrook's square is full of crates and red bandanas. Overseers bark orders at laborers loading carts. One of them clutches a strip of parchment closer as you step out of the alley.",
+  "wf-hall": "Lamplight leaks through the town hall's shutters. Inside, guards play dice by the cells, and footsteps pace upstairs. Somewhere a prisoner coughs.",
+  "dm-tunnels": "The tunnel narrows to a cart track lit by swinging lanterns. Laborers in red bandanas look up from their picks, then reach for them in a different way.",
+  "dm-krogg": "The gallery opens into a great cavern, and at a table set for a giant sits Krogg the ogre, mid-bite. He wipes his mouth on his apron, picks up a club the size of a tree, and stands.",
+  "dm-foundry": "Heat slams into you. Channels of molten metal glow across the floor, and in the middle of it all, a goblin in goggles cackles from the cockpit of a clanking shredder, its saws whining to full speed.",
+  "dm-cove": "The tunnel ends in a cavern so large it has its own weather. In the dark water floats a warship, fully rigged, cannon ports open. Pirates on the deck shout the alarm.",
+  "dm-vancleef": "On the quarterdeck stands a masked figure in a long coat, a cutlass in each hand. \"So you're the ones who've been tearing up my Brotherhood,\" says Edwin VanCleef. \"Stormwind's lords sent you, I suppose. They always send someone else.\"",
+};

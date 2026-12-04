@@ -44,6 +44,8 @@ When the orcs burned Stormwind, it was the Stonemasons' Guild who rebuilt it, st
 
 The heroes are newcomers at Northshire Abbey: recruits, pilgrims or students, sent to learn their trade. The valley is quiet and green, but there are wolves in the treeline, kobolds in the vineyard, and something worse: men in red kerchiefs watching the supply road. This chapter teaches the table how the game plays (fights, quests, loot, the bags) and ends with the first real clue: the Defias have a map of the abbey's supply wagons.
 
+> **Read aloud:** *Bells ring across Northshire Valley as the morning mist lifts from the vineyards. Novices hurry between the abbey's grey walls, and somewhere past the treeline a wolf howls in broad daylight. Brother Aldous meets you at the gate with a worried smile: "You're the ones the Marshal sent? Good. We've had visitors in the vines, and they weren't here for the grapes."*
+
 ### Scenes
 
 **Arrival at the abbey.** Start in the abbey courtyard at morning bells. Brother Aldous welcomes the newcomers and has more chores than hands. Introduce Ranger Tessa Holloway (wolves), Quartermaster Lowell Barr (supplies) and Brother Aldous himself (kobolds in the vineyard, bandages). Let each hero pick up two or three quests: the app posts them when you start the chapter.
@@ -96,13 +98,13 @@ The story quests come first; the rest are side work from the Quest Library. Rewa
 
 | Quest | Level | Giver | What to do | Rewards |
 |---|---|---|---|---|
-| Watchers in the Vines (**story**) | 1 | Brother Aldous | Find out who is watching the abbey from the vineyard, and bring back what they carry. | 10c; choice of Worn Brigandine of Agility / Rough Gloves of the Whale / Sturdy Morningstar of Stamina; +1 Stormwind |
+| Watchers in the Vines (**story**) | 1 | Brother Aldous | Find out who is watching the abbey from the vineyard, and bring back what they carry. | 10c; Minor Healing Potion ×2; choice of Worn Brigandine of Agility / Rough Gloves of the Whale / Sturdy Morningstar of Stamina; +1 Stormwind |
 | The Road to Goldshire (**story**) | 1 | Quartermaster Lowell Barr | Take the mead crate to the Lion's Pride Inn, and the Defias map to Marshal Dughan. | 20c; choice of Bandit's Banded mail of Command / Sturdy Idol of the Gorilla / Sturdy Greataxe; +2 Stormwind |
-| Teeth in the Treeline | 1 | Ranger Tessa Holloway | Kill 6 Young Wolves around Northshire Valley. | 10c; choice of Bandit's Fist weapon of the Eagle / Polished Throwing knife of the Gorilla / Sentry's Signet of the Wolf; +1 Stormwind |
-| Rats with Candles | 1 | Brother Aldous | Drive 8 Kobold Vermin out of the abbey vineyards. | 10c; choice of Fine Handaxe of the Bear / Polished Gloves of the Falcon / Scout's Leather armor of the Tiger; +1 Stormwind |
+| Teeth in the Treeline | 1 | Ranger Tessa Holloway | Kill 6 Young Wolves around Northshire Valley. | 10c; Minor Healing Potion ×2; choice of Bandit's Fist weapon of the Eagle / Polished Throwing knife of the Gorilla / Sentry's Signet of the Wolf; +1 Stormwind |
+| Rats with Candles | 1 | Brother Aldous | Drive 8 Kobold Vermin out of the abbey vineyards. | 10c; Tough jerky ×5; choice of Fine Handaxe of the Bear / Polished Gloves of the Falcon / Scout's Leather armor of the Tiger; +1 Stormwind |
 | Light for the Lower Galleries | 1 | Quartermaster Lowell Barr | Bring 5 Torches to the abbey quartermaster. | 15c; choice of Bandit's Drape of the Eagle / Polished Greatclub of the Owl / Sturdy Amulet of Agility; +1 Stormwind |
-| Clean Linen | 2 | Brother Aldous | Bring 4 Linen bandages to the abbey infirmary. | 15c; choice of Sturdy Shield of Stamina / Worn Sandals of the Owl / Polished Throwing axe; +1 Stormwind |
-| Red Kerchiefs | 2 | Marshal Dughan | Kill 6 Defias Thugs near the vineyards. | 15c; choice of Sentry's Signet of the Eagle / Rough Leggings of Intellect / Bandit's Fist weapon; +1 Stormwind |
+| Clean Linen | 2 | Brother Aldous | Bring 4 Linen bandages to the abbey infirmary. | 15c; Linen bandage ×3; choice of Sturdy Shield of Stamina / Worn Sandals of the Owl / Polished Throwing axe; +1 Stormwind |
+| Red Kerchiefs | 2 | Marshal Dughan | Kill 6 Defias Thugs near the vineyards. | 15c; Tough jerky ×5; choice of Sentry's Signet of the Eagle / Rough Leggings of Intellect / Bandit's Fist weapon; +1 Stormwind |
 
 **Watchers in the Vines** (story). *"The novices say there are men in the vineyard at dusk who aren't kobolds and aren't vintners. Red cloth over their faces. I'd rather not believe it. Go and see, and be careful."* When it's done: *"A map of our supply road, with the wagon days marked. Light preserve us. Take this to Marshal Dughan in Goldshire. He'll want to see it."*
 
@@ -111,6 +113,8 @@ The story quests come first; the rest are side work from the Quest Library. Rewa
 ### Handouts
 
 #### The Vineyard Map
+
+![The Vineyard Map](../app/data/campaigns/defias-brotherhood/handouts/vineyard-map.webp)
 
 > A sheet of rough paper, folded small and greasy from a pocket.
 > It shows the road from Northshire Abbey to Goldshire in a careful hand. Three crosses mark the bend by the old mill, the ford, and the stand of birches. Beside them: 'Wagons, Firstday and Fourthday. Two guards. Never more.'
@@ -132,11 +136,35 @@ Difficulty is the app's rating for four heroes at the fight's level. *Simulated*
 | Vineyard vermin | 5 × Kobold Vermin (level 1) | Easy | 100% won, 9% health | random loot |
 | Watchers in the vines | 3 × Defias Thug (level 1) | Easy | 100% won, 6% health | Red Kerchief (common) |
 
-**Wolves in the treeline.** A test of the rules: let the heroes win, and teach flanking and opportunity attacks.
+#### Wolves in the treeline
 
-**Vineyard vermin.** Kobolds in the vine rows. They flee at half their number.
+![Battle map: The Northshire treeline](../app/data/campaigns/defias-brotherhood/maps/northshire-treeline.webp)
 
-**Watchers in the vines.** Three Defias thugs at dusk. One tries to run with the map; a hero who catches him gets it.
+> **Read aloud:** *The birdsong stops. Between the pines, grey shapes pace in and out of the shadows, lean and hungry, their eyes fixed on you. The biggest one lowers its head and growls.*
+
+A test of the rules: let the heroes win, and teach flanking and opportunity attacks.
+
+*In the app:* the battle map is a saved setup (Map, *Saved setups*): start it and the foes wait on the GM layer, in the turn order, until you reveal them.
+
+#### Vineyard vermin
+
+![Battle map: The Northshire vineyards](../app/data/campaigns/defias-brotherhood/maps/northshire-vineyard.webp)
+
+> **Read aloud:** *Candlelight bobs between the vine rows, a dozen tiny flames at knee height. "You no take candle!" squeaks a voice, and the vines rustle as the kobolds rush you.*
+
+Kobolds in the vine rows. They flee at half their number.
+
+*In the app:* the battle map is a saved setup (Map, *Saved setups*): start it and the foes wait on the GM layer, in the turn order, until you reveal them.
+
+#### Watchers in the vines
+
+![Battle map: The Northshire vineyards](../app/data/campaigns/defias-brotherhood/maps/northshire-vineyard.webp)
+
+> **Read aloud:** *Dusk turns the vineyard grey. Three figures in red bandanas crouch by the press-house, one folding a scrap of paper into his coat. They see you. Knives come out.*
+
+Three Defias thugs at dusk. One tries to run with the map; a hero who catches him gets it.
+
+*In the app:* the battle map is a saved setup (Map, *Saved setups*): start it and the foes wait on the GM layer, in the turn order, until you reveal them.
 
 ### How the chapter ends
 
@@ -147,6 +175,8 @@ The heroes reach Goldshire with the map. Grant level 2 when they arrive, or afte
 *Levels 2–4 (two to three sessions)*
 
 Goldshire is a crossroads town under strain: kobolds have taken its mines, gnolls of the Riverpaw clan burn the eastern farms, and the Defias rob the roads. Marshal Dughan has too few guards and too many problems. This is the open part of the campaign: let the heroes choose their troubles. Three threads matter to the story: the Riverpaw gnolls are being paid in Defias silver; a Defias hedge-mage is after a map of the Stormwind sewers in the Tower of Azora; and Dughan's reports to Stormwind keep going unanswered.
+
+> **Read aloud:** *The road south brings you to Goldshire: a crossroads, a smithy, and the Lion's Pride Inn, loud with farmers and off-duty guards. Everyone has a story about the kobolds in Fargodeep, the gnolls in the hills, or the red-masked men seen on the Westfall road. Marshal Dughan looks like he hasn't slept in a week.*
 
 ### Scenes
 
@@ -230,24 +260,24 @@ The story quests come first; the rest are side work from the Quest Library. Rewa
 |---|---|---|---|---|
 | Silver in the Gnoll Camp (**story**) | 3 | Marshal Dughan | Search the Riverpaw raiders' camp for whatever drives them to raid Elwynn. | 25c; choice of Bandit's Boots of Stamina / Polished Legguards of the Owl / Scout's Fist weapon of the Falcon; +1 Stormwind |
 | A Report by Hand (**story**) | 3 | Marshal Dughan | Carry Marshal Dughan's fourth report to Stormwind Keep, and make sure someone reads it. | 25c; choice of Ridge Reinforced leather of Strength / Rough Sabatons of the Whale / Worn Glaive of Strength; +1 Stormwind |
-| Trouble at Fargodeep | 2 | Foreman Ilsa Brandt | Clear 6 Kobold Laborers from the mouth of Fargodeep Mine. | 15c; choice of Sentry's Shield of the Monkey / Worn Throwing knife of the Boar / Worn Quarterstaff of Strength; +1 Stormwind |
-| Candle Stubs | 2 | Foreman Ilsa Brandt | Collect 8 candle stubs from Fargodeep's kobolds. | 15c; choice of Rough Scale mail of the Boar / Bandit's Boots of Intellect / Worn Pants of Agility; +1 Stormwind |
+| Trouble at Fargodeep | 2 | Foreman Ilsa Brandt | Clear 6 Kobold Laborers from the mouth of Fargodeep Mine. | 15c; Tough jerky ×5; choice of Sentry's Shield of the Monkey / Worn Throwing knife of the Boar / Worn Quarterstaff of Strength; +1 Stormwind |
+| Candle Stubs | 2 | Foreman Ilsa Brandt | Collect 8 candle stubs from Fargodeep's kobolds. | 15c; Linen bandage ×3; choice of Rough Scale mail of the Boar / Bandit's Boots of Intellect / Worn Pants of Agility; +1 Stormwind |
 | The Goldtooth Problem (group) | 3 | Foreman Ilsa Brandt | Defeat Goldtooth in the depths of Fargodeep and recover the mine's strongbox. | 50c; choice of Scout's Pike of the Whale / Rough Legguards of the Eagle / Sturdy Throwing axe; +2 Stormwind |
 | Ore Thieves of Jasperlode | 3 | Guard Corwin Hale | Kill 4 Kobold Geomancers and 2 Kobold Taskmasters in Jasperlode Mine. | 25c; choice of Scout's Pants of the Monkey / Worn Signet of the Gorilla / Polished Hand crossbow of Command; +1 Stormwind |
 | Webs in the Lower Shaft (group) | 3 | Guard Corwin Hale | Kill 5 Mine Spiders and the great spider Mother Fang. | 25c; choice of Sturdy Boots of the Monkey / Sturdy Helm of Intellect / Rough Quarterstaff of Sorcery; +1 Stormwind |
 | Riverpaw Raiders | 3 | Marshal Dughan | Kill 6 Gnoll Scavengers and 4 Gnoll Poachers raiding the eastern farms. | 25c; choice of Sturdy Leggings of Stamina / Sentry's Padded leather of the Eagle / Sturdy Fist weapon of Stamina; +1 Stormwind |
 | Ragemaw the Gutter (group) | 4 | Marshal Dughan | Hunt down Ragemaw, the Riverpaw warlord, at the forest's western edge. | 1s; choice of Scout's Reinforced leather of Strength / Rough Charm of Intellect / Bandit's Blunderbuss of Healing; +2 Stormwind |
 | Lights in the Tower | 3 | Magus Orrin Vale | Kill 2 Defias Wizards near the Tower of Azora and report what they were after. | 25c; choice of Scout's Shield of the Owl / Polished Idol of the Falcon / Worn Handaxe; +1 Stormwind |
-| Pork for the Pot | 2 | Cook Ambrose Penn | Bring back 6 boar haunches from the forest's boars. | 15c; choice of Sturdy Reinforced leather of Spirit / Rough Drape of the Whale / Ridge Light crossbow of the Monkey; +1 Stormwind |
-| A Taste of Home | 2 | Cook Ambrose Penn | Cook 3 Roasted Boar Meat for the inn's travellers. | 15c; choice of Sturdy Banded mail of the Wolf / Rough Sabatons of the Wolf / Worn Scimitar; +1 Stormwind |
-| Peacebloom for the Healers | 2 | Sister Imogen Vance | Gather 10 Peacebloom for the abbey's herb room. | 15c; choice of Worn Shield of the Eagle / Worn Band of Intellect / Worn Reinforced leather of Strength; +1 Stormwind |
-| Copper for the Smithy | 2 | Smith Argus Tull | Mine 10 Copper Ore for Goldshire's smith. | 15c; choice of Rough Helm of the Monkey / Scout's Ring mail of the Eagle / Ridge Halberd; +1 Stormwind |
-| Hides for Winter | 2 | Tanner Marla Stoke | Skin and bring 10 Light Leather. | 15c; choice of Rough Chain shirt of the Boar / Worn Gauntlets of the Wolf / Rough Club; +1 Stormwind |
-| Crystal Lake Catch | 2 | Old Pell the Fisherman | Catch 10 Longjaw Mud Snapper at Crystal Lake. | 15c; choice of Sentry's Scale mail of the Gorilla / Ridge Sandals of Spirit / Bandit's Shortbow; +1 Stormwind |
+| Pork for the Pot | 2 | Cook Ambrose Penn | Bring back 6 boar haunches from the forest's boars. | 15c; Minor Healing Potion ×2; choice of Sturdy Reinforced leather of Spirit / Rough Drape of the Whale / Ridge Light crossbow of the Monkey; +1 Stormwind |
+| A Taste of Home | 2 | Cook Ambrose Penn | Cook 3 Roasted Boar Meat for the inn's travellers. | 15c; Linen bandage ×3; choice of Sturdy Banded mail of the Wolf / Rough Sabatons of the Wolf / Worn Scimitar; +1 Stormwind |
+| Peacebloom for the Healers | 2 | Sister Imogen Vance | Gather 10 Peacebloom for the abbey's herb room. | 15c; Minor Healing Potion ×2; choice of Worn Shield of the Eagle / Worn Band of Intellect / Worn Reinforced leather of Strength; +1 Stormwind |
+| Copper for the Smithy | 2 | Smith Argus Tull | Mine 10 Copper Ore for Goldshire's smith. | 15c; Minor Healing Potion ×2; choice of Rough Helm of the Monkey / Scout's Ring mail of the Eagle / Ridge Halberd; +1 Stormwind |
+| Hides for Winter | 2 | Tanner Marla Stoke | Skin and bring 10 Light Leather. | 15c; Linen bandage ×3; choice of Rough Chain shirt of the Boar / Worn Gauntlets of the Wolf / Rough Club; +1 Stormwind |
+| Crystal Lake Catch | 2 | Old Pell the Fisherman | Catch 10 Longjaw Mud Snapper at Crystal Lake. | 15c; Minor Healing Potion ×2; choice of Sentry's Scale mail of the Gorilla / Ridge Sandals of Spirit / Bandit's Shortbow; +1 Stormwind |
 | Gurgles at the Shore | 3 | Old Pell the Fisherman | Kill 8 Murlocs along the shores of Crystal Lake. | 25c; choice of Rough Signet of the Eagle / Sentry's Leggings of the Owl / Worn Throwing knife; +1 Stormwind |
 | The Grey Wolf of Eastvale (group) | 3 | Woodsman Bram Fell | Hunt Gruff Swiftbite, the old wolf terrorizing Eastvale. | 25c; choice of Fine Shield of the Wolf / Scout's Scale mail of Intellect / Rough Gloves of the Tiger; +1 Stormwind |
 | Honey and Claws | 3 | Woodsman Bram Fell | Bring 4 bear claws from the black bears of the eastern woods. | 25c; choice of Bandit's Shield of the Owl / Fine Sabatons of Spirit / Sturdy Plate of the Falcon; +1 Stormwind |
-| Pumpkins and Pride | 2 | Granny Hollis Brightwood | Carry a peace offering between two feuding farms, and talk sense into both. | 15c; choice of Rough Plate of Sorcery / Polished Drape of Intellect / Bandit's Ring of Agility; +1 Stormwind |
+| Pumpkins and Pride | 2 | Granny Hollis Brightwood | Carry a peace offering between two feuding farms, and talk sense into both. | 15c; Linen bandage ×3; choice of Rough Plate of Sorcery / Polished Drape of Intellect / Bandit's Ring of Agility; +1 Stormwind |
 | Patrol the Goldshire Road (repeatable) | 2 | Sergeant Willem Ashby | Kill 5 Defias along the road. The watch pays for every patrol. | 11c; choice of Bandit's Battleaxe of the Bear / Scout's Pants of Spirit / Scout's Throwing axe; +1 Stormwind |
 
 **Silver in the Gnoll Camp** (story). *"Gnolls raid when they're hungry. These ones aren't hungry: they burn and leave the food. Someone's put them up to it. Search their camp when you break them. Bring me anything that doesn't belong."* When it's done: *"Stormwind silver, with a mason's mark. The Defias are paying gnolls to burn our farms. This goes in my report, and you're carrying it."*
@@ -258,6 +288,8 @@ The story quests come first; the rest are side work from the Quest Library. Rewa
 
 #### A Purse of Silver
 
+![A Purse of Silver](../app/data/campaigns/defias-brotherhood/handouts/silver.webp)
+
 > A small iron strongbox, too heavy for its size. Inside: forty Stormwind silver pieces, new and bright, and a scrap of parchment.
 > On the lid, scratched with a chisel point: a compass and a square, the old sign of the Stonemasons' Guild.
 > The parchment reads: 'Half now. Half when the eastern farms are ash.'
@@ -266,6 +298,8 @@ The story quests come first; the rest are side work from the Quest Library. Rewa
 
 #### The Builders' Survey
 
+![The Builders' Survey](../app/data/campaigns/defias-brotherhood/handouts/sewer-map.webp)
+
 > A large sheet of vellum, brittle with age: a survey of the drains, canals and cellars beneath Stormwind, drawn when the city was rebuilt.
 > At the bottom: 'Surveyed for the Stonemasons' Guild. E. VanCleef, Master.'
 > Someone has recently added pencil marks: the harbor sluice gates, circled twice.
@@ -273,6 +307,8 @@ The story quests come first; the rest are side work from the Quest Library. Rewa
 *DM's note:* The Brotherhood plans to sail their ship into the harbor while a crew opens the sluices from below. It's the first hint of the ship (chapter 4).
 
 #### The Masons' Song (sung at the Lion's Pride)
+
+![The Masons' Song (sung at the Lion's Pride)](../app/data/campaigns/defias-brotherhood/handouts/song.webp)
 
 > We cut the stone and raised the wall,
 > We hung the gates and built the hall,
@@ -296,24 +332,78 @@ Difficulty is the app's rating for four heroes at the fight's level. *Simulated*
 
 | Fight | Foes | Difficulty | Simulated | Treasure |
 |---|---|---|---|---|
-| Fargodeep mouth | 3 × Kobold Laborer (level 2), 2 × Kobold Vermin (level 2) | Medium | 100% won, 13% health | random loot |
-| Goldtooth's hoard | Goldtooth (level 3), 2 × Kobold Tunneler (level 3) | Medium | 100% won, 18% health | Goldtooth's Candle-Lantern (uncommon) |
+| Fargodeep mouth | 3 × Kobold Laborer (level 2), 2 × Kobold Vermin (level 2) | Medium | 100% won, 14% health | random loot |
+| Goldtooth's hoard | Goldtooth (level 3), 2 × Kobold Tunneler (level 3) | Medium | 100% won, 19% health | Goldtooth's Candle-Lantern (uncommon) |
 | Riverpaw raiders | 3 × Gnoll Scavenger (level 3), 2 × Gnoll Poacher (level 3) | Medium | 100% won, 13% health | random loot |
-| Ragemaw's camp | Ragemaw the Gutter (level 4), 2 × Gnoll Brute (level 4) | Medium | 92% won, 27% health | Ragemaw's Hide Cloak (uncommon), Strongbox of Stormwind Silver (common) |
+| Ragemaw's camp | Ragemaw the Gutter (level 4), 2 × Gnoll Brute (level 4) | Medium | 90% won, 31% health | Ragemaw's Hide Cloak (uncommon), Strongbox of Stormwind Silver (common) |
 | Night at the tower | 2 × Defias Wizard (level 3), 2 × Defias Thug (level 3) | Medium | 100% won, 9% health | Hedge-Mage's Wand (uncommon) |
-| Mother Fang's nest | Mother Fang (level 3), 3 × Mine Spider (level 3) | Hard | 87% won, 37% health | Fang-Silk Gloves (uncommon) |
+| Mother Fang's nest | Mother Fang (level 3), 3 × Mine Spider (level 3) | Hard | 85% won, 37% health | Fang-Silk Gloves (uncommon) |
 
-**Fargodeep mouth.** Kobold laborers swarm the entrance with picks. Narrow tunnel: two abreast at most.
+#### Fargodeep mouth
 
-**Goldtooth's hoard.** At the bottom of Fargodeep. Goldtooth throws candle wax (blinding) and hides behind his tunnelers.
+![Battle map: Fargodeep Mine entrance](../app/data/campaigns/defias-brotherhood/maps/fargodeep-mouth.webp)
 
-**Riverpaw raiders.** Scavengers and poachers burning a farm. Poachers shoot from the treeline.
+> **Read aloud:** *The mine mouth breathes cold air and the smell of tallow. Picks scrape on stone inside, then stop. Small shapes pour out of the dark with their candles flaring.*
 
-**Ragemaw's camp.** A boss fight for level 4: Ragemaw and his guard. The strongbox of silver is in his tent.
+Kobold laborers swarm the entrance with picks. Narrow tunnel: two abreast at most.
 
-**Night at the tower.** Two Defias hedge-mages and their thug escort at the Tower of Azora's library window.
+*In the app:* the battle map is a saved setup (Map, *Saved setups*): start it and the foes wait on the GM layer, in the turn order, until you reveal them.
 
-**Mother Fang's nest.** Jasperlode's lower shaft. Webs are difficult terrain; Mother Fang drops from the ceiling.
+#### Goldtooth's hoard
+
+![Battle map: Goldtooth's hoard](../app/data/campaigns/defias-brotherhood/maps/fargodeep-hoard.webp)
+
+> **Read aloud:** *At the bottom of the mine, a cavern glitters with copper ore and stolen coins. Atop the heap squats a kobold with a gold tooth and a fistful of hot candle wax, shrieking orders at his diggers.*
+
+At the bottom of Fargodeep. Goldtooth throws candle wax (blinding) and hides behind his tunnelers.
+
+- **Goldtooth: Candle Wax Fling (Recharge 5–6).** Action, ranged 20 ft: one creature makes a DC 14 Agility save. On a failure it takes 1d6 fire damage and is Blinded until the end of its next turn.
+
+*In the app:* the battle map is a saved setup (Map, *Saved setups*): start it and the foes wait on the GM layer, in the turn order, until you reveal them.
+
+#### Riverpaw raiders
+
+![Battle map: The burning farm](../app/data/campaigns/defias-brotherhood/maps/riverpaw-farm.webp)
+
+> **Read aloud:** *Smoke rolls across the fields. A farmhouse burns, and hyena-headed gnolls loot the barn while their archers watch from the treeline. One of them points at you and barks a laugh.*
+
+Scavengers and poachers burning a farm. Poachers shoot from the treeline.
+
+*In the app:* the battle map is a saved setup (Map, *Saved setups*): start it and the foes wait on the GM layer, in the turn order, until you reveal them.
+
+#### Ragemaw's camp
+
+![Battle map: Ragemaw's camp](../app/data/campaigns/defias-brotherhood/maps/ragemaw-camp.webp)
+
+> **Read aloud:** *The gnoll camp stinks of smoke and rot. Bones hang from the tent poles. From the largest tent steps Ragemaw, scarred and grinning, his guards fanning out around him.*
+
+A boss fight for level 4: Ragemaw and his guard. The strongbox of silver is in his tent.
+
+- **Ragemaw the Gutter: Gutter's Frenzy.** While Bloodied, Ragemaw makes one extra claw attack each turn, and his attacks against a creature that's Prone have advantage.
+
+*In the app:* the battle map is a saved setup (Map, *Saved setups*): start it and the foes wait on the GM layer, in the turn order, until you reveal them.
+
+#### Night at the tower
+
+![Battle map: The Tower of Azora at night](../app/data/campaigns/defias-brotherhood/maps/azora-tower.webp)
+
+> **Read aloud:** *Moonlight silvers the tower's stones. A window glows violet on the library floor, and below it two robed figures murmur over a stolen book while their thug keeps watch by the gate.*
+
+Two Defias hedge-mages and their thug escort at the Tower of Azora's library window.
+
+*In the app:* the battle map is a saved setup (Map, *Saved setups*): start it and the foes wait on the GM layer, in the turn order, until you reveal them.
+
+#### Mother Fang's nest
+
+![Battle map: Mother Fang's nest](../app/data/campaigns/defias-brotherhood/maps/jasperlode-nest.webp)
+
+> **Read aloud:** *Webs choke the lower shaft, thick as sailcloth, heavy with wrapped shapes. Something large shifts in the dark above you, and a rain of dust falls from the ceiling.*
+
+Jasperlode's lower shaft. Webs are difficult terrain; Mother Fang drops from the ceiling.
+
+- **Mother Fang: Web Spray (Recharge 5–6).** Action: each creature in a 15-ft cone makes a DC 14 Agility save or is Restrained (escape DC 14). Restrained creatures she bites take an extra 1d6 poison damage.
+
+*In the app:* the battle map is a saved setup (Map, *Saved setups*): start it and the foes wait on the GM layer, in the turn order, until you reveal them.
 
 ### How the chapter ends
 
@@ -324,6 +414,8 @@ Grant level 3 partway through (after Fargodeep or the Riverpaw), and level 4 aft
 *Level 4 (one session)*
 
 The heroes see Stormwind for the first time: white walls, the Cathedral of Light, the canals, the Keep. It is magnificent, and it was built by the men now robbing the roads. At the Keep, a polite clerk named Ambrin Coyle takes Dughan's report, promises it will reach the right desk, and drops it in a locked cabinet with the other three. Sharp heroes notice. This short chapter is a breather: class trainers, shopping, the city's errands, and the first sight of the conspiracy inside the walls.
+
+> **Read aloud:** *Stormwind rises white and gold over the canals, rebuilt stone by stone after the war. The guards wear new tabards; the stonemasons who built the walls wear old coats. In the Trade District, a tavern song about unpaid wages stops when the City Watch walks past.*
 
 ### Scenes
 
@@ -371,14 +463,14 @@ The story quests come first; the rest are side work from the Quest Library. Rewa
 | Bandages for the Cathedral (repeatable) | 3 | Sister Mireille | Bring 6 Linen bandages to the Cathedral's infirmary. | 13c; choice of Ridge Amulet of Stamina / Bandit's Drape of Spirit / Worn Circlet of Strength; +1 Stormwind |
 | Ore for the Dwarven District (repeatable) | 3 | Forgemaster Brom Hardanvil | Bring 12 Copper Ore to the Dwarven District forges. | 13c; choice of Bandit's Mace of the Monkey / Worn Banded mail of Spirit / Scout's Sling; +1 Stormwind |
 | Cloth for the Poor (repeatable) | 3 | Almoner Hesper Wynn | Donate 20 Linen Cloth to Stormwind's poor. | 13c; choice of Bandit's Fist weapon of the Bear / Scout's Band of Intellect / Rough Boots of Strength; +1 Stormwind |
-| Steel and Discipline (warrior only) | 2 | Captain Harlan Bricksteel | Spar with the barracks sergeant, then kill 3 Defias Thugs. | 15c; choice of Sentry's Shield of the Owl / Worn Hood of Intellect / Scout's Trident of the Boar; +1 Stormwind |
-| The Light's Errand (paladin only) | 2 | Brother Sammuel Ward | Tend the wounded at the Cathedral and bring 3 Linen bandages. | 15c; choice of Fine Throwing axe of Stamina / Fine Cap of the Owl / Ridge Brigandine of the Wolf; +1 Stormwind |
-| Lifting a Ledger (rogue only) | 2 | Maera Ashwhisper | Lift a ledger from a Defias contact in the Trade District without being seen. | 15c; choice of Ridge Band of Stamina / Sentry's Charm of Intellect / Sentry's Sandals of Strength; +1 Stormwind |
-| Comfort the Grieving (priest only) | 2 | High Priestess Laurena Vale | Comfort two grieving families in the Cathedral District. | 15c; choice of Ridge Padded leather of the Eagle / Sentry's Cloak of Intellect / Polished War pick; +1 Stormwind |
-| A Matter of Focus (mage only) | 2 | Archmage Elena Kael | Recover a stolen spellbook from the Defias Wizards near the Tower of Azora. | 15c; choice of Sentry's Talisman of the Whale / Rough Sabatons of the Boar / Scout's Glaive of Sorcery; +1 Stormwind |
-| A Bargain Struck (warlock only) | 2 | Darius Coldbane | Gather a forbidden tome from a Defias Wizard and bind your first imp. | 15c; choice of Polished Hide of the Bear / Ridge Glaive of the Wolf / Polished Hood of the Falcon; +1 Stormwind |
-| Prove Your Aim (hunter only) | 2 | Huntsman Kael Brightarrow | Hunt 6 Timber Wolves and track a beast to its den. | 15c; choice of Polished Ring mail of Healing / Rough Hood of the Owl / Ridge Halberd; +1 Stormwind |
-| Teachings of the Grove (druid only) | 2 | Arch Druid Fenra Moonleaf | Gather 6 Peacebloom and commune at the oak in Cathedral Square. | 15c; choice of Bandit's Brigandine of the Owl / Ridge Sandals of Intellect / Scout's Heavy crossbow of the Boar; +1 Stormwind |
+| Steel and Discipline (warrior only) | 2 | Captain Harlan Bricksteel | Spar with the barracks sergeant, then kill 3 Defias Thugs. | 15c; Linen bandage ×3; choice of Sentry's Shield of the Owl / Worn Hood of Intellect / Scout's Trident of the Boar; +1 Stormwind |
+| The Light's Errand (paladin only) | 2 | Brother Sammuel Ward | Tend the wounded at the Cathedral and bring 3 Linen bandages. | 15c; Minor Healing Potion ×2; choice of Fine Throwing axe of Stamina / Fine Cap of the Owl / Ridge Brigandine of the Wolf; +1 Stormwind |
+| Lifting a Ledger (rogue only) | 2 | Maera Ashwhisper | Lift a ledger from a Defias contact in the Trade District without being seen. | 15c; Minor Healing Potion ×2; choice of Ridge Band of Stamina / Sentry's Charm of Intellect / Sentry's Sandals of Strength; +1 Stormwind |
+| Comfort the Grieving (priest only) | 2 | High Priestess Laurena Vale | Comfort two grieving families in the Cathedral District. | 15c; Minor Healing Potion ×2; choice of Ridge Padded leather of the Eagle / Sentry's Cloak of Intellect / Polished War pick; +1 Stormwind |
+| A Matter of Focus (mage only) | 2 | Archmage Elena Kael | Recover a stolen spellbook from the Defias Wizards near the Tower of Azora. | 15c; Tough jerky ×5; choice of Sentry's Talisman of the Whale / Rough Sabatons of the Boar / Scout's Glaive of Sorcery; +1 Stormwind |
+| A Bargain Struck (warlock only) | 2 | Darius Coldbane | Gather a forbidden tome from a Defias Wizard and bind your first imp. | 15c; Minor Healing Potion ×2; choice of Polished Hide of the Bear / Ridge Glaive of the Wolf / Polished Hood of the Falcon; +1 Stormwind |
+| Prove Your Aim (hunter only) | 2 | Huntsman Kael Brightarrow | Hunt 6 Timber Wolves and track a beast to its den. | 15c; Linen bandage ×3; choice of Polished Ring mail of Healing / Rough Hood of the Owl / Ridge Halberd; +1 Stormwind |
+| Teachings of the Grove (druid only) | 2 | Arch Druid Fenra Moonleaf | Gather 6 Peacebloom and commune at the oak in Cathedral Square. | 15c; Linen bandage ×3; choice of Bandit's Brigandine of the Owl / Ridge Sandals of Intellect / Scout's Heavy crossbow of the Boar; +1 Stormwind |
 
 **See Westfall for Yourselves** (story). *"I believe Marshal Dughan. I also know what the House of Nobles will say: one marshal's fears and a purse of silver. Go to Westfall. A man called Gryan Stoutmantle has raised a militia there. Help him, and bring me something no one can misfile."* When it's done: *"Stoutmantle looks you over. "Graye sent you? Then maybe someone in that city still has a heart.""*
 
@@ -397,6 +489,8 @@ The heroes leave for Westfall with Steward Graye's blessing (and perhaps Coyle's
 *Levels 4–7 (three to four sessions)*
 
 Westfall was Stormwind's breadbasket. Now the fields are dust, the farmhouses are empty, and harvest golems stalk the furrows. At Sentinel Hill, Gryan Stoutmantle's People's Militia (farmers, widows and deserters) holds the only safe ground. This chapter is the heart of the campaign: the heroes earn the Militia's trust, see what the Brotherhood has done to the province, and uncover its plan. The trail runs from red bandanas to the overseers' ciphered orders, to a letter signed 'V.', to a smithy in ruined Moonbrook with a tunnel behind the forge.
+
+> **Read aloud:** *West of Elwynn the green gives way to gold: dry fields, empty farmhouses, and windmills turning over nothing. Harvest golems stride through the furrows with no one left to command them. At Sentinel Hill, the People's Militia flies a patched flag, and Gryan Stoutmantle sizes you up before he says a word.*
 
 ### Scenes
 
@@ -512,6 +606,8 @@ The story quests come first; the rest are side work from the Quest Library. Rewa
 
 #### Ciphered Orders
 
+![Ciphered Orders](../app/data/campaigns/defias-brotherhood/handouts/cipher.webp)
+
 > A strip of parchment covered in rows of numbers, in groups of three:
 > '14.3.7  88.12.2  31.9.11  203.1.4  57.22.6 …'
 > At the bottom, a single letter: V.
@@ -519,6 +615,8 @@ The story quests come first; the rest are side work from the Quest Library. Rewa
 *DM's note:* A book cipher (page.line.word). The key is 'The Builder's Almanac', a mason's handbook. Any Defias hideout in Westfall has a copy.
 
 #### The Orders, Decoded
+
+![The Orders, Decoded](../app/data/campaigns/defias-brotherhood/handouts/decoded.webp)
 
 > 'To the overseers of Moonbrook.
 > The ship is nearly finished. The last of the sails and powder comes from the city by the coast road on the new moon. See it safe to the Deadmines.
@@ -529,6 +627,8 @@ The story quests come first; the rest are side work from the Quest Library. Rewa
 *DM's note:* 'Our friend on the hill' is Corporal Hale. 'She' is the ship. The new moon gives you a deadline if you want one.
 
 #### WANTED: Ironjaw the Collector
+
+![WANTED: Ironjaw the Collector](../app/data/campaigns/defias-brotherhood/handouts/wanted-ironjaw.webp)
 
 > WANTED by the People's Militia of Westfall
 > IRONJAW, called THE COLLECTOR
@@ -550,22 +650,74 @@ Difficulty is the app's rating for four heroes at the fight's level. *Simulated*
 |---|---|---|---|---|
 | Golems in the furrows | 3 × Harvest Golem (level 4) | Easy | 100% won, 7% health | random loot |
 | Footpads on the road | 3 × Defias Footpad (level 5), 2 × Defias Thug (level 5) | Medium | 100% won, 21% health | random loot |
-| The Old One of the Shore | Old Murk-Eye (level 6), 3 × Murloc Tidehunter (level 6) | Hard | 100% won, 23% health | Murk-Eye's Pearl (uncommon) |
-| The Collector's quarry | Ironjaw the Collector (level 7), 2 × Defias Highwayman (level 7) | Medium | 98% won, 22% health | The Collector's Signet (uncommon) |
-| Moonbrook overseers | 2 × Defias Overseer (level 6), 3 × Defias Footpad (level 6) | Medium | 98% won, 22% health | Overseer's Cudgel (uncommon) |
+| The Old One of the Shore | Old Murk-Eye (level 6), 3 × Murloc Tidehunter (level 6) | Hard | 97% won, 24% health | Murk-Eye's Pearl (uncommon) |
+| The Collector's quarry | Ironjaw the Collector (level 7), 2 × Defias Highwayman (level 7) | Medium | 98% won, 24% health | The Collector's Signet (uncommon) |
+| Moonbrook overseers | 2 × Defias Overseer (level 6), 3 × Defias Footpad (level 6) | Medium | 100% won, 20% health | Overseer's Cudgel (uncommon) |
 | The old town hall | 3 × Defias Thug (level 6), Defias Wizard (level 6) | Medium | 100% won, 18% health | random loot |
 
-**Golems in the furrows.** Harvest golems stride across a burned field. Slow but heavy-hitting.
+#### Golems in the furrows
 
-**Footpads on the road.** An ambush on the Sentinel Hill road (on a patrol route Hale knew).
+![Battle map: The burned field](../app/data/campaigns/defias-brotherhood/maps/westfall-furrows.webp)
 
-**The Old One of the Shore.** Old Murk-Eye and his tidehunters at low tide on Longshore.
+> **Read aloud:** *The burned field is quiet except for a heavy, rhythmic crunch. Harvest golems stride through the furrows, scythe-arms swinging, their old orders long forgotten. They turn toward you as one.*
 
-**The Collector's quarry.** Ironjaw in the Gold Coast Quarry with his enforcers.
+Harvest golems stride across a burned field. Slow but heavy-hitting.
 
-**Moonbrook overseers.** Overseers and their crew in Moonbrook's square. One carries the ciphered orders.
+*In the app:* the battle map is a saved setup (Map, *Saved setups*): start it and the foes wait on the GM layer, in the turn order, until you reveal them.
 
-**The old town hall.** Willem's prison. Four guards at night; a wizard upstairs.
+#### Footpads on the road
+
+![Battle map: The Sentinel Hill road](../app/data/campaigns/defias-brotherhood/maps/sentinel-road.webp)
+
+> **Read aloud:** *The road bends past a rocky outcrop. The grass moves against the wind. Red masks rise out of the ditch on both sides, and a voice calls, "Purses on the ground, and you walk away."*
+
+An ambush on the Sentinel Hill road (on a patrol route Hale knew).
+
+*In the app:* the battle map is a saved setup (Map, *Saved setups*): start it and the foes wait on the GM layer, in the turn order, until you reveal them.
+
+#### The Old One of the Shore
+
+![Battle map: Longshore at low tide](../app/data/campaigns/defias-brotherhood/maps/longshore-tide.webp)
+
+> **Read aloud:** *The tide is out, and the shore is a maze of pools and reefs. Murlocs gurgle among the driftwood huts, and from the largest one shuffles an ancient, one-eyed murloc leaning on a coral staff.*
+
+Old Murk-Eye and his tidehunters at low tide on Longshore.
+
+- **Old Murk-Eye: Call of the Deep (once).** The first time he's Bloodied, Old Murk-Eye lets out a gurgling roar: two Murloc Tidehunters burst from the surf at the edge of the map and act right after him.
+
+*In the app:* the battle map is a saved setup (Map, *Saved setups*): start it and the foes wait on the GM layer, in the turn order, until you reveal them.
+
+#### The Collector's quarry
+
+![Battle map: The Gold Coast Quarry](../app/data/campaigns/defias-brotherhood/maps/gold-coast-quarry.webp)
+
+> **Read aloud:** *Stone dust hangs in the quarry air. Ironjaw stands on a cut block above his enforcers, tapping a ledger against his iron-plated jaw. "You must be the ones who don't pay," he says.*
+
+Ironjaw in the Gold Coast Quarry with his enforcers.
+
+- **Ironjaw the Collector: Collect the Debt.** His hits against a Frightened or Prone creature deal an extra 2d6 damage. Bonus action (Recharge 5–6): one creature within 30 ft that can hear him makes a DC 15 Spirit save or is Frightened of him until the end of its next turn.
+
+*In the app:* the battle map is a saved setup (Map, *Saved setups*): start it and the foes wait on the GM layer, in the turn order, until you reveal them.
+
+#### Moonbrook overseers
+
+![Battle map: Moonbrook square](../app/data/campaigns/defias-brotherhood/maps/moonbrook-square.webp)
+
+> **Read aloud:** *Moonbrook's square is full of crates and red bandanas. Overseers bark orders at laborers loading carts. One of them clutches a strip of parchment closer as you step out of the alley.*
+
+Overseers and their crew in Moonbrook's square. One carries the ciphered orders.
+
+*In the app:* the battle map is a saved setup (Map, *Saved setups*): start it and the foes wait on the GM layer, in the turn order, until you reveal them.
+
+#### The old town hall
+
+![Battle map: The old town hall](../app/data/campaigns/defias-brotherhood/maps/moonbrook-hall.webp)
+
+> **Read aloud:** *Lamplight leaks through the town hall's shutters. Inside, guards play dice by the cells, and footsteps pace upstairs. Somewhere a prisoner coughs.*
+
+Willem's prison. Four guards at night; a wizard upstairs.
+
+*In the app:* the battle map is a saved setup (Map, *Saved setups*): start it and the foes wait on the GM layer, in the turn order, until you reveal them.
 
 ### How the chapter ends
 
@@ -576,6 +728,8 @@ Grant level 5 after the heroes settle in at Sentinel Hill, level 6 after the mol
 *Levels 7–9 (two to three sessions)*
 
 Behind the Moonbrook forge, a tunnel drops into the Deadmines: the old Westfall mines, dug out by the masons into a hidden shipyard. The dungeon runs in four parts: the mine tunnels, where the Brotherhood's laborers and their ogre foreman work; the goblin foundry, where hired goblins cast cannon and power the machines; the cove, an underground sea cave open to the ocean; and the ship itself, a full warship nearly ready to sail, with Edwin VanCleef aboard. Run it as a dungeon crawl with breathers between the parts. It's the campaign's finale: big fights, a desperate choice, and a letter that changes everything.
+
+> **Read aloud:** *Moonbrook is a ghost town by daylight. Beneath the old smithy, a shaft drops into the Deadmines, and from somewhere far below comes the ring of hammers, the hiss of a furnace, and the creak of timbers that sound, impossibly, like a ship.*
 
 ### Scenes
 
@@ -658,6 +812,8 @@ The story quests come first; the rest are side work from the Quest Library. Rewa
 
 #### The Letter in VanCleef's Coat
 
+![The Letter in VanCleef's Coat](../app/data/campaigns/defias-brotherhood/handouts/vancleef-letter.webp)
+
 > Heavy cream paper, folded twice, sealed with plain red wax: no device, no initials.
 > 'Master VanCleef,
 > The enclosed will see your ship finished. Our clerk at the Keep will see that no warning from the provinces reaches the Regent until it is too late.
@@ -673,21 +829,74 @@ Difficulty is the app's rating for four heroes at the fight's level. *Simulated*
 
 | Fight | Foes | Difficulty | Simulated | Treasure |
 |---|---|---|---|---|
-| The mine tunnels | 3 × Defias Footpad (level 7), 3 × Defias Thug (level 7) | Hard | 100% won, 22% health | The Brotherhood's Payroll Chest (common) |
-| Krogg the foreman | Krogg (level 8, elite), 2 × Defias Footpad (level 7) | Medium | 100% won, 12% health | Foreman's Mining Helm (uncommon) |
-| The goblin foundry | Fizzwick's Shredder (level 9, elite), 2 × Defias Wizard (level 8), 2 × Defias Footpad (level 8) | Deadly | 100% won, 18% health | Sprocketgrind Goggles (rare) |
-| The cove and the gangplank | Captain Greyhook (level 9, elite), 4 × Defias Highwayman (level 9) | Hard | 98% won, 23% health | Greyhook's Cutlass (rare) |
-| Edwin VanCleef | Edwin VanCleef (level 10, boss), 3 × Defias Overseer (level 9) | Deadly | 82% won, 42% health | VanCleef's Blade (rare), Cape of the Brotherhood (rare), Mason's Signet (uncommon), The Letter in VanCleef's Coat (common) |
+| The mine tunnels | 3 × Defias Footpad (level 7), 3 × Defias Thug (level 7) | Hard | 100% won, 23% health | The Brotherhood's Payroll Chest (common) |
+| Krogg the foreman | Krogg (level 8, elite), 2 × Defias Footpad (level 7) | Medium | 100% won, 15% health | Foreman's Mining Helm (uncommon) |
+| The goblin foundry | Fizzwick's Shredder (level 9, elite), 2 × Defias Wizard (level 8), 2 × Defias Footpad (level 8) | Deadly | 100% won, 28% health | Sprocketgrind Goggles (rare) |
+| The cove and the gangplank | Captain Greyhook (level 9, elite), 4 × Defias Highwayman (level 9) | Hard | 95% won, 24% health | Greyhook's Cutlass (rare) |
+| Edwin VanCleef | Edwin VanCleef (level 10, boss), 3 × Defias Overseer (level 9) | Deadly | 82% won, 49% health | VanCleef's Blade (rare), Cape of the Brotherhood (rare), Mason's Signet (uncommon), The Letter in VanCleef's Coat (common) |
 
-**The mine tunnels.** Laborers in a narrow tunnel, mine carts as cover. Laborers surrender at half their number.
+#### The mine tunnels
 
-**Krogg the foreman.** The ogre foreman in the main gallery. He can be bought off with a feast.
+![Battle map: The mine tunnels](../app/data/campaigns/defias-brotherhood/maps/deadmines-tunnels.webp)
 
-**The goblin foundry.** Fizzwick in his shredder, two goblin assistants, molten metal channels (difficult terrain, 2d6 fire to anyone pushed in).
+> **Read aloud:** *The tunnel narrows to a cart track lit by swinging lanterns. Laborers in red bandanas look up from their picks, then reach for them in a different way.*
 
-**The cove and the gangplank.** Pirates on the ship's deck; cannon fire every other round (Agility save for half).
+Laborers in a narrow tunnel, mine carts as cover. Laborers surrender at half their number.
 
-**Edwin VanCleef.** On the deck. Two cutlasses; when Bloodied, he calls two more Defias Overseers from below deck.
+*In the app:* the battle map is a saved setup (Map, *Saved setups*): start it and the foes wait on the GM layer, in the turn order, until you reveal them.
+
+#### Krogg the foreman
+
+![Battle map: The main gallery](../app/data/campaigns/defias-brotherhood/maps/deadmines-gallery.webp)
+
+> **Read aloud:** *The gallery opens into a great cavern, and at a table set for a giant sits Krogg the ogre, mid-bite. He wipes his mouth on his apron, picks up a club the size of a tree, and stands.*
+
+The ogre foreman in the main gallery. He can be bought off with a feast.
+
+- **Krogg: Foreman's Bellow (Recharge 5–6).** Bonus action: each enemy within 30 ft makes a DC 15 Spirit save or is Frightened until the end of its next turn; each Defias laborer within 30 ft gains advantage on its next attack.
+- **Krogg: Club Sweep.** When Krogg hits with his club, a second creature within his reach takes half the damage.
+
+*In the app:* the battle map is a saved setup (Map, *Saved setups*): start it and the foes wait on the GM layer, in the turn order, until you reveal them.
+
+#### The goblin foundry
+
+![Battle map: The goblin foundry](../app/data/campaigns/defias-brotherhood/maps/deadmines-foundry.webp)
+
+> **Read aloud:** *Heat slams into you. Channels of molten metal glow across the floor, and in the middle of it all, a goblin in goggles cackles from the cockpit of a clanking shredder, its saws whining to full speed.*
+
+Fizzwick in his shredder, two goblin assistants, molten metal channels (difficult terrain, 2d6 fire to anyone pushed in).
+
+- **Fizzwick's Shredder: Saw Whirl (Recharge 5–6).** Action: each creature within 5 ft of the shredder makes a DC 16 Agility save, taking 4d8 slashing damage on a failure, or half as much on a success.
+- **Fizzwick's Shredder: Overheat.** While Bloodied, the shredder vents scalding steam: at the start of its turn, each creature within 5 ft takes 2d6 fire damage.
+
+*In the app:* the battle map is a saved setup (Map, *Saved setups*): start it and the foes wait on the GM layer, in the turn order, until you reveal them.
+
+#### The cove and the gangplank
+
+![Battle map: Ironclad Cove](../app/data/campaigns/defias-brotherhood/maps/ironclad-cove.webp)
+
+> **Read aloud:** *The tunnel ends in a cavern so large it has its own weather. In the dark water floats a warship, fully rigged, cannon ports open. Pirates on the deck shout the alarm.*
+
+Pirates on the ship's deck; cannon fire every other round (Agility save for half).
+
+- **Captain Greyhook: Hook and Haul.** When his hook hits, he can pull the target up to 10 ft toward him and grapple it (escape DC 16). A grappled creature can't reach the cannons.
+- **Captain Greyhook: Broadside! (once).** Bonus action: he bellows for the cannons. At the start of the next round, a 15-ft-radius area he chooses within 120 ft is hit: DC 16 Agility save, 4d10 bludgeoning damage, half on a success.
+
+*In the app:* the battle map is a saved setup (Map, *Saved setups*): start it and the foes wait on the GM layer, in the turn order, until you reveal them.
+
+#### Edwin VanCleef
+
+![Battle map: The deck of the Defias ship](../app/data/campaigns/defias-brotherhood/maps/ship-deck.webp)
+
+> **Read aloud:** *On the quarterdeck stands a masked figure in a long coat, a cutlass in each hand. "So you're the ones who've been tearing up my Brotherhood," says Edwin VanCleef. "Stormwind's lords sent you, I suppose. They always send someone else."*
+
+On the deck. Two cutlasses; when Bloodied, he calls one more Defias Overseer from below deck.
+
+- **Edwin VanCleef: Blade Flurry (Recharge 5–6).** Action: VanCleef makes one cutlass attack against every creature within 5 ft of him.
+- **Edwin VanCleef: The Brotherhood Stands (once).** When first Bloodied, he calls a Defias Overseer up from below deck. It arrives at a hatch and acts right after him.
+- **Edwin VanCleef: Riposte.** Reaction, when a creature within 5 ft misses him with a melee attack: one cutlass attack against it.
+
+*In the app:* the battle map is a saved setup (Map, *Saved setups*): start it and the foes wait on the GM layer, in the turn order, until you reveal them.
 
 ### How the chapter ends
 

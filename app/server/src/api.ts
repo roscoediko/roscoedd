@@ -18,7 +18,7 @@ import {
   setSeal, setAura, bless, placeTotem, setImbue, auraBuff, totemBuffs, totemTicks,
   type Encounter, type MonsterDef, type PremadeEncounter, shortRest, startCombat, takeDamage, toggleCondition, useAbility, useTracker,
   cleanLoot, scoreChoiceProblems, supportCast, type Character, type GameData, type Result, unpack, repairInventory,
-  DEFIAS, DEFIAS_MAPS, DEFIAS_ENCOUNTER_MAPS, MAP_COLS, MAP_ROWS, builtInMonsterArt, defaultGrid, TOKEN_COLORS, planEncounterGroups, type CampaignPlan, QUEST_LIBRARY, buildLibraryQuest, libraryChain, acceptQuest, abandonQuest, cleanQuest, completeQuest, creditKill, publicQuest, requestTurnIn, setObjective, type Quest,
+  DEFIAS, DEFIAS_READ_ALOUD, DEFIAS_MAPS, DEFIAS_ENCOUNTER_MAPS, MAP_COLS, MAP_ROWS, builtInMonsterArt, defaultGrid, TOKEN_COLORS, planEncounterGroups, type CampaignPlan, QUEST_LIBRARY, buildLibraryQuest, libraryChain, acceptQuest, abandonQuest, cleanQuest, completeQuest, creditKill, publicQuest, requestTurnIn, setObjective, type Quest,
 } from "@azeroth/rules";
 import { newId, publicAccount, type Account, type Handout, type SceneSetup, type Sound, type Store } from "./store";
 import { createVtt, VttError } from "./vtt";
@@ -555,7 +555,8 @@ export function createApp(store: Store, data: GameData, webDir: string, loadBook
         shops.push(shop); ids.shops.push(shop.id);
       }
       for (const e of ch.encounters) {
-        const p = { id: newId(), name: `${ch.title.split(":")[0]}: ${e.name}`, notes: e.notes, groups: planEncounterGroups(data.bestiary as never, e) };
+        const aloud = plan.id === "defias-brotherhood" ? DEFIAS_READ_ALOUD[e.id] : undefined;
+        const p = { id: newId(), name: `${ch.title.split(":")[0]}: ${e.name}`, notes: aloud ? `Read aloud: "${aloud}"\n\n${e.notes}` : e.notes, groups: planEncounterGroups(data.bestiary as never, e) };
         premades.push(p); ids.premades.push(p.id);
         // Its battle map, as a saved setup: the painted map, its monsters waiting on the GM layer (each linked to the
         // turn order when the DM starts it), and where the party comes in.
@@ -732,7 +733,7 @@ export function createApp(store: Store, data: GameData, webDir: string, loadBook
       const p = plan && PLANS.find((x) => x.id === plan.plan);
       return json(200, {
         ...c, plans: PLANS.map((x) => ({ id: x.id, title: x.title, tagline: x.tagline, levels: x.levels, sessions: x.sessions })),
-        ...(p && acc.role === "dm" ? { plan: { id: p.id, title: p.title, started: plan!.started, chapters: p.chapters.map((ch) => ({ id: ch.id, title: ch.title, levels: ch.levels, overview: ch.overview,
+        ...(p && acc.role === "dm" ? { plan: { id: p.id, title: p.title, started: plan!.started, chapters: p.chapters.map((ch) => ({ id: ch.id, title: ch.title, levels: ch.levels, overview: ch.overview, ...(p.id === "defias-brotherhood" && DEFIAS_READ_ALOUD[ch.id] ? { readAloud: DEFIAS_READ_ALOUD[ch.id] } : {}),
           quests: plan!.ids[ch.id]?.quests.length ?? 0, npcs: ch.npcs.map((n) => n.name), handouts: ch.handouts.map((h) => h.title), shops: ch.shops.map((x) => x.name), fights: ch.encounters.map((e) => e.name), ending: ch.ending })) } } : {}),
       });
     }

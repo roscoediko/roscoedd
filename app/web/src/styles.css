@@ -677,3 +677,5 @@ table.renown td { padding: 6px 4px; border-bottom: 1px solid var(--line); vertic
 
 .mat-links .need { color: var(--danger); }
 .mat-links .have .muted, .mat-links .need .muted { font-size: 12px; }
+
+.read-aloud { margin: 8px 0; padding: 8px 12px; border-left: 4px solid var(--gold); background: var(--panel-2); border-radius: 0 8px 8px 0; }

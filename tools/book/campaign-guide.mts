@@ -9,7 +9,7 @@ import { createRequire } from "node:module";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { marked } from "marked";
-import { DEFIAS, QUEST_LIBRARY, buildLibraryQuest, formatMoney, planEncounterGroups, ratePlanEncounter, RENOWN_FACTIONS, type CampaignPlan, type QuestSeed } from "../../app/rules/src/index.ts";
+import { DEFIAS, DEFIAS_ENCOUNTER_MAPS, DEFIAS_MAPS, DEFIAS_READ_ALOUD, QUEST_LIBRARY, buildLibraryQuest, formatMoney, planEncounterGroups, ratePlanEncounter, RENOWN_FACTIONS, type CampaignPlan, type QuestSeed } from "../../app/rules/src/index.ts";
 import { data } from "../../app/rules/test/fixtures.ts";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -31,6 +31,12 @@ function simResults(plan: CampaignPlan): Map<string, { win: string; cost: string
 }
 
 const DIFF: Record<string, string> = { trivial: "Trivial", easy: "Easy", medium: "Medium", hard: "Hard", deadly: "Deadly", beyond: "Beyond deadly" };
+
+/** A painted picture for the plan (a handout's or a battle map), as a path from campaigns/, if it exists. */
+function planPic(plan: CampaignPlan, kind: "handouts" | "maps", id: string): string | null {
+  const rel = `app/data/campaigns/${plan.id}/${kind}/${id}.webp`;
+  return existsSync(join(ROOT, rel)) ? `../${rel}` : null;
+}
 
 export function guideMarkdown(plan: CampaignPlan, portraitPath: (npcId: string) => string | null): string {
   const sim = simResults(plan);
@@ -56,6 +62,7 @@ export function guideMarkdown(plan: CampaignPlan, portraitPath: (npcId: string) 
   for (const ch of plan.chapters) {
     p(`## ${ch.title}`); p(); p(`*${ch.levels}*`); p();
     p(ch.overview); p();
+    if (DEFIAS_READ_ALOUD[ch.id]) { p(`> **Read aloud:** *${DEFIAS_READ_ALOUD[ch.id]}*`); p(); }
     p("### Scenes"); p();
     for (const s of ch.scenes) { p(`**${s.title}.** ${s.text}`); p(); }
     if (ch.npcs.length) {
@@ -80,6 +87,7 @@ export function guideMarkdown(plan: CampaignPlan, portraitPath: (npcId: string) 
         const r = q.rewards;
         const parts = [
           r.money ? formatMoney(r.money) : "",
+          ...r.items.map((i) => `${i.name}${i.qty > 1 ? ` ×${i.qty}` : ""}`),
           r.choice.length ? `choice of ${r.choice.map((i) => `${i.name}${i.qty > 1 ? ` ×${i.qty}` : ""}`).join(" / ")}` : "",
           ...r.renown.map((x) => `+${x.marks} ${RENOWN_FACTIONS.find((f) => f.id === x.faction)?.name}`),
         ].filter(Boolean);
@@ -95,6 +103,8 @@ export function guideMarkdown(plan: CampaignPlan, portraitPath: (npcId: string) 
       p("### Handouts"); p();
       for (const h of ch.handouts) {
         p(`#### ${h.title}`); p();
+        const pic = planPic(plan, "handouts", h.id);
+        if (pic) { p(`![${h.title}](${pic})`); p(); }
         for (const line of h.text.split("\n")) p(`> ${line}`);
         p();
         if (h.dmNotes) { p(`*DM's note:* ${h.dmNotes}`); p(); }
@@ -119,7 +129,20 @@ export function guideMarkdown(plan: CampaignPlan, portraitPath: (npcId: string) 
         p(`| ${e.name} | ${foes} | ${DIFF[rate.difficulty]} | ${s ? `${s.win} won, ${s.cost} health` : "—"} | ${loot || "random loot"} |`);
       }
       p();
-      for (const e of ch.encounters) { p(`**${e.name}.** ${e.notes}`); p(); }
+      for (const e of ch.encounters) {
+        p(`#### ${e.name}`); p();
+        const mapId = DEFIAS_ENCOUNTER_MAPS[e.id];
+        const pic = mapId ? planPic(plan, "maps", mapId) : null;
+        if (pic) { p(`![Battle map: ${DEFIAS_MAPS.find((m) => m.id === mapId)?.title}](${pic})`); p(); }
+        if (DEFIAS_READ_ALOUD[e.id]) { p(`> **Read aloud:** *${DEFIAS_READ_ALOUD[e.id]}*`); p(); }
+        p(e.notes); p();
+        for (const f of e.foes) for (const x of f.features ?? []) {
+          const dc = planEncounterGroups(b, { ...e, foes: [f] })[0].def.dc;
+          p(`- **${f.name ?? f.member}: ${x.name}.** ${x.text.replace(/\{DC\}/g, String(dc))}`);
+        }
+        if (e.foes.some((f) => f.features?.length)) p();
+        if (pic) { p("*In the app:* the battle map is a saved setup (Map, *Saved setups*): start it and the foes wait on the GM layer, in the turn order, until you reveal them."); p(); }
+      }
     }
     p("### How the chapter ends"); p(); p(ch.ending); p();
   }

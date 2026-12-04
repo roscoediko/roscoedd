@@ -26,8 +26,13 @@ export interface PlanNpc {
 }
 export interface PlanHandout { id: string; title: string; text: string; dmNotes?: string }
 export interface PlanShop { id: string; kind: string; name: string; description?: string }
+/** A boss's own ability, written into its stat block ("{DC}" becomes its save DC). `sim` is how the balance simulator
+ *  counts it: average extra damage a round, and extra hit points' worth (adds, healing, damage it avoids). */
+export interface PlanFeature { name: string; text: string; sim?: { damage?: number; hp?: number } }
 export interface PlanFoe {
   member?: string; name?: string; level: number; count: number; grade?: Grade; type?: string;
+  /** Abilities only this foe has, on top of its Bestiary or built ones. */
+  features?: PlanFeature[];
   /** Named treasure this foe always drops (a boss's signature item, a payroll chest). */
   drops?: NonNullable<MonsterDef["drops"]>;
 }
@@ -73,12 +78,17 @@ export function planEncounterGroups(b: BestiaryData, e: PlanEncounter, partySize
     if (f.member) {
       for (const fam of b.families ?? []) {
         const m = fam.members.find((x) => x.name === f.member);
-        if (m) return { def: { ...rosterMonster(b, fam, m, { level: f.level, elite: f.grade === "elite", partySize }), ...(f.drops ? { drops: f.drops } : {}) }, count: f.count };
+        if (m) return { def: withFeatures({ ...rosterMonster(b, fam, m, { level: f.level, elite: f.grade === "elite", partySize }), ...(f.drops ? { drops: f.drops } : {}) }, f), count: f.count };
       }
       throw new Error(`No ${f.member} in the bestiary`);
     }
-    return { def: { ...buildMonster(b, { name: f.name ?? "Foe", level: f.level, grade: f.grade ?? "elite", type: f.type ?? "Humanoid", partySize }), ...(f.drops ? { drops: f.drops } : {}) }, count: f.count };
+    return { def: withFeatures({ ...buildMonster(b, { name: f.name ?? "Foe", level: f.level, grade: f.grade ?? "elite", type: f.type ?? "Humanoid", partySize }), ...(f.drops ? { drops: f.drops } : {}) }, f), count: f.count };
   });
+}
+/** A plan foe's own abilities go into its stat block, with its save DC filled in. */
+function withFeatures(def: MonsterDef, f: PlanFoe): MonsterDef {
+  if (!f.features?.length) return def;
+  return { ...def, features: [...(def.features ?? []), ...f.features.map((x) => ({ name: x.name, text: x.text.replace(/\{DC\}/g, String(def.dc)) }))] };
 }
 
 /** How hard a planned fight is for a party (Chapter 10's budget): bestiary foes by their role, named foes as rares. */
