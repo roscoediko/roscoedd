@@ -68,10 +68,10 @@ function scaleText(text: string, turn: number): string {
     .replace(/half (its|his|her) turn damage/g, (_m, p) => `half ${p} turn damage (${n(0.5)})`)
     .replace(/a quarter of (its|his|her) turn damage/g, (_m, p) => `a quarter of ${p} turn damage (${n(0.25)})`)
     .replace(/1½ × (its|his|her) turn damage/g, (_m, p) => `1½ × ${p} turn damage (${n(1.5)})`)
-    .replace(/equal to (its|his|her) turn damage(?! \()/g, (_m, p) => `equal to ${p} turn damage (${n(1)})`)
-    .replace(/takes (its|his|her) turn damage(?! \()/g, (_m, p) => `takes ${p} turn damage (${n(1)})`)
-    .replace(/bites it for (its|his|her) turn damage(?! \()/g, (_m, p) => `bites it for ${p} turn damage (${n(1)})`)
-    .replace(/taking (its|his|her) turn damage(?! \()/g, (_m, p) => `taking ${p} turn damage (${n(1)})`)
+    .replace(/equal to (its|his|her) turn damage(?! \(\d)/g, (_m, p) => `equal to ${p} turn damage (${n(1)})`)
+    .replace(/takes (its|his|her) turn damage(?! \(\d)/g, (_m, p) => `takes ${p} turn damage (${n(1)})`)
+    .replace(/bites it for (its|his|her) turn damage(?! \(\d)/g, (_m, p) => `bites it for ${p} turn damage (${n(1)})`)
+    .replace(/taking (its|his|her) turn damage(?! \(\d)/g, (_m, p) => `taking ${p} turn damage (${n(1)})`)
     .replace(/Mana equal to (its|the horror's) level/g, (m) => m);
 }
 

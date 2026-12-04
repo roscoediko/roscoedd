@@ -30,3 +30,4 @@ export * from "./trace";
 export * from "./shops";
 export * from "./downtime";
 export * from "./renown";
+export * from "./areas";
