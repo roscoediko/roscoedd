@@ -663,6 +663,18 @@ describe("the tabletop", () => {
     expect((await call("/vtt", ana)).json.vtt.scenes[0].explored?.party).toBeUndefined();
     await call("/vtt", dm, "POST", { op: "activate", sceneId: scene });
   });
+  it("erasing a lighting zone by tapping removes the top one under the tap (the server decides, from its own list)", async () => {
+    const z = (await call("/vtt", dm, "POST", { op: "createScene", name: "Zones", cols: 12, rows: 8 })).json.scene.id;
+    await call("/vtt", dm, "POST", { op: "addZone", sceneId: z, zone: { shape: "rect", x: 2, y: 2, w: 4, h: 4, lighting: "dark" } });
+    await call("/vtt", dm, "POST", { op: "addZone", sceneId: z, zone: { shape: "poly", points: [{ x: 3, y: 3 }, { x: 5, y: 3 }, { x: 5, y: 5 }, { x: 3, y: 5 }], lighting: "bright" } });
+    const zones = async () => (await call("/vtt", dm)).json.vtt.scenes.find((x: any) => x.id === z).lightZones;
+    expect((await call("/vtt", ana, "POST", { op: "removeZoneAt", sceneId: z, x: 4, y: 4 })).status).toBe(403);
+    await call("/vtt", dm, "POST", { op: "removeZoneAt", sceneId: z, x: 4, y: 4 });
+    expect((await zones()).map((x: any) => x.lighting)).toEqual(["dark"]); // the lasso on top went, the darkness stays
+    await call("/vtt", dm, "POST", { op: "removeZoneAt", sceneId: z, x: 11, y: 7 }); // nothing there
+    expect((await zones()).length).toBe(1);
+    expect((await call("/vtt", dm, "POST", { op: "removeZoneAt", sceneId: z, x: "here", y: 1 })).status).toBe(400);
+  });
   it("saved setups: a prepared map starts as a fresh copy, monsters in the turn order", async () => {
     const prep = (await call("/vtt", dm, "POST", { op: "createScene", name: "Deadmines gate", cols: 12, rows: 8 })).json.scene.id;
     await call("/vtt", dm, "POST", { op: "addWalls", sceneId: prep, walls: [{ a: { x: 6, y: 0 }, b: { x: 6, y: 3 } }, { a: { x: 6, y: 3 }, b: { x: 6, y: 4 }, door: true }] });

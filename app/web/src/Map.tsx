@@ -508,9 +508,8 @@ function Board({ ctx, scene: full, run, onError, screen, aligning, onAligned }: 
     if (tool === "light" && dm) {
       if (lightMode === "place") run({ op: "addLight", sceneId: scene.id, preset: lightPick, x: at.x, y: at.y });
       if (lightMode === "erase") {
-        const zones = scene.lightZones ?? [];
-        const hit = [...zones].reverse().find((z) => inArea(z, at.x, at.y));
-        if (hit) run({ op: "removeZone", sceneId: scene.id, zoneId: hit.id });
+        // The server picks the top zone under the tap from its own up-to-date list.
+        run({ op: "removeZoneAt", sceneId: scene.id, x: at.x, y: at.y });
       }
       if (lightMode === "zone") {
         gesture.current = { kind: "zone", start, startView: viewRef.current, moved: true };

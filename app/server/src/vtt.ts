@@ -4,7 +4,7 @@
 import { createReadStream, statSync } from "node:fs";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { extname } from "node:path";
-import { mountedSpeed,
+import { inArea, mountedSpeed,
   defaultGrid, builtInMonsterArt, derive, distanceFeet, diagonals, placeToken, spawn, upsert, exploreFrom, sceneViewers, sightActive, LAYERS, simplify, wallBetween, LIGHTS, type Pt, type Wall, sceneFor, raceSpeed, TEMPLATE_KINDS, current, overlaySize, snap, snapOverlay, TOKEN_COLORS, tokensForEncounter, vttView, freeSquares, monsterFamily, cleanAura, cleanWeather, burnKey, LIGHT_BURN, type Light,
   areaOfAbility, areaOfBoon, areaOfMonsterFeature, resolveArea, useAbility, continueChannel, placeTotem, takeDamage, heal, toggleCondition, boonRank, findBoon, tokensInTemplate, type AreaSpell, type AreaTarget,
   type Character, type Encounter, type Template, type GameData, type Layer, type Scene, type Token, type VttState,
@@ -17,7 +17,7 @@ const NO_UNDO = new Set(["time", "fog-noop", "activate", "sendPlayer", "saveSetu
 const UNDO_LABEL: Record<string, string> = {
   move: "moving a token", moveMany: "moving tokens", addToken: "adding a token", updateToken: "changing a token", removeToken: "removing a token",
   addWalls: "adding walls", removeWall: "removing a wall", clearWalls: "clearing walls", fog: "fog", addLight: "placing a light",
-  addZone: "a lighting zone", removeZone: "removing a zone", clearZones: "clearing zones", updateScene: "map and grid", vision: "vision settings",
+  addZone: "a lighting zone", removeZone: "removing a zone", removeZoneAt: "removing a zone", clearZones: "clearing zones", updateScene: "map and grid", vision: "vision settings",
   placeEncounter: "placing the fight", addParty: "placing the party", clearMonsters: "clearing monsters", clearTemplates: "clearing areas",
   clearDrawings: "clearing drawings", elevate: "a token's height", aura: "an aura", weather: "the weather", forgetExplored: "forgetting explored areas", deleteScene: "deleting a map",
 };
@@ -909,6 +909,19 @@ export function createVtt({ data, store, broadcast, pushLog, setEncounter, saveC
         s.lightZones = (s.lightZones ?? []).filter((z) => z.id !== b.zoneId);
         save(v);
         return { ok: true };
+      }
+      // Erase the top zone under a tap. The server picks it from its own (current) list: the DM's screen may not
+      // have the zone they just drew yet, and would otherwise erase the one beneath.
+      case "removeZoneAt": {
+        dmOnly();
+        const s = sceneOf(v, b.sceneId);
+        const x = Number(b.x), y = Number(b.y);
+        if (!Number.isFinite(x) || !Number.isFinite(y)) throw new VttError(400, "Where?");
+        const hit = [...(s.lightZones ?? [])].reverse().find((z) => inArea(z, x, y));
+        if (!hit) return { ok: true };
+        s.lightZones = (s.lightZones ?? []).filter((z) => z.id !== hit.id);
+        save(v);
+        return { ok: true, removed: hit.id };
       }
       // ----- saved setups (DM): keep a prepared map, start a fresh copy of it later
       case "saveSetup": {
