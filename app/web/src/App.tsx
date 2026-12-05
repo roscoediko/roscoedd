@@ -107,6 +107,13 @@ export function App() {
   const [turnAlert, setTurnAlert] = useState<{ kind: "turn" | "next"; id: string; name: string } | null>(null);
   // The DM called for initiative: a prompt with a Roll button for each of this player's heroes not in the fight.
   const [initCall, setInitCall] = useState<string[] | null>(null);
+  // The call is for one fight: once that fight has started and ended, the prompt goes.
+  const callFight = useRef(false);
+  useEffect(() => {
+    if (!initCall) { callFight.current = false; return; }
+    if (encounter?.active) callFight.current = true;
+    else if (callFight.current) setInitCall(null);
+  }, [encounter?.active, initCall]);
   // The banner shows for a few seconds, then gets out of the way (the map's tools are up there); the tab title keeps saying it.
   const [turnBannerShown, setTurnBannerShown] = useState(false);
   useEffect(() => {

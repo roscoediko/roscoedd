@@ -49,14 +49,22 @@ const HOME: Record<string, string> = {
 };
 const ORDER: Record<string, string> = { druid: "cenarion-circle", shaman: "earthen-ring", mage: "kirin-tor" };
 
-/** Chapter 8, Starting Renown. */
-export function startingRenown(c: Pick<Character, "race" | "classId">, data: GameData): Record<string, number> {
-  const side = data.races.find((r) => r.id === c.race)?.faction;
+/** The hero's side: their race's faction, or the side a free people's hero (goblin, Skyborne) chose (Chapter 3). */
+export function heroSide(c: Pick<Character, "race" | "faction">, data: GameData): "Alliance" | "Horde" | undefined {
+  const f = data.races.find((r) => r.id === c.race)?.faction;
+  if (f === "Alliance" || f === "Horde") return f;
+  return c.faction;
+}
+
+/** Chapter 8, Starting Renown (and Chapter 3: goblins start Honored with the Cartel, Neutral with the other side). */
+export function startingRenown(c: Pick<Character, "race" | "classId" | "faction">, data: GameData): Record<string, number> {
+  const side = heroSide(c, data);
   const out: Record<string, number> = {};
   for (const f of RENOWN_FACTIONS) {
     if (f.side === "Neutral") continue;
-    out[f.id] = f.id === HOME[c.race] ? 8 : f.side === side ? 3 : -4;
+    out[f.id] = f.id === HOME[c.race] ? 8 : f.side === side ? 3 : c.race === "goblin" ? 0 : -4;
   }
+  if (c.race === "goblin") out.steamwheedle = 8;
   if (ORDER[c.classId]) out[ORDER[c.classId]] = 3;
   return out;
 }

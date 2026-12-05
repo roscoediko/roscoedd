@@ -107,7 +107,8 @@ export function CharacterForm({ ctx, existing }: { ctx: Ctx; existing?: Characte
 
   const pickRace = (id: string) => {
     const r = data.races.find((x) => x.id === id)!;
-    setD((x) => ({ ...x, race: id, racialIncreases: Object.keys(r.abilityScores.default).length ? { ...r.abilityScores.default } : x.racialIncreases }));
+    // A free people (goblin, Skyborne) chooses a side: start them on the table's usual side, Alliance.
+    setD((x) => ({ ...x, race: id, faction: r.faction === "Either" ? x.faction ?? "Alliance" : undefined, racialIncreases: Object.keys(r.abilityScores.default).length ? { ...r.abilityScores.default } : x.racialIncreases }));
   };
 
   const pickBackground = (id: string) => {
@@ -179,10 +180,22 @@ export function CharacterForm({ ctx, existing }: { ctx: Ctx; existing?: Characte
           {data.races.map((r) => (
             <button key={r.id} className={r.id === d.race ? "chip on" : "chip"} onClick={() => pickRace(r.id)}>
               <span>{r.name}</span>
-              <span className={`small faction-${r.faction.toLowerCase()}`}>{r.faction}</span>
+              <span className={`small faction-${r.faction.toLowerCase()}`}>{r.faction === "Either" ? "Either side" : r.faction}</span>
             </button>
           ))}
         </div>
+        {race.faction === "Either" && (
+          <div className="side-pick">
+            <strong>Your side:</strong>
+            {(["Alliance", "Horde"] as const).map((f) => (
+              <label key={f} className={`chip ${d.faction === f ? "on" : ""}`}>
+                <input type="radio" name="side" checked={d.faction === f} onChange={() => set("faction", f)} aria-label={f} />
+                {f}{race.id === "skyborne" ? (f === "Alliance" ? " (High Order)" : " (Windshapers)") : ""}
+              </label>
+            ))}
+            <span className="small muted">{race.id === "goblin" ? "The Cartel hires out to both: you count as this faction for cities, flight masters and reputation." : "The High Order joined the Alliance; the Windshapers, the Horde."}</span>
+          </div>
+        )}
         <div className="muted"><Text text={race.intro} /></div>
         <details>
           <summary>Traits</summary>

@@ -126,7 +126,8 @@ def export_races():
             scores = info.get("Ability Scores", "")
             fixed = {ABBR[a]: int(v) for a, v in re.findall(r"(Strength|Agility|Stamina|Intellect|Spirit|Presence) \+(\d)", scores)}
             races.append({
-                "id": slug(name.split("(")[0]), "name": name, "faction": faction_title.replace("The ", ""),
+                # The free peoples (goblins, the Skyborne) choose their side when the hero is made.
+                "id": slug(name.split("(")[0]), "name": name, "faction": "Either" if faction_title == "The Free Peoples" else faction_title.replace("The ", ""),
                 "meta": meta.group(1) if meta else "", "intro": intro,
                 "abilityScores": {"text": scores, "default": fixed, "flexible": True},
                 "size": info.get("Size"), "speed": info.get("Speed"), "languages": info.get("Languages"),

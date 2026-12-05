@@ -99,4 +99,16 @@ describe("session zero", () => {
     expect((await call("/characters", ana)).json.characters).toEqual([]);
     expect((await call("/characters", bo)).json.characters.map((c: any) => c.name).sort()).toEqual(["Garr", "Vex"]);
   });
+  it("the free peoples: a goblin or Skyborne hero must choose a side, and keeps it", async () => {
+    const base = { ...hero("Grizzle"), race: "goblin", classId: "rogue", racialIncreases: { int: 2, agi: 1 } };
+    expect((await call("/characters", bo, "POST", base)).status).toBe(400);
+    const g = (await call("/characters", bo, "POST", { ...base, faction: "Alliance" })).json.character;
+    expect(g.faction).toBe("Alliance");
+    const s = (await call("/characters", bo, "POST", { ...hero("Aelith"), race: "skyborne", classId: "mage", faction: "Alliance", racialIncreases: { agi: 2, int: 1 } })).json.character;
+    expect(s.faction).toBe("Alliance");
+    // A hero changed to a race with its own side drops the choice.
+    const full = (await call(`/characters/${g.id}`, bo)).json.character;
+    const human = (await call(`/characters/${g.id}`, bo, "PUT", { ...full, race: "human", racialIncreases: { str: 2, sta: 1 } })).json.character;
+    expect(human.faction).toBeUndefined();
+  });
 });

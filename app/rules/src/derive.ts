@@ -371,7 +371,7 @@ export function derive(c: Character, data: GameData): Sheet {
     acParts,
     saves,
     skills,
-    initiative: mods.agi + fx.initiative,
+    initiative: mods.agi + fx.initiative + (c.race === "goblin" ? 1 : 0), // Time Is Money
     resource: {
       kind: rules.resource,
       name: rules.resourceName,

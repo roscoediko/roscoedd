@@ -353,6 +353,48 @@ await part("Combat speed-ups", async () => {
   check("on their turn, 'What can I do?' is open with their move and options", await until(() => help.locator("details[open]").isVisible(), 8000) && /Move up to \d+ ft/.test(await help.innerText()) && /Attack: /.test(await help.innerText()));
   await P[0].screenshot({ path: join(shots, "18-what-can-i-do.png"), fullPage: true });
   await api("/encounter", dm.token, "POST", { op: "end" });
+  check("when the fight ends, the old 'Roll initiative!' prompt is gone", await until(async () => (await P[1].locator(".init-call").count()) === 0 && (await P[2].locator(".init-call").count()) === 0, 6000));
+});
+
+await part("The free peoples: a goblin and a Skyborne", async () => {
+  // Built through the real form, as a new player would.
+  async function make(p, { name, race, cls, side, scores }) {
+    await p.goto(`${B}/#/new`);
+    await p.fill('input[placeholder="Character name"]', name);
+    await p.locator(".chips button.chip", { has: p.locator("span", { hasText: new RegExp(`^${race}`) }) }).first().click();
+    const picker = p.locator(".side-pick");
+    const shown = await until(() => picker.isVisible(), 4000);
+    if (side) await picker.locator("label", { hasText: side }).click();
+    await p.locator(".chips button.chip", { hasText: new RegExp(`^${cls}`) }).first().click();
+    for (const [ability, v] of Object.entries(scores)) await p.locator(".fields.six label", { hasText: ability }).locator("select").selectOption(String(v));
+    const skills = p.locator("section.card", { has: p.locator("h3", { hasText: /^Skills/ }) }).locator("button.chip:not(.on)");
+    for (let i = 0; i < 8 && !/#\/c\/[a-f0-9]+/.test(p.url()); i++) {
+      await p.locator("button.primary", { hasText: "Create character" }).click();
+      if (await until(() => /#\/c\/[a-f0-9]+/.test(p.url()), 1200)) break;
+      const err = await p.locator("p.error").first().textContent().catch(() => "");
+      if (/Expertise/i.test(err ?? "")) await p.locator("h4", { hasText: /^Expertise/ }).locator("xpath=following-sibling::div[contains(@class,'chips')][1]").locator("button.chip:not(.on)").first().click();
+      else if (/skill/i.test(err ?? "")) await skills.first().click(); else { console.log("   form says:", err, "| summary:", (await p.locator(".summary").textContent().catch(() => "")).replace(/\s+/g, " ").slice(0, 200)); break; }
+    }
+    const id = p.url().match(/#\/c\/([a-f0-9]+)/)?.[1];
+    return { shown, c: id ? (await api(`/characters/${id}`, dm.token)).character : null };
+  }
+  const standard = { Strength: 8, Agility: 15, Stamina: 13, Intellect: 14, Spirit: 12, Presence: 10 };
+  const g = await make(P[0], { name: "Grizzle Sparkwrench", race: "Goblin", cls: "Rogue", side: "Alliance", scores: standard });
+  check("choosing Goblin asks which side they're on", g.shown);
+  check("a goblin rogue for the Alliance is made", g.c?.race === "goblin" && g.c?.faction === "Alliance", JSON.stringify(g.c && { race: g.c.race, faction: g.c.faction }));
+  await P[0].goto(`${B}/#/c/${g.c.id}/inventory`);
+  check("the goblin's backpack holds 20 (Pack Hobgoblin)", await until(() => P[0].locator(".bagtile", { hasText: "20 slots" }).isVisible(), 6000));
+  await P[0].goto(`${B}/#/c/${g.c.id}/combat`);
+  check("Rocket Jump and Rocket Barrage are on the sheet", await until(async () => /Rocket Jump/.test(await P[0].locator("body").innerText()) && /Rocket Barrage/.test(await P[0].locator("body").innerText()), 6000));
+  await P[0].screenshot({ path: join(shots, "19-goblin.png") });
+  const s = await make(P[1], { name: "Aelith Windcrest", race: "Skyborne", cls: "Mage", side: "Alliance", scores: { ...standard, Agility: 14, Intellect: 15 } });
+  check("a Skyborne mage of the High Order (Alliance) is made", s.c?.race === "skyborne" && s.c?.faction === "Alliance");
+  await P[1].goto(`${B}/#/c/${s.c.id}/combat`);
+  check("Walk on Air and Read Ley Line are on the sheet (not the Windshapers' Skysight)", await until(async () => { const t = await P[1].locator("body").innerText(); return /Walk on Air/.test(t) && /Read Ley Line/.test(t) && !/Skysight/.test(t); }, 6000));
+  await P[1].goto(`${B}/#/c/${s.c.id}/travel`);
+  await P[1].locator("summary", { hasText: "Flight paths you know" }).click();
+  check("the Skyborne arrive knowing Stormwind's flight master", await until(async () => /Stormwind/.test(await P[1].locator("details", { hasText: "Flight paths you know" }).innerText()), 6000));
+  await P[1].screenshot({ path: join(shots, "20-skyborne.png"), fullPage: true });
 });
 
 await part("Tonight: the DM's prep page", async () => {

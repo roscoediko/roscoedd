@@ -85,9 +85,13 @@ function sanitizeChoices(input: any, data: GameData): Omit<Character, "id" | "ow
     }
     return out;
   };
+  // A free people's hero (goblin, Skyborne) chooses a side; everyone else takes their race's.
+  const either = data.races.find((r) => r.id === input.race)?.faction === "Either";
+  if (either && input.faction !== "Alliance" && input.faction !== "Horde") throw new HttpError(400, "Choose your side: Alliance or Horde.");
   return {
     name: String(input.name ?? "").trim().slice(0, 60) || "Unnamed hero",
     race: input.race,
+    ...(either ? { faction: input.faction as "Alliance" | "Horde" } : {}),
     classId: input.classId,
     level: num(input.level, 1, 20, "Level"),
     background: input.background,
@@ -1944,6 +1948,7 @@ export function createApp(store: Store, data: GameData, webDir: string, loadBook
       }
       if (!m[2] && method === "PUT") {
         const updated = { ...c, ...sanitizeChoices(b, data), ...(acc.role === "dm" ? sanitizeGear(b, data) : {}) } as Character;
+        if (data.races.find((r) => r.id === updated.race)?.faction !== "Either") delete updated.faction; // a race with its own side
         if (acc.role !== "dm") updated.talents = c.talents; // players spend points on the Talents tab
         if (acc.role !== "dm") updated.level = c.level; // players gain levels with Level up, once the DM grants one
         // Players can't hand themselves extra increases; scores they haven't touched (older sheets) are left alone.

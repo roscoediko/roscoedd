@@ -326,6 +326,64 @@ You fought in the Gurubashi Arena in Stranglethorn Vale, where goblins sell tick
 **Feature: Blood in the Sand.** Pit fighters, bookmakers and goblin promoters in Booty Bay and Stranglethorn know your name. You can always earn a meal and a bed by fighting in a pit, if you'll take the bruises.
 **Gear:** a set of loaded dice, a champion's belt (tarnished), a wrap of bandages, 20c.
 
+### Goblin Backgrounds
+
+| Background | Skills | Tool or Language | Race |
+|---|---|---|---|
+| Cartel Accountant | Insight, Investigation | Calligrapher's supplies | Goblin |
+| Booty Bay Dockhand | Athletics, Perception | Navigator's tools | Goblin |
+| Demolitions Contractor | Arcana, Sleight of Hand | Tinker's tools | Goblin |
+| Gadgetzan Racer | Acrobatics, Survival | Vehicles (land) | Goblin |
+
+#### Cartel Accountant
+You kept the books for a Steamwheedle trading house, and you know that every number in a ledger is a story about who owes whom.
+**Feature: Cartel Credit.** In any Cartel port (Booty Bay, Ratchet, Gadgetzan, Everlook) you can borrow up to 1g on your name, to be repaid with 10% interest within a month. The Cartel always collects.
+**Gear:** calligrapher's supplies, a ledger with a brass lock, an abacus, a fine but shiny waistcoat, 30c.
+
+#### Booty Bay Dockhand
+You hauled cargo on the docks under the great shark's jaw, and you've heard every sailor's rumor on the South Seas.
+**Feature: Ships' Gossip.** In any port you can learn which ships are in, what they carry and where they're bound, and buy passage on one at half the usual price.
+**Gear:** navigator's tools, a cargo hook, a tarred coat, a bottle of rum, 15c.
+
+#### Demolitions Contractor
+You blew things up for money: mine shafts, tree stumps, a rival's warehouse (allegedly).
+**Feature: Controlled Blast.** Given an hour and a flask of oil or black powder, you can bring down a wall, a door or a tunnel exactly where you want it, and you can tell at a glance whether a structure will hold.
+**Gear:** tinker's tools, a coil of fuse, a singed apron, earplugs, 20c.
+
+#### Gadgetzan Racer
+You raced rocket-powered contraptions across the Shimmering Flats and walked away from most of the crashes.
+**Feature: Grease Monkey.** You can patch up any cart, wagon or machine for a day's travel, and racers and mechanics anywhere treat you as one of their own.
+**Gear:** a set of goggles, a toolkit, a racing jacket with patches, a lucky spark plug, 15c.
+
+### Skyborne Backgrounds
+
+| Background | Skills | Tool or Language | Race |
+|---|---|---|---|
+| High Order Initiate | Arcana, History | Calligrapher's supplies | Skyborne |
+| Windshaper Acolyte | Nature, Religion | Kalimag (Elemental) | Skyborne |
+| Zephras Skyguard | Athletics, Perception | Navigator's tools | Skyborne |
+| Envoy to the Ground | Insight, Persuasion | Common or Orcish | Skyborne |
+
+#### High Order Initiate
+You studied the old Highborne arts in the libraries of Zephras Isle, copying spells your ancestors carried out of Eldre'Thalas.
+**Feature: The Old Script.** You can read the Highborne script of ten thousand years ago, and ancient elven ruins (Dire Maul, Eldre'Thalas, the sunken temples) are a little less strange to you: the DM tells you what a place was for.
+**Gear:** calligrapher's supplies, a silver-clasped spellbook (blank), a robe stitched with wind runes, 25c.
+
+#### Windshaper Acolyte
+You served at the shrines where your people spoke with the wind spirits, before the spirits fell silent.
+**Feature: Voice of the Wind.** Air elementals that aren't bound to someone's will hear you out before they attack, and you can always tell which way the wind will turn in the next hour.
+**Gear:** a carved wind totem, a feathered cloak, a pouch of incense, 15c.
+
+#### Zephras Skyguard
+You patrolled the cliffs of a floating island, where a missed step is a very long fall.
+**Feature: Eyes on the Horizon.** From any high place you can pick out the safest path down and spot movement up to a mile away. Skyborne patrols anywhere treat you as one of their own.
+**Gear:** navigator's tools, a climbing rope (50 feet), a spyglass, 20c.
+
+#### Envoy to the Ground
+You were among the first of your people sent down to Azeroth to find allies while the isle still flies.
+**Feature: Letter of Introduction.** Your side's leaders know that the Skyborne came seeking alliance: you can get an audience with a city's officials (not its king) within a day, and they hear you out politely.
+**Gear:** a sealed letter of introduction, a set of fine clothes, a gift for a host, 30c.
+
 ---
 
 # Part 2: Professions

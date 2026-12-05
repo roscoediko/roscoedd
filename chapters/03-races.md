@@ -1,6 +1,6 @@
 # Chapter 3: Races
 
-Eight races are playable in the Classic era: four for the Alliance and four for the Horde. Your race sets your **faction**, your **ability score increases** and your **racial traits**.
+Ten races are playable: four for the Alliance, four for the Horde, and two **free peoples** who choose their side when you make your hero (the goblins of the Steamwheedle Cartel, and the Skyborne). Your race sets your **faction**, your **ability score increases** and your **racial traits**.
 
 ## Ability Score Increases
 
@@ -8,7 +8,7 @@ Each race lists a default increase (+2 to one score, +1 to another) that matches
 
 ## Classic Restrictions (optional)
 
-In Classic, not every race could play every class. Paladins were Alliance-only, shamans were Horde-only, and druids were limited to night elves and tauren. Use this table if your table wants that feel. Ignore it if you'd rather have a tauren paladin.
+In Classic, not every race could play every class. Paladins were Alliance-only, shamans were Horde-only, and druids were limited to night elves and tauren. (Of the free peoples, a Skyborne mage must be High Order and a Skyborne shaman a Windshaper.) Use this table if your table wants that feel. Ignore it if you'd rather have a tauren paladin.
 
 | Race | Faction | War | Pal | Hun | Rog | Pri | Sha | Mag | Wlk | Dru |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -20,6 +20,8 @@ In Classic, not every race could play every class. Paladins were Alliance-only, 
 | Undead | Horde | ✔ | | | ✔ | ✔ | | ✔ | ✔ | |
 | Tauren | Horde | ✔ | | ✔ | | | ✔ | | | ✔ |
 | Troll | Horde | ✔ | | ✔ | ✔ | ✔ | ✔ | ✔ | | |
+| Goblin | Either | ✔ | | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | |
+| Skyborne | Either | ✔ | | ✔ | ✔ | | ✔ | ✔ | | ✔ |
 
 ## Racial Priest Spells
 
@@ -212,3 +214,56 @@ The Darkspear trolls were nearly wiped out by sea witches and murlocs before Thr
 **Beast Slaying.** You have advantage on Spirit (Survival) checks to track Beasts. Once on each of your turns, when you hit a Beast with an attack, you deal an extra 1d4 damage.
 
 **Bow and Throwing Specialization.** You are proficient with all bows and thrown weapons. When you roll a 1 on a damage die for an attack with a bow or a thrown weapon, you can reroll the die, but you must use the new roll.
+
+---
+
+# The Free Peoples
+
+Two peoples answer to neither Orgrimmar nor Stormwind by birth. When you make one of them, **choose your side**: Alliance or Horde. You count as that faction for everything (cities, flight masters, reputation, who attacks you on sight), and you speak its language.
+
+## Goblin
+
+*Faction: Alliance or Horde (Steamwheedle Cartel) · Homeland: Undermine and the Cartel's ports: Booty Bay, Ratchet, Gadgetzan and Everlook · Languages: Common or Orcish (your side's), Goblin*
+
+Goblins sell to everyone. The Steamwheedle Cartel keeps its ports neutral, its contracts honest (mostly) and its prices high, and a goblin adventurer is a Cartel hand hired out to whichever side pays: a bomb-maker with the dwarves, a shipwright's apprentice with the Horde, an accountant with a crossbow. They are small, quick, green and loud, and they believe there is no problem that a big enough explosion, or a good enough deal, can't fix.
+
+| | |
+|---|---|
+| **Ability Scores** | Intellect +2, Agility +1 |
+| **Size** | Small |
+| **Speed** | 30 feet |
+| **Languages** | Common or Orcish (your side's), Goblin |
+
+**Best Deals.** You always get the Cartel price: every merchant sells to you at 10% off (this doesn't stack with a faction's discount; you get the better of the two). You start Honored (8) with the Steamwheedle Cartel, Friendly (3) with your side's cities and Neutral (0) with the other side's: everyone trades with goblins.
+
+**Rocket Jump.** As a bonus action, you fire the rockets on your belt and leap up to 20 feet in a straight line, up or across, landing on your feet. This movement doesn't provoke opportunity attacks. You can use this trait a number of times equal to your proficiency bonus, and regain all uses when you finish a long rest.
+
+**Rocket Barrage.** As an action, you fire a volley of rockets at a creature you can see within 30 feet. It makes an Agility saving throw (DC 8 + your Intellect modifier + your proficiency bonus), taking 2d6 Fire damage on a failed save, or half as much on a success. The damage rises to 3d6 at 7th level and 4d6 at 14th. Once you use this trait, you can't use it again until you finish a short or long rest.
+
+**Time Is Money.** You add 1 to your Initiative rolls.
+
+**Pack Hobgoblin.** A hired hobgoblin hauls your gear (and complains about it): your backpack holds 20 slots instead of 16.
+
+## Skyborne
+
+*Faction: Alliance (High Order) or Horde (Windshapers) · Homeland: Zephras Isle, in Skywall, the Elemental Plane of Air · Languages: Common or Orcish (your side's), Darnassian, Kalimag (Elemental)*
+
+Ten thousand years ago, Highborne rebels fled the city of Eldre'Thalas and its prince. The wind spirits took them in, lifted their mountain refuge into Skywall and kept it aloft as Zephras Isle. There the exiles grew slender and long-lived; some are now born with skin the blue of a high sky. They worship the elements, not Elune. Now the wind spirits have gone silent, the magic that holds the isle up is failing, and the Skyborne have come down to Azeroth looking for allies. The **High Order**, scholars of the old Highborne magic, have joined the Alliance; the **Windshapers**, shamans who speak with the air, have joined the Horde.
+
+| | |
+|---|---|
+| **Ability Scores** | Agility +2, Intellect +1 |
+| **Size** | Medium |
+| **Speed** | 35 feet |
+| **Languages** | Common or Orcish (your side's), Darnassian, Kalimag (Elemental) |
+
+**Wind Blessed.** The wind runs with you: your walking speed is 35 feet.
+
+**Walk on Air.** When you fall, you can use your reaction to drift down at 60 feet per round, taking no falling damage. As part of your move, you can also cross up to 10 feet of empty air, as long as you end on something solid. Once you use the reaction, you can't use it again until you finish a short or long rest.
+
+**Elemental Insight.** You have advantage on Intellect (Arcana and Nature) checks about Elementals. Once on each of your turns, when you hit an Elemental with an attack, you deal an extra 1d4 damage.
+
+**Read Ley Line (High Order only).** As an action, you read the flow of magic around you. For 1 minute, at the start of each of your turns you regain 1 hit point and, if you have a Mana pool, 1 Mana. If the DM says a ley line or place of power is within 30 feet, it lasts 10 minutes instead. Once you use this trait, you can't use it again until you finish a long rest.
+
+**Skysight (Windshapers only).** As a bonus action, you call an elemental blessing: for 1 minute your speed increases by 10 feet and you can see through mist, fog and smoke as if it were clear air. Once you use this trait, you can't use it again until you finish a short or long rest.
+

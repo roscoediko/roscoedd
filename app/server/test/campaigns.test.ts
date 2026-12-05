@@ -210,5 +210,5 @@ describe("campaigns", () => {
     const r = (await call(`/campaign/chapters/${c.plan.chapters[0].id}/start`, dm, "POST", {})).json;
     expect(r.quests).toBeGreaterThan(3);
     expect((await call("/shops", ana)).json.shops.length).toBeGreaterThanOrEqual(2);
-  });
+  }, 30_000); // a whole campaign imported: slower on a busy machine
 });

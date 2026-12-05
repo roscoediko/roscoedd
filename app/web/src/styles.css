@@ -785,3 +785,6 @@ table.renown td { padding: 6px 4px; border-bottom: 1px solid var(--line); vertic
 .can-row { border-top: 1px solid var(--line, #3a3128); padding: 6px 0; }
 .can-list { margin: 4px 0 0; padding-left: 18px; }
 .init-call { gap: 8px; }
+.side-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0; }
+.side-pick input { position: absolute; opacity: 0; pointer-events: none; }
+.faction-either { color: var(--gold); }

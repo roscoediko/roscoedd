@@ -12,6 +12,8 @@ import { shardLimit } from "./actions";
 import type { BagDef, BagHolds, Character, GameData, InventoryItem } from "./types";
 
 export const BACKPACK_SLOTS = 16;
+/** A goblin's hobgoblin hauls more (Pack Hobgoblin, Chapter 3): 20 slots. */
+export const backpackSlots = (c: Pick<Character, "race">) => (c.race === "goblin" ? 20 : BACKPACK_SLOTS);
 export const BAG_SLOTS = 4;
 export const STACK = 20;
 
@@ -76,8 +78,8 @@ export interface Container {
 
 /** The backpack and each carried bag, with where their cells start. */
 export function containers(c: Character, data: GameData): Container[] {
-  const out: Container[] = [{ key: "backpack", name: "Backpack", slots: BACKPACK_SLOTS, start: 0 }];
-  let start = BACKPACK_SLOTS;
+  const out: Container[] = [{ key: "backpack", name: "Backpack", slots: backpackSlots(c), start: 0 }];
+  let start = backpackSlots(c);
   (c.equipment.bags ?? []).slice(0, BAG_SLOTS).forEach((bag, i) => {
     if (!bag) return;
     const def = bagDef(data, bag);

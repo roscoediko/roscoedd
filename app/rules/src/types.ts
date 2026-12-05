@@ -445,6 +445,8 @@ export interface Character {
   craftSessions?: number;
   /** Getting around (Chapters 6 and 8): riding, mounts, flight paths found, the Hearthstone. */
   travel?: import("./travel").TravelState;
+  /** The side a free people's hero (goblin, Skyborne) chose when made. Other races take their race's faction. */
+  faction?: "Alliance" | "Horde";
   notes: string;
   state: CombatState;
 }

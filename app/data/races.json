@@ -308,6 +308,86 @@
      "text": "You are proficient with all bows and thrown weapons. When you roll a 1 on a damage die for an attack with a bow or a thrown weapon, you can reroll the die, but you must use the new roll."
     }
    ]
+  },
+  {
+   "id": "goblin",
+   "name": "Goblin",
+   "faction": "Either",
+   "meta": "Faction: Alliance or Horde (Steamwheedle Cartel) · Homeland: Undermine and the Cartel's ports: Booty Bay, Ratchet, Gadgetzan and Everlook · Languages: Common or Orcish (your side's), Goblin",
+   "intro": "Goblins sell to everyone. The Steamwheedle Cartel keeps its ports neutral, its contracts honest (mostly) and its prices high, and a goblin adventurer is a Cartel hand hired out to whichever side pays: a bomb-maker with the dwarves, a shipwright's apprentice with the Horde, an accountant with a crossbow. They are small, quick, green and loud, and they believe there is no problem that a big enough explosion, or a good enough deal, can't fix.",
+   "abilityScores": {
+    "text": "Intellect +2, Agility +1",
+    "default": {
+     "int": 2,
+     "agi": 1
+    },
+    "flexible": true
+   },
+   "size": "Small",
+   "speed": "30 feet",
+   "languages": "Common or Orcish (your side's), Goblin",
+   "traits": [
+    {
+     "name": "Best Deals",
+     "text": "You always get the Cartel price: every merchant sells to you at 10% off (this doesn't stack with a faction's discount; you get the better of the two). You start Honored (8) with the Steamwheedle Cartel, Friendly (3) with your side's cities and Neutral (0) with the other side's: everyone trades with goblins."
+    },
+    {
+     "name": "Rocket Jump",
+     "text": "As a bonus action, you fire the rockets on your belt and leap up to 20 feet in a straight line, up or across, landing on your feet. This movement doesn't provoke opportunity attacks. You can use this trait a number of times equal to your proficiency bonus, and regain all uses when you finish a long rest."
+    },
+    {
+     "name": "Rocket Barrage",
+     "text": "As an action, you fire a volley of rockets at a creature you can see within 30 feet. It makes an Agility saving throw (DC 8 + your Intellect modifier + your proficiency bonus), taking 2d6 Fire damage on a failed save, or half as much on a success. The damage rises to 3d6 at 7th level and 4d6 at 14th. Once you use this trait, you can't use it again until you finish a short or long rest."
+    },
+    {
+     "name": "Time Is Money",
+     "text": "You add 1 to your Initiative rolls."
+    },
+    {
+     "name": "Pack Hobgoblin",
+     "text": "A hired hobgoblin hauls your gear (and complains about it): your backpack holds 20 slots instead of 16."
+    }
+   ]
+  },
+  {
+   "id": "skyborne",
+   "name": "Skyborne",
+   "faction": "Either",
+   "meta": "Faction: Alliance (High Order) or Horde (Windshapers) · Homeland: Zephras Isle, in Skywall, the Elemental Plane of Air · Languages: Common or Orcish (your side's), Darnassian, Kalimag (Elemental)",
+   "intro": "Ten thousand years ago, Highborne rebels fled the city of Eldre'Thalas and its prince. The wind spirits took them in, lifted their mountain refuge into Skywall and kept it aloft as Zephras Isle. There the exiles grew slender and long-lived; some are now born with skin the blue of a high sky. They worship the elements, not Elune. Now the wind spirits have gone silent, the magic that holds the isle up is failing, and the Skyborne have come down to Azeroth looking for allies. The **High Order**, scholars of the old Highborne magic, have joined the Alliance; the **Windshapers**, shamans who speak with the air, have joined the Horde.",
+   "abilityScores": {
+    "text": "Agility +2, Intellect +1",
+    "default": {
+     "agi": 2,
+     "int": 1
+    },
+    "flexible": true
+   },
+   "size": "Medium",
+   "speed": "35 feet",
+   "languages": "Common or Orcish (your side's), Darnassian, Kalimag (Elemental)",
+   "traits": [
+    {
+     "name": "Wind Blessed",
+     "text": "The wind runs with you: your walking speed is 35 feet."
+    },
+    {
+     "name": "Walk on Air",
+     "text": "When you fall, you can use your reaction to drift down at 60 feet per round, taking no falling damage. As part of your move, you can also cross up to 10 feet of empty air, as long as you end on something solid. Once you use the reaction, you can't use it again until you finish a short or long rest."
+    },
+    {
+     "name": "Elemental Insight",
+     "text": "You have advantage on Intellect (Arcana and Nature) checks about Elementals. Once on each of your turns, when you hit an Elemental with an attack, you deal an extra 1d4 damage."
+    },
+    {
+     "name": "Read Ley Line (High Order only)",
+     "text": "As an action, you read the flow of magic around you. For 1 minute, at the start of each of your turns you regain 1 hit point and, if you have a Mana pool, 1 Mana. If the DM says a ley line or place of power is within 30 feet, it lasts 10 minutes instead. Once you use this trait, you can't use it again until you finish a long rest."
+    },
+    {
+     "name": "Skysight (Windshapers only)",
+     "text": "As a bonus action, you call an elemental blessing: for 1 minute your speed increases by 10 feet and you can see through mist, fog and smoke as if it were clear air. Once you use this trait, you can't use it again until you finish a short or long rest."
+    }
+   ]
   }
  ],
  "classicRestrictions": {
@@ -366,6 +446,23 @@
    "priest",
    "shaman",
    "mage"
+  ],
+  "goblin": [
+   "warrior",
+   "hunter",
+   "rogue",
+   "priest",
+   "shaman",
+   "mage",
+   "warlock"
+  ],
+  "skyborne": [
+   "warrior",
+   "hunter",
+   "rogue",
+   "shaman",
+   "mage",
+   "druid"
   ]
  }
 }

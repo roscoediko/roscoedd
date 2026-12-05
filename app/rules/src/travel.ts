@@ -4,7 +4,7 @@
 // Riding is learned at 14th (Apprentice, 60 ft) and 20th level (Journeyman, 70 ft); warlocks and paladins get
 // class mounts free. Another race's mount needs Exalted with that race's city (Chapter 8).
 
-import { renownOf, standingOf } from "./renown";
+import { heroSide, renownOf, standingOf } from "./renown";
 import type { Character, GameData } from "./types";
 
 export type Continent = "eastern" | "kalimdor";
@@ -47,7 +47,9 @@ export const FLIGHT_POINTS: FlightPoint[] = [
 export const flightPoint = (id?: string) => FLIGHT_POINTS.find((p) => p.id === id);
 
 /** A character's home flight point, known from the start. */
-const HOME_FP: Record<string, string> = { human: "stormwind", dwarf: "ironforge", gnome: "ironforge", "night-elf": "rutheran", orc: "orgrimmar", troll: "orgrimmar", tauren: "thunder-bluff", undead: "undercity" };
+const HOME_FP: Record<string, string> = { human: "stormwind", dwarf: "ironforge", gnome: "ironforge", "night-elf": "rutheran", orc: "orgrimmar", troll: "orgrimmar", tauren: "thunder-bluff", undead: "undercity", goblin: "booty-bay" };
+/** A Skyborne hero arrives at their side's capital. */
+const homeFlight = (c: Character) => HOME_FP[c.race] ?? (c.race === "skyborne" ? (c.faction === "Horde" ? "orgrimmar" : "stormwind") : undefined);
 
 export interface TravelState {
   /** Riding skill: 1 Apprentice (60 ft), 2 Journeyman (70 ft). */
@@ -79,13 +81,15 @@ export const MOUNTS: MountDef[] = [
   { id: "red-skeletal-horse", name: "Red Skeletal Horse", race: "undead", price: 10 * G }, { id: "purple-skeletal-warhorse", name: "Purple Skeletal Warhorse", race: "undead", epic: true, price: 50 * G },
   { id: "brown-kodo", name: "Brown Kodo", race: "tauren", price: 10 * G }, { id: "great-brown-kodo", name: "Great Brown Kodo", race: "tauren", epic: true, price: 50 * G },
   { id: "emerald-raptor", name: "Emerald Raptor", race: "troll", price: 10 * G }, { id: "swift-blue-raptor", name: "Swift Blue Raptor", race: "troll", epic: true, price: 50 * G },
+  { id: "goblin-trike", name: "Goblin Trike", race: "goblin", price: 10 * G }, { id: "goblin-turbo-trike", name: "Goblin Turbo-Trike", race: "goblin", epic: true, price: 50 * G },
+  { id: "galestrider", name: "Galestrider", race: "skyborne", price: 10 * G }, { id: "swift-galestrider", name: "Swift Galestrider", race: "skyborne", epic: true, price: 50 * G },
   { id: "felsteed", name: "Felsteed", cls: "warlock", price: 0 }, { id: "dreadsteed", name: "Dreadsteed", cls: "warlock", epic: true, price: 0 },
   { id: "warhorse", name: "Warhorse", cls: "paladin", price: 0 }, { id: "charger", name: "Charger", cls: "paladin", epic: true, price: 0 },
 ];
 export const mountDef = (id?: string) => MOUNTS.find((m) => m.id === id);
 /** The city whose Exalted standing lets other races of the faction buy that race's mounts. */
-const RACE_CITY: Record<string, string> = { human: "stormwind", dwarf: "ironforge", "night-elf": "darnassus", gnome: "gnomeregan", orc: "orgrimmar", undead: "undercity", tauren: "thunder-bluff", troll: "darkspear" };
-const RACE_NAME: Record<string, string> = { human: "Stormwind", dwarf: "Ironforge", "night-elf": "Darnassus", gnome: "Gnomeregan Exiles", orc: "Orgrimmar", undead: "Undercity", tauren: "Thunder Bluff", troll: "Darkspear Trolls" };
+const RACE_CITY: Record<string, string> = { human: "stormwind", dwarf: "ironforge", "night-elf": "darnassus", gnome: "gnomeregan", orc: "orgrimmar", undead: "undercity", tauren: "thunder-bluff", troll: "darkspear", goblin: "steamwheedle" };
+const RACE_NAME: Record<string, string> = { human: "Stormwind", dwarf: "Ironforge", "night-elf": "Darnassus", gnome: "Gnomeregan Exiles", orc: "Orgrimmar", undead: "Undercity", tauren: "Thunder Bluff", troll: "Darkspear Trolls", goblin: "the Steamwheedle Cartel" };
 
 type R = { character: Character; error?: string; message?: string };
 const classFree = (c: Pick<Character, "classId">) => c.classId === "warlock" || c.classId === "paladin";
@@ -98,12 +102,12 @@ const coins = (cp: number) => {
   const g = Math.floor(cp / 10000), s = Math.floor((cp % 10000) / 100), c = cp % 100;
   return [g && `${g}g`, s && `${s}s`, (c || (!g && !s)) && `${c}c`].filter(Boolean).join(" ");
 };
-const sideOf = (c: Character, data: GameData) => data.races.find((r) => r.id === c.race)?.faction as "Alliance" | "Horde" | undefined;
+const sideOf = (c: Character, data: GameData) => heroSide(c, data);
 
 /** A character's travel, with what they start with (their home flight point). */
 export function travelOf(c: Character): Required<Pick<TravelState, "mounts" | "flights">> & TravelState {
   const t = c.travel ?? {};
-  const home = HOME_FP[c.race];
+  const home = homeFlight(c);
   // A class mount is only yours while you're of that class; riding learned free as one goes with it.
   const mounts = (t.mounts ?? []).filter((id) => { const m = mountDef(id); return !m?.cls || m.cls === c.classId; });
   const riding = t.freeRiding && !classFree(c) ? undefined : t.riding;
@@ -200,9 +204,11 @@ export function mountLock(c: Character, data: GameData, m: MountDef): string | n
   if (m.cls) return m.cls === c.classId ? `Comes with ${m.epic ? "Journeyman" : "Apprentice"} Riding.` : `Only for ${m.cls === "warlock" ? "warlocks" : "paladins"}.`;
   if ((t.riding ?? 0) < (m.epic ? 2 : 1)) return `Needs ${m.epic ? "Journeyman" : "Apprentice"} Riding.`;
   if (m.race && m.race !== c.race) {
+    // Galestriders answer only to the Skyborne; goblins sell their trikes to anyone the Cartel honours.
+    if (m.race === "skyborne") return "Only the Skyborne can ride a Galestrider.";
     const mine = sideOf(c, data);
     const theirs = data.races.find((r) => r.id === m.race)?.faction;
-    if (mine !== theirs) return "Not sold to your faction.";
+    if (theirs !== "Either" && mine !== theirs) return "Not sold to your faction.";
     const city = RACE_CITY[m.race];
     if (standingOf(renownOf(c, data)[city] ?? 0) !== "Exalted") return `Needs Exalted with ${RACE_NAME[m.race]}.`;
   }

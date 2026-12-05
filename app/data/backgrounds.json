@@ -735,6 +735,142 @@
     "text": "Pit fighters, bookmakers and goblin promoters in Booty Bay and Stranglethorn know your name. You can always earn a meal and a bed by fighting in a pit, if you'll take the bruises."
    },
    "gear": "a set of loaded dice, a champion's belt (tarnished), a wrap of bandages, 20c."
+  },
+  {
+   "id": "cartel-accountant",
+   "name": "Cartel Accountant",
+   "description": "You kept the books for a Steamwheedle trading house, and you know that every number in a ledger is a story about who owes whom.",
+   "skills": [
+    "Insight",
+    "Investigation"
+   ],
+   "toolOrLanguage": "Calligrapher's supplies",
+   "faction": "Goblin",
+   "race": "goblin",
+   "feature": {
+    "name": "Cartel Credit",
+    "text": "In any Cartel port (Booty Bay, Ratchet, Gadgetzan, Everlook) you can borrow up to 1g on your name, to be repaid with 10% interest within a month. The Cartel always collects."
+   },
+   "gear": "calligrapher's supplies, a ledger with a brass lock, an abacus, a fine but shiny waistcoat, 30c."
+  },
+  {
+   "id": "booty-bay-dockhand",
+   "name": "Booty Bay Dockhand",
+   "description": "You hauled cargo on the docks under the great shark's jaw, and you've heard every sailor's rumor on the South Seas.",
+   "skills": [
+    "Athletics",
+    "Perception"
+   ],
+   "toolOrLanguage": "Navigator's tools",
+   "faction": "Goblin",
+   "race": "goblin",
+   "feature": {
+    "name": "Ships' Gossip",
+    "text": "In any port you can learn which ships are in, what they carry and where they're bound, and buy passage on one at half the usual price."
+   },
+   "gear": "navigator's tools, a cargo hook, a tarred coat, a bottle of rum, 15c."
+  },
+  {
+   "id": "demolitions-contractor",
+   "name": "Demolitions Contractor",
+   "description": "You blew things up for money: mine shafts, tree stumps, a rival's warehouse (allegedly).",
+   "skills": [
+    "Arcana",
+    "Sleight of Hand"
+   ],
+   "toolOrLanguage": "Tinker's tools",
+   "faction": "Goblin",
+   "race": "goblin",
+   "feature": {
+    "name": "Controlled Blast",
+    "text": "Given an hour and a flask of oil or black powder, you can bring down a wall, a door or a tunnel exactly where you want it, and you can tell at a glance whether a structure will hold."
+   },
+   "gear": "tinker's tools, a coil of fuse, a singed apron, earplugs, 20c."
+  },
+  {
+   "id": "gadgetzan-racer",
+   "name": "Gadgetzan Racer",
+   "description": "You raced rocket-powered contraptions across the Shimmering Flats and walked away from most of the crashes.",
+   "skills": [
+    "Acrobatics",
+    "Survival"
+   ],
+   "toolOrLanguage": "Vehicles (land)",
+   "faction": "Goblin",
+   "race": "goblin",
+   "feature": {
+    "name": "Grease Monkey",
+    "text": "You can patch up any cart, wagon or machine for a day's travel, and racers and mechanics anywhere treat you as one of their own."
+   },
+   "gear": "a set of goggles, a toolkit, a racing jacket with patches, a lucky spark plug, 15c."
+  },
+  {
+   "id": "high-order-initiate",
+   "name": "High Order Initiate",
+   "description": "You studied the old Highborne arts in the libraries of Zephras Isle, copying spells your ancestors carried out of Eldre'Thalas.",
+   "skills": [
+    "Arcana",
+    "History"
+   ],
+   "toolOrLanguage": "Calligrapher's supplies",
+   "faction": "Skyborne",
+   "race": "skyborne",
+   "feature": {
+    "name": "The Old Script",
+    "text": "You can read the Highborne script of ten thousand years ago, and ancient elven ruins (Dire Maul, Eldre'Thalas, the sunken temples) are a little less strange to you: the DM tells you what a place was for."
+   },
+   "gear": "calligrapher's supplies, a silver-clasped spellbook (blank), a robe stitched with wind runes, 25c."
+  },
+  {
+   "id": "windshaper-acolyte",
+   "name": "Windshaper Acolyte",
+   "description": "You served at the shrines where your people spoke with the wind spirits, before the spirits fell silent.",
+   "skills": [
+    "Nature",
+    "Religion"
+   ],
+   "toolOrLanguage": "Kalimag (Elemental)",
+   "faction": "Skyborne",
+   "race": "skyborne",
+   "feature": {
+    "name": "Voice of the Wind",
+    "text": "Air elementals that aren't bound to someone's will hear you out before they attack, and you can always tell which way the wind will turn in the next hour."
+   },
+   "gear": "a carved wind totem, a feathered cloak, a pouch of incense, 15c."
+  },
+  {
+   "id": "zephras-skyguard",
+   "name": "Zephras Skyguard",
+   "description": "You patrolled the cliffs of a floating island, where a missed step is a very long fall.",
+   "skills": [
+    "Athletics",
+    "Perception"
+   ],
+   "toolOrLanguage": "Navigator's tools",
+   "faction": "Skyborne",
+   "race": "skyborne",
+   "feature": {
+    "name": "Eyes on the Horizon",
+    "text": "From any high place you can pick out the safest path down and spot movement up to a mile away. Skyborne patrols anywhere treat you as one of their own."
+   },
+   "gear": "navigator's tools, a climbing rope (50 feet), a spyglass, 20c."
+  },
+  {
+   "id": "envoy-to-the-ground",
+   "name": "Envoy to the Ground",
+   "description": "You were among the first of your people sent down to Azeroth to find allies while the isle still flies.",
+   "skills": [
+    "Insight",
+    "Persuasion"
+   ],
+   "toolOrLanguage": "Common or Orcish",
+   "faction": "Skyborne",
+   "race": "skyborne",
+   "feature": {
+    "name": "Letter of Introduction",
+    "text": "Your side's leaders know that the Skyborne came seeking alliance: you can get an audience with a city's officials (not its king) within a day, and they hear you out politely."
+   },
+   "gear": "a sealed letter of introduction, a set of fine clothes, a gift for a host, 30c."
   }
  ],
  "professions": [

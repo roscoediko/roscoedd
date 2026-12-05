@@ -20,6 +20,12 @@ export function racialTrackers(c: Character, pb: number): Tracker[] {
     case "undead": return [t("will-of-the-forsaken", "Will of the Forsaken", 1, "short"), t("cannibalize", "Cannibalize", 1, "short")];
     case "tauren": return [t("war-stomp", "War Stomp", 1, "short")];
     case "troll": return [t("berserking", "Berserking", 1, "short")];
+    case "goblin": return [t("rocket-jump", "Rocket Jump", pb, "long"), t("rocket-barrage", "Rocket Barrage", 1, "short")];
+    case "skyborne": return [
+      t("walk-on-air", "Walk on Air", 1, "short"),
+      // High Order (Alliance) read the ley lines; Windshapers (Horde) call the wind.
+      c.faction === "Horde" ? { ...t("skysight", "Skysight", 1, "short"), raceTrait: "Skysight (Windshapers only)" } : { ...t("read-ley-line", "Read Ley Line", 1, "long"), raceTrait: "Read Ley Line (High Order only)" },
+    ];
     default: return [];
   }
 }
@@ -38,6 +44,15 @@ export function racialUse(id: string, c: Character, pb: number, staMod: number):
     case "racial-will-of-the-forsaken": return { ends: ["charmed", "frightened"], log: "uses Will of the Forsaken" };
     case "racial-cannibalize": return { log: "cannibalizes a corpse: spend up to two Hit Dice now (short-rest healing)" };
     case "racial-war-stomp": return { log: `War Stomps: creatures of their choice within 5 ft make a DC ${8 + staMod + pb} Stamina save or are Stunned until the start of their next turn` };
+    case "racial-rocket-jump": return { log: "fires their belt rockets and leaps up to 20 ft (no opportunity attacks)" };
+    case "racial-rocket-barrage": {
+      const dice = c.level >= 14 ? "4d6" : c.level >= 7 ? "3d6" : "2d6";
+      const intMod = Math.floor(((c.baseScores.int ?? 10) + (c.racialIncreases?.int ?? 0) - 10) / 2);
+      return { log: `fires a Rocket Barrage: one creature within 30 ft makes a DC ${8 + intMod + pb} Agility save, ${dice} Fire damage (half on a success)` };
+    }
+    case "racial-walk-on-air": return { buff: { id: "walk-on-air", name: "Walk on Air", text: "Drifting down at 60 ft per round: no falling damage." }, log: "drifts on the wind (Walk on Air)" };
+    case "racial-read-ley-line": return { buff: { id: "read-ley-line", name: "Read Ley Line", text: "1 minute (10 near a ley line): at the start of each of your turns, regain 1 HP and 1 Mana." }, log: "reads the ley lines (+1 HP and +1 Mana each turn for a minute)" };
+    case "racial-skysight": return { buff: { id: "skysight", name: "Skysight", text: "1 minute: +10 ft speed; you see through mist, fog and smoke." }, log: "calls an elemental blessing (Skysight: +10 ft speed)" };
     case "racial-berserking": return { buff: { id: "berserking", name: "Berserking", text: "This turn: one extra action, only to Attack (one attack), Dash, Disengage, Hide, Utilize, or cast a Rank I spell." }, log: "goes Berserking (an extra action this turn)" };
     default: return {};
   }
@@ -108,6 +123,8 @@ export function racialInfo(c: Character, pb: number, mods: Record<string, number
     undead: ["Holds breath for 1 hour", "Not affected by effects that target only Undead"],
     tauren: [`War Stomp save DC ${8 + mods.sta + pb}`, "Counts as Large for carrying; advantage to end Grappled (Powerful Build)", "Advantage on Herbalism gathering checks (Cultivation)"],
     troll: ["Regeneration: +1 HP at the start of your turn while Bloodied", "Beast Slaying: +1d4 damage to a Beast once per turn; advantage tracking Beasts", "Reroll 1s on bow and thrown damage dice"],
+    goblin: ["Best Deals: 10% off at every merchant", "+1 to Initiative (Time Is Money)", "Backpack holds 20 slots (Pack Hobgoblin)", `Rocket Barrage save DC ${8 + mods.int + pb}`],
+    skyborne: ["Elemental Insight: +1d4 damage to an Elemental once per turn; advantage on Arcana and Nature checks about Elementals", "Walk on Air: cross up to 10 ft of empty air as part of your move"],
   };
   return { senses: dark, resistances: (res[c.race] ?? []).map((r) => `${r} (minor)`), notes: notes[c.race] ?? [] };
 }

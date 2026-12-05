@@ -106,7 +106,9 @@ function rewardDetail(l: LootProps): string {
 /** What this character pays for a ware in this shop (the faction discount; free class riding). */
 export function warePrice(c: Character, data: GameData, shop: Pick<Shop, "faction">, ware: Pick<ShopWare, "ref" | "price">): number {
   if (ware.ref.startsWith("ride:") && (c.classId === "warlock" || c.classId === "paladin")) return 0;
-  return factionPrice(c, data, shop.faction, ware.price);
+  const p = factionPrice(c, data, shop.faction, ware.price);
+  // Goblins always get the Cartel price: 10% off, or the faction's discount if that's better (Best Deals).
+  return c.race === "goblin" ? Math.min(p, Math.max(1, Math.round(ware.price * 0.9))) : p;
 }
 /** Why this character can't buy a ware here (null if they can). */
 export function wareLock(c: Character, data: GameData, shop: Pick<Shop, "faction">, ref: string): string | null {

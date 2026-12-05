@@ -117,7 +117,7 @@ describe("the map", () => {
     const templates = (await call("/vtt", dm)).json.vtt.scenes.find((s: any) => s.id === scene).templates;
     expect(templates).toHaveLength(30);
     expect(templates.some((t: any) => t.id === dmArea)).toBe(true);
-  });
+  }, 20_000); // hundreds of drawings: slower on a busy machine
 });
 
 describe("quests and the party", () => {

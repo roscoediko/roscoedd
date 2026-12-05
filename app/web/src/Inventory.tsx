@@ -5,7 +5,7 @@ import { call } from "./api";
 import { ItemIcon } from "./ItemIcon";
 import { useEffect, useRef, useState } from "react";
 import {
-  warePrice, wareLock, factionScore, factionDiscount, factionTrades, standingOf, RENOWN_FACTIONS,
+  backpackSlots, warePrice, wareLock, factionScore, factionDiscount, factionTrades, standingOf, RENOWN_FACTIONS,
   packContents, BAG_SLOTS, HOLDS_TEXT, WORN_SLOTS, DURABLE_SLOTS, durOf, repairBill, canRepairFree, arrange, bagDef, bagSummary, formatMoney, itemInfo, lookup, recipeForItem, shardLimit, shopItems, wornGear,
   type Character, type InventoryItem,
 } from "@azeroth/rules";
@@ -189,9 +189,9 @@ function BagBar({ ctx, c, act, shopOpen }: { ctx: Ctx; c: Character; act: Act; s
         <span className={`tag ${a.overflow.length ? "warn" : ""}`}>{a.used} / {a.total} slots used</span>
       </div>
       <div className="bagbar">
-        <div className="bagtile on" title="Your backpack: 16 slots">
+        <div className="bagtile on" title={`Your backpack: ${backpackSlots(c)} slots`}>
           <strong>Backpack</strong>
-          <span className="muted small">16 slots</span>
+          <span className="muted small">{backpackSlots(c)} slots{c.race === "goblin" ? " (your hobgoblin carries extra)" : ""}</span>
         </div>
         {bags.map((b, i) => {
           const def = b ? bagDef(d, b) : undefined;
