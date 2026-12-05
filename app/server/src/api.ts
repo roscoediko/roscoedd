@@ -1145,6 +1145,50 @@ export function createApp(store: Store, data: GameData, webDir: string, loadBook
       for (const sock of sockets) send(sock.ws, { type: "campaign" });
       return json(200, {});
     }
+    // ----- the DM's prep page: tonight's chapter (fights with their maps, people, handouts, shops, quests, read-aloud)
+    if (path === "/api/prep" && method === "GET") {
+      dmOnly();
+      const handouts = store.getHandouts(), shops = store.getShops() ?? [], quests = store.getQuests(), setups = store.getSetups(), premades = store.getPremades();
+      const npc = (h: Handout) => ({ id: h.id, title: h.title, role: h.role ?? "", shown: !!h.shownAt, image: h.image });
+      const doc = (h: Handout) => ({ id: h.id, title: h.title, shown: !!h.shownAt, image: h.image });
+      const shop = (x: { id: string; name: string; openFor: unknown }) => ({ id: x.id, name: x.name, open: !!x.openFor });
+      const quest = (q: { id: string; title: string; status: string }) => ({ id: q.id, title: q.title, status: q.status });
+      const recaps = store.getRecaps();
+      const last = recaps.at(-1);
+      const lastRecap = last ? { id: last.id, title: last.title, at: last.at } : null;
+      const st = store.getPlanState();
+      const plan = st && PLANS.find((x) => x.id === st.plan);
+      if (!st || !plan) {
+        // A campaign of the DM's own: everything prepared, in one place.
+        return json(200, {
+          plan: null, lastRecap,
+          general: {
+            fights: [...setups.map((x) => ({ name: x.name, setupId: x.id })), ...premades.filter((p) => !setups.some((x) => x.name === p.name)).map((p) => ({ name: p.name, premadeId: p.id }))],
+            npcs: handouts.filter((h) => h.kind === "npc").map(npc), handouts: handouts.filter((h) => h.kind !== "npc").map(doc),
+            shops: shops.map(shop), quests: quests.filter((q) => q.status !== "closed").map(quest),
+          },
+        });
+      }
+      const art = PLAN_ART[plan.id];
+      const chapters = plan.chapters.map((ch) => {
+        const ids = st.ids[ch.id] ?? { quests: [], handouts: [], shops: [], premades: [], setups: [] };
+        const mine = <T extends { id: string }>(list: T[], keep: string[]) => list.filter((x) => keep.includes(x.id));
+        const chHandouts = mine(handouts, ids.handouts);
+        return {
+          id: ch.id, title: ch.title, levels: ch.levels, started: st.started.includes(ch.id), overview: ch.overview, readAloud: art?.readAloud[ch.id] ?? "",
+          fights: ch.encounters.map((e, i) => {
+            const setup = mine(setups, ids.setups ?? []).find((x) => x.name === `${plan.title}: ${e.name}`);
+            return { name: e.name, readAloud: art?.readAloud[e.id] ?? "", notes: e.notes, premadeId: ids.premades[i], setupId: setup?.id,
+              foes: e.foes.map((f) => `${f.count > 1 ? `${f.count} × ` : ""}${f.name ?? f.member ?? "?"}`).join(", ") };
+          }),
+          npcs: chHandouts.filter((h) => h.kind === "npc").map(npc), handouts: chHandouts.filter((h) => h.kind !== "npc").map(doc),
+          shops: mine(shops, ids.shops).map(shop), quests: mine(quests, ids.quests).map(quest), ending: ch.ending,
+        };
+      });
+      // Tonight: the last chapter started, or the first one if none has begun.
+      const current = [...chapters].reverse().find((c) => c.started)?.id ?? chapters[0]?.id;
+      return json(200, { plan: { id: plan.id, title: plan.title }, chapters, current, lastRecap });
+    }
     const chs = path.match(/^\/api\/campaign\/chapters\/([a-z0-9-]+)\/start$/);
     if (chs && method === "POST") {
       if (acc.role !== "dm") throw new HttpError(403, "Only the DM starts chapters.");

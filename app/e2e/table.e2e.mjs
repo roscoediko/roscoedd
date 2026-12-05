@@ -327,6 +327,24 @@ await part("Session zero", async () => {
   await D.screenshot({ path: join(shots, "15-join-sheet.png"), fullPage: true });
 });
 
+await part("Tonight: the DM's prep page", async () => {
+  await api("/campaigns", dm.token, "POST", { plan: "burning-blade" }); // a planned campaign (the table moves to it)
+  await wait(3000); // every screen reloads into the new campaign
+  await D.goto(`${B}/#/prep`);
+  await D.reload();
+  const head = D.locator(".prep-head");
+  check("Tonight is in the DM's menu and opens on chapter 1", await until(() => head.locator("select[aria-label='Chapter']").isVisible(), 10000) && /Valley of Trials/.test(await head.locator("select[aria-label='Chapter'] option:checked").innerText()));
+  check("the chapter's read-aloud is there", await until(() => D.locator(".read-aloud").first().isVisible()));
+  const fights = D.locator(".prep-fight");
+  check("its fights are listed, each ready on its map", await until(async () => (await fights.count()) >= 2 && (await fights.locator("button", { hasText: "Start on its map" }).count()) === (await fights.count()), 8000), `${await fights.count()} fights`);
+  check("…with the people, handouts, shops and quests", await until(async () => await D.locator(".prep h3", { hasText: "People" }).isVisible() && await D.locator(".prep h3", { hasText: "Shops" }).isVisible() && await D.locator(".prep h3", { hasText: "Quests" }).isVisible(), 8000));
+  await D.screenshot({ path: join(shots, "16-prep.png"), fullPage: true });
+  await D.locator(".prep-head button", { hasText: "Start the session" }).click();
+  check("Start the session begins the chapter: its quests are posted and its shops open", await until(async () => (await api("/quests", players[0].token)).quests?.length > 0 && (await api("/shops", players[0].token)).shops?.length > 0, 8000));
+  await fights.first().locator("button", { hasText: "Start on its map" }).click();
+  check("starting a fight opens its map with the monsters in the turn order, hidden", await until(() => D.url().includes("#/map"), 8000) && await until(async () => { const e = (await api("/encounter", dm.token)).encounter; return e.entries.some((x) => x.monster) && e.entries.filter((x) => x.monster).every((x) => x.monster.hidden); }, 8000));
+});
+
 await part("No page errors", async () => { check("no uncaught errors in the browser", errors.length === 0, errors.slice(0, 3).join(" | ")); });
 await browser.close();
 bail();

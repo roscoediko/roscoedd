@@ -770,3 +770,11 @@ table.renown td { padding: 6px 4px; border-bottom: 1px solid var(--line); vertic
 @media print { .join-sheet { padding: 0; max-width: none; } @page { margin: 14mm; } }
 .login-row { border-top: 1px solid var(--line, #3a3128); padding: 6px 0; }
 .turn-alert { pointer-events: none; } .turn-alert a, .turn-alert button { pointer-events: auto; }
+/* the DM's prep page */
+.prep-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+.prep-cols .card { margin: 0; }
+.prep-row { border-top: 1px solid var(--line, #3a3128); padding: 6px 0; gap: 6px; }
+.prep-face { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; margin-right: 8px; border: 1px solid var(--gold); }
+.prep-fight { border-top: 1px solid var(--line, #3a3128); padding: 6px 0; }
+.prep-fight summary { cursor: pointer; list-style: none; gap: 8px; }
+.read-aloud { margin: 8px 0; padding: 10px 14px; border-left: 4px solid var(--gold); background: var(--panel-2); font-family: Georgia, serif; font-style: italic; white-space: pre-wrap; }

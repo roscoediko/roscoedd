@@ -20,6 +20,7 @@ import { Battle } from "./Battle";
 import { RollDialog, type RollRequest } from "./Dice";
 import { LootRolls } from "./LootRolls";
 import { JournalPage } from "./Journal";
+import { PrepPage } from "./Prep";
 import { JoinSheet } from "./JoinSheet";
 
 export interface Ctx {
@@ -285,6 +286,7 @@ export function App() {
   else if (parts[0] === "quests") page = <QuestsPage ctx={ctx} quests={quests} />;
   else if (parts[0] === "campaign") page = <CampaignPage ctx={ctx} />;
   else if (parts[0] === "journal") page = <JournalPage />;
+  else if (parts[0] === "prep") page = <PrepPage ctx={ctx} />;
   else if (parts[0] === "join") page = <JoinSheet />;
   else if (parts[0] === "screen") page = <ScreenView ctx={ctx} />;
   else if (parts[0] === "rules") page = <RulesPage account={account} accounts={account.role === "dm" ? accounts : undefined} route={parts.slice(1)} />;
@@ -303,6 +305,7 @@ export function App() {
             own instead of pushing Handouts, the sounds and Sign out off the screen. */}
         <nav className="top-nav">
         <a href="#/map" className={`nav-link ${parts[0] === "map" ? "on" : ""}`}>Map</a>
+        {account.role === "dm" && <a href="#/prep" className={`nav-link ${parts[0] === "prep" ? "on" : ""}`}>Tonight</a>}
         {account.role === "dm" && <a href="#/battle" className={`nav-link ${parts[0] === "battle" ? "on" : ""}`}>Battle</a>}
         {account.role === "dm" && <a href="#/shops" className={`nav-link ${parts[0] === "shops" ? "on" : ""}`}>Shops</a>}
         {account.role === "dm" && <a href="#/campaign" className={`nav-link ${parts[0] === "campaign" ? "on" : ""}`}>Campaign</a>}

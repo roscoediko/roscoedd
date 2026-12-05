@@ -153,4 +153,31 @@ describe("campaigns", () => {
     expect(r.quests).toBeGreaterThan(0);
     expect((await call("/shops", ana)).json.shops.length).toBeGreaterThanOrEqual(2);
   });
+  it("the DM's prep page: tonight's chapter with its fights (and their maps), people, handouts, shops, quests and read-aloud", async () => {
+    const dm = (await call("/login", undefined, "POST", { name: "Dm", pin: "1234" })).json.token;
+    const ana = (await call("/login", undefined, "POST", { name: "Ana", pin: "5678" })).json.token;
+    expect((await call("/prep", ana)).status).toBe(403);
+    await call("/campaigns", dm, "POST", { plan: "burning-blade" });
+    let p = (await call("/prep", dm)).json;
+    expect(p.plan.title).toBe("The Burning Blade");
+    expect(p.chapters.length).toBe(5);
+    expect(p.current).toBe(p.chapters[0].id); // nothing started: chapter 1
+    const c1 = p.chapters[0];
+    expect(c1.readAloud.length).toBeGreaterThan(40);
+    expect(c1.fights.length).toBeGreaterThan(1);
+    expect(c1.fights.every((f: any) => f.premadeId && f.setupId && f.readAloud && f.foes)).toBe(true); // every fight has a painted map
+    expect(c1.npcs.length).toBeGreaterThan(0);
+    expect(c1.shops.every((s: any) => !s.open)).toBe(true);
+    expect(c1.quests.every((q: any) => q.status === "draft")).toBe(true);
+    // Starting the second chapter makes it tonight's.
+    await call(`/campaign/chapters/${p.chapters[1].id}/start`, dm, "POST", {});
+    p = (await call("/prep", dm)).json;
+    expect(p.current).toBe(p.chapters[1].id);
+    expect(p.chapters[1].shops.every((s: any) => s.open)).toBe(true);
+    // A campaign of the DM's own: everything prepared, in one list.
+    await call("/campaigns", dm, "POST", { name: "Homebrew" });
+    const g = (await call("/prep", dm)).json;
+    expect(g.plan).toBeNull();
+    expect(g.general).toMatchObject({ fights: [], npcs: [], shops: [] });
+  });
 });
