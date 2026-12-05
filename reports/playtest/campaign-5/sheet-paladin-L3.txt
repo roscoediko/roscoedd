@@ -1,5 +1,6 @@
 Heroes of Azeroth
 Map
+Journal
 Rules
 📜
 🔔
@@ -14,6 +15,7 @@ Talents
 Rest
 Inventory
 Downtime
+Travel
 Quests
 Sheet
 Features
@@ -91,7 +93,7 @@ Skills
 ● Persuasion +3
 Coins and items
 
-19c
+22c
 
 Holy symbol
 Blanket
@@ -102,8 +104,8 @@ Incense ×2
 Censer
 Vestments
 Waterskin
-Hand cannon
-Sentry's Heavy crossbow of Sorcery
+Moth-eaten gloves
+Bandit's Flail of the Monkey
 Torch
 Chain mail
 Manage inventory and shop

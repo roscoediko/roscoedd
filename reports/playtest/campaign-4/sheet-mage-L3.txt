@@ -1,5 +1,6 @@
 Heroes of Azeroth
 Map
+Journal
 Rules
 📜
 🔔
@@ -14,6 +15,7 @@ Talents
 Rest
 Inventory
 Downtime
+Travel
 Quests
 Sheet
 Features
@@ -32,10 +34,10 @@ PNG or JPEG, up to 5 MB. Tokens are cut to a circle, so keep the face in the mid
 
 Strength
 -1
-8
+9
 Agility
 +2
-15
+14
 Stamina
 +2
 14
@@ -52,11 +54,11 @@ Proficiency +2
 HP 20
 Mana 21
 Technique +5, DC 13
-Armor Class 17
+Armor Class 15
 
-Heavy mail 15 · Agility +2
+Frost Armor 13 · Agility +2
 
-Wearing: QuarterstaffLesser magic wandPolished Heavy mail of the Wolf
+Wearing: Robe or vestmentsQuarterstaffLesser magic wandRough Helm of the Tiger
 
 Racial traits
 
@@ -107,8 +109,7 @@ Parchment ×10
 Little bag of sand
 Small knife
 Runes of Teleportation ×2
-Splintered tusk
-Robe or vestments
+Gnawed bone
 Torch
 Apprentice's wand
 Manage inventory and shop

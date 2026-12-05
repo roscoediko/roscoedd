@@ -1,5 +1,6 @@
 Heroes of Azeroth
 Map
+Journal
 Rules
 📜
 🔔
@@ -14,6 +15,7 @@ Talents
 Rest
 Inventory
 Downtime
+Travel
 Quests
 Sheet
 Features
@@ -97,7 +99,7 @@ Skills
 ○ Persuasion +1
 Coins and items
 
-1g 55s 19c
+1g 55s 22c
 
 Daggers ×2
 Throwing knives ×6
@@ -112,8 +114,8 @@ Candle ×5
 Tinderbox
 Hempen rope (50 ft)
 Flash Powder ×2
-Broken fang
-Bandit's Morningstar
+Linen Cloth ×12
+Fine Shortbow of the Monkey
 Torch
 Leather armor
 Manage inventory and shop

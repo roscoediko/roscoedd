@@ -1,5 +1,6 @@
 Heroes of Azeroth
 Map
+Journal
 Rules
 📜
 🔔
@@ -13,6 +14,7 @@ Talents
 Rest
 Inventory
 Downtime
+Travel
 Quests
 Sheet
 Features
@@ -40,7 +42,7 @@ Stamina
 16
 Intellect
 +1
-13
+12
 Spirit
 +2
 15
@@ -55,7 +57,7 @@ Armor Class 13
 
 Inner Fire 13 · Agility +0
 
-Wearing: Robe or vestmentsMaceLesser magic wandScout's Cape of the Gorilla
+Wearing: Robe or vestmentsMaceLesser magic wand
 
 Racial traits
 
@@ -95,7 +97,7 @@ Skills
 ○ Persuasion -1
 Coins and items
 
-1g 50s 29c
+1g 50s 32c
 
 Holy symbol
 Blanket
@@ -107,7 +109,8 @@ Censer
 Vestments
 Waterskin
 Refreshing spring water ×4
-Matted fur
+Cracked pottery
+Ridge Reinforced leather of Agility
 Torch
 Apprentice's wand
 Manage inventory and shop

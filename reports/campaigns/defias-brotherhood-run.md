@@ -8,20 +8,20 @@ A party of four Alliance heroes played the whole campaign in the app, from 1st t
 
 | Hero | Race and class | Role | Quests done | Coins earned | Items gained (green / blue) | Upgrades worn |
 |---|---|---|---|---|---|---|
-| Bram Ironsworn | human warrior | tank | 64 | 98s 8c | 159 (78 / 3) | 85 |
-| Hilda Stonebrew | dwarf priest | healer | 64 | 98s 8c | 143 (70 / 1) | 31 |
-| Pip Cogspark | gnome mage | damage | 64 | 98s 8c | 123 (67 / 2) | 15 |
-| Lyra Shadowleaf | night-elf rogue | damage | 64 | 98s 8c | 109 (67 / 3) | 22 |
+| Bram Ironsworn | human warrior | tank | 64 | 95s 22c | 156 (71 / 3) | 79 |
+| Hilda Stonebrew | dwarf priest | healer | 64 | 95s 22c | 142 (71 / 3) | 34 |
+| Pip Cogspark | gnome mage | damage | 64 | 95s 22c | 129 (67 / 3) | 21 |
+| Lyra Shadowleaf | night-elf rogue | damage | 64 | 95s 22c | 114 (67 / 3) | 24 |
 
 ## Chapter by chapter
 
 | Chapter | Quests | Planned fights | Level after | Coins (each) | Greens held (each) | Blues held (each) | Stormwind renown |
 |---|---|---|---|---|---|---|---|
-| Chapter 1: Northshire | 7 | 3 | 2 | 1s 10c / 1s 10c / 1s 10c / 1s 10c | 7 / 7 / 7 / 7 | 0 / 0 / 0 / 0 | 16 |
-| Chapter 2: Goldshire and the Forest | 21 | 6 | 4 | 6s 7c / 6s 7c / 6s 7c / 6s 7c | 33 / 32 / 29 / 31 | 0 / 0 / 0 / 0 | 39 |
-| Interlude: The City That Doesn't Answer | 10 | 0 | 4 | 1s 5c / 1s 5c / 1s 5c / 1s 5c | 40 / 39 / 36 / 38 | 0 / 0 / 0 / 0 | 46 |
-| Chapter 3: Westfall | 25 | 6 | 7 | 35s 79c / 36s 19c / 35s 79c / 35s 79c | 72 / 65 / 64 / 63 | 0 / 0 / 0 / 0 | 72 |
-| Chapter 4: The Deadmines | 4 | 5 | 10 | 53s 27c / 53s 27c / 53s 27c / 53s 27c | 78 / 70 / 67 / 67 | 3 / 1 / 2 / 3 | 80 |
+| Chapter 1: Northshire | 7 | 3 | 2 | 1s 11c / 1s 11c / 1s 11c / 1s 11c | 7 / 7 / 7 / 7 | 0 / 0 / 0 / 0 | 16 |
+| Chapter 2: Goldshire and the Forest | 21 | 6 | 4 | 6s 3c / 6s 3c / 6s 3c / 6s 3c | 31 / 35 / 31 / 31 | 0 / 0 / 0 / 0 | 39 |
+| Interlude: The City That Doesn't Answer | 10 | 0 | 4 | 1s 4c / 1s 4c / 1s 4c / 1s 4c | 38 / 42 / 38 / 38 | 0 / 0 / 0 / 0 | 46 |
+| Chapter 3: Westfall | 25 | 6 | 7 | 35s 96c / 36s 36c / 35s 96c / 35s 96c | 66 / 68 / 64 / 64 | 1 / 1 / 1 / 0 | 72 |
+| Chapter 4: The Deadmines | 4 | 5 | 10 | 50s 28c / 50s 28c / 49s 88c / 49s 88c | 71 / 71 / 67 / 67 | 3 / 3 / 3 / 3 | 80 |
 
 ## Named treasure found
 
@@ -32,10 +32,10 @@ A party of four Alliance heroes played the whole campaign in the app, from 1st t
 
 ## What each hero wore at the end
 
-- **Bram Ironsworn:** Greyhook's Cutlass (rare), Bandit's Drape of the Eagle (uncommon), Sturdy Shield of Stamina (uncommon), Mason's Signet (uncommon), Ridge Ring mail of Strength (uncommon), Sturdy Leggings of Stamina (uncommon), Sprocketgrind Goggles (rare), Rough Signet of the Eagle (uncommon), Ridge Sandals of Healing (uncommon), Fine Amulet of the Bear (uncommon), Fang-Silk Gloves (uncommon), Ridge Amulet of Stamina (uncommon)
-- **Hilda Stonebrew:** Rough Gloves of the Whale (uncommon), Worn Sandals of the Owl (uncommon), Rough Leggings of Intellect (uncommon), Worn Idol of the Gorilla (uncommon), Mercenary's Ring of the Whale (rare), Polished Idol of the Falcon (uncommon), Ragemaw's Hide Cloak (uncommon), Worn Band of Intellect (uncommon), Sturdy Helm of Intellect (uncommon)
-- **Pip Cogspark:** Rough Ring of the Monkey (uncommon), Sturdy Amulet of Agility (uncommon), Rough Quarterstaff of Sorcery (uncommon), Rough Gloves of the Tiger (uncommon), Bandit's Ring of Agility (uncommon), Ridge Leggings of the Falcon (uncommon), Worn Circlet of Strength (uncommon), Rough Boots of Strength (uncommon), Brigade Drape of Strength (uncommon)
-- **Lyra Shadowleaf:** Rough Ring of the Monkey (uncommon), Scout's Leather armor of the Tiger (uncommon), Sturdy Amulet of Agility (uncommon), Worn Scimitar (uncommon), Fine Gloves of Sorcery (uncommon), Bandit's Ring of Agility (uncommon), Worn Pants of Agility (uncommon), Worn Circlet of Strength (uncommon), Sentry's Sandals of Strength (uncommon), Cape of the Brotherhood (rare)
+- **Bram Ironsworn:** Greyhook's Cutlass (rare), Bandit's Drape of the Eagle (uncommon), Sturdy Shield of Stamina (uncommon), Mason's Signet (uncommon), Raider's Plate of Spirit (uncommon), Sturdy Leggings of Stamina (uncommon), Battleworn Cap of Defense (rare), Rough Signet of the Eagle (uncommon), Battleworn Boots of Intellect (rare), Fine Amulet of the Bear (uncommon), Fang-Silk Gloves (uncommon), Ridge Amulet of Stamina (uncommon)
+- **Hilda Stonebrew:** Rough Gloves of the Whale (uncommon), Worn Sandals of the Owl (uncommon), Rough Leggings of Intellect (uncommon), Worn Idol of the Gorilla (uncommon), Mercenary's Ring of the Whale (rare), Polished Idol of the Falcon (uncommon), Brigade Cape of Stamina (rare), Worn Band of Intellect (uncommon), Sprocketgrind Goggles (rare)
+- **Pip Cogspark:** Bandit's Ring of Agility (uncommon), Sturdy Amulet of Agility (uncommon), Rough Quarterstaff of Sorcery (uncommon), Rough Gloves of the Tiger (uncommon), Bandit's Ring of Agility (uncommon), Worn Pants of Agility (uncommon), Worn Talisman of the Monkey (uncommon), Ragemaw's Hide Cloak (uncommon), Worn Circlet of Strength (uncommon), Rough Boots of Strength (uncommon)
+- **Lyra Shadowleaf:** Ranger's Ring of Defense (rare), Scout's Leather armor of the Tiger (uncommon), Sturdy Amulet of Agility (uncommon), Rough Gloves of the Tiger (uncommon), Bandit's Ring of Agility (uncommon), Bandit's Leggings of the Eagle (uncommon), Worn Scimitar (uncommon), Worn Boots of Agility (uncommon), Worn Circlet of Strength (uncommon), Cape of the Brotherhood (rare)
 
 ## Checks
 

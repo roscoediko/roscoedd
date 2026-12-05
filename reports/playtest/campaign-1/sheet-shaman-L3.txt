@@ -39,7 +39,7 @@ Agility
 12
 Stamina
 +3
-16
+17
 Intellect
 -1
 8
@@ -57,7 +57,7 @@ Armor Class 16
 
 Chain shirt 13 · Agility +1 · Shield +2
 
-Wearing: Chain shirtShieldMace
+Wearing: Chain shirtShieldMacePolished Boots of Stamina
 
 Racial traits
 
@@ -96,7 +96,7 @@ Skills
 ○ Persuasion +0
 Coins and items
 
-2g 20c
+2g 23c
 
 Totem pouch (Earth Totem)
 Bedroll
@@ -105,10 +105,10 @@ Tinderbox
 Waterskin
 Hempen rope (50 ft)
 Refreshing spring water ×4
-Flail
-Leather armor
+Frayed belt
+Linen Cloth ×18
 Torch
-Bandit's Chain mail of the Whale
+Leather armor
 Manage inventory and shop
 Seer of Elder Rise
 

@@ -447,9 +447,13 @@ async function playerTurn(pc, round, label) {
       same(`${label}: ${pc.name}'s Mana at the start of the turn (${last.spent ? "spent Mana last turn" : "didn't spend Mana"})`, c.state.resource, Math.min(sheetMax, last.res + want));
     }
     // Troll Regeneration: the table log says so as the turn starts (allies may have healed them meanwhile).
-    if (pc.race === "Troll" && last.hp > 0 && last.hp <= last.hpMax / 2) {
+    // Chapter 3: "if you are Bloodied but have at least 1 hit point" as the turn starts. Damage or healing since their
+    // last turn counts, so judge by the HP the turn started with (now, less the 1 HP if they regenerated).
+    const regenLine = pc.race === "Troll" ? c.state.log.find((l) => l.at >= last.at - 1000 && /regenerates 1 HP \(Troll Regeneration\)/.test(l.text)) : undefined;
+    const startHp = c.state.hp - (regenLine ? 1 : 0);
+    if (pc.race === "Troll" && startHp > 0 && startHp <= last.hpMax / 2) {
       // The character's own log since their last turn ended (the on-screen log keeps only recent lines, so counting it misleads).
-      const line = c.state.log.find((l) => l.at >= last.at - 1000 && /regenerates 1 HP \(Troll Regeneration\)/.test(l.text));
+      const line = regenLine;
       check(`${label}: ${pc.name} regenerates 1 HP at the start of the turn while Bloodied`, !!line, (c.state.log.slice(-4).map((l) => l.text).join(" | ")).slice(0, 200));
     }
   }

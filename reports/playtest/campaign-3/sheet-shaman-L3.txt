@@ -1,5 +1,6 @@
 Heroes of Azeroth
 Map
+Journal
 Rules
 📜
 🔔
@@ -13,6 +14,7 @@ Talents
 Rest
 Inventory
 Downtime
+Travel
 Quests
 Sheet
 Features
@@ -55,7 +57,7 @@ Armor Class 16
 
 Chain shirt 13 · Agility +1 · Shield +2
 
-Wearing: Chain shirtMaceSentry's Shield of the Bear
+Wearing: Chain shirtMaceBandit's Shield of the Bear
 
 Racial traits
 
@@ -94,7 +96,7 @@ Skills
 ○ Persuasion +0
 Coins and items
 
-2g 22c
+2g 20c
 
 Totem pouch (Earth Totem)
 Bedroll
@@ -103,7 +105,6 @@ Tinderbox
 Waterskin
 Hempen rope (50 ft)
 Refreshing spring water ×4
-Scorched horn
 Shield
 Torch
 Leather armor

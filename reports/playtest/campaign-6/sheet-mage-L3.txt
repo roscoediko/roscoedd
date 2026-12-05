@@ -1,5 +1,6 @@
 Heroes of Azeroth
 Map
+Journal
 Rules
 📜
 🔔
@@ -14,6 +15,7 @@ Talents
 Rest
 Inventory
 Downtime
+Travel
 Quests
 Sheet
 Features
@@ -32,13 +34,13 @@ PNG or JPEG, up to 5 MB. Tokens are cut to a circle, so keep the face in the mid
 
 Strength
 -1
-9
+8
 Agility
 +2
 14
 Stamina
 +2
-14
+15
 Intellect
 +3
 17
@@ -56,7 +58,7 @@ Armor Class 16
 
 Frost Armor 14 · Agility +2
 
-Wearing: Robe or vestmentsQuarterstaffLesser magic wandFine Ring of the Gorilla
+Wearing: Robe or vestmentsQuarterstaffLesser magic wandScout's Band of the Eagle
 
 Racial traits
 
@@ -107,7 +109,7 @@ Parchment ×10
 Little bag of sand
 Small knife
 Runes of Teleportation ×2
-Cracked claw
+Gnawed bone
 Torch
 Apprentice's wand
 Manage inventory and shop

@@ -1,5 +1,6 @@
 Heroes of Azeroth
 Map
+Journal
 Rules
 📜
 🔔
@@ -14,6 +15,7 @@ Talents
 Rest
 Inventory
 Downtime
+Travel
 Quests
 Sheet
 Features
@@ -32,7 +34,7 @@ PNG or JPEG, up to 5 MB. Tokens are cut to a circle, so keep the face in the mid
 
 Strength
 +0
-10
+11
 Agility
 +2
 15
@@ -56,7 +58,7 @@ Armor Class 15
 
 Reinforced leather 12 · Agility +2 · Quickness +1
 
-Wearing: Reinforced leatherQuarterstaffBandit's Pants of Sorcery
+Wearing: Reinforced leatherQuarterstaffWorn Sabatons of Strength
 
 Racial traits
 
@@ -95,7 +97,7 @@ Skills
 ○ Persuasion -1
 Coins and items
 
-1g 55s 20c
+1g 55s 22c
 
 Dagger
 Sprig of mistletoe (druidic focus)
@@ -106,7 +108,7 @@ Waterskin
 Hempen rope (50 ft)
 Refreshing spring water ×4
 Gnawed bone
-Pike
+Cracked claw
 Torch
 Leather armor
 Manage inventory and shop

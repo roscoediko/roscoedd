@@ -1,5 +1,6 @@
 Heroes of Azeroth
 Map
+Journal
 Rules
 📜
 🔔
@@ -14,6 +15,7 @@ Talents
 Rest
 Inventory
 Downtime
+Travel
 Quests
 Sheet
 Features
@@ -102,8 +104,8 @@ Incense ×2
 Censer
 Vestments
 Waterskin
-Splintered tusk
-Rough Dagger of the Monkey
+Matted fur
+Worn Dart
 Torch
 Chain mail
 Manage inventory and shop

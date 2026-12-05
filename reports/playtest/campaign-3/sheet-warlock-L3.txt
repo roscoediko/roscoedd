@@ -1,5 +1,6 @@
 Heroes of Azeroth
 Map
+Journal
 Rules
 📜
 🔔
@@ -14,6 +15,7 @@ Talents
 Rest
 Inventory
 Downtime
+Travel
 Quests
 Sheet
 Features
@@ -47,16 +49,16 @@ Spirit
 14
 Presence
 +0
-11
+10
 Proficiency +2
 HP 23
 Mana 17
 Technique +5, DC 13
-Armor Class 13
+Armor Class 11
 
-Hide 12 · Agility +1
+Robe or vestments 10 · Agility +1
 
-Wearing: DaggerLesser magic wandSentry's Hide of Command
+Wearing: Robe or vestmentsDaggerLesser magic wand
 
 Racial traits
 
@@ -97,7 +99,7 @@ Skills
 ● Persuasion +2
 Coins and items
 
-2g 32c
+2g 30c
 
 Book of lore
 Ink
@@ -106,8 +108,7 @@ Parchment ×10
 Little bag of sand
 Small knife
 Small soul pouch
-Linen Cloth ×4
-Robe or vestments
+Scout's Glaive
 Torch
 Apprentice's wand
 Manage inventory and shop

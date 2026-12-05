@@ -1,5 +1,6 @@
 Heroes of Azeroth
 Map
+Journal
 Rules
 📜
 🔔
@@ -14,6 +15,7 @@ Talents
 Rest
 Inventory
 Downtime
+Travel
 Quests
 Sheet
 Features
@@ -38,7 +40,7 @@ Agility
 12
 Stamina
 +2
-15
+14
 Intellect
 +3
 17
@@ -56,7 +58,7 @@ Armor Class 11
 
 Robe or vestments 10 · Agility +1
 
-Wearing: Robe or vestmentsDaggerLesser magic wandRough Amulet of the Whale
+Wearing: Robe or vestmentsDaggerLesser magic wand
 
 Racial traits
 
@@ -97,7 +99,7 @@ Skills
 ● Persuasion +2
 Coins and items
 
-2g 29c
+2g 33c
 
 Book of lore
 Ink
@@ -106,7 +108,8 @@ Parchment ×10
 Little bag of sand
 Small knife
 Small soul pouch
-Minor Healing Potion
+Cracked pottery
+Bandit's Light crossbow
 Torch
 Apprentice's wand
 Manage inventory and shop

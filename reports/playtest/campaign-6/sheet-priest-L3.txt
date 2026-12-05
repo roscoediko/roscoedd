@@ -1,5 +1,6 @@
 Heroes of Azeroth
 Map
+Journal
 Rules
 📜
 🔔
@@ -13,6 +14,7 @@ Talents
 Rest
 Inventory
 Downtime
+Travel
 Quests
 Sheet
 Features
@@ -31,7 +33,7 @@ PNG or JPEG, up to 5 MB. Tokens are cut to a circle, so keep the face in the mid
 
 Strength
 +2
-15
+14
 Agility
 +0
 10
@@ -55,7 +57,7 @@ Armor Class 13
 
 Inner Fire 13 · Agility +0
 
-Wearing: Robe or vestmentsMaceLesser magic wandWorn Helm of Strength
+Wearing: Robe or vestmentsMaceLesser magic wandFine Amulet of Sorcery
 
 Racial traits
 
@@ -107,7 +109,6 @@ Censer
 Vestments
 Waterskin
 Refreshing spring water ×4
-Torn hide scrap
 Torch
 Apprentice's wand
 Manage inventory and shop

@@ -1,5 +1,6 @@
 Heroes of Azeroth
 Map
+Journal
 Rules
 📜
 🔔
@@ -14,6 +15,7 @@ Talents
 Rest
 Inventory
 Downtime
+Travel
 Quests
 Sheet
 Features
@@ -56,7 +58,7 @@ Armor Class 19
 
 Banded mail 17 · Shield +2
 
-Wearing: Banded mailShieldLongswordThrowing knifePolished Signet of Healing
+Wearing: Banded mailShieldLongswordThrowing knife
 
 Racial traits
 Advantage on saves to avoid or end Stunned (Hardiness)
@@ -93,7 +95,7 @@ Skills
 ○ Persuasion +0
 Coins and items
 
-50s 45c
+50s 43c
 
 Throwing knives ×4
 Bedroll
@@ -101,7 +103,8 @@ Mess kit
 Tinderbox
 Waterskin
 Hempen rope (50 ft)
-Cracked fel stone
+Bent spoon
+Ridge Scale mail of the Whale
 Torch
 Chain mail
 Manage inventory and shop

@@ -698,7 +698,8 @@ await part("Lighting", async () => {
   await toolSeg(dm, "Erase zone");
   const z1 = await at(dm, cave, statue.x + 0.5, statue.y + 0.5);
   await dm.mouse.click(z1.x, z1.y);
-  check("tapping erases the top zone: dark again", await until(async () => (await sceneNamed("Cave")).lightZones.length === 1 && !(await seesStatue(aTok))));
+  const erased = await until(async () => (await sceneNamed("Cave")).lightZones.length === 1 && !(await seesStatue(aTok)));
+  check("tapping erases the top zone: dark again", erased, erased ? "" : `zones left: ${JSON.stringify((await sceneNamed("Cave")).lightZones.map((z) => [z.shape, z.lighting, z.points?.length]))}, tapped at ${JSON.stringify(z1)} sq (${statue.x + 0.5},${statue.y + 0.5}), player sees the statue: ${await seesStatue(aTok)}, active tool: ${await dm.locator(".map-tools .seg button.on, .map-tools .seg button[aria-pressed=true]").allInnerTexts()}`);
   await dm.click(".map-tools >> text=Clear zones");
   check("Clear zones", await until(async () => (await sceneNamed("Cave")).lightZones.length === 0 && await seesStatue(aTok)));
   await toolSeg(dm, "Lights");

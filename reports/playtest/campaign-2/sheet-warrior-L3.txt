@@ -1,5 +1,6 @@
 Heroes of Azeroth
 Map
+Journal
 Rules
 📜
 🔔
@@ -14,6 +15,7 @@ Talents
 Rest
 Inventory
 Downtime
+Travel
 Quests
 Sheet
 Features
@@ -41,7 +43,7 @@ Stamina
 15
 Intellect
 -1
-8
+9
 Spirit
 +1
 12
@@ -56,7 +58,7 @@ Armor Class 19
 
 Banded mail 17 · Shield +2
 
-Wearing: Banded mailShieldLongswordThrowing knifeRough Helm of Healing
+Wearing: Banded mailShieldLongswordThrowing knifePolished Boots of the Gorilla
 
 Racial traits
 Advantage on saves to avoid or end Stunned (Hardiness)
@@ -93,7 +95,7 @@ Skills
 ○ Persuasion +0
 Coins and items
 
-50s 39c
+50s 45c
 
 Throwing knives ×4
 Bedroll
@@ -101,8 +103,7 @@ Mess kit
 Tinderbox
 Waterskin
 Hempen rope (50 ft)
-Gnawed bone
-Minor Healing Potion
+Minor Healing Potion ×2
 Torch
 Chain mail
 Manage inventory and shop

@@ -1,5 +1,6 @@
 Heroes of Azeroth
 Map
+Journal
 Rules
 📜
 🔔
@@ -13,6 +14,7 @@ Talents
 Rest
 Inventory
 Downtime
+Travel
 Quests
 Sheet
 Features
@@ -42,20 +44,20 @@ Intellect
 +1
 12
 Spirit
-+3
-16
++2
+15
 Presence
 -1
 8
 Proficiency +2
 HP 23
-Mana 17
-Spell attack +5, DC 13
+Mana 16
+Spell attack +4, DC 12
 Armor Class 13
 
 Inner Fire 13 · Agility +0
 
-Wearing: Robe or vestmentsMaceLesser magic wandPolished Cloak of Spirit
+Wearing: Robe or vestmentsMaceLesser magic wand
 
 Racial traits
 
@@ -66,13 +68,13 @@ Resistance: Frost (minor)
 +1 to hit with firearms (Gun Specialization)
 Attacks
 Mace	+4	1d6 + 3 bludgeoning	
-Lesser magic wand	+5	1d8 + 1 Arcane	Range 60 ft, Wand
+Lesser magic wand	+4	1d8 + 1 Arcane	Range 60 ft, Wand
 Saving throws
 ○ Strength +2
 ○ Agility +0
 ○ Stamina +3
 ○ Intellect +1
-● Spirit +5
+● Spirit +4
 ● Presence +1
 Skills
 ● Athletics +4
@@ -84,11 +86,11 @@ Skills
 ○ Investigation +1
 ○ Nature +1
 ● Religion +3
-○ Animal Handling +3
-○ Insight +3
-● Medicine +5
-○ Perception +3
-○ Survival +3
+○ Animal Handling +2
+○ Insight +2
+● Medicine +4
+○ Perception +2
+○ Survival +2
 ○ Deception -1
 ○ Intimidation -1
 ○ Performance -1
@@ -107,7 +109,8 @@ Censer
 Vestments
 Waterskin
 Refreshing spring water ×4
-Torn hide scrap
+Splintered tusk
+Ridge Longsword
 Torch
 Apprentice's wand
 Manage inventory and shop
