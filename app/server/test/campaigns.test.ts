@@ -180,4 +180,35 @@ describe("campaigns", () => {
     expect(g.plan).toBeNull();
     expect(g.general).toMatchObject({ fights: [], npcs: [], shops: [] });
   });
+  for (const [id, title, bossName, bossArt] of [
+    ["shadow-in-the-court", "The Shadow in the Court", "Onyxia", "art:shadow-in-the-court/onyxia"],
+    ["council-in-the-shadow", "The Council in the Shadow", "Xalvereth", "art:council-in-the-shadow/xalvereth-the-veiled"],
+  ] as const) it(`${title} (levels 10-20) imports: hidden drafts, painted handouts, every fight on its map, the villain's token`, async () => {
+    const dm = (await call("/login", undefined, "POST", { name: "Dm", pin: "1234" })).json.token;
+    const ana = (await call("/login", undefined, "POST", { name: "Ana", pin: "5678" })).json.token;
+    await call("/campaigns", dm, "POST", { plan: id });
+    const c = (await call("/campaigns", dm)).json;
+    expect(c.plan.title).toBe(title);
+    const qs = (await call("/quests", dm)).json.quests;
+    expect(qs.length).toBeGreaterThan(25);
+    expect(qs.every((q: any) => q.status === "draft")).toBe(true);
+    expect((await call("/quests", ana)).json.quests).toEqual([]);
+    const papers = (await call("/handouts", dm)).json.handouts.filter((h: any) => h.kind !== "npc");
+    expect(papers.length).toBeGreaterThan(5);
+    expect(papers.every((h: any) => /^[a-f0-9]+\.webp$/.test(h.image ?? "")), papers.map((h: any) => h.title).join()).toBe(true);
+    const fights = c.plan.chapters.reduce((t: number, ch: any) => t + ch.fights.length, 0);
+    const setups = (await call("/vtt/setups", dm)).json.setups;
+    expect(setups.length).toBe(fights); // every fight has its painted map
+    const finale = setups.find((x: any) => new RegExp(bossName).test(JSON.stringify(x.name)) ) ?? setups.at(-1);
+    const started = (await call("/vtt", dm, "POST", { op: "startSetup", setupId: finale.id, activate: true })).json;
+    const scene = (await call("/vtt", dm)).json.vtt.scenes.find((x: any) => x.id === started.scene.id);
+    const monsters = scene.tokens.filter((t: any) => t.kind === "monster");
+    expect(monsters.length).toBeGreaterThan(0);
+    expect(monsters.every((t: any) => t.layer === "gm" && t.image)).toBe(true);
+    expect(monsters.some((t: any) => String(t.image).startsWith(bossArt)), monsters.map((t: any) => `${t.name}:${t.image}`).join(" ")).toBe(true);
+    await call("/encounter", dm, "POST", { op: "end" });
+    const r = (await call(`/campaign/chapters/${c.plan.chapters[0].id}/start`, dm, "POST", {})).json;
+    expect(r.quests).toBeGreaterThan(3);
+    expect((await call("/shops", ana)).json.shops.length).toBeGreaterThanOrEqual(2);
+  });
 });

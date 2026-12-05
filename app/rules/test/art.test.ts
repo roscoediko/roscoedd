@@ -1,9 +1,9 @@
 // Every item and every monster has its own painted art. When something new is added (an item, a material, a
 // recipe, a monster) this fails until it's painted: npx tsx tools/art/jobs.mts, then python3 tools/art/paint.py art/jobs/*.json
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { DEFIAS_ENCOUNTER_MAPS, DEFIAS_HANDOUT_ART, DEFIAS_MAPS, DEFIAS, monsterArtSlug } from "../src";
+import { PLANS, PLAN_ART, monsterArtSlug } from "../src";
 import { data } from "./fixtures";
 
 const ROOT = join(__dirname, "../../..");
@@ -23,20 +23,26 @@ describe("painted art", () => {
     const missing = list.filter((j: any) => !existsSync(join(ROOT, j.out)) && !REFUSED.has(j.id)).map((j: any) => j.id);
     expect(missing, "paint them: python3 tools/art/paint.py art/jobs/items.json").toEqual([]);
   });
-  // Only the Defias Brotherhood is painted so far: The Burning Blade's maps and handouts are painted by the main session
-  // (its prompts are checked in campaign.test.ts). Loop over PLANS here once every plan's art is on disk.
-  it("every Defias fight has a battle map, and every handout a picture", () => {
-    for (const ch of DEFIAS.chapters) {
+  // Every planned campaign's art is painted: a battle map for every fight, a picture for every handout, a token for
+  // every named villain.
+  for (const plan of PLANS) it(`${plan.title}: every fight has a battle map, every handout a picture, every villain a token`, () => {
+    const art = PLAN_ART[plan.id];
+    expect(art, plan.id).toBeTruthy();
+    for (const ch of plan.chapters) {
       for (const e of ch.encounters) {
-        const m = DEFIAS_ENCOUNTER_MAPS[e.id];
+        const m = art.encounterMaps[e.id];
         expect(m, e.id).toBeTruthy();
-        expect(DEFIAS_MAPS.some((x) => x.id === m)).toBe(true);
-        expect(existsSync(join(ROOT, "app/data/campaigns/defias-brotherhood/maps", `${m}.webp`)), m).toBe(true);
+        expect(art.maps.some((x) => x.id === m)).toBe(true);
+        expect(existsSync(join(ROOT, `app/data/campaigns/${plan.id}/maps`, `${m}.webp`)), `${plan.id}/${m}`).toBe(true);
       }
       for (const h of ch.handouts) {
-        expect(DEFIAS_HANDOUT_ART[h.id], h.id).toBeTruthy();
-        expect(existsSync(join(ROOT, "app/data/campaigns/defias-brotherhood/handouts", `${h.id}.webp`)), h.id).toBe(true);
+        expect(art.handouts[h.id], h.id).toBeTruthy();
+        expect(existsSync(join(ROOT, `app/data/campaigns/${plan.id}/handouts`, `${h.id}.webp`)), `${plan.id}/${h.id}`).toBe(true);
       }
+    }
+    for (const slug of Object.keys(art.villains)) {
+      const found = readdirSync(join(ROOT, "app/data/art")).some((d) => existsSync(join(ROOT, "app/data/art", d, `${slug}.webp`)));
+      expect(found, `${plan.id}: villain token ${slug}`).toBe(true);
     }
   });
 });
