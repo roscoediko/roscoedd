@@ -9,7 +9,7 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { STOCK_MAPS, FACTION_REWARDS, RENOWN_FACTIONS, PLANS, PLAN_ART, MATERIALS, catalog, itemInfo, recipeOutputs, shopItems, startingGear, isGearRecipe, type GameData } from "../../app/rules/src/index.ts";
+import { PROPS, STOCK_MAPS, FACTION_REWARDS, RENOWN_FACTIONS, PLANS, PLAN_ART, MATERIALS, catalog, itemInfo, recipeOutputs, shopItems, startingGear, isGearRecipe, type GameData } from "../../app/rules/src/index.ts";
 import { data } from "../../app/rules/test/fixtures.ts";
 import { monsterArtSlug } from "../../app/rules/src/art.ts";
 
@@ -17,7 +17,7 @@ import { monsterArtSlug } from "../../app/rules/src/art.ts";
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const d = data as GameData;
 const slugOf = (name: string) => name.toLowerCase().replace(/['’]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-type Job = { id: string; out: string; prompt: string; size?: string; px?: number; crop?: string; quality?: string };
+type Job = { id: string; out: string; prompt: string; size?: string; px?: number; crop?: string; quality?: string; cut?: "green" | "magenta" };
 
 // ---------------------------------------------------------------- monster tokens
 const TOKEN = "An original creature token for a fantasy virtual tabletop battle map. One single creature, seen from above at a steep "
@@ -101,6 +101,24 @@ const campaigns: Job[] = PLANS.flatMap((plan) => {
 mkdirSync(join(ROOT, "art/jobs"), { recursive: true });
 // Stock battle maps (any campaign): the same style as the campaign maps, kept with the app's own art.
 const stock: Job[] = STOCK_MAPS.map((m) => ({ id: `stock-maps/${m.id}`, out: `app/data/art/stock-maps/${m.id}.webp`, prompt: MAP + m.scene + ".", size: "1536x1024", px: 1536, quality: "medium" }));
+// ---------------------------------------------------------------- props (painted on a flat key colour, then cut out)
+const KEY = { green: "perfectly flat solid pure chroma-key green (#00FF00)", magenta: "perfectly flat solid pure chroma-key magenta (#FF00FF)" };
+const props: Job[] = PROPS.map((p) => {
+  const key = p.key ?? "green";
+  const wide = p.w / p.h >= 1.5, tall = p.h / p.w >= 1.5;
+  const long = Math.max(p.w, p.h);
+  return {
+    id: `props/${p.id}`, out: `app/data/art/props/${p.id}.webp`, cut: key, quality: "medium",
+    size: wide ? "1536x1024" : tall ? "1024x1536" : "1024x1024",
+    px: long >= 4 ? 1024 : long >= 2 ? 768 : 512,
+    prompt: `A single ${p.desc}. Seen straight down from directly above (top-down orthographic bird's-eye view), a prop for a fantasy `
+      + `virtual tabletop battle map${wide ? ", its long side running left to right" : tall ? ", its long side running top to bottom" : ""}. `
+      + "Hand-painted high-fantasy MMO art style with rich warm colours, soft light from the top left, crisp edges. The object is "
+      + `centred and fills most of the frame, isolated on a ${KEY[key]} background with nothing else around it: no floor, no ground, `
+      + `no cast shadow, no border, no text, no letters, no watermark, and no ${key} anywhere on the object. Original design.`,
+  };
+});
+writeFileSync(join(ROOT, "art/jobs/props.json"), JSON.stringify(props, null, 1));
 writeFileSync(join(ROOT, "art/jobs/stock-maps.json"), JSON.stringify(stock, null, 1));
 writeFileSync(join(ROOT, "art/jobs/campaigns.json"), JSON.stringify(campaigns, null, 1));
 writeFileSync(join(ROOT, "art/jobs/monsters.json"), JSON.stringify(monsters, null, 1));

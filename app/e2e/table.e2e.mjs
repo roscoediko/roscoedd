@@ -450,6 +450,82 @@ await part("Stock battle maps", async () => {
   await D.screenshot({ path: join(shots, "22-stock-campsite.png") });
 });
 
+await part("Props on the map", async () => {
+  const sc = (await api("/vtt", dm.token, "POST", { op: "createScene", name: "Prop hall", cols: 16, rows: 12 })).scene.id;
+  await api("/vtt", dm.token, "POST", { op: "activate", sceneId: sc });
+  const sceneNow = async () => (await api("/vtt", dm.token)).vtt.scenes.find((x) => x.id === sc);
+  await wait(1500);
+  await D.goto(`${B}/#/map`);
+  await D.reload();
+  const lib = D.locator("button", { hasText: "🧰 Props" });
+  await until(() => lib.isVisible(), 8000);
+  await lib.click();
+  const tiles = D.locator(".prop-tile");
+  check("the prop library lists a few hundred props", await until(async () => (await tiles.count()) >= 300, 6000), `${await tiles.count()}`);
+  await D.evaluate(() => document.querySelectorAll(".prop-tile img").forEach((i) => { i.loading = "eager"; }));
+  check("every thumbnail loads", await until(() => D.evaluate(() => [...document.querySelectorAll(".prop-tile img")].every((i) => i.complete && i.naturalWidth > 100)), 30000));
+  await D.screenshot({ path: join(shots, "23-prop-library.png") });
+  const search = D.locator("input[aria-label='Search props']");
+  await search.fill("door");
+  check("searching narrows it (doors)", await until(async () => { const n = await tiles.count(); return n >= 10 && n < 40 && await D.locator(".prop-tile[data-prop='wooden-door']").isVisible(); }));
+
+  await D.locator(".prop-tile[data-prop='wooden-door']").click();
+  const door = async () => (await sceneNow()).tokens.find((t) => t.prop === "wooden-door");
+  check("clicking places it in the middle of the screen, with a real door in the walls", await until(async () => { const t = await door(); const s = await sceneNow(); return t && s.walls.some((w) => w.id === t.wallId && w.door); }, 6000));
+  const pic = D.locator(".prop-pic[data-prop='wooden-door']");
+  check("…and selects it, with the turn and size handles", await until(() => pic.locator(".rotate-handle").isVisible()) && await pic.locator(".resize-handle").isVisible());
+  await D.keyboard.press("]");
+  check("] turns it 15°", await until(async () => (await door()).rotation === 15));
+  // Drag the turn handle round to the right of the door's centre: that points its top to the right (90°).
+  const b = await pic.boundingBox();
+  const c = { x: b.x + b.width / 2, y: b.y + b.height / 2 };
+  const hb = await pic.locator(".rotate-handle").boundingBox();
+  await D.mouse.move(hb.x + hb.width / 2, hb.y + hb.height / 2);
+  await D.mouse.down();
+  await D.mouse.move(c.x + 60, c.y - 80, { steps: 4 });
+  await D.mouse.move(c.x + 160, c.y + 2, { steps: 6 });
+  check("…the handle shows the angle while turning", await D.locator(".rotate-angle").isVisible());
+  await D.mouse.up();
+  check("dragging the handle turns it, snapping to 15° (90°)", await until(async () => (await door()).rotation === 90), String((await door()).rotation));
+  check("…and its door turns with it", await until(async () => { const t = await door(); const w = (await sceneNow()).walls.find((x) => x.id === t.wallId); return Math.abs(w.a.x - w.b.x) < 0.01 && Math.abs(Math.abs(w.a.y - w.b.y) - t.w) < 0.01; }));
+  // Resize from the corner handle, out along its length.
+  const rb = await pic.locator(".resize-handle").boundingBox();
+  const before = await door();
+  await D.mouse.move(rb.x + rb.width / 2, rb.y + rb.height / 2);
+  await D.mouse.down();
+  await D.mouse.move(rb.x + rb.width / 2 + 4, rb.y + rb.height / 2 + 45, { steps: 6 });
+  await D.mouse.up();
+  check("the corner handle resizes it about its centre, keeping its shape", await until(async () => { const t = await door(); return t.w > before.w && Math.abs(t.h / t.w - before.h / before.w) < 0.13 && Math.abs((t.x + t.w / 2) - (before.x + before.w / 2)) < 0.3; }), JSON.stringify(await door()));
+  await D.locator(".token-panel button", { hasText: "Open the door" }).click();
+  check("Open the door opens it, and the picture swings open", await until(async () => { const t = await door(); return (await sceneNow()).walls.find((x) => x.id === t.wallId).open; }) && await until(() => D.locator(".prop-pic.door-open[data-prop='wooden-door']").isVisible()));
+  await wait(500); // the swing animates
+  await D.screenshot({ path: join(shots, "24-prop-door.png") });
+
+  // Drag one from the library onto the map.
+  await search.fill("chest");
+  const board = D.locator(".board");
+  const bb = await board.boundingBox();
+  await D.locator(".prop-tile[data-prop='wooden-chest']").dragTo(board, { targetPosition: { x: Math.min(450, bb.width / 3), y: 120 } });
+  check("dragging a prop from the library drops it on the map", await until(async () => (await sceneNow()).tokens.some((t) => t.prop === "wooden-chest"), 6000));
+
+  // A trap: hidden from the players until revealed.
+  await search.fill("bear trap");
+  await D.locator(".prop-tile[data-prop='bear-trap']").click();
+  check("a trap goes on the GM-only layer", await until(async () => (await sceneNow()).tokens.find((t) => t.prop === "bear-trap")?.layer === "gm"));
+  await search.fill("campfire");
+  await D.locator(".prop-tile[data-prop='campfire']").click();
+  check("a campfire gives off light", await until(async () => (await sceneNow()).tokens.find((t) => t.prop === "campfire")?.light?.bright === 20));
+  const Pm = P[0];
+  await Pm.goto(`${B}/#/map`);
+  await Pm.reload();
+  check("players see the props (the door, the chest)", await until(async () => await Pm.locator(".prop-pic[data-prop='wooden-door'] img").isVisible() && await Pm.locator(".prop-pic[data-prop='wooden-chest'] img").isVisible(), 10000));
+  check("…but not the hidden trap", (await Pm.locator(".prop-pic[data-prop='bear-trap']").count()) === 0);
+  const trap = (await sceneNow()).tokens.find((t) => t.prop === "bear-trap");
+  await api("/vtt", dm.token, "POST", { op: "updateToken", sceneId: sc, tokenId: trap.id, patch: { layer: "objects" } });
+  check("once revealed, the players see it", await until(() => Pm.locator(".prop-pic[data-prop='bear-trap'] img").isVisible(), 8000));
+  await Pm.screenshot({ path: join(shots, "25-props-player.png") });
+});
+
 await part("No page errors", async () => { check("no uncaught errors in the browser", errors.length === 0, errors.slice(0, 3).join(" | ")); });
 await browser.close();
 bail();

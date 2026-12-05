@@ -27,6 +27,7 @@ export * from "./travel";
 export * from "./factionShop";
 export * from "./turnHelp";
 export * from "./stockMaps";
+export * from "./props";
 export * from "./professions";
 export * from "./materials";
 export * from "./bags";

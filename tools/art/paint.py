@@ -24,7 +24,9 @@ from pathlib import Path
 from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "icons"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 from generate import Blocked, generate_prompt  # noqa: E402
+from chroma import coverage, cut  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 FULL = ROOT / "art" / "full"
@@ -34,6 +36,18 @@ lock = threading.Lock()
 def save(png: bytes, job: dict) -> Path:
     FULL.mkdir(parents=True, exist_ok=True)
     (FULL / f"{job['id'].replace('/', '__')}.png").write_bytes(png)
+    if job.get("cut"):
+        # A prop painted on a flat key colour: cut it out, keep it clear around the edges, longest side "px".
+        img = cut(Image.open(io.BytesIO(png)), job["cut"])
+        if coverage(img) < 0.05:
+            raise ValueError("the cut-out left almost nothing")
+        px = int(job.get("px", 512))
+        k = px / max(img.size)
+        img = img.resize((max(1, round(img.width * k)), max(1, round(img.height * k))), Image.LANCZOS)
+        out = ROOT / job["out"]
+        out.parent.mkdir(parents=True, exist_ok=True)
+        img.save(out, "WEBP", quality=88, method=6)
+        return out
     img = Image.open(io.BytesIO(png)).convert("RGB")
     if job.get("crop") == "square":
         side = min(img.size)

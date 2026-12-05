@@ -34,8 +34,12 @@ export interface Token {
   h?: number;
   /** 0.1 (faint) to 1 (solid). */
   opacity?: number;
-  /** Quarter turns: 0, 90, 180 or 270 degrees. */
+  /** Quarter turns: 0, 90, 180 or 270 degrees (a prop turns to any angle, about its centre). */
   rotation?: number;
+  /** A prop from the library (props.ts): its id. */
+  prop?: string;
+  /** A door prop's door in the walls. */
+  wallId?: string;
   /** Locked overlays can't be dragged or resized until unlocked. */
   locked?: boolean;
   /** Stacking order within its layer: higher is on top. */

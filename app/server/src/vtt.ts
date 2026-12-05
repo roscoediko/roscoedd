@@ -4,7 +4,7 @@
 import { createReadStream, existsSync, readFileSync, statSync } from "node:fs";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { extname, join } from "node:path";
-import { inArea, mountedSpeed, stockMap,
+import { inArea, mountedSpeed, stockMap, prop as propOf, propImage, propDoorLine, snapAngle,
   defaultGrid, builtInMonsterArt, derive, distanceFeet, diagonals, placeToken, spawn, upsert, exploreFrom, sceneViewers, sightActive, LAYERS, simplify, wallBetween, LIGHTS, type Pt, type Wall, sceneFor, raceSpeed, TEMPLATE_KINDS, current, overlaySize, snap, snapOverlay, TOKEN_COLORS, tokensForEncounter, vttView, freeSquares, monsterFamily, cleanAura, cleanWeather, burnKey, LIGHT_BURN, type Light,
   areaOfAbility, areaOfBoon, areaOfMonsterFeature, resolveArea, useAbility, continueChannel, placeTotem, takeDamage, heal, toggleCondition, boonRank, findBoon, tokensInTemplate, type AreaSpell, type AreaTarget,
   type Character, type Encounter, type Template, type GameData, type Layer, type Scene, type Token, type VttState,
@@ -17,7 +17,7 @@ const NO_UNDO = new Set(["time", "fog-noop", "activate", "sendPlayer", "saveSetu
 const UNDO_LABEL: Record<string, string> = {
   move: "moving a token", moveMany: "moving tokens", addToken: "adding a token", updateToken: "changing a token", removeToken: "removing a token",
   addWalls: "adding walls", removeWall: "removing a wall", clearWalls: "clearing walls", fog: "fog", addLight: "placing a light",
-  createStockScene: "a new map", addZone: "a lighting zone", removeZone: "removing a zone", removeZoneAt: "removing a zone", clearZones: "clearing zones", updateScene: "map and grid", vision: "vision settings",
+  createStockScene: "a new map", placeProp: "placing a prop", addZone: "a lighting zone", removeZone: "removing a zone", removeZoneAt: "removing a zone", clearZones: "clearing zones", updateScene: "map and grid", vision: "vision settings",
   placeEncounter: "placing the fight", addParty: "placing the party", clearMonsters: "clearing monsters", clearTemplates: "clearing areas",
   clearDrawings: "clearing drawings", elevate: "a token's height", aura: "an aura", weather: "the weather", forgetExplored: "forgetting explored areas", deleteScene: "deleting a map",
 };
@@ -143,6 +143,13 @@ export function createVtt({ data, store, broadcast, pushLog, setEncounter, saveC
     const s = v.scenes.find((x) => x.id === id);
     if (!s) throw new VttError(404, "That map is gone.");
     return s;
+  };
+  /** A door prop's door follows it when it's moved, turned or resized. */
+  const syncDoor = (s: Scene, t: Token) => {
+    if (!t.wallId) return;
+    const w = (s.walls ?? []).find((x) => x.id === t.wallId);
+    if (!w) { delete t.wallId; return; }
+    Object.assign(w, propDoorLine(t));
   };
   const tokenOf = (s: Scene, id: unknown) => {
     const t = s.tokens.find((x) => x.id === id);
@@ -348,6 +355,7 @@ export function createVtt({ data, store, broadcast, pushLog, setEncounter, saveC
           const t = s.tokens.find((x) => x.id === m?.tokenId);
           if (!t || (t.kind === "overlay" && t.locked) || !isSpot(m.x, m.y)) continue;
           Object.assign(t, t.kind === "overlay" ? snapOverlay(s, Number(m.x), Number(m.y), t.w ?? 1, t.h ?? 1) : placeToken(s, t, Number(m.x), Number(m.y)));
+          syncDoor(s, t);
         }
         save(v);
         return { ok: true };
@@ -405,6 +413,7 @@ export function createVtt({ data, store, broadcast, pushLog, setEncounter, saveC
         if (t.kind === "overlay") {
           if (t.locked) throw new VttError(409, "That overlay is locked. Unlock it first.");
           Object.assign(t, snapOverlay(s, Number(b.x), Number(b.y), t.w ?? 1, t.h ?? 1));
+          syncDoor(s, t);
         } else {
           const from = { x: t.x, y: t.y };
           const to = placeToken(s, t, Number(b.x), Number(b.y));
@@ -537,6 +546,33 @@ export function createVtt({ data, store, broadcast, pushLog, setEncounter, saveC
         save(v);
         return { token: t };
       }
+      case "placeProp": {
+        // A prop from the library: a picture with a clear background at its size in squares. Doors put a door in the
+        // walls, traps start on the GM-only layer, fires and glowing things give off light.
+        dmOnly();
+        const s = sceneOf(v, b.sceneId);
+        const pr = propOf(String(b.propId ?? ""));
+        if (!pr || !existsSync(join(ART_DIR, "props", `${pr.id}.webp`))) throw new VttError(404, "No such prop.");
+        const { cols, rows } = { cols: s.width / s.grid.size, rows: s.height / s.grid.size };
+        const at = b.x == null ? { x: (cols - pr.w) / 2, y: (rows - pr.h) / 2 } : { x: Number(b.x) - pr.w / 2, y: Number(b.y) - pr.h / 2 };
+        if (!Number.isFinite(at.x) || !Number.isFinite(at.y)) throw new VttError(400, "Put it on the map.");
+        const z = Math.max(0, ...s.tokens.map((x) => x.z ?? 0)) + 1;
+        const t: Token = {
+          id: newId(), name: pr.name, ...snapOverlay(s, at.x, at.y, pr.w, pr.h), size: 1, w: pr.w, h: pr.h,
+          layer: pr.trap ? "gm" : layer(b.layer, "objects"), kind: "overlay", color: TOKEN_COLORS[7], image: propImage(pr.id), opacity: 1,
+          rotation: 0, z, prop: pr.id,
+          ...(pr.light ? { light: { bright: pr.light.bright, dim: pr.light.dim, color: pr.light.color, ...(pr.light.flicker ? { flicker: true } : {}) } } : {}),
+        };
+        if (pr.door) {
+          const line = propDoorLine(t);
+          const w: Wall = { id: newId(), a: line.a, b: line.b, door: true, open: false };
+          (s.walls ??= []).push(w);
+          t.wallId = w.id;
+        }
+        s.tokens.push(t);
+        save(v);
+        return { token: t };
+      }
       case "monsterImage": {
         // A picture for a whole family of monsters (every Ghoul), or none.
         dmOnly();
@@ -555,7 +591,9 @@ export function createVtt({ data, store, broadcast, pushLog, setEncounter, saveC
         const p = b.patch ?? {};
         if (p.name != null) t.name = name(p.name, t.name);
         if (p.size != null) t.size = int(p.size, 1, 6, t.size);
+        const wasHidden = t.layer === "gm";
         if (p.layer != null) t.layer = layer(p.layer, t.layer);
+        if (t.prop && wasHidden && t.layer !== "gm" && propOf(t.prop)?.trap) pushLog(`A trap is revealed: ${t.name}!`, acc.name);
         if (typeof p.free === "boolean") { if (p.free) t.free = true; else { delete t.free; Object.assign(t, snap(s, t.x, t.y, t.size)); } }
         if (p.light && typeof p.light === "object") t.light = { ...(t.light ?? { bright: 0, dim: 0 }), ...cleanLight({ ...t.light, ...p.light }) };
         if (p.color != null) t.color = color(p.color, t.color);
@@ -566,12 +604,16 @@ export function createVtt({ data, store, broadcast, pushLog, setEncounter, saveC
           if (p.w != null) t.w = quarter(p.w, t.w ?? 1);
           if (p.h != null) t.h = quarter(p.h, t.h ?? 1);
           if (p.opacity != null) t.opacity = Math.max(0.1, Math.min(1, Math.round(Number(p.opacity) * 20) / 20 || 1));
-          if (p.rotation != null) t.rotation = ((Math.round(Number(p.rotation) / 90) * 90) % 360 + 360) % 360 || 0;
+          // A prop turns to any angle (the app snaps it to 15° unless Shift is held); other overlays by quarter turns.
+          if (p.rotation != null && Number.isFinite(Number(p.rotation))) {
+            t.rotation = t.prop ? snapAngle(Number(p.rotation), true) : ((Math.round(Number(p.rotation) / 90) * 90) % 360 + 360) % 360 || 0;
+          }
           if (p.locked != null) t.locked = !!p.locked;
           const zs = s.tokens.filter((x) => x.id !== t.id).map((x) => x.z ?? 0);
           if (p.order === "front") t.z = Math.max(0, ...zs) + 1;
           if (p.order === "back") t.z = Math.min(0, ...zs) - 1;
           Object.assign(t, snapOverlay(s, p.x ?? t.x, p.y ?? t.y, t.w ?? 1, t.h ?? 1));
+          syncDoor(s, t);
         } else Object.assign(t, snap(s, p.x ?? t.x, p.y ?? t.y, t.size));
         save(v);
         return { ok: true };
@@ -579,7 +621,10 @@ export function createVtt({ data, store, broadcast, pushLog, setEncounter, saveC
       case "removeToken": {
         dmOnly();
         const s = sceneOf(v, b.sceneId);
+        const gone = s.tokens.find((t) => t.id === b.tokenId);
         s.tokens = s.tokens.filter((t) => t.id !== b.tokenId);
+        // A door prop takes its door out of the walls with it.
+        if (gone?.wallId) s.walls = (s.walls ?? []).filter((w) => w.id !== gone.wallId);
         save(v);
         return { ok: true };
       }
@@ -965,12 +1010,14 @@ export function createVtt({ data, store, broadcast, pushLog, setEncounter, saveC
         const setup = store.getSetups().find((x) => x.id === b.setupId);
         if (!setup) throw new VttError(404, "That setup is gone.");
         const copy = structuredClone(setup);
+        // Walls get new ids; door props keep pointing at their own doors.
+        const wallIds = new Map((copy.scene.walls ?? []).map((w) => [w.id, newId()]));
         const s: Scene = {
           ...copy.scene, id: newId(), name: name(b.name, setup.name),
-          walls: (copy.scene.walls ?? []).map((w) => ({ ...w, id: newId(), open: w.door ? false : w.open })),
+          walls: (copy.scene.walls ?? []).map((w) => ({ ...w, id: wallIds.get(w.id)!, open: w.door ? false : w.open })),
           lightZones: (copy.scene.lightZones ?? []).map((z) => ({ ...z, id: newId() })),
           drawings: (copy.scene.drawings ?? []).map((d) => ({ ...d, id: newId() })),
-          tokens: copy.tokens.map((t) => ({ ...t, id: newId() })),
+          tokens: copy.tokens.map((t) => ({ ...t, id: newId(), ...(t.wallId ? { wallId: wallIds.get(t.wallId) } : {}) })),
         };
         // Its monsters join the turn order (rolling initiative), each at its spot.
         let enc = store.getEncounter();

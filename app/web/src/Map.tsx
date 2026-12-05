@@ -7,7 +7,7 @@ import { WeatherLayer } from "./MapWeather";
 import { areaSummary, startCast, usePendingCast } from "./areaCast";
 import { ItemInfoButton } from "./ItemInfo";
 import {
-  AURA_COLORS, AURA_SIZES, STOCK_MAPS, WEATHER_KINDS, burnKey, burnText, conditionInfo, derive, distance3d, monsterFamily, distanceFeet, fogged, inArea, LIGHTS, lightPreset, simplify, tokenSeen, distToSegment, LAYERS, leavesReach, sceneSquares, templateCells, TEMPLATE_KINDS, tokenFogged, tokensInTemplate, TOKEN_COLORS,
+  AURA_COLORS, AURA_SIZES, STOCK_MAPS, PROPS, PROP_CATEGORIES, prop as propOf, searchProps, snapAngle, WEATHER_KINDS, burnKey, burnText, conditionInfo, derive, distance3d, monsterFamily, distanceFeet, fogged, inArea, LIGHTS, lightPreset, simplify, tokenSeen, distToSegment, LAYERS, leavesReach, sceneSquares, templateCells, TEMPLATE_KINDS, tokenFogged, tokensInTemplate, TOKEN_COLORS,
   type Layer, type SceneView, type Template, type TemplateKind, type TokenView,
 } from "@azeroth/rules";
 import { call, mediaUrl, tableEvents, uploadPicture } from "./api";
@@ -304,7 +304,9 @@ function Board({ ctx, scene: full, run, onError, screen, aligning, onAligned }: 
   // Optimistic moves: show where you dropped it until the server's update arrives.
   const [moved, setMoved] = useState<Record<string, Pt>>({});
   const [sized, setSized] = useState<Record<string, { w: number; h: number }>>({});
-  useEffect(() => { setMoved({}); setSized({}); }, [scene]);
+  const [turned, setTurned] = useState<Record<string, number>>({});
+  useEffect(() => { setMoved({}); setSized({}); setTurned({}); }, [scene]);
+  const [library, setLibrary] = useState(false);
 
   const sq = sceneSquares(scene);
   const toPx = (p: Pt) => ({ x: g.offsetX + p.x * g.size, y: g.offsetY + p.y * g.size });
@@ -421,7 +423,7 @@ function Board({ ctx, scene: full, run, onError, screen, aligning, onAligned }: 
   // ----- pointer handling: pan, pinch, drag tokens, ruler, long-press ping
   const pointers = useRef(new Map<number, Pt>());
   const gesture = useRef<null | {
-    kind: "pan" | "token" | "ruler" | "pinch" | "resize" | "fog" | "area" | "wall" | "pen" | "align" | "zone" | "box" | "cast";
+    kind: "pan" | "token" | "ruler" | "pinch" | "resize" | "rotate" | "fog" | "area" | "wall" | "pen" | "align" | "zone" | "box" | "cast";
     start: Pt; startView: View; id?: string; grab?: Pt; moved: boolean; pressTimer?: number; pinch?: { d: number; mid: Pt };
     /** Resizing an overlay: its shape (height ÷ width) to keep. */ aspect?: number;
   }>(null);
@@ -576,6 +578,26 @@ function Board({ ctx, scene: full, run, onError, screen, aligning, onAligned }: 
     gesture.current = { kind: "resize", start: { x: e.clientX, y: e.clientY }, startView: viewRef.current, id: t.id, moved: true, aspect: (t.h ?? 1) / (t.w ?? 1) };
   };
 
+  const onRotateDown = (e: React.PointerEvent, t: TokenView) => {
+    e.stopPropagation();
+    (e.currentTarget as Element).setPointerCapture?.(e.pointerId);
+    pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    gesture.current = { kind: "rotate", start: { x: e.clientX, y: e.clientY }, startView: viewRef.current, id: t.id, moved: true };
+  };
+  /** A prop's centre (it turns and resizes about it). */
+  const propCentre = (t: TokenView): Pt => { const at = moved[t.id] ?? t; return { x: at.x + (t.w ?? 1) / 2, y: at.y + (t.h ?? 1) / 2 }; };
+  /** Place a prop from the library (at a spot, or the middle of the screen), then select it to move, turn and size. */
+  const placeProp = async (propId: string, at?: Pt) => {
+    const r = box.current!.getBoundingClientRect();
+    const spot = at ?? toSquares(r.left + r.width / 2, r.top + r.height / 2);
+    try {
+      const res = await call<{ token: TokenView }>("/vtt", "POST", { op: "placeProp", sceneId: scene.id, propId, x: spot.x, y: spot.y });
+      setEditLayer(res.token.layer === "gm" ? "gm" : "objects");
+      setTool("move");
+      setSelected(res.token.id);
+    } catch (err) { onError((err as Error).message); }
+  };
+
   const onMove = (e: React.PointerEvent) => {
     if (casting && (e.pointerType === "mouse" || pointers.current.size === 1)) setCastAt(toSquares(e.clientX, e.clientY));
     if (!pointers.current.has(e.pointerId)) return;
@@ -600,12 +622,29 @@ function Board({ ctx, scene: full, run, onError, screen, aligning, onAligned }: 
     if (gs.kind === "box") { const at = toSquares(e.clientX, e.clientY); setBoxSel((b) => (b ? { a: b.a, b: at } : b)); }
     if (gs.kind === "resize" && gs.id) {
       const t = scene.tokens.find((x) => x.id === gs.id);
-      if (t) {
+      if (t?.prop) {
+        // A prop resizes about its centre, along its own (turned) sides.
+        const at = toSquares(e.clientX, e.clientY);
+        const c = propCentre(t);
+        const r = (-(t.rotation ?? 0) * Math.PI) / 180;
+        const lx = (at.x - c.x) * Math.cos(r) - (at.y - c.y) * Math.sin(r), ly = (at.x - c.x) * Math.sin(r) + (at.y - c.y) * Math.cos(r);
+        const w = Math.max(0.25, Math.round(Math.abs(lx) * 2 * 4) / 4);
+        const h = e.shiftKey ? Math.max(0.25, Math.round(Math.abs(ly) * 2 * 4) / 4) : Math.max(0.25, w * (gs.aspect ?? 1));
+        setSized((m) => ({ ...m, [t.id]: { w, h } }));
+      } else if (t) {
         const at = toSquares(e.clientX, e.clientY);
         const pos = moved[t.id] ?? t;
         const w = Math.max(0.25, at.x - pos.x);
         const h = e.shiftKey ? Math.max(0.25, at.y - pos.y) : Math.max(0.25, w * (gs.aspect ?? 1));
         setSized((m) => ({ ...m, [t.id]: { w, h } }));
+      }
+    }
+    if (gs.kind === "rotate" && gs.id) {
+      const t = scene.tokens.find((x) => x.id === gs.id);
+      if (t) {
+        const c = propCentre(t), at = toSquares(e.clientX, e.clientY);
+        const deg = (Math.atan2(at.y - c.y, at.x - c.x) * 180) / Math.PI + 90;
+        setTurned((m) => ({ ...m, [t.id]: snapAngle(deg, e.shiftKey) }));
       }
     }
     if (gs.kind === "token" && gs.id && gs.grab) {
@@ -716,6 +755,17 @@ function Board({ ctx, scene: full, run, onError, screen, aligning, onAligned }: 
         if (gs.moved) setAreaSize(d.size);
       }
       setAreaDraft(null);
+      return;
+    }
+    if (gs.kind === "rotate" && gs.id) {
+      const deg = turned[gs.id];
+      if (deg != null) op({ op: "updateToken", sceneId: scene.id, tokenId: gs.id, patch: { rotation: deg } }).catch((err) => onError((err as Error).message));
+      return;
+    }
+    const resizing = gs.kind === "resize" && gs.id ? scene.tokens.find((x) => x.id === gs.id) : undefined;
+    if (resizing?.prop && sized[resizing.id]) {
+      const size = sized[resizing.id], c = propCentre(resizing);
+      op({ op: "updateToken", sceneId: scene.id, tokenId: resizing.id, patch: { ...size, x: c.x - size.w / 2, y: c.y - size.h / 2 } }).catch((err) => onError((err as Error).message));
       return;
     }
     if (gs.kind === "resize" && gs.id) {
@@ -837,6 +887,14 @@ function Board({ ctx, scene: full, run, onError, screen, aligning, onAligned }: 
       (moves.length > 1 ? op({ op: "moveMany", sceneId: scene.id, moves }) : op({ op: "move", sceneId: scene.id, ...moves[0] })).catch((err) => onError((err as Error).message));
       return;
     }
+    if (dm && (e.key === "[" || e.key === "]" || e.key === "{" || e.key === "}") && selectedToken?.prop && !selectedToken.locked) {
+      // [ and ] turn the selected prop 15° (with Shift, 1°).
+      const step = (e.key === "[" || e.key === "{" ? -1 : 1) * (e.shiftKey ? 1 : 15);
+      const deg = snapAngle((selectedToken.rotation ?? 0) + step, e.shiftKey);
+      setTurned((m) => ({ ...m, [selectedToken.id]: deg }));
+      op({ op: "updateToken", sceneId: scene.id, tokenId: selectedToken.id, patch: { rotation: deg } }).catch((err) => onError((err as Error).message));
+      return;
+    }
     if (dm && (e.key === "Delete" || e.key === "Backspace")) {
       const ids = multi.length > 1 ? multi : selected ? [selected] : [];
       const ts = scene.tokens.filter((t) => ids.includes(t.id));
@@ -886,6 +944,30 @@ function Board({ ctx, scene: full, run, onError, screen, aligning, onAligned }: 
             pointerEvents: dm && editLayer !== "map" ? "auto" : "none" }}
           onPointerDown={(e) => onDown(e, t)} onPointerUp={(e) => { e.stopPropagation(); onUp(e, t); }} title={`${t.name}: ${t.light?.bright ?? 0}/${t.light?.dim ?? 0} ft`}>
           {t.light?.flicker ? "🔥" : "✦"}
+        </div>
+      );
+    }
+    if (t.kind === "overlay" && t.prop) {
+      // A prop: turns about its centre to any angle; a door prop swings open with its door.
+      const size = sized[t.id] ?? { w: t.w ?? 1, h: t.h ?? 1 };
+      const c = propCentre(t);
+      const pp = toPx({ x: c.x - size.w / 2, y: c.y - size.h / 2 });
+      const rot = turned[t.id] ?? t.rotation ?? 0;
+      const door = t.wallId ? scene.walls?.find((w) => w.id === t.wallId) : undefined;
+      const interactive = dm && t.layer === editLayer;
+      const editing = interactive && selected === t.id && !t.locked;
+      return (
+        <div key={t.id} data-prop={t.prop}
+          className={`overlay-pic prop-pic ${selected === t.id ? "sel" : ""} ${t.locked ? "locked" : ""} ${canDrag(t) ? "draggable" : ""} ${drag?.id === t.id ? "dragging" : ""} ${t.layer === "gm" ? "layer-gm" : ""} ${door?.open ? "door-open" : ""}`}
+          style={{ left: pp.x, top: pp.y, width: size.w * g.size, height: size.h * g.size, transform: rot ? `rotate(${rot}deg)` : undefined, pointerEvents: interactive ? "auto" : "none" }}
+          onPointerDown={(e) => onDown(e, t)} onPointerUp={(e) => { e.stopPropagation(); onUp(e, t); }}
+          title={dm ? t.name : undefined}>
+          {t.image && <img src={mediaUrl(t.image)} alt="" draggable={false} style={{ opacity: t.opacity ?? 1 }} />}
+          {editing && <>
+            <span className="resize-handle" style={{ width: 22 / view.z, height: 22 / view.z, right: -10 / view.z, bottom: -10 / view.z }} onPointerDown={(e) => onResizeDown(e, t)} onPointerUp={(e) => { e.stopPropagation(); onUp(e); }} title="Drag to resize (hold Shift to change the shape)" />
+            <span className="rotate-handle" style={{ width: 24 / view.z, height: 24 / view.z, top: -40 / view.z, marginLeft: -12 / view.z, fontSize: 15 / view.z }} onPointerDown={(e) => onRotateDown(e, t)} onPointerUp={(e) => { e.stopPropagation(); onUp(e); }} title="Drag to turn (snaps to 15°; hold Shift to turn freely). Keys: [ and ]">⟳</span>
+            {turned[t.id] != null && <span className="rotate-angle" style={{ fontSize: 13 / view.z, top: -64 / view.z }}>{Math.round(rot)}°</span>}
+          </>}
         </div>
       );
     }
@@ -957,6 +1039,7 @@ function Board({ ctx, scene: full, run, onError, screen, aligning, onAligned }: 
           </span>
         )}
         {dm && <DmAdd ctx={ctx} scene={scene} layer={editLayer} run={run} />}
+        {dm && <button className={library ? "on" : ""} onClick={() => setLibrary(!library)} title="Doors, traps, chests, furniture and more to put on the map">🧰 Props</button>}
         {!dm && myTokens.length > 0 && (
           <button onClick={() => openDrawer(myTokens[0])}>My combat page</button>
         )}
@@ -1091,7 +1174,9 @@ function Board({ ctx, scene: full, run, onError, screen, aligning, onAligned }: 
 
       <div className={`board tool-${tool} ${screen ? "screen" : ""}`} ref={box}
         onPointerDown={(e) => onDown(e)} onPointerMove={onMove} onPointerUp={(e) => onUp(e)} onPointerCancel={(e) => onUp(e)}
-        onContextMenu={(e) => e.preventDefault()}>
+        onContextMenu={(e) => e.preventDefault()}
+        onDragOver={(e) => { if (dm && e.dataTransfer.types.includes("application/x-prop")) e.preventDefault(); }}
+        onDrop={(e) => { const id = e.dataTransfer.getData("application/x-prop"); if (dm && id) { e.preventDefault(); placeProp(id, toSquares(e.clientX, e.clientY)); } }}>
         <div className="world" style={{ width: scene.width, height: scene.height, transform: `translate(${view.x}px, ${view.y}px) scale(${view.z})` }}>
           {scene.image ? <img className="map-img" src={mediaUrl(scene.image)} alt="" draggable={false} /> : <div className="map-plain" />}
           {/* The Map layer sits under the grid lines, so the grid draws over map pictures and overlays. */}
@@ -1239,8 +1324,9 @@ function Board({ ctx, scene: full, run, onError, screen, aligning, onAligned }: 
         <TokenPanel ctx={ctx} scene={scene} t={selectedToken} run={run} onOpen={() => openDrawer(selectedToken)} onClose={() => setSelected(null)} />
       )}
       {drawerToken && <Drawer ctx={ctx} t={drawerToken} target={target} onClose={() => setDrawer(null)} />}
+      {dm && library && <PropLibrary onPlace={(id) => placeProp(id)} onClose={() => setLibrary(false)} />}
       {!screen && <p className="muted small map-help">
-        Drag to pan · scroll or pinch to zoom · {dm ? "drag tokens on the chosen layer" : "drag your own token"} · double-tap {dm ? "a token" : "yours"} to open {dm ? "its card" : "your combat page"} · tap an enemy to target it · long-press to ping · keys: M move, R ruler, P ping, A area, D draw{dm ? ", F fog, W walls, L light, Shift-click or Shift-drag to select a group, Delete removes, Ctrl+Z undoes" : ""}, arrows nudge, + − 0 zoom, Esc clears.
+        Drag to pan · scroll or pinch to zoom · {dm ? "drag tokens on the chosen layer" : "drag your own token"} · double-tap {dm ? "a token" : "yours"} to open {dm ? "its card" : "your combat page"} · tap an enemy to target it · long-press to ping · keys: M move, R ruler, P ping, A area, D draw{dm ? ", F fog, W walls, L light, Shift-click or Shift-drag to select a group, Delete removes, Ctrl+Z undoes, [ ] turn a prop" : ""}, arrows nudge, + − 0 zoom, Esc clears.
       </p>}
     </div>
   );
@@ -1680,7 +1766,14 @@ function OverlayPanel({ scene, t, name, setName, patch, run, onClose }: {
         <input type="range" min={0.1} max={1} step={0.05} value={opacity} onChange={(e) => setOpacity(Number(e.target.value))} onPointerUp={() => patch({ opacity })} onKeyUp={() => patch({ opacity })} />
       </label>
       <div className="row wrap">
-        <button className="small" onClick={() => patch({ rotation: (t.rotation ?? 0) + 90, w: h, h: w })} title="Turn 90 degrees">⟳ Turn</button>
+        {t.prop ? (
+          <span className="row prop-turn">
+            <button className="small" onClick={() => patch({ rotation: snapAngle((t.rotation ?? 0) - 15) })} title="Turn 15° left ([)" aria-label="Turn left">⟲</button>
+            <input className="num" type="number" step={15} value={Math.round((t.rotation ?? 0) * 10) / 10} aria-label="Angle (degrees)"
+              onChange={(e) => { const d = Number(e.target.value); if (Number.isFinite(d)) patch({ rotation: snapAngle(d, true) }); }} />°
+            <button className="small" onClick={() => patch({ rotation: snapAngle((t.rotation ?? 0) + 15) })} title="Turn 15° right (])" aria-label="Turn right">⟳</button>
+          </span>
+        ) : <button className="small" onClick={() => patch({ rotation: (t.rotation ?? 0) + 90, w: h, h: w })} title="Turn 90 degrees">⟳ Turn</button>}
         <button className="small" onClick={() => patch({ order: "front" })}>Bring to front</button>
         <button className="small" onClick={() => patch({ order: "back" })}>Send to back</button>
         <button className={`small ${t.locked ? "primary" : ""}`} onClick={() => patch({ locked: !t.locked })}>{t.locked ? "🔒 Locked" : "🔓 Lock"}</button>
@@ -1695,6 +1788,7 @@ function OverlayPanel({ scene, t, name, setName, patch, run, onClose }: {
           title="Stretch it over the whole map">Fill the map</button>
         <button className="small danger" onClick={() => confirm(`Remove ${t.name}?`) && run({ op: "removeToken", sceneId: scene.id, tokenId: t.id }).then(onClose)}>Remove</button>
       </div>
+      {t.prop && <PropExtras scene={scene} t={t} patch={patch} run={run} />}
       <p className="muted small">{t.layer === "map" ? "On the Map layer the grid draws over it." : t.layer === "gm" ? "Only you can see it (GM only layer)." : "On the Tokens layer it sits above the grid."}</p>
     </div>
   );
@@ -1857,6 +1951,62 @@ export function ScreenView({ ctx }: { ctx: Ctx }) {
 }
 
 /** DM: paint a battle map from a description (the OpenAI key on the Campaign page), and make it a new map. */
+/** The prop library: search or browse, then click (or drag onto the map) to place one. */
+function PropLibrary({ onPlace, onClose }: { onPlace: (id: string) => void; onClose: () => void }) {
+  const [q, setQ] = useState("");
+  const [cat, setCat] = useState<string>("");
+  const list = (q.trim() ? searchProps(q) : PROPS).filter((p) => !cat || p.category === cat);
+  return (
+    <aside className="prop-library card" onPointerDown={(e) => e.stopPropagation()}>
+      <div className="row between">
+        <strong>🧰 Props ({PROPS.length})</strong>
+        <button className="ghost small" onClick={onClose} aria-label="Close">✕</button>
+      </div>
+      <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search: door, chest, trap, tent, torch…" aria-label="Search props" />
+      <div className="prop-cats">
+        <button className={`chip ${!cat ? "on" : ""}`} onClick={() => setCat("")}>All</button>
+        {PROP_CATEGORIES.map((c) => <button key={c} className={`chip ${cat === c ? "on" : ""}`} onClick={() => setCat(cat === c ? "" : c)}>{c}</button>)}
+      </div>
+      <p className="muted small">Click to put one in the middle of the screen, or drag it onto the map. Then drag to move, the ⟳ handle to turn, the corner to resize.</p>
+      <div className="prop-grid">
+        {list.map((p) => (
+          <button key={p.id} className="prop-tile" data-prop={p.id} draggable title={`${p.name} · ${p.w * 5} × ${p.h * 5} ft${p.door ? " · a working door" : ""}${p.trap ? " · a trap (GM only until revealed)" : ""}${p.light ? " · gives light" : ""}`}
+            onDragStart={(e) => { e.dataTransfer.setData("application/x-prop", p.id); e.dataTransfer.effectAllowed = "copy"; }}
+            onClick={() => onPlace(p.id)}>
+            <img src={`/art/props/${p.id}.webp`} alt="" loading="lazy" draggable={false} />
+            <span>{p.name}</span>
+            {(p.door || p.trap || p.light) && <i className="prop-flag">{p.door ? "🚪" : p.trap ? "⚠" : "💡"}</i>}
+          </button>
+        ))}
+        {!list.length && <p className="muted small">Nothing matches.</p>}
+      </div>
+    </aside>
+  );
+}
+
+/** What a prop does beyond its picture: a door to open and lock, a trap to reveal, a light to put out. */
+function PropExtras({ scene, t, patch, run }: { scene: SceneView; t: TokenView; patch: (p: Record<string, unknown>) => Promise<boolean>; run: (b: Record<string, unknown>) => Promise<boolean> }) {
+  const p = propOf(t.prop ?? "");
+  const door = t.wallId ? scene.walls?.find((w) => w.id === t.wallId) : undefined;
+  const lit = !!t.light && t.light.bright + t.light.dim > 0;
+  if (!p) return null;
+  return (
+    <div className="row wrap prop-extras">
+      {door && <>
+        <button className="small" onClick={() => run({ op: "door", sceneId: scene.id, wallId: door.id, open: !door.open })} disabled={!!door.locked}>{door.open ? "Close the door" : "Open the door"}</button>
+        <button className={`small ${door.locked ? "primary" : ""}`} onClick={() => run({ op: "door", sceneId: scene.id, wallId: door.id, locked: !door.locked })}>{door.locked ? "🔒 Locked" : "Lock it"}</button>
+        <span className="muted small">A real door: it blocks sight and movement while shut (with vision on), and players can open it unless it's locked.</span>
+      </>}
+      {p.trap && (t.layer === "gm"
+        ? <button className="small primary" onClick={() => patch({ layer: "objects" })}>Reveal the trap</button>
+        : <button className="small" onClick={() => patch({ layer: "gm" })}>Hide it again</button>)}
+      {p.light && (lit
+        ? <button className="small" onClick={() => patch({ light: { bright: 0, dim: 0 } })}>Put it out</button>
+        : <button className="small" onClick={() => patch({ light: { bright: p.light!.bright, dim: p.light!.dim } })}>Light it ({p.light.bright}/{p.light.dim} ft)</button>)}
+    </div>
+  );
+}
+
 function StockMaps({ onOpen }: { onOpen: (id: string) => void }) {
   const [busy, setBusy] = useState("");
   const [err, setErr] = useState("");

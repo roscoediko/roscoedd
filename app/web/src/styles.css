@@ -366,6 +366,24 @@ ul.chips { list-style: none; padding: 0; } ul.chips .chip { display: inline-flex
 .overlay-pic.layer-gm { opacity: .6; outline: 2px dashed #fff; }
 .overlay-pic.dragging { opacity: .8; }
 .resize-handle { position: absolute; right: -10px; bottom: -10px; width: 22px; height: 22px; border-radius: 50%; background: var(--gold); border: 2px solid #1a140c; cursor: nwse-resize; touch-action: none; z-index: 3; }
+.prop-pic { transform-origin: 50% 50%; }
+.prop-pic img { object-fit: contain; transition: transform .25s ease; transform-origin: 0% 50%; }
+.prop-pic.door-open img { transform: rotate(-90deg); }
+.prop-pic.sel { outline-offset: 0; }
+.rotate-handle { position: absolute; left: 50%; border-radius: 50%; background: var(--gold); color: #1a140c; border: 2px solid #1a140c; cursor: grab; touch-action: none; z-index: 3; display: flex; align-items: center; justify-content: center; font-weight: 700; line-height: 1; }
+.rotate-angle { position: absolute; left: 50%; transform: translateX(-50%); background: #1a140ccc; color: var(--gold); padding: 1px 6px; border-radius: 6px; white-space: nowrap; pointer-events: none; }
+.prop-library { position: absolute; right: 10px; top: 10px; bottom: 40px; z-index: 26; width: min(380px, calc(100% - 20px)); display: flex; flex-direction: column; gap: 8px; overflow: hidden; }
+.prop-cats { display: flex; flex-wrap: wrap; gap: 4px; max-height: 92px; overflow-y: auto; }
+.prop-cats .chip { font-size: 12px; padding: 2px 8px; }
+.prop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 6px; overflow-y: auto; flex: 1; align-content: start; }
+.prop-tile { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 4px; border: 1px solid var(--line); border-radius: 8px; background: repeating-conic-gradient(#3a2f22 0 25%, #2c2419 0 50%) 0 0 / 16px 16px; cursor: grab; font-size: 11px; line-height: 1.2; text-align: center; }
+.prop-tile img { width: 100%; height: 72px; object-fit: contain; pointer-events: none; }
+.prop-tile span { color: var(--text, #eee); background: #1a140cb0; border-radius: 4px; padding: 0 3px; }
+.prop-tile:hover { border-color: var(--gold); }
+.prop-flag { position: absolute; top: 2px; right: 4px; font-style: normal; font-size: 13px; }
+.prop-turn { align-items: center; gap: 4px; }
+.prop-turn .num { width: 64px; }
+.prop-extras { align-items: center; }
 
 .wide-dialog { width: min(760px, 100%); max-height: 90vh; overflow-y: auto; }
 .map-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
