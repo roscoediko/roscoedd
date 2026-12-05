@@ -82,7 +82,7 @@ export const PROPS: Prop[] = [
     ["Goblin land mine", 1, 1, "round goblin-made land mine of riveted copper with a blinking red light and a pressure button", { trap: true, tags: "explosive bomb" }],
     ["Collapsing floor", 2, 2, "cracked and crumbling stone floor tiles about to give way over darkness", { trap: true }],
     ["Arrow slit trap", 1, 0.5, "stone wall section with arrow slits and a crossbow mechanism", { trap: true }],
-    ["Explosive barrels", 1, 1, "two small wooden powder kegs with a red warning stripe and a short fuse", { trap: true, tags: "powder bomb" }],
+    // Not painted yet (the OpenAI key reached its spend limit): ["Explosive barrels", 1, 1, "two small wooden powder kegs with a red warning stripe and a short fuse", { trap: true, tags: "powder bomb" }],
   ]),
   ...group("Chests and containers", [
     ["Wooden chest", 1, 1, "closed wooden treasure chest with iron bands and a brass lock"],
@@ -450,7 +450,7 @@ export const PROPS: Prop[] = [
     ["Ogre cauldron", 2, 2, "huge crude ogre cooking pot with bones", { tags: "ogre" }],
     ["Gnoll camp totem", 1, 1, "gnoll war totem of sticks, skulls and rags", { tags: "gnoll" }],
     ["Centaur drum", 1, 1, "centaur war drum painted with tribal patterns", { tags: "centaur desolace" }],
-    ["Naga coral", 2, 2, "glowing teal coral formation", { light: glow(0, 5, "#6af0e0"), tags: "naga sea" }],
+    // Not painted yet (the OpenAI key reached its spend limit): ["Naga coral", 2, 2, "glowing teal coral formation", { light: glow(0, 5, "#6af0e0"), tags: "naga sea" }],
   ]),
 ];
 
