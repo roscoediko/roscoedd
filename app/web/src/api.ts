@@ -51,6 +51,7 @@ export type ServerMessage =
   | { type: "quests" }
   | { type: "campaign" }
   | { type: "lootRoll"; roll: import("@azeroth/rules").LootRoll }
+  | { type: "rollInitiative"; characterIds: string[] }
   | { type: "lootRollDone"; roll: import("@azeroth/rules").LootRoll }
   | { type: "campaigns" }
   | { type: "questPosted"; title: string }

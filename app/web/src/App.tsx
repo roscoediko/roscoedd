@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import type { Character, Encounter, GameData, Quest, ShopView, VttView } from "@azeroth/rules";
+import { derive as deriveSheet, type Character, type Encounter, type GameData, type Quest, type ShopView, type VttView } from "@azeroth/rules";
 import { ShopsPage } from "./Shops";
 import { alertTurn, askNotify, chime, setSoundsOn, soundsOn } from "./sound";
 import { MusicPlayer, playEffect, SoundBoard, type Playing } from "./Sounds";
@@ -15,7 +15,7 @@ import { setPaintedIcons } from "./ItemIcon";
 import { RulesPage } from "./Rules";
 import { CharacterList } from "./CharacterList";
 import { CharacterForm } from "./CharacterForm";
-import { CharacterView } from "./CharacterView";
+import { CharacterView, rollInitiative } from "./CharacterView";
 import { Battle } from "./Battle";
 import { RollDialog, type RollRequest } from "./Dice";
 import { LootRolls } from "./LootRolls";
@@ -105,6 +105,8 @@ export function App() {
   // the turn, a chime, a buzz, and a notification if the phone is on another app (when they've allowed it).
   const nudged = useRef("");
   const [turnAlert, setTurnAlert] = useState<{ kind: "turn" | "next"; id: string; name: string } | null>(null);
+  // The DM called for initiative: a prompt with a Roll button for each of this player's heroes not in the fight.
+  const [initCall, setInitCall] = useState<string[] | null>(null);
   // The banner shows for a few seconds, then gets out of the way (the map's tools are up there); the tab title keeps saying it.
   const [turnBannerShown, setTurnBannerShown] = useState(false);
   useEffect(() => {
@@ -205,6 +207,7 @@ export function App() {
           setCharacters((cs) => (cs.some((c) => c.id === m.character.id) ? cs.map((c) => (c.id === m.character.id ? m.character : c)) : [...cs, m.character]));
         if (m.type === "deleted") setCharacters((cs) => cs.filter((c) => c.id !== m.id));
         if (m.type === "encounter") setEncounter(m.encounter);
+        if (m.type === "rollInitiative") { setInitCall(m.characterIds); alertTurn("⚔ Roll initiative!", false); }
         if (m.type === "music") setPlaying(m.playing);
         if (m.type === "sfx") playEffect(m.file, m.volume, soundsRef.current);
         if (m.type === "settings") setSettings(m.settings);
@@ -330,6 +333,17 @@ export function App() {
       {!online && <div className="banner">Lost the connection to the laptop. Reconnecting…</div>}
       <ItemIconDefs />
       <main key={`art${artVersion}`}>{page}</main>
+      {initCall && account.role !== "dm" && (() => {
+        const heroes = characters.filter((c) => initCall.includes(c.id) && !encounter?.entries.some((x) => x.characterId === c.id));
+        if (!heroes.length) return null;
+        return (
+          <div className="shop-banner init-call" role="alert">
+            ⚔ <strong>Roll initiative!</strong>
+            {heroes.map((c) => <button key={c.id} className="small primary" onClick={() => rollInitiative(ctx, c, deriveSheet(c, data!), (a) => ctx.act(c.id, a).then((err) => !err))}>{heroes.length > 1 ? `Roll for ${c.name}` : "Roll"}</button>)}
+            <button className="ghost small" onClick={() => setInitCall(null)} aria-label="Dismiss">✕</button>
+          </div>
+        );
+      })()}
       {turnAlert && turnBannerShown && account.role !== "dm" && parts[0] !== "screen" && (
         <div className={`turn-alert ${turnAlert.kind}`} role="alert">
           <span>{turnAlert.kind === "turn" ? <>⚔ <strong>Your turn, {turnAlert.name}!</strong></> : <>⏳ <strong>{turnAlert.name}</strong>, you're up next: plan your move.</>}</span>

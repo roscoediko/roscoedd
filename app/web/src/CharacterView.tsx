@@ -1,6 +1,6 @@
 import { rulesLink } from "./Rules";
 import { useState } from "react";
-import { CONDITIONS, conditionInfo, derive, formatMoney, lookup, supportOf, tierFor, type Character, type KnownAbility, type Sheet } from "@azeroth/rules";
+import { CONDITIONS, conditionInfo, derive, formatMoney, lookup, supportOf, tierFor, turnOptions, type TurnOption, type Character, type KnownAbility, type Sheet } from "@azeroth/rules";
 import { call, mediaUrl, uploadPicture } from "./api";
 import { PrintSheet } from "./PrintSheet";
 import { ItemLink, ItemInfoButton, slotItem, equippedItems } from "./ItemInfo";
@@ -183,6 +183,8 @@ export function Combat({ ctx, c, sheet, mapTarget }: { ctx: Ctx; c: Character; s
         </div>
         {error && <p className="error">{error}</p>}
       </section>
+
+      {s.inCombat && s.hp > 0 && <WhatCanIDo ctx={ctx} c={c} open={myTurn} />}
 
       {s.hp === 0 && (
         <section className="card death">
@@ -826,5 +828,30 @@ function PaintPortrait({ c }: { c: Character }) {
       <button className="small" disabled={text.trim().length < 5 || state === "busy"} onClick={send}>{state === "busy" ? "Sending…" : "Ask for a portrait"}</button>
       {state && state !== "busy" && <p className="small">{state}</p>}
     </details>
+  );
+}
+
+/** "What can I do?" on your turn: what's still open with your action, bonus action and reaction, and how far you move. */
+function WhatCanIDo({ ctx, c, open }: { ctx: Ctx; c: Character; open: boolean }) {
+  const o = turnOptions(c, ctx.data);
+  const row = (label: string, used: boolean, list: TurnOption[], hint: string) => (
+    <div className="can-row">
+      <strong>{label}</strong>{used ? <span className="muted small"> · used this turn</span> : null}
+      {!used && (list.length ? <ul className="can-list">{list.map((x) => <li key={x.id}>{x.name}{x.cost ? <span className="muted small"> · {x.cost}</span> : null}</li>)}</ul> : <p className="muted small">{hint}</p>)}
+    </div>
+  );
+  return (
+    <section className="card what-can-i-do">
+      <details open={open}>
+        <summary><strong>🤔 What can I do?</strong> <span className="muted small">{open ? "your turn" : "on your turn"}</span></summary>
+        <p className="small">Move up to <strong>{o.speed} ft</strong>, and:</p>
+        {row("Action", o.used.action, o.action, "Nothing you can afford right now: Dash (double your move), Dodge, Help, or use an item.")}
+        {o.rider.length > 0 && !o.used.action && <div className="can-row"><strong>Add to a hit</strong> <span className="muted small">(when your attack lands)</span><ul className="can-list">{o.rider.map((x) => <li key={x.id}>{x.name}{x.cost ? <span className="muted small"> · {x.cost}</span> : null}</li>)}</ul></div>}
+        {row("Bonus action", o.used.bonus, o.bonus, "Nothing for a bonus action right now.")}
+        {row("Reaction (on someone else's turn)", o.used.reaction, o.reaction, "Nothing for a reaction right now.")}
+        {o.free.length > 0 && <div className="can-row"><strong>Also</strong><ul className="can-list">{o.free.map((x) => <li key={x.id}>{x.name}{x.cost ? <span className="muted small"> · {x.cost}</span> : null}</li>)}</ul></div>}
+        <p className="small muted">Use them from your Techniques or Spells tab (or Attack, above). Tap End turn when you're done.</p>
+      </details>
+    </section>
   );
 }

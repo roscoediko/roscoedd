@@ -49,7 +49,7 @@ Spirit
 14
 Presence
 +0
-11
+10
 Proficiency +2
 HP 23
 Mana 17
@@ -58,7 +58,7 @@ Armor Class 11
 
 Robe or vestments 10 · Agility +1
 
-Wearing: Robe or vestmentsDaggerLesser magic wandRidge Gauntlets of Command
+Wearing: Robe or vestmentsDaggerLesser magic wand
 
 Racial traits
 
@@ -99,7 +99,7 @@ Skills
 ● Persuasion +2
 Coins and items
 
-2g 33c
+2g 30c
 
 Book of lore
 Ink
@@ -108,7 +108,7 @@ Parchment ×10
 Little bag of sand
 Small knife
 Small soul pouch
-Cracked pottery
+Bandit's Morningstar of the Boar
 Torch
 Apprentice's wand
 Manage inventory and shop

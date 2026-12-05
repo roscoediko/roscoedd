@@ -778,3 +778,10 @@ table.renown td { padding: 6px 4px; border-bottom: 1px solid var(--line); vertic
 .prep-fight { border-top: 1px solid var(--line, #3a3128); padding: 6px 0; }
 .prep-fight summary { cursor: pointer; list-style: none; gap: 8px; }
 .read-aloud { margin: 8px 0; padding: 10px 14px; border-left: 4px solid var(--gold); background: var(--panel-2); font-family: Georgia, serif; font-style: italic; white-space: pre-wrap; }
+/* combat speed-ups */
+.speed-row { margin: 6px 0; gap: 8px; }
+.group-note { margin: 0 0 4px; }
+.what-can-i-do summary { cursor: pointer; }
+.can-row { border-top: 1px solid var(--line, #3a3128); padding: 6px 0; }
+.can-list { margin: 4px 0 0; padding-left: 18px; }
+.init-call { gap: 8px; }

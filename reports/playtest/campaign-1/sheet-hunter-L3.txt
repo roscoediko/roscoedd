@@ -58,7 +58,7 @@ Armor Class 15
 
 Chain shirt 13 · Agility +2
 
-Wearing: Chain shirtHandaxeShortbowSturdy Talisman of Sorcery
+Wearing: Chain shirtHandaxeShortbowRough Boots of Healing
 
 Racial traits
 Regeneration: +1 HP at the start of your turn while Bloodied
@@ -66,7 +66,7 @@ Beast Slaying: +1d4 damage to a Beast once per turn; advantage tracking Beasts
 Reroll 1s on bow and thrown damage dice
 Attacks
 Handaxe	+3	1d6 + 1 slashing	Light, Thrown (20/60), Reroll 1s on damage
-Shortbow	+6	1d6 + 3 piercing	Ammunition (80/320), Two-Handed, Rough arrow (58), Reroll 1s on damage
+Shortbow	+6	1d6 + 3 piercing	Ammunition (80/320), Two-Handed, Rough arrow (59), Reroll 1s on damage
 Saving throws
 ○ Strength +1
 ● Agility +5
@@ -95,17 +95,16 @@ Skills
 ○ Persuasion +0
 Coins and items
 
-2g 23c
+2g 20c
 
 Shortbow
-Rough arrow ×58
+Rough arrow ×59
 Bedroll
 Mess kit
 Tinderbox
 Waterskin
 Hempen rope (50 ft)
-Cracked pottery
-Moth-eaten gloves
+Linen Cloth ×4
 Torch
 Leather armor
 Manage inventory and shop

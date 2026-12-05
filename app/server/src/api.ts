@@ -19,7 +19,7 @@ import {
   type Encounter, type MonsterDef, type PremadeEncounter, shortRest, startCombat, takeDamage, toggleCondition, useAbility, useTracker,
   cleanLoot, scoreChoiceProblems, supportCast, type Character, type GameData, type Result, unpack, repairInventory,
   wearFromHit, wearWeapon, wearFromDeath, wearGear, repair, repairBill,
-  allChosen, lootRollLine, resolveLootRoll, type LootRoll, buildRecap,
+  allChosen, lootRollLine, resolveLootRoll, type LootRoll, buildRecap, actingNow, turnGroup, roll,
   warePrice, wareLock, buyReward, mountDef, learnRiding, buyMount, mountUp, dismount, discoverFlight, fly, bindHearth, useHearth, flightPoint, canUseFlight, RENOWN_FACTIONS,
   PLANS, PLAN_ART, MAP_COLS, MAP_ROWS, builtInMonsterArt, defaultGrid, TOKEN_COLORS, planEncounterGroups, type CampaignPlan, QUEST_LIBRARY, buildLibraryQuest, libraryChain, acceptQuest, abandonQuest, cleanQuest, completeQuest, creditKill, publicQuest, requestTurnIn, setObjective, type Quest,
 } from "@azeroth/rules";
@@ -436,7 +436,8 @@ export function createApp(store: Store, data: GameData, webDir: string, loadBook
     vtt.onEncounter(e, placeTokens);
     const now = current(e);
     if (announce && now && now.key !== before) {
-      pushLog(`Round ${e.round}: ${now.name}'s turn.`, "Table");
+      const group = actingNow(e);
+      pushLog(`Round ${e.round}: ${group.length > 1 ? `${now.name.replace(/ \d+$/, "")} ×${group.length}` : now.name}'s turn.`, "Table");
       if (now.characterId) {
         const ch = store.getCharacter(now.characterId);
         if (ch) { const r = startTurn(ch, data); store.saveCharacter(r.character); pushCharacter(r.character); if (r.message) pushLog(r.message, ch.name); }
@@ -1531,6 +1532,17 @@ export function createApp(store: Store, data: GameData, webDir: string, loadBook
     if (path === "/api/encounter" && method === "POST") {
       if (acc.role !== "dm") throw new HttpError(403, "Only the DM runs the initiative tracker.");
       const b = await body(req);
+      // "Everyone roll initiative!": a prompt on the phone of each player whose hero isn't in the fight yet.
+      if (b.op === "callInitiative") {
+        const inFight = new Set(store.getEncounter().entries.map((x) => x.characterId).filter(Boolean));
+        const waiting = partyChars().filter((c) => !inFight.has(c.id));
+        for (const sock of sockets) {
+          const mine = waiting.filter((c) => c.owner === sock.account.id).map((c) => c.id);
+          if (mine.length) send(sock.ws, { type: "rollInitiative", characterIds: mine });
+        }
+        pushLog("Roll initiative!", acc.name);
+        return json(200, { asked: waiting.map((c) => c.name) });
+      }
       let e = store.getEncounter();
       const name = String(b.name ?? "").trim().slice(0, 40);
       switch (b.op) {
@@ -1577,6 +1589,26 @@ export function createApp(store: Store, data: GameData, webDir: string, loadBook
           break;
         }
         case "prev": e = advance(e, -1); break;
+        // Copies of the same monster act as one turn (the DM runs them together).
+        case "groupTurns": {
+          e = { ...e, groupTurns: !!b.on };
+          if (!b.on) delete e.groupTurns;
+          else if (e.active) { const g = turnGroup(e.entries[e.turn]); const first = e.entries.findIndex((x) => turnGroup(x) === g); if (first >= 0) e = { ...e, turn: first }; }
+          break;
+        }
+        // Roll for the party's heroes who haven't rolled yet (a player who's away, or to get going).
+        case "rollMissing": {
+          const missing = partyChars().filter((ch) => !e.entries.some((x) => x.characterId === ch.id));
+          for (const ch of missing) {
+            const init = roll(`1d20 + ${deriveSheet(ch, data).initiative}`).total;
+            const r = startCombat(ch, data, { initiative: init });
+            store.saveCharacter(r.character);
+            pushCharacter(r.character);
+            e = upsert(e, { key: ch.id, name: ch.name, init, characterId: ch.id });
+            pushLog(`${ch.name} rolls initiative: ${init} (rolled by ${acc.name}).`, "Table");
+          }
+          break;
+        }
         case "end": {
           for (const x of e.entries) {
             const ch = x.characterId && store.getCharacter(x.characterId);

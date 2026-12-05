@@ -24,11 +24,18 @@ export interface Encounter {
   timer?: number;
   /** The laptop's clock when this was sent, so phones with a wrong clock still count right. */
   now?: number;
+  /** Copies of the same monster (one initiative roll) take their turn together. */
+  groupTurns?: boolean;
 }
 
 export const emptyEncounter = (): Encounter => ({ active: false, round: 1, turn: 0, entries: [] });
 
-const sorted = (entries: EncounterEntry[]) => [...entries].sort((a, b) => b.init - a.init || a.name.localeCompare(b.name));
+/** "Gnoll 3" belongs with "Gnoll 1" and "Gnoll 2". */
+const baseName = (x: EncounterEntry) => (x.monster ? x.name.replace(/ \d+$/, "") : x.name);
+/** Who acts together when turns are grouped: copies of a monster with the same initiative; everyone else alone. */
+export const turnGroup = (x: EncounterEntry | undefined) => (x?.monster ? `${baseName(x)}|${x.init}` : x?.key ?? "");
+// Highest initiative first; copies of a monster stay side by side, in number order (2 before 10).
+const sorted = (entries: EncounterEntry[]) => [...entries].sort((a, b) => b.init - a.init || baseName(a).localeCompare(baseName(b)) || a.name.localeCompare(b.name, undefined, { numeric: true }));
 
 /** Add or update someone's initiative, keeping whoever's turn it is still current. */
 export function upsert(e: Encounter, entry: EncounterEntry): Encounter {
@@ -36,7 +43,7 @@ export function upsert(e: Encounter, entry: EncounterEntry): Encounter {
   const entries = sorted([...e.entries.filter((x) => x.key !== entry.key), entry]);
   const turn = e.active && e.started && current ? Math.max(0, entries.findIndex((x) => x.key === current)) : 0;
   return { active: true, started: e.active && e.started, round: e.active ? e.round : 1, turn, entries,
-    turnAt: e.active && e.turnAt ? e.turnAt : Date.now(), ...(e.timer ? { timer: e.timer } : {}) };
+    turnAt: e.active && e.turnAt ? e.turnAt : Date.now(), ...(e.timer ? { timer: e.timer } : {}), ...(e.groupTurns ? { groupTurns: true } : {}) };
 }
 
 export function removeEntry(e: Encounter, key: string): Encounter {
@@ -47,14 +54,32 @@ export function removeEntry(e: Encounter, key: string): Encounter {
   return { ...e, entries, turn, active: entries.length > 0 };
 }
 
-/** Next turn; wraps to a new round. */
+/** Next turn; wraps to a new round. With grouped turns, a group of monsters is one step (landing on its first). */
 export function advance(e: Encounter, dir: 1 | -1 = 1): Encounter {
   if (!e.entries.length) return e;
-  let turn = e.turn + dir;
-  let round = e.round;
-  if (turn >= e.entries.length) { turn = 0; round += 1; }
-  if (turn < 0) { turn = e.entries.length - 1; round = Math.max(1, round - 1); }
+  const n = e.entries.length;
+  let turn = e.turn, round = e.round;
+  const step = () => {
+    turn += dir;
+    if (turn >= n) { turn = 0; round += 1; }
+    if (turn < 0) { turn = n - 1; round = Math.max(1, round - 1); }
+  };
+  const from = turnGroup(e.entries[e.turn]);
+  step();
+  if (e.groupTurns) {
+    // Forward: past the rest of this group. Back: to the start of the previous group.
+    for (let i = 0; i < n && turnGroup(e.entries[turn]) === from && dir === 1; i++) step();
+    if (dir === -1) { const g = turnGroup(e.entries[turn]); while (turn > 0 && turnGroup(e.entries[turn - 1]) === g && g !== from) turn -= 1; }
+  }
   return { ...e, turn, round, started: true, turnAt: Date.now() };
+}
+/** Everyone acting now: the current entry, and with grouped turns the rest of its group. */
+export function actingNow(e: Encounter): EncounterEntry[] {
+  const cur = e.active ? e.entries[e.turn] : undefined;
+  if (!cur) return [];
+  if (!e.groupTurns || !cur.monster) return [cur];
+  const g = turnGroup(cur);
+  return e.entries.filter((x) => turnGroup(x) === g);
 }
 
 export const current = (e: Encounter) => (e.active ? e.entries[e.turn] : undefined);

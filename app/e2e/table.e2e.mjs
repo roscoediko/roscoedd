@@ -327,6 +327,34 @@ await part("Session zero", async () => {
   await D.screenshot({ path: join(shots, "15-join-sheet.png"), fullPage: true });
 });
 
+await part("Combat speed-ups", async () => {
+  await api("/encounter", dm.token, "POST", { op: "end" });
+  await D.goto(`${B}/#/battle`);
+  await D.locator("button", { hasText: "Everyone roll initiative" }).click();
+  const call0 = P[0].locator(".init-call");
+  check("Everyone roll initiative: a prompt on each player's phone", await until(() => call0.isVisible(), 8000) && await until(() => P[1].locator(".init-call").isVisible()));
+  await call0.locator("button", { hasText: /^Roll$/ }).click();
+  await P[0].locator("button", { hasText: "Roll for me" }).click();
+  await P[0].locator("button", { hasText: "Done" }).click().catch(() => {});
+  check("tapping Roll puts the hero in the turn order (and the prompt goes)", await until(async () => (await api("/encounter", dm.token)).encounter.entries.some((x) => x.characterId === players[0].hero.id), 8000) && await until(async () => !(await call0.isVisible())));
+  await D.locator("button", { hasText: "Roll for the rest" }).click();
+  check("Roll for the rest: everyone else joins too", await until(async () => players.every(async () => true) && (await api("/encounter", dm.token)).encounter.entries.filter((x) => x.characterId).length === 3, 8000));
+  const gnoll = { name: "Gnoll Raider", level: 3, grade: "normal", type: "Humanoid", hp: 20, ac: 12, attacks: [{ name: "Spear", bonus: 4, damage: "1d8+2", reach: 5 }], saves: 0, dc: 13, initBonus: 0, features: [] };
+  await api("/encounter", dm.token, "POST", { op: "addMonsters", def: gnoll, count: 3, hidden: false });
+  await D.locator("label", { hasText: "Group identical monsters" }).locator("input").check();
+  // Step to the gnolls' turn.
+  for (let i = 0; i < 6; i++) { const e = (await api("/encounter", dm.token)).encounter; if (e.entries[e.turn]?.monster) break; await api("/encounter", dm.token, "POST", { op: "next" }); }
+  check("grouped: the DM runs all three gnolls on one turn", await until(() => D.locator(".group-note", { hasText: "Gnoll Raider ×3" }).isVisible(), 8000) && (await D.locator(".battle-main .card", { hasText: "Gnoll Raider" }).count()) >= 3);
+  await D.screenshot({ path: join(shots, "17-grouped-turn.png") });
+  // Step to Zuni's turn: their sheet says what they can still do.
+  for (let i = 0; i < 6; i++) { const e = (await api("/encounter", dm.token)).encounter; if (e.entries[e.turn]?.characterId === players[0].hero.id) break; await api("/encounter", dm.token, "POST", { op: "next" }); }
+  await P[0].goto(`${B}/#/c/${players[0].hero.id}/combat`);
+  const help = P[0].locator(".what-can-i-do");
+  check("on their turn, 'What can I do?' is open with their move and options", await until(() => help.locator("details[open]").isVisible(), 8000) && /Move up to \d+ ft/.test(await help.innerText()) && /Attack: /.test(await help.innerText()));
+  await P[0].screenshot({ path: join(shots, "18-what-can-i-do.png"), fullPage: true });
+  await api("/encounter", dm.token, "POST", { op: "end" });
+});
+
 await part("Tonight: the DM's prep page", async () => {
   await api("/campaigns", dm.token, "POST", { plan: "burning-blade" }); // a planned campaign (the table moves to it)
   await wait(3000); // every screen reloads into the new campaign

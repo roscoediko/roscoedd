@@ -3,6 +3,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import {
+  actingNow,
   areaOfMonsterFeature,
   buildMonster, conditionInfo, CONDITIONS, derive, exampleMonsters, roll,
   type Character, type EncounterEntry, type Grade, type MonsterAttack, type MonsterDef, type PremadeEncounter,
@@ -25,13 +26,19 @@ export function Battle({ ctx }: { ctx: Ctx }) {
   const e = ctx.encounter;
   const [selected, setSelected] = useState<string | null>(null);
   const [error, setError] = useState("");
+  // Ticks at once; the server's copy follows.
+  const [groupOn, setGroupOn] = useState(!!e?.groupTurns);
+  useEffect(() => { setGroupOn(!!e?.groupTurns); }, [e?.groupTurns]);
   const [loot, setLoot] = useState<{ sources: ReturnType<typeof lootSources>; party: string[] } | null>(null);
   const op = async (body: Record<string, unknown>) => {
     try { await call("/encounter", "POST", body); setError(""); return true; } catch (err) { setError((err as Error).message); return false; }
   };
   if (ctx.account.role !== "dm") return <p className="muted">The battle screen is for the DM.</p>;
   const entries = e?.entries ?? [];
+  const acting = e ? actingNow(e) : [];
   const sel = entries.find((x) => x.key === selected) ?? (e?.active ? entries[e.turn] : undefined);
+  // With grouped turns, a group of monsters acts together: show all of them (unless the DM picked someone).
+  const group = !selected && acting.length > 1 ? acting : null;
   const character = sel?.characterId ? ctx.characters.find((c) => c.id === sel.characterId) : undefined;
 
   return (
@@ -47,9 +54,18 @@ export function Battle({ ctx }: { ctx: Ctx }) {
           )}
         </div>
         <ol className="order">
-          {entries.map((x, i) => <OrderRow key={x.key} ctx={ctx} x={x} now={!!e?.active && i === e.turn} picked={sel?.key === x.key} onPick={() => setSelected(x.key)} />)}
+          {entries.map((x, i) => <OrderRow key={x.key} ctx={ctx} x={x} now={!!e?.active && (i === e.turn || acting.some((y) => y.key === x.key))} picked={sel?.key === x.key} onPick={() => setSelected(x.key)} />)}
         </ol>
         {!entries.length && <p className="muted small">Add monsters below. Players join by tapping Roll initiative.</p>}
+        <div className="row wrap speed-row">
+          <button className="small" title="A prompt on each player's phone whose hero isn't in the fight yet" onClick={async () => {
+            try { const r = await call<{ asked: string[] }>("/encounter", "POST", { op: "callInitiative" }); setError(r.asked.length ? "" : "Everyone in the party has already rolled."); } catch (err) { setError((err as Error).message); }
+          }}>📣 Everyone roll initiative</button>
+          <button className="small ghost" title="Roll for heroes who haven't yet (players who are away)" onClick={() => op({ op: "rollMissing" })}>🎲 Roll for the rest</button>
+          <label className="check small" title="Copies of the same monster (one initiative) act as one turn: you run them together">
+            <input type="checkbox" checked={groupOn} onChange={(ev) => { setGroupOn(ev.target.checked); void op({ op: "groupTurns", on: ev.target.checked }); }} /> Group identical monsters
+          </label>
+        </div>
         <div className="row wrap">
           {e?.active && (
             <button className="ghost" onClick={async () => {
@@ -70,7 +86,12 @@ export function Battle({ ctx }: { ctx: Ctx }) {
       </section>
 
       <div className="battle-main">
-        {sel?.monster && <MonsterPanel ctx={ctx} x={sel} op={op} />}
+        {group ? (
+          <>
+            <p className="small muted group-note">This turn: <strong>{acting[0].name.replace(/ \d+$/, "")} ×{acting.length}</strong>, together.</p>
+            {group.map((x) => <MonsterPanel key={x.key} ctx={ctx} x={x} op={op} />)}
+          </>
+        ) : sel?.monster && <MonsterPanel ctx={ctx} x={sel} op={op} />}
         {character && <PlayerPanel ctx={ctx} c={character} />}
         {!sel && <section className="card"><p className="muted">Pick someone in the turn order to see them here.</p></section>}
         <AddMonsters ctx={ctx} op={op} />
