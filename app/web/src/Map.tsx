@@ -7,7 +7,7 @@ import { WeatherLayer } from "./MapWeather";
 import { areaSummary, startCast, usePendingCast } from "./areaCast";
 import { ItemInfoButton } from "./ItemInfo";
 import {
-  AURA_COLORS, AURA_SIZES, STOCK_MAPS, PROPS, PROP_CATEGORIES, prop as propOf, searchProps, snapAngle, ROOM_KINDS, roomKind, WEATHER_KINDS, burnKey, burnText, conditionInfo, derive, distance3d, monsterFamily, distanceFeet, fogged, inArea, LIGHTS, lightPreset, simplify, tokenSeen, distToSegment, LAYERS, leavesReach, sceneSquares, templateCells, TEMPLATE_KINDS, tokenFogged, tokensInTemplate, TOKEN_COLORS,
+  AURA_COLORS, AURA_SIZES, STOCK_MAPS, PROPS, PROP_CATEGORIES, prop as propOf, searchProps, snapAngle, ROOM_KINDS, roomKind, FLOOR_TILES, WALL_STYLES, floorTile, TILE_SQUARES, WALL_THICKNESS, WEATHER_KINDS, burnKey, burnText, conditionInfo, derive, distance3d, monsterFamily, distanceFeet, fogged, inArea, LIGHTS, lightPreset, simplify, tokenSeen, distToSegment, LAYERS, leavesReach, sceneSquares, templateCells, TEMPLATE_KINDS, tokenFogged, tokensInTemplate, TOKEN_COLORS,
   type Layer, type SceneView, type Template, type TemplateKind, type TokenView,
 } from "@azeroth/rules";
 import { call, mediaUrl, tableEvents, uploadPicture } from "./api";
@@ -234,6 +234,9 @@ function Board({ ctx, scene: full, run, onError, screen, aligning, onAligned }: 
   const [wallMode, setWallMode] = useState<"wall" | "door" | "erase">("wall");
   const [snapWalls, setSnapWalls] = useState(true);
   const [wallDraft, setWallDraft] = useState<{ a: Pt; b: Pt; door: boolean } | null>(null);
+  // What new walls look like: nothing extra on a painted map (its walls are in the picture), stone on a plain one.
+  const [wallLook, setWallLook] = useState<string | null>(null);
+  const wallLookNow = wallLook ?? (full.image ? "" : "stone");
   const [penColor, setPenColor] = useState("#f1c40f");
   const [penWidth, setPenWidth] = useState(0.1);
   const [penErase, setPenErase] = useState(false);
@@ -308,13 +311,14 @@ function Board({ ctx, scene: full, run, onError, screen, aligning, onAligned }: 
   useEffect(() => { setMoved({}); setSized({}); setTurned({}); }, [scene]);
   const [library, setLibrary] = useState(false);
   // Furnish a room: the kind being drawn, the rectangle being dragged, and the last room made (to shuffle or clear).
-  const [roomPlan, setRoomPlan] = useState<{ kind: string; walls: boolean } | null>(null);
+  const [roomPlan, setRoomPlan] = useState<{ kind: string; walls: boolean; floor: boolean } | null>(null);
   const [roomRect, setRoomRect] = useState<{ a: Pt; b: Pt } | null>(null);
-  const [lastRoom, setLastRoom] = useState<{ roomId: string; kind: string; walls: boolean; rect: { x: number; y: number; w: number; h: number }; placed: number } | null>(null);
-  const furnish = async (kind: string, rect: { x: number; y: number; w: number; h: number }, walls: boolean, roomId?: string) => {
+  const [floorPlan, setFloorPlan] = useState<string | null>(null);
+  const [lastRoom, setLastRoom] = useState<{ roomId: string; kind: string; walls: boolean; floor: boolean; rect: { x: number; y: number; w: number; h: number }; placed: number } | null>(null);
+  const furnish = async (kind: string, rect: { x: number; y: number; w: number; h: number }, walls: boolean, floor: boolean, roomId?: string) => {
     try {
-      const r = await call<{ roomId: string; placed: number; room: { x: number; y: number; w: number; h: number } }>("/vtt", "POST", { op: "furnishRoom", sceneId: scene.id, kind, ...rect, walls, roomId });
-      setLastRoom({ roomId: r.roomId, kind, walls, rect: r.room, placed: r.placed });
+      const r = await call<{ roomId: string; placed: number; room: { x: number; y: number; w: number; h: number } }>("/vtt", "POST", { op: "furnishRoom", sceneId: scene.id, kind, ...rect, walls, floor, roomId });
+      setLastRoom({ roomId: r.roomId, kind, walls, floor, rect: r.room, placed: r.placed });
       setSelected(null);
     } catch (err) { onError((err as Error).message); }
   };
@@ -499,7 +503,7 @@ function Board({ ctx, scene: full, run, onError, screen, aligning, onAligned }: 
     const start = { x: e.clientX, y: e.clientY };
     const at = toSquares(e.clientX, e.clientY);
     if (casting) { gesture.current = { kind: "cast", start, startView: viewRef.current, moved: false }; setCastAt(at); return; }
-    if (roomPlan && dm) {
+    if ((roomPlan || floorPlan) && dm) {
       // Drawing a room to furnish: whole squares, from where you press to where you let go.
       const a = { x: Math.floor(at.x), y: Math.floor(at.y) };
       gesture.current = { kind: "room", start, startView: viewRef.current, moved: true };
@@ -755,7 +759,7 @@ function Board({ ctx, scene: full, run, onError, screen, aligning, onAligned }: 
     }
     if (gs.kind === "wall") {
       if (wallDraft && Math.hypot(wallDraft.a.x - wallDraft.b.x, wallDraft.a.y - wallDraft.b.y) > 0.1)
-        run({ op: "addWalls", sceneId: scene.id, walls: [{ a: wallDraft.a, b: wallDraft.b, door: wallDraft.door }] });
+        run({ op: "addWalls", sceneId: scene.id, walls: [{ a: wallDraft.a, b: wallDraft.b, door: wallDraft.door }], ...(wallLookNow ? { style: wallLookNow } : {}) });
       setWallDraft(null);
       return;
     }
@@ -777,11 +781,15 @@ function Board({ ctx, scene: full, run, onError, screen, aligning, onAligned }: 
       return;
     }
     if (gs.kind === "room") {
-      if (roomRect && roomPlan) {
+      if (roomRect && floorPlan) {
+        const x = Math.min(roomRect.a.x, roomRect.b.x), y = Math.min(roomRect.a.y, roomRect.b.y);
+        const rect = { x, y, w: Math.abs(roomRect.a.x - roomRect.b.x) + 1, h: Math.abs(roomRect.a.y - roomRect.b.y) + 1 };
+        op({ op: "addFloor", sceneId: scene.id, tile: floorPlan, ...rect }).catch((err) => onError((err as Error).message));
+      } else if (roomRect && roomPlan) {
         const x = Math.min(roomRect.a.x, roomRect.b.x), y = Math.min(roomRect.a.y, roomRect.b.y);
         const rect = { x, y, w: Math.abs(roomRect.a.x - roomRect.b.x) + 1, h: Math.abs(roomRect.a.y - roomRect.b.y) + 1 };
         if (rect.w < 3 || rect.h < 3) onError("Drag out a room at least 3 × 3 squares.");
-        else { furnish(roomPlan.kind, rect, roomPlan.walls); setRoomPlan(null); }
+        else { furnish(roomPlan.kind, rect, roomPlan.walls, roomPlan.floor); setRoomPlan(null); }
       }
       setRoomRect(null);
       return;
@@ -899,7 +907,7 @@ function Board({ ctx, scene: full, run, onError, screen, aligning, onAligned }: 
     const k = e.key.toLowerCase();
     if (tools[k]) { setTool(tools[k]); return; }
     if (e.key === "Escape" && casting) { startCast(null); return; }
-    if (e.key === "Escape" && roomPlan) { setRoomPlan(null); setRoomRect(null); return; }
+    if (e.key === "Escape" && (roomPlan || floorPlan)) { setRoomPlan(null); setFloorPlan(null); setRoomRect(null); return; }
     if (e.key === "Escape") { setSelected(null); setMulti([]); setRuler(null); setBoxSel(null); setDrawer(null); return; }
     if (e.key === "+" || e.key === "=") { zoomAt(1.25); return; }
     if (e.key === "-" || e.key === "_") { zoomAt(1 / 1.25); return; }
@@ -974,6 +982,26 @@ function Board({ ctx, scene: full, run, onError, screen, aligning, onAligned }: 
             pointerEvents: dm && editLayer !== "map" ? "auto" : "none" }}
           onPointerDown={(e) => onDown(e, t)} onPointerUp={(e) => { e.stopPropagation(); onUp(e, t); }} title={`${t.name}: ${t.light?.bright ?? 0}/${t.light?.dim ?? 0} ft`}>
           {t.light?.flicker ? "🔥" : "✦"}
+        </div>
+      );
+    }
+    if (t.kind === "overlay" && t.floor) {
+      // A floor: its tile repeated across the rectangle, lined up with the grid so patches meet without a seam.
+      const at = tokenAt(t);
+      const p = toPx(at);
+      const size = sized[t.id] ?? { w: t.w ?? 1, h: t.h ?? 1 };
+      const interactive = dm && t.layer === editLayer;
+      return (
+        <div key={t.id} data-floor={t.floor}
+          className={`overlay-pic floor-pic ${selected === t.id ? "sel" : ""} ${t.locked ? "locked" : ""} ${canDrag(t) ? "draggable" : ""} ${t.layer === "gm" ? "layer-gm" : ""}`}
+          style={{ left: p.x, top: p.y, width: size.w * g.size, height: size.h * g.size, pointerEvents: interactive ? "auto" : "none", opacity: t.opacity ?? 1,
+            backgroundImage: `url(/art/tiles/${t.floor}.webp)`, backgroundSize: `${TILE_SQUARES * g.size}px ${TILE_SQUARES * g.size}px`,
+            backgroundPosition: `${-at.x * g.size}px ${-at.y * g.size}px` }}
+          onPointerDown={(e) => onDown(e, t)} onPointerUp={(e) => { e.stopPropagation(); onUp(e, t); }}
+          title={dm ? t.name : undefined}>
+          {interactive && selected === t.id && !t.locked && (
+            <span className="resize-handle" style={{ width: 22 / view.z, height: 22 / view.z, right: -10 / view.z, bottom: -10 / view.z }} onPointerDown={(e) => onResizeDown(e, t)} onPointerUp={(e) => { e.stopPropagation(); onUp(e); }} title="Drag to resize (hold Shift to change the shape)" />
+          )}
         </div>
       );
     }
@@ -1108,6 +1136,10 @@ function Board({ ctx, scene: full, run, onError, screen, aligning, onAligned }: 
               <button className={wallMode === "erase" ? "on" : ""} onClick={() => setWallMode("erase")} title="Tap a wall to remove it">Erase</button>
             </span>
             <label className="row small"><input type="checkbox" checked={snapWalls} onChange={(e) => setSnapWalls(e.target.checked)} /> Snap</label>
+            <select value={wallLookNow} onChange={(e) => setWallLook(e.target.value)} aria-label="Wall look" title="What new walls look like to everyone">
+              <option value="">Invisible (in the picture)</option>
+              {WALL_STYLES.map((w) => <option key={w.id} value={w.id}>{w.name}</option>)}
+            </select>
             <label className="row small"><input type="checkbox" checked={!!scene.vision?.enabled} onChange={(e) => run({ op: "vision", sceneId: scene.id, enabled: e.target.checked })} /> Vision on</label>
             <label className="row small" title="Everyone sees what any party member sees"><input type="checkbox" checked={scene.vision?.shared !== false} onChange={(e) => run({ op: "vision", sceneId: scene.id, shared: e.target.checked })} /> Shared vision</label>
             {scene.image && <button className="small" onClick={() => {
@@ -1213,6 +1245,7 @@ function Board({ ctx, scene: full, run, onError, screen, aligning, onAligned }: 
           {tokens.filter((t) => t.layer === "map").map((t) => renderToken(t))}
           <DrawingsLayer scene={scene} drawings={(scene.drawings ?? []).filter((d) => d.layer === "map")} />
           {g.show && <GridLines scene={scene} />}
+          <WallArt scene={scene} />
           {tokens.filter((t) => t.layer !== "map" && t.aura).map(renderAura)}
           {tokens.filter((t) => t.layer !== "map").map((t) => renderToken(t))}
           <DrawingsLayer scene={scene} drawings={(scene.drawings ?? []).filter((d) => d.layer !== "map")} />
@@ -1255,7 +1288,7 @@ function Board({ ctx, scene: full, run, onError, screen, aligning, onAligned }: 
               const w = Math.abs(roomRect.a.x - roomRect.b.x) + 1, h = Math.abs(roomRect.a.y - roomRect.b.y) + 1;
               const p = toPx({ x, y });
               return <g className="room-draft"><rect x={p.x} y={p.y} width={w * g.size} height={h * g.size} />
-                <text x={p.x + 6} y={p.y + 18 / view.z} style={{ fontSize: 14 / view.z }}>{roomKind(roomPlan?.kind ?? "")?.name} · {w} × {h}</text></g>;
+                <text x={p.x + 6} y={p.y + 18 / view.z} style={{ fontSize: 14 / view.z }}>{floorPlan ? `${floorTile(floorPlan)?.name} floor` : roomKind(roomPlan?.kind ?? "")?.name} · {w} × {h}</text></g>;
             })()}
             {ruler && <RulerLine scene={scene} a={ruler.a} b={ruler.b} />}
             {Object.entries(remoteRulers).map(([who, r]) => <RulerLine key={who} scene={scene} a={r.a} b={r.b} who={who} />)}
@@ -1361,7 +1394,15 @@ function Board({ ctx, scene: full, run, onError, screen, aligning, onAligned }: 
         <TokenPanel ctx={ctx} scene={scene} t={selectedToken} run={run} onOpen={() => openDrawer(selectedToken)} onClose={() => setSelected(null)} />
       )}
       {drawerToken && <Drawer ctx={ctx} t={drawerToken} target={target} onClose={() => setDrawer(null)} />}
-      {dm && library && <PropLibrary onPlace={(id) => placeProp(id)} onClose={() => setLibrary(false)} onRoom={(kind, walls) => { setRoomPlan({ kind, walls }); setLibrary(false); setLastRoom(null); }} />}
+      {dm && library && <PropLibrary onPlace={(id) => placeProp(id)} onClose={() => setLibrary(false)} onRoom={(kind, walls, floor) => { setRoomPlan({ kind, walls, floor }); setFloorPlan(null); setLibrary(false); setLastRoom(null); }}
+        onFloor={(tile) => { setFloorPlan(tile); setRoomPlan(null); setLibrary(false); setLastRoom(null); }}
+        onFloorAll={(tile) => op({ op: "addFloor", sceneId: scene.id, tile, x: 0, y: 0, w: Math.ceil(sq.cols), h: Math.ceil(sq.rows) }).catch((err) => onError((err as Error).message))} />}
+      {dm && floorPlan && (
+        <div className="room-bar card">
+          <span>🧱 Drag out where the {floorTile(floorPlan)?.name.toLowerCase()} go{floorPlan.endsWith("s") ? "" : "es"} (as many patches as you like).</span>
+          <button className="small primary" onClick={() => { setFloorPlan(null); setRoomRect(null); }}>Done</button>
+        </div>
+      )}
       {dm && roomPlan && (
         <div className="room-bar card">
           <span>🏠 Drag out the {roomKind(roomPlan.kind)?.name.toLowerCase()} on the map (the door goes in the bottom wall).</span>
@@ -1371,7 +1412,7 @@ function Board({ ctx, scene: full, run, onError, screen, aligning, onAligned }: 
       {dm && !roomPlan && lastRoom && (
         <div className="room-bar card">
           <span>🏠 {roomKind(lastRoom.kind)?.name}: {lastRoom.placed} things placed.</span>
-          <button className="small" onClick={() => furnish(lastRoom.kind, lastRoom.rect, lastRoom.walls, lastRoom.roomId)} title="Lay it out again differently">🎲 Shuffle</button>
+          <button className="small" onClick={() => furnish(lastRoom.kind, lastRoom.rect, lastRoom.walls, lastRoom.floor, lastRoom.roomId)} title="Lay it out again differently">🎲 Shuffle</button>
           <button className="small danger" onClick={() => op({ op: "clearRoom", sceneId: scene.id, roomId: lastRoom.roomId }).then(() => setLastRoom(null)).catch((err) => onError((err as Error).message))}>Clear</button>
           <button className="small primary" onClick={() => setLastRoom(null)}>Done</button>
         </div>
@@ -2002,11 +2043,36 @@ export function ScreenView({ ctx }: { ctx: Ctx }) {
 }
 
 /** DM: paint a battle map from a description (the OpenAI key on the Campaign page), and make it a new map. */
+/** Walls with a look (stone, brick, timber...) drawn along their length for everyone; doors show their own picture. */
+function WallArt({ scene }: { scene: SceneView }) {
+  const g = scene.grid;
+  const walls = (scene.walls ?? []).filter((w) => w.style && !w.door);
+  if (!walls.length) return null;
+  const th = WALL_THICKNESS * g.size;
+  return (
+    <>
+      {walls.map((w) => {
+        const ax = g.offsetX + w.a.x * g.size, ay = g.offsetY + w.a.y * g.size, bx = g.offsetX + w.b.x * g.size, by = g.offsetY + w.b.y * g.size;
+        const len = Math.hypot(bx - ax, by - ay);
+        const ang = (Math.atan2(by - ay, bx - ax) * 180) / Math.PI;
+        // Each piece runs half a thickness past both ends so corners close.
+        return <div key={w.id} className="wall-art" data-style={w.style}
+          style={{ left: (ax + bx) / 2 - (len + th) / 2, top: (ay + by) / 2 - th / 2, width: len + th, height: th, transform: `rotate(${ang}deg)`,
+            backgroundImage: `url(/art/walls/${w.style}.webp)`, backgroundSize: `${th * 4}px ${th}px` }} />;
+      })}
+    </>
+  );
+}
+
 /** The prop library: search or browse, then click (or drag onto the map) to place one. */
-function PropLibrary({ onPlace, onClose, onRoom }: { onPlace: (id: string) => void; onClose: () => void; onRoom: (kind: string, walls: boolean) => void }) {
+function PropLibrary({ onPlace, onClose, onRoom, onFloor, onFloorAll }: {
+  onPlace: (id: string) => void; onClose: () => void; onRoom: (kind: string, walls: boolean, floor: boolean) => void; onFloor: (tile: string) => void; onFloorAll: (tile: string) => void;
+}) {
   const [q, setQ] = useState("");
   const [kind, setKind] = useState(ROOM_KINDS[0].id);
   const [walls, setWalls] = useState(true);
+  const [floor, setFloor] = useState(true);
+  const [tile, setTile] = useState(FLOOR_TILES[0].id);
   const [cat, setCat] = useState<string>("");
   const list = (q.trim() ? searchProps(q) : PROPS).filter((p) => !cat || p.category === cat);
   return (
@@ -2015,15 +2081,30 @@ function PropLibrary({ onPlace, onClose, onRoom }: { onPlace: (id: string) => vo
         <strong>🧰 Props ({PROPS.length})</strong>
         <button className="ghost small" onClick={onClose} aria-label="Close">✕</button>
       </div>
-      <details className="furnish">
+      <details className="furnish rooms">
         <summary>🏠 Furnish a room</summary>
         <p className="muted small">Pick a kind of room, then drag it out on the map: it fills with the right things, laid out sensibly. Shuffle for another layout.</p>
         <select value={kind} onChange={(e) => { setKind(e.target.value); setWalls(!roomKind(e.target.value)?.outdoor); }} aria-label="Kind of room">
           {ROOM_KINDS.map((k) => <option key={k.id} value={k.id}>{k.name}</option>)}
         </select>
         <p className="small muted">{roomKind(kind)?.blurb}</p>
+        <label className="row small"><input type="checkbox" checked={floor} onChange={(e) => setFloor(e.target.checked)} /> Lay its floor ({floorTile(roomKind(kind)?.floor ?? "")?.name.toLowerCase()})</label>
         <label className="row small"><input type="checkbox" checked={walls} onChange={(e) => setWalls(e.target.checked)} /> Add walls and a door</label>
-        <button className="primary small" onClick={() => onRoom(kind, walls)}>Draw the room on the map</button>
+        <button className="primary small" onClick={() => onRoom(kind, walls, floor)}>Draw the room on the map</button>
+      </details>
+      <details className="furnish floors">
+        <summary>🧱 Floors</summary>
+        <p className="muted small">Pick a floor, then drag out patches of it on the map (it repeats without a seam). Walls get a look in the Walls tool.</p>
+        <div className="floor-swatches">
+          {FLOOR_TILES.map((f) => (
+            <button key={f.id} className={`floor-swatch ${tile === f.id ? "on" : ""}`} data-tile={f.id} onClick={() => setTile(f.id)} title={f.name}
+              style={{ backgroundImage: `url(/art/tiles/${f.id}.webp)` }}><span>{f.name}</span></button>
+          ))}
+        </div>
+        <div className="row wrap">
+          <button className="primary small" onClick={() => onFloor(tile)}>Draw it on the map</button>
+          <button className="small" onClick={() => confirm(`Cover the whole map with ${floorTile(tile)?.name.toLowerCase()}?`) && onFloorAll(tile)}>Cover the whole map</button>
+        </div>
       </details>
       <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search: door, chest, trap, tent, torch…" aria-label="Search props" />
       <div className="prop-cats">

@@ -389,6 +389,12 @@ ul.chips { list-style: none; padding: 0; } ul.chips .chip { display: inline-flex
 .furnish summary { cursor: pointer; font-weight: 600; }
 .furnish select, .furnish button { margin-top: 4px; }
 .room-bar { position: absolute; left: 50%; transform: translateX(-50%); bottom: 44px; z-index: 27; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; max-width: calc(100% - 20px); }
+.floor-pic { background-repeat: repeat; }
+.wall-art { position: absolute; pointer-events: none; background-repeat: repeat-x; box-shadow: 0 0 4px rgba(0,0,0,.6); }
+.floor-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 4px; }
+.floor-swatch { height: 56px; background-size: 64px 64px; border: 2px solid transparent; border-radius: 6px; display: flex; align-items: flex-end; justify-content: center; padding: 2px; }
+.floor-swatch span { font-size: 10px; background: #1a140cc0; border-radius: 3px; padding: 0 3px; color: #f3e6c8; }
+.floor-swatch.on { border-color: var(--gold); }
 .room-draft rect { fill: rgba(240, 190, 90, .12); stroke: var(--gold); stroke-width: 3; stroke-dasharray: 10 6; }
 .room-draft text { fill: var(--gold); font-weight: 700; paint-order: stroke; stroke: #1a140c; stroke-width: 3px; }
 

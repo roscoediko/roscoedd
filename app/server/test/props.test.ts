@@ -161,7 +161,7 @@ describe("props on the map", () => {
     const roomId = lib.json.roomId;
     let s = await sceneOf();
     const mine = s.tokens.filter((t: any) => t.room === roomId);
-    expect(mine.length).toBe(lib.json.placed + 1); // and the door
+    expect(mine.length).toBe(lib.json.placed + 2); // and the door, and the floor
     expect(mine.filter((t: any) => t.prop === "bookshelf").length).toBeGreaterThanOrEqual(6);
     for (const t of mine) {
       const c = { x: t.x + t.w / 2, y: t.y + t.h / 2 };
@@ -175,7 +175,7 @@ describe("props on the map", () => {
     // Shuffle: the same room again, laid out anew, nothing left over from before.
     const again = await call("/vtt", dm, "POST", { op: "furnishRoom", sceneId: scene, kind: "library", x: 2, y: 2, w: 9, h: 7, walls: true, roomId, seed: 6 });
     s = await sceneOf();
-    expect(s.tokens.filter((t: any) => t.room === roomId).length).toBe(again.json.placed + 1);
+    expect(s.tokens.filter((t: any) => t.room === roomId).length).toBe(again.json.placed + 2);
     expect(s.walls.filter((w: any) => w.room === roomId && !w.door).length).toBe(5);
     expect(s.walls.filter((w: any) => w.room === roomId && w.door).length).toBe(1);
     // Clear takes the lot away.
@@ -206,6 +206,48 @@ describe("props on the map", () => {
     expect((await sceneOf()).tokens.length).toBeGreaterThan(before);
     expect((await call("/vtt", dm, "POST", { op: "undo", sceneId: scene })).json.undone).toMatch(/room/);
     expect((await sceneOf()).tokens.length).toBe(before);
+  });
+  it("floors: a tile laid over a rectangle on the Map layer, newer patches over older ones, all under other pictures", async () => {
+    const f1 = await call("/vtt", dm, "POST", { op: "addFloor", sceneId: scene, tile: "flagstone", x: 1, y: 1, w: 4, h: 3 });
+    expect(f1.status).toBe(200);
+    expect(f1.json.token).toMatchObject({ floor: "flagstone", kind: "overlay", layer: "map", x: 1, y: 1, w: 4, h: 3, name: "Flagstones floor" });
+    const f2 = (await call("/vtt", dm, "POST", { op: "addFloor", sceneId: scene, tile: "carpet", x: 2, y: 2, w: 2, h: 2 })).json.token;
+    expect(f2.z).toBeGreaterThan(f1.json.token.z);
+    const others = (await sceneOf()).tokens.filter((t: any) => !t.floor);
+    for (const t of others) expect(t.z ?? 0).toBeGreaterThan(f2.z);
+    // players see floors
+    expect((await sceneOf(ana)).tokens.some((t: any) => t.id === f2.id)).toBe(true);
+    // kept on the map, whole squares
+    const edge = (await call("/vtt", dm, "POST", { op: "addFloor", sceneId: scene, tile: "grass", x: 15.4, y: -3, w: 10, h: 5 })).json.token;
+    expect([edge.x, edge.y, edge.w, edge.h]).toEqual([15, 0, 5, 5]);
+    expect((await call("/vtt", dm, "POST", { op: "addFloor", sceneId: scene, tile: "nope", x: 0, y: 0, w: 2, h: 2 })).status).toBe(404);
+    expect((await call("/vtt", ana, "POST", { op: "addFloor", sceneId: scene, tile: "grass", x: 0, y: 0, w: 2, h: 2 })).status).toBe(403);
+    expect((await call("/vtt", dm, "POST", { op: "addFloor", sceneId: scene, tile: "grass", x: 0, y: 0, w: 0, h: 2 })).status).toBe(400);
+  });
+  it("walls can have a look (stone, brick...) that everyone sees; doors don't take one", async () => {
+    await call("/vtt", dm, "POST", { op: "addWalls", sceneId: scene, style: "brick", walls: [{ a: { x: 0, y: 19 }, b: { x: 4, y: 19 } }, { a: { x: 4, y: 19 }, b: { x: 5, y: 19 }, door: true }, { a: { x: 6, y: 19 }, b: { x: 8, y: 19 }, style: "timber" }, { a: { x: 9, y: 19 }, b: { x: 10, y: 19 }, style: "nonsense" }] });
+    const ws = (await sceneOf(ana)).walls.filter((w: any) => w.a.y === 19);
+    expect(ws.map((w: any) => w.style ?? null)).toEqual(["brick", null, "timber", "brick"]);
+  });
+  it("a furnished room lays its floor and its walls are made of the right stuff (unless asked not to)", async () => {
+    const r = await call("/vtt", dm, "POST", { op: "furnishRoom", sceneId: scene, kind: "crypt", x: 0, y: 0, w: 8, h: 6, walls: true, seed: 2 });
+    let s = await sceneOf();
+    const floor = s.tokens.find((t: any) => t.room === r.json.roomId && t.floor);
+    expect(floor).toMatchObject({ floor: "dungeon-stone", x: 0, y: 0, w: 8, h: 6, layer: "map" });
+    expect(s.walls.filter((w: any) => w.room === r.json.roomId && !w.door).every((w: any) => w.style === "dungeon")).toBe(true);
+    // shuffling doesn't pile up floors
+    await call("/vtt", dm, "POST", { op: "furnishRoom", sceneId: scene, kind: "crypt", x: 0, y: 0, w: 8, h: 6, walls: true, roomId: r.json.roomId });
+    s = await sceneOf();
+    expect(s.tokens.filter((t: any) => t.room === r.json.roomId && t.floor).length).toBe(1);
+    // no floor if asked, another floor or wall look if asked
+    const r2 = await call("/vtt", dm, "POST", { op: "furnishRoom", sceneId: scene, kind: "library", x: 10, y: 10, w: 6, h: 6, walls: true, floor: false, wallStyle: "brick" });
+    s = await sceneOf();
+    expect(s.tokens.some((t: any) => t.room === r2.json.roomId && t.floor)).toBe(false);
+    expect(s.walls.filter((w: any) => w.room === r2.json.roomId && !w.door).every((w: any) => w.style === "brick")).toBe(true);
+    const r3 = await call("/vtt", dm, "POST", { op: "furnishRoom", sceneId: scene, kind: "library", x: 10, y: 0, w: 6, h: 6, floor: "marble" });
+    expect((await sceneOf()).tokens.find((t: any) => t.room === r3.json.roomId && t.floor).floor).toBe("marble");
+    // the pictures are served
+    for (const u of ["/art/tiles/dungeon-stone.webp", "/art/walls/dungeon.webp"]) expect((await fetch(base + u)).status).toBe(200);
   });
   it("undo takes a placed prop back off", async () => {
     const before = (await sceneOf()).tokens.length;

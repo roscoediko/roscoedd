@@ -14,6 +14,8 @@ export interface Wall {
   locked?: boolean;
   /** Drawn by "Furnish a room" round its room. */
   room?: string;
+  /** What everyone sees along it (tiles.ts: stone, brick, timber...); none for walls the map picture already shows. */
+  style?: string;
 }
 
 /** A light, in feet (a torch: 20 bright, then 20 dim), with its colour and whether it flickers like a flame. */

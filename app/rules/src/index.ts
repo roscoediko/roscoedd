@@ -29,6 +29,7 @@ export * from "./turnHelp";
 export * from "./stockMaps";
 export * from "./props";
 export * from "./rooms";
+export * from "./tiles";
 export * from "./professions";
 export * from "./materials";
 export * from "./bags";

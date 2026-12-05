@@ -533,10 +533,10 @@ await part("Furnish a room", async () => {
   await D.keyboard.press("Escape");
   const lib = D.locator("button", { hasText: "🧰 Props" });
   if (!(await D.locator(".prop-library").isVisible())) await lib.click();
-  await D.locator(".furnish summary").click();
+  await D.locator(".rooms summary").click();
   await D.locator("select[aria-label='Kind of room']").selectOption("library");
-  check("the room picker describes the room", /Bookshelves/.test(await D.locator(".furnish").innerText()));
-  await D.locator(".furnish button", { hasText: "Draw the room on the map" }).click();
+  check("the room picker describes the room", /Bookshelves/.test(await D.locator(".rooms").innerText()));
+  await D.locator(".rooms button", { hasText: "Draw the room on the map" }).click();
   check("…then asks you to drag it out on the map", await until(() => D.locator(".room-bar", { hasText: "Drag out the library" }).isVisible()));
   // Drag out a 6 × 5 room from square (1,1) on the board.
   const world = D.locator(".world");
@@ -555,6 +555,7 @@ await part("Furnish a room", async () => {
     return ts.filter((t) => t.prop === "bookshelf").length >= 4 && ts.some((t) => t.prop === "chair") && ts.some((t) => t.prop === "wooden-door" && t.wallId);
   }, 8000), (await roomTokens()).map((t) => t.prop).join(","));
   check("…with walls round it", (await sceneNow()).walls.filter((w) => w.room && !w.door).length === 5);
+  check("…a wooden floor under it and stone walls you can see", await until(async () => await D.locator(".floor-pic[data-floor='wood-planks']").isVisible() && (await D.locator(".wall-art[data-style='stone']").count()) === 5));
   check("everything sits inside the room", (await roomTokens()).every((t) => { const c = { x: t.x + t.w / 2, y: t.y + t.h / 2 }; return c.x >= 1 && c.x <= 10 && c.y >= 1 && c.y <= 7; }));
   const bar = D.locator(".room-bar", { hasText: "Library" });
   check("a bar offers Shuffle, Clear and Done", await until(() => bar.isVisible()) && await bar.locator("button", { hasText: "Shuffle" }).isVisible());
@@ -570,10 +571,10 @@ await part("Furnish a room", async () => {
   check("Clear takes the room away, walls and all", await until(async () => (await roomTokens()).length === 0 && !(await sceneNow()).walls.some((w) => w.room), 8000));
   // Another kind: a tavern, no walls.
   if (!(await D.locator(".prop-library").isVisible())) await lib.click();
-  if (!(await D.locator("select[aria-label='Kind of room']").isVisible())) await D.locator(".furnish summary").click();
+  if (!(await D.locator("select[aria-label='Kind of room']").isVisible())) await D.locator(".rooms summary").click();
   await D.locator("select[aria-label='Kind of room']").selectOption("tavern");
-  await D.locator(".furnish label", { hasText: "Add walls" }).locator("input").uncheck();
-  await D.locator(".furnish button", { hasText: "Draw the room on the map" }).click();
+  await D.locator(".rooms label", { hasText: "Add walls" }).locator("input").uncheck();
+  await D.locator(".rooms button", { hasText: "Draw the room on the map" }).click();
   await D.mouse.move(a.x, a.y); await D.mouse.down(); await D.mouse.move(b.x, b.y, { steps: 8 }); await D.mouse.up();
   check("a tavern gets its bar and tables with stools; without walls none are drawn", await until(async () => {
     const ts = await roomTokens();
@@ -581,6 +582,48 @@ await part("Furnish a room", async () => {
   }, 8000), (await roomTokens()).map((t) => t.prop).join(",") + " " + (await D.locator(".room-bar").allInnerTexts()).join("|"));
   await D.locator(".room-bar button", { hasText: "Done" }).click();
   check("Done keeps it (the things stay ordinary props)", await until(async () => !(await D.locator(".room-bar").isVisible()) && (await roomTokens()).length > 5));
+});
+
+await part("Floors and wall looks", async () => {
+  const sc = (await api("/vtt", dm.token)).vtt.activeScene;
+  const sceneNow = async () => (await api("/vtt", dm.token)).vtt.scenes.find((x) => x.id === sc);
+  if (await D.locator(".room-bar button", { hasText: "Done" }).isVisible()) await D.locator(".room-bar button", { hasText: "Done" }).click();
+  const lib = D.locator("button", { hasText: "🧰 Props" });
+  if (!(await D.locator(".prop-library").isVisible())) await lib.click();
+  await D.locator(".floors summary").click();
+  check("the floor picker shows every floor as a swatch", (await D.locator(".floor-swatch").count()) >= 15);
+  await D.locator(".floor-swatch[data-tile='cobblestone']").click();
+  await D.locator(".floors button", { hasText: "Draw it on the map" }).click();
+  check("…then asks you to drag out patches", await until(() => D.locator(".room-bar", { hasText: "cobblestones" }).isVisible()));
+  const world = D.locator(".world");
+  const wb = await world.boundingBox();
+  const sz = wb.width / 16;
+  const at = (x, y) => ({ x: wb.x + (x + 0.5) * sz, y: wb.y + (y + 0.5) * sz });
+  for (const [a, b] of [[at(11, 1), at(14, 3)], [at(11, 4), at(12, 5)]]) {
+    await D.mouse.move(a.x, a.y); await D.mouse.down(); await D.mouse.move(b.x, b.y, { steps: 6 }); await D.mouse.up();
+  }
+  const cobbles = async () => (await sceneNow()).tokens.filter((t) => t.floor === "cobblestone");
+  check("each drag lays a patch of floor (two patches)", await until(async () => (await cobbles()).length === 2, 6000), JSON.stringify((await cobbles()).map((t) => [t.x, t.y, t.w, t.h])));
+  check("…sized to the squares dragged over", (await cobbles()).some((t) => t.x === 11 && t.y === 1 && t.w === 4 && t.h === 3));
+  check("…and drawn on the map, repeating", await until(async () => (await D.locator(".floor-pic[data-floor='cobblestone']").count()) === 2) &&
+    /tiles\/cobblestone/.test(await D.locator(".floor-pic[data-floor='cobblestone']").first().evaluate((el) => getComputedStyle(el).backgroundImage)));
+  await D.locator(".room-bar button", { hasText: "Done" }).click();
+  // A wall with a look, from the Walls tool.
+  await D.locator(".map-tools button", { hasText: "Walls" }).click();
+  check("on a plain map new walls are stone by default", (await D.locator("select[aria-label='Wall look']").inputValue()) === "stone");
+  await D.locator("select[aria-label='Wall look']").selectOption("brick");
+  const w0 = at(11, 7), w1 = at(15, 7);
+  await D.mouse.move(w0.x - sz / 2, w0.y - sz / 2); await D.mouse.down(); await D.mouse.move(w1.x - sz / 2, w1.y - sz / 2, { steps: 6 }); await D.mouse.up();
+  check("drawing a wall gives it that look", await until(async () => (await sceneNow()).walls.some((w) => w.style === "brick"), 6000));
+  check("…drawn as brick on the map", await until(() => D.locator(".wall-art[data-style='brick']").isVisible()));
+  await D.locator(".map-tools button", { hasText: "Move" }).click();
+  await wait(500);
+  await D.screenshot({ path: join(shots, "27-floors-walls.png") });
+  const Pm = P[0];
+  await Pm.goto(`${B}/#/map`);
+  await Pm.reload();
+  check("players see the floors and the walls' looks", await until(async () => (await Pm.locator(".floor-pic[data-floor='cobblestone']").count()) === 2 && await Pm.locator(".wall-art[data-style='brick']").isVisible() && await Pm.locator(".floor-pic[data-floor='wood-planks'], .floor-pic").first().isVisible(), 10000));
+  await Pm.screenshot({ path: join(shots, "28-floors-player.png") });
 });
 
 await part("No page errors", async () => { check("no uncaught errors in the browser", errors.length === 0, errors.slice(0, 3).join(" | ")); });

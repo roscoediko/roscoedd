@@ -4,7 +4,7 @@
 import { createReadStream, existsSync, readFileSync, statSync } from "node:fs";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { extname, join } from "node:path";
-import { inArea, mountedSpeed, stockMap, prop as propOf, propImage, propDoorLine, snapAngle, roomKind, furnishRoom, roomWalls, type Prop,
+import { inArea, mountedSpeed, stockMap, prop as propOf, propImage, propDoorLine, snapAngle, roomKind, furnishRoom, roomWalls, floorTile, wallStyle, type Prop,
   defaultGrid, builtInMonsterArt, derive, distanceFeet, diagonals, placeToken, spawn, upsert, exploreFrom, sceneViewers, sightActive, LAYERS, simplify, wallBetween, LIGHTS, type Pt, type Wall, sceneFor, raceSpeed, TEMPLATE_KINDS, current, overlaySize, snap, snapOverlay, TOKEN_COLORS, tokensForEncounter, vttView, freeSquares, monsterFamily, cleanAura, cleanWeather, burnKey, LIGHT_BURN, type Light,
   areaOfAbility, areaOfBoon, areaOfMonsterFeature, resolveArea, useAbility, continueChannel, placeTotem, takeDamage, heal, toggleCondition, boonRank, findBoon, tokensInTemplate, type AreaSpell, type AreaTarget,
   type Character, type Encounter, type Template, type GameData, type Layer, type Scene, type Token, type VttState,
@@ -17,7 +17,7 @@ const NO_UNDO = new Set(["time", "fog-noop", "activate", "sendPlayer", "saveSetu
 const UNDO_LABEL: Record<string, string> = {
   move: "moving a token", moveMany: "moving tokens", addToken: "adding a token", updateToken: "changing a token", removeToken: "removing a token",
   addWalls: "adding walls", removeWall: "removing a wall", clearWalls: "clearing walls", fog: "fog", addLight: "placing a light",
-  createStockScene: "a new map", placeProp: "placing a prop", furnishRoom: "furnishing a room", clearRoom: "clearing a room", addZone: "a lighting zone", removeZone: "removing a zone", removeZoneAt: "removing a zone", clearZones: "clearing zones", updateScene: "map and grid", vision: "vision settings",
+  createStockScene: "a new map", placeProp: "placing a prop", furnishRoom: "furnishing a room", addFloor: "laying a floor", clearRoom: "clearing a room", addZone: "a lighting zone", removeZone: "removing a zone", removeZoneAt: "removing a zone", clearZones: "clearing zones", updateScene: "map and grid", vision: "vision settings",
   placeEncounter: "placing the fight", addParty: "placing the party", clearMonsters: "clearing monsters", clearTemplates: "clearing areas",
   clearDrawings: "clearing drawings", elevate: "a token's height", aura: "an aura", weather: "the weather", forgetExplored: "forgetting explored areas", deleteScene: "deleting a map",
 };
@@ -160,6 +160,17 @@ export function createVtt({ data, store, broadcast, pushLog, setEncounter, saveC
       (s.walls ??= []).push(w);
       t.wallId = w.id;
     }
+    s.tokens.push(t);
+    return t;
+  };
+  /** Lay a floor: a tile repeated over a rectangle, on the Map layer below everything already there. */
+  const addFloor = (s: Scene, tile: string, r: { x: number; y: number; w: number; h: number }, room?: string): Token => {
+    // Floors stack in their own band: a newer patch over older ones, every floor under everything else.
+    const z = Math.max(-100000, ...s.tokens.filter((x) => x.floor).map((x) => x.z ?? -100000)) + 1;
+    const t: Token = {
+      id: newId(), name: `${floorTile(tile)?.name ?? "Floor"} floor`, x: r.x, y: r.y, size: 1, w: r.w, h: r.h, layer: "map", kind: "overlay",
+      color: TOKEN_COLORS[7], opacity: 1, rotation: 0, z, floor: tile, ...(room ? { room } : {}),
+    };
     s.tokens.push(t);
     return t;
   };
@@ -579,6 +590,21 @@ export function createVtt({ data, store, broadcast, pushLog, setEncounter, saveC
         save(v);
         return { token: t };
       }
+      case "addFloor": {
+        // A floor tile laid over a rectangle of squares (on the Map layer, under everything else).
+        dmOnly();
+        const s = sceneOf(v, b.sceneId);
+        if (typeof b.tile !== "string" || !floorTile(b.tile)) throw new VttError(404, "No such floor.");
+        const { cols, rows } = { cols: Math.ceil(s.width / s.grid.size), rows: Math.ceil(s.height / s.grid.size) };
+        const r = { x: Math.round(Number(b.x)), y: Math.round(Number(b.y)), w: Math.round(Number(b.w)), h: Math.round(Number(b.h)) };
+        if (![r.x, r.y, r.w, r.h].every(Number.isFinite) || r.w < 1 || r.h < 1) throw new VttError(400, "Drag out the floor on the map.");
+        r.x = Math.max(0, r.x); r.y = Math.max(0, r.y);
+        r.w = Math.min(r.w, cols - r.x); r.h = Math.min(r.h, rows - r.y);
+        if (r.w < 1 || r.h < 1) throw new VttError(400, "That floor is off the map.");
+        const t = addFloor(s, b.tile, r);
+        save(v);
+        return { token: t };
+      }
       case "furnishRoom": {
         // A room drawn on the map, filled the way that kind of room would be (rooms.ts). Shuffle redoes the same room
         // with a new layout; walls (and a door in the near wall) if asked.
@@ -598,6 +624,10 @@ export function createVtt({ data, store, broadcast, pushLog, setEncounter, saveC
         s.tokens = s.tokens.filter((t) => t.room !== roomId);
         s.walls = (s.walls ?? []).filter((w) => w.room !== roomId);
         const seed = Number.isFinite(Number(b.seed)) ? Number(b.seed) : Math.floor(Math.random() * 1e9);
+        if (b.floor !== false) {
+          const tile = typeof b.floor === "string" && floorTile(b.floor) ? b.floor : kind.floor;
+          addFloor(s, tile, r, roomId);
+        }
         let placed = 0;
         for (const p of furnishRoom(kind.id, r, seed)) {
           const pr = propOf(p.propId);
@@ -608,7 +638,8 @@ export function createVtt({ data, store, broadcast, pushLog, setEncounter, saveC
         if (b.walls) {
           const door = propOf(kind.door) ?? propOf("wooden-door")!;
           const plan = roomWalls(r, door.w);
-          for (const w of plan.walls) (s.walls ??= []).push({ id: newId(), a: w.a, b: w.b, room: roomId });
+          const style = typeof b.wallStyle === "string" && wallStyle(b.wallStyle) ? b.wallStyle : kind.wall;
+          for (const w of plan.walls) (s.walls ??= []).push({ id: newId(), a: w.a, b: w.b, room: roomId, style });
           addProp(s, door, { x: plan.door.x - door.w / 2, y: plan.door.y - door.h / 2, w: door.w, h: door.h, rotation: 0 }, "objects", roomId);
         }
         save(v);
@@ -892,7 +923,8 @@ export function createVtt({ data, store, broadcast, pushLog, setEncounter, saveC
         for (const w of list) {
           const [a, z] = points([w?.a, w?.b], cols, rows);
           if (!a || !z || (a.x === z.x && a.y === z.y)) continue;
-          s.walls.push({ id: newId(), a, b: z, ...(w.door ? { door: true, open: false } : {}) });
+          const style = typeof w.style === "string" && wallStyle(w.style) ? w.style : typeof b.style === "string" && wallStyle(b.style) ? b.style : undefined;
+          s.walls.push({ id: newId(), a, b: z, ...(w.door ? { door: true, open: false } : {}), ...(style && !w.door ? { style } : {}) });
         }
         if (s.walls.length > 6000) throw new VttError(409, "That's a lot of walls for one map.");
         save(v);

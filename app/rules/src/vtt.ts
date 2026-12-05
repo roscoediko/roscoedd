@@ -42,6 +42,8 @@ export interface Token {
   wallId?: string;
   /** Put there by "Furnish a room": the room it belongs to (Shuffle and Clear act on the room). */
   room?: string;
+  /** A floor: a tile (tiles.ts) repeated across the overlay's rectangle. */
+  floor?: string;
   /** Locked overlays can't be dragged or resized until unlocked. */
   locked?: boolean;
   /** Stacking order within its layer: higher is on top. */

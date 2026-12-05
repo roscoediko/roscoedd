@@ -34,13 +34,16 @@ export interface RoomKind {
   blurb: string;
   /** The door the walls get. */
   door: string;
+  /** The floor it's laid on, and what its walls are made of. */
+  floor: string;
+  wall: string;
   /** Rooms that are really outdoor spots don't get walls unless asked. */
   outdoor?: boolean;
   rules: Rule[];
 }
 
 export const ROOM_KINDS: RoomKind[] = [
-  { id: "library", name: "Library", blurb: "Bookshelves along the walls, a reading table, a lectern and scrolls.", door: "wooden-door", rules: [
+  { id: "library", name: "Library", blurb: "Bookshelves along the walls, a reading table, a lectern and scrolls.", floor: "wood-planks", wall: "stone", door: "wooden-door", rules: [
     { at: "centre", props: ["round-rug"], under: true },
     { at: "walls", props: ["bookshelf"], sides: ["top", "left", "right"], gap: 0 },
     { at: "corners", props: ["candelabra"], chance: 0.8 },
@@ -48,7 +51,7 @@ export const ROOM_KINDS: RoomKind[] = [
     { at: "centre", props: ["round-table"], seats: "chair" },
     { at: "scatter", props: ["lectern", "armchair", "scroll-pile", "spellbook-stand", "desk"], count: [2, 4] },
   ] },
-  { id: "tavern", name: "Tavern common room", blurb: "A bar at the far wall with kegs, tables with stools, a fireplace.", door: "wooden-door", rules: [
+  { id: "tavern", name: "Tavern common room", blurb: "A bar at the far wall with kegs, tables with stools, a fireplace.", floor: "wood-planks", wall: "timber", door: "wooden-door", rules: [
     { at: "far wall", props: ["bar-counter"] },
     { at: "walls", props: ["kegs", "wine-rack"], sides: ["top"], gap: 0.5, max: 2 },
     { at: "walls", props: ["fireplace"], sides: ["left", "right"], max: 1 },
@@ -57,34 +60,34 @@ export const ROOM_KINDS: RoomKind[] = [
     { at: "walls", props: ["bench", "dartboard"], sides: ["left", "right"], gap: 1, max: 3 },
     { at: "scatter", props: ["spilled-tankards", "standing-torch"], count: [1, 2] },
   ] },
-  { id: "bedroom", name: "Bedroom", blurb: "A bed against the far wall, wardrobe, drawers, a chest and a rug.", door: "wooden-door", rules: [
+  { id: "bedroom", name: "Bedroom", blurb: "A bed against the far wall, wardrobe, drawers, a chest and a rug.", floor: "wood-planks", wall: "timber", door: "wooden-door", rules: [
     { at: "far wall", props: ["double-bed", "bed"], flank: "nightstand" },
     { at: "centre", props: ["bearskin-rug", "round-rug"], under: true },
     { at: "walls", props: ["wardrobe", "chest-of-drawers", "wooden-chest", "desk"], sides: ["left", "right"], gap: 1, max: 4 },
     { at: "corners", props: ["candelabra", "armchair"], chance: 0.5 },
     { at: "scatter", props: ["candles", "bathtub", "folding-screen"], count: [0, 2] },
   ] },
-  { id: "barracks", name: "Barracks", blurb: "Bunks along the side walls, weapon racks, footlockers and a mess table.", door: "reinforced-door", rules: [
+  { id: "barracks", name: "Barracks", blurb: "Bunks along the side walls, weapon racks, footlockers and a mess table.", floor: "wood-planks", wall: "stone", door: "reinforced-door", rules: [
     { at: "walls", props: ["sword-rack", "spear-rack", "shield-rack"], sides: ["top"], gap: 0.5, max: 3 },
     { at: "walls", props: ["bunk-beds", "bed"], sides: ["left", "right"], gap: 0.5 },
     { at: "centre", props: ["long-table"], seats: "bench" },
     { at: "corners", props: ["footlocker", "standing-torch"], chance: 0.7 },
     { at: "scatter", props: ["footlocker", "helmet", "packs-and-gear"], count: [1, 3] },
   ] },
-  { id: "armory", name: "Armory", blurb: "Racks of every weapon on the walls, armor stands down the middle.", door: "iron-door", rules: [
+  { id: "armory", name: "Armory", blurb: "Racks of every weapon on the walls, armor stands down the middle.", floor: "flagstone", wall: "stone", door: "iron-door", rules: [
     { at: "walls", props: ["sword-rack", "spear-rack", "axe-rack", "bow-rack", "shield-rack", "mixed-weapon-rack"], gap: 0.5 },
     { at: "rows", props: ["plate-armor-stand", "leather-armor-stand"], gap: 1, max: 6 },
     { at: "corners", props: ["crate-of-weapons", "pile-of-weapons"], chance: 0.8 },
     { at: "scatter", props: ["training-dummy", "anvil"], count: [0, 1] },
   ] },
-  { id: "kitchen", name: "Kitchen", blurb: "An oven at the far wall, pantry shelves, a work table, sacks and barrels.", door: "wooden-door", rules: [
+  { id: "kitchen", name: "Kitchen", blurb: "An oven at the far wall, pantry shelves, a work table, sacks and barrels.", floor: "flagstone", wall: "brick", door: "wooden-door", rules: [
     { at: "far wall", props: ["stone-oven"] },
     { at: "walls", props: ["pantry-shelves", "wine-rack", "butcher-block", "washtub"], sides: ["top", "left", "right"], gap: 0.5, chance: 0.85 },
     { at: "centre", props: ["long-table", "workbench"] },
     { at: "corners", props: ["barrel", "grain-sacks", "crate"], chance: 0.8 },
     { at: "scatter", props: ["cauldron", "bread-and-cheese", "roast-boar", "wicker-basket", "crate-of-apples"], count: [2, 4] },
   ] },
-  { id: "dining-hall", name: "Dining hall", blurb: "A feast table down the middle, a fireplace, a chandelier, torches.", door: "double-doors", rules: [
+  { id: "dining-hall", name: "Dining hall", blurb: "A feast table down the middle, a fireplace, a chandelier, torches.", floor: "dark-wood", wall: "stone", door: "double-doors", rules: [
     { at: "far wall", props: ["fireplace"] },
     { at: "centre", props: ["feast-table"], seats: "chair", minRoom: 7 },
     { at: "centre", props: ["long-table"], seats: "chair" },
@@ -92,70 +95,70 @@ export const ROOM_KINDS: RoomKind[] = [
     { at: "walls", props: ["wall-shelves", "wine-rack"], sides: ["left", "right"], gap: 2, max: 2 },
     { at: "scatter", props: ["kegs", "barrel"], count: [0, 2] },
   ] },
-  { id: "throne-room", name: "Throne room", blurb: "A throne at the far wall, a long rug, pillars and braziers.", door: "double-doors", rules: [
+  { id: "throne-room", name: "Throne room", blurb: "A throne at the far wall, a long rug, pillars and braziers.", floor: "marble", wall: "stone", door: "double-doors", rules: [
     { at: "far wall", props: ["throne"], flank: "standing-torch" },
     { at: "aisle", props: ["long-rug"] },
     { at: "walls", props: ["pillar"], sides: ["left", "right"], gap: 1.5 },
     { at: "corners", props: ["brazier"] },
     { at: "scatter", props: ["king-statue", "statue-of-a-hero"], count: [0, 1] },
   ] },
-  { id: "chapel", name: "Chapel", blurb: "An altar, rows of pews with an aisle, candles and a holy brazier.", door: "temple-doors", rules: [
+  { id: "chapel", name: "Chapel", blurb: "An altar, rows of pews with an aisle, candles and a holy brazier.", floor: "marble", wall: "stone", door: "temple-doors", rules: [
     { at: "far wall", props: ["altar"], flank: "candelabra" },
     { at: "rows", props: ["pews", "bench"], aisle: true, gap: 1 },
     { at: "corners", props: ["holy-brazier", "candelabra"], chance: 0.8 },
     { at: "scatter", props: ["holy-shrine", "lectern"], count: [0, 1] },
   ] },
-  { id: "wizard-study", name: "Wizard's study", blurb: "Books and potions on the walls, a glowing circle, orbs and scrolls.", door: "wooden-door", rules: [
+  { id: "wizard-study", name: "Wizard's study", blurb: "Books and potions on the walls, a glowing circle, orbs and scrolls.", floor: "dark-wood", wall: "stone", door: "wooden-door", rules: [
     { at: "centre", props: ["arcane-circle"], under: true },
     { at: "walls", props: ["bookshelf", "potion-shelf"], sides: ["top", "left", "right"], gap: 0.5 },
     { at: "corners", props: ["candelabra", "mana-crystal"], chance: 0.8 },
     { at: "scatter", props: ["desk", "crystal-ball", "arcane-orb-pedestal", "spellbook-stand", "scroll-pile", "enchanting-table"], count: [3, 5] },
   ] },
-  { id: "alchemy-lab", name: "Alchemy lab", blurb: "Workbenches of flasks, potion shelves, a cauldron and ingredients.", door: "wooden-door", rules: [
+  { id: "alchemy-lab", name: "Alchemy lab", blurb: "Workbenches of flasks, potion shelves, a cauldron and ingredients.", floor: "flagstone", wall: "stone", door: "wooden-door", rules: [
     { at: "walls", props: ["potion-shelf", "wall-shelves", "alchemy-table"], sides: ["top", "left", "right"], gap: 0.5 },
     { at: "centre", props: ["alchemy-table"] },
     { at: "corners", props: ["barrel", "clay-urns", "amphorae"], chance: 0.8 },
     { at: "scatter", props: ["cauldron", "scroll-pile", "wicker-basket", "candles"], count: [2, 3] },
   ] },
-  { id: "storeroom", name: "Storeroom", blurb: "Crates, barrels and sacks stacked along the walls and in the corners.", door: "wooden-door", rules: [
+  { id: "storeroom", name: "Storeroom", blurb: "Crates, barrels and sacks stacked along the walls and in the corners.", floor: "wood-planks", wall: "timber", door: "wooden-door", rules: [
     { at: "corners", props: ["stacked-crates", "barrel-cluster", "pile-of-sacks"] },
     { at: "walls", props: ["crate", "barrel", "grain-sacks", "wall-shelves", "amphorae"], gap: 0, chance: 0.8 },
     { at: "scatter", props: ["crate", "barrel", "wicker-basket", "grain-sacks", "crate-of-apples"], count: [2, 5] },
   ] },
-  { id: "prison", name: "Prison", blurb: "Shackles and straw pallets along the walls, a cage, bones and a rack.", door: "cell-door", rules: [
+  { id: "prison", name: "Prison", blurb: "Shackles and straw pallets along the walls, a cage, bones and a rack.", floor: "dungeon-stone", wall: "dungeon", door: "cell-door", rules: [
     { at: "walls", props: ["wall-shackles", "straw-pallet"], sides: ["top", "left", "right"], gap: 1 },
     { at: "corners", props: ["cobwebs", "bone-pile"], chance: 0.7 },
     { at: "centre", props: ["hanging-cage", "torture-rack"] },
     { at: "scatter", props: ["bone-pile", "skeleton", "standing-torch", "floor-grate"], count: [1, 3] },
   ] },
-  { id: "smithy", name: "Smithy", blurb: "A forge at the far wall, an anvil, grindstone, racks and a quench barrel.", door: "wooden-door", rules: [
+  { id: "smithy", name: "Smithy", blurb: "A forge at the far wall, an anvil, grindstone, racks and a quench barrel.", floor: "cobblestone", wall: "brick", door: "wooden-door", rules: [
     { at: "far wall", props: ["dwarven-forge"] },
     { at: "walls", props: ["workbench", "sword-rack", "axe-rack", "woodpile"], sides: ["left", "right"], gap: 0.5 },
     { at: "centre", props: ["anvil"] },
     { at: "corners", props: ["rain-barrel", "crate-of-weapons", "firewood-pile"], chance: 0.8 },
     { at: "scatter", props: ["grindstone", "pile-of-weapons", "warhammer"], count: [1, 2] },
   ] },
-  { id: "crypt", name: "Crypt", blurb: "Rows of sarcophagi and coffins, bones, cobwebs and candles.", door: "stone-door", rules: [
+  { id: "crypt", name: "Crypt", blurb: "Rows of sarcophagi and coffins, bones, cobwebs and candles.", floor: "dungeon-stone", wall: "dungeon", door: "stone-door", rules: [
     { at: "rows", props: ["sarcophagus", "coffin", "open-coffin"], gap: 1, aisle: true },
     { at: "corners", props: ["cobwebs", "skull-pile", "candles"] },
     { at: "walls", props: ["candles"], sides: ["left", "right"], gap: 2, chance: 0.6 },
     { at: "scatter", props: ["bone-pile", "skeleton", "spider-egg-sac"], count: [1, 3] },
   ] },
-  { id: "treasure-vault", name: "Treasure vault", blurb: "A hoard in the middle, chests on the walls, and a trap or two (hidden).", door: "iron-door", rules: [
+  { id: "treasure-vault", name: "Treasure vault", blurb: "A hoard in the middle, chests on the walls, and a trap or two (hidden).", floor: "dungeon-stone", wall: "dungeon", door: "iron-door", rules: [
     { at: "centre", props: ["treasure-hoard"] },
     { at: "walls", props: ["ornate-chest", "wooden-chest", "strongbox", "open-chest-with-gold"], gap: 0.5 },
     { at: "corners", props: ["brazier", "king-statue"] },
     { at: "scatter", props: ["pressure-plate", "dart-trap", "rune-trap"], count: [1, 2] },
     { at: "scatter", props: ["coin-purse", "skeleton"], count: [1, 2] },
   ] },
-  { id: "ritual-chamber", name: "Ritual chamber", blurb: "A summoning circle, an altar, braziers, candles and shackled captives.", door: "iron-door", rules: [
+  { id: "ritual-chamber", name: "Ritual chamber", blurb: "A summoning circle, an altar, braziers, candles and shackled captives.", floor: "cave-floor", wall: "cave", door: "iron-door", rules: [
     { at: "centre", props: ["summoning-circle", "blood-ritual-circle"], under: true },
     { at: "far wall", props: ["altar", "burning-blade-altar"], flank: "fel-brazier" },
     { at: "corners", props: ["fel-brazier", "brazier", "ritual-candles"] },
     { at: "walls", props: ["wall-shackles"], sides: ["left", "right"], gap: 1, chance: 0.7 },
     { at: "scatter", props: ["candles", "bone-pile", "bloodstain"], count: [1, 3] },
   ] },
-  { id: "campsite", name: "Campsite", blurb: "A campfire ringed by bedrolls, tents at the edges, gear and firewood.", door: "wooden-gate", outdoor: true, rules: [
+  { id: "campsite", name: "Campsite", blurb: "A campfire ringed by bedrolls, tents at the edges, gear and firewood.", floor: "grass", wall: "palisade", door: "wooden-gate", outdoor: true, rules: [
     { at: "centre", props: ["campfire"], seats: "bedroll" },
     { at: "corners", props: ["small-tent", "lean-to"], chance: 0.8 },
     { at: "scatter", props: ["packs-and-gear", "firewood-pile", "cooking-pot", "saddle", "woodpile"], count: [2, 4] },
