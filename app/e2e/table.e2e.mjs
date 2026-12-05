@@ -431,6 +431,25 @@ await part("Tonight: the DM's prep page", async () => {
   check("starting a fight opens its map with the monsters in the turn order, hidden", await until(() => D.url().includes("#/map"), 8000) && await until(async () => { const e = (await api("/encounter", dm.token)).encounter; return e.entries.some((x) => x.monster) && e.entries.filter((x) => x.monster).every((x) => x.monster.hidden); }, 8000));
 });
 
+await part("Stock battle maps", async () => {
+  await D.goto(`${B}/#/map`);
+  await until(() => D.locator("button", { hasText: /Maps/ }).first().isVisible(), 8000);
+  await D.locator("button", { hasText: /Maps/ }).first().click();
+  await D.locator("summary", { hasText: "Stock battle maps" }).click();
+  const cards = D.locator(".map-card.stock");
+  check("the DM sees all 25 stock maps, grouped, each with its picture", await until(async () => (await cards.count()) === 25, 6000) && (await D.locator(".stock-maps h4").count()) === 4, `${await cards.count()} cards`);
+  const loaded = await until(() => D.evaluate(() => [...document.querySelectorAll(".map-card.stock img")].every((i) => { i.loading = "eager"; return i.complete && i.naturalWidth >= 1000; })), 15000);
+  check("every thumbnail loads (1536 wide)", loaded);
+  await D.screenshot({ path: join(shots, "21-stock-maps.png"), fullPage: true });
+  const before = (await api("/vtt", dm.token)).vtt.scenes.length;
+  await D.locator(".map-card.stock[data-stock='campsite-night'] button", { hasText: "Use this map" }).click();
+  check("Use this map adds the campsite as a new map and opens it", await until(async () => { const v = (await api("/vtt", dm.token)).vtt; return v.scenes.length === before + 1 && v.scenes.some((x) => x.name === "Campsite at night" && x.image && x.grid.size === 64); }, 8000));
+  check("…and the DM is now working on it, drawn with its picture", await until(async () => /Campsite at night/.test(await D.locator("select[aria-label=\"Map you're working on\"] option:checked").innerText()), 8000), await D.locator("select[aria-label=\"Map you're working on\"] option:checked").innerText());
+  const camp = (await api("/vtt", dm.token)).vtt.scenes.find((x) => x.name === "Campsite at night");
+  check("…the picture on the table is the campsite's", await until(() => D.evaluate((img) => [...document.querySelectorAll(".map-page img")].some((i) => i.src.includes(img) && i.naturalWidth === 1536), camp.image), 8000));
+  await D.screenshot({ path: join(shots, "22-stock-campsite.png") });
+});
+
 await part("No page errors", async () => { check("no uncaught errors in the browser", errors.length === 0, errors.slice(0, 3).join(" | ")); });
 await browser.close();
 bail();

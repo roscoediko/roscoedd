@@ -7,7 +7,7 @@ import { WeatherLayer } from "./MapWeather";
 import { areaSummary, startCast, usePendingCast } from "./areaCast";
 import { ItemInfoButton } from "./ItemInfo";
 import {
-  AURA_COLORS, AURA_SIZES, WEATHER_KINDS, burnKey, burnText, conditionInfo, derive, distance3d, monsterFamily, distanceFeet, fogged, inArea, LIGHTS, lightPreset, simplify, tokenSeen, distToSegment, LAYERS, leavesReach, sceneSquares, templateCells, TEMPLATE_KINDS, tokenFogged, tokensInTemplate, TOKEN_COLORS,
+  AURA_COLORS, AURA_SIZES, STOCK_MAPS, WEATHER_KINDS, burnKey, burnText, conditionInfo, derive, distance3d, monsterFamily, distanceFeet, fogged, inArea, LIGHTS, lightPreset, simplify, tokenSeen, distToSegment, LAYERS, leavesReach, sceneSquares, templateCells, TEMPLATE_KINDS, tokenFogged, tokensInTemplate, TOKEN_COLORS,
   type Layer, type SceneView, type Template, type TemplateKind, type TokenView,
 } from "@azeroth/rules";
 import { call, mediaUrl, tableEvents, uploadPicture } from "./api";
@@ -167,6 +167,7 @@ function MapsDialog({ ctx, run, onOpen, onNew, onClose }: {
           })}
           <button className="map-card new" onClick={onNew}>+ New map</button>
         </div>
+        <StockMaps onOpen={onOpen} />
         <PaintMap run={run} onOpen={onOpen} />
         <SavedSetups run={run} onStarted={onOpen} />
         {players.length > 0 && v.scenes.length > 1 && (
@@ -1856,6 +1857,42 @@ export function ScreenView({ ctx }: { ctx: Ctx }) {
 }
 
 /** DM: paint a battle map from a description (the OpenAI key on the Campaign page), and make it a new map. */
+function StockMaps({ onOpen }: { onOpen: (id: string) => void }) {
+  const [busy, setBusy] = useState("");
+  const [err, setErr] = useState("");
+  const groups = [...new Set(STOCK_MAPS.map((m) => m.group))];
+  const use = async (id: string) => {
+    setBusy(id); setErr("");
+    try {
+      const r = await call<{ scene: { id: string } }>("/vtt", "POST", { op: "createStockScene", mapId: id });
+      onOpen(r.scene.id);
+    } catch (e) { setErr((e as Error).message); }
+    setBusy("");
+  };
+  return (
+    <details className="paint-map stock-maps">
+      <summary>🗺 Stock battle maps ({STOCK_MAPS.length})</summary>
+      <p className="small muted">Ready-made top-down maps for encounters that come up anywhere: a night ambush at camp, a tavern brawl, a mine, a ship. Each makes a new 24 × 16 grid map you can open, fill and move the party to.</p>
+      {err && <p className="error small">{err}</p>}
+      {groups.map((g) => (
+        <div key={g}>
+          <h4>{g}</h4>
+          <div className="map-cards">
+            {STOCK_MAPS.filter((m) => m.group === g).map((m) => (
+              <div key={m.id} className="map-card stock" data-stock={m.id}>
+                <div className="thumb"><img src={`/art/stock-maps/${m.id}.webp`} alt="" loading="lazy" /></div>
+                <strong>{m.name}</strong>
+                <span className="muted small">{m.blurb}</span>
+                <button className="small primary" disabled={!!busy} onClick={() => use(m.id)}>{busy === m.id ? "Adding…" : "Use this map"}</button>
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
+    </details>
+  );
+}
+
 function PaintMap({ run, onOpen }: { run: (b: Record<string, unknown>) => Promise<boolean>; onOpen: (id: string) => void }) {
   const [text, setText] = useState("");
   const [name, setName] = useState("");

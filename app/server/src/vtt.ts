@@ -1,23 +1,23 @@
 // The tabletop on the server: scenes and tokens, picture uploads, and live updates.
 // The DM builds scenes and places anything; players move their own character's token on the active scene.
 
-import { createReadStream, statSync } from "node:fs";
+import { createReadStream, existsSync, readFileSync, statSync } from "node:fs";
 import type { IncomingMessage, ServerResponse } from "node:http";
-import { extname } from "node:path";
-import { inArea, mountedSpeed,
+import { extname, join } from "node:path";
+import { inArea, mountedSpeed, stockMap,
   defaultGrid, builtInMonsterArt, derive, distanceFeet, diagonals, placeToken, spawn, upsert, exploreFrom, sceneViewers, sightActive, LAYERS, simplify, wallBetween, LIGHTS, type Pt, type Wall, sceneFor, raceSpeed, TEMPLATE_KINDS, current, overlaySize, snap, snapOverlay, TOKEN_COLORS, tokensForEncounter, vttView, freeSquares, monsterFamily, cleanAura, cleanWeather, burnKey, LIGHT_BURN, type Light,
   areaOfAbility, areaOfBoon, areaOfMonsterFeature, resolveArea, useAbility, continueChannel, placeTotem, takeDamage, heal, toggleCondition, boonRank, findBoon, tokensInTemplate, type AreaSpell, type AreaTarget,
   type Character, type Encounter, type Template, type GameData, type Layer, type Scene, type Token, type VttState,
 } from "@azeroth/rules";
 import { newId, type Account, type Store } from "./store";
-import { builtInArt } from "./art";
+import { ART_DIR, builtInArt } from "./art";
 
 /** Ops that aren't map edits (or are the players' own), so they aren't undone. */
 const NO_UNDO = new Set(["time", "fog-noop", "activate", "sendPlayer", "saveSetup", "startSetup", "deleteSetup", "door", "setLight", "draw", "erase", "addTemplate", "removeTemplate", "castArea", "pulseArea"]);
 const UNDO_LABEL: Record<string, string> = {
   move: "moving a token", moveMany: "moving tokens", addToken: "adding a token", updateToken: "changing a token", removeToken: "removing a token",
   addWalls: "adding walls", removeWall: "removing a wall", clearWalls: "clearing walls", fog: "fog", addLight: "placing a light",
-  addZone: "a lighting zone", removeZone: "removing a zone", removeZoneAt: "removing a zone", clearZones: "clearing zones", updateScene: "map and grid", vision: "vision settings",
+  createStockScene: "a new map", addZone: "a lighting zone", removeZone: "removing a zone", removeZoneAt: "removing a zone", clearZones: "clearing zones", updateScene: "map and grid", vision: "vision settings",
   placeEncounter: "placing the fight", addParty: "placing the party", clearMonsters: "clearing monsters", clearTemplates: "clearing areas",
   clearDrawings: "clearing drawings", elevate: "a token's height", aura: "an aura", weather: "the weather", forgetExplored: "forgetting explored areas", deleteScene: "deleting a map",
 };
@@ -431,6 +431,21 @@ export function createVtt({ data, store, broadcast, pushLog, setEncounter, saveC
         const s: Scene = { id: newId(), name: name(b.name, "New map"), image, width, height, grid, tokens: [] };
         v.scenes.push(s);
         if (!v.activeScene) v.activeScene = s.id;
+        save(v);
+        return { scene: s };
+      }
+      // A stock battle map (a camp at night, a road, an inn...): a new map with its picture copied into the campaign
+      // (so a backup holds it), on the same 24 × 16 grid of 64-pixel squares as the campaign maps.
+      case "createStockScene": {
+        dmOnly();
+        const m = stockMap(String(b.mapId ?? ""));
+        const file = m && join(ART_DIR, "stock-maps", `${m.id}.webp`);
+        if (!m || !file || !existsSync(file)) throw new VttError(404, "No such stock map.");
+        const image = store.saveAsset(readFileSync(file), "webp");
+        const grid = { ...defaultGrid(), size: 64 };
+        const s: Scene = { id: newId(), name: name(b.name, m.name), image, width: 1536, height: 1024, grid, tokens: [] };
+        v.scenes.push(s);
+        if (!v.activeScene || b.activate) v.activeScene = s.id;
         save(v);
         return { scene: s };
       }

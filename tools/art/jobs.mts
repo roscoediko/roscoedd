@@ -9,7 +9,7 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { FACTION_REWARDS, RENOWN_FACTIONS, PLANS, PLAN_ART, MATERIALS, catalog, itemInfo, recipeOutputs, shopItems, startingGear, isGearRecipe, type GameData } from "../../app/rules/src/index.ts";
+import { STOCK_MAPS, FACTION_REWARDS, RENOWN_FACTIONS, PLANS, PLAN_ART, MATERIALS, catalog, itemInfo, recipeOutputs, shopItems, startingGear, isGearRecipe, type GameData } from "../../app/rules/src/index.ts";
 import { data } from "../../app/rules/test/fixtures.ts";
 import { monsterArtSlug } from "../../app/rules/src/art.ts";
 
@@ -99,6 +99,9 @@ const campaigns: Job[] = PLANS.flatMap((plan) => {
 });
 
 mkdirSync(join(ROOT, "art/jobs"), { recursive: true });
+// Stock battle maps (any campaign): the same style as the campaign maps, kept with the app's own art.
+const stock: Job[] = STOCK_MAPS.map((m) => ({ id: `stock-maps/${m.id}`, out: `app/data/art/stock-maps/${m.id}.webp`, prompt: MAP + m.scene + ".", size: "1536x1024", px: 1536, quality: "medium" }));
+writeFileSync(join(ROOT, "art/jobs/stock-maps.json"), JSON.stringify(stock, null, 1));
 writeFileSync(join(ROOT, "art/jobs/campaigns.json"), JSON.stringify(campaigns, null, 1));
 writeFileSync(join(ROOT, "art/jobs/monsters.json"), JSON.stringify(monsters, null, 1));
 writeFileSync(join(ROOT, "art/jobs/items.json"), JSON.stringify(icons, null, 1));
