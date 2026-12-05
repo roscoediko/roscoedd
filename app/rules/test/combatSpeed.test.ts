@@ -30,7 +30,7 @@ describe("combat speed-ups", () => {
     expect(e.entries[e.turn].name).toBe("Gnoll 2");
   });
   it("grouped: the three gnolls are one turn, then Garra; the kobolds; then a new round from Zuni", () => {
-    let e = { ...fight(), groupTurns: true };
+    let e: Encounter = { ...fight(), groupTurns: true };
     e = advance(e);
     expect(actingNow(e).map((x) => x.name)).toEqual(["Gnoll 1", "Gnoll 2", "Gnoll 3"]);
     e = advance(e);

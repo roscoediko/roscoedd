@@ -5,6 +5,7 @@
 // Guidelines), a choice of supplies or green gear (one for each role), and Stormwind reputation.
 // All story text is original.
 
+import { RENOWN_FACTIONS } from "./renown";
 import { HORDE_QUESTS } from "./questLibraryHorde";
 import { makeGear } from "./loot";
 import type { Quest, QuestObjective, QuestRewardItem } from "./quests";
@@ -596,4 +597,10 @@ export function libraryChain(id: string): QuestSeed[] {
 /** Every ready-made quest: the Alliance's around Stormwind, and the Horde's around Orgrimmar and the Barrens. */
 export const QUEST_LIBRARY: QuestSeed[] = [...ALLIANCE_QUESTS, ...HORDE_QUESTS];
 /** Which side a library quest belongs to, from whose renown it pays. */
-export const questSide = (s: QuestSeed): "Alliance" | "Horde" => (["orgrimmar", "thunder-bluff", "undercity", "darkspear"].includes(s.faction ?? "") ? "Horde" : "Alliance");
+/** Whose quest this is, by the faction it pays: a Horde city, an Alliance city, or a neutral order (Cenarion Circle,
+ *  Earthen Ring, Timbermaw, Steamwheedle...) that gives work to both sides. A quest with no faction counts as Alliance. */
+export const questSide = (s: QuestSeed): "Alliance" | "Horde" | "Neutral" => {
+  const f = RENOWN_FACTIONS.find((x) => x.id === s.faction);
+  if (!f) return "Alliance";
+  return f.side;
+};

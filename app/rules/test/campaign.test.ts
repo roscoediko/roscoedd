@@ -45,11 +45,14 @@ describe.each(PLANS.map((p) => [p.title, p] as const))("%s campaign plan", (_tit
     }
   });
   it("story quests pay the renown of the plan's own side (a Horde plan pays a Horde city)", () => {
+    // A plan is for one side: every quest it posts (from the library or its own) pays that side or a neutral order.
     const library = plan.chapters.flatMap((c) => c.library).map((id) => QUEST_LIBRARY.find((q) => q.id === id)!);
-    const sides = new Set(library.map(questSide));
-    expect(sides.size, "a plan's library quests are all from one side").toBe(1);
+    const sides = new Set([...library, ...plan.chapters.flatMap((c) => c.story)].map(questSide).filter((x) => x !== "Neutral"));
+    expect(sides.size, "a plan's quests are all from one side").toBe(1);
     const side = [...sides][0];
-    for (const s of plan.chapters.flatMap((c) => c.story)) expect(questSide(s), s.id).toBe(side);
+    for (const q of library) expect([side, "Neutral"], q.id).toContain(questSide(q));
+    // Story quests pay the plan's side, or a neutral order that works with both (the Cenarion Circle, Timbermaw...).
+    for (const s of plan.chapters.flatMap((c) => c.story)) expect([side, "Neutral"], s.id).toContain(questSide(s));
     if (plan.id === "burning-blade") {
       expect(side).toBe("Horde");
       for (const s of plan.chapters.flatMap((c) => c.story)) expect(["orgrimmar", "thunder-bluff", "undercity", "darkspear"], s.id).toContain(s.faction);

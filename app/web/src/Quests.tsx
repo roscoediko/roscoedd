@@ -404,7 +404,7 @@ function QuestLibrary({ ctx, quests, onEdit }: { ctx: Ctx; quests: Quest[]; onEd
   const [open, setOpen] = useState<string | null>(null);
   const [msg, setMsg] = useState("");
   const added = new Set(quests.map((q) => q.libraryId).filter(Boolean));
-  const onSide = (s: QuestSeed) => side === "both" || questSide(s) === side;
+  const onSide = (s: QuestSeed) => side === "both" || questSide(s) === side || questSide(s) === "Neutral"; // neutral orders hire both sides
   const zones = [...new Set(QUEST_LIBRARY.filter(onSide).map((q) => q.zone))];
   const fit = (s: QuestSeed) => s.level >= lo - 1 && s.level <= hi + 2 && (!s.classes || s.classes.some((c) => classes.has(c)));
   const list = QUEST_LIBRARY.filter((s) => onSide(s) && (zone === "all" || s.zone === zone) && (type === "all" || s.type === type) && (!fits || fit(s))
