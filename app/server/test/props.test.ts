@@ -155,6 +155,58 @@ describe("props on the map", () => {
     expect(door.wallId).not.toBe(t.wallId);
     expect(copy.walls.some((w: any) => w.id === door.wallId && w.door)).toBe(true);
   });
+  it("furnishing a room fills it with that room's things, with walls and a working door if asked", async () => {
+    const lib = await call("/vtt", dm, "POST", { op: "furnishRoom", sceneId: scene, kind: "library", x: 2, y: 2, w: 9, h: 7, walls: true, seed: 5 });
+    expect(lib.status).toBe(200);
+    const roomId = lib.json.roomId;
+    let s = await sceneOf();
+    const mine = s.tokens.filter((t: any) => t.room === roomId);
+    expect(mine.length).toBe(lib.json.placed + 1); // and the door
+    expect(mine.filter((t: any) => t.prop === "bookshelf").length).toBeGreaterThanOrEqual(6);
+    for (const t of mine) {
+      const c = { x: t.x + t.w / 2, y: t.y + t.h / 2 };
+      expect(c.x).toBeGreaterThanOrEqual(2); expect(c.x).toBeLessThanOrEqual(11);
+      expect(c.y).toBeGreaterThanOrEqual(2); expect(c.y).toBeLessThanOrEqual(9);
+    }
+    const walls = s.walls.filter((w: any) => w.room === roomId);
+    expect(walls.filter((w: any) => !w.door).length).toBe(5);
+    const door = mine.find((t: any) => t.prop === "wooden-door");
+    expect(walls.some((w: any) => w.id === door.wallId && w.door && w.a.y === 9 && w.b.y === 9)).toBe(true);
+    // Shuffle: the same room again, laid out anew, nothing left over from before.
+    const again = await call("/vtt", dm, "POST", { op: "furnishRoom", sceneId: scene, kind: "library", x: 2, y: 2, w: 9, h: 7, walls: true, roomId, seed: 6 });
+    s = await sceneOf();
+    expect(s.tokens.filter((t: any) => t.room === roomId).length).toBe(again.json.placed + 1);
+    expect(s.walls.filter((w: any) => w.room === roomId && !w.door).length).toBe(5);
+    expect(s.walls.filter((w: any) => w.room === roomId && w.door).length).toBe(1);
+    // Clear takes the lot away.
+    await call("/vtt", dm, "POST", { op: "clearRoom", sceneId: scene, roomId });
+    s = await sceneOf();
+    expect(s.tokens.some((t: any) => t.room === roomId)).toBe(false);
+    expect(s.walls.some((w: any) => w.room === roomId)).toBe(false);
+  });
+  it("a vault's traps are hidden; a campsite needs no walls; bad rooms are refused", async () => {
+    const v1 = await call("/vtt", dm, "POST", { op: "furnishRoom", sceneId: scene, kind: "treasure-vault", x: 0, y: 10, w: 8, h: 6, seed: 3 });
+    const traps = (await sceneOf()).tokens.filter((t: any) => t.room === v1.json.roomId && ["pressure-plate", "dart-trap", "rune-trap"].includes(t.prop));
+    expect(traps.length).toBeGreaterThan(0);
+    for (const t of traps) expect(t.layer).toBe("gm");
+    expect((await sceneOf(ana)).tokens.some((t: any) => traps.some((x: any) => x.id === t.id))).toBe(false);
+    const camp = await call("/vtt", dm, "POST", { op: "furnishRoom", sceneId: scene, kind: "campsite", x: 10, y: 10, w: 8, h: 8 });
+    expect((await sceneOf()).walls.some((w: any) => w.room === camp.json.roomId)).toBe(false);
+    expect((await sceneOf()).tokens.some((t: any) => t.room === camp.json.roomId && t.prop === "campfire")).toBe(true);
+    expect((await call("/vtt", ana, "POST", { op: "furnishRoom", sceneId: scene, kind: "library", x: 0, y: 0, w: 5, h: 5 })).status).toBe(403);
+    expect((await call("/vtt", dm, "POST", { op: "furnishRoom", sceneId: scene, kind: "nope", x: 0, y: 0, w: 5, h: 5 })).status).toBe(404);
+    expect((await call("/vtt", dm, "POST", { op: "furnishRoom", sceneId: scene, kind: "library", x: 0, y: 0, w: 2, h: 5 })).status).toBe(400);
+    expect((await call("/vtt", dm, "POST", { op: "furnishRoom", sceneId: scene, kind: "library", x: "a", y: 0, w: 5, h: 5 })).status).toBe(400);
+    // A room drawn past the edge is kept on the map.
+    const edge = await call("/vtt", dm, "POST", { op: "furnishRoom", sceneId: scene, kind: "storeroom", x: 16, y: 16, w: 10, h: 10 });
+    expect(edge.json.room).toEqual({ x: 16, y: 16, w: 4, h: 4 });
+    // Undo takes a whole room back off.
+    const before = (await sceneOf()).tokens.length;
+    await call("/vtt", dm, "POST", { op: "furnishRoom", sceneId: scene, kind: "kitchen", x: 0, y: 0, w: 6, h: 6 });
+    expect((await sceneOf()).tokens.length).toBeGreaterThan(before);
+    expect((await call("/vtt", dm, "POST", { op: "undo", sceneId: scene })).json.undone).toMatch(/room/);
+    expect((await sceneOf()).tokens.length).toBe(before);
+  });
   it("undo takes a placed prop back off", async () => {
     const before = (await sceneOf()).tokens.length;
     await place("barrel", { x: 1, y: 1 });

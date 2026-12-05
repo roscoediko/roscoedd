@@ -7,7 +7,7 @@ import { WeatherLayer } from "./MapWeather";
 import { areaSummary, startCast, usePendingCast } from "./areaCast";
 import { ItemInfoButton } from "./ItemInfo";
 import {
-  AURA_COLORS, AURA_SIZES, STOCK_MAPS, PROPS, PROP_CATEGORIES, prop as propOf, searchProps, snapAngle, WEATHER_KINDS, burnKey, burnText, conditionInfo, derive, distance3d, monsterFamily, distanceFeet, fogged, inArea, LIGHTS, lightPreset, simplify, tokenSeen, distToSegment, LAYERS, leavesReach, sceneSquares, templateCells, TEMPLATE_KINDS, tokenFogged, tokensInTemplate, TOKEN_COLORS,
+  AURA_COLORS, AURA_SIZES, STOCK_MAPS, PROPS, PROP_CATEGORIES, prop as propOf, searchProps, snapAngle, ROOM_KINDS, roomKind, WEATHER_KINDS, burnKey, burnText, conditionInfo, derive, distance3d, monsterFamily, distanceFeet, fogged, inArea, LIGHTS, lightPreset, simplify, tokenSeen, distToSegment, LAYERS, leavesReach, sceneSquares, templateCells, TEMPLATE_KINDS, tokenFogged, tokensInTemplate, TOKEN_COLORS,
   type Layer, type SceneView, type Template, type TemplateKind, type TokenView,
 } from "@azeroth/rules";
 import { call, mediaUrl, tableEvents, uploadPicture } from "./api";
@@ -307,6 +307,17 @@ function Board({ ctx, scene: full, run, onError, screen, aligning, onAligned }: 
   const [turned, setTurned] = useState<Record<string, number>>({});
   useEffect(() => { setMoved({}); setSized({}); setTurned({}); }, [scene]);
   const [library, setLibrary] = useState(false);
+  // Furnish a room: the kind being drawn, the rectangle being dragged, and the last room made (to shuffle or clear).
+  const [roomPlan, setRoomPlan] = useState<{ kind: string; walls: boolean } | null>(null);
+  const [roomRect, setRoomRect] = useState<{ a: Pt; b: Pt } | null>(null);
+  const [lastRoom, setLastRoom] = useState<{ roomId: string; kind: string; walls: boolean; rect: { x: number; y: number; w: number; h: number }; placed: number } | null>(null);
+  const furnish = async (kind: string, rect: { x: number; y: number; w: number; h: number }, walls: boolean, roomId?: string) => {
+    try {
+      const r = await call<{ roomId: string; placed: number; room: { x: number; y: number; w: number; h: number } }>("/vtt", "POST", { op: "furnishRoom", sceneId: scene.id, kind, ...rect, walls, roomId });
+      setLastRoom({ roomId: r.roomId, kind, walls, rect: r.room, placed: r.placed });
+      setSelected(null);
+    } catch (err) { onError((err as Error).message); }
+  };
 
   const sq = sceneSquares(scene);
   const toPx = (p: Pt) => ({ x: g.offsetX + p.x * g.size, y: g.offsetY + p.y * g.size });
@@ -423,7 +434,7 @@ function Board({ ctx, scene: full, run, onError, screen, aligning, onAligned }: 
   // ----- pointer handling: pan, pinch, drag tokens, ruler, long-press ping
   const pointers = useRef(new Map<number, Pt>());
   const gesture = useRef<null | {
-    kind: "pan" | "token" | "ruler" | "pinch" | "resize" | "rotate" | "fog" | "area" | "wall" | "pen" | "align" | "zone" | "box" | "cast";
+    kind: "pan" | "token" | "ruler" | "pinch" | "resize" | "rotate" | "room" | "fog" | "area" | "wall" | "pen" | "align" | "zone" | "box" | "cast";
     start: Pt; startView: View; id?: string; grab?: Pt; moved: boolean; pressTimer?: number; pinch?: { d: number; mid: Pt };
     /** Resizing an overlay: its shape (height ÷ width) to keep. */ aspect?: number;
   }>(null);
@@ -488,6 +499,13 @@ function Board({ ctx, scene: full, run, onError, screen, aligning, onAligned }: 
     const start = { x: e.clientX, y: e.clientY };
     const at = toSquares(e.clientX, e.clientY);
     if (casting) { gesture.current = { kind: "cast", start, startView: viewRef.current, moved: false }; setCastAt(at); return; }
+    if (roomPlan && dm) {
+      // Drawing a room to furnish: whole squares, from where you press to where you let go.
+      const a = { x: Math.floor(at.x), y: Math.floor(at.y) };
+      gesture.current = { kind: "room", start, startView: viewRef.current, moved: true };
+      setRoomRect({ a, b: a });
+      return;
+    }
     if (aligning && dm) {
       const p = toMapPx(e.clientX, e.clientY);
       gesture.current = { kind: "align", start, startView: viewRef.current, moved: true };
@@ -639,6 +657,7 @@ function Board({ ctx, scene: full, run, onError, screen, aligning, onAligned }: 
         setSized((m) => ({ ...m, [t.id]: { w, h } }));
       }
     }
+    if (gs.kind === "room") { const at = toSquares(e.clientX, e.clientY); setRoomRect((r) => (r ? { a: r.a, b: { x: Math.floor(at.x), y: Math.floor(at.y) } } : r)); }
     if (gs.kind === "rotate" && gs.id) {
       const t = scene.tokens.find((x) => x.id === gs.id);
       if (t) {
@@ -757,6 +776,16 @@ function Board({ ctx, scene: full, run, onError, screen, aligning, onAligned }: 
       setAreaDraft(null);
       return;
     }
+    if (gs.kind === "room") {
+      if (roomRect && roomPlan) {
+        const x = Math.min(roomRect.a.x, roomRect.b.x), y = Math.min(roomRect.a.y, roomRect.b.y);
+        const rect = { x, y, w: Math.abs(roomRect.a.x - roomRect.b.x) + 1, h: Math.abs(roomRect.a.y - roomRect.b.y) + 1 };
+        if (rect.w < 3 || rect.h < 3) onError("Drag out a room at least 3 × 3 squares.");
+        else { furnish(roomPlan.kind, rect, roomPlan.walls); setRoomPlan(null); }
+      }
+      setRoomRect(null);
+      return;
+    }
     if (gs.kind === "rotate" && gs.id) {
       const deg = turned[gs.id];
       if (deg != null) op({ op: "updateToken", sceneId: scene.id, tokenId: gs.id, patch: { rotation: deg } }).catch((err) => onError((err as Error).message));
@@ -870,6 +899,7 @@ function Board({ ctx, scene: full, run, onError, screen, aligning, onAligned }: 
     const k = e.key.toLowerCase();
     if (tools[k]) { setTool(tools[k]); return; }
     if (e.key === "Escape" && casting) { startCast(null); return; }
+    if (e.key === "Escape" && roomPlan) { setRoomPlan(null); setRoomRect(null); return; }
     if (e.key === "Escape") { setSelected(null); setMulti([]); setRuler(null); setBoxSel(null); setDrawer(null); return; }
     if (e.key === "+" || e.key === "=") { zoomAt(1.25); return; }
     if (e.key === "-" || e.key === "_") { zoomAt(1 / 1.25); return; }
@@ -1220,6 +1250,13 @@ function Board({ ctx, scene: full, run, onError, screen, aligning, onAligned }: 
               const p = toPx({ x, y });
               return <rect className={`fog-draft ${fogMode}`} x={p.x} y={p.y} width={(Math.abs(fogRect.a.x - fogRect.b.x) + 1) * g.size} height={(Math.abs(fogRect.a.y - fogRect.b.y) + 1) * g.size} />;
             })()}
+            {roomRect && (() => {
+              const x = Math.min(roomRect.a.x, roomRect.b.x), y = Math.min(roomRect.a.y, roomRect.b.y);
+              const w = Math.abs(roomRect.a.x - roomRect.b.x) + 1, h = Math.abs(roomRect.a.y - roomRect.b.y) + 1;
+              const p = toPx({ x, y });
+              return <g className="room-draft"><rect x={p.x} y={p.y} width={w * g.size} height={h * g.size} />
+                <text x={p.x + 6} y={p.y + 18 / view.z} style={{ fontSize: 14 / view.z }}>{roomKind(roomPlan?.kind ?? "")?.name} · {w} × {h}</text></g>;
+            })()}
             {ruler && <RulerLine scene={scene} a={ruler.a} b={ruler.b} />}
             {Object.entries(remoteRulers).map(([who, r]) => <RulerLine key={who} scene={scene} a={r.a} b={r.b} who={who} />)}
           </svg>
@@ -1324,7 +1361,21 @@ function Board({ ctx, scene: full, run, onError, screen, aligning, onAligned }: 
         <TokenPanel ctx={ctx} scene={scene} t={selectedToken} run={run} onOpen={() => openDrawer(selectedToken)} onClose={() => setSelected(null)} />
       )}
       {drawerToken && <Drawer ctx={ctx} t={drawerToken} target={target} onClose={() => setDrawer(null)} />}
-      {dm && library && <PropLibrary onPlace={(id) => placeProp(id)} onClose={() => setLibrary(false)} />}
+      {dm && library && <PropLibrary onPlace={(id) => placeProp(id)} onClose={() => setLibrary(false)} onRoom={(kind, walls) => { setRoomPlan({ kind, walls }); setLibrary(false); setLastRoom(null); }} />}
+      {dm && roomPlan && (
+        <div className="room-bar card">
+          <span>🏠 Drag out the {roomKind(roomPlan.kind)?.name.toLowerCase()} on the map (the door goes in the bottom wall).</span>
+          <button className="small ghost" onClick={() => { setRoomPlan(null); setRoomRect(null); }}>Cancel</button>
+        </div>
+      )}
+      {dm && !roomPlan && lastRoom && (
+        <div className="room-bar card">
+          <span>🏠 {roomKind(lastRoom.kind)?.name}: {lastRoom.placed} things placed.</span>
+          <button className="small" onClick={() => furnish(lastRoom.kind, lastRoom.rect, lastRoom.walls, lastRoom.roomId)} title="Lay it out again differently">🎲 Shuffle</button>
+          <button className="small danger" onClick={() => op({ op: "clearRoom", sceneId: scene.id, roomId: lastRoom.roomId }).then(() => setLastRoom(null)).catch((err) => onError((err as Error).message))}>Clear</button>
+          <button className="small primary" onClick={() => setLastRoom(null)}>Done</button>
+        </div>
+      )}
       {!screen && <p className="muted small map-help">
         Drag to pan · scroll or pinch to zoom · {dm ? "drag tokens on the chosen layer" : "drag your own token"} · double-tap {dm ? "a token" : "yours"} to open {dm ? "its card" : "your combat page"} · tap an enemy to target it · long-press to ping · keys: M move, R ruler, P ping, A area, D draw{dm ? ", F fog, W walls, L light, Shift-click or Shift-drag to select a group, Delete removes, Ctrl+Z undoes, [ ] turn a prop" : ""}, arrows nudge, + − 0 zoom, Esc clears.
       </p>}
@@ -1952,8 +2003,10 @@ export function ScreenView({ ctx }: { ctx: Ctx }) {
 
 /** DM: paint a battle map from a description (the OpenAI key on the Campaign page), and make it a new map. */
 /** The prop library: search or browse, then click (or drag onto the map) to place one. */
-function PropLibrary({ onPlace, onClose }: { onPlace: (id: string) => void; onClose: () => void }) {
+function PropLibrary({ onPlace, onClose, onRoom }: { onPlace: (id: string) => void; onClose: () => void; onRoom: (kind: string, walls: boolean) => void }) {
   const [q, setQ] = useState("");
+  const [kind, setKind] = useState(ROOM_KINDS[0].id);
+  const [walls, setWalls] = useState(true);
   const [cat, setCat] = useState<string>("");
   const list = (q.trim() ? searchProps(q) : PROPS).filter((p) => !cat || p.category === cat);
   return (
@@ -1962,6 +2015,16 @@ function PropLibrary({ onPlace, onClose }: { onPlace: (id: string) => void; onCl
         <strong>🧰 Props ({PROPS.length})</strong>
         <button className="ghost small" onClick={onClose} aria-label="Close">✕</button>
       </div>
+      <details className="furnish">
+        <summary>🏠 Furnish a room</summary>
+        <p className="muted small">Pick a kind of room, then drag it out on the map: it fills with the right things, laid out sensibly. Shuffle for another layout.</p>
+        <select value={kind} onChange={(e) => { setKind(e.target.value); setWalls(!roomKind(e.target.value)?.outdoor); }} aria-label="Kind of room">
+          {ROOM_KINDS.map((k) => <option key={k.id} value={k.id}>{k.name}</option>)}
+        </select>
+        <p className="small muted">{roomKind(kind)?.blurb}</p>
+        <label className="row small"><input type="checkbox" checked={walls} onChange={(e) => setWalls(e.target.checked)} /> Add walls and a door</label>
+        <button className="primary small" onClick={() => onRoom(kind, walls)}>Draw the room on the map</button>
+      </details>
       <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search: door, chest, trap, tent, torch…" aria-label="Search props" />
       <div className="prop-cats">
         <button className={`chip ${!cat ? "on" : ""}`} onClick={() => setCat("")}>All</button>

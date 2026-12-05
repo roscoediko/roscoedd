@@ -4,7 +4,7 @@
 import { createReadStream, existsSync, readFileSync, statSync } from "node:fs";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { extname, join } from "node:path";
-import { inArea, mountedSpeed, stockMap, prop as propOf, propImage, propDoorLine, snapAngle,
+import { inArea, mountedSpeed, stockMap, prop as propOf, propImage, propDoorLine, snapAngle, roomKind, furnishRoom, roomWalls, type Prop,
   defaultGrid, builtInMonsterArt, derive, distanceFeet, diagonals, placeToken, spawn, upsert, exploreFrom, sceneViewers, sightActive, LAYERS, simplify, wallBetween, LIGHTS, type Pt, type Wall, sceneFor, raceSpeed, TEMPLATE_KINDS, current, overlaySize, snap, snapOverlay, TOKEN_COLORS, tokensForEncounter, vttView, freeSquares, monsterFamily, cleanAura, cleanWeather, burnKey, LIGHT_BURN, type Light,
   areaOfAbility, areaOfBoon, areaOfMonsterFeature, resolveArea, useAbility, continueChannel, placeTotem, takeDamage, heal, toggleCondition, boonRank, findBoon, tokensInTemplate, type AreaSpell, type AreaTarget,
   type Character, type Encounter, type Template, type GameData, type Layer, type Scene, type Token, type VttState,
@@ -17,7 +17,7 @@ const NO_UNDO = new Set(["time", "fog-noop", "activate", "sendPlayer", "saveSetu
 const UNDO_LABEL: Record<string, string> = {
   move: "moving a token", moveMany: "moving tokens", addToken: "adding a token", updateToken: "changing a token", removeToken: "removing a token",
   addWalls: "adding walls", removeWall: "removing a wall", clearWalls: "clearing walls", fog: "fog", addLight: "placing a light",
-  createStockScene: "a new map", placeProp: "placing a prop", addZone: "a lighting zone", removeZone: "removing a zone", removeZoneAt: "removing a zone", clearZones: "clearing zones", updateScene: "map and grid", vision: "vision settings",
+  createStockScene: "a new map", placeProp: "placing a prop", furnishRoom: "furnishing a room", clearRoom: "clearing a room", addZone: "a lighting zone", removeZone: "removing a zone", removeZoneAt: "removing a zone", clearZones: "clearing zones", updateScene: "map and grid", vision: "vision settings",
   placeEncounter: "placing the fight", addParty: "placing the party", clearMonsters: "clearing monsters", clearTemplates: "clearing areas",
   clearDrawings: "clearing drawings", elevate: "a token's height", aura: "an aura", weather: "the weather", forgetExplored: "forgetting explored areas", deleteScene: "deleting a map",
 };
@@ -143,6 +143,25 @@ export function createVtt({ data, store, broadcast, pushLog, setEncounter, saveC
     const s = v.scenes.find((x) => x.id === id);
     if (!s) throw new VttError(404, "That map is gone.");
     return s;
+  };
+  /** Put a prop on a map (its picture, light, and a door in the walls for a door prop). */
+  const addProp = (s: Scene, pr: Prop, at: { x: number; y: number; w: number; h: number; rotation: number }, onLayer: Layer, room?: string): Token => {
+    const z = Math.max(0, ...s.tokens.map((x) => x.z ?? 0)) + 1;
+    const q = (n: number) => Math.round(n * 100) / 100;
+    const t: Token = {
+      id: newId(), name: pr.name, x: q(at.x), y: q(at.y), size: 1, w: at.w, h: at.h,
+      layer: pr.trap ? "gm" : onLayer, kind: "overlay", color: TOKEN_COLORS[7], image: propImage(pr.id), opacity: 1,
+      rotation: at.rotation, z, prop: pr.id, ...(room ? { room } : {}),
+      ...(pr.light ? { light: { bright: pr.light.bright, dim: pr.light.dim, color: pr.light.color, ...(pr.light.flicker ? { flicker: true } : {}) } } : {}),
+    };
+    if (pr.door) {
+      const line = propDoorLine(t);
+      const w: Wall = { id: newId(), a: line.a, b: line.b, door: true, open: false, ...(room ? { room } : {}) };
+      (s.walls ??= []).push(w);
+      t.wallId = w.id;
+    }
+    s.tokens.push(t);
+    return t;
   };
   /** A door prop's door follows it when it's moved, turned or resized. */
   const syncDoor = (s: Scene, t: Token) => {
@@ -556,22 +575,55 @@ export function createVtt({ data, store, broadcast, pushLog, setEncounter, saveC
         const { cols, rows } = { cols: s.width / s.grid.size, rows: s.height / s.grid.size };
         const at = b.x == null ? { x: (cols - pr.w) / 2, y: (rows - pr.h) / 2 } : { x: Number(b.x) - pr.w / 2, y: Number(b.y) - pr.h / 2 };
         if (!Number.isFinite(at.x) || !Number.isFinite(at.y)) throw new VttError(400, "Put it on the map.");
-        const z = Math.max(0, ...s.tokens.map((x) => x.z ?? 0)) + 1;
-        const t: Token = {
-          id: newId(), name: pr.name, ...snapOverlay(s, at.x, at.y, pr.w, pr.h), size: 1, w: pr.w, h: pr.h,
-          layer: pr.trap ? "gm" : layer(b.layer, "objects"), kind: "overlay", color: TOKEN_COLORS[7], image: propImage(pr.id), opacity: 1,
-          rotation: 0, z, prop: pr.id,
-          ...(pr.light ? { light: { bright: pr.light.bright, dim: pr.light.dim, color: pr.light.color, ...(pr.light.flicker ? { flicker: true } : {}) } } : {}),
-        };
-        if (pr.door) {
-          const line = propDoorLine(t);
-          const w: Wall = { id: newId(), a: line.a, b: line.b, door: true, open: false };
-          (s.walls ??= []).push(w);
-          t.wallId = w.id;
-        }
-        s.tokens.push(t);
+        const t = addProp(s, pr, { ...snapOverlay(s, at.x, at.y, pr.w, pr.h), w: pr.w, h: pr.h, rotation: 0 }, layer(b.layer, "objects"));
         save(v);
         return { token: t };
+      }
+      case "furnishRoom": {
+        // A room drawn on the map, filled the way that kind of room would be (rooms.ts). Shuffle redoes the same room
+        // with a new layout; walls (and a door in the near wall) if asked.
+        dmOnly();
+        const s = sceneOf(v, b.sceneId);
+        const kind = roomKind(String(b.kind ?? ""));
+        if (!kind) throw new VttError(404, "No such kind of room.");
+        const { cols, rows } = { cols: s.width / s.grid.size, rows: s.height / s.grid.size };
+        const r = { x: Math.round(Number(b.x)), y: Math.round(Number(b.y)), w: Math.round(Number(b.w)), h: Math.round(Number(b.h)) };
+        if (![r.x, r.y, r.w, r.h].every(Number.isFinite)) throw new VttError(400, "Draw the room on the map.");
+        r.x = Math.max(0, r.x); r.y = Math.max(0, r.y);
+        r.w = Math.min(r.w, Math.floor(cols) - r.x); r.h = Math.min(r.h, Math.floor(rows) - r.y);
+        if (r.w < 3 || r.h < 3) throw new VttError(400, "A room needs to be at least 3 × 3 squares.");
+        if (r.w > 40 || r.h > 40) throw new VttError(400, "That's too big for one room (40 × 40 squares at most).");
+        // Shuffling (or redoing) a room takes its old things and walls away first.
+        const roomId = typeof b.roomId === "string" && b.roomId ? b.roomId : newId();
+        s.tokens = s.tokens.filter((t) => t.room !== roomId);
+        s.walls = (s.walls ?? []).filter((w) => w.room !== roomId);
+        const seed = Number.isFinite(Number(b.seed)) ? Number(b.seed) : Math.floor(Math.random() * 1e9);
+        let placed = 0;
+        for (const p of furnishRoom(kind.id, r, seed)) {
+          const pr = propOf(p.propId);
+          if (!pr || !existsSync(join(ART_DIR, "props", `${pr.id}.webp`))) continue;
+          addProp(s, pr, { x: p.x, y: p.y, w: p.w, h: p.h, rotation: p.rotation }, "objects", roomId);
+          placed++;
+        }
+        if (b.walls) {
+          const door = propOf(kind.door) ?? propOf("wooden-door")!;
+          const plan = roomWalls(r, door.w);
+          for (const w of plan.walls) (s.walls ??= []).push({ id: newId(), a: w.a, b: w.b, room: roomId });
+          addProp(s, door, { x: plan.door.x - door.w / 2, y: plan.door.y - door.h / 2, w: door.w, h: door.h, rotation: 0 }, "objects", roomId);
+        }
+        save(v);
+        pushLog(`${acc.name} furnishes a ${kind.name.toLowerCase()}.`, acc.name);
+        return { roomId, seed, placed, room: r };
+      }
+      case "clearRoom": {
+        dmOnly();
+        const s = sceneOf(v, b.sceneId);
+        if (typeof b.roomId !== "string" || !b.roomId) throw new VttError(400, "Which room?");
+        const before = s.tokens.length;
+        s.tokens = s.tokens.filter((t) => t.room !== b.roomId);
+        s.walls = (s.walls ?? []).filter((w) => w.room !== b.roomId);
+        save(v);
+        return { removed: before - s.tokens.length };
       }
       case "monsterImage": {
         // A picture for a whole family of monsters (every Ghoul), or none.

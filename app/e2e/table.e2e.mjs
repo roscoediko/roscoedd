@@ -526,6 +526,63 @@ await part("Props on the map", async () => {
   await Pm.screenshot({ path: join(shots, "25-props-player.png") });
 });
 
+await part("Furnish a room", async () => {
+  const sc = (await api("/vtt", dm.token)).vtt.activeScene;
+  const sceneNow = async () => (await api("/vtt", dm.token)).vtt.scenes.find((x) => x.id === sc);
+  // A clean map for it.
+  await D.keyboard.press("Escape");
+  const lib = D.locator("button", { hasText: "🧰 Props" });
+  if (!(await D.locator(".prop-library").isVisible())) await lib.click();
+  await D.locator(".furnish summary").click();
+  await D.locator("select[aria-label='Kind of room']").selectOption("library");
+  check("the room picker describes the room", /Bookshelves/.test(await D.locator(".furnish").innerText()));
+  await D.locator(".furnish button", { hasText: "Draw the room on the map" }).click();
+  check("…then asks you to drag it out on the map", await until(() => D.locator(".room-bar", { hasText: "Drag out the library" }).isVisible()));
+  // Drag out a 6 × 5 room from square (1,1) on the board.
+  const world = D.locator(".world");
+  const wb = await world.boundingBox();
+  const sz = wb.width / 16; // the Prop hall is 16 squares wide
+  const at = (x, y) => ({ x: wb.x + (x + 0.5) * sz, y: wb.y + (y + 0.5) * sz });
+  const a = at(1, 1), b = at(9, 6);
+  await D.mouse.move(a.x, a.y);
+  await D.mouse.down();
+  await D.mouse.move(b.x, b.y, { steps: 8 });
+  check("dragging shows the room's outline and size", await D.locator(".room-draft").isVisible() && /9 × 6/.test(await D.locator(".room-draft text").textContent()));
+  await D.mouse.up();
+  const roomTokens = async () => (await sceneNow()).tokens.filter((t) => t.room);
+  check("letting go furnishes it: bookshelves on the walls, a table with chairs, and a door in the near wall", await until(async () => {
+    const ts = await roomTokens();
+    return ts.filter((t) => t.prop === "bookshelf").length >= 4 && ts.some((t) => t.prop === "chair") && ts.some((t) => t.prop === "wooden-door" && t.wallId);
+  }, 8000), (await roomTokens()).map((t) => t.prop).join(","));
+  check("…with walls round it", (await sceneNow()).walls.filter((w) => w.room && !w.door).length === 5);
+  check("everything sits inside the room", (await roomTokens()).every((t) => { const c = { x: t.x + t.w / 2, y: t.y + t.h / 2 }; return c.x >= 1 && c.x <= 10 && c.y >= 1 && c.y <= 7; }));
+  const bar = D.locator(".room-bar", { hasText: "Library" });
+  check("a bar offers Shuffle, Clear and Done", await until(() => bar.isVisible()) && await bar.locator("button", { hasText: "Shuffle" }).isVisible());
+  await wait(600);
+  await D.screenshot({ path: join(shots, "26-furnished-library.png") });
+  const first = (await roomTokens()).map((t) => `${t.prop}@${t.x},${t.y}`).sort().join("|");
+  await bar.locator("button", { hasText: "Shuffle" }).click();
+  check("Shuffle lays it out again differently (no leftovers)", await until(async () => {
+    const ts = await roomTokens();
+    return ts.length > 5 && ts.map((t) => `${t.prop}@${t.x},${t.y}`).sort().join("|") !== first && (await sceneNow()).walls.filter((w) => w.room && !w.door).length === 5;
+  }, 8000));
+  await D.locator(".room-bar button", { hasText: "Clear" }).click();
+  check("Clear takes the room away, walls and all", await until(async () => (await roomTokens()).length === 0 && !(await sceneNow()).walls.some((w) => w.room), 8000));
+  // Another kind: a tavern, no walls.
+  if (!(await D.locator(".prop-library").isVisible())) await lib.click();
+  if (!(await D.locator("select[aria-label='Kind of room']").isVisible())) await D.locator(".furnish summary").click();
+  await D.locator("select[aria-label='Kind of room']").selectOption("tavern");
+  await D.locator(".furnish label", { hasText: "Add walls" }).locator("input").uncheck();
+  await D.locator(".furnish button", { hasText: "Draw the room on the map" }).click();
+  await D.mouse.move(a.x, a.y); await D.mouse.down(); await D.mouse.move(b.x, b.y, { steps: 8 }); await D.mouse.up();
+  check("a tavern gets its bar and tables with stools; without walls none are drawn", await until(async () => {
+    const ts = await roomTokens();
+    return ts.some((t) => t.prop === "bar-counter") && ts.some((t) => t.prop === "stool") && !(await sceneNow()).walls.some((w) => w.room);
+  }, 8000), (await roomTokens()).map((t) => t.prop).join(",") + " " + (await D.locator(".room-bar").allInnerTexts()).join("|"));
+  await D.locator(".room-bar button", { hasText: "Done" }).click();
+  check("Done keeps it (the things stay ordinary props)", await until(async () => !(await D.locator(".room-bar").isVisible()) && (await roomTokens()).length > 5));
+});
+
 await part("No page errors", async () => { check("no uncaught errors in the browser", errors.length === 0, errors.slice(0, 3).join(" | ")); });
 await browser.close();
 bail();

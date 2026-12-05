@@ -40,6 +40,8 @@ export interface Token {
   prop?: string;
   /** A door prop's door in the walls. */
   wallId?: string;
+  /** Put there by "Furnish a room": the room it belongs to (Shuffle and Clear act on the room). */
+  room?: string;
   /** Locked overlays can't be dragged or resized until unlocked. */
   locked?: boolean;
   /** Stacking order within its layer: higher is on top. */

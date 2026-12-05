@@ -12,6 +12,8 @@ export interface Wall {
   open?: boolean;
   /** A locked door only the DM can open. */
   locked?: boolean;
+  /** Drawn by "Furnish a room" round its room. */
+  room?: string;
 }
 
 /** A light, in feet (a torch: 20 bright, then 20 dim), with its colour and whether it flickers like a flame. */

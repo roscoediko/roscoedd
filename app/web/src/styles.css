@@ -384,6 +384,13 @@ ul.chips { list-style: none; padding: 0; } ul.chips .chip { display: inline-flex
 .prop-turn { align-items: center; gap: 4px; }
 .prop-turn .num { width: 64px; }
 .prop-extras { align-items: center; }
+.furnish { border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; display: flex; flex-direction: column; gap: 6px; }
+.furnish[open] { gap: 6px; }
+.furnish summary { cursor: pointer; font-weight: 600; }
+.furnish select, .furnish button { margin-top: 4px; }
+.room-bar { position: absolute; left: 50%; transform: translateX(-50%); bottom: 44px; z-index: 27; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; max-width: calc(100% - 20px); }
+.room-draft rect { fill: rgba(240, 190, 90, .12); stroke: var(--gold); stroke-width: 3; stroke-dasharray: 10 6; }
+.room-draft text { fill: var(--gold); font-weight: 700; paint-order: stroke; stroke: #1a140c; stroke-width: 3px; }
 
 .wide-dialog { width: min(760px, 100%); max-height: 90vh; overflow-y: auto; }
 .map-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
