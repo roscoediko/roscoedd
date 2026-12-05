@@ -384,6 +384,22 @@ await part("The free peoples: a goblin and a Skyborne", async () => {
   check("a goblin rogue for the Alliance is made", g.c?.race === "goblin" && g.c?.faction === "Alliance", JSON.stringify(g.c && { race: g.c.race, faction: g.c.faction }));
   await P[0].goto(`${B}/#/c/${g.c.id}/inventory`);
   check("the goblin's backpack holds 20 (Pack Hobgoblin)", await until(() => P[0].locator(".bagtile", { hasText: "20 slots" }).isVisible(), 6000));
+  // Best Deals on screen: a goblin sees 10% off at a plain shop, struck-through list price and all, and on bags.
+  const cg = (await api("/shops", dm.token, "POST", { kind: "general" })).shop;
+  await api("/shops", dm.token, "POST", { id: cg.id, name: "Cartel Goods" });
+  await api(`/shops/${cg.id}/open`, dm.token, "POST", { to: "all" });
+  await api(`/characters/${g.c.id}`, dm.token, "PUT", { ...(await api(`/characters/${g.c.id}`, dm.token)).character, money: 100000 });
+  await P[0].goto(`${B}/#/c/${g.c.id}/inventory`);
+  await until(() => P[0].locator("select[aria-label='Shop']").isVisible(), 8000);
+  await P[0].locator("select[aria-label='Shop']").selectOption({ label: "Cartel Goods" });
+  const ware = (await api("/shops", players[0].token)).shops.find((x) => x.id === cg.id).wares.filter((w) => !w.ref.startsWith("bag:")).sort((a, b) => b.price - a.price)[0];
+  await P[0].locator("input[aria-label='Search the shop']").fill(ware.name);
+  const priceCell = P[0].locator("table.shop tr", { hasText: ware.name }).first().locator("td.price");
+  const want = (cp) => { const g = Math.floor(cp / 10000), s = Math.floor((cp % 10000) / 100), c = cp % 100; return [g && `${g}g`, s && `${s}s`, (c || (!g && !s)) && `${c}c`].filter(Boolean).join(" "); };
+  check("a goblin sees the Cartel price (10% off, list price struck through)", await until(async () => { const t = await priceCell.innerText(); return t.includes(want(Math.round(ware.price * 0.9))) && (await priceCell.locator("s").count()) === 1; }, 6000), await priceCell.innerText().catch(() => ""));
+  const before = (await api(`/characters/${g.c.id}`, dm.token)).character.money;
+  await P[0].locator("table.shop tr", { hasText: ware.name }).first().locator("button", { hasText: "Buy" }).click();
+  check("…and is charged exactly that", await until(async () => (await api(`/characters/${g.c.id}`, dm.token)).character.money === before - Math.round(ware.price * 0.9), 6000));
   await P[0].goto(`${B}/#/c/${g.c.id}/combat`);
   check("Rocket Jump and Rocket Barrage are on the sheet", await until(async () => /Rocket Jump/.test(await P[0].locator("body").innerText()) && /Rocket Barrage/.test(await P[0].locator("body").innerText()), 6000));
   await P[0].screenshot({ path: join(shots, "19-goblin.png") });
